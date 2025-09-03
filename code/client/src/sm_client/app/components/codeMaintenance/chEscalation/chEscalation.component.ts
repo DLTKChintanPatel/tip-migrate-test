@@ -24,11 +24,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class ChEscalation extends BaseComponentController implements OnInit, OnDestroy{
-    chEscalationService: ChEscalationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ChEscalationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    chEscalationService: ChEscalationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ChEscalationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

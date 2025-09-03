@@ -22,7 +22,7 @@ import { CriteriaStatus }  from './criteriaStatus.component';
         CriteriaStatusQueryModule, CriteriaStatusListModule,
         CriteriaStatusFormViewModule,
         CriteriaStatus
-    ],
+    ]
 })
 class CriteriaStatusModule { }
 

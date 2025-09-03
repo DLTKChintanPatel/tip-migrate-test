@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riRecordRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class RiLotCertificationLetterService {

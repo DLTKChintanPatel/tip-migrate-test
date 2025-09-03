@@ -12,23 +12,23 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type SfeWorkOrderPriorityDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class SfeWorkOrderPriorityDomain extends EventQueueService<SfeWorkOrderPriorityDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<SfeWorkOrderPriority, SfeWorkOrderPriorityDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (SfeWorkOrderPriority) [];
-    recordEdited: boolean;
-    currentSelectedRecord: SfeWorkOrderPriority;
-    originalGridData: (SfeWorkOrderPriority) [];
-    newRecord: boolean;
-    queryData: QueryType;
-    userData: QueryType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (SfeWorkOrderPriority) [],
+    recordEdited: boolean,
+    currentSelectedRecord: SfeWorkOrderPriority,
+    originalGridData: (SfeWorkOrderPriority) [],
+    newRecord: boolean,
+    queryData: QueryType,
+    userData: QueryType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -49,10 +49,10 @@ export class SfeWorkOrderPriorityDomain extends EventQueueService<SfeWorkOrderPr
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true
         };
         this.userData = {
-            active: true,
+            active: true
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -159,7 +159,7 @@ export class SfeWorkOrderPriorityDomain extends EventQueueService<SfeWorkOrderPr
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true
         };
     }
 

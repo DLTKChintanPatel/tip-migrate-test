@@ -24,7 +24,7 @@ import { ReassigneeFindFormModule } from 'src/sm_client/app/components/common/fi
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         RskTypeRelApprovalGroup
-    ],
+    ]
 })
 class RskTypeRelApprovalGroupModule {}
 

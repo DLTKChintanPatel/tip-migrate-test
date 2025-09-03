@@ -12,7 +12,7 @@ class UiLayoutUtils {
         let tempLayoutArray = allSections;
         for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
-                for (let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++) {
+                for (let i = 0, temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
                     if (temp[i]) {
                         temp[i].savedReadOnly = temp[i].isReadOnly ? true : false;
                         temp[i].isReadOnly = true;
@@ -30,7 +30,7 @@ class UiLayoutUtils {
         let tempLayoutArray = allSections;
         for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
-                for (let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++) {
+                for (let i = 0, temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
                     if (temp[i]) {
                         if (temp[i].savedReadOnly !== null && temp[i].savedReadOnly !== undefined) {
                             temp[i].isReadOnly = temp[i].savedReadOnly;
@@ -46,7 +46,7 @@ class UiLayoutUtils {
         let tempLayoutArray = allSections;
         for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
-                for (let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++) {
+                for (let i = 0, temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
                     if (temp[i]) {
                         temp[i].typeCodeSetup = true;
                     }
@@ -192,7 +192,7 @@ class UiLayoutUtils {
         let tempLayoutArray = allSections;
         for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
-                for (let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++) {
+                for (let i = 0, temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
                     if (temp[i]) {
                         lookUpMap.set(temp[i].id, temp[i]);
                         if (temp[i].elementType == 'checkboxgroup') {
@@ -216,21 +216,21 @@ class UiLayoutUtils {
     // disable changing the validation Icon shown in UI configuration screen
     disableValidationIcons(elements: TipQaUiElement[]): void  {
         elements.forEach(element => {
-            element.isValidationIconDisabled = true;
+            element.isValidationIconDisabled = true
         });
     }
 
     // enable changing validation Icons
     enableValidationIcons(elements: TipQaUiElement[]): void  {
         elements.forEach(element => {
-            element.isValidationIconDisabled = false;
+            element.isValidationIconDisabled = false
         });
     }
 
     // disable flow over icon 
     disableFlowOverIcon(elements: TipQaUiElement[]): void  {
         elements.forEach(element => {
-            element.isFlowOverIconDisabled = true;
+            element.isFlowOverIconDisabled = true,
             element.canFlowOver = false;
             element.orignalCanFlowOver = false;
         });
@@ -239,7 +239,7 @@ class UiLayoutUtils {
     // enable flow over icon 
     enableFlowOverIcon(elements: TipQaUiElement[]): void  {
         elements.forEach(element => {
-            element.isFlowOverIconDisabled = false;
+            element.isFlowOverIconDisabled = false
         });
     }
 
@@ -268,7 +268,7 @@ class UiLayoutUtils {
         let tempLayoutArray = combinedArrayOfAllSection;
         for (let j = 0; j < tempLayoutArray.length; j++) {
             if (tempLayoutArray[j]) {
-                for (let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++) {
+                for (let i = 0, temp = tempLayoutArray[j], len = temp.length, i < len; i++) {
                     if (temp[i]) {
                         temp[i].typeCodeChangeEvent = typeCodeValueChangeEvent;
                     }
@@ -329,7 +329,7 @@ class UiLayoutUtils {
         if (referenceString) {
             let names = referenceString.split(".");
             names.forEach(name => {
-                obj = obj[name];
+                obj = obj[name]
             });
         } else {
             // TODO: Fix hlog usage - $log.warn('getMultiPartObjectFromThis: referenceString is not valid. value is "' + referenceString + '"');

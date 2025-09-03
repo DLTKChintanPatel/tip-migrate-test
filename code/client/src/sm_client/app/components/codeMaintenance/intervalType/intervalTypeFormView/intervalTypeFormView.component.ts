@@ -24,14 +24,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class IntervalTypeFormView extends BaseComponentController {
-    intervalTypeFormViewService: IntervalTypeFormViewService;
-    angularDataService: AngularDataService;
-    domain: IntervalTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newIntervalTypeRecord: any;
-    record: any;
-    vari: any[];
+    intervalTypeFormViewService: IntervalTypeFormViewService,
+    angularDataService: AngularDataService,
+    domain: IntervalTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newIntervalTypeRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -63,13 +63,13 @@ export class IntervalTypeFormView extends BaseComponentController {
             return;
         }
         let params = {
-            "isNew":                    this.domain.newRecord,
-            "businessUnit":             this.userData.businessUnit,
-            "intervalType":             this.record.intervalType,
-            "intervalDesc":             this.record.intervalDesc,
-            "rstatus":                   "A",
+            "isNew": this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit,
+            "intervalType": this.record.intervalType,
+            "intervalDesc": this.record.intervalDesc,
+            "rstatus": "A",
             "alwInterQtyCheckInUpdate": this.record.alwInterQtyCheckInUpdate,
-            "alwInterQtyPmUpdate":      this.record.alwInterQtyPmUpdate
+            "alwInterQtyPmUpdate": this.record.alwInterQtyPmUpdate
 
         };
 
@@ -99,8 +99,8 @@ export class IntervalTypeFormView extends BaseComponentController {
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -108,8 +108,8 @@ export class IntervalTypeFormView extends BaseComponentController {
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

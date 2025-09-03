@@ -16,9 +16,9 @@ export type TipCameraAttachmentRef = {
 
 type TipCameraBarState = {
   useFallback: boolean
-  showVideo: boolean;
-  showImage: boolean;
-  recording: boolean;
+  showVideo: boolean,
+  showImage: boolean,
+  recording: boolean,
   captured: boolean;
 }
 
@@ -43,19 +43,19 @@ export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
 
   @ViewChild('cameraModal') cameraModal: TemplateRef<any>;
 
-  recordVideo: any;
-  previewVideo: any;
-  imageCanvas: any;
-  isCameraAvailable: boolean;
-  state: TipCameraBarState;
-  recordedUrl: string;
-  modalInput: string;
-  selectedDevice: any;
-  devices: any[];
-  recorder: any;
-  currentStream: any;
-  fileData: any;
-  restoreTabIndex: Function;
+  recordVideo: any,
+  previewVideo: any,
+  imageCanvas: any,
+  isCameraAvailable: boolean,
+  state: TipCameraBarState,
+  recordedUrl: string,
+  modalInput: string,
+  selectedDevice: any,
+  devices: any[],
+  recorder: any,
+  currentStream: any,
+  fileData: any,
+  restoreTabIndex: Function,
   modalRef: BsModalRef;
 
   constructor(private attachmentService: TipAttachmentBarService, private bsModalService: BsModalService) {
@@ -100,7 +100,7 @@ export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
   startRecordForFallback() {
     let fileElem = document.createElement("INPUT");
     fileElem.setAttribute('type', 'file');
-    fileElem.setAttribute('accept', 'video/*;capture=camcorder');
+    fileElem.setAttribute('accept', 'video/*,capture=camcorder');
     fileElem.addEventListener('change', (evt: any) => {
       fileElem.remove();
       const fileData = evt.target.files[0];
@@ -204,7 +204,7 @@ export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
       this.cleanup();
       setTimeout(() => {
         navigator.mediaDevices
-          .getUserMedia({ "video": { "deviceId": { "exact": this.selectedDevice.deviceId } } })
+          .getUserMedia({ "video": { "deviceId": { "exact": this.selectedDevice.deviceId } } }),
           .then((stream) => {
             // TODO: Fix hlog usage - $log.info('got user media!');
             this.previewVideo.srcObject = stream;
@@ -238,11 +238,10 @@ export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
       class: "modal-md camera-modal-dialog",
       keyboard: true,
       ignoreBackdropClick: true,
-      animated: false,
+      animated: false
     });
     this.modalRef.onHidden
-      .pipe(first())
-      .subscribe(() => {
+      .pipe(first()).subscribe(() => {
         this.cleanup();
         if (this.restoreTabIndex) {
           this.restoreTabIndex();
@@ -309,11 +308,11 @@ export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
     this.attachmentService.uploadFileChecks(
       true,
       null,
-      { name: filename, fileData: fileData },
+      { name: filename, fileData!: fileData };
       this.settings,
       this.vari,
       this.attachments,
-      (attachment) => this.saveAttachment.emit(attachment)
+      (attachment) => this.saveAttachment.emit(attachment);
     );
   }
 

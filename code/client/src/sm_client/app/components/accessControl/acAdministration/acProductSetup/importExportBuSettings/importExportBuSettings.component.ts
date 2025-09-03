@@ -25,22 +25,22 @@ import { RefactorBuSettingsRequestDTO } from 'src/sm_client/app/common/dataservi
         FormsModule,
         TipDownloadFileComponent,
         ExportImportLogComponent
-    ],    
+    ]    
 })
 export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService;
-    isScreenReadOnly: boolean;
-    moduleTypeValidationMapList: ModuleTypeValidationMap[];
+    messageDialogBoxService: MessageDialogBoxService,
+    isScreenReadOnly: boolean,
+    moduleTypeValidationMapList: ModuleTypeValidationMap[],
     isModuleEnabled: isModuleEnabledType;
     @ViewChild(ExportImportLogComponent) exportImportLogComponent: ExportImportLogComponent;
-    tipQaVersion: string;
-    currentBuSettings: ExportBuSettingsRequestDTO;
-    uiDataSource: ExportBuSettingsRequestDTOExt;
+    tipQaVersion: string,
+    currentBuSettings: ExportBuSettingsRequestDTO,
+    uiDataSource: ExportBuSettingsRequestDTOExt,
     defaultView: BuSettingsTipQaUiElement[];
     @ViewChild(TipDownloadFileComponent) tipDownloadFindComponent: TipDownloadFileComponent;
-    attachedDocuments: any[];
-    documentNames: string[];
-    inputElement: HTMLElement;
+    attachedDocuments: any[],
+    documentNames: string[],
+    inputElement: HTMLElement,
     fileRef: FileList;
 
     constructor(public importExportBuSettingsService: ImportExportBuSettingsService,
@@ -102,172 +102,172 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
     loadDefaultData(): void {
         let moduleList: GSetupModule[] = this.userData.clientModuleList;
         moduleList.forEach(module => {
-            this.isModuleEnabled[module.name] = module.enabled;
+            this.isModuleEnabled[module.name] = module.enabled
         });
 
         this.currentBuSettings = {
-            "exportAcParameters":  "T",
-            "exportIpParameters":  this.isModuleEnabled.IP ? "T" : "F",
-            "exportRiParameters":  this.isModuleEnabled.RI ? "T" : "F",
-            "exportSnParameters":  this.isModuleEnabled.SN ? "T" : "F",
+            "exportAcParameters": "T",
+            "exportIpParameters": this.isModuleEnabled.IP ? "T" : "F",
+            "exportRiParameters": this.isModuleEnabled.RI ? "T" : "F",
+            "exportSnParameters": this.isModuleEnabled.SN ? "T" : "F",
             "exportSpcParameters": this.isModuleEnabled.SPC ? "T" : "F",
-            "exportTmParameters":  this.isModuleEnabled.TM ? "T" : "F",
+            "exportTmParameters": this.isModuleEnabled.TM ? "T" : "F",
             "exportTcmParameters": this.isModuleEnabled.TCM ? "T" : "F",
-            "includeUiConfig":     "T",
-            "exportDataSegments":  "T"
+            "includeUiConfig": "T",
+            "exportDataSegments": "T"
         };
 
         this.uiDataSource = {};
         this.defaultUiFields();
         this.defaultView.forEach(element => {
-            element.dataSource[element.bindValue] = [];
+            element.dataSource[element.bindValue] = []
         })
     }
 
     defaultUiFields(): void {
         this.defaultView = [
             {
-                "id":                "amType",
-                "typeName":          "AM_TYPES",
-                "elementType":       "dropdownMultiButtons",
-                "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.AM,
-                "dataSource":        this.uiDataSource,
+                "id": "amType",
+                "typeName": "AM_TYPES",
+                "elementType": "dropdownMultiButtons",
+                "isVisible": true,
+                "isReadOnly": this.isScreenReadOnly || !this.isModuleEnabled.AM,
+                "dataSource": this.uiDataSource,
                 "dropdownselection": "amTypeList",
-                "bindValue":         "selectedAmTypes",
+                "bindValue": "selectedAmTypes",
                 "allSelectEvent":    this.selectAllFromType.bind(this, "amType"),
                 "clearEvent":        this.deselectAllFromType.bind(this, "amType"),
-                "typeCheckBox":      "amTypeCheckBox"
+                "typeCheckBox": "amTypeCheckBox"
             },
             {
-                "id":                "apqType",
-                "typeName":          "APQ_TYPES",
-                "elementType":       "dropdownMultiButtons",
-                "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.APQ,
-                "dataSource":        this.uiDataSource,
+                "id": "apqType",
+                "typeName": "APQ_TYPES",
+                "elementType": "dropdownMultiButtons",
+                "isVisible": true,
+                "isReadOnly": this.isScreenReadOnly || !this.isModuleEnabled.APQ,
+                "dataSource": this.uiDataSource,
                 "dropdownselection": "apqTypeList",
-                "bindValue":         "selectedApqTypes",
+                "bindValue": "selectedApqTypes",
                 "allSelectEvent":    this.selectAllFromType.bind(this, "apqType"),
                 "clearEvent":        this.deselectAllFromType.bind(this, "apqType"),
-                "typeCheckBox":      "apqTypeCheckBox"
+                "typeCheckBox": "apqTypeCheckBox"
             },
             {
-                "id":                "caType",
-                "typeName":          "CA_TYPES",
-                "elementType":       "dropdownMultiButtons",
-                "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.CA,
-                "dataSource":        this.uiDataSource,
+                "id": "caType",
+                "typeName": "CA_TYPES",
+                "elementType": "dropdownMultiButtons",
+                "isVisible": true,
+                "isReadOnly": this.isScreenReadOnly || !this.isModuleEnabled.CA,
+                "dataSource": this.uiDataSource,
                 "dropdownselection": "caTypeList",
-                "bindValue":         "selectedCaTypes",
+                "bindValue": "selectedCaTypes",
                 "allSelectEvent":    this.selectAllFromType.bind(this, "caType"),
                 "clearEvent":        this.deselectAllFromType.bind(this, "caType"),
-                "typeCheckBox":      "caTypeCheckBox"
+                "typeCheckBox": "caTypeCheckBox"
             },
             {
-                "id":                "chType",
-                "typeName":          "CH_TYPES",
-                "elementType":       "dropdownMultiButtons",
-                "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.CH,
-                "dataSource":        this.uiDataSource,
+                "id": "chType",
+                "typeName": "CH_TYPES",
+                "elementType": "dropdownMultiButtons",
+                "isVisible": true,
+                "isReadOnly": this.isScreenReadOnly || !this.isModuleEnabled.CH,
+                "dataSource": this.uiDataSource,
                 "dropdownselection": "chTypeList",
-                "bindValue":         "selectedChTypes",
+                "bindValue": "selectedChTypes",
                 "allSelectEvent":    this.selectAllFromType.bind(this, "chType"),
                 "clearEvent":        this.deselectAllFromType.bind(this, "chType"),
-                "typeCheckBox":      "chTypeCheckBox"
+                "typeCheckBox": "chTypeCheckBox"
             },
             {
-                "id":                "dmType",
-                "typeName":          "DM_TYPES",
-                "elementType":       "dropdownMultiButtons",
-                "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.DM,
-                "dataSource":        this.uiDataSource,
+                "id": "dmType",
+                "typeName": "DM_TYPES",
+                "elementType": "dropdownMultiButtons",
+                "isVisible": true,
+                "isReadOnly": this.isScreenReadOnly || !this.isModuleEnabled.DM,
+                "dataSource": this.uiDataSource,
                 "dropdownselection": "dmTypeList",
-                "bindValue":         "selectedDmTypes",
+                "bindValue": "selectedDmTypes",
                 "allSelectEvent":    this.selectAllFromType.bind(this, "dmType"),
                 "clearEvent":        this.deselectAllFromType.bind(this, "dmType"),
-                "typeCheckBox":      "dmTypeCheckBox"
+                "typeCheckBox": "dmTypeCheckBox"
             },
             {
-                "id":                "gtType",
-                "typeName":          "GT_TYPES",
-                "elementType":       "dropdownMultiButtons",
-                "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.GT,
-                "dataSource":        this.uiDataSource,
+                "id": "gtType",
+                "typeName": "GT_TYPES",
+                "elementType": "dropdownMultiButtons",
+                "isVisible": true,
+                "isReadOnly": this.isScreenReadOnly || !this.isModuleEnabled.GT,
+                "dataSource": this.uiDataSource,
                 "dropdownselection": "gtTypeList",
-                "bindValue":         "selectedGtTypes",
+                "bindValue": "selectedGtTypes",
                 "allSelectEvent":    this.selectAllFromType.bind(this, "gtType"),
                 "clearEvent":        this.deselectAllFromType.bind(this, "gtType"),
-                "typeCheckBox":      "gtTypeCheckBox"
+                "typeCheckBox": "gtTypeCheckBox"
             },
             {
-                "id":                "ipType",
-                "typeName":          "IP_TYPES",
-                "elementType":       "dropdownMultiButtons",
-                "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.IP,
-                "dataSource":        this.uiDataSource,
+                "id": "ipType",
+                "typeName": "IP_TYPES",
+                "elementType": "dropdownMultiButtons",
+                "isVisible": true,
+                "isReadOnly": this.isScreenReadOnly || !this.isModuleEnabled.IP,
+                "dataSource": this.uiDataSource,
                 "dropdownselection": "ipTypeList",
-                "bindValue":         "selectedIpTypes",
+                "bindValue": "selectedIpTypes",
                 "allSelectEvent":    this.selectAllFromType.bind(this, "ipType"),
                 "clearEvent":        this.deselectAllFromType.bind(this, "ipType"),
-                "typeCheckBox":      "ipTypeCheckBox"
+                "typeCheckBox": "ipTypeCheckBox"
             },
             {
-                "id":                "ncType",
-                "typeName":          "NC_TYPES",
-                "elementType":       "dropdownMultiButtons",
-                "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.NC,
-                "dataSource":        this.uiDataSource,
+                "id": "ncType",
+                "typeName": "NC_TYPES",
+                "elementType": "dropdownMultiButtons",
+                "isVisible": true,
+                "isReadOnly": this.isScreenReadOnly || !this.isModuleEnabled.NC,
+                "dataSource": this.uiDataSource,
                 "dropdownselection": "ncTypeList",
-                "bindValue":         "selectedNcTypes",
+                "bindValue": "selectedNcTypes",
                 "allSelectEvent":    this.selectAllFromType.bind(this, "ncType"),
                 "clearEvent":        this.deselectAllFromType.bind(this, "ncType"),
-                "typeCheckBox":      "ncTypeCheckBox"
+                "typeCheckBox": "ncTypeCheckBox"
             },
             {
-                "id":                "fmeType",
-                "typeName":          "FME_TYPES",
-                "elementType":       "dropdownMultiButtons",
-                "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.FME,
-                "dataSource":        this.uiDataSource,
+                "id": "fmeType",
+                "typeName": "FME_TYPES",
+                "elementType": "dropdownMultiButtons",
+                "isVisible": true,
+                "isReadOnly": this.isScreenReadOnly || !this.isModuleEnabled.FME,
+                "dataSource": this.uiDataSource,
                 "dropdownselection": "fmeTypeList",
-                "bindValue":         "selectedFmeTypes",
+                "bindValue": "selectedFmeTypes",
                 "allSelectEvent":    this.selectAllFromType.bind(this, "fmeType"),
                 "clearEvent":        this.deselectAllFromType.bind(this, "fmeType"),
-                "typeCheckBox":      "fmeTypeCheckBox"
+                "typeCheckBox": "fmeTypeCheckBox"
             },
             {
-                "id":                "rskType",
-                "typeName":          "RSK_TYPES",
-                "elementType":       "dropdownMultiButtons",
-                "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.RSK,
-                "dataSource":        this.uiDataSource,
+                "id": "rskType",
+                "typeName": "RSK_TYPES",
+                "elementType": "dropdownMultiButtons",
+                "isVisible": true,
+                "isReadOnly": this.isScreenReadOnly || !this.isModuleEnabled.RSK,
+                "dataSource": this.uiDataSource,
                 "dropdownselection": "rskTypeList",
-                "bindValue":         "selectedRskTypes",
+                "bindValue": "selectedRskTypes",
                 "allSelectEvent":    this.selectAllFromType.bind(this, "rskType"),
                 "clearEvent":        this.deselectAllFromType.bind(this, "rskType"),
-                "typeCheckBox":      "rskTypeCheckBox"
+                "typeCheckBox": "rskTypeCheckBox"
             },
             {
-                "id":                "srCategory",
-                "typeName":          "SR_CATEGORIES",
-                "elementType":       "dropdownMultiButtons",
-                "isVisible":         true,
-                "isReadOnly":        this.isScreenReadOnly || !this.isModuleEnabled.SM,
-                "dataSource":        this.uiDataSource,
+                "id": "srCategory",
+                "typeName": "SR_CATEGORIES",
+                "elementType": "dropdownMultiButtons",
+                "isVisible": true,
+                "isReadOnly": this.isScreenReadOnly || !this.isModuleEnabled.SM,
+                "dataSource": this.uiDataSource,
                 "dropdownselection": "srCategoryList",
-                "bindValue":         "selectedSrCategories",
+                "bindValue": "selectedSrCategories",
                 "allSelectEvent":    this.selectAllFromType.bind(this,  "srCategory"),
                 "clearEvent":        this.deselectAllFromType.bind(this, "srCategory"),
-                "typeCheckBox":      "srCategoryCheckBox"
+                "typeCheckBox": "srCategoryCheckBox"
             }
         ];
     }
@@ -288,9 +288,9 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
 
     addToModuleTypeValidationMapList(moduleCheckboxName: string, typeSelectionListName: string, errorMsgEntry: string): void {
         this.moduleTypeValidationMapList.push({
-            "moduleCheckboxName":    moduleCheckboxName,
+            "moduleCheckboxName": moduleCheckboxName,
             "typeSelectionListName": typeSelectionListName,
-            "errorMsgEntry":         errorMsgEntry
+            "errorMsgEntry": errorMsgEntry
         });
     }
 
@@ -385,80 +385,80 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
 
     selectAllFromType(type: string): void {
         switch (type) {
-            case "amType":
+            case "amType":;
                 this.uiDataSource.selectedAmTypes = this.uiDataSource.amTypeList.slice();
                 break;
-            case "apqType":
+            case "apqType":;
                 this.uiDataSource.selectedApqTypes = this.uiDataSource.apqTypeList.slice();
                 break;
-            case "caType":
+            case "caType":;
                 this.uiDataSource.selectedCaTypes = this.uiDataSource.caTypeList.slice();
                 break;
-            case "chType":
+            case "chType":;
                 this.uiDataSource.selectedChTypes = this.uiDataSource.chTypeList.slice();
                 break;
-            case "dmType":
+            case "dmType":;
                 this.uiDataSource.selectedDmTypes = this.uiDataSource.dmTypeList.slice();
                 break;
-            case "gtType":
+            case "gtType":;
                 this.uiDataSource.selectedGtTypes = this.uiDataSource.gtTypeList.slice();
                 break;
-            case "ipType":
+            case "ipType":;
                 this.uiDataSource.selectedIpTypes = this.uiDataSource.ipTypeList.slice();
                 break;
-            case "ncType":
+            case "ncType":;
                 this.uiDataSource.selectedNcTypes = this.uiDataSource.ncTypeList.slice();
                 break;
-            case "fmeType":
+            case "fmeType":;
                 this.uiDataSource.selectedFmeTypes = this.uiDataSource.fmeTypeList.slice();
                 break;
-            case "rskType":
+            case "rskType":;
                 this.uiDataSource.selectedRskTypes = this.uiDataSource.rskTypeList.slice();
                 break;
-            case "srCategory":
+            case "srCategory":;
                 this.uiDataSource.selectedSrCategories = this.uiDataSource.srCategoryList.slice();
                 break;
-            default:
+            default:;
                 break;
         }
     }
 
     deselectAllFromType(type: string): void {
         switch (type) {
-            case "amType":
+            case "amType":;
                 this.uiDataSource.selectedAmTypes = [];
                 break;
-            case "apqType":
+            case "apqType":;
                 this.uiDataSource.selectedApqTypes = [];
                 break;
-            case "caType":
+            case "caType":;
                 this.uiDataSource.selectedCaTypes = [];
                 break;
-            case "chType":
+            case "chType":;
                 this.uiDataSource.selectedChTypes = [];
                 break;
-            case "dmType":
+            case "dmType":;
                 this.uiDataSource.selectedDmTypes = [];
                 break;
-            case "gtType":
+            case "gtType":;
                 this.uiDataSource.selectedGtTypes = [];
                 break;
-            case "ipType":
+            case "ipType":;
                 this.uiDataSource.selectedIpTypes = [];
                 break;
-            case "ncType":
+            case "ncType":;
                 this.uiDataSource.selectedNcTypes = [];
                 break;
-            case "fmeType":
+            case "fmeType":;
                 this.uiDataSource.selectedFmeTypes = [];
                 break;
-            case "rskType":
+            case "rskType":;
                 this.uiDataSource.selectedRskTypes = [];
                 break;
-            case "srCategory":
+            case "srCategory":;
                 this.uiDataSource.selectedSrCategories = [];
                 break;
-            default:
+            default:;
                 break;
         }
     }
@@ -512,28 +512,28 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
         // TODO: Fix hlog usage - $log.info("Export BU Settings");
         let fields: ExportBuSettingsRequestDTO = {
             ...this.currentBuSettings,
-            "exportAmType":     this.uiDataSource.amTypeCheckBox,
-            "exportApqType":    this.uiDataSource.apqTypeCheckBox,
-            "exportCaType":     this.uiDataSource.caTypeCheckBox,
-            "exportChType":     this.uiDataSource.chTypeCheckBox,
-            "exportDmType":     this.uiDataSource.dmTypeCheckBox,
-            "exportGtType":     this.uiDataSource.gtTypeCheckBox,
-            "exportIpType":     this.uiDataSource.ipTypeCheckBox,
-            "exportNcType":     this.uiDataSource.ncTypeCheckBox,
-            "exportRskType":    this.uiDataSource.rskTypeCheckBox,
+            "exportAmType": this.uiDataSource.amTypeCheckBox,
+            "exportApqType": this.uiDataSource.apqTypeCheckBox,
+            "exportCaType": this.uiDataSource.caTypeCheckBox,
+            "exportChType": this.uiDataSource.chTypeCheckBox,
+            "exportDmType": this.uiDataSource.dmTypeCheckBox,
+            "exportGtType": this.uiDataSource.gtTypeCheckBox,
+            "exportIpType": this.uiDataSource.ipTypeCheckBox,
+            "exportNcType": this.uiDataSource.ncTypeCheckBox,
+            "exportRskType": this.uiDataSource.rskTypeCheckBox,
             "exportSrCategory": this.uiDataSource.srCategoryCheckBox,
-            "amTypeList":       this.uiDataSource.selectedAmTypes,
-            "apqTypeList":      this.uiDataSource.selectedApqTypes,
-            "caTypeList":       this.uiDataSource.selectedCaTypes,
-            "chTypeList":       this.uiDataSource.selectedChTypes,
-            "dmTypeList":       this.uiDataSource.selectedDmTypes,
-            "gtTypeList":       this.uiDataSource.selectedGtTypes,
-            "ipTypeList":       this.uiDataSource.selectedIpTypes,
-            "ncTypeList":       this.uiDataSource.selectedNcTypes,
-            "fmeTypeList":      this.uiDataSource.selectedFmeTypes,
-            "rskTypeList":      this.uiDataSource.selectedRskTypes,
-            "srCategoryList":   this.uiDataSource.selectedSrCategories,
-            "businessUnit":     this.userData.businessUnit
+            "amTypeList": this.uiDataSource.selectedAmTypes,
+            "apqTypeList": this.uiDataSource.selectedApqTypes,
+            "caTypeList": this.uiDataSource.selectedCaTypes,
+            "chTypeList": this.uiDataSource.selectedChTypes,
+            "dmTypeList": this.uiDataSource.selectedDmTypes,
+            "gtTypeList": this.uiDataSource.selectedGtTypes,
+            "ipTypeList": this.uiDataSource.selectedIpTypes,
+            "ncTypeList": this.uiDataSource.selectedNcTypes,
+            "fmeTypeList": this.uiDataSource.selectedFmeTypes,
+            "rskTypeList": this.uiDataSource.selectedRskTypes,
+            "srCategoryList": this.uiDataSource.selectedSrCategories,
+            "businessUnit": this.userData.businessUnit
         };
         let refactorBuSettings: RefactorBuSettingsRequestDTO = {
             "exportReqDTO": fields,
@@ -581,15 +581,14 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
         Array.prototype.forEach.call( this.fileRef, fileObj => {
             self.documentNames.push(fileObj.name);
             self.attachedDocuments.push({
-                "file":             fileObj,
-                "filename":         fileObj.name,
+                "file": fileObj,
+                "filename": fileObj.name,
                 "documentStoredAs": "P",
-                "businessUnit":     this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit
             });
         });
 
-        this.messageDialogBoxService.show(this.getVariMessage("IF_THE_DESTINATION_BUSINESS_UNIT_HAS_THE_SAME_RECORD_WOULD_YOU_LIKE_TO_OVERWRITE_IT"), MESSAGE_DIALOG_BOX.YESNO)
-            .then(res => {
+        this.messageDialogBoxService.show(this.getVariMessage("IF_THE_DESTINATION_BUSINESS_UNIT_HAS_THE_SAME_RECORD_WOULD_YOU_LIKE_TO_OVERWRITE_IT"), MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 // hitting escape will cancel
                 if (res == MESSAGE_DIALOG_BOX.YES || res == MESSAGE_DIALOG_BOX.NO) {
                     this.importExportBuSettingsService.importBuSettings(this.attachedDocuments[0].file,

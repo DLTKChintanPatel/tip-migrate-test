@@ -24,11 +24,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class IntervalType extends BaseComponentController implements OnInit, OnDestroy{
-    intervalTypeService: IntervalTypeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: IntervalTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    intervalTypeService: IntervalTypeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: IntervalTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -58,8 +58,7 @@ export class IntervalType extends BaseComponentController implements OnInit, OnD
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].INTERVAL_TYPE);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -72,13 +71,13 @@ export class IntervalType extends BaseComponentController implements OnInit, OnD
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":                    false,
-            "businessUnit":             this.userData.businessUnit,
-            "intervalType":             this.domain.currentSelectedRecord.intervalType,
-            "intervalDesc":             this.domain.currentSelectedRecord.intervalDesc,
-            "rstatus":                   isReactivating ? "A" : "I",
+            "isNew": false,
+            "businessUnit": this.userData.businessUnit,
+            "intervalType": this.domain.currentSelectedRecord.intervalType,
+            "intervalDesc": this.domain.currentSelectedRecord.intervalDesc,
+            "rstatus": isReactivating ? "A" : "I",
             "alwInterQtyCheckInUpdate": this.domain.currentSelectedRecord.alwInterQtyCheckInUpdate,
-            "alwInterQtyPmUpdate":      this.domain.currentSelectedRecord.alwInterQtyPmUpdate
+            "alwInterQtyPmUpdate": this.domain.currentSelectedRecord.alwInterQtyPmUpdate
         };
 
         this.intervalTypeService.deleteIntervalType(params).subscribe(data => {

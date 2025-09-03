@@ -14,14 +14,14 @@ import * as lodash from 'lodash';
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class TmSetupValidation extends TmSetupCommonController implements OnInit, OnDestroy {
-    tmSetupValidationService: TmSetupValidationService;
-    domain: TmSetupDomain;
-    validationTypes: string[];
-    testInfoTypes: string[];
-    vari: any;
+    tmSetupValidationService: TmSetupValidationService,
+    domain: TmSetupDomain,
+    validationTypes: string[],
+    testInfoTypes: string[],
+    vari: any,
     warningMessage: any;
     constructor(tmSetupValidationService: TmSetupValidationService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
     super('tmSetupValidation', tmSetupDomain, tipSharedService);
@@ -54,8 +54,8 @@ export class TmSetupValidation extends TmSetupCommonController implements OnInit
     cleanup(eventType, transitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.currentSelectedRecord && this.domain.dataChanged && (!transitionInfo.goingToState.includes("tmsetup") || transitionInfo.goingToState.includes("tmsetuplist"))) {
                     this.warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
@@ -63,12 +63,12 @@ export class TmSetupValidation extends TmSetupCommonController implements OnInit
                     return false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 return false;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

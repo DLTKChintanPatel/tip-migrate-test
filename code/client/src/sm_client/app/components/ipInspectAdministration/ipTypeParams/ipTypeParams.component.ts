@@ -27,12 +27,12 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         RouterModule,
         FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
   })
 export class IpTypeParams extends IpTypeParamsCommonController implements OnInit, OnDestroy {
-    domain: IpTypeParamsDomain;
-    navigationService: NavigationService;
-    angularDataService: AngularDataService;
+    domain: IpTypeParamsDomain,
+    navigationService: NavigationService,
+    angularDataService: AngularDataService,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(public ipTypeParamsService: IpTypeParamsService, ipTypeParamsDomain: IpTypeParamsDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -57,27 +57,27 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         }
 
         this.domain.messageTypeArray = [ {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0].NMP_NO_MESSAGE
         }, {
-            "id":   'M',
+            "id": 'M',
             "name": this.vari[0].NMP_MESSAGE
         }, {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
 
         this.domain.validateOptions = [ {
-            "id":   'O',
+            "id": 'O',
             "name": this.vari[0].O_TO_TURN_VALIDATIONS_OFF
         }, {
-            "id":   'L',
+            "id": 'L',
             "name": this.vari[0].L_TO_TURN_LOOKUPS_ON
         }, {
-            "id":   'V',
+            "id": 'V',
             "name": this.vari[0].V_TO_TURN_VALIDATIONS_ON
         }, {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES
         } ];
 
@@ -110,7 +110,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
 
     createLocalizationService() {
         let options: LocalizationServiceType = {
-            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "labelEditEnabled": this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message) => this.showWarningMessage(message),
             "selectingNewLanguage": () => {
                 return this.isSelectingNewLanguageAllowed();
@@ -236,8 +236,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
 
     saveRecord() {
         if (this.domain.selectedListRow.typeCode == null || this.domain.selectedListRow.typeCode.trim() == "") {
-            this.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_IP_TYPE'), this.enums.MESSAGE_DIALOG_BOX.OK)
-                .then(() => {
+            this.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_IP_TYPE'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     // $("#typeCodeFld").focus();
                     this.doFocus("typeCodeFld");
                 });
@@ -257,26 +256,24 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                 this.domain.selectedListRow.ipTypeExt.forceReversalComment = 'F';
             }
             let params: IpTypeSaveDeleteRequestDTO = {
-                "ipTypeRecord":   this.domain.selectedListRow,
-                "businessUnit":   this.domain.selectedListRow.businessUnit,
-                "isCreating":     ( this.domain.selectedListRow.ipTypePk != 0 && this.domain.selectedListRow.ipTypePk > 0 ) ? false : true,
-                "isUpdating":     !isDeleting && this.domain.selectedListRow.ipTypePk > 0 ? true : false,
-                "isDeleting":     isDeleting ? isDeleting : false,
+                "ipTypeRecord": this.domain.selectedListRow,
+                "businessUnit": this.domain.selectedListRow.businessUnit,
+                "isCreating":     ( this.domain.selectedListRow.ipTypePk != 0 && this.domain.selectedListRow.ipTypePk > 0 ) ? false !: true;
+                "isUpdating": !isDeleting && this.domain.selectedListRow.ipTypePk > 0 ? true : false,
+                "isDeleting": isDeleting ? isDeleting : false,
                 "isReactivating": this.domain.isReactivating ? true : false,
-                "useHistory":     this.domain.useHistory
+                "useHistory": this.domain.useHistory
             };
             this.ipTypeParamsService.saveIpdateDeleteIpType( params ).subscribe( data =>{
                 // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
                 this.domain.savingRecord = false;
                 if ( data.message) {
                     if (data.message != "INACTIVE_IP_TYPE_EXISTS") {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
-                            .then(() => {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                                 $("#typeCodeFld").focus();
                             });
                     } else {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                            .then((response) => {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     this.domain.useHistory = true;
                                 } else {
@@ -291,7 +288,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
                         this.domain.currentGridResults[this.domain.currentIpTypeParamsRecordIndex] = data.ipTypeRecord;
 
                         let rowIndex = -1;
-                        for (let i = 0; i < this.domain.ipTypeParamsGridData.length; ++i) {
+                        for (let i = 0, i < this.domain.ipTypeParamsGridData.length; ++i) {
                             if (this.domain.ipTypeParamsGridData[i].typeCode == data.ipTypeRecord.typeCode) {
                                 rowIndex = i;
                                 break;
@@ -467,7 +464,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
     getHistoryList() {
         let params: IpTypeBaseRequestDTO = {
             "businessUnit": this.domain.selectedListRow.businessUnit,
-            "typeCode":     this.domain.selectedListRow.typeCode
+            "typeCode": this.domain.selectedListRow.typeCode
         };
         this.ipTypeParamsService.getIpTypeHistoryList(params).subscribe(data =>{
             if (data.message) {
@@ -533,7 +530,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBars.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.selectedListRow.typeCode, null, null, "Type Comments", null);
         });

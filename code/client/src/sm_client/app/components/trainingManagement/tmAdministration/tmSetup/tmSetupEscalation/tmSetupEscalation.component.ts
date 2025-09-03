@@ -17,11 +17,11 @@ import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto
         CommonModule,
         FormsModule,
         PersonnelIdFindFormComponent
-    ],    
+    ]    
 })
 export class TmSetupEscalation extends TmSetupCommonController implements OnInit, OnDestroy {
-    tmSetupEscalationService: TmSetupEscalationService;
-    domain: TmSetupDomain
+    tmSetupEscalationService: TmSetupEscalationService,
+    domain: TmSetupDomain,
     findFormLoaded: any;
     personnelIdFindFormComponent = new LazyLoadedChildHelper<PersonnelIdFindFormComponent>();
 
@@ -51,8 +51,7 @@ export class TmSetupEscalation extends TmSetupCommonController implements OnInit
 
     openPersonnelIdFindFormModal() {
         this.personnelIdFindFormComponent
-            .loadComponent()
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showFindForm();
             });
     }
@@ -67,8 +66,8 @@ export class TmSetupEscalation extends TmSetupCommonController implements OnInit
     cleanup(eventType, transitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.dataChanged && this.domain.currentSelectedRecord && (!transitionInfo.goingToState.includes("tmsetup") || transitionInfo.goingToState.includes("tmsetuplist"))) {
                     this.warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
@@ -76,12 +75,12 @@ export class TmSetupEscalation extends TmSetupCommonController implements OnInit
                     return false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 return false;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

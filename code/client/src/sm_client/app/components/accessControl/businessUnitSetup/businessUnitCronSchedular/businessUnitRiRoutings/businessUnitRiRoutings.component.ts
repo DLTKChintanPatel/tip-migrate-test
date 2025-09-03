@@ -16,7 +16,7 @@ import { BusinessUnitRiRoutingsCommonController } from "./businessUnitRiRoutings
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class BusinessUnitRiRoutingsComponent extends BusinessUnitRiRoutingsCommonController implements OnInit, OnDestroy {
 

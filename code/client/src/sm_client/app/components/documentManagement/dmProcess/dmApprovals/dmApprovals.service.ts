@@ -46,32 +46,32 @@ export class DmApprovalsService {
             {
                 "alignment": 'center',
                 "dataField": 'docRev',
-                "dataType":  'string',
-                "caption":   lang["REVISION"]
+                "dataType": 'string',
+                "caption": lang["REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'presp',
-                "dataType":  'string',
-                "caption":   lang["RESP_FOR_APPROVAL"]
+                "dataType": 'string',
+                "caption": lang["RESP_FOR_APPROVAL"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'datetimeAppr',
-                "dataType":  'datetime',
-                "caption":   lang["TRANSACTION_COMPLETED"]
+                "dataType": 'datetime',
+                "caption": lang["TRANSACTION_COMPLETED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'approvedBy',
-                "dataType":  'string',
-                "caption":   lang["TRANSACTED_BY"],
+                "dataType": 'string',
+                "caption": lang["TRANSACTED_BY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'approvalStatus',
-                "dataType":  'string',
-                "caption":   lang["APPROVAL_STATUS"],
+                "dataType": 'string',
+                "caption": lang["APPROVAL_STATUS"]
             }];
         return columns;
     }

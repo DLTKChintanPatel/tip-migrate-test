@@ -19,7 +19,7 @@ import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
         RouterModule,
         FormsModule,
         LanguageOptionsComponent
-    ],    
+    ]    
   })
 export class NcTypeSetupUiConfig extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     languageOptionClassName: string;

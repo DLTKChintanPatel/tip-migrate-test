@@ -8,25 +8,25 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type AcSecurityGroupEventTypes = 'UPDATE_LANG' | 'RECORD_CHANGED' | 'SAVE_DATA' | 'CREATE_DATA' | 'UI_CONFIG_LANGUAGE_CHANGED';
 const AP = new WeakMap();
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class AcSecurityGroupDomain extends EventQueueService<AcSecurityGroupEventTypes, any> implements DomainInterface {
-    active: boolean;
-    userData: any;
-    queryData: any;
-    securityGroupList: any[];
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    originalGridData: any[];
-    localizationService: LocalizationService;
-    saveDataWarningModalActive: boolean;
-    currentSelectedRecord: any;
-    viewOnly: boolean;
-    orignalSelectedData: any;
-    currentRecordIndex: number;
-    firstLoad: any;
-    screenIsViewOnly: boolean;
+    active: boolean,
+    userData: any,
+    queryData: any,
+    securityGroupList: any[],
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    originalGridData: any[],
+    localizationService: LocalizationService,
+    saveDataWarningModalActive: boolean,
+    currentSelectedRecord: any,
+    viewOnly: boolean,
+    orignalSelectedData: any,
+    currentRecordIndex: number,
+    firstLoad: any,
+    screenIsViewOnly: boolean,
     startMs: number;
 
     constructor() {
@@ -82,7 +82,7 @@ export class AcSecurityGroupDomain extends EventQueueService<AcSecurityGroupEven
     }
 
     onBusinessUnitUpdated(userData: any) {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any) {

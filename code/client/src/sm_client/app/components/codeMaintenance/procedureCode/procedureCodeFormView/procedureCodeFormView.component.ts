@@ -26,14 +26,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class ProcedureCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    procedureCodeFormViewService: ProcedureCodeFormViewService;
-    angularDataService: AngularDataService;
-    domain: ProcedureCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newProcedureCodeRecord: any;
-    record: any;
-    vari: any[];
+    procedureCodeFormViewService: ProcedureCodeFormViewService,
+    angularDataService: AngularDataService,
+    domain: ProcedureCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newProcedureCodeRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -77,13 +77,13 @@ export class ProcedureCodeFormView extends BaseComponentController implements On
         }
 
         let params = {
-            "isNew":                this.domain.newRecord,
-            "businessUnit":         this.userData.businessUnit,
-            "commRefNum":           this.record.commRefNum,
-            "commDesc":             this.record.commDesc,
-            "status":               "A",
-            "appliesToCalibration": this.record.appliesToCalibration == 'T' ? 'T' : 'F',
-            "appliesToPm":          this.record.appliesToPm == 'T' ? 'T' : 'F',
+            "isNew": this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit,
+            "commRefNum": this.record.commRefNum,
+            "commDesc": this.record.commDesc,
+            "status": "A",
+            "appliesToCalibration": this.record.appliesToCalibration == 'T' ? 'T' !: 'F';
+            "appliesToPm":          this.record.appliesToPm == 'T' ? 'T' !: 'F';
 
         };
 
@@ -115,8 +115,8 @@ export class ProcedureCodeFormView extends BaseComponentController implements On
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -124,8 +124,8 @@ export class ProcedureCodeFormView extends BaseComponentController implements On
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

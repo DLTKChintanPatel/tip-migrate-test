@@ -3,7 +3,7 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class NonConformanceModuleService{
@@ -14,7 +14,7 @@ export class NonConformanceModuleService{
     }
 
     getModuleSetupDataForNC(params) {
-        return this.angularDataService.getModuleSetupDataForNC(params)
+        return this.angularDataService.getModuleSetupDataForNC(params);
             .pipe(map(response => response.body));
     }
 

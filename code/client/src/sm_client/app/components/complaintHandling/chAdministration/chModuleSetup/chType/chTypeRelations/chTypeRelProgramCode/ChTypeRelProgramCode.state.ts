@@ -8,11 +8,11 @@ import { ChTypeRelProgramCodeComponent } from './ChTypeRelProgramCode.component'
 
   name: "app.chtype.chtyperelations.chtyperelprogramcode",
   url: "/chtyperelprogramcode",
-  component: ChTypeRelProgramCodeComponent,
+  component: ChTypeRelProgramCodeComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ChTypeRelProgramCodeComponent } from './ChTypeRelProgramCode.component'
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chtyperelprogramcode'])
+// this.router.navigate(['/chtyperelprogramcode']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chTypeRelProgramCode')])
+// this.router.navigate([this.navigationService.getRouteForState('chTypeRelProgramCode')]);

@@ -11,10 +11,10 @@ import { PartNumberFindFormEvent } from 'src/sm_client/app/components/common/fin
 import { OperationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component';
 
 export class IpMasterRelationCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    ipMasterRelationService: any;
-    domain: IpMasterRelationDomain;
-    partNumberMRUValues: any;
+    messageDialogBoxService: MessageDialogBoxService,
+    ipMasterRelationService: any,
+    domain: IpMasterRelationDomain,
+    partNumberMRUValues: any,
     partNumberDisabled: any;
 
     constructor(name: string,ipMasterRelationService: any,  ipMasterRelationDomain: IpMasterRelationDomain, tipSharedService: TipSharedService) {
@@ -37,8 +37,7 @@ export class IpMasterRelationCommonController extends BaseComponentController {
 
     getPwAdmin() {
         if (this.objectIsEmpty(this.domain.ipPwAdmin)) {
-            return this.ipMasterRelationService.getIPPwAdmin()
-                .subscribe(data => {
+            return this.ipMasterRelationService.getIPPwAdmin().subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -65,10 +64,10 @@ export class IpMasterRelationCommonController extends BaseComponentController {
         // TODO: Fix hlog usage - $log.info( "saveDataToDb" );
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.ipMasterPk >= 0) {
             let params : IpSampLevelSaveUpdateRequestDTO = {
-                "ipMaster":       this.domain.currentSelectedRecord,
-                "businessUnit":   this.userData.businessUnit,
-                "isDeleting":     isDeleting ? true : false,
-                "isReactivating": isReactivating ? true : false,
+                "ipMaster": this.domain.currentSelectedRecord,
+                "businessUnit": this.userData.businessUnit,
+                "isDeleting": isDeleting ? true : false,
+                "isReactivating": isReactivating ? true : false
             };
 
             this.ipMasterRelationService.deleteOrReactiveIpMasterRecord( params ).subscribe( data => {

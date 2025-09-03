@@ -29,22 +29,22 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
         GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent,
         GridComponent
-    ],
+    ]
     
   })
 export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit, OnDestroy{
-    tmSkillLevelService: TmSkillLevelService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    skillLevelHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    tmSkillLevelService: TmSkillLevelService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    skillLevelHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
     skillLevelHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
 
-    domain: TmSkillLevelDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    domain: TmSkillLevelDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     @ViewChild('skillLevelAuditTrailGrid') skillLevelHistoryDataGrid: GridComponent;
-    skillLevelHistoryListGridConfig: TipGridConfig<GInspSkillLevelAudit>;
+    skillLevelHistoryListGridConfig: TipGridConfig<GInspSkillLevelAudit>,
     skillLevelHistoryGridListHelper: GridHelper;
 
     constructor(tmSkillLevelService: TmSkillLevelService,
@@ -89,8 +89,7 @@ export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].TM_SKILL_LEVEL);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.saveDataToDb(false, true);
                 }
@@ -117,7 +116,7 @@ export class TmSkillLevel extends TmSkillLevelCommonController implements OnInit
     getSkillLevelHistoryListAndOpenAuditTrailModal(): void {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.ginspSkillLevelPk > 0 ) {
             let params: FindFormSkillLevelRequestDTO = {
-                "skillLevel":   this.domain.currentSelectedRecord.skillLevel,
+                "skillLevel": this.domain.currentSelectedRecord.skillLevel,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.tmSkillLevelService.getSkillLevelHistoryList(params).subscribe(data =>{

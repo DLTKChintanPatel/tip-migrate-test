@@ -27,7 +27,7 @@ import {OperationToCommonQueryModule} from './operationToCommonQuery/operationTo
         OperationToCommonListModule,
         OperationToCommonQueryModule,
         OperationToCommonRelation
-    ],
+    ]
 })
 class OperationToCommonRelationModule { }
 

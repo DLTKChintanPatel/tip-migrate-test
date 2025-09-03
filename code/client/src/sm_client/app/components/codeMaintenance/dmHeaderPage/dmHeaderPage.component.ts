@@ -25,10 +25,10 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
 })
 
 export class DmHeaderPage extends BaseComponentController implements OnInit, OnDestroy {
-    dmHeaderPageService: DmHeaderPageService;
-    angularDataService: AngularDataService;
-    domain: DmHeaderPageDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    dmHeaderPageService: DmHeaderPageService,
+    angularDataService: AngularDataService,
+    domain: DmHeaderPageDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     vari: any[];
     
     constructor(dmHeaderPageService: DmHeaderPageService, angularDataService: AngularDataService, dmHeaderPageDomain: DmHeaderPageDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -121,46 +121,45 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
         this.dataModified();
         this.domain.currentSelectedRecord = this.getNewDmHeaderPage();
         this.setIsReadOnlyValue();
-        this.router.navigate([this.navigationService.getRouteForState('app.dmheaderpage.dmheaderpagegeneral')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.dmheaderpage.dmheaderpagegeneral')]);
     }
 
     getNewDmHeaderPage() {
         return {
-            "rptHeader":           null,
-            "dmProcessReportPk":   null,
-            "rptOrder":            null,
-            "dfltLinesHeader":     0,
-            "dfltLinesBody":       0,
-            "dfltLinesFooter":     0,
-            "showReportTitle":     'F',
-            "reportTitle":         null,
-            "showAuthor":          'F',
-            "showOwner":           'F',
-            "showTitle":           'F',
-            "showProject":         'F',
-            "showType":            'F',
-            "showCategory":        'F',
-            "showDepartment":      'F',
-            "showRevision":        'F',
-            "showDateReleased":    'F',
-            "addPageHeader":       'F',
-            "addPageFooter":       'F',
-            "showApprovals":       'F',
-            "businessUnit":        this.userData.businessUnit,
-            "reportApprovalType":  'T',
-            "pageHeaderMtsn":      0,
-            "pageFooterMtsn":      0,
+            "rptHeader": null,
+            "dmProcessReportPk": null,
+            "rptOrder": null,
+            "dfltLinesHeader": 0,
+            "dfltLinesBody": 0,
+            "dfltLinesFooter": 0,
+            "showReportTitle": 'F',
+            "reportTitle": null,
+            "showAuthor": 'F',
+            "showOwner": 'F',
+            "showTitle": 'F',
+            "showProject": 'F',
+            "showType": 'F',
+            "showCategory": 'F',
+            "showDepartment": 'F',
+            "showRevision": 'F',
+            "showDateReleased": 'F',
+            "addPageHeader": 'F',
+            "addPageFooter": 'F',
+            "showApprovals": 'F',
+            "businessUnit": this.userData.businessUnit,
+            "reportApprovalType": 'T',
+            "pageHeaderMtsn": 0,
+            "pageFooterMtsn": 0,
             "showChkoutinDetails": 'F',
-            "showDmRevision":      'F',
-            "pageHeaderText":      null,
-            "pageFooterText":      null
+            "showDmRevision": 'F',
+            "pageHeaderText": null,
+            "pageFooterText": null
         };
     }
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
@@ -170,8 +169,8 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
     deleteSelectedRecord() {
         let params: DmProcessReport = {
             "dmProcessReportPk": this.domain.currentSelectedRecord.dmProcessReportPk,
-            "rptHeader":         this.domain.currentSelectedRecord.rptHeader,
-            "businessUnit":      this.domain.currentSelectedRecord.businessUnit
+            "rptHeader": this.domain.currentSelectedRecord.rptHeader,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
         this.dmHeaderPageService.deleteDmHeaderPage(params).subscribe(data => {
             if (data && data.message && data.message !== 'RECORD_DELETED') {
@@ -258,8 +257,8 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         console.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 console.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.goingToState);
                 if (shouldPreventStateChange) {
@@ -268,8 +267,8 @@ export class DmHeaderPage extends BaseComponentController implements OnInit, OnD
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

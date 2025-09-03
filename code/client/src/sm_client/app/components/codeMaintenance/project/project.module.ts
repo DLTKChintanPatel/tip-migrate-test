@@ -22,7 +22,7 @@ import { Project }  from './project.component';
         ProjectQueryModule, ProjectListModule,
         ProjectFormViewModule,
         Project
-    ],
+    ]
 })
 class ProjectModule { }
 

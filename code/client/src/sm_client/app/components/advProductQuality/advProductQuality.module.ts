@@ -50,6 +50,6 @@ import { ApqReportsModule } from './apqReports/apqReports.module';
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         AdvProductQualityComponent
-    ],
+    ]
 })
 export class AdvProductQualityModule { }

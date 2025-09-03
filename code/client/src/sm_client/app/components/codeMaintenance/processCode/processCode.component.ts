@@ -24,11 +24,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class ProcessCode extends ProcessCodeCommonController implements OnInit, OnDestroy {
-    processCodeService: ProcessCodeService;
-    angularDataService: AngularDataService;
-    domain: ProcessCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    processCodeService: ProcessCodeService,
+    angularDataService: AngularDataService,
+    domain: ProcessCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     constructor(processCodeService: ProcessCodeService, angularDataService: AngularDataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -81,23 +81,21 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) this.deleteSegment();
             });
     }
 
     deleteSegment() {
         let params = {
-            isNew:          false,
-            processRecord:  this.domain.currentSelectedRecord,
-            businessUnit:   this.userData.businessUnit,
+            isNew: false,
+            processRecord: this.domain.currentSelectedRecord,
+            businessUnit: this.userData.businessUnit,
             isReactivating: false
         };
         params.processRecord.rstatus = "I";
 
-        this.processCodeService.saveUpdateProcessCode( params )
-            .subscribe( data => {
+        this.processCodeService.saveUpdateProcessCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateProcessCode: ', data );
                 if (data?.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
@@ -113,20 +111,18 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
     reactivateSegment() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].PROCESS_CODE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
-                        isNew:          false,
-                        processRecord:  this.domain.currentSelectedRecord,
-                        businessUnit:   this.userData.businessUnit,
+                        isNew: false,
+                        processRecord: this.domain.currentSelectedRecord,
+                        businessUnit: this.userData.businessUnit,
                         isReactivating: true
                     };
                     params.processRecord.RStatus = "A";
                     params.processRecord.rstatus = "A";
 
-                    this.processCodeService.saveUpdateProcessCode( params )
-                        .subscribe( data => {
+                    this.processCodeService.saveUpdateProcessCode( params ).subscribe( data => {
                             // TODO: Fix hlog usage - $log.info( 'saveUpdateProcessCode: ', data );
                             if (data?.message ) {
                                 this.domain.currentSelectedRecord.RStatus = "I";

@@ -13,7 +13,7 @@ import { TrainingManagementModuleComponent  } from './trainingManagementModule.c
     ],
     exports: [
         TrainingManagementModuleComponent
-    ],
+    ]
 })
 class TrainingManagementModuleModule { }
 export {TrainingManagementModuleModule }

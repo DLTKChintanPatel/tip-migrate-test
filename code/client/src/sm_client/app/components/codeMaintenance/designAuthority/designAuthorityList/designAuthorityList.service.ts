@@ -4,7 +4,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class DesignAuthorityListService {
     angularDataService: AngularDataService;
@@ -16,36 +16,36 @@ export class DesignAuthorityListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'designAuthorityListGrid1',
+				"id": 'designAuthorityListGrid1',
                 "alignment": 'center',
                 "dataField": 'designAuthority',
-                "caption":   lang["DESIGN_AUTHORITY"]
+                "caption": lang["DESIGN_AUTHORITY"]
             },
             {
-				"id":	'designAuthorityListGrid2',
+				"id": 'designAuthorityListGrid2',
                 "alignment": 'center',
                 "dataField": 'description',
-                "caption":   lang["DESCRIPTION"]
+                "caption": lang["DESCRIPTION"]
             },
             {
-				"id":	'designAuthorityListGrid3',
+				"id": 'designAuthorityListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
-				"id":	'designAuthorityListGrid4',
+				"id": 'designAuthorityListGrid4',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang["REVISED_BY"]
+                "caption": lang["REVISED_BY"]
             },
             {
-				"id":	'designAuthorityListGrid5',
+				"id": 'designAuthorityListGrid5',
                 "alignment": 'center',
-                "dataType":  'date',
+                "dataType": 'date',
                 "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
-                "caption":   lang["DATE_REVISED"]
+                "format": 'MM/dd/yyyy HH:mm:ss',
+                "caption": lang["DATE_REVISED"]
             }
         ];
         return columns;

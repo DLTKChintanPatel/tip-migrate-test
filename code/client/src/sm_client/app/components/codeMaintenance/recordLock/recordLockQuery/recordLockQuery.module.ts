@@ -27,7 +27,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
   }
 ]),
         RecordLockQuery
-    ],
+    ]
 })
 
 export class RecordLockQueryModule { }

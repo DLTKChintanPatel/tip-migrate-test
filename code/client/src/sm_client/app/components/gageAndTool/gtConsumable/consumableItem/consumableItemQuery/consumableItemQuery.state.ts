@@ -12,7 +12,7 @@ import {ConsumableItemQuery} from './consumableItemQuery.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {ConsumableItemQuery} from './consumableItemQuery.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/consumableitemquery'])
+// this.router.navigate(['/consumableitemquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('consumableItemQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('consumableItemQuery')]);

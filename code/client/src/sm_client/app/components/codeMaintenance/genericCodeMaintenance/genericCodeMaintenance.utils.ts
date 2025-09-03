@@ -23,19 +23,19 @@ export class GenericCodeMaintenanceUtils {
         formViewUrl = formViewUrl ? formViewUrl : "formview";
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": baseUrl + "query",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": baseUrl + "list",
+                "title": "LIST"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + formViewUrl,
-                "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
+                "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url": baseUrl + formViewUrl,
+                "title": formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]
     }
@@ -55,7 +55,7 @@ export class GenericCodeMaintenanceUtils {
             tabInfoList.push({
                 name: setting.name,
                 url: baseUrl + setting.url,
-                title: setting.title,
+                title: setting.title
             });
         }
         
@@ -71,7 +71,7 @@ export class GenericCodeMaintenanceUtils {
     * @param  navToTab  method which is used to navigate to a tab
     * @returns gridInfo which contains necessary info for a code maintenance grid
     */
-    static prepareDefaultCodeMaintenanceGrid<T, R>(gridInfo: CodeMaintenanceGridInfo<T>, angularDataService: AngularDataService, 
+    static prepareDefaultCodeMaintenanceGrid<T, R>(gridInfo: CodeMaintenanceGridInfo<T>, angularDataService: AngularDataService,
             domain: CodeMaintenanceDomainInterface<T, R>, changeSelectedRow: (record: T) => any, columns: TipGridColumn[], navToTab: Function) {
                 
         gridInfo.gridHelper = new GridHelper(angularDataService, gridInfo.gridContainer, gridInfo.gridGenericName, domain.getDataGrid().getGridInstance());
@@ -82,7 +82,7 @@ export class GenericCodeMaintenanceUtils {
             domain.getCurrentRecordIndex.bind(domain),
             domain.setCurrentGridResults.bind(domain),
             domain.setCurrentSelectedRecord.bind(domain),
-            domain.setCurrentRecordIndex.bind(domain)
+            domain.setCurrentRecordIndex.bind(domain);
         )
         gridInfo.gridConfig = this.getDefaultCodeMaintenanceGridConfig<T, R>(gridInfo, columns, changeSelectedRow, domain, navToTab);
         return gridInfo;
@@ -96,7 +96,7 @@ export class GenericCodeMaintenanceUtils {
     * @param  navToTab  method which is used to navigate to a tab
     * @returns  gridConfig  default grid configuration for a code maintenance grid
     */
-    static getDefaultCodeMaintenanceGridConfig<T, R>(gridInfo: CodeMaintenanceGridInfo<T>, columns: TipGridColumn[],  
+    static getDefaultCodeMaintenanceGridConfig<T, R>(gridInfo: CodeMaintenanceGridInfo<T>, columns: TipGridColumn[],
             changeSelectedRow: (record?: T) => any, domain: CodeMaintenanceDomainInterface<T, R>, navToTab: Function) {
         let gridConfig = GridComponent.getGridDefaultConfig(gridInfo.gridContainer);
         gridConfig.columns = columns;
@@ -110,10 +110,10 @@ export class GenericCodeMaintenanceUtils {
         };
         gridConfig.scrolling = {
             "mode": 'virtual',
-            "showScrollbar":   "always",
-            "useNative":       false,
+            "showScrollbar": "always",
+            "useNative": false,
             "scrollByContent": true,
-            "scrollByThumb":   true
+            "scrollByThumb": true
         };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
@@ -129,7 +129,7 @@ export class GenericCodeMaintenanceUtils {
                 changeRecordSelection: changeSelectedRow
             });
             e.component.endUpdate();
-            gridInfo.gridDataSource.storeState(e.component, domain.setGridSetting.bind(domain))
+            gridInfo.gridDataSource.storeState(e.component, domain.setGridSetting.bind(domain));
         };
 
         gridConfig.stateStoring = gridInfo.gridHelper.initGridStateStoring(domain.getGridSetting());
@@ -159,5 +159,5 @@ export class GenericCodeMaintenanceUtils {
 export type CustomTabInfoListSettings = {
     name: string, 
     url: string, 
-    title: string,
+    title: string
 }[];

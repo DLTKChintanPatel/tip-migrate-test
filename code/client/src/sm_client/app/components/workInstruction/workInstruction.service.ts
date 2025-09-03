@@ -23,282 +23,282 @@ export class workInstructionService {
             {
                 "alignment": 'center',
                 "dataField": 'snsn',
-                "caption":   lang.SEQUENCE_NUMBER
+                "caption": lang.SEQUENCE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'serialnum',
-                "caption":   lang.SERIAL_NUMBER
+                "caption": lang.SERIAL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'defectQty',
-                "caption":   lang.DEFECT_QUANTITY
+                "caption": lang.DEFECT_QUANTITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'defectnum',
-                "caption":   lang.DEFECT_CODE
+                "caption": lang.DEFECT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'retestInsp',
-                "caption":   lang.RETEST_INSPECTION
+                "caption": lang.RETEST_INSPECTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
+                "caption": lang.PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'partRev',
-                "caption":   lang.PART_REVISION
+                "caption": lang.PART_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "caption": lang.WORK_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'operator',
-                "caption":   lang.OPERATOR
+                "caption": lang.OPERATOR
             },
             {
                 "alignment": 'center',
                 "dataField": 'opdatetime',
-                "dataType":  'date',
-                "caption":   lang.DATE_OF_OPERATION
+                "dataType": 'date',
+                "caption": lang.DATE_OF_OPERATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncsn',
-                "caption":   lang.NC_SEQUENCE_NUMBER
+                "caption": lang.NC_SEQUENCE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncnumber',
-                "caption":   lang.NC_NUMBER
+                "caption": lang.NC_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY
+                "caption": lang.REVISED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
-                "caption":   lang.DATE_REVISED
+                "dataType": 'date',
+                "caption": lang.DATE_REVISED
             },
             {
                 "alignment": 'center',
                 "dataField": 'operation',
-                "caption":   lang.OPERATION_CODE
+                "caption": lang.OPERATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   lang.STEP_ORDER
+                "caption": lang.STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   lang.SUB_STEP_ORDER
+                "caption": lang.SUB_STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'queTimeHrs',
-                "caption":   lang.ELAPSED_TIME
+                "caption": lang.ELAPSED_TIME
             },
             {
                 "alignment": 'center',
                 "dataField": 'operresp',
-                "caption":   lang.OPERATOR_RESPONSIBLE
+                "caption": lang.OPERATOR_RESPONSIBLE
             },
             {
                 "alignment": 'center',
                 "dataField": 'nextOperation',
-                "caption":   lang.NEXT_OPERATION
+                "caption": lang.NEXT_OPERATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'nextOperationStepOrder',
-                "caption":   lang.NEXT_OPERATION_STEP_ORDER
+                "caption": lang.NEXT_OPERATION_STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'nextOperationStepOrderSub',
-                "caption":   lang.NEXT_OPERATION_SUB_STEP_ORDER
+                "caption": lang.NEXT_OPERATION_SUB_STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'prevWorkOrder',
-                "caption":   lang.PREVIOUS_WORK_ORDER
+                "caption": lang.PREVIOUS_WORK_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'designate',
-                "caption":   lang.REFERENCE_DESIGNATOR
+                "caption": lang.REFERENCE_DESIGNATOR
             },
             {
                 "alignment": 'center',
                 "dataField": 'component',
-                "caption":   lang.COMPONENT_PART_NUMBER
+                "caption": lang.COMPONENT_PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'compvend',
-                "caption":   lang.COMPONENT_SUPPLIER
+                "caption": lang.COMPONENT_SUPPLIER
             },
             {
                 "alignment": 'center',
                 "dataField": 'siteCode',
-                "caption":   lang.SITE_CODE
+                "caption": lang.SITE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'inspectPartRevision',
-                "caption":   lang.INSPECTION_PART_REVISION
+                "caption": lang.INSPECTION_PART_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'workCenter',
-                "caption":   lang.WORK_CENTER
+                "caption": lang.WORK_CENTER
             },
             {
                 "alignment": 'center',
                 "dataField": 'factoryCode',
-                "caption":   lang.FACTORY_CODE
+                "caption": lang.FACTORY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'locateCode',
-                "caption":   lang.LOCATION_CODE
+                "caption": lang.LOCATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang.REVISION
+                "caption": lang.REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'storedUid',
-                "caption":   lang.STORED_UID
+                "caption": lang.STORED_UID
             },
             {
                 "alignment": 'center',
                 "dataField": 'concatenatedUid',
-                "caption":   lang.CONCATENATED_UID
+                "caption": lang.CONCATENATED_UID
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',
-                "dataType":  'date',
-                "caption":   lang.DATE_CODE
+                "dataType": 'date',
+                "caption": lang.DATE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "caption":   lang.LOT_CODE
+                "caption": lang.LOT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'heatCode',
-                "caption":   lang.HEAT_CODE
+                "caption": lang.HEAT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'traceCode',
-                "caption":   lang.TRACE_CODE
+                "caption": lang.TRACE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCodeQuantity',
-                "caption":   lang.QUANTITY
+                "caption": lang.QUANTITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'itemType',
-                "caption":   lang.ITEM_TYPE
+                "caption": lang.ITEM_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'project',
-                "caption":   lang.WORK_ORDER_PROJECTS
+                "caption": lang.WORK_ORDER_PROJECTS
             },
             {
                 "alignment": 'center',
                 "dataField": 'templateRouteCodeUsed',
-                "caption":   lang.WORK_ORDER_ROUTING_TEMPLATE_USED
+                "caption": lang.WORK_ORDER_ROUTING_TEMPLATE_USED
             },
             {
                 "alignment": 'center',
                 "dataField": 'templateRouteRevUsed',
-                "caption":   lang.WORK_ORDER_ROUTING_TEMPLATE_REVISION
+                "caption": lang.WORK_ORDER_ROUTING_TEMPLATE_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'planner',
-                "caption":   lang.WORK_ORDER_PLANNER
+                "caption": lang.WORK_ORDER_PLANNER
             },
             {
                 "alignment": 'center',
                 "dataField": 'jobDate',
-                "dataType":  'date',
-                "caption":   lang.WORK_ORDER_DATE_RELEASED
+                "dataType": 'date',
+                "caption": lang.WORK_ORDER_DATE_RELEASED
             },
             {
                 "alignment": 'center',
                 "dataField": 'schCompleteDate',
-                "dataType":  'date',
-                "caption":   lang.WORK_ORDER_DATE_COMPLETION_SCHEDULED
+                "dataType": 'date',
+                "caption": lang.WORK_ORDER_DATE_COMPLETION_SCHEDULED
             },
             {
-                "alignment":          'center',
-                "dataField":          'workOrderStatus',
-                "caption":            lang.WORK_ORDER_STATUS,
+                "alignment": 'center',
+                "dataField": 'workOrderStatus',
+                "caption": lang.WORK_ORDER_STATUS,
                 //This function will be reformed to a util in migration time
                 "calculateCellValue": function (data) {
                     switch (data.workOrderStatus) {
-                        case "REL":
+                        case "REL":;
                             return lang.RELEASED;
-                        case "WIP":
+                        case "WIP":;
                             return lang.STARTED;
-                        case "CMP":
+                        case "CMP":;
                             return lang.COMPLETE;
-                        case "CLS":
+                        case "CLS":;
                             return lang.CANCELLED;
-                        default:
+                        default:;
                             return "";
                     }
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'priority',
-                "caption":   lang.WORK_ORDER_PRIORITY
+                "caption": lang.WORK_ORDER_PRIORITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'opcodeRevision',
-                "caption":   lang.OPERATION_CODE_REVISION
+                "caption": lang.OPERATION_CODE_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'opControlInspection',
-                "caption":   lang.INSPECTION
+                "caption": lang.INSPECTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'opControlManufacturing',
-                "caption":   lang.MANUFACTURING
+                "caption": lang.MANUFACTURING
             },
             {
                 "alignment": 'center',
                 "dataField": 'opControlOsp',
-                "caption":   lang.OSP
+                "caption": lang.OSP
             },
             // need more info
             // {

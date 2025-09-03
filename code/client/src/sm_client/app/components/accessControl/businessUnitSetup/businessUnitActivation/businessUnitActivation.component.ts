@@ -20,15 +20,15 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
     
-    screenIsViewOnly: boolean;
-    agencyCodeList: any;
-    currentBuType: string;
-    modalType: string;
-    thisContext: any; // storing this for reassignee find form
+    screenIsViewOnly: boolean,
+    agencyCodeList: any,
+    currentBuType: string,
+    modalType: string,
+    thisContext: any; // storing this for reassignee find form;
     approvalOnly : boolean;
 
     reassigneeFindForm  = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -107,22 +107,22 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
     loadInit(): void {
         // this.agencyCodeList = [ "D","LB","LD","LH","UN","0","1","2","3","4","5","6","7","8","9"];
         this.agencyCodeList = {
-            '':   "",
-            "D":  "D (Code Cage)",
+            ''!: "";
+            "D": "D (Code Cage)",
             "LB": "LB (ANSI TI.220)",
             "LD": "LD (DoDAAC)",
             "LH": "LH (EHIBCC)",
             "UN": "UN (DUNS)",
-            "0":  "0 (EAN.UCC)",
-            "1":  "1 (EAN.UCC)",
-            "2":  "2 (EAN.UCC)",
-            "3":  "3 (EAN.UCC)",
-            "4":  "4 (EAN.UCC)",
-            "5":  "5 (EAN.UCC)",
-            "6":  "6 (EAN.UCC)",
-            "7":  "7 (EAN.UCC)",
-            "8":  "8 (EAN.UCC)",
-            "9":  "9 (EAN.UCC)"
+            "0": "0 (EAN.UCC)",
+            "1": "1 (EAN.UCC)",
+            "2": "2 (EAN.UCC)",
+            "3": "3 (EAN.UCC)",
+            "4": "4 (EAN.UCC)",
+            "5": "5 (EAN.UCC)",
+            "6": "6 (EAN.UCC)",
+            "7": "7 (EAN.UCC)",
+            "8": "8 (EAN.UCC)",
+            "9": "9 (EAN.UCC)"
         };
 
         if (this.domain.currentBuRecord) {
@@ -147,8 +147,7 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
 
     showClockWarningMessage(): void {
         if (this.domain.currentBuRecord.allowClockMultipleOp == 'T') {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].ACTIVATE_MULTI_CLOCK_WARNING, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.vari[0].ACTIVATE_MULTI_CLOCK_WARNING, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                         this.domain.currentBuRecord.allowClockMultipleOp = 'F';
                     } else if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -214,8 +213,8 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -223,8 +222,8 @@ export class BusinessUnitActivationComponent extends BusinessUnitSetupCommonCont
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

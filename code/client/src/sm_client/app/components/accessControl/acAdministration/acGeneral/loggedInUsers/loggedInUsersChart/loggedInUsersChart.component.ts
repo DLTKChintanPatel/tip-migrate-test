@@ -21,21 +21,21 @@ import { DxChartModule } from 'devextreme-angular/ui/chart';
     CommonModule,
     DxRadioGroupModule,
     DxChartModule
-  ],
+  ]
     
 })
 
 export class LoggedInUsersChartComponent extends LoggedInUsersCommonController implements OnInit, OnDestroy {
 
-    loggedInUsersChartService: LoggedInUsersChartService;
-    domain: LoggedInUsersDomain;
-    vari: any[];
-    gridChoice: String;
-    userData: any;
-    radioItems:string[];
-    chartSeries: any[];
+    loggedInUsersChartService: LoggedInUsersChartService,
+    domain: LoggedInUsersDomain,
+    vari: any[],
+    gridChoice: String,
+    userData: any,
+    radioItems: string[],
+    chartSeries: any[],
     loginHistData: Map<String, LoggedInUserHistObjDTO[]>;
-    workflowChoice: String;
+    workflowChoice: String,
     workflowRadioItems: BasicDropdownElement[];
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -108,7 +108,7 @@ export class LoggedInUsersChartComponent extends LoggedInUsersCommonController i
         let params: LoggedInUsersRequestDTO = {
             "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
-            "showAllBu": this.domain.showAllBu,
+            "showAllBu": this.domain.showAllBu
         };
         this.loggedInUsersChartService.getLoggedInUsersHist(params).subscribe(data => {
             if (data.message) {

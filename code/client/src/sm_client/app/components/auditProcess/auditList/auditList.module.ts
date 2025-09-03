@@ -22,7 +22,7 @@ import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicCompone
         GridModule, QueryBuilderModule,
         TipPivotGridModule,
         AuditListComponent
-    ],
+    ]
 })
 class AuditListModule {};
 export { AuditListModule };

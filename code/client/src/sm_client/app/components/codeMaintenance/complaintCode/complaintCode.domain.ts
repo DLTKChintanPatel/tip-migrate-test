@@ -15,24 +15,24 @@ export type ComplaintCodeDomainEventTypes =
     'SAVE_DATA';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ComplaintCodeDomain extends EventQueueService<ComplaintCodeDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number;
-    gridDataResults: (GComplaintCode) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GComplaintCode;
-    originalGridData: (GComplaintCode) [];
-    newRecord: boolean;
-    saveDataDisable: boolean;
+    currentRecordIndex: number,
+    gridDataResults: (GComplaintCode) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GComplaintCode,
+    originalGridData: (GComplaintCode) [],
+    newRecord: boolean,
+    saveDataDisable: boolean,
     queryData: { usingChildren: boolean; complaintCode: string; complaintDesc: string};
     userData: { usingChildren: boolean; complaintCode: string; complaintDesc: string};
-    businessUnit: string;
-    firstLoad: boolean;
-    dataGrid: GridComponent;
-    active: boolean;
-    complaintCodeGridState: any;
+    businessUnit: string,
+    firstLoad: boolean,
+    dataGrid: GridComponent,
+    active: boolean,
+    complaintCodeGridState: any,
     viewOnly: boolean;
     constructor () {
         super();
@@ -69,12 +69,12 @@ export class ComplaintCodeDomain extends EventQueueService<ComplaintCodeDomainEv
         this.queryData = {
             "usingChildren": false,
             "complaintCode": "",
-            "complaintDesc": "",
+            "complaintDesc": ""
         };
         this.userData = {
             "usingChildren": false,
             "complaintCode": "",
-            "complaintDesc": "",
+            "complaintDesc": ""
         };
         this.recordEdited = false;
         this.newRecord = false;

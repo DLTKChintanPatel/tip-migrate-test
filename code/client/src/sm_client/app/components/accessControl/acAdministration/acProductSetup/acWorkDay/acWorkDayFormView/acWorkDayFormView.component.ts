@@ -25,20 +25,20 @@ import { FormsModule } from '@angular/forms';
         FormsModule,
         GenericCodeMaintenanceFormViewComponent,
         TipDateFieldModule
-    ],
+    ]
     
 })
 export class AcWorkDayFormView extends BaseComponentController implements OnInit, OnDestroy {
-    acWorkDayFormViewService: AcWorkDayFormViewService;
-    angularDataService: AngularDataService;
-    domain: AcWorkDayDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newAcWorkDayRecord: any;
-    record: any;
-    vari: any[];
-    readOnly: boolean;
-    textDate: string;
+    acWorkDayFormViewService: AcWorkDayFormViewService,
+    angularDataService: AngularDataService,
+    domain: AcWorkDayDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newAcWorkDayRecord: any,
+    record: any,
+    vari: any[],
+    readOnly: boolean,
+    textDate: string,
     dateOptions: any;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -55,9 +55,9 @@ export class AcWorkDayFormView extends BaseComponentController implements OnInit
         this.record = {};
         this.dateOptions = {
             "weekday": 'long',
-            "year":    'numeric',
-            "month":   'long',
-            "day":     'numeric',
+            "year": 'numeric',
+            "month": 'long',
+            "day": 'numeric'
         };
     }
 
@@ -111,8 +111,8 @@ export class AcWorkDayFormView extends BaseComponentController implements OnInit
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -120,8 +120,8 @@ export class AcWorkDayFormView extends BaseComponentController implements OnInit
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

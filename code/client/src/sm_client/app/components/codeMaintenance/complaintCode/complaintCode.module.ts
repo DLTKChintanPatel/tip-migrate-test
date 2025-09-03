@@ -22,7 +22,7 @@ import {ComplaintCode} from './complaintCode.component';
         ComplaintCodeQueryModule, ComplaintCodeListModule,
         ComplaintCodeFormViewModule,
         ComplaintCode
-    ],
+    ]
 })
 class ComplaintCodeModule { }
  

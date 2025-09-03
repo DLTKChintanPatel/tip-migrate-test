@@ -30,7 +30,7 @@ import { CommodityFindFormModule } from "src/sm_client/app/components/common/fin
   }
 ]),
         RiCommodityQuery
-    ],
+    ]
 })
 class RiCommodityQueryModule { }
 

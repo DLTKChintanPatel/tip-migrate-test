@@ -5,7 +5,7 @@ import { GtCategoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/g
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class AssetCategoryFormViewService {
     angularDataService: AngularDataService;
@@ -15,7 +15,7 @@ export class AssetCategoryFormViewService {
     }
 
     saveUpdateAssetCategory(params: GtCategoryRequestDTO) {
-        return this.angularDataService.saveUpdateAssetCategory(params)
+        return this.angularDataService.saveUpdateAssetCategory(params);
             .pipe(map(response => response.body));
     }
 }

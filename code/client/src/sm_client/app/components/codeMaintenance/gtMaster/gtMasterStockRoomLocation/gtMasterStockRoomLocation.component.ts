@@ -35,38 +35,38 @@ import { GtTypeDomain } from '../../gtType/gtType.domain';
     ]
 })
 export class GtMasterStockRoomLocationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    assetToStockRoomLocationGridContainer: string;
-    assetToStockRoomLocationGridGenericName: string;
-    gtAssetToStockRoomLocationGridData: GtAssetToStockRoomDTO[];
-    assetToStockRoomLocationGridConfig: TipGridConfig<GtAssetToStockRoomDTO>;
-    gridCanEdit: boolean;
-    gridSettings: any;
-    originalGridData: GtAssetToStockRoomDTO[];
-    firstLoad: boolean;
-    currentStockLocationSelectedRecord: GtAssetToStockRoomDTO;
-    mapSource: DataSource;
-    sortOptions: any;
-    filter: any;
-    currentRecordIndex: number;
-    isMultiSelect: boolean;
-    stockRoomLocationGridKey: GtAssetToStockRoomDTO;
-    isNewRecord: boolean;
-    relationDataEdited: boolean;
-    isDeleting: boolean;
-    deletedRow: GtAssetToStockRoomDTO;
-    deletedIndex: number;
-    deletedIriginalGridIndex: number;
-    stockRoomLocationRecordCopy: GtAssetToStockRoomDTO;
-    originalGridIndex: number;
-    gtLocationList: GtLocationResponseDTO[];
-    assetToStockRoomLocationGridHelper: GridHelper;
+    assetToStockRoomLocationGridContainer: string,
+    assetToStockRoomLocationGridGenericName: string,
+    gtAssetToStockRoomLocationGridData: GtAssetToStockRoomDTO[],
+    assetToStockRoomLocationGridConfig: TipGridConfig<GtAssetToStockRoomDTO>,
+    gridCanEdit: boolean,
+    gridSettings: any,
+    originalGridData: GtAssetToStockRoomDTO[],
+    firstLoad: boolean,
+    currentStockLocationSelectedRecord: GtAssetToStockRoomDTO,
+    mapSource: DataSource,
+    sortOptions: any,
+    filter: any,
+    currentRecordIndex: number,
+    isMultiSelect: boolean,
+    stockRoomLocationGridKey: GtAssetToStockRoomDTO,
+    isNewRecord: boolean,
+    relationDataEdited: boolean,
+    isDeleting: boolean,
+    deletedRow: GtAssetToStockRoomDTO,
+    deletedIndex: number,
+    deletedIriginalGridIndex: number,
+    stockRoomLocationRecordCopy: GtAssetToStockRoomDTO,
+    originalGridIndex: number,
+    gtLocationList: GtLocationResponseDTO[],
+    assetToStockRoomLocationGridHelper: GridHelper,
     tabViewOnly: boolean;
 
     @ViewChild(GridComponent) assetToStockRoomLocationGridComponent: GridComponent;
     
     stockRoomLocFindForm = new LazyLoadedChildHelper<StockRoomLocFindFormComponent>();
     @ViewChild(StockRoomLocFindFormComponent) set stockRoomLocFindFormInit(element: StockRoomLocFindFormComponent) {
-        this.stockRoomLocFindForm.componentSetter(element)
+        this.stockRoomLocFindForm.componentSetter(element);
     }
 
     constructor(private gtMasterStockRoomLocationService: GtMasterStockRoomLocationService, 
@@ -143,10 +143,10 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
     createMapSource() {
         this.firstLoad = true;
         this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
+            "store": this.originalGridData.slice(),
             "paginate": false
         });
-        this.gtAssetToStockRoomLocationGridData = (this.mapSource.store() as any)_array.slice();
+        this.gtAssetToStockRoomLocationGridData = (this.mapSource.store() as any)._array.slice();
         this.sortOptions = null;
         this.filter = null;
     }
@@ -185,13 +185,12 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         if (!this.domain.newRecord &&
             this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
             let params: GtAssetToStockRoomDTO = {
-                "toolNum":      this.domain.currentSelectedRecord.toolNum,
-                "gtype":        this.userData.gtData.gtype,
-                "stockRoom":    this.userData.gtData.stockRoom,
-                "businessUnit": this.userData.businessUnit,
+                "toolNum": this.domain.currentSelectedRecord.toolNum,
+                "gtype": this.userData.gtData.gtype,
+                "stockRoom": this.userData.gtData.stockRoom,
+                "businessUnit": this.userData.businessUnit
             };
-            this.gtMasterStockRoomLocationService.getAssetToStockRoomLocationRelList(params)
-                .subscribe(data => {
+            this.gtMasterStockRoomLocationService.getAssetToStockRoomLocationRelList(params).subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -234,12 +233,12 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
 
     openStockRoomLocationFindForm(index: number, isMultiSelect: boolean) {
         this.stockRoomLocFindForm.loadComponent().then(component => {
-            this.isMultiSelect = isMultiSelect;
+            this.isMultiSelect = isMultiSelect,
             if (!isMultiSelect) {
                 let datagrid = this.assetToStockRoomLocationGridComponent.getGridInstance();
                 this.stockRoomLocationGridKey = datagrid.getKeyByRowIndex(index);
             }
-            component.showFindForm(isMultiSelect)
+            component.showFindForm(isMultiSelect);
         });
     }
 
@@ -372,7 +371,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
             this.isNewRecord = true;
             this.dataModified();
             let params = {
-                "isNew":        true,
+                "isNew": true,
                 "businessUnit": this.userData.businessUnit
             };
             this.originalGridData.push(params);
@@ -394,7 +393,7 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         if (this.currentStockLocationSelectedRecord) {
             this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
-                    this.deleteStockRoomRel()
+                    this.deleteStockRoomRel();
                 }
             });
         }
@@ -427,16 +426,15 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
 
     saveChangesInDb(relationRecords: GtAssetToStockRoomDTO[]) {
         let params: GtAssetToStockRoomSaveUpdateDeleteRequestDTO = {
-            "gtype":                        this.userData.gtData.gtype,
-            "stockRoom":                    this.userData.gtData.stockRoom,
-            "toolNum":                      this.domain.currentSelectedRecord.toolNum,
-            "businessUnit":                 this.userData.businessUnit,
-            "creating":                     this.isNewRecord,
-            "deleting":                     this.isDeleting,
+            "gtype": this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
+            "toolNum": this.domain.currentSelectedRecord.toolNum,
+            "businessUnit": this.userData.businessUnit,
+            "creating": this.isNewRecord,
+            "deleting": this.isDeleting,
             "assetToStockRoomLocationList": relationRecords
         };
-        this.gtMasterStockRoomLocationService.saveUpdateDeleteGtRoomLocationRel(params)
-            .subscribe(data => {
+        this.gtMasterStockRoomLocationService.saveUpdateDeleteGtRoomLocationRel(params).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -549,9 +547,9 @@ export class GtMasterStockRoomLocationComponent extends GtMasterCommonController
         if (!this.gtLocationList || this.gtLocationList.length == 0) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "gtype":        this.userData.gtData.gtype,
-                "status":       "A",
-                "stockRoom":    this.userData.gtData.stockRoom,
+                "gtype": this.userData.gtData.gtype,
+                "status": "A",
+                "stockRoom": this.userData.gtData.stockRoom
             };
             this.gtMasterStockRoomLocationService.listStockRoomLocation(params).subscribe(data => {
                 if (data.message) {

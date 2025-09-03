@@ -21,7 +21,7 @@ import {ProgramCodeFormViewModule} from './programCodeFormView/programCodeFormVi
         ProgramCodeQueryModule, ProgramCodeListModule,
         ProgramCodeFormViewModule,
         ProgramCode
-    ],
+    ]
 })
 
 class ProgramCodeModule { }

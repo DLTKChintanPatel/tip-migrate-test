@@ -26,10 +26,10 @@ import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/object
 })
 export class WorkInstructionStepRelationComponent extends WorkInstructionCommonController implements OnInit {
 
-    opListGridData: any;
-    opListGridContainer: string;
-    firstPaneVisible: boolean;
-    secondPaneVisible: boolean;
+    opListGridData: any,
+    opListGridContainer: string,
+    firstPaneVisible: boolean,
+    secondPaneVisible: boolean,
     opListGridConfig: any;
 
     @ViewChild('opListGridGrid') opListGridGrid : GridComponent
@@ -135,151 +135,151 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   lang.STEP_ORDER
+                "caption": lang.STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderDesc',
-                "caption":   lang.STEP_ORDER_DESCRIPTION
+                "caption": lang.STEP_ORDER_DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   lang.SUB_STEP_ORDER
+                "caption": lang.SUB_STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE
+                "caption": lang.OPERATION_CODE
             },
             {
-                "alignment":    'center',
-                "dataField":    'operationDesc',
-                "caption":      lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'operationDesc',
+                "caption": lang.DESCRIPTION,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'launchExternalType',
-                "caption":   lang.OPERATION_METHOD
+                "caption": lang.OPERATION_METHOD
             },
             {
-                "alignment":          'center',
-                "dataField":          'opControlInspection',
-                "caption":            lang.INSPECTION,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'opControlInspection',
+                "caption": lang.INSPECTION,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'opControlManufacturing',
-                "caption":            lang.MANUFACTURING,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'opControlManufacturing',
+                "caption": lang.MANUFACTURING,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'opControlOsp',
-                "caption":            lang.OSP,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'opControlOsp',
+                "caption": lang.OSP,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'deptCode',
-                "caption":   lang.DEPARTMENT_CODE
+                "caption": lang.DEPARTMENT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'workCenter',
-                "caption":   lang.WORK_CENTER
+                "caption": lang.WORK_CENTER
             },
             {
-                "alignment":          'center',
-                "dataField":          'reworkStep',
-                "caption":            lang.REWORK_STEP,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'reworkStep',
+                "caption": lang.REWORK_STEP,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'reworkType',
-                "caption":   lang.REWORK_TYPE
+                "caption": lang.REWORK_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationHours',
-                "caption":   lang.OPERATION_HOURS
+                "caption": lang.OPERATION_HOURS
             },
             {
                 "alignment": 'center',
                 "dataField": 'altOperation',
-                "caption":   lang.ALTERNATE_OPERATION
+                "caption": lang.ALTERNATE_OPERATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'priorityOverrideType',
-                "caption":   lang.PRIORITY_OVERRIDE_TYPE
+                "caption": lang.PRIORITY_OVERRIDE_TYPE
             },
             {
-                "alignment":    'center',
-                "dataField":    'opcodeRevision',
-                "caption":      lang.OPERATION_CODE_REVISION,
-                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'opcodeRevision',
+                "caption": lang.OPERATION_CODE_REVISION,
+                "allowEditing": false
             },
             {
-                "alignment":          'center',
-                "dataField":          'fromHost',
-                "caption":            lang.FROM_HOST,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'fromHost',
+                "caption": lang.FROM_HOST,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.fromHost == 'T' || data.fromHost == true) ? true : false;
                     return cellvalue;
                 },
-                "allowEditing": false,
+                "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'hostMrpType',
-                "caption":      lang.HOST_MRP_TYPE,
-                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'hostMrpType',
+                "caption": lang.HOST_MRP_TYPE,
+                "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'hostOrganization',
-                "caption":      lang.HOST_ORG,
-                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'hostOrganization',
+                "caption": lang.HOST_ORG,
+                "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'hostLastImportDate',
-                "caption":      lang.HOST_IMPORT_DATE,
-                "dataType":     'date',
-                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'hostLastImportDate',
+                "caption": lang.HOST_IMPORT_DATE,
+                "dataType": 'date',
+                "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'routeNumber',
-                "caption":      lang.ROUTING_NUMBER,
-                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'routeNumber',
+                "caption": lang.ROUTING_NUMBER,
+                "allowEditing": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'routingSequenceId',
-                "caption":   lang.ROUTE_SEQ_ID
+                "caption": lang.ROUTE_SEQ_ID
             }
     ];
         return columns;

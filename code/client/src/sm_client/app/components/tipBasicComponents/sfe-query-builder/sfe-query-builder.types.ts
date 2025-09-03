@@ -46,17 +46,17 @@ export interface ValueSourceType {
 
 export type SfeDefaultQueryType = {
     queryType?: TipSfeQueryBuilderModuleType,
-    doRun?: TipBooleanType,
+    doRun?: TipBooleanType
 }
 
 export type SfeSaveSessionEvent = {
     queryType?: string,
-    groupOp?: string,
+    groupOp?: string
 }
 
 export type SfeQueryEvent = {
     queryType?: string,
     showGroupOp?: string,
     rStatus?: string,
-    conditions?: string,
+    conditions?: string
 }

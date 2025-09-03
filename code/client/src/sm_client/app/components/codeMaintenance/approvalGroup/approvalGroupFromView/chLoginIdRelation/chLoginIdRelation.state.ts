@@ -8,11 +8,11 @@ import { ChLoginIdRelationComponent } from './chLoginIdRelation.component';
 
   name: "app.approvalgroup.approvalgroupformview.chloginidrelation",
   url: "/chloginidrelation",
-  component: ChLoginIdRelationComponent,
+  component: ChLoginIdRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ChLoginIdRelationComponent } from './chLoginIdRelation.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chloginidrelation'])
+// this.router.navigate(['/chloginidrelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chLoginIdRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('chLoginIdRelation')]);

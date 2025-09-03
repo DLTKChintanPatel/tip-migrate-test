@@ -36,7 +36,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         AssetNumberFindFormModule, AssetFamilyFindFormModule,
         PartNumberFindFormModule,
         SpecificCalibrationDetailComponent
-    ],
+    ]
 })
 
 export class SpecificCalibrationDetailModule {}

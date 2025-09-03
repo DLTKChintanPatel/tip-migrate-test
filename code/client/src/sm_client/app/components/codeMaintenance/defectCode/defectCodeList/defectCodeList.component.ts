@@ -26,17 +26,17 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
         GridComponent,        FormsModule
     ],  })
 export class DefectCodeList extends DefectCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    defectCodeListService: DefectCodeListService;
-    gridListContainer: string;
-    gridListGenericName: string;
-    gridDataResults: any[];
-    domain: DefectCodeDomain;
-    gridListConfig: TipGridConfig<any>;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
-    defectCodeRowData: any;
-    vari: any[];
-    defectCodeGridHelper: GridHelper;
+    defectCodeListService: DefectCodeListService,
+    gridListContainer: string,
+    gridListGenericName: string,
+    gridDataResults: any[],
+    domain: DefectCodeDomain,
+    gridListConfig: TipGridConfig<any>,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
+    defectCodeRowData: any,
+    vari: any[],
+    defectCodeGridHelper: GridHelper,
     defectCodeGridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -72,7 +72,7 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentDefectCodeGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.loadData();
     }
@@ -110,10 +110,10 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
         };
         gridConfig.scrolling = {
             "mode": 'virtual',
-            "showScrollbar":   "always",
-            "useNative":       false,
+            "showScrollbar": "always",
+            "useNative": false,
             "scrollByContent": true,
-            "scrollByThumb":   true
+            "scrollByThumb": true
         };
         gridConfig.paging = {
             "pageSize": 8
@@ -126,13 +126,13 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
             superOnContentReady(e);
             this.defectCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.defectCodeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.defectCodeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
+            this.defectCodeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
         gridConfig.stateStoring = this.defectCodeGridHelper.initGridStateStoring(this.domain.getGridSetting());
@@ -164,7 +164,7 @@ export class DefectCodeList extends DefectCodeCommonController implements OnInit
     clearGridSelection() {
         this.domain.currentRecordIndex = -1;
         this.domain.currentSelectedRecord = null;
-        let dataGrid = this.domain.dataGrid.getGridInstance()
+        let dataGrid = this.domain.dataGrid.getGridInstance();
         if (dataGrid) {
             let selectedKeys = dataGrid.getSelectedRowKeys();
             dataGrid.deselectRows(selectedKeys);

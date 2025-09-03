@@ -12,7 +12,7 @@ import { CmClosureComponent } from "./cmClosure.component";
   };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { CmClosureComponent } from "./cmClosure.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/cmclosure'])
+// this.router.navigate(['/cmclosure']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmClosure')])
+// this.router.navigate([this.navigationService.getRouteForState('cmClosure')]);

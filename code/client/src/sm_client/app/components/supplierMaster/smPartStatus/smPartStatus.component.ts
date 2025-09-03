@@ -48,32 +48,32 @@ import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto
         TipInfoDrilldownComponent,
         GridComponent,
         FormsModule
-    ],    
+    ]    
 })
 export class SmPartStatusComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smPartStatusGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    smPartStatusGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smPartStatusGridConfig: TipGridConfig<PartStatusResponseDTO>;
-    smPartStatusGridHelper: GridHelper;
-    smPartStatusGridData: PartStatusResponseDTO[];
-    originalGridData: PartStatusResponseDTO[];
-    srSetup: SrSetup;
-    massUpdateRecords: PartStatusSaveRequestDTO[];
-    buRecord: GBusinessUnit;
-    hostOrganizationList: any[];
-    supplierStatusList: SrValidStatus[];
-    multiStatus: string;
-    stateName: string;
-    gridCanEdit: boolean;
-    userCanEdit: boolean;
-    isSmPartStatusViewOnly: boolean;
+    smPartStatusGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    smPartStatusGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    smPartStatusGridConfig: TipGridConfig<PartStatusResponseDTO>,
+    smPartStatusGridHelper: GridHelper,
+    smPartStatusGridData: PartStatusResponseDTO[],
+    originalGridData: PartStatusResponseDTO[],
+    srSetup: SrSetup,
+    massUpdateRecords: PartStatusSaveRequestDTO[],
+    buRecord: GBusinessUnit,
+    hostOrganizationList: any[],
+    supplierStatusList: SrValidStatus[],
+    multiStatus: string,
+    stateName: string,
+    gridCanEdit: boolean,
+    userCanEdit: boolean,
+    isSmPartStatusViewOnly: boolean,
     multipleSelection: boolean;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    dmDocumentGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    dmDocumentGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    dmDocumentGridConfig: TipGridConfig<DmDocumentResultDTO>;
-    dmDocumentGridData: DmDocumentResultDTO[];
+    dmDocumentGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    dmDocumentGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    dmDocumentGridConfig: TipGridConfig<DmDocumentResultDTO>,
+    dmDocumentGridData: DmDocumentResultDTO[],
     isPartStatusDeleting: boolean;
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
@@ -190,16 +190,16 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         await Promise.all([
             this.loadGVendor(),
             this.loadSupplierStatusList(),
-            this.loadHostOrganizationList()
+            this.loadHostOrganizationList();
         ]);
     }
 
     loadSMPartStatusGrid(): void {
         let partStatusRequestDTO: PartStatusRequestDTO = {
-            "srCategory":               this.domain.currentSupplier.srCategory,
-            "businessUnit":             this.domain.currentSupplier.businessUnit,
-            "supplierNumber":           this.domain.currentSupplierNumber,
-            "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
+            "srCategory": this.domain.currentSupplier.srCategory,
+            "businessUnit": this.domain.currentSupplier.businessUnit,
+            "supplierNumber": this.domain.currentSupplierNumber,
+            "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() !: this.userData.businessUnitObj.defaultSiteCode;
             "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
         };
         
@@ -220,7 +220,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
     async loadGVendor(): Promise<void> {
         let gVendorRequestDto: GVendorRequestDTO = {
-            "vnumber":      this.domain.currentSupplierNumber,
+            "vnumber": this.domain.currentSupplierNumber,
             "businessUnit": this.domain.supplierBusinessUnit
         };
         const data = await firstValueFrom(this.smPartStatusService.getGVendor(gVendorRequestDto));
@@ -235,11 +235,11 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     async loadSupplierStatusList(): Promise<void> {
         this.supplierStatusList = [];
         let codeRequestDTO: CodeRequestDTO = {
-            "loginId":        this.userData.loginId,
-            "businessUnit":   this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
             "statusCodeType": STATUS_CODE_TYPE.PART,
-            "appliesToPart":  'T',
-            "RStatus":        'A'
+            "appliesToPart": 'T',
+            "RStatus": 'A'
         };
         const data = await firstValueFrom(this.smPartStatusService.getSupplierStatusList(codeRequestDTO));
         // TODO: Fix hlog usage - $log.info('Received: ', data);
@@ -254,7 +254,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     async loadHostOrganizationList(): Promise<void> {
         this.hostOrganizationList = [];
         let codeRequestDTO: CodeRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         const data = await firstValueFrom(this.smPartStatusService.getHostOrganizationList(codeRequestDTO));
@@ -267,7 +267,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                 if (this.buRecord.hostOrganizationAslDefault) {
                     this.hostOrganizationList.push({ "name": this.buRecord.hostOrganizationAslDefault });
                 }
-                let secondary: string[] = this.buRecord.hostOrganizationAslList.split(";");
+                let secondary: string[] = this.buRecord.hostOrganizationAslList.split(",");
                 let new_arr: any[] = [];
                 for (let name of secondary) {
                     let isExistInHostOrganizationList: any[] = this.hostOrganizationList.filter(obj => obj.name === name);
@@ -290,8 +290,8 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
         gridConfig.columns = this.smPartStatusService.getListGridColumns(this.vari[0], this);
         gridConfig.selection = { "mode": 'single' };
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": this.isGridEditable.bind(this)
+            "mode": 'cell',
+            "allowUpdating": this.isGridEditable.bind(this);
         };
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -345,8 +345,8 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             e.cancel = true;
             if ((e.oldData.partNumber != e.newData.partNumber) && e.newData.partNumber) {
                 let params: ValidatePartNumberRequestDTO = {
-                    "partNumber":   e.newData.partNumber,
-                    "businessUnit": this.domain.currentSupplier.businessUnit,
+                    "partNumber": e.newData.partNumber,
+                    "businessUnit": this.domain.currentSupplier.businessUnit
                 };
                 this.smPartStatusService.validatePartNumber(params).subscribe(data => {
                     if (data.message) {
@@ -379,8 +379,8 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     validateNewRow(e: RowInsertingEvent<PartStatusResponseDTO, PartStatusResponseDTO>, defer: any): void {
         if (e.data.partNumber) {
             let params: ValidatePartNumberRequestDTO = {
-                "partNumber":   e.data.partNumber,
-                "businessUnit": this.domain.currentSupplier.businessUnit,
+                "partNumber": e.data.partNumber,
+                "businessUnit": this.domain.currentSupplier.businessUnit
             };
             this.smPartStatusService.validatePartNumber(params).subscribe(data => {
                 if (data.message) {
@@ -416,19 +416,19 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                     return;
                 }
                 let massUpdateRecord: PartStatusSaveRequestDTO = {
-                    "supplierNumber":       this.domain.currentSupplierNumber,
-                    "siteCode":             this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-                    "supplierStatus":       row.supplierStatus,
-                    "businessUnit":         row.businessUnit,
-                    "partNumber":           row.partNumber,
-                    "whoModified":          "",
-                    "hostOrganization":     row.hostOrganization,
-                    "dateModified":         null,
-                    "effectiveTo":          row.effectiveTo,
-                    "effectiveFrom":        row.effectiveFrom,
-                    "isSmUpdating":         row.srPartNumberStatusPk == 0 ? 'F' : 'T',
-                    "isSmCreating":         row.srPartNumberStatusPk == 0 ? 'T' : 'F',
-                    "srPartNumberStatusPk": (row.srPartNumberStatusPk && row.srPartNumberStatusPk != 0) ? row.srPartNumberStatusPk : 0,
+                    "supplierNumber": this.domain.currentSupplierNumber,
+                    "siteCode":             this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() !: this.userData.businessUnitObj.defaultSiteCode;
+                    "supplierStatus": row.supplierStatus,
+                    "businessUnit": row.businessUnit,
+                    "partNumber": row.partNumber,
+                    "whoModified": "",
+                    "hostOrganization": row.hostOrganization,
+                    "dateModified": null,
+                    "effectiveTo": row.effectiveTo,
+                    "effectiveFrom": row.effectiveFrom,
+                    "isSmUpdating":         row.srPartNumberStatusPk == 0 ? 'F' !: 'T';
+                    "isSmCreating":         row.srPartNumberStatusPk == 0 ? 'T' !: 'F';
+                    "srPartNumberStatusPk": (row.srPartNumberStatusPk && row.srPartNumberStatusPk != 0) ? row.srPartNumberStatusPk !: 0;
                     "usesSubTierSuppliers": row.usesSubTierSuppliers
                 };
                 this.massUpdateRecords.push(massUpdateRecord);
@@ -438,11 +438,11 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
     saveData(): void {
         let params: PartStatusMassUpdateRequestDTO = {
-            "partStatusRecords":         this.massUpdateRecords,
-            "businessUnit":              this.userData.businessUnit,
-            "masterBusinessUnit":        this.userData.masterBusinessUnit,
+            "partStatusRecords": this.massUpdateRecords,
+            "businessUnit": this.userData.businessUnit,
+            "masterBusinessUnit": this.userData.masterBusinessUnit,
             "activateOutboundPoRouting": this.userData.businessUnitObj.activateOutboundPoRouting,
-            "loginId":                   this.userData.loginId
+            "loginId": this.userData.loginId
         };
         this.smPartStatusService.processPartStatusMassUpdate(params).subscribe(data => {
             if (data.message) {
@@ -516,10 +516,9 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     }
 
     private showDmModalAndDelete(rowKeys: PartStatusResponseDTO[]): void {
-        let partStatusRecords: PartStatusSaveRequestDTO [] = rowKeys.map(item => ({...item}));
+        let partStatusRecords: PartStatusSaveRequestDTO [] = rowKeys.map(item => ({...item});)
         this.isPartStatusDeleting = true;
-        this.validateRelationWithDmAndSmUsingPn(partStatusRecords)
-            .then(() => {
+        this.validateRelationWithDmAndSmUsingPn(partStatusRecords).then(() => {
                 this.dmDocumentGridConfig.selection = this.getDmGridSelectionForDelete();
                 showModal('#dmDocumentModal');
             })
@@ -547,13 +546,13 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
     deleteRow(row: PartStatusResponseDTO): void {
         let partStatusDeleteRequestDTO: PartStatusSaveRequestDTO = {
-            "businessUnit":     this.userData.businessUnit,
-            "siteCode":         row.siteCode,
-            "supplierNumber":   row.supplierNumber,
-            "supplierStatus":   row.supplierStatus,
-            "effectiveFrom":    row.effectiveFrom,
-            "effectiveTo":      row.effectiveTo,
-            "partNumber":       row.partNumber,
+            "businessUnit": this.userData.businessUnit,
+            "siteCode": row.siteCode,
+            "supplierNumber": row.supplierNumber,
+            "supplierStatus": row.supplierStatus,
+            "effectiveFrom": row.effectiveFrom,
+            "effectiveTo": row.effectiveTo,
+            "partNumber": row.partNumber,
             "hostOrganization": row.hostOrganization
         };
         this.smPartStatusService.deletePartStatus(partStatusDeleteRequestDTO).subscribe(data => {
@@ -589,15 +588,15 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             } else {
                 for (let row of selectedRows) {
                     let element: PartStatusResponseDTO = {
-                        "supplierNumber":   this.domain.currentSupplierNumber,
-                        "siteCode":         this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-                        "partNumber":       row.partNumber,
-                        "partDesc":         row.partDesc,
-                        "commRefNum":       row.commRefNum,
+                        "supplierNumber": this.domain.currentSupplierNumber,
+                        "siteCode":         this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() !: this.userData.businessUnitObj.defaultSiteCode;
+                        "partNumber": row.partNumber,
+                        "partDesc": row.partDesc,
+                        "commRefNum": row.commRefNum,
                         "hostOrganization": null,
-                        "whoModified":      this.userData.loginId,
-                        "dateModified":     null,
-                        "businessUnit":     this.userData.businessUnit,
+                        "whoModified": this.userData.loginId,
+                        "dateModified": null,
+                        "businessUnit": this.userData.businessUnit
                     };
                     if(this.userData.businessUnitObj.hostOrganizationAslEnabled == "T" && this.userData.businessUnitObj.hostOrganizationAslDefault){
                         element.hostOrganization = this.userData.businessUnitObj.hostOrganizationAslDefault;
@@ -646,18 +645,18 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             for (let key of keys) {
                 key.supplierStatus = this.multiStatus;
                 let massUpdateRecord: PartStatusSaveRequestDTO = {
-                    "supplierNumber":       key.supplierNumber,
-                    "siteCode":             key.siteCode,
-                    "supplierStatus":       key.supplierStatus,
-                    "businessUnit":         key.businessUnit,
-                    "partNumber":           key.partNumber,
-                    "whoModified":          "",
-                    "hostOrganization":     key.hostOrganization,
-                    "dateModified":         null,
-                    "effectiveTo":          key.effectiveTo,
-                    "effectiveFrom":        key.effectiveFrom,
-                    "isSmUpdating":         'T',
-                    "isSmCreating":         'F',
+                    "supplierNumber": key.supplierNumber,
+                    "siteCode": key.siteCode,
+                    "supplierStatus": key.supplierStatus,
+                    "businessUnit": key.businessUnit,
+                    "partNumber": key.partNumber,
+                    "whoModified": "",
+                    "hostOrganization": key.hostOrganization,
+                    "dateModified": null,
+                    "effectiveTo": key.effectiveTo,
+                    "effectiveFrom": key.effectiveFrom,
+                    "isSmUpdating": 'T',
+                    "isSmCreating":         'F';
                     "srPartNumberStatusPk": key.srPartNumberStatusPk && key.srPartNumberStatusPk != 0 ? key.srPartNumberStatusPk : 0
                 };
                 this.massUpdateRecords.push(massUpdateRecord);
@@ -673,7 +672,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
     drilldownRevisedBy(drilldownValue: string): void {
         this.infoDrillDown.loadComponent().then(element => {
-            element.viewInfoDrilldown(drilldownValue, this.getVariMessage('REVISED_BY'), INFO_DRILLDOWN_TYPE.ASSIGNTO)
+            element.viewInfoDrilldown(drilldownValue, this.getVariMessage('REVISED_BY'), INFO_DRILLDOWN_TYPE.ASSIGNTO);
         });
     }
 
@@ -685,17 +684,17 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
     getDmGridSelectionForUpdate(): SelectionConfig {
         return {
-            "mode"                  : 'multiple',
-            "allowSelectAll"        : true,
-            "showCheckBoxesMode"    : 'always'
+            "mode"                  !: 'multiple';
+            "allowSelectAll"        !: true;
+            "showCheckBoxesMode"    !: 'always';
         };
     }
 
     getDmGridSelectionForDelete(): SelectionConfig {
         return {
-            "mode"                  : 'none',
-            "allowSelectAll"        : false,
-            "showCheckBoxesMode"    : 'none'
+            "mode"                  !: 'none';
+            "allowSelectAll"        !: false;
+            "showCheckBoxesMode"    !: 'none';
         };
     }
 
@@ -729,13 +728,13 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             let dataToSave: GDmVendorRel[] = [];
             dmDocuments.forEach((dmDocument) => { 
                 let gDmVendorRel: GDmVendorRel = {
-                    "GDmVendorRelPk":   0,
-                    "dmsn":             dmDocument.dmsn,
-                    "supplier":         this.domain.currentSupplier.supplier,
-                    "siteCode":         this.domain.currentSiteCode,
-                    "businessUnit":     this.userData.businessUnit,
+                    "GDmVendorRelPk": 0,
+                    "dmsn": dmDocument.dmsn,
+                    "supplier": this.domain.currentSupplier.supplier,
+                    "siteCode": this.domain.currentSiteCode,
+                    "businessUnit": this.userData.businessUnit,
                     "dmsnBusinessUnit": dmDocument.businessUnit,
-                    "notification":     'T'
+                    "notification": 'T'
                 };
                 dataToSave.push(gDmVendorRel);
             });
@@ -749,8 +748,8 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
     deleteAssociateSuplRecord(dataToSave: GDmVendorRel[]): void {
         let params: GDmVendorRelRequestDTO = {
-            "dmVendorRelList":          dataToSave,
-            "businessUnit":             this.userData.businessUnit,
+            "dmVendorRelList": dataToSave,
+            "businessUnit": this.userData.businessUnit
         };
         this.smPartStatusService.deleteAssociateSuplRecord(params).subscribe(data => {
             if (!data.success) {

@@ -26,17 +26,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class ManufacturerList extends ManufacturerCommonController implements OnInit, OnDestroy, AfterViewInit {
-    manufacturerListService: ManufacturerListService;
-    angularDataService: AngularDataService;
-    domain: ManufacturerDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    manufacturerGridContainer: string;
-    manufacturerGridGenericName: string;
-    currentManufacturerGridResults: any[];
-    manufacturerGridConfig: TipGridConfig<any>;
-    manufacturerGridDataSource: TipGridDataSource<any>;
+    manufacturerListService: ManufacturerListService,
+    angularDataService: AngularDataService,
+    domain: ManufacturerDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    manufacturerGridContainer: string,
+    manufacturerGridGenericName: string,
+    currentManufacturerGridResults: any[],
+    manufacturerGridConfig: TipGridConfig<any>,
+    manufacturerGridDataSource: TipGridDataSource<any>,
     manufacturerGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(manufacturerListService: ManufacturerListService, angularDataService: AngularDataService,
@@ -123,10 +123,10 @@ export class ManufacturerList extends ManufacturerCommonController implements On
             if (this.domain.originalGridData.length > 0) {
                 this.manufacturerGridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.changeSelectedRow.bind(this)
+                    changeRecordSelection: this.changeSelectedRow.bind(this);
                 });
                 this.manufacturerGridDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.changeSelectedRow.bind(this)
+                    changeRecordSelection: this.changeSelectedRow.bind(this);
                 });
             }
             // if (this.domain.originalGridData.length > 0) {
@@ -146,7 +146,7 @@ export class ManufacturerList extends ManufacturerCommonController implements On
             //         this.changeSelectedRow();
             //     }
 
-            //     this.domain.currentManufacturerGridResults = this.mapSource.store()_array;
+            //     this.domain.currentManufacturerGridResults = this.mapSource.store()._array;
 
             //     if (filter || sortOptions) {
             //         this.mapSource.load()

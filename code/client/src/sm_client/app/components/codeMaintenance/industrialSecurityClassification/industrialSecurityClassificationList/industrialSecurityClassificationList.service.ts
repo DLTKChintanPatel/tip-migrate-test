@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class IndustrialSecurityClassificationListService {
     constructor() {
@@ -12,38 +12,38 @@ export class IndustrialSecurityClassificationListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'industrialSecurityClassificationListGrid1',
+				"id": 'industrialSecurityClassificationListGrid1',
                 "alignment": 'center',
                 "dataField": 'industrialSecClass',
-                "caption":   lang['INDUSTRIAL_SECURITY_CLASSIFICATION']
+                "caption": lang['INDUSTRIAL_SECURITY_CLASSIFICATION']
             },
             {
-				"id":	'industrialSecurityClassificationListGrid2',
+				"id": 'industrialSecurityClassificationListGrid2',
                 "alignment": 'center',
                 "dataField": 'industrialSecClassDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
 
             },
             {
-				"id":	'industrialSecurityClassificationListGrid3',
+				"id": 'industrialSecurityClassificationListGrid3',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
 
             },
             {
-				"id":	'industrialSecurityClassificationListGrid4',
+				"id": 'industrialSecurityClassificationListGrid4',
                 "alignment": 'center',
-                "dataType":  'date',
-                "caption":   lang['DATE_REVISED'],
+                "dataType": 'date',
+                "caption": lang['DATE_REVISED'],
                 "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
+                "format": 'MM/dd/yyyy HH:mm:ss'
             },
             {
-				"id":	'industrialSecurityClassificationListGrid5',
+				"id": 'industrialSecurityClassificationListGrid5',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             }]
         return columns;
     }

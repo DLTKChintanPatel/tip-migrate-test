@@ -12,7 +12,7 @@ import { FmeTypeValidationComponent } from "./fmeTypeValidation.component";
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { FmeTypeValidationComponent } from "./fmeTypeValidation.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/fmetypevalidation'])
+// this.router.navigate(['/fmetypevalidation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('fmeTypeValidation')])
+// this.router.navigate([this.navigationService.getRouteForState('fmeTypeValidation')]);

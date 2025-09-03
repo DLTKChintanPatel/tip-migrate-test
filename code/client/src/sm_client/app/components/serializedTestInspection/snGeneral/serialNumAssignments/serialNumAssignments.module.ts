@@ -30,7 +30,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         FormsModule,
         WorkOrderFindFormModule,
         PartNumberFindFormModule,
-        DxHtmlEditorModule, SerialNumAssignments],
+        DxHtmlEditorModule, SerialNumAssignments]
 })
 class SerialNumAssignmentsModule { }
 

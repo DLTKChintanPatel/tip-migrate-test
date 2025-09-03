@@ -28,6 +28,6 @@ import { DmProcessModule } from './dmProcess/dmProcess.module';
         // MIGRATION: Angular Router will be configured separately
         DocumentManagementRoutingModule,
         DocumentManagement
-    ],
+    ]
 })
 export class DocumentManagementModule { }

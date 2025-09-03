@@ -29,11 +29,11 @@ import {
     ]
 })
 export class SnProcessReportTypeBodyAndClosing extends SnProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    snProcessReportTypeBodyAndClosingService: SnProcessReportTypeBodyAndClosingService;
-    angularDataService: AngularDataService;
-    domain: SnProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    snProcessReportTypeBodyAndClosingService: SnProcessReportTypeBodyAndClosingService,
+    angularDataService: AngularDataService,
+    domain: SnProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
     @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;
@@ -62,7 +62,7 @@ export class SnProcessReportTypeBodyAndClosing extends SnProcessReportTypeCommon
     }
 
     ngAfterViewInit(): void {
-        this.getEditorConfigForFooter()
+        this.getEditorConfigForFooter();
     }
 
     ngOnDestroy(): void {
@@ -93,11 +93,11 @@ export class SnProcessReportTypeBodyAndClosing extends SnProcessReportTypeCommon
 
     openZoomMemoFooter( ) {
         let pageFooterElement : ZoomElementDataType= {
-            "id":            "footerText",
-            "isReadOnly":    this.isFieldReadOnly(),
-            "dataSource":    this.domain.record,
-            "bindValue":     'bodyText',
-            "ngChangeEvent": this.pageFooterTextEdit.bind(this),
+            "id": "footerText",
+            "isReadOnly": this.isFieldReadOnly(),
+            "dataSource": this.domain.record,
+            "bindValue": 'bodyText',
+            "ngChangeEvent": this.pageFooterTextEdit.bind(this)
         };
 
         this.footerZoomMemoFormComponent.openZoomMemoForm( pageFooterElement );

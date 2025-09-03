@@ -26,7 +26,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         FmeVoidFormView
-    ],
+    ]
 })
 class FmeVoidFormViewModule { }
 

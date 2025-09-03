@@ -11,7 +11,7 @@ import { AutoGrowableTextBoxComponent  } from './auto-growable-text-box.componen
     ],
     exports: [
         AutoGrowableTextBoxComponent
-    ],
+    ]
 })
 class AutoGrowableTextBoxModule { }
 

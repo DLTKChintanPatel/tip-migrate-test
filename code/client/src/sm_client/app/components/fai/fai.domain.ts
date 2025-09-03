@@ -26,24 +26,24 @@ export interface FaiDTOExtendedType extends Omit<FaiDTO, modifiedType> {
     providedIn: 'root'
 })
 export class FaiDomain extends EventQueueService<FaiDomainEventType, any> implements DomainInterface {
-    userData: any;
-    userCanEdit: boolean;
-    userViewOnly: boolean;
-    recAreActive: boolean;
-    isNewRecord: boolean;
-    opCodeRequired: boolean;
+    userData: any,
+    userCanEdit: boolean,
+    userViewOnly: boolean,
+    recAreActive: boolean,
+    isNewRecord: boolean,
+    opCodeRequired: boolean,
     currentModified: boolean;
 
-    mapSource: DataSource;
-    selectedRow: FaiDTO;       
-    faiListData: FaiDTO[];   
-    faiListIdx: number;
-    currentRecord: FaiDTOExtendedType;     
-    gridResults: FaiDTO[];
-    ipTypes: IpType[];     
+    mapSource: DataSource,
+    selectedRow: FaiDTO,
+    faiListData: FaiDTO[],
+    faiListIdx: number,
+    currentRecord: FaiDTOExtendedType,
+    gridResults: FaiDTO[],
+    ipTypes: IpType[],
     allAttachmentBarComponents: TipAttachmentBarComponent[] = []
-    allAttachmentBarSettings: TipAttachmentBarComponent[];    
-    ipPwadmin: IpPwadmin;
+    allAttachmentBarSettings: TipAttachmentBarComponent[],
+    ipPwadmin: IpPwadmin,
     ipSetup: IpSetup;
 
     lookUpParams: any = {
@@ -74,7 +74,7 @@ export class FaiDomain extends EventQueueService<FaiDomainEventType, any> implem
     }
 
     onBusinessUnitUpdated(userData: any) {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any) {
@@ -130,7 +130,7 @@ export class FaiDomain extends EventQueueService<FaiDomainEventType, any> implem
             let typeOcnt = 0;
             let typePcnt = 0;
             let limit = this.ipTypes.length;
-            for ( let i = 0 ; i < limit ; i++ ) {
+            for (let i = 0 ; i < limit ; i++) {
                 if ( this.ipTypes[i].firstReceipt == 'T' ) {
                     if ( this.ipTypes[i].firstArticleKeyRel == 'O' ) {
                         typeOcnt++;

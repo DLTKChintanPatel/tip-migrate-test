@@ -13,7 +13,7 @@ import {ProjectToNcrApprovalRelation} from './projectToNcrApprovalRelation.compo
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import {ProjectToNcrApprovalRelation} from './projectToNcrApprovalRelation.compo
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/projecttoncrapprovalrelation'])
+// this.router.navigate(['/projecttoncrapprovalrelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('projectToNcrApprovalRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('projectToNcrApprovalRelation')]);

@@ -6,7 +6,7 @@ import {SupplierNameRequestDTO} from "src/sm_client/app/common/dataservice/dto/s
 import {RiMaintainLocByInspListRequestDTO} from "src/sm_client/app/common/dataservice/dto/riMaintainLocByInspListRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class RiMaintainLocByInspectionQueryService {

@@ -28,28 +28,28 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
     imports: [
         CommonModule,
         DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],    
+    ]    
 })
 
 export class InTransaction extends ConsumableTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    inTransactionService: InTransactionService;
-    domain: ConsumableTransactionDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    inTransactionGridContainer: string;
-	inTransactionGridGenericName: string;
-    gridData: any[];
-    inTransactionGridConfig: TipGridConfig<any>;
-    inTransactionGridHelper: GridHelper;
-    transactionAdded: Boolean;
+    inTransactionService: InTransactionService,
+    domain: ConsumableTransactionDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    inTransactionGridContainer: string,
+	inTransactionGridGenericName: string,
+    gridData: any[],
+    inTransactionGridConfig: TipGridConfig<any>,
+    inTransactionGridHelper: GridHelper,
+    transactionAdded: Boolean,
     firstLoad: Boolean;
 
     @ViewChild(GridComponent) inTransactionDataGrid: GridComponent;
     @ViewChild("inCommentsHtmlEditor") inCommentsHtmlEditorComponent: DxHtmlEditorComponent;
     
     constructor(inTransactionService: InTransactionService, angularDataService: AngularDataService, consumableTransactionDomain: ConsumableTransactionDomain,
-        messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, 
+        messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService,
         consumableTransactionService: ConsumableTransactionService) {
         super("inTransaction", consumableTransactionDomain, tipSharedService, consumableTransactionService);
         
@@ -106,9 +106,9 @@ export class InTransaction extends ConsumableTransactionCommonController impleme
             "pageSize": 8
         };
         gridConfig.selection = {
-            "mode":               'multiple',
-            "allowSelectAll":     false,
-            "selectAllMode":      'allPages',
+            "mode": 'multiple',
+            "allowSelectAll": false,
+            "selectAllMode": 'allPages',
             "showCheckBoxesMode": 'none'
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -174,10 +174,10 @@ export class InTransaction extends ConsumableTransactionCommonController impleme
         this.validateEmployee(false).then(() => {
             let params: ConsumableTransactionRequestDTO = {
                 ...this.domain.info,
-                "gtType":               this.userData.gtData.gtype,
-                "stockRoom":            this.userData.gtData.stockRoom,
-                "loginId":              this.domain.header.loginId,
-                "businessUnit":         this.userData.businessUnit,
+                "gtType": this.userData.gtData.gtype,
+                "stockRoom": this.userData.gtData.stockRoom,
+                "loginId": this.domain.header.loginId,
+                "businessUnit": this.userData.businessUnit,
                 "gtInventoryTransList": this.domain.originalGridData
             };
             this.inTransactionService.checkInConsumableTransaction(params).subscribe(data => {

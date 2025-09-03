@@ -6,7 +6,7 @@ import {map} from "rxjs/operators";
 import {CapabilityCodesListRequestDTO} from "src/sm_client/app/common/dataservice/dto/capabilityCodesListRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class CapabilityCodeQueryService {
@@ -17,7 +17,7 @@ export class CapabilityCodeQueryService {
   }
 
   getCapabilityCodeList(params: CapabilityCodesListRequestDTO) {
-    return this.angularDataService.getCapabilityCodeList(params)
+    return this.angularDataService.getCapabilityCodeList(params);
         .pipe(map(response => response.body));
   }
 }

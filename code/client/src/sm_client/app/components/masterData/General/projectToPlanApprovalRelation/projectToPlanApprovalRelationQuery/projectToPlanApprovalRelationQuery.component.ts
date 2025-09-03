@@ -36,10 +36,10 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
   ]
   })
 export class ProjectToPlanApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    projectToPlanApprovalRelationQueryService: ProjectToPlanApprovalRelationQueryService;
-    vari: any[];
-    domain: ProjectToPlanApprovalRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    projectToPlanApprovalRelationQueryService: ProjectToPlanApprovalRelationQueryService,
+    vari: any[],
+    domain: ProjectToPlanApprovalRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -99,15 +99,14 @@ export class ProjectToPlanApprovalRelationQuery extends BaseComponentController 
 
     queryData(){
         let params: GetContractRequestDTO = {
-            "project":        this.domain.userData.project,
-            "contract":       this.domain.userData.contract,
+            "project": this.domain.userData.project,
+            "contract": this.domain.userData.contract,
             "priorityRating": this.domain.userData.priorityRating,
-            "loginId":        this.domain.userData.loginId,
-            "businessUnit":   this.userData.businessUnit,
-            "queryLbu":       this.domain.userData.usingChildren
+            "loginId": this.domain.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.projectToPlanApprovalRelationQueryService.getContractProjectList(params)
-            .subscribe(data => {
+        this.projectToPlanApprovalRelationQueryService.getContractProjectList(params).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

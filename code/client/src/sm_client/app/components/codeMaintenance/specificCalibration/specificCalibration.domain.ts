@@ -58,48 +58,48 @@ export interface stringToString {
 }
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibrationDomainEventType, any> implements DomainInterface {
-    newQueryExecuted: boolean;
-    createNewDisable: boolean;
-    deleteDisable: boolean;
-    saveDataDisable: boolean;
-    recordCreationInProcess: boolean;
-    doCreateNew: boolean;
-    queryData: GtCalCriteriaSpecificCalibrationRequestDTO;
-    userData: any;
-    criteriaGridData: GtCalCriteriaExt[];
-    selectedListRow: GtCalCriteriaExt;
-    currentCritRecordIndex: number;
-    currentRecordIndex: number;
-    currentGridResults: GtCalCriteriaExt[];
-    headerData: GtCalCriteriaExt;
-    modifiedCritRecord: GtCalCriteriaSpecificCalibrationRequestDTOExt;
-    locus: string;
-    allAttachmentBarComponents: TipAttachmentBarComponent[];
-    allowCopyHeader: boolean;
-    doCopyHeader: boolean;
-    allowCopyWizardInCurrentScreen: boolean;
-    query: IpCriteria;
-    businessUnit: string;
-    saveDisable: boolean;
-    requiredToolsList: OpCritRequiredTools[];
-    requiredToolChanged: boolean;
-    accessType: string;
-    toolNum: string;
-    userAcceptedWarnings: string[];
-    savedDataWarningMsgs: string[][];
-    focusId: string;
-    ipDto: any;
-    screenIsViewOnly: boolean;
-    gridState: any;
-    customDataEdited: boolean;
-    historyGridState: any;
-    assetNumberFindFormOpenedFrom: string;
-    instructionsAttachmentComponent: TipAttachmentBarComponent;
-    dmTemplateAttachmentComponent: TipAttachmentBarComponent;
-    buIndependent: boolean;
+    newQueryExecuted: boolean,
+    createNewDisable: boolean,
+    deleteDisable: boolean,
+    saveDataDisable: boolean,
+    recordCreationInProcess: boolean,
+    doCreateNew: boolean,
+    queryData: GtCalCriteriaSpecificCalibrationRequestDTO,
+    userData: any,
+    criteriaGridData: GtCalCriteriaExt[],
+    selectedListRow: GtCalCriteriaExt,
+    currentCritRecordIndex: number,
+    currentRecordIndex: number,
+    currentGridResults: GtCalCriteriaExt[],
+    headerData: GtCalCriteriaExt,
+    modifiedCritRecord: GtCalCriteriaSpecificCalibrationRequestDTOExt,
+    locus: string,
+    allAttachmentBarComponents: TipAttachmentBarComponent[],
+    allowCopyHeader: boolean,
+    doCopyHeader: boolean,
+    allowCopyWizardInCurrentScreen: boolean,
+    query: IpCriteria,
+    businessUnit: string,
+    saveDisable: boolean,
+    requiredToolsList: OpCritRequiredTools[],
+    requiredToolChanged: boolean,
+    accessType: string,
+    toolNum: string,
+    userAcceptedWarnings: string[],
+    savedDataWarningMsgs: string[][],
+    focusId: string,
+    ipDto: any,
+    screenIsViewOnly: boolean,
+    gridState: any,
+    customDataEdited: boolean,
+    historyGridState: any,
+    assetNumberFindFormOpenedFrom: string,
+    instructionsAttachmentComponent: TipAttachmentBarComponent,
+    dmTemplateAttachmentComponent: TipAttachmentBarComponent,
+    buIndependent: boolean,
     queryActiveRecords: boolean;
 
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
@@ -132,50 +132,50 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
         this.queryData = {};
         this.userData = {};
         this.query = {
-            "critCode":          null,
-            "skillLevel":        null,
-            "defectLocation":    null,
+            "critCode": null,
+            "skillLevel": null,
+            "defectLocation": null,
             "referenceLocation": null,
-            "critDate":          null,
-            "whoModified":       null,
-            "critStatus":        null,
+            "critDate": null,
+            "whoModified": null,
+            "critStatus": null
         };
     }
 
     clearQueryData(): void {
         this.queryData = {
-            "toolNum":               "",
-            "skillLevel":            "",
-            "classification":        "",
-            "critCode":              "",
-            "critDesc":              "",
-            "newArticle":            undefined,
-            "calArticle":            undefined,
+            "toolNum": "",
+            "skillLevel": "",
+            "classification": "",
+            "critCode": "",
+            "critDesc": "",
+            "newArticle": undefined,
+            "calArticle": undefined,
             "appliesToPmNewArticle": undefined,
-            "appliesToPmQuarterly":  undefined,
-            "appliesToPmUses":       undefined,
-            "appliesToPmWeekly":     undefined,
+            "appliesToPmQuarterly": undefined,
+            "appliesToPmUses": undefined,
+            "appliesToPmWeekly": undefined,
             "appliesToPmSemiAnnual": undefined,
-            "appliesToPmMonthly":    undefined,
-            "appliesToPmAnnual":     undefined,
-            "active":                true,
+            "appliesToPmMonthly": undefined,
+            "appliesToPmAnnual": undefined,
+            "active": true
         };
         this.userData = {
-            "toolNum":               "",
-            "skillLevel":            "",
-            "classification":        "",
-            "critCode":              "",
-            "critDesc":              "",
-            "newArticle":            undefined,
-            "calArticle":            undefined,
+            "toolNum": "",
+            "skillLevel": "",
+            "classification": "",
+            "critCode": "",
+            "critDesc": "",
+            "newArticle": undefined,
+            "calArticle": undefined,
             "appliesToPmNewArticle": undefined,
-            "appliesToPmQuarterly":  undefined,
-            "appliesToPmUses":       undefined,
-            "appliesToPmWeekly":     undefined,
+            "appliesToPmQuarterly": undefined,
+            "appliesToPmUses": undefined,
+            "appliesToPmWeekly": undefined,
             "appliesToPmSemiAnnual": undefined,
-            "appliesToPmMonthly":    undefined,
-            "appliesToPmAnnual":     undefined,
-            "active":                true,
+            "appliesToPmMonthly": undefined,
+            "appliesToPmAnnual": undefined,
+            "active": true
         };
     }
     

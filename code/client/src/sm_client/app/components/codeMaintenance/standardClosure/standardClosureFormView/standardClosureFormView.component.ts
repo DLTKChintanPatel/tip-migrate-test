@@ -34,22 +34,22 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
   ]
 })
 export class StandardClosureFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService;
-    domain: StandardClosureDomain;
-    navigationService: NavigationService;
-    record: GStandardClosure;
-    vari: any[];
+    angularDataService: AngularDataService,
+    domain: StandardClosureDomain,
+    navigationService: NavigationService,
+    record: GStandardClosure,
+    vari: any[],
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("toolbarAttachment") toolbarAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
-    memoText: string;
-    prevMemoText: string;
-    memoLoading: boolean;
-    commentsAttachSettings: TipAttachmentSettings;
-    toolbarAttachSettings: TipAttachmentSettings;
-    commentChanged: boolean;
+    memoText: string,
+    prevMemoText: string,
+    memoLoading: boolean,
+    commentsAttachSettings: TipAttachmentSettings,
+    toolbarAttachSettings: TipAttachmentSettings,
+    commentChanged: boolean,
     memoTextEdited: boolean;
 
     constructor(private standardClosureFormViewService: StandardClosureFormViewService, angularDataService: AngularDataService,
@@ -82,16 +82,14 @@ export class StandardClosureFormView extends BaseComponentController implements 
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.SAVE_CHANGES, () => {
             if (!this.validationCheck()){
-                TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar, this.toolbarAttachmentBar])
-                    .then(() => {
+                TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar, this.toolbarAttachmentBar]).then(() => {
                         this.saveData();
                     });
             }
         });
 
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar, this.toolbarAttachmentBar])
-                .then(() => {
+            TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar, this.toolbarAttachmentBar]).then(() => {
                     this.changeRecordTo(this.domain.getCurrentSelectedRecord());
                     this.setMemoAndAttachment();
                 });
@@ -124,27 +122,27 @@ export class StandardClosureFormView extends BaseComponentController implements 
     getAttachmentSettings() {
         this.commentsAttachSettings = {
             isViewOnly:          this.readOnly || this.domain.currentSelectedRecord?.RStatus == 'I' || this.record.businessUnit != this.userData.businessUnit,
-            moduleType:          "NC",
+            moduleType: "NC",
             canInsertAttachment: true,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: true,
             businessUnit:        lodash.get(this.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.record, 'attachmentGrp', 0),
-            viewingDoc:          false
+            viewingDoc: false
         };
         this.toolbarAttachSettings = {
             isViewOnly:          this.readOnly || this.domain.currentSelectedRecord?.RStatus == 'I' || this.record.businessUnit != this.userData.businessUnit,
-            moduleType:          "NC",
+            moduleType: "NC",
             canInsertAttachment: true,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: true,
             businessUnit:        lodash.get(this.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.record, 'attachmentGrpTemplate', 0),
-            viewingDoc:          false,
-            useDmTemplate:       true,
-            excludeDocRev:       true
+            viewingDoc: false,
+            useDmTemplate: true,
+            excludeDocRev: true
         };
         this.setupAttachBars(this.commentsAttachSettings);
         this.setupAttachBars(this.toolbarAttachSettings);
@@ -200,15 +198,14 @@ export class StandardClosureFormView extends BaseComponentController implements 
 
     saveData() {
         let params = {
-            "isNew":         this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "closureRecord": this.record,
-            "memoText":      this.memoText,
-            "textUpdated":   this.prevMemoText == this.memoText ? false : true,
-            "businessUnit":  this.userData.businessUnit
+            "memoText": this.memoText,
+            "textUpdated":   this.prevMemoText == this.memoText ? false !: true;
+            "businessUnit": this.userData.businessUnit
         };
 
-        this.standardClosureFormViewService.saveUpdateStandardClosure(params)
-            .subscribe(data => {
+        this.standardClosureFormViewService.saveUpdateStandardClosure(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateStandardClosure: ', data);
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -227,13 +224,12 @@ export class StandardClosureFormView extends BaseComponentController implements 
         this.memoTextEdited = false;
         if (this.record.standCloseMtsn && this.record.standCloseMtsn > 0) {
             let params: MemoRequestDTO = {
-                "rStatus":      "A",
-                "mtsn":         this.record.standCloseMtsn,
-                "moduleType":   "NC",
+                "rStatus": "A",
+                "mtsn": this.record.standCloseMtsn,
+                "moduleType": "NC",
                 "businessUnit": this.record.businessUnit
             };
-            this.standardClosureFormViewService.getMemo( params )
-                .subscribe( data => {
+            this.standardClosureFormViewService.getMemo( params ).subscribe( data => {
                     if ( data.message ) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -262,8 +258,8 @@ export class StandardClosureFormView extends BaseComponentController implements 
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -271,8 +267,8 @@ export class StandardClosureFormView extends BaseComponentController implements 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

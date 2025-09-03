@@ -28,15 +28,15 @@ import { SaveWarehouseRecordRequestDTO } from "src/sm_client/app/common/dataserv
     ],})
 
 export class WarehouseFormView extends WarehouseCommonController implements OnInit, OnDestroy{
-    warehouseFormViewService: WarehouseFormViewService;
-    angularDataService: AngularDataService;
-    domain: WarehouseDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    warehouseFormViewService: WarehouseFormViewService,
+    angularDataService: AngularDataService,
+    domain: WarehouseDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     record: { [key: string]: any };
-    isDELTEKMrp: boolean;
-    isOracleMrp: boolean;
+    isDELTEKMrp: boolean,
+    isOracleMrp: boolean,
     currentLocationCodeModel: string;
 
     @ViewChild(LocationFindFormComponent) locationFindForm: LocationFindFormComponent;
@@ -115,27 +115,27 @@ export class WarehouseFormView extends WarehouseCommonController implements OnIn
         let params : SaveWarehouseRecordRequestDTO = {
             "warehouseRecord": {
                 ...this.record,
-                "warehouse":            this.record.warehouse,
-                "location":             this.record.location,
-                "country":              this.record.country,
-                "reqBaanAutomation":    this.record.reqBaanAutomation ? 'T' : 'F',
+                "warehouse": this.record.warehouse,
+                "location": this.record.location,
+                "country": this.record.country,
+                "reqBaanAutomation": this.record.reqBaanAutomation ? 'T' : 'F',
                 "autoCompleteReceiver": this.record.autoCompleteReceiver ? 'T' : 'F',
-                "locationAccept":       this.record.locationAccept,
-                "locationReject":       this.record.locationReject,
-                "locationMrb":          this.record.locationMrb,
-                "locationScrap":        this.record.locationScrap,
-                "locationDit":          this.record.locationDit,
-                "locationAcceptBin":    this.record.locationAcceptBin,
-                "locationRejectBin":    this.record.locationRejectBin,
-                "locationMrbBin":       this.record.locationMrbBin,
-                "locationScrapBin":     this.record.locationScrapBin,
-                "locationDitBin":       this.record.locationDitBin,
-                "reasonCdScrap":        this.record.reasonCdScrap,
-                "reasonCdReject":       this.record.reasonCdReject,
-                "reasonCdDestroy":      this.record.reasonCdDestroy,
-                "costpointPrepend":     this.record.costpointPrepend,
+                "locationAccept": this.record.locationAccept,
+                "locationReject": this.record.locationReject,
+                "locationMrb": this.record.locationMrb,
+                "locationScrap": this.record.locationScrap,
+                "locationDit": this.record.locationDit,
+                "locationAcceptBin": this.record.locationAcceptBin,
+                "locationRejectBin": this.record.locationRejectBin,
+                "locationMrbBin": this.record.locationMrbBin,
+                "locationScrapBin": this.record.locationScrapBin,
+                "locationDitBin": this.record.locationDitBin,
+                "reasonCdScrap": this.record.reasonCdScrap,
+                "reasonCdReject": this.record.reasonCdReject,
+                "reasonCdDestroy": this.record.reasonCdDestroy,
+                "costpointPrepend": this.record.costpointPrepend,
                 "costpointLeftpadRisn": this.record.costpointLeftpadRisn ? 'T' : 'F',
-                "rstatus":              this.domain.newRecord ? 'A' : this.record.rstatus
+                "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus
             },
             "isNew": this.domain.newRecord
         };
@@ -183,9 +183,9 @@ export class WarehouseFormView extends WarehouseCommonController implements OnIn
 
     getNewWarehouseRecord() {
         return {
-            "businessUnit":         this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "costpointLeftpadRisn": false,
-            "reqBaanAutomation":    false,
+            "reqBaanAutomation": false,
             "autoCompleteReceiver": false
         };
     }
@@ -219,8 +219,8 @@ export class WarehouseFormView extends WarehouseCommonController implements OnIn
     shouldHideItem(groupName) {
         const itemInterfaceTypeMap = {
             "costpointQCInspection": !this.isDELTEKMrp,
-            "binLocation":           !this.isOracleMrp,
-            "locationCodeDIT":       !this.isOracleMrp,
+            "binLocation": !this.isOracleMrp,
+            "locationCodeDIT": !this.isOracleMrp
         };
 
         return itemInterfaceTypeMap[groupName];

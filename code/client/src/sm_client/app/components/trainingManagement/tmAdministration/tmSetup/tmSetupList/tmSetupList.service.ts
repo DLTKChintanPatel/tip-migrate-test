@@ -5,7 +5,7 @@ import { TmParametersListRequestDTO } from "src/sm_client/app/common/dataservice
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class TmSetupListService {
@@ -19,23 +19,23 @@ export class TmSetupListService {
             {
                 "alignment": 'center',
                 "dataField": 'tmsetupSn',
-                "caption":   lang.REVISION
+                "caption": lang.REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'revisionDate',
-                "dataType":  'date',
-                "caption":   lang.DATE_REVISED
+                "dataType": 'date',
+                "caption": lang.DATE_REVISED
             },
             {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang.REVISED_BY
+                "caption": lang.REVISED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             }
         ];
         return columns;

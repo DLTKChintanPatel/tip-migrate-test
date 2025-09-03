@@ -63,35 +63,35 @@ type ProcessReportOption = {
         TipAuditTrailComponent,
         ApqSubscriptionComponent,
         TipAttachmentBarComponent
-    ],    
+    ]    
 })
 export class AdvProductQualityComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    nextTaskAfterApprovalGroupFindFormClickOk: string;
-    apqTypeToApqProcessReportList: ApqTypeRptTypeRel[];
-    apqProcessReportTypeList: ApqProcessReport[];
-    apqTypeSelect: ApqType;
-    processReport: ProcessReportOption;
-    reportTypeList: string[];
-    reportTypeDisable: boolean;
-    printRelAttachDisable: boolean;
-    taskPlanningDisable: boolean;
-    apqProcessReport: ApqProcessReport;
-    requireGroupForProcess: boolean;
-    documentReversalApqStatus: string;
-    documentReversalComment: string;
-    documentReversalAskComments: boolean;
-    reassignmentSupplier: string;
-    reassignmentSiteCode: string;
+    nextTaskAfterApprovalGroupFindFormClickOk: string,
+    apqTypeToApqProcessReportList: ApqTypeRptTypeRel[],
+    apqProcessReportTypeList: ApqProcessReport[],
+    apqTypeSelect: ApqType,
+    processReport: ProcessReportOption,
+    reportTypeList: string[],
+    reportTypeDisable: boolean,
+    printRelAttachDisable: boolean,
+    taskPlanningDisable: boolean,
+    apqProcessReport: ApqProcessReport,
+    requireGroupForProcess: boolean,
+    documentReversalApqStatus: string,
+    documentReversalComment: string,
+    documentReversalAskComments: boolean,
+    reassignmentSupplier: string,
+    reassignmentSiteCode: string,
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
     apqTaskPlanGridData: ApqTaskPlan[];
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
     @ViewChild('apqTypeGrid') apqTypeGrid: GridComponent;
-    apqTypeListGridContainer: string;
-    apqTypeListConfigGenericName: string;
-    apqTypeListGridConfig: TipGridConfig<ApqType>;
-    apqTypeListGridData: ApqType[];
+    apqTypeListGridContainer: string,
+    apqTypeListConfigGenericName: string,
+    apqTypeListGridConfig: TipGridConfig<ApqType>,
+    apqTypeListGridData: ApqType[],
     apqTypeListGridHelper: GridHelper;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(DxHtmlEditorComponent) documentReversalCommentsContainer: DxHtmlEditorComponent;
@@ -112,11 +112,11 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         this.reassignFindForm.componentSetter(element);
     }
     reassignFindFormSettings: {
-        fromModule?: string,
-        approvalOnly?:boolean,
-        selectionModeMultiple?: boolean,
-        supplierRestObj?: any,
-        showCCLoginFld?: boolean,
+        fromModule?!: string;
+        approvalOnly?!: boolean;
+        selectionModeMultiple?!: boolean;
+        supplierRestObj?!: any;
+        showCCLoginFld?!: boolean;
         parentType?: any;
     } = {}
     thisContext: any;
@@ -151,23 +151,21 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     ngAfterViewInit(): void {
-        this.apqTypeListGridHelper = new GridHelper(this.angularDataService, this.apqTypeListGridContainer, this.apqTypeListConfigGenericName, this.apqTypeGrid.getGridInstance())
+        this.apqTypeListGridHelper = new GridHelper(this.angularDataService, this.apqTypeListGridContainer, this.apqTypeListConfigGenericName, this.apqTypeGrid.getGridInstance());
         this.apqTypeListGridConfig = this.getApqTypeListGrid();
         this.setEditorConfigDocRev();
         this.auditTrailComponent.loadComponent();
     }
 
     showAuditTrail() {
-        this.auditTrailComponent.loadComponent()
-            .then(element => {
-                element.showAuditTrail("APQ", this.domain.apqData.apqRecord.apqsn, this.domain.apqData.apqRecord.businessUnit)
+        this.auditTrailComponent.loadComponent().then(element => {
+                element.showAuditTrail("APQ", this.domain.apqData.apqRecord.apqsn, this.domain.apqData.apqRecord.businessUnit);
             })
         
     }
 
     drilldownAssignedTo() {
-        this.infoDrillDown.loadComponent()
-            .then(element => {
+        this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, {
                     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: this.domain.getApqRecord().apqWhoResp,
@@ -180,8 +178,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         if ( this.isFromUIConfig ) {
             return;
         }
-        this.infoDrillDown.loadComponent()
-            .then(element => {
+        this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(this.vari[0].REVISED_BY, {
                     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: this.domain.getApqRecord().whoModified,
@@ -212,12 +209,12 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
             (
                 (this.domain.currentTab == "apqProcessing" && this.canProcessApqRecordOnProcessingTab()) ||
                 (this.domain.currentTab == "apqApproval" && this.getApqRecordToRead().apqStatus == "WA") ||
-                (this.domain.currentTab == "apqClosure" && this.canProcessApqRecordOnClosureTab())
+                (this.domain.currentTab == "apqClosure" && this.canProcessApqRecordOnClosureTab());
             );
     }
 
     canProcessApqRecordOnProcessingTab() {
-        return (this.getApqRecordToRead().apqStatus == "NEW" && lodash.get(this, "domain.apqPwadmin.allowProcNew", "F") == "T")
+        return (this.getApqRecordToRead().apqStatus == "NEW" && lodash.get(this, "domain.apqPwadmin.allowProcNew", "F") == "T");
             || (this.getApqRecordToRead().apqStatus == "WP" && lodash.get(this, "domain.apqPwadmin.allowProcWp", "F") == "T");
     }
 
@@ -362,7 +359,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     doDeleteRecord() {
         let params: ApqDeleteRequestDTO = {
             "apqsn": this.domain.selectedApqListRow.apqsn,
-            "businessUnit": this.domain.selectedApqListRow.businessUnit ? this.domain.selectedApqListRow.businessUnit : this.userData.businessUnit,
+            "businessUnit": this.domain.selectedApqListRow.businessUnit ? this.domain.selectedApqListRow.businessUnit : this.userData.businessUnit
         };
         this.tipSharedService.angularDataService.deleteApq(params).pipe(map(result => result.body)).subscribe(data => {
             if (data.message) {
@@ -390,7 +387,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     saveChanges() {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            this.domain.dispatchEvent("SAVE_APQ")
+            this.domain.dispatchEvent("SAVE_APQ");
         });
     }
 
@@ -413,10 +410,10 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     openReportModal() {
         this.processReport = {
-            'reportOption': 'selectedCurApq',
-            'printRelatedAttachments': false,
-            'headerImage': true,
-            'includeTaskPlanning': true,
+            'reportOption'!: 'selectedCurApq';
+            'printRelatedAttachments'!: false;
+            'headerImage'!: true;
+            'includeTaskPlanning'!: true;
         };
         this.apqReportOptionChanged();
         showModal('#processReport');
@@ -473,7 +470,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         }
 
         let reportTypeRelList = this.apqTypeToApqProcessReportList
-            .filter(item => selectedApqType.includes(item.apqType))
+            .filter(item => selectedApqType.includes(item.apqType));
             .map(item => item.apqRptType);
 
         this.reportTypeList = this.apqProcessReportTypeList.map(item => item.apqRptType);
@@ -484,7 +481,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         if (this.reportTypeList != null && this.reportTypeList.length > 0
             && (!this.processReport.reportType
                 || (this.processReport.reportType
-                    && this.reportTypeList.indexOf(this.processReport.reportType) < 0)
+                    && this.reportTypeList.indexOf(this.processReport.reportType) < 0);
             )) {
             this.processReport.reportType = this.reportTypeList[0];
         }
@@ -505,8 +502,8 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     prepParamsForReport() {
         let params: ApqReportRequestDTO = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit,
-            'reportBusinessUnit': ((this.apqProcessReport && this.apqProcessReport.businessUnit) ?  this.apqProcessReport.businessUnit : this.userData.businessUnit)
+            'businessUnit'!: this.userData.businessUnit;
+            'reportBusinessUnit'!: ((this.apqProcessReport && this.apqProcessReport.businessUnit) ?  this.apqProcessReport.businessUnit : this.userData.businessUnit);
         };
         if (this.processReport.reportOption == "selectedCurApq") {
             params.apqsnList = [];
@@ -554,15 +551,14 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
             let params: BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.advProductQualityService.getApqAuxiliaryData(params)
-                .subscribe(data => {
+            this.advProductQualityService.getApqAuxiliaryData(params).subscribe(data => {
                     if (data.message) {
                         this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.domain.categoryList = data.categoryList ? data.categoryList : [];
                         if (data.riskAssessmentLevelList) {
                             this.domain.riskAssessmentLevelList = data.riskAssessmentLevelList
-                                .map(item => item.riskAssessmentLevel)
+                                .map(item => item.riskAssessmentLevel);
                                 .sort();
                         }
                         if (data.apqPwadmin) {
@@ -578,8 +574,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     openSubscriptionPrompt() {
-        this.apqSubscriptionComponent.loadComponent()
-            .then(element => {
+        this.apqSubscriptionComponent.loadComponent().then(element => {
                 element.openApqSubscriptionPrompt(
                     this.domain.getApqRecord(),
                     this.domain.apqPwadmin,
@@ -629,8 +624,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                         supplierRestObj
                     }
                     this.reassignFindForm
-                        .loadComponent()
-                        .then(element => {
+                        .loadComponent().then(element => {
                             element.showPersonApprovalFindForm(false);
                         })
                 } else if (data.message) {
@@ -775,7 +769,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
             "businessUnit": this.domain.selectedApqListRow.businessUnit ? this.domain.selectedApqListRow.businessUnit : this.userData.businessUnit,
             "reverseToStatus": this.documentReversalApqStatus,
             "comments": this.documentReversalComment,
-            "conditions": this.getListQueryConditions()
+            "conditions": this.getListQueryConditions();
         };
         this.advProductQualityService.reverseApqRecord(params).subscribe(data => {
             if (data.message) {
@@ -791,14 +785,14 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         return (
             this.domain.apqPwadmin && this.domain.apqPwadmin.alwReassign == 'T' &&
             this.domain.selectedApqListRow && this.domain.selectedApqListRow.apqsn > 0 &&
-            !this.isEditingRecord() && this.isReassignAuthorOnly()
+            !this.isEditingRecord() && this.isReassignAuthorOnly();
         );
     }
 
     isReassignAuthorOnly() {
         return (
             this.domain.getApqType() && this.domain.getApqType().limitReassignToAuthor && (this.domain.getApqType().limitReassignToAuthor != "T" ||
-                (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.domain.getApqRecord().apqInspector, this.enums.MODULE_NAME.APQ)))
+                (this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.domain.getApqRecord().apqInspector, this.enums.MODULE_NAME.APQ)));
         );
     }
     
@@ -817,8 +811,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                         showCCLoginFld: this.domain.apqPwadmin.allowReassignEmailCc == 'T'
                     }
 
-                    this.reassignFindForm.loadComponent()
-                        .then(element => {
+                    this.reassignFindForm.loadComponent().then(element => {
                             element.openReassignModal(false, supplierRestObj);
                         })
                 }
@@ -837,12 +830,12 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
             this.cancelReassignModal();
         } else if (!isNullOrEmpty(apqRecord?.apqsn)) {
             let validationParams = {
-                "businessUnit":               this.userData.businessUnit,
-                "loginId":                    newWhoResp,
-                "supplier":                   apqRecord?.apqSupplier,
-                "siteCode":                   apqRecord?.siteCode,
+                "businessUnit": this.userData.businessUnit,
+                "loginId": newWhoResp,
+                "supplier": apqRecord?.apqSupplier,
+                "siteCode": apqRecord?.siteCode,
                 "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
-                "ccLoginId":                  ccLoginId
+                "ccLoginId": ccLoginId
             };
             this.advProductQualityService.validateDocumentReassignmentUser(validationParams).subscribe(data => {
                 if ( data?.message ) {
@@ -855,12 +848,12 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                     this.cancelReassignModal();
                 } else {
                     let params: ReassignApqRequestDTO = {
-                        "apqsn":               apqRecord?.apqsn,
-                        "businessUnit":        apqRecord?.businessUnit,
-                        "newApqWhoResp":       newWhoResp,
-                        "ccLoginId":           ccLoginId ? ccLoginId : "",
+                        "apqsn": apqRecord?.apqsn,
+                        "businessUnit": apqRecord?.businessUnit,
+                        "newApqWhoResp": newWhoResp,
+                        "ccLoginId": ccLoginId ? ccLoginId : "",
                         "reassignCommentText": reassignComntText ? reassignComntText : null,
-                        "conditions":          this.getListQueryConditions()
+                        "conditions":          this.getListQueryConditions();
                     };
                     this.advProductQualityService.reassignApqRecord(params).subscribe(data => {
                         if (data?.message) {
@@ -893,8 +886,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
             "businessUnit": this.userData.businessUnit,
             "apqsn": this.domain.headerInfo.apqsn
         };
-        this.advProductQualityService.getApqTaskPlanList(params)
-            .subscribe(data => {
+        this.advProductQualityService.getApqTaskPlanList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -906,8 +898,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     openPresentationModal() {
         this.apqStatusPresentationModal
-            .loadComponent()
-            .then(element => {
+            .loadComponent().then(element => {
                 element.openApqStatusPresentationModal(this.domain.headerInfo.taskPlanData, this.domain.headerInfo);
             })
     }
@@ -917,7 +908,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
             let params: BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
-            const data = await firstValueFrom(this.advProductQualityService.getApqProcessReportTypeList(params))
+            const data = await firstValueFrom(this.advProductQualityService.getApqProcessReportTypeList(params));
             
             if (data.message) {
                 let warningMessage = data.message;
@@ -936,10 +927,9 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     getApqTaskPlanGridAndValidate(approvalOrLoginId?:string){
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "apqsn":        this.domain.apqData.apqRecord.apqsn
+            "apqsn": this.domain.apqData.apqRecord.apqsn
         };
-        this.angularDataService.getApqTaskPlanList( params ).pipe( map( result => result.body ))
-            .subscribe( data => {
+        this.angularDataService.getApqTaskPlanList( params ).pipe( map( result => result.body )).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

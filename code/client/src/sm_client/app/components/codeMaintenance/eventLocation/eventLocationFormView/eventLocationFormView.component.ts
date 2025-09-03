@@ -20,14 +20,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class EventLocationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    eventLocationFormViewService: EventLocationFormViewService;
-    angularDataService: AngularDataService;
-    domain: EventLocationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newEventLocationRecord: any;
-    record: any;
-    vari: any[];
+    eventLocationFormViewService: EventLocationFormViewService,
+    angularDataService: AngularDataService,
+    domain: EventLocationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newEventLocationRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -70,16 +70,15 @@ export class EventLocationFormView extends BaseComponentController implements On
                 ...this.record,
                 "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus
             },
-            "isNew":        this.domain.newRecord,
-            "businessUnit": this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit
         };
 
-        this.eventLocationFormViewService.saveEventLocation(params)
-            .subscribe(data => {
+        this.eventLocationFormViewService.saveEventLocation(params).subscribe(data => {
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].EVENT_LOCATION);
-                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.eventLocation) {
                 let eventLocationRecord = data.eventLocation;
                 this.codeMaintenanceFormViewComponent.updateRecordInGrid(eventLocationRecord, this.filterBy.bind(this));
@@ -107,8 +106,8 @@ export class EventLocationFormView extends BaseComponentController implements On
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -116,8 +115,8 @@ export class EventLocationFormView extends BaseComponentController implements On
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -134,7 +133,7 @@ export class EventLocationFormView extends BaseComponentController implements On
     }
 
     isDescFieldDisabled() {
-        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent()
-            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit)
+        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent();)
+            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit);
     }
 }

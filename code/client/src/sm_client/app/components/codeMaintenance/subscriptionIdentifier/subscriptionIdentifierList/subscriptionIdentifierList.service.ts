@@ -4,7 +4,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })  
 export class SubscriptionIdentifierListService {
     angularDataService: AngularDataService;
@@ -16,44 +16,44 @@ export class SubscriptionIdentifierListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'subscriptionIdentifierListGrid1',
+				"id": 'subscriptionIdentifierListGrid1',
                 alignment: 'center',
                 dataField: 'subscriptionIdent',
                 caption: lang["SUBSCRIPTION_IDENTIFIER"]
             },
             {
-				"id":	'subscriptionIdentifierListGrid2',
+				"id": 'subscriptionIdentifierListGrid2',
                 alignment: 'center',
                 dataField: 'subscriptionDesc',
                 caption: lang["DESCRIPTION"]
             },
             {
-				"id":	'subscriptionIdentifierListGrid3',
+				"id": 'subscriptionIdentifierListGrid3',
                 alignment: 'center',
                 dataField: 'tipDefault',
-                caption:    lang["TIP_DEFAULT"],
-                dataType:   'boolean',
-                calculateCellValue: (data) => data.tipDefault === 'T',
+                caption: lang["TIP_DEFAULT"],
+                dataType: 'boolean',
+                calculateCellValue: (data) => data.tipDefault === 'T';
             },
             {
-				"id":	'subscriptionIdentifierListGrid4',
+				"id": 'subscriptionIdentifierListGrid4',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang["BUSINESS_UNIT"]
             },
             {
-				"id":	'subscriptionIdentifierListGrid5',
+				"id": 'subscriptionIdentifierListGrid5',
                 alignment: 'center',
                 dataField: 'revisedBy',
-                caption:   lang["REVISED_BY"]
+                caption: lang["REVISED_BY"]
             },
             {
-				"id":	'subscriptionIdentifierListGrid6',
+				"id": 'subscriptionIdentifierListGrid6',
                 alignment: 'center',
-                dataType:  'date',
-                caption:   lang["DATE_REVISED"],
+                dataType: 'date',
+                caption: lang["DATE_REVISED"],
                 dataField: 'dateRevised',
-                format:    'MM/dd/yyyy HH:mm:ss',
+                format: 'MM/dd/yyyy HH:mm:ss'
             }
 
         ]

@@ -90,6 +90,6 @@ export type FileFormSubmitEvent = File[];
 export interface FileFormParamsType {
     multi?: boolean,
     nameMatch?: string,
-    nameError?: string,
+    nameError?: string
 }
 

@@ -30,27 +30,27 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
         FormsModule,
         ReassigneeFindFormComponent,
         LocationFindFormComponent
-    ],    
+    ]    
 })
 export class CaTypeRelApprovalGroup extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
 	RelationTabInterface<CaTypeApprGroupRelDTO, CaTypeDomain, CaTypeRelApprovalGroupService> {
 
-	domain: CaTypeDomain;
-	relationService: CaTypeRelApprovalGroupService;
-	fromModule: string;
-	selectedRelationIndex: number;
-	selectedRelation: CaTypeApprGroupRelDTO;
-	selectedRelationOriginalData: CaTypeApprGroupRelDTO;
-	relationIsScreenReadOnly: boolean;
-	isCreatingNewRelation: boolean;
-	disableDeleteButton: boolean;
-	selectMultipleRelation: boolean;
-	gridData: CaTypeApprGroupRelDTO[];
-	gridHelper: GridHelper;
-	gridConfig: TipGridConfig<CaTypeApprGroupRelDTO>;
-	gridContainer: string;
-	gridContainerGenericName: string;
-	isAddingApprovalGroupRelation: boolean;
+	domain: CaTypeDomain,
+	relationService: CaTypeRelApprovalGroupService,
+	fromModule: string,
+	selectedRelationIndex: number,
+	selectedRelation: CaTypeApprGroupRelDTO,
+	selectedRelationOriginalData: CaTypeApprGroupRelDTO,
+	relationIsScreenReadOnly: boolean,
+	isCreatingNewRelation: boolean,
+	disableDeleteButton: boolean,
+	selectMultipleRelation: boolean,
+	gridData: CaTypeApprGroupRelDTO[],
+	gridHelper: GridHelper,
+	gridConfig: TipGridConfig<CaTypeApprGroupRelDTO>,
+	gridContainer: string,
+	gridContainerGenericName: string,
+	isAddingApprovalGroupRelation: boolean,
 	parentScope: CaTypeRelApprovalGroup;
 
 	@ViewChild("caTypeRelApprovalGroupGrid") dataGrid: GridComponent;
@@ -142,7 +142,7 @@ export class CaTypeRelApprovalGroup extends CaTypeCommonController implements On
 				gridColumns.splice(locationCodeColumnIndex, 1);
 			}
 		}
-		let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeApprGroupRelDTO,
+		let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeApprGroupRelDTO;
 			CaTypeDomain, CaTypeRelApprovalGroupService>(this, gridColumns, this.domain);
 
 		gridConfig.onCellClick = (e) => {

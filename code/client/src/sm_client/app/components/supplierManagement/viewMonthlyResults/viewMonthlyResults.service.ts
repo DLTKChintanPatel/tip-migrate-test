@@ -13,28 +13,28 @@ import { SrCategoryDTO } from 'src/sm_client/app/common/dataservice/dto/srCatego
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ViewMonthlyResultsService {
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    resultsFilters: any;
-    supplierType: SrVendorType;
-    supplierCategory: SrCategoryDTO;
-    parentSupplierId: string;
-    surveyApprovalClass: string;
-    supplier: string;
-    warningMessage: string;
-    vari: any[];
-    sortedFilteredSupplierList: SupplierMonthlyResult[];
-    monthlyResultList: SupplierMonthlyResult[];
-    monthlyResultBySupplier: SupplierRating[];
-    monthlyResultByPart: SupplierRating[];
-    monthlyResultByCommodity: SupplierRating[];
-    supplierIndex: number;
-    multipleSuppliers: boolean;
-    currentlySelectedSupplierRow: SupplierMonthlyResult;
-    listLoaded: boolean;
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    resultsFilters: any,
+    supplierType: SrVendorType,
+    supplierCategory: SrCategoryDTO,
+    parentSupplierId: string,
+    surveyApprovalClass: string,
+    supplier: string,
+    warningMessage: string,
+    vari: any[],
+    sortedFilteredSupplierList: SupplierMonthlyResult[],
+    monthlyResultList: SupplierMonthlyResult[],
+    monthlyResultBySupplier: SupplierRating[],
+    monthlyResultByPart: SupplierRating[],
+    monthlyResultByCommodity: SupplierRating[],
+    supplierIndex: number,
+    multipleSuppliers: boolean,
+    currentlySelectedSupplierRow: SupplierMonthlyResult,
+    listLoaded: boolean,
     multipleSelection: boolean;
     
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
@@ -80,7 +80,7 @@ export class ViewMonthlyResultsService {
         params.supplier = [ supplierId ];
 
         this.getMonthlyResultsByCalcTypeLists(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -135,7 +135,7 @@ export class ViewMonthlyResultsService {
                 this.angularDataService.addMRUEntry('supplierMRU', this.supplier);
             }
             this.getMonthlyResultsLists(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message && data.messageType != "INFO") {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -197,8 +197,8 @@ export class ViewMonthlyResultsService {
     getParamBase() {
         let userData = this.angularDataService.getUser().getUserData();
         return {
-            "loginId":            userData.loginId,
-            "businessUnit":       userData.businessUnit,
+            "loginId": userData.loginId,
+            "businessUnit": userData.businessUnit,
             "masterBusinessUnit": userData.masterBusinessUnit
         };
     }

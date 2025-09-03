@@ -8,7 +8,7 @@ import { FaiInspectComponent } from "./faiInspect.component";
 
     name: 'app.fai.faiinspect',
     url: '/faiinspect',
-    component: FaiInspectComponent,
+    component: FaiInspectComponent
 }*/
 
 // Angular Router equivalent configured in routing modules

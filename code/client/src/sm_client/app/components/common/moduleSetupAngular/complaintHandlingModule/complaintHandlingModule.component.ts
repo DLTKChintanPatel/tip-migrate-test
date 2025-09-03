@@ -61,13 +61,13 @@ export interface chPwadminExtended extends Omit<ChPwadmin, chPwadminBooleanKeys>
 })
 export class ComplaintHandlingModuleComponent {
     @Input() lang: any;
-    userData: any;
-    vari: any;
-    viewOnlyUser: boolean;
-    name: string;
-    parentScope: any;
-    angularDataService: AngularDataService;
-    complaintHandlingModuleService: ComplaintHandlingModuleService;
+    userData: any,
+    vari: any,
+    viewOnlyUser: boolean,
+    name: string,
+    parentScope: any,
+    angularDataService: AngularDataService,
+    complaintHandlingModuleService: ComplaintHandlingModuleService,
     complaintHandling: chPwadminExtended;
 
     constructor(angularDataService: AngularDataService,
@@ -150,8 +150,7 @@ export class ComplaintHandlingModuleComponent {
         let params = {
             "chPwadmin": requestcomplaintHandling
         };
-        this.complaintHandlingModuleService.saveOrUpdateComplaintHandlingModule(params)
-            .subscribe(data => {
+        this.complaintHandlingModuleService.saveOrUpdateComplaintHandlingModule(params).subscribe(data => {
                 if (data) {
                     hideModal("#complaintHandlingModule");
                 }

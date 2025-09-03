@@ -30,10 +30,10 @@ export class DmCategoryFindFormComponent implements OnInit {
     @Input() type: string;
     @Output() onOkClicked= new EventEmitter<DmCategoryFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: DMCategoryFindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: DMCategoryFindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<DmCategory> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -47,16 +47,16 @@ export class DmCategoryFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'dmCategoryFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickDMCategoryOkFunction.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -66,17 +66,17 @@ export class DmCategoryFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'dmCategory',
-                "caption":   this.lang.DM_CATEGORY_CODE
+                "caption": this.lang.DM_CATEGORY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'dmCategoryDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -87,11 +87,11 @@ export class DmCategoryFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
 
         let params = {
-            "dmCategory":     this.findFormData.dmCategory ? this.findFormData.dmCategory : null,
-            "businessUnit":   this.userData.businessUnit,
+            "dmCategory": this.findFormData.dmCategory ? this.findFormData.dmCategory : null,
+            "businessUnit": this.userData.businessUnit,
             "dmCategoryDesc": this.findFormData.dmCategoryName ? this.findFormData.dmCategoryName : null,
-            "dmType":         this.type ? this.type : null,
-            "rstatus":        "A"
+            "dmType": this.type ? this.type : null,
+            "rstatus": "A"
         };
         this.angularDataService.getDmCategoryList(params).subscribe(data => {
             if (data.message) {
@@ -106,7 +106,7 @@ export class DmCategoryFindFormComponent implements OnInit {
     }
 
     clickDMCategoryOkFunction() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

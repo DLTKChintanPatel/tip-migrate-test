@@ -21,11 +21,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         CommonModule,
         DxCheckBoxModule,        FormsModule,
         TipDateFieldModule
-    ],    
+    ]    
 })
 
 export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy{
-    motdQueryService: MotdQueryService;
+    motdQueryService: MotdQueryService,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(motdQueryService: MotdQueryService, motdDomain: MotdDomain, tipSharedService: TipSharedService) {
@@ -48,32 +48,32 @@ export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy
 
     clearQuery() {
         this.domain.userData = {
-            "motdTitle":       null,
-            "expireDateFrom":  null,
-            "expireDateTo":    null,
-            "readEveryLogin":  undefined,
-            "appliesToAc":     undefined,
-            "appliesToCa":     undefined,
-            "appliesToGt":     undefined,
-            "appliesToIp":     undefined,
-            "appliesToNc":     undefined,
-            "appliesToRi":     undefined,
-            "appliesToSn":     undefined,
-            "appliesToSpc":    undefined,
-            "appliesToSr":     undefined,
-            "appliesToAm":     undefined,
-            "appliesToCh":     undefined,
-            "appliesToTm":     undefined,
-            "appliesToDm":     undefined,
-            "appliesToDmv":    undefined,
-            "appliesToSpr":    undefined,
-            "appliesToSfe":    undefined,
+            "motdTitle": null,
+            "expireDateFrom": null,
+            "expireDateTo": null,
+            "readEveryLogin": undefined,
+            "appliesToAc": undefined,
+            "appliesToCa": undefined,
+            "appliesToGt": undefined,
+            "appliesToIp": undefined,
+            "appliesToNc": undefined,
+            "appliesToRi": undefined,
+            "appliesToSn": undefined,
+            "appliesToSpc": undefined,
+            "appliesToSr": undefined,
+            "appliesToAm": undefined,
+            "appliesToCh": undefined,
+            "appliesToTm": undefined,
+            "appliesToDm": undefined,
+            "appliesToDmv": undefined,
+            "appliesToSpr": undefined,
+            "appliesToSfe": undefined,
             "dmvUnrestricted": undefined,
-            "toggledCheck":    true,
-            "appliesToApq":    undefined,
-            "appliesToRsk":    undefined,
-            "appliesToFme":    undefined,
-            "appliesToCm":     undefined,
+            "toggledCheck": true,
+            "appliesToApq": undefined,
+            "appliesToRsk": undefined,
+            "appliesToFme": undefined,
+            "appliesToCm": undefined
         };
     }
 
@@ -88,10 +88,10 @@ export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy
         }
 
         let params = {
-            "motdTitle":      this.domain.queryData.motdTitle,
+            "motdTitle": this.domain.queryData.motdTitle,
             "expireDateFrom": expireDateFrom,
-            "expireDateTo":   expireDateTo,
-            "businessUnit":   this.userData.businessUnit
+            "expireDateTo": expireDateTo,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.convertBooleanQueryDataToString(params, this.domain.booleanFields, this.domain.booleanExtFields);
@@ -125,11 +125,11 @@ export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy
 
     convertStringToBoolean(row,  booleanFields, booleanExtFields) {
         booleanFields.forEach(dataField => {
-            row[dataField] = row[dataField] == 'T' ? true : false;
+            row[dataField] = row[dataField] == 'T' ? true !: false;
         });
 
         booleanExtFields.forEach(dataField => {
-            row.gMotdExt[dataField] = row.gMotdExt[dataField] == 'T' ? true : false;
+            row.gMotdExt[dataField] = row.gMotdExt[dataField] == 'T' ? true !: false;
         });
     }
 

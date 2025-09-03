@@ -36,6 +36,6 @@ import { TmSchedulingModule } from './tmScheduling/tmScheduling.module';
   }
 ]),
         TmClassSchedulingComponent
-    ],
+    ]
 })
 export class TmClassSchedulingModule {}

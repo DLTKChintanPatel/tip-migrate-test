@@ -12,7 +12,7 @@ import {RiCommodityCodeList} from './riCommodityCodeList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {RiCommodityCodeList} from './riCommodityCodeList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ricommoditycodelist'])
+// this.router.navigate(['/ricommoditycodelist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riCommodityCodeList')])
+// this.router.navigate([this.navigationService.getRouteForState('riCommodityCodeList')]);

@@ -12,7 +12,7 @@ import {TraceElementStatusQuery} from './traceElementStatusQuery.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {TraceElementStatusQuery} from './traceElementStatusQuery.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/traceelementstatusquery'])
+// this.router.navigate(['/traceelementstatusquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('traceElementStatusQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('traceElementStatusQuery')]);

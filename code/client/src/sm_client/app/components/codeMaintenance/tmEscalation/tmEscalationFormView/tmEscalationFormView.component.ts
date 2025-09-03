@@ -32,14 +32,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class TmEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    tmEscalationFormViewService: TmEscalationFormViewService;
-    angularDataService: AngularDataService;
-    domain: TmEscalationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newTmEscalationRecord: any;
-    record: GSkillsToEmp;
-    vari: any[];
+    tmEscalationFormViewService: TmEscalationFormViewService,
+    angularDataService: AngularDataService,
+    domain: TmEscalationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newTmEscalationRecord: any,
+    record: GSkillsToEmp,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -105,8 +105,8 @@ export class TmEscalationFormView extends BaseComponentController implements OnI
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -114,8 +114,8 @@ export class TmEscalationFormView extends BaseComponentController implements OnI
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

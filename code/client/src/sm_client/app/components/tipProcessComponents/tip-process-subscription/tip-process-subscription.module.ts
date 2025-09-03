@@ -15,6 +15,6 @@ import { TipProcessSubscriptionComponent  } from './tip-process-subscription.com
         DxTextBoxModule,
         TipProcessSubscriptionComponent
     ],
-    exports: [TipProcessSubscriptionComponent],
+    exports: [TipProcessSubscriptionComponent]
 })
 export class TipProcessSubscriptionModule {}

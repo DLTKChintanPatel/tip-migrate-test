@@ -29,24 +29,24 @@ import { RiMaintenanceClauseCodeService } from './riMaintenanceClauseCode.servic
         TipAttachmentBarComponent
     ],  })
 export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
-    firstLoad: boolean;
-    queryButton:boolean;
-    riMaintenanceClauseCodeListGridContainer: string;
-    riMaintenanceClauseCodeListGenericName: string;
-    new:boolean;
-    selectedKey:any;
-    clauseCode:any;
-    gcommCodeToClauseRelPk:number;
-    clickOkAction:any;
-    clauseCodeAttachmentSettings:TipAttachmentSettings;
-    riMaintenanceClauseCodeData:any;
-    clauseCodeCommentsModel:string;
-    originalClauseCodeData:any;
+    firstLoad: boolean,
+    queryButton: boolean,
+    riMaintenanceClauseCodeListGridContainer: string,
+    riMaintenanceClauseCodeListGenericName: string,
+    new: boolean,
+    selectedKey: any,
+    clauseCode: any,
+    gcommCodeToClauseRelPk: number,
+    clickOkAction: any,
+    clauseCodeAttachmentSettings: TipAttachmentSettings,
+    riMaintenanceClauseCodeData: any,
+    clauseCodeCommentsModel: string,
+    originalClauseCodeData: any,
     mapSource: DataSource;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild("clauseCodeToolbar") clauseCodeAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("clauseCodeNotes") clauseCodeHtmlEditor: DxHtmlEditorComponent;
-    gridHelper: GridHelper;
+    gridHelper: GridHelper,
     riMaintenanceClauseCodeListGridConfig: TipGridConfig<any>;
     
     constructor(public riMaintenanceClauseCodeService: RiMaintenanceClauseCodeService, public receivingInspectionService: ReceivingMaintenanceService,public riMaintenanceDomain:RiMaintenanceDomain,public  tipSharedService:TipSharedService) {
@@ -114,15 +114,15 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
 
     initializeAttachment () {
         this.clauseCodeAttachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "RI",
+            "isViewOnly": true,
+            "moduleType": "RI",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.clauseCodeAttachmentSettings);
         this.domain.allAttachmentBarComponent= [ this.clauseCodeAttachmentComponent ];
@@ -150,10 +150,10 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
         if (this.domain.riMaintenanceClauseCodeListData.length > 0) {
             this.domain.gridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this),
+                changeRecordSelection: this.changeSelectedRow.bind(this)
             })
             this.domain.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.setClauseCodeAfterSorting.bind(this),
+                changeRecordSelection: this.setClauseCodeAfterSorting.bind(this)
             });
         }
         };
@@ -246,15 +246,14 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
 
     loadComment(keyData: CommCodeClauseCodeRelationDTO): void {
         let memoRequestDto = {
-            "moduleType":   "RI",
-            "rStatus":      "A",
-            "mtsn":         keyData.clauseMtsn,
+            "moduleType": "RI",
+            "rStatus": "A",
+            "mtsn": keyData.clauseMtsn,
             "businessUnit": keyData.origBusinessUnit
         };
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-            this.riMaintenanceClauseCodeService.getMemo(memoRequestDto)
-                .subscribe(data => {
-                    this.clauseCodeCommentsModel = data.memoHtml;
+            this.riMaintenanceClauseCodeService.getMemo(memoRequestDto).subscribe(data => {
+                    this.clauseCodeCommentsModel = data.memoHtml
                 });
         } else {
             this.clauseCodeCommentsModel = "";
@@ -267,14 +266,14 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
     loadRiMaintenanceClauseCodeList () {
         if ( this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.commRefNum ) {
             let params = {
-                "commRefNum":   this.domain.modifiedRiIdentRec.riRecord.commRefNum,
-                "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+                "commRefNum": this.domain.modifiedRiIdentRec.riRecord.commRefNum,
+                "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
             };
             this.listRiMaintenanceClauseCodes( params ).then( data =>{
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     // angular.element( "#riMaintenanceClauseCodeWarningModal" ).modal( "show" );
-                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.currentClauseCodeIndex = 0;
                     if ( data.relationList ) {
@@ -310,30 +309,30 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
         let columns: TipGridColumn[] =[ 
             {
                 "allowEditing": true,
-                "alignment":    'center',
-                "dataField":    'clauseCode',
-                "caption":      lang["CLAUSE_ID"]
+                "alignment": 'center',
+                "dataField": 'clauseCode',
+                "caption": lang["CLAUSE_ID"]
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'clauseDesc',
-                "caption":      lang["DESCRIPTION"],
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'clauseDesc',
+                "caption": lang["DESCRIPTION"],
+                "cssClass": 'readonly'
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang["BUSINESS_UNIT"],
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang["BUSINESS_UNIT"],
+                "cssClass": 'readonly'
             },
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang["ORIGINATING_BUSINESS_UNIT"],
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang["ORIGINATING_BUSINESS_UNIT"],
+                "cssClass": 'readonly'
             }
         ];
         return columns;

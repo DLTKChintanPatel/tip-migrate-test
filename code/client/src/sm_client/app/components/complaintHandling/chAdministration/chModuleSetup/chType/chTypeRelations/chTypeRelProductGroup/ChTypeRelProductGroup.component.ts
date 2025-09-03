@@ -32,23 +32,23 @@ import { ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chPr
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class ChTypeRelProductGroupComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToProductGroupDTO, ChTypeDomain, ChTypeRelProductGroupService> {
 
-    selectedRelationIndex: number;
-    selectedRelation: ChTypeToProductGroupDTO;
-    selectedRelationOriginalData: ChTypeToProductGroupDTO;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    messageDialogBoxService: MessageDialogBoxService;
-    gridData: ChTypeToProductGroupDTO[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<ChTypeToProductGroupDTO>;
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    selectedRelationIndex: number,
+    selectedRelation: ChTypeToProductGroupDTO,
+    selectedRelationOriginalData: ChTypeToProductGroupDTO,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    messageDialogBoxService: MessageDialogBoxService,
+    gridData: ChTypeToProductGroupDTO[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<ChTypeToProductGroupDTO>,
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES,
     gridContainerGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -103,7 +103,7 @@ export class ChTypeRelProductGroupComponent extends ChTypeCommonController imple
     }
 
     setEditingAccess(): void {
-        let accessType: string = lodash.get(this, "userData.menuAccessMap.CHfrmChType506.accessType", "")
+        let accessType: string = lodash.get(this, "userData.menuAccessMap.CHfrmChType506.accessType", "");
         if (accessType == 'E') {
             if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
                 this.relationIsScreenReadOnly = this.domain.showHistory;

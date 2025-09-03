@@ -8,7 +8,7 @@ import { OptionsComponent } from "./options.component";
 
     name: 'app.configurationinterface.options',
     url: '/options',
-    component: OptionsComponent,
+    component: OptionsComponent
    
 }
 

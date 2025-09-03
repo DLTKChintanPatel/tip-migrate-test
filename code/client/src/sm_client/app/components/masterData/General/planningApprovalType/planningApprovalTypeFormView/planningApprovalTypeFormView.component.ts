@@ -41,26 +41,26 @@ interface DisabledState {
         NotificationTemplateFindFormComponent],})
 export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	@ViewChild(GridComponent) dataGrid: GridComponent;
-	readOnly: boolean;
-	record: GPlanningApprovalType;
-	disabledState: DisabledState;
-	gridData: GPlanApprTypeApprGrp[];
-	currentRecordIndex: number;
-	currentSelectedRecord: GPlanApprTypeApprGrp;
-	visibleItems: GPlanApprTypeApprGrp[];
+	readOnly: boolean,
+	record: GPlanningApprovalType,
+	disabledState: DisabledState,
+	gridData: GPlanApprTypeApprGrp[],
+	currentRecordIndex: number,
+	currentSelectedRecord: GPlanApprTypeApprGrp,
+	visibleItems: GPlanApprTypeApprGrp[],
 	customEditField: {approvalGroup?: string};
-	approvalGroupGridHelper: GridHelper;
-	approvalGroupGridDataSource: TipGridDataSource<GPlanApprTypeApprGrp>;
-	approvalGroupGridConfig: TipGridConfig<GPlanApprTypeApprGrp>;
-	gridListContainer: string;
-	genericName: string;
-	formMode: string;
-	oldDataForCancel: any;
-	openFindFormIndex: any;
-	gridConfig: TipGridConfig<GPlanApprTypeApprGrp>;
+	approvalGroupGridHelper: GridHelper,
+	approvalGroupGridDataSource: TipGridDataSource<GPlanApprTypeApprGrp>,
+	approvalGroupGridConfig: TipGridConfig<GPlanApprTypeApprGrp>,
+	gridListContainer: string,
+	genericName: string,
+	formMode: string,
+	oldDataForCancel: any,
+	openFindFormIndex: any,
+	gridConfig: TipGridConfig<GPlanApprTypeApprGrp>,
 	disableBtn: { New: boolean; Delete: boolean; Accept: boolean; Cancel: boolean; };
-	templateFindFormDataField: string;
-	alreadySelectedTemplateDescription: string;
+	templateFindFormDataField: string,
+	alreadySelectedTemplateDescription: string,
 	notificationTemplateType: string;
 
 	@ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
@@ -87,7 +87,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			"businessUnit": true,
 			"revisedBy": true,
 			"dateRevised": true,
-			"dateModified": true,
+			"dateModified": true
 		};
 
 		//BROWSE MODE
@@ -112,7 +112,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		super.onDestroy();
 	}
 	ngAfterViewInit(): void {
-		this.gridConfig = this.getListGridConfig()
+		this.gridConfig = this.getListGridConfig();
 	}
 
 	getGridInstance() {
@@ -242,14 +242,12 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			return;
 		}
 
-		this.planningApprovalTypeFormViewService.saveUpdatePlanningApprovalType(saveParam)
-			.subscribe(data => {
+		this.planningApprovalTypeFormViewService.saveUpdatePlanningApprovalType(saveParam).subscribe(data => {
 				if (data.message) {
 					//DUPLICATE_RECORD_IN_OTHER_BU
 					let warningMessage = this.vari[0][data.message];
 					warningMessage = warningMessage.replace("%1%", this.vari[0].PLANNING_APPROVAL_TYPE);
-					this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-						.then(() => {
+					this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
 							this.focusPlanningApprovalType();
 						});
 				} else {
@@ -273,8 +271,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	validateNewRecord() {
 		if (!this.record.planningApprovalType) {
 			let warningMessage = this.vari[0].ENTER_VALID_APPROVAL_TYPE;
-			this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-				.then(() => {
+			this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
 					this.focusPlanningApprovalType();
 				});
 
@@ -307,12 +304,11 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 
 		//***Editing Start
 		gridConfig['editing'] = {
-			"mode": 'row',
+			"mode": 'row'
 		};
 
 		gridConfig.onRowInserting = (e) => {
-			e.cancel = this.saveApprovalRecord(e.data)
-				.then(() => {
+			e.cancel = this.saveApprovalRecord(e.data).then(() => {
 					this.formMode = this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
 					return Promise.resolve(false);
 				}). catch(err => {
@@ -435,8 +431,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		let record = this.currentSelectedRecord;
 		record.dateModified = dateToFrmtDateDetailedWithoutAmPm(this.currentSelectedRecord.dateModified);
 		this.planningApprovalTypeFormViewService
-			.deleteApprovalGroup(record)
-			.subscribe(response => {
+			.deleteApprovalGroup(record).subscribe(response => {
 				if (response.message && response.message != 'RECORD_DELETED') {
 					let warningMessage = response.message;
 					this.messageDialogBoxService.show(warningMessage,
@@ -494,8 +489,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 			//We need to additionaly handle update here,
 			//because onRowUpdating will not fire bacase of custom edit template
 			if (that.formMode == GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_EDIT) {
-				that.saveApprovalRecord()
-					.then(() => {
+				that.saveApprovalRecord().then(() => {
 						this.formMode = GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE;
 					})
 					.catch(() => {
@@ -508,7 +502,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	async saveApprovalRecord(data?) {
 		if (!this.customEditField.approvalGroup) {
 			let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
-			await this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+			await this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 			this.focusGridApprovalGroupField();
 			return;
 		}
@@ -540,7 +534,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		const data2 = await this.planningApprovalTypeFormViewService.saveUpdateApprovalGroup(saveParam).toPromise();
 		if (data2.message) {
 			let warningMessage = data2.message;
-			await this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+			await this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 			this.focusGridApprovalGroupField();
 		} else {
 			this.domain.currentSelectedRecord.whoModified = data2.approvalType.whoModified;
@@ -554,15 +548,13 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 		if (this.record) {
 			let params = {
 				"planningApprovalType": this.record.planningApprovalType,
-				"businessUnit": this.userData.businessUnit,
+				"businessUnit": this.userData.businessUnit
 			};
 
-			this.planningApprovalTypeFormViewService.getApprovalGroupRelationList(params)
-				.subscribe(data => {
+			this.planningApprovalTypeFormViewService.getApprovalGroupRelationList(params).subscribe(data => {
 					if (data.message) {
 						let warningMessage = data.message;
-						this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-							.then(() => {
+						this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
 								this.focusGridApprovalGroupField();
 							});
 					} else {
@@ -593,8 +585,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	validateApprovalEditedRecord() {
 		if (!this.record.planningApprovalType) {
 			let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
-			this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-				.then(() => {
+			this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
 					this.focusGridApprovalGroupField();
 				});
 
@@ -606,8 +597,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	validateApprovalNewRecord() {
 		if (!this.record.planningApprovalType) {
 			let warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
-			this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-				.then(() => {
+			this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
 					this.focusGridApprovalGroupField();
 				});
 			return false;
@@ -786,7 +776,7 @@ export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeC
 	cleanup(eventType, event) {
 		// TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
 		switch (eventType) {
-			case "stateChange":
+			case "stateChange":;
 				super.cleanup();
 				if (this.domain.recordEdited) {
 					let warningMessage = this.vari[0].SAVE_DATA_WARNING;

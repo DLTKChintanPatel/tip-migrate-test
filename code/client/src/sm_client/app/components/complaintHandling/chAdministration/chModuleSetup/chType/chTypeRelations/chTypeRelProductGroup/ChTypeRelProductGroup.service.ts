@@ -12,7 +12,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ChTypeRelProductGroupService implements RelationTabServiceInterface {
     constructor(public angularDataService: AngularDataService) {
@@ -20,37 +20,37 @@ export class ChTypeRelProductGroupService implements RelationTabServiceInterface
     }
 
     getRelationRecordList(params: ChTypeToProductGroupListRequestDTO): Observable<ChTypeToProductGroupListResponseDTO> {
-        return this.angularDataService.getChTypeToProductGroupList(params)
+        return this.angularDataService.getChTypeToProductGroupList(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params: ChTypeToProductGroupSaveUpdateRequestDTO): Observable<ChTypeToProductGroupListResponseDTO> {
-        return this.angularDataService.saveUpdateChTypeToProductGroup(params)
+        return this.angularDataService.saveUpdateChTypeToProductGroup(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params: ChTypeToProductGroupDeleteRequestDTO): Observable<BaseDTO> {
-        return this.angularDataService.deleteChTypeToProductGroup(params)
+        return this.angularDataService.deleteChTypeToProductGroup(params);
             .pipe(map(response => response.body));
     }
 
     getGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'ChTypeRelProductGroupGrid1',
+				"id": 'ChTypeRelProductGroupGrid1',
                 alignment: 'center',
                 dataField: 'productGroup',
                 caption: lang['PRODUCT_GROUP'],
                 "cellTemplate": "productGroupViewTemplate",
                 "editCellTemplate": "productGroupEditTemplate",
-                "validationRules": [
+                "validationRules": [,
                     {
                         "type": "required",
                         "message": lang['ENTER_VALID_PRODUCT_GROUP']
                     }]
             },
             {
-				"id":	'ChTypeRelProductGroupGrid2',
+				"id": 'ChTypeRelProductGroupGrid2',
                 alignment: 'center',
                 dataField: 'description',
                 caption: lang['DESCRIPTION'],
@@ -58,20 +58,20 @@ export class ChTypeRelProductGroupService implements RelationTabServiceInterface
                 cssClass: 'readonly'
             },
             {
-				"id":	'ChTypeRelProductGroupGrid3',
+				"id": 'ChTypeRelProductGroupGrid3',
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang['ORIGINATING_BUSINESS_UNIT'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             },
             {
-				"id":	'ChTypeRelProductGroupGrid4',
+				"id": 'ChTypeRelProductGroupGrid4',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang['BUSINESS_UNIT'],
                 allowEditing: false,
-                cssClass:     'readonly'
+                cssClass: 'readonly'
             }
         ];
         return columns;

@@ -31,13 +31,13 @@ export class FedSupplyCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<FedSupplyCodeFindFormEvent>();
 
-    angularDataService: AngularDataService;
-    findFormData: FindFormDataType;
-    fedSupplyCodeListGridContainer: string;
+    angularDataService: AngularDataService,
+    findFormData: FindFormDataType,
+    fedSupplyCodeListGridContainer: string,
     gridInfo: FindFormGridInfo<any> = {};
-    messageDialogBoxService: MessageDialogBoxService;
-    multiSelect: boolean = false;
-    userData: any;
+    messageDialogBoxService: MessageDialogBoxService,
+    multiSelect: boolean = false,
+    userData: any,
     vari: any;
 
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
@@ -53,7 +53,7 @@ export class FedSupplyCodeFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     isNullOrEmpty(field: any) {
@@ -63,9 +63,9 @@ export class FedSupplyCodeFindFormComponent implements OnInit {
 
     prepareGridInfo() {
         this.gridInfo = {
-            "gridContainer" : 'fedSupplyCodeFindFormGridContainer',
+            "gridContainer" !: 'fedSupplyCodeFindFormGridContainer';
             "gridConfig"    : new FindFormGridUtils().getDefaultFindFormGridConfig(this.gridInfo.gridContainer, this.getGridColumns(), this.multiSelect, this.clickOK.bind(this)),
-            "gridData"      : []
+            "gridData"      !: [];
         }
     }
 
@@ -74,17 +74,17 @@ export class FedSupplyCodeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'fedSupplyCode',
-                "caption":   this.lang.FEDERAL_SUPPLY_CODE
+                "caption": this.lang.FEDERAL_SUPPLY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'fedSupplyCodeDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -94,13 +94,12 @@ export class FedSupplyCodeFindFormComponent implements OnInit {
     queryFindFormData() {
         this.gridInfo.gridData = [];
         let params: GtFedSupplyCodeRequestDTO = {
-            "fedSupplyCode":     this.findFormData.fedSupplyCode,
+            "fedSupplyCode": this.findFormData.fedSupplyCode,
             "fedSupplyCodeDesc": this.findFormData.fedSupplyCodeDesc,
-            "businessUnit":      this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
-        this.angularDataService.listFederalSupplyCode(params)
-            .pipe(map(response => response.body))
-            .subscribe(data => {
+        this.angularDataService.listFederalSupplyCode(params);
+            .pipe(map(response => response.body)).subscribe(data => {
                 if (data?.message) {
                     let warningMessage = data.message;
                     this.findFormComponent.hideFindForm();
@@ -113,7 +112,7 @@ export class FedSupplyCodeFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 
@@ -142,7 +141,7 @@ export class FedSupplyCodeFindFormComponent implements OnInit {
         ($('#fedSupplyCodeFindFormQuery').find('.modal-dialog') as any).draggable({ "handle": '.modal-header' });
         $('#fedSupplyCodeFindFormQuery').on('show.bs.modal', ()=>{
             $(this).find('.modal-body').css({
-                'max-height': '100%'
+                'max-height'!: '100%';
             });
         });
         $('#fedSupplyCodeFindFormQuery').on('shown.bs.modal', ()=>{

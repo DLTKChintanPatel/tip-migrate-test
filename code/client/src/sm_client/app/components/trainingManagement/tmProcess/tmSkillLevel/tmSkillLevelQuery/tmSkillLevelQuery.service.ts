@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { InspSkillLevelQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/inspSkillLevelQueryRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class TmSkillLevelQueryService {

@@ -27,18 +27,18 @@ import { IpCommCritMod, IpCommonCriteriaDomain } from "../ipCommonCriteria.domai
 })
 export class IpCommonCriterialist extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
-    gridListHelper: GridHelper;
-    gridListConfig:  TipGridConfig<any>;
-    ipCommonCriteriaListService: IpCommonCriteriaListService;
-    ipCommonCriteriaDomain: IpCommonCriteriaDomain;
-    ipCommonCriteriaList: any[];
-    firstLoad: boolean;
-    repaintGrid: boolean;
-    ipCommonCriteriaListGridContainer: string;
-    ipCommonCriteriaListGenericName: string;
-    qyeryButton: boolean;
-    critRowData: any;
-    mapSource: any;
+    gridListHelper: GridHelper,
+    gridListConfig: TipGridConfig<any>,
+    ipCommonCriteriaListService: IpCommonCriteriaListService,
+    ipCommonCriteriaDomain: IpCommonCriteriaDomain,
+    ipCommonCriteriaList: any[],
+    firstLoad: boolean,
+    repaintGrid: boolean,
+    ipCommonCriteriaListGridContainer: string,
+    ipCommonCriteriaListGenericName: string,
+    qyeryButton: boolean,
+    critRowData: any,
+    mapSource: any,
     gridDataSource: TipGridDataSource<IpCommCritMod>;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -137,10 +137,10 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
 
             this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-               changeRecordSelection: this.changeSelectedRowAndSetRecord.bind(this)
+               changeRecordSelection: this.changeSelectedRowAndSetRecord.bind(this);
             });
             e.component.endUpdate();
             // if ( this.repaintGrid ) { // grid isn't always loading showing all data
@@ -155,7 +155,7 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.ipcommoncriteria.ipcommoncriteriadetail')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.ipcommoncriteria.ipcommoncriteriadetail')]);
                 } else {
                     this.ipCommonCriteriaDomain.currentCritRecordIndex = this.ipCommonCriteriaDomain.currentGridResults.findIndex((obj) => {
                         return obj.ipCommCritPk === e.data.ipCommCritPk;

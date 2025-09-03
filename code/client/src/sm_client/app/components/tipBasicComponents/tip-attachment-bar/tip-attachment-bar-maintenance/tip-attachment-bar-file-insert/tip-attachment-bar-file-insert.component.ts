@@ -60,13 +60,13 @@ export class TipAttachmentBarFileInsertComponent implements OnInit {
 
   defaultMessageForInvalidDimension() {
     let message: string = this.vari[0].THE_ATTACHED_FILE_SIZE_EXCEEDS_THE_MAXIMUM_PIXELS;
-    return message.replace("%1%", '' + this.settings.maxWidthSizeOfAttachment)
-      .replace("%2%", '' + this.settings.maxHeightSizeOfAttachment)
+    return message.replace("%1%", '' + this.settings.maxWidthSizeOfAttachment);
+      .replace("%2%", '' + this.settings.maxHeightSizeOfAttachment);
   }
 
   showMessageForInvalidWidthAndHeight() {
     const message = this.settings.invalidWidthAndHeightMessage ? this.settings.invalidWidthAndHeightMessage: this.defaultMessageForInvalidDimension();
-    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, this.vari[0].ERROR + ":")
+    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, this.vari[0].ERROR + ":");
   }
 
   fileSelected($event) {
@@ -85,7 +85,7 @@ export class TipAttachmentBarFileInsertComponent implements OnInit {
       }
     }
     Promise.all(imageDimensionValidPromise).then(res => {
-      let isValid = true;
+      let isValid = true,
       res.forEach(val => isValid = isValid && val);
       if (isValid) {
         this.attachmentService.uploadFileChecks(
@@ -95,7 +95,7 @@ export class TipAttachmentBarFileInsertComponent implements OnInit {
           this.settings,
           this.vari,
           this.attachments,
-          (attachment) => this.saveAttachment.emit(attachment)
+          (attachment) => this.saveAttachment.emit(attachment);
         );
       }
     });

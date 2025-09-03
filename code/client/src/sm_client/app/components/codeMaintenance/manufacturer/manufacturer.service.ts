@@ -5,7 +5,7 @@ import { map } from 'rxjs/operators';
 import { ManufacturerUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturerUpdateRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ManufacturerService {

@@ -21,15 +21,15 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class ExportLicenseListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    exportLicenseListGridContainer: string;
-    exportLicenseListGridGenericName: string;
-    exportLicenseListGridCanEdit: boolean;
-    exportLicenseListGridConfig: TipGridConfig<LoginIdExportLicenseDTO>;
-    exportLicenseListGridData: LoginIdExportLicenseDTO[];
+    exportLicenseListGridContainer: string,
+    exportLicenseListGridGenericName: string,
+    exportLicenseListGridCanEdit: boolean,
+    exportLicenseListGridConfig: TipGridConfig<LoginIdExportLicenseDTO>,
+    exportLicenseListGridData: LoginIdExportLicenseDTO[],
     exportLicenseListGridHelper: GridHelper;
 
     @ViewChild(GridComponent) exportLicenseListDataGrid: GridComponent;
@@ -106,13 +106,12 @@ export class ExportLicenseListComponent extends LoginIdCommonController implemen
     getExportLicenseList() {
         if (this.domain.currentSelectedLoginIdRecord) {
             let request: BaseLoginIdRequestDTO = {
-                "loginId":            this.domain.currentSelectedLoginIdRecord.loginid,
-                "businessUnit":       this.userData.businessUnit,
+                "loginId": this.domain.currentSelectedLoginIdRecord.loginid,
+                "businessUnit": this.userData.businessUnit,
                 "masterBusinessUnit": this.userData.masterBusinessUnit
             };
 
-            this.exportLicenseListService.getLoginIdExportLicenseList(request)
-                .subscribe(data => {
+            this.exportLicenseListService.getLoginIdExportLicenseList(request).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
                         this.router.navigate(['error'], { queryParams: { "data": data.message } });

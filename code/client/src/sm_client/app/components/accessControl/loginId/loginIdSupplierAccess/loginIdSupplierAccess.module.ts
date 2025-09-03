@@ -30,7 +30,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 ]),
         DxCheckBoxModule,
         loginIdSupplierAccessComponent
-    ],
+    ]
 })
 class LoginIdSupplierAccessModule {};
 

@@ -20,10 +20,10 @@ import { WorkCenterCommonController } from './workCenterCommon.controller';
         FormsModule
     ],  })
 export class WorkCenter extends WorkCenterCommonController implements OnInit, OnDestroy {
-    workCenterService: WorkCenterService;
-    dataSerice: AngularDataService;
-    domain: WorkCenterDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    workCenterService: WorkCenterService,
+    dataSerice: AngularDataService,
+    domain: WorkCenterDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     
     constructor(workCenterService: WorkCenterService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -73,8 +73,7 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
 
     triggerDelete() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
                 }
@@ -83,15 +82,14 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
 
     deleteSegment() {
         let params = {
-            "isNew":        false,
-            "workRecord":   this.domain.currentSelectedRecord,
+            "isNew": false,
+            "workRecord": this.domain.currentSelectedRecord,
             "businessUnit": this.userData.businessUnit,
             "reactivating": false
         };
         params.workRecord.RStatus = "I";
 
-        this.workCenterService.saveUpdateWorkCenter( params ).toPromise()
-            .then( data => {
+        this.workCenterService.saveUpdateWorkCenter( params ).toPromise().then( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateWorkCenter: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
@@ -107,8 +105,7 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
     triggerReactivate() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_CENTER);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.reactivateSegment();
                 }
@@ -117,15 +114,14 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
 
     reactivateSegment() {
         let params = {
-            "isNew":        false,
-            "workRecord":   this.domain.currentSelectedRecord,
+            "isNew": false,
+            "workRecord": this.domain.currentSelectedRecord,
             "businessUnit": this.userData.businessUnit,
             "reactivating": true
         };
         params.workRecord.RStatus = "A";
 
-        this.workCenterService.saveUpdateWorkCenter( params ).toPromise()
-            .then( data => {
+        this.workCenterService.saveUpdateWorkCenter( params ).toPromise().then( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateWorkCenter: ', data );
                 if ( data.message ) {
                     this.domain.currentSelectedRecord.RStatus = "I";
@@ -194,6 +190,6 @@ export class WorkCenter extends WorkCenterCommonController implements OnInit, On
     }
 
     navToQueryTab() {
-        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.workcenter.workcenterquery')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.workcenter.workcenterquery')]);
     }
 }// Missing CommonModule export

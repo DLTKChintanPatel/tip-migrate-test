@@ -12,7 +12,7 @@ import {RevisionHistory} from './revisionHistory.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {RevisionHistory} from './revisionHistory.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/revisionhistory'])
+// this.router.navigate(['/revisionhistory']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('revisionHistory')])
+// this.router.navigate([this.navigationService.getRouteForState('revisionHistory')]);

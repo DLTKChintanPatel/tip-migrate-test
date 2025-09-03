@@ -59,215 +59,215 @@ export class DefaultCalibrationDetailService {
             {
                 alignment: 'center',
                 dataField: 'critCode',
-                caption:   lang['COMMON_CRITERIA_CODE']
+                caption: lang['COMMON_CRITERIA_CODE']
             },
             {
                 alignment: 'center',
                 dataField: 'critDesc',
-                caption:   lang['DESCRIPTION']
+                caption: lang['DESCRIPTION']
             },
             {
                 alignment: 'center',
                 dataField: 'skillLevel',
-                caption:   lang['SKILL_LEVEL']
+                caption: lang['SKILL_LEVEL']
             },
             {
                 alignment: 'center',
                 dataField: 'classification',
-                caption:   lang['CLASSIFICATION_CODE']
+                caption: lang['CLASSIFICATION_CODE']
             },
             {
                 alignment: 'center',
                 dataField: 'firstarticle',
-                caption:   lang['FIRST_ARTICLE']
+                caption: lang['FIRST_ARTICLE']
             },
             {
                 alignment: 'center',
                 dataField: 'lotByLot',
-                caption:   lang['STANDARD_LOT']
+                caption: lang['STANDARD_LOT']
             },
             {
                 alignment: 'center',
                 dataField: 'engineering',
-                caption:   lang['ENGINEERING']
+                caption: lang['ENGINEERING']
             },
             {
                 alignment: 'center',
                 dataField: 'rework',
-                caption:   lang['REWORK']
+                caption: lang['REWORK']
             },
             {
                 alignment: 'center',
                 dataField: 'aql',
-                caption:   lang['AQL']
+                caption: lang['AQL']
             },
             {
                 alignment: 'center',
                 dataField: 'quantity',
-                caption:   lang['QUANTITY_OR_PERCENT']
+                caption: lang['QUANTITY_OR_PERCENT']
             },
             {
                 alignment: 'center',
                 dataField: 'inspectionLevel',
-                caption:   lang['INSPECTION_LEVEL']
+                caption: lang['INSPECTION_LEVEL']
             },
             {
                 alignment: 'center',
                 dataField: 'critRev',
-                caption:   lang['REVISION']
+                caption: lang['REVISION']
             },
             {
                 alignment: 'center',
                 dataField: 'critDate',
-                "dataType":  'date',
-                caption:   lang['DATE_REVISED']
+                "dataType": 'date',
+                caption: lang['DATE_REVISED']
             },
             {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption:   lang['REVISED_BY']
+                caption: lang['REVISED_BY']
             },
             {
                 alignment: 'center',
                 dataField: 'measurementReq',
-                caption:   lang['MEASUREMENT_REQURED']
+                caption: lang['MEASUREMENT_REQURED']
             },
             {
                 alignment: 'center',
                 dataField: 'minimumDecimalPrecision',
-                caption:   lang['MINIMUM_DECIMAL_PRECISION']
+                caption: lang['MINIMUM_DECIMAL_PRECISION']
             },
             {
                 alignment: 'center',
                 dataField: 'specMin',
-                caption:   lang['MINIMUM']
+                caption: lang['MINIMUM']
             },
             {
                 alignment: 'center',
                 dataField: 'specMax',
-                caption:   lang['MAXIMUM']
+                caption: lang['MAXIMUM']
             },
             {
                 alignment: 'center',
                 dataField: 'target',
-                caption:   lang['TARGET']
+                caption: lang['TARGET']
             },
             {
                 alignment: 'center',
                 dataField: 'negativeTolerance',
-                caption:   lang['NEGATIVE_TOLERANCE']
+                caption: lang['NEGATIVE_TOLERANCE']
             },
             {
                 alignment: 'center',
                 dataField: 'bilateralTolerance',
-                caption:   lang['BILETERAL_TOLERANCE']
+                caption: lang['BILETERAL_TOLERANCE']
             },
             {
                 alignment: 'center',
                 dataField: 'positiveTolerance',
-                caption:   lang['POSITIVE_TOLERANCE']
+                caption: lang['POSITIVE_TOLERANCE']
             },
             {
                 alignment: 'center',
                 dataField: 'toleranceType',
-                caption:   lang['TOLERANCE_CONTROL']
+                caption: lang['TOLERANCE_CONTROL']
             },
             {
                 alignment: 'center',
                 dataField: 'measurementType',
-                caption:   lang['METHOD']
+                caption: lang['METHOD']
             },
             {
                 alignment: 'center',
                 dataField: 'units2',
-                caption:   lang['UNIT_OF_MEASURE']
+                caption: lang['UNIT_OF_MEASURE']
             },
             {
                 alignment: 'center',
                 dataField: 'gdtPrimary',
-                caption:   lang['GDT']
+                caption: lang['GDT']
             },
             {
                 alignment: 'center',
                 dataField: 'gdtDescription',
-                caption:   lang['GDT_DESC']
+                caption: lang['GDT_DESC']
             },
             {
                 alignment: 'center',
                 dataField: 'spcCritSn',
-                caption:   lang['SPC_CRITERIA_SN']
+                caption: lang['SPC_CRITERIA_SN']
             },
             {
                 alignment: 'center',
                 dataField: 'defectLocation',
-                caption:   lang['DEFECT_LOCATION']
+                caption: lang['DEFECT_LOCATION']
             },
             {
                 alignment: 'center',
                 dataField: 'referenceLocation',
-                caption:   lang['REFERENCE_LOCATION']
+                caption: lang['REFERENCE_LOCATION']
             },
             {
                 alignment: 'center',
                 dataField: 'critStatus',
-                caption:   lang['CRITERIA_STATUS']
+                caption: lang['CRITERIA_STATUS']
             },
             {
                 alignment: 'center',
                 dataField: 'approvedBy',
-                caption:   lang['APPROVED_BY']
+                caption: lang['APPROVED_BY']
             },
             {
                 alignment: 'center',
                 dataField: 'dateApproved',
-                "dataType":  "date",
-                caption:   lang['DATE_APPROVED']
+                "dataType": "date",
+                caption: lang['DATE_APPROVED']
             },
             {
                 alignment: 'center',
                 dataField: 'completedBy',
-                caption:   lang['COMPLETED_BY']
+                caption: lang['COMPLETED_BY']
             },
             {
                 alignment: 'center',
                 dataField: 'dateCompleted',
-                "dataType":  "date",
-                caption:   lang['DATE_COMPLETED']
+                "dataType": "date",
+                caption: lang['DATE_COMPLETED']
             },
             {
                 alignment: 'center',
                 dataField: 'numberRowsPerPiece',
-                caption:   lang['NUMBER_OF_ROWS_PER_PIECE']
+                caption: lang['NUMBER_OF_ROWS_PER_PIECE']
             },
             {
                 alignment: 'center',
                 dataField: 'toolNumbersRequired',
-                caption:   lang['REQUIRE_TOOL_NUMBER_ENTRY']
+                caption: lang['REQUIRE_TOOL_NUMBER_ENTRY']
             },
             {
                 alignment: 'center',
                 dataField: 'minimumNumberToolsRequired',
-                caption:   lang['MINIMUM_NUM_OF_TOOL_REQUIRED']
+                caption: lang['MINIMUM_NUM_OF_TOOL_REQUIRED']
             },
             {
                 alignment: 'center',
                 dataField: 'requireRevision',
-                caption:   lang['REVISION_REQUIRED']
+                caption: lang['REVISION_REQUIRED']
             },
             {
                 alignment: 'center',
                 dataField: 'isReviewTextRevised',
-                caption:   lang['REVISION_APPR_COMMENT_REVISED']
+                caption: lang['REVISION_APPR_COMMENT_REVISED']
             },
             {
                 alignment: 'center',
                 dataField: 'prvntIfPriorCritIncmp',
-                caption:   lang['PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP']
+                caption: lang['PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP']
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   lang['BUSINESS_UNIT']
+                caption: lang['BUSINESS_UNIT']
             }
         ];
         return columns;

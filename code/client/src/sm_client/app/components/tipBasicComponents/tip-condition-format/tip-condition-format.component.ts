@@ -30,11 +30,11 @@ export class TipConditionFormatComponent implements AfterViewInit {
     @Input() currentDate: Date;
     @Output() onContentReady = new EventEmitter<ConditionFormatEvent>();
     @Output() onConditionUpdated = new EventEmitter<ConditionFormatEvent>();
-	userData: any;
+	userData: any,
 	showList: boolean = true;
-	setupParams: ConditionalFormatSetupResultDTO;
+	setupParams: ConditionalFormatSetupResultDTO,
 	columns: ConditionalFieldItem[] = [];
-    isNew: boolean;
+    isNew: boolean,
     warningMessage: string;
     @ViewChild('conditionFormatModal', { static: true }) conditionFormatModal: ElementRef;
 	@ViewChild(TipConditionFormatDetailComponent) conditionFormatDetailComponent: TipConditionFormatDetailComponent;
@@ -63,9 +63,9 @@ export class TipConditionFormatComponent implements AfterViewInit {
                 this.setupParams = data;
 				for (let item of this.setupParams.fields) {
                     let newColumn: ConditionalFieldItem = {
-                        "id":           item.id,
-                        "name":         this.lang[item.displayKey],
-                        "opGroupName":  item.opGroupName
+                        "id": item.id,
+                        "name": this.lang[item.displayKey],
+                        "opGroupName": item.opGroupName
                     };
                     this.columns.push(newColumn);
                 }
@@ -123,19 +123,19 @@ export class TipConditionFormatComponent implements AfterViewInit {
 
     saveConditionData(condition: ConditionalFormatItem, recipientList: ConditionalFormatEmailRecipientDTO[]): void {
         var params = {
-            "isNew":               this.isNew,
-            "formatName":          condition.formatName,
-            "moduleType":          this.moduleType,
-            "enabled":             condition.enabled,
-            "fillColor":           condition.fillColor,
-            "textColor":           condition.textColor,
-            "sendEmail":           condition.sendEmail,
-            "sendSms":             condition.sendSms,
-            "recipients":          condition.recipients,
-            "conditions":          JSON.stringify(condition.details),
-            "recipientList":       this.conditionFormatDetailComponent.getEmailRecipientList(),
+            "isNew": this.isNew,
+            "formatName": condition.formatName,
+            "moduleType": this.moduleType,
+            "enabled": condition.enabled,
+            "fillColor": condition.fillColor,
+            "textColor": condition.textColor,
+            "sendEmail": condition.sendEmail,
+            "sendSms": condition.sendSms,
+            "recipients": condition.recipients,
+            "conditions": JSON.stringify(condition.details),
+            "recipientList": this.conditionFormatDetailComponent.getEmailRecipientList(),
             "conditionalFormatId": condition.conditionalFormatId,
-            "notifiTemplt":        condition.notifiTemplt
+            "notifiTemplt": condition.notifiTemplt
         };
 
         this.tipSharedService.angularDataService.saveConditionalFormat(params).pipe(map(response => response.body)).subscribe(data => {
@@ -161,7 +161,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
     addCondition(): void {
         let conditionFormatParams = {
             "function": "add",
-            "columns":  this.columns 
+            "columns": this.columns 
         }
         this.isNew = true;
         this.showList = false;
@@ -176,7 +176,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
         let conditionFormatParams = {
             ...editParams,
             "function": "edit",
-            "columns":  this.columns 
+            "columns": this.columns 
 
         };
         this.showList = false;
@@ -185,9 +185,9 @@ export class TipConditionFormatComponent implements AfterViewInit {
 
     cloneCondition(condition: ConditionalFormatItem): void {
         let conditionFormatParams = {
-            "condition":    condition,
-            "function":     "clone",
-            "columns":  this.columns
+            "condition": condition,
+            "function": "clone",
+            "columns": this.columns
         }
         this.isNew = true;
         this.showList = false;
@@ -208,28 +208,28 @@ export class TipConditionFormatComponent implements AfterViewInit {
             for (let i = 0; i < arr.length; i++) {
                 let val = arr[i];
                 switch (crit.operationValue) {
-                    case "START":
+                    case "START":;
                         if (value.startsWith(val)) {
                             return true;
                         }
                         break;
-                    case "END":
+                    case "END":;
                         if (value.endsWith(val)) {
                             return true;
                         }
                         break;
-                    case "CONTAIN":
-                    case "INLIST11":
+                    case "CONTAIN":;
+                    case "INLIST11":;
                         if (value.indexOf(val) > -1) {
                             return true;
                         }
                         break;
-                    case "NOTCONTAIN":
+                    case "NOTCONTAIN":;
                         if (value.indexOf(val) == -1) {
                             return value.indexOf(val) == -1;
                         }
                         break;
-                    default:
+                    default:;
                         break;
                 }
             }
@@ -263,11 +263,11 @@ export class TipConditionFormatComponent implements AfterViewInit {
         if (value && arr) {
             let contained = arr.findIndex(val => value == val) >= 0;
             switch (crit.operationValue) {
-                case "INLIST8":
+                case "INLIST8":;
                     return contained;
-                case "NOTINLIST8":
+                case "NOTINLIST8":;
                     return !contained;
-                default:
+                default:;
                     break;
             }
         }
@@ -279,11 +279,11 @@ export class TipConditionFormatComponent implements AfterViewInit {
         if (value && arr) {
             let contained = arr.findIndex(val => value == val) >= 0;
             switch (crit.operationValue) {
-                case "INLIST9":
+                case "INLIST9":;
                     return contained;
-                case "NOTINLIST9":
+                case "NOTINLIST9":;
                     return !contained;
-                default:
+                default:;
                     break;
             }
         }
@@ -295,11 +295,11 @@ export class TipConditionFormatComponent implements AfterViewInit {
         if (value && arr) {
             let contained = arr.findIndex(val => value == val) >= 0;
             switch (crit.operationValue) {
-                case "INLIST10":
+                case "INLIST10":;
                     return contained;
-                case "NOTINLIST10":
+                case "NOTINLIST10":;
                     return !contained;
-                default:
+                default:;
                     break;
             }
         }
@@ -317,18 +317,18 @@ export class TipConditionFormatComponent implements AfterViewInit {
             let secondDateToCompare = numberOfCriteriaValues >= 2 ? moment(criteriaValues[1]) : null;
             let nextDate = firstDateToCompare != null ? firstDateToCompare.add(1, 'days') : null;
             switch (operation) {
-                case "DATEON":
+                case "DATEON":;
                     return origDateToCompare.isSameOrAfter(firstDateToCompare) && origDateToCompare.isBefore(nextDate);
-                case "DATEBEFORE":
+                case "DATEBEFORE":;
                     return origDateToCompare.isBefore(firstDateToCompare);
-                case "DATEAFTER":
+                case "DATEAFTER":;
                     return origDateToCompare.isAfter(firstDateToCompare);
-                case "DATEBETWEEN":
-                case "DATEINLAST":
-                case "DATEINNEXT":
-                case "DATEBEFORERANGE":
-                case "DATEAFTERRANGE":
-                case "DATEAROUNDRANGE":
+                case "DATEBETWEEN":;
+                case "DATEINLAST":;
+                case "DATEINNEXT":;
+                case "DATEBEFORERANGE":;
+                case "DATEAFTERRANGE":;
+                case "DATEAROUNDRANGE":;
                     return secondDateToCompare != null && origDateToCompare.isSameOrAfter(firstDateToCompare) && origDateToCompare.isBefore(secondDateToCompare);
             }
         } else {
@@ -364,27 +364,27 @@ export class TipConditionFormatComponent implements AfterViewInit {
             for (let i = 0; i < arr.length; i++) {
                 let val = arr[i];
                 switch (crit.operationValue) {
-                    case "EQUALS":
+                    case "EQUALS":;
                         if (value == val) {
                             res = true;
                         }
                         break;
-                    case "NOTEQ":
+                    case "NOTEQ":;
                         if (value != val) {
                             res = true;
                         }
                         break;
-                    case "GTEQ":
+                    case "GTEQ":;
                         if (value >= val) {
                             res = true;
                         }
                         break;
-                    case "LTEQ":
+                    case "LTEQ":;
                         if (value <= val) {
                             res = true;
                         }
                         break;
-                    default:
+                    default:;
                         break;
                 }
             }
@@ -411,27 +411,27 @@ export class TipConditionFormatComponent implements AfterViewInit {
             let expirationDate = moment(dateToFrmtDate(lval)).toDate();
             let updatedDate = currentDate.add(val, 'days').toDate();
             switch (compare) {
-                case "EQUALS2":
+                case "EQUALS2":;
                     if (currentDate.add(val, 'days').isSame(expirationDate, 'day')) {
                         return true;
                     }
                     break;
-                case "NOTEQ2":
+                case "NOTEQ2":;
                     if (!currentDate.add(val, 'days').isSame(expirationDate, 'day')) {
                         return true;
                     }
                     break;
-                case "GTEQ2":
+                case "GTEQ2":;
                     if (updatedDate <= expirationDate) {
                         return true;
                     }
                     break;
-                case "LTEQ2":
+                case "LTEQ2":;
                     if (updatedDate >= expirationDate ) {
                         return true;
                     }
                     break;
-                default:
+                default:;
                     break;
             }
         }
@@ -442,21 +442,21 @@ export class TipConditionFormatComponent implements AfterViewInit {
         if (value) {
             let obj = (crit.criteriaValue as string[]).find((o) => o == value);
             switch (crit.operationValue) {
-                case "INLIST6":
-                case "INLIST7":
+                case "INLIST6":;
+                case "INLIST7":;
                     if (obj) {
                         return true;
                     } else {
                         return false;
                     }
-                case "NOTINLIST6":
-                case "NOTINLIST7":
+                case "NOTINLIST6":;
+                case "NOTINLIST7":;
                     if (obj) {
                         return false;
                     } else {
                         return true;
                     }
-                default:
+                default:;
                     break;
             }
         }
@@ -473,27 +473,27 @@ export class TipConditionFormatComponent implements AfterViewInit {
             return false;
         } else {
             switch (operationGroup) {
-                case CONDITIONAL_FORMAT_OPERATION_GROUPS.text:
+                case CONDITIONAL_FORMAT_OPERATION_GROUPS.text:;
                     return this.doesTextCriteriaMatch(crit, value);
-                case CONDITIONAL_FORMAT_OPERATION_GROUPS.tcmDate:
+                case CONDITIONAL_FORMAT_OPERATION_GROUPS.tcmDate:;
                     return this.doesTcmDateCriteriaMatch(crit, value);
-                case CONDITIONAL_FORMAT_OPERATION_GROUPS.numeric:
+                case CONDITIONAL_FORMAT_OPERATION_GROUPS.numeric:;
                     return this.doesNumericCriteriaMatch(crit, value);
-                case CONDITIONAL_FORMAT_OPERATION_GROUPS.fmSegmentType:
+                case CONDITIONAL_FORMAT_OPERATION_GROUPS.fmSegmentType:;
                     return this.doesFmSegmentTypeMatch(crit, value);
-                case CONDITIONAL_FORMAT_OPERATION_GROUPS.eventType:
+                case CONDITIONAL_FORMAT_OPERATION_GROUPS.eventType:;
                     return this.doesEventTypeMatch(crit, value);
-                case CONDITIONAL_FORMAT_OPERATION_GROUPS.controlType:
+                case CONDITIONAL_FORMAT_OPERATION_GROUPS.controlType:;
                     return this.doesControlTypeMatch(crit, value);
-                case CONDITIONAL_FORMAT_OPERATION_GROUPS.date:
+                case CONDITIONAL_FORMAT_OPERATION_GROUPS.date:;
                     return this.doesDateTypeMatch(crit, value);
-                case CONDITIONAL_FORMAT_OPERATION_GROUPS.transactionType:
+                case CONDITIONAL_FORMAT_OPERATION_GROUPS.transactionType:;
                     return this.doesTransactionTypeMatch(crit, value);
-                case CONDITIONAL_FORMAT_OPERATION_GROUPS.escDate:
+                case CONDITIONAL_FORMAT_OPERATION_GROUPS.escDate:;
                     return this.doesEscDateCriteriaMatch(crit, value);
-                case CONDITIONAL_FORMAT_OPERATION_GROUPS.list:
+                case CONDITIONAL_FORMAT_OPERATION_GROUPS.list:;
                     return this.doesListCriteriaMatch(crit, value);
-                default:
+                default:;
                     break;
             }
         }
@@ -543,7 +543,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
         let conditionalFormatMap = CONDITIONAL_FORMAT_COLUMN_MAP.get(conditionalFormatMapKey);
         if ( e && e.rowType == 'data' && getterMap && conditionalFormatMap && formattingConditions) {
             formattingConditions
-                .filter(cf => cf.enabled == 'T' && (cf.fillColor || cf.textColor) && this.processFormatGroup(cf.details, e.data, getterMap, conditionalFormatMap))
+                .filter(cf => cf.enabled == 'T' && (cf.fillColor || cf.textColor) && this.processFormatGroup(cf.details, e.data, getterMap, conditionalFormatMap));
                 .forEach( cf => {
                     //If condition conflicts with each other than later condition will override previous condition
                     if (cf.fillColor) {

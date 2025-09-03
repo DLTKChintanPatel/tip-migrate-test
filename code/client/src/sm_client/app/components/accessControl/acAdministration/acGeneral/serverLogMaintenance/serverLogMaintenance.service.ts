@@ -10,7 +10,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { LOGGING_LEVEL } from 'src/sm_client/app/components/common/enums-angular';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ServerLogMaintenanceService {
@@ -21,27 +21,27 @@ export class ServerLogMaintenanceService {
     getLogGridColumns(lang: Map<string, string>,self): any {
             let columns : Array<TipGridColumn> = [
                 {
-				"id":	'serverLogMaintenanceGrid1',
-                    "alignment":    'left',
-                    "dataField":    'module',
-                    "caption":      lang["MODULE"],
-                    "allowEditing": false,
+				"id": 'serverLogMaintenanceGrid1',
+                    "alignment": 'left',
+                    "dataField": 'module',
+                    "caption": lang["MODULE"],
+                    "allowEditing": false
                 },
                 {
-				"id":	'serverLogMaintenanceGrid2',
-                    "alignment":      'left',
-                    "dataField":      'logLevel',
-                    "caption":        lang["LOGGING_LEVEL"],
-                    "allowSorting":   false,
+				"id": 'serverLogMaintenanceGrid2',
+                    "alignment": 'left',
+                    "dataField": 'logLevel',
+                    "caption": lang["LOGGING_LEVEL"],
+                    "allowSorting": false,
                     "allowFiltering": false,
-                    "allowEditing":   false,
+                    "allowEditing": false,
                     "lookup" : {
-                        "dataSource": [
+                        "dataSource": [,
                             { "key": LOGGING_LEVEL.DEBUG, "value": LOGGING_LEVEL.DEBUG },
                             { "key": LOGGING_LEVEL.INFO, "value": LOGGING_LEVEL.INFO },
                             { "key": LOGGING_LEVEL.ERROR, "value": LOGGING_LEVEL.ERROR },
                             { "key": LOGGING_LEVEL.TRACE, "value": LOGGING_LEVEL.TRACE }],
-                        "valueExpr":   'key',
+                        "valueExpr": 'key',
                         "displayExpr": 'value'
                     },
                     "cellTemplate": ( container, options ) => {
@@ -49,14 +49,14 @@ export class ServerLogMaintenanceService {
                     }
                 },
                 {
-				"id":	'serverLogMaintenanceGrid3',
-                    "alignment":    'center',
-                    "dataField":    'logButton',
-                    "caption":      lang["LOGS"],
+				"id": 'serverLogMaintenanceGrid3',
+                    "alignment": 'center',
+                    "dataField": 'logButton',
+                    "caption": lang["LOGS"],
                     "cellTemplate": "logButtonEditTemplate",
-                    "allowSorting":   false,
+                    "allowSorting": false,
                     "allowFiltering": false,
-                    "allowEditing":   false,
+                    "allowEditing": false
                 }]
         return columns;
     }
@@ -64,117 +64,117 @@ export class ServerLogMaintenanceService {
     getGridDataSource(lang: Map<string, string>): any {
             let columns : {
                 logLevel?: string;
-                module?: string,
-                moduleKey?: string,
-                logButton?:string, 
+                module?!: string;
+                moduleKey?!: string;
+                logButton?!: string;
     }[] = [
                 {
-                    "module":    lang["ACCESS_CONTROL"],
+                    "module": lang["ACCESS_CONTROL"],
                     "moduleKey": lang["AC_MODULE"],
                     "logButton": ""
                 },
                 {
-                    "module":    lang["ADV_PRODUCT_QUALITY"],
+                    "module": lang["ADV_PRODUCT_QUALITY"],
                     "moduleKey": lang["APQ_MODULE"],
                     "logButton": ""
                 },
                 {
-                    "module":    lang["AUDIT_MANAGEMENT"],
+                    "module": lang["AUDIT_MANAGEMENT"],
                     "moduleKey": lang["AM_MODULE"],
                     "logButton": ""
                 },
                 {
-                    "module":    lang["CORRECTIVE_ACTION"],
+                    "module": lang["CORRECTIVE_ACTION"],
                     "moduleKey": lang["CA_MODULE"],
                     "logButton": ""
                 },
                 {
-                    "module":    lang["CHANGE_MANAGEMENT"],
+                    "module": lang["CHANGE_MANAGEMENT"],
                     "moduleKey": lang["CM_MODULE"],
                     "logButton": ""
                 },
                 {
-                    "module":    lang["COMPLAINT_HANDLING"],
+                    "module": lang["COMPLAINT_HANDLING"],
                     "moduleKey": lang["CH_MODULE"],
                     "logButton": ""
                 },
                 {
-                    "module":    lang["DOCUMENT_MANAGEMENT"],
+                    "module": lang["DOCUMENT_MANAGEMENT"],
                     "moduleKey": lang["DM_MODULE"],
                     "logButton": ""
                 },
                 {
-                    "module":    lang["FAILURE_MODE_EFFECTS"],
+                    "module": lang["FAILURE_MODE_EFFECTS"],
                     "moduleKey": lang["FME_MODULE"],
                     "logButton": ""
                 },
                 {
-                    "module":    lang["GAGE_AND_TOOL_MANAGEMENT"],
+                    "module": lang["GAGE_AND_TOOL_MANAGEMENT"],
                     "moduleKey": lang["GT_MODULE"],
                     "logButton": ""
                 },
                 {
-                    "module":    lang["IN_PROCESS_INSPECTION"],
+                    "module": lang["IN_PROCESS_INSPECTION"],
                     "moduleKey": lang["IP_MODULE"],
                     "logButton": ""
                 },
                 {
-                    "module":    lang["MASTER_DATA"],
+                    "module": lang["MASTER_DATA"],
                     "moduleKey": lang["MD_MODULE"],
                     "logButton": ""
                 },
                 {
-                    "module":    lang["NONCONFORMANCE"],
+                    "module": lang["NONCONFORMANCE"],
                     "moduleKey": lang["NC_MODULE"],
                     "logButton": ""
                 },
                 {
-                    "module":    lang["RECEIVING_INSPECTION"],
+                    "module": lang["RECEIVING_INSPECTION"],
                     "moduleKey": lang["RI_MODULE"],
                     "logButton": ""
                 },
                 {
-                    "module":    lang["RISK_MANAGEMENT"],
+                    "module": lang["RISK_MANAGEMENT"],
                     "moduleKey": lang["RSK_MODULE"],
                     "logButton": ""
                 },
                 {
-                    "module":    lang["SERIALIZED_TEST_AND_INSPECTION"],
+                    "module": lang["SERIALIZED_TEST_AND_INSPECTION"],
                     "moduleKey": lang["SN_MODULE"],
                     "logButton": ""
                 },
                 {
-                    "module":    lang["STATISTICAL_PROCESS_CONTROL"],
+                    "module": lang["STATISTICAL_PROCESS_CONTROL"],
                     "moduleKey": lang["SPC_MODULE"],
                     "logButton": ""
                 },
                 {
-                    "module":    lang["SUPPLIER_MANAGEMENT"],
+                    "module": lang["SUPPLIER_MANAGEMENT"],
                     "moduleKey": lang["SM_MODULE"],
                     "logButton": ""
                 },
                 {
-                    "module":    lang["TEMPERATURE_CONTROLLED_MATERIAL"],
+                    "module": lang["TEMPERATURE_CONTROLLED_MATERIAL"],
                     "moduleKey": lang["TCM_MODULE"],
                     "logButton": ""
                 },
                 {
-                    "module":    lang["TRAINING_MANAGEMENT"],
+                    "module": lang["TRAINING_MANAGEMENT"],
                     "moduleKey": lang["TM_MODULE"],
                     "logButton": ""
                 },
                 {
-                    "module":    lang["INBOUND_INTERFACE_LOGS"],
+                    "module": lang["INBOUND_INTERFACE_LOGS"],
                     "moduleKey": lang["INBOUND_AGENT_LOGS"],
                     "logButton": ""
                 },
                 {
-                    "module":    lang["OUTBOUND_INTERFACE_LOGS"],
+                    "module": lang["OUTBOUND_INTERFACE_LOGS"],
                     "moduleKey": lang["OUTBOUND_AGENT_LOGS"],
                     "logButton": ""
                 },
                 {
-                    "module":    lang["COMMON_LOGS"],
+                    "module": lang["COMMON_LOGS"],
                     "moduleKey": lang["COMMON_LOGS"],
                     "logButton": ""
                 }

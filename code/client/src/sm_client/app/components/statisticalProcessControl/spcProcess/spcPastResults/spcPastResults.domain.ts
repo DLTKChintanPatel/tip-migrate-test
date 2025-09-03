@@ -9,22 +9,22 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type SpcPastResultsGroupEventTypes= "LANGUAGE_READY" | "UPDATE_LANG" | "SPC_PAST_RESULTS_RECORD_CHANGED";
 const AP = new WeakMap();
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SpcPastResultsDomain extends EventQueueService<SpcPastResultsGroupEventTypes, any> implements DomainInterface{
-    currentSelectedRecord: SpcSubgroupDTO;
-    currentRecordIndex: number;
-    gridData: SpcSubgroupDTO[];
-    originalData: SpcSubgroupDTO[];
-    gridDataResults: any[];
-    points: any[];
-    firstLoad: boolean;
-    mapSource: any;
-    standalone: boolean;
-    readOnly: boolean;
-    caPwadmin: any;
-    sessionAvailable: boolean;
-    query: any;
+    currentSelectedRecord: SpcSubgroupDTO,
+    currentRecordIndex: number,
+    gridData: SpcSubgroupDTO[],
+    originalData: SpcSubgroupDTO[],
+    gridDataResults: any[],
+    points: any[],
+    firstLoad: boolean,
+    mapSource: any,
+    standalone: boolean,
+    readOnly: boolean,
+    caPwadmin: any,
+    sessionAvailable: boolean,
+    query: any,
     userData: any;
     constructor () {
         super();
@@ -62,7 +62,7 @@ export class SpcPastResultsDomain extends EventQueueService<SpcPastResultsGroupE
     }   
 
     onBusinessUnitUpdated(userData: any) {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any) {

@@ -29,31 +29,31 @@ import { ServerLogMaintenanceService } from "./serverLogMaintenance.service";
         GridComponent,
         DxHtmlEditorModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
 })
 
 export class ServerLogMaintenance extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    serverLogMaintenanceService: ServerLogMaintenanceService;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    serverLogGridContainer: string;
-    serverLogGridConfig: TipGridConfig<any>;
-    isReadOnly: boolean;
-    prevAttachGrp: number;
+    serverLogMaintenanceService: ServerLogMaintenanceService,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    serverLogGridContainer: string,
+    serverLogGridConfig: TipGridConfig<any>,
+    isReadOnly: boolean,
+    prevAttachGrp: number,
     dataSource: {
         logLevel?: string;
-        module?: string,
-        moduleKey?: string,
-        logButton?:string, 
+        module?!: string;
+        moduleKey?!: string;
+        logButton?!: string;
     }[] = [];
     currentSelectedTemplate: {
         businessUnit?: string; emailTo?: string; emailCc?: string; emailFrom?: string; emailSubject?: string; emailBody?: string; 
 } = {};
     logResponse: {
-        logMsg?: string,
-        module?: string,
-        logLevel?:string, 
+        logMsg?!: string;
+        module?!: string;
+        logLevel?!: string;
     } = {};
     emailAttachmentSettings: TipAttachmentSettings;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -99,7 +99,7 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
         ($(modal.nativeElement).find('.modal-content') as any).draggable({ "handle": '.modal-header' });
         $(modal.nativeElement).on('show.bs.modal', () => {
             $(this).find('.modal-body').css({
-                'max-height': '100%'
+                'max-height'!: '100%';
             });
         });
         $(modal.nativeElement).on('shown.bs.modal', () => {
@@ -122,11 +122,11 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
 
     defaultEmailDetails() : void {
         this.currentSelectedTemplate = {
-            "emailTo":      "",
-            "emailCc":      "",
-            "emailFrom":    "",
+            "emailTo": "",
+            "emailCc": "",
+            "emailFrom": "",
             "emailSubject": "",
-            "emailBody":    ""
+            "emailBody": ""
         };
     }
 
@@ -141,7 +141,7 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
         };
 
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": true, // Setting up update ability for future updates when log level can be changed
         };
 
@@ -193,16 +193,16 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
     getServerLogs(moduleName, logLevel) : void {
         // TODO: Fix hlog usage - $log.info('getServerLogs ');
         let params : ServerLogRequestDTO = {
-            "module":   moduleName,
-            "logLevel": logLevel,
+            "module": moduleName,
+            "logLevel": logLevel
         };
         this.serverLogMaintenanceService.getServerLogs(params).subscribe((data)=>{
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.logResponse = {
-                    "logMsg":   data.logMsg,
-                    "module":   moduleName,
+                    "logMsg": data.logMsg,
+                    "module": moduleName,
                     "logLevel": logLevel
                 };
                 ($(this.viewLogModal.nativeElement) as any).modal('show');
@@ -230,16 +230,16 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
         let selectedRows = dataGrid.getSelectedRowsData();
         let moduleLogLevelList = selectedRows.map(item => {
             return {
-                "module":   item.moduleKey,
+                "module": item.moduleKey,
                 "logLevel": item.logLevel
-            };
+            }
         });
 
         this.currentSelectedTemplate.emailSubject = this.buildEmailSubject(moduleLogLevelList);
 
         let params :ServerLogRequestDTO = {
             "moduleLogLevelList": moduleLogLevelList,
-            "businessUnit":       this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
         this.serverLogMaintenanceService.getServerLogsForEmail(params).subscribe((response)=>{
@@ -290,15 +290,15 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
 
     loadDefaultAttachmentSettings() : void {
         this.emailAttachmentSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "AC",
+            "isViewOnly": false,
+            "moduleType": "AC",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
     }
 
@@ -322,8 +322,8 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
         hideModal('#emailSendingModal');
         if (this.emailAttachmentSettings.attachmentGrp > 0 ) {
             let attachmentInfoParams : AttachmentRequestDTO = {
-                "moduleType":    "AC",
-                "businessUnit":  this.emailAttachmentSettings.businessUnit,
+                "moduleType": "AC",
+                "businessUnit": this.emailAttachmentSettings.businessUnit,
                 "attachmentGrp": this.emailAttachmentSettings.attachmentGrp
             };
             this.serverLogMaintenanceService.deleteServerLogEmailAttachments(attachmentInfoParams, true);
@@ -334,13 +334,13 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
         TipAttachmentBarComponent.saveAttachmentBars([ this.emailAttachmentBarComponent ]).then(() => {
             this.currentSelectedTemplate.businessUnit = this.userData.businessUnit;
             let attachmentInfoParams = {
-                "moduleType":    "AC",
-                "businessUnit":  this.emailAttachmentSettings.businessUnit,
+                "moduleType": "AC",
+                "businessUnit": this.emailAttachmentSettings.businessUnit,
                 "attachmentGrp": this.emailAttachmentSettings.attachmentGrp
             };
 
             let params = {
-                "emailInfo":      this.currentSelectedTemplate,
+                "emailInfo": this.currentSelectedTemplate,
                 "attachmentInfo": attachmentInfoParams
             };
             this.serverLogMaintenanceService.sendServerLogEmail(params).subscribe(data => {

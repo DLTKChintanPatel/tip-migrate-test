@@ -13,24 +13,24 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ProgramToNotificationRelationDomainEventTypes = DomainEventTypes | 'PROGRAM_CODE_CHANGED';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ProgramToNotificationRelationDomain extends EventQueueService<ProgramToNotificationRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GProgramCode, ProgramToNotificationRelationDomainEventTypes> {
-    businessUnit: string;
-    originalGridData: GProgramCode [];
-    currentGridResults: GProgramCode [];
-    currentSelectedRecord: GProgramCode;
-    currentRecordIndex: number;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    newRecord: boolean;
-    queryData: ProgramCodeListRequestDTO;
-    userData: ProgramCodeListRequestDTO;
-    dataGrid: GridComponent;
-    viewOnly: boolean;
-    recordEdited: boolean;
+    businessUnit: string,
+    originalGridData: GProgramCode [],
+    currentGridResults: GProgramCode [],
+    currentSelectedRecord: GProgramCode,
+    currentRecordIndex: number,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    newRecord: boolean,
+    queryData: ProgramCodeListRequestDTO,
+    userData: ProgramCodeListRequestDTO,
+    dataGrid: GridComponent,
+    viewOnly: boolean,
+    recordEdited: boolean,
     programToNotificationData: GtProgramToLoginResponseDTO[];
     
     constructor() {
@@ -155,12 +155,12 @@ export class ProgramToNotificationRelationDomain extends EventQueueService<Progr
 
     clearQueryData(){
         this.queryData = {
-            programCode:   '',
-            programDesc:   ''
+            programCode: '',
+            programDesc: ''
         };
         this.userData = {
-            programCode:   '',
-            programDesc:   ''
+            programCode: '',
+            programDesc: ''
         };
     }
 }

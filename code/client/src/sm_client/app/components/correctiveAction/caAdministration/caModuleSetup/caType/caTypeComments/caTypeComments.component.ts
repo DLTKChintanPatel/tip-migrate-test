@@ -23,19 +23,19 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         DxHtmlEditorModule,
         FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
 })
 export class CaTypeComments extends CaTypeCommonController implements OnInit, OnDestroy {
-	caTypeCommentsService: CaTypeCommentsService;
-	caTypeService: CaTypeService;
-	domain: CaTypeDomain;
+	caTypeCommentsService: CaTypeCommentsService,
+	caTypeService: CaTypeService,
+	domain: CaTypeDomain,
 	angularDataService: AngularDataService;
 
 	@ViewChild("caTypeCommentsEditor") caTypeCommentsEditorComponent: DxHtmlEditorComponent;
     @ViewChild("caTypeCommentsAttachments") caTypeAttachment: TipAttachmentBarComponent;
-	caTypeAttachmentSettings: TipAttachmentSettings;
-    loading: boolean;
-	suppressSave: any;
+	caTypeAttachmentSettings: TipAttachmentSettings,
+    loading: boolean,
+	suppressSave: any,
 	vari: any;
 
 	constructor(caTypeCommentsService: CaTypeCommentsService,
@@ -74,15 +74,15 @@ export class CaTypeComments extends CaTypeCommonController implements OnInit, On
 
 	initializeAttachmentBar() {
         this.caTypeAttachmentSettings = {
-            "isViewOnly":          this.domain.isScreenReadOnly,
-            "moduleType":          "CA",
+            "isViewOnly": this.domain.isScreenReadOnly,
+            "moduleType": "CA",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.domain.currentSelectedRecord.businessUnit,
-            "attachmentGrp":       this.domain.currentSelectedRecord.attachmentGrp,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "attachmentGrp": this.domain.currentSelectedRecord.attachmentGrp,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.caTypeAttachmentSettings);
         this.domain.allAttachmentBarComponents = [ this.caTypeAttachment ];
@@ -98,9 +98,9 @@ export class CaTypeComments extends CaTypeCommonController implements OnInit, On
 	loadCaTypeComments() {
         if (this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.caTypeCommentsUpdated) {
             let caTypeCommentsRequestDto = {
-                "moduleType":   "CA",
-                "rStatus":      "A",
-                "mtsn":         this.domain.currentSelectedRecord.commentsMtsn,
+                "moduleType": "CA",
+                "rStatus": "A",
+                "mtsn": this.domain.currentSelectedRecord.commentsMtsn,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             if (caTypeCommentsRequestDto.mtsn != null && caTypeCommentsRequestDto.mtsn != 0) {

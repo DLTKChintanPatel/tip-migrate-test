@@ -24,6 +24,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   }
 ]),
         BusinessUnitOracleInterfaceComponent
-    ],
+    ]
 })
 export class BusinessUnitOracleInterfaceModule {};

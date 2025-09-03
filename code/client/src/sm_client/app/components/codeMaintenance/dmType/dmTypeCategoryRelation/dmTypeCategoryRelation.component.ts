@@ -36,22 +36,22 @@ import { DmTypeService } from '../dmType.service';
 export class DmTypeCategoryRelation extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmTypeToCategoryRelRequestDTO, DmTypeDomain, DmTypeCategoryRelationService> {
 
-    domain: DmTypeDomain;
-    relationService: DmTypeCategoryRelationService;
-    selectedRelationIndex: number;
-    selectedRelation: DmTypeToCategoryRelRequestDTO;
-    selectedRelationOriginalData: DmTypeToCategoryRelRequestDTO;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: DmTypeToCategoryRelRequestDTO[];
-    originalGridData: DmTypeToCategoryRelRequestDTO[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<DmTypeToCategoryRelRequestDTO>;
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    gridContainerGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    thisContext: DmTypeCategoryRelation;
+    domain: DmTypeDomain,
+    relationService: DmTypeCategoryRelationService,
+    selectedRelationIndex: number,
+    selectedRelation: DmTypeToCategoryRelRequestDTO,
+    selectedRelationOriginalData: DmTypeToCategoryRelRequestDTO,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: DmTypeToCategoryRelRequestDTO[],
+    originalGridData: DmTypeToCategoryRelRequestDTO[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<DmTypeToCategoryRelRequestDTO>,
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    gridContainerGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    thisContext: DmTypeCategoryRelation,
     invalidDMCategoryCode: boolean;
     @ViewChild("dmTypeCategoryRelationGrid") dataGrid: GridComponent;
     dmCategoryFindForm = new LazyLoadedChildHelper<DmCategoryFindFormComponent>();
@@ -156,7 +156,7 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
 
     getGridConfig(): TipGridConfig<DmTypeToCategoryRelRequestDTO> {
         let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmTypeToCategoryRelRequestDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmTypeToCategoryRelRequestDTO;
             DmTypeDomain, DmTypeCategoryRelationService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
@@ -202,7 +202,7 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
             "dmTypeToCatRelPk": 0,
             "dmTypeCode":       this.domain.dmType.dmTypeCode,
             "businessUnit":     this.domain.dmType.businessUnit,
-            "dmCategory":       "",
+            "dmCategory":       ""
         };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
@@ -239,7 +239,7 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
         let params: DmTypeToCatRelRequestDTO = {
             "dmTypeCode":         this.domain.dmType.dmTypeCode,
             "businessUnit":       this.domain.dmType.businessUnit,
-            "dmTypeToCatRelList": [this.selectedRelation],
+            "dmTypeToCatRelList": [this.selectedRelation]
         };
 
         this.relationService.updateSaveRelationRecord(params).subscribe(data => {
@@ -333,8 +333,7 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
             "businessUnit":   this.userData.businessUnit
         };
 
-        this.tipSharedService.angularDataService.getDmCategoryList(params)
-            .subscribe(data => {
+        this.tipSharedService.angularDataService.getDmCategoryList(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

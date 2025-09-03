@@ -30,10 +30,10 @@ export class ConsumableItemFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<GtConsumables[]>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -47,16 +47,16 @@ export class ConsumableItemFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'consumableItemFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,27 +65,27 @@ export class ConsumableItemFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'itemNumber',
-                "caption":   this.lang.CONSUMABLE_ITEM
+                "caption": this.lang.CONSUMABLE_ITEM
             },
             {
                 "alignment": 'center',
                 "dataField": 'itemDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'category',
-                "caption":   this.lang.CATEGORY_CODE
+                "caption": this.lang.CATEGORY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'manufacturer',
-                "caption":   this.lang.MANUFACTURER
+                "caption": this.lang.MANUFACTURER
             },
             {
                 "alignment": 'center',
                 "dataField": 'cost',
-                "caption":   this.lang.COST
+                "caption": this.lang.COST
             }
         ];
 
@@ -96,7 +96,7 @@ export class ConsumableItemFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
         let params : GtConsumablesListRequestDTO = {
             ...this.findFormData,
-            "rStatus":      "A",
+            "rStatus": "A",
             "businessUnit": this.userData.businessUnit
         };
 
@@ -112,7 +112,7 @@ export class ConsumableItemFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

@@ -17,7 +17,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class RskTypeEscalationComponent extends RskTypeCommonController implements OnInit, OnDestroy {
     templateFindFormDataField: string;

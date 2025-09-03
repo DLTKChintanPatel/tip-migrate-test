@@ -22,12 +22,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class ComplaintCodeFormView extends ComplaintCodeCommonController implements OnInit, OnDestroy{
-    complaintCodeFormViewService: ComplaintCodeFormViewService;
-    angularDataService: AngularDataService;
-    domain: ComplaintCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    complaintCodeFormViewService: ComplaintCodeFormViewService,
+    angularDataService: AngularDataService,
+    domain: ComplaintCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     record: any;
     constructor( complaintCodeFormViewService: ComplaintCodeFormViewService, angularDataService: AngularDataService,navigationService : NavigationService,
                 tipSharedService: TipSharedService, complaintCodeDomain: ComplaintCodeDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -72,7 +72,7 @@ export class ComplaintCodeFormView extends ComplaintCodeCommonController impleme
         this.subscribeToEventQueueService(this.domain, 'CREATE_DATA', () => {
             this.record = [];
             this.record = {
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit
             };
         })
 
@@ -88,8 +88,8 @@ export class ComplaintCodeFormView extends ComplaintCodeCommonController impleme
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
@@ -97,8 +97,8 @@ export class ComplaintCodeFormView extends ComplaintCodeCommonController impleme
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

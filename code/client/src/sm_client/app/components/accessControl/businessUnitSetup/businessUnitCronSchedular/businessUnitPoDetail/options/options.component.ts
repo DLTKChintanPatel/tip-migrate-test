@@ -23,13 +23,13 @@ const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
         CommonModule,
         FormsModule,
         DxCheckBoxModule
-    ],    
+    ]    
 })
 export class OptionsComponent extends BusinessUnitPoDetailCommonController implements OnInit, OnDestroy {
 
-    queryData: AgentInfoDTO;
-    interfaceAgentOptionsData: TPODetailOptions;
-    checkBoxValueChangeAfterNavigation: boolean;
+    queryData: AgentInfoDTO,
+    interfaceAgentOptionsData: TPODetailOptions,
+    checkBoxValueChangeAfterNavigation: boolean,
     prevValue: boolean = null;
 
     constructor(private optionsService: OptionsService, businessUnitPoDetailService: BusinessUnitPoDetailService,
@@ -65,7 +65,7 @@ export class OptionsComponent extends BusinessUnitPoDetailCommonController imple
     }
 
     setRecord() {
-        let optionsData: any = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}));
+        let optionsData: any = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {});)
         // if(this.prevValue != optionsData.ReprocessRouteCode) {
         //     this.checkBoxValueChangeAfterNavigation = true;
         //  } else {
@@ -82,20 +82,19 @@ export class OptionsComponent extends BusinessUnitPoDetailCommonController imple
         agentOptionsJson[AGENT_OPTION_KEY] = lodash.cloneDeep(this.interfaceAgentOptionsData);
         agentOptionsString = JSON.stringify(agentOptionsJson);
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk":  this.userData.agentStatusPk,
-            "businessUnit":   this.userData.businessUnit,
-            "agentOptions":   agentOptionsString,
+            "agentStatusPk": this.userData.agentStatusPk,
+            "businessUnit": this.userData.businessUnit,
+            "agentOptions": agentOptionsString,
             "updateSchedule": true,
-            "updateOptions":  false
+            "updateOptions": false
         };
-        this.optionsService.saveAgentsInfo(params)
-            .subscribe(data => {
+        this.optionsService.saveAgentsInfo(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
                     this.domain.recordEdited = false;
                     this.domain.agentData = data.agentInfo ? data.agentInfo : {};
-                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {}));
+                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.poDetailOptionsData', {});)
                     this.userData = lodash.cloneDeep(this.domain.agentData);
                 }
             });

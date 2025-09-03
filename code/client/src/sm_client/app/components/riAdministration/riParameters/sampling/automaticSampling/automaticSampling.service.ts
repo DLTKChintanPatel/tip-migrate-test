@@ -8,7 +8,7 @@ import { pwAdminRequestDTO } from 'src/sm_client/app/common/dataservice/dto/pwAd
 import { RISetupVersionRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rISetupVersionRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class AutomaticSamplingService {

@@ -9,11 +9,11 @@ import { NcNotificationTemplate } from "./ncNotificationTemplate.component";
 
   name: "app.ncnotificationtemplate",
   url: "/ncnotificationtemplate",
-  component: NcNotificationTemplate,
+  component: NcNotificationTemplate
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { NcNotificationTemplate } from "./ncNotificationTemplate.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ncnotificationtemplate'])
+// this.router.navigate(['/ncnotificationtemplate']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncNotificationTemplate')])
+// this.router.navigate([this.navigationService.getRouteForState('ncNotificationTemplate')]);

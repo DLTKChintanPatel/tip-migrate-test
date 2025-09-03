@@ -9,7 +9,7 @@ import { RiskAssessmentLevelListRequestDTO } from 'src/sm_client/app/common/data
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class FmeTrackingReportService {

@@ -28,50 +28,50 @@ export class SfeTestInspectListService {
             {
                 "alignment": "center",
                 "dataField": 'serialnum',
-                "caption":   lang['SERIAL_NUMBER'],
+                "caption": lang['SERIAL_NUMBER'],
                 // visible: isSerailized
             }, {
                 "alignment": "center",
                 "dataField": 'snsn',
-                "caption":   lang['SEQUENCE_NUMBER'],
+                "caption": lang['SEQUENCE_NUMBER']
             }, {
                 "alignment": "center",
                 "dataField": 'dateCodeQuantity',
-                "caption":   lang['INSPECTION_QTY'],
+                "caption": lang['INSPECTION_QTY']
             }, {
                 "alignment": "center",
                 "dataField": 'defectQty',
-                "caption":   lang['DEFECT_QTY'],
+                "caption": lang['DEFECT_QTY']
             }, {
                 "alignment": "center",
                 "dataField": 'defectnum',
-                "caption":   lang['DEFECT_CODE'],
+                "caption": lang['DEFECT_CODE']
             }, {
                 "alignment": "center",
                 "dataField": 'retestInsp',
-                "caption":   lang['REINSPECTION'],
-                "dataType":  'boolean'
+                "caption": lang['REINSPECTION'],
+                "dataType": 'boolean'
             }, {
                 "alignment": "center",
                 "dataField": 'operation',
-                "caption":   lang['OPERATION_CODE'],
+                "caption": lang['OPERATION_CODE']
             }, {
                 "alignment": "center",
                 "dataField": 'stepOrder',
-                "caption":   lang['OPERATION']
+                "caption": lang['OPERATION']
             }, {
                 "alignment": "center",
                 "dataField": 'stepOrderSub',
-                "caption":   lang['SUB_STEP_ORDER']
+                "caption": lang['SUB_STEP_ORDER']
             }, {
                 "alignment": "center",
                 "dataField": 'opdatetime',
-                "caption":   lang['DATE_COMPLETED'],
-                "dataType":  "datetime",
+                "caption": lang['DATE_COMPLETED'],
+                "dataType": "datetime"
             }, {
                 "alignment": "center",
                 "dataField": 'operator',
-                "caption":   lang['COMPLETED_BY'],
+                "caption": lang['COMPLETED_BY'],
                 "cellTemplate": "operatorViewTemplate"
             }
         ];

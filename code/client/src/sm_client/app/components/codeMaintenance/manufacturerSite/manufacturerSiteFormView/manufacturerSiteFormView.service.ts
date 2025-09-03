@@ -5,7 +5,7 @@ import {ManufacturerSiteUpdateRequestDTO} from "src/sm_client/app/common/dataser
 import {map} from "rxjs/operators";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class ManufacturerSiteFormViewService {
@@ -16,7 +16,7 @@ export class ManufacturerSiteFormViewService {
     }
 
     saveManufacturerSite(params: ManufacturerSiteUpdateRequestDTO) {
-        return this.angularDataService.saveOrUpdateManufacturerSite(params)
+        return this.angularDataService.saveOrUpdateManufacturerSite(params);
             .pipe(map(response => response.body));
     }
 }

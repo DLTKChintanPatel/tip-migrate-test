@@ -3,7 +3,7 @@ import {Injectable} from "@angular/core";
 import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class WorkShiftListService {
@@ -15,33 +15,33 @@ export class WorkShiftListService {
         let columns: Array<TipGridColumn> = [{
             "alignment": 'center',
             "dataField": 'workShift',
-            "caption":   lang['WORK_SHIFT']
+            "caption": lang['WORK_SHIFT']
         },
         {
-				"id":	'workShiftListGrid1',
+				"id": 'workShiftListGrid1',
             "alignment": 'center',
             "dataField": 'workShiftDesc',
-            "caption":   lang['DESCRIPTION']
+            "caption": lang['DESCRIPTION']
         },
         {
-				"id":	'workShiftListGrid2',
+				"id": 'workShiftListGrid2',
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang['BUSINESS_UNIT']
+            "caption": lang['BUSINESS_UNIT']
         },
         {
-				"id":	'workShiftListGrid3',
+				"id": 'workShiftListGrid3',
             "alignment": 'center',
             "dataField": 'revisedBy',
-            "caption":   lang['REVISED_BY']
+            "caption": lang['REVISED_BY']
         },
         {
-				"id":	'workShiftListGrid4',
+				"id": 'workShiftListGrid4',
             "alignment": 'center',
-            "dataType":  'date',
+            "dataType": 'date',
             "dataField": 'dateRevised',
-            "format":    'MM/dd/yyyy HH:mm:ss',
-            "caption":   lang['DATE_REVISED']
+            "format": 'MM/dd/yyyy HH:mm:ss',
+            "caption": lang['DATE_REVISED']
         }
         ];
         return columns;

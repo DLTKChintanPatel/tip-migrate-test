@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class PotentialAreasOfImpactList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    potentialAreasOfImpactListService: PotentialAreasOfImpactListService;
-    domain: PotentialAreasOfImpactDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    potentialAreasOfImpactListService: PotentialAreasOfImpactListService,
+    domain: PotentialAreasOfImpactDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<RskPotAreaOfImpact> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(potentialAreasOfImpactListService: PotentialAreasOfImpactListService, angularDataService: AngularDataService,
-        potentialAreasOfImpactDomain: PotentialAreasOfImpactDomain, 
+        potentialAreasOfImpactDomain: PotentialAreasOfImpactDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("potentialAreasOfImpactList", angularDataService, navigationService, potentialAreasOfImpactDomain, tipSharedService);
 

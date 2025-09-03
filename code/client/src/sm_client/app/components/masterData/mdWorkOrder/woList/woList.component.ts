@@ -35,20 +35,20 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
     ],})
 export class WOListComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
    
-    woListGridContainer: string;
-    woListGridGenericName: string;
-    woListgridCanEdit: boolean;
-    woListGridHelper: GridHelper;
-    woListGridConfig: TipGridConfig<WorkOrderQueryResultMod>;
-    gridCanEdit: boolean;
-    woListGridData: WorkOrderQueryResultMod[];
-    mapSource: DataSource;
-    sfeWoPriority: string;
-    prioritySequence: number;
-    clearExisting: boolean;
+    woListGridContainer: string,
+    woListGridGenericName: string,
+    woListgridCanEdit: boolean,
+    woListGridHelper: GridHelper,
+    woListGridConfig: TipGridConfig<WorkOrderQueryResultMod>,
+    gridCanEdit: boolean,
+    woListGridData: WorkOrderQueryResultMod[],
+    mapSource: DataSource,
+    sfeWoPriority: string,
+    prioritySequence: number,
+    clearExisting: boolean,
     priorityAndPrioritySeqMap: Map<string,string>;
-    woRowData: WorkOrderQueryResultMod;
-    firstLoad: boolean;
+    woRowData: WorkOrderQueryResultMod,
+    firstLoad: boolean,
     customStore: CustomStore;
 
     @ViewChild("woListGrid") woListGridComponent: GridComponent;
@@ -148,8 +148,8 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
 			"gridContainer": this.woListGridContainer,
 			"gridHelper": this.woListGridHelper,
 			"isMultiSelect": this.domain.fromSfeWoPriorty,
-            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
-			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
+            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns();
+			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord);
 		} as TipGridConfigPreparationParams;
 	}
     setupCustomStoreForQuery(params: QueryBuilderQueryType) {      
@@ -189,8 +189,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
             if (params) {
                 this.domain.query = lodash.cloneDeep(params);
             }
-        return firstValueFrom(this.woQueryService.getWOQueryResultWithPagination(params))
-          .then((data) => {
+        return firstValueFrom(this.woQueryService.getWOQueryResultWithPagination(params)).then((data) => {
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
               let warningMessage = this.getVariMessage(data.message);
               this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -295,13 +294,13 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
         }
 
         let workOrderList = selectedWorkOrderList.map(item => {
-            return item.workOrder;
+            return item.workOrder
         });
         let params: MassUpdateOrSaveSfePriorityRequsetDTO = {
             "workOrderList": workOrderList,
-            "priority":      this.sfeWoPriority,
-            "isDelete":      this.clearExisting == null ? false : this.clearExisting,
-            "businessUnit":  this.userData.businessUnit
+            "priority": this.sfeWoPriority,
+            "isDelete":      this.clearExisting == null ? false !: this.clearExisting;
+            "businessUnit": this.userData.businessUnit
         };
         this.woListService.massUpdateWorkOrderSfePriority(params).subscribe(data=> {
             if (data.message) {
@@ -366,7 +365,7 @@ export class WOListComponent extends MdWorkOrderCommonController implements OnIn
     getPriorityAndPrioritySeqMap(): void {
         this.priorityAndPrioritySeqMap = new Map();
         this.domain.sfeWoPriorities.forEach(item => {
-            this.priorityAndPrioritySeqMap[item.priority] = item.prioritySequence;
+            this.priorityAndPrioritySeqMap[item.priority] = item.prioritySequence
         });
     }
 

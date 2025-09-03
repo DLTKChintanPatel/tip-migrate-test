@@ -3,7 +3,7 @@ import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class AuditManagementModuleService{
     angularDataService: AngularDataService;
@@ -13,12 +13,12 @@ export class AuditManagementModuleService{
     }
 
     getModuleSetupDataForAM(params) {
-        return this.angularDataService.getModuleSetupDataForAM(params)
+        return this.angularDataService.getModuleSetupDataForAM(params);
             .pipe(map(response => response.body));
     }
 
     saveOrUpdateAuditManagementModule(params) {
-        return this.angularDataService.saveOrUpdateAuditManagementModule(params)
+        return this.angularDataService.saveOrUpdateAuditManagementModule(params);
             .pipe(map(response => response.body));
     }
 }

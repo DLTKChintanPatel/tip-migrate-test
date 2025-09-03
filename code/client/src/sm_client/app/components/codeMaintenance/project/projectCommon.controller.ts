@@ -10,8 +10,8 @@ import * as lodash from 'lodash';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 export class ProjectCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    projectService: any;
+    messageDialogBoxService: MessageDialogBoxService,
+    projectService: any,
     domain: ProjectDomain;
  
     constructor(name: string, ProjectService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, ProjectDomain: ProjectDomain, tipSharedService: TipSharedService, private router: Router) {

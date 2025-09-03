@@ -61,7 +61,7 @@ import { SfeNcTaskPlanModule } from "./sfeNcTaskPlan/sfeNcTaskPlan.module";
     path: '',
     component: SfeNcActionHistoryModule
   }
-])
+]);
     ]
 })
 export class SfeNonconformanceModule {}

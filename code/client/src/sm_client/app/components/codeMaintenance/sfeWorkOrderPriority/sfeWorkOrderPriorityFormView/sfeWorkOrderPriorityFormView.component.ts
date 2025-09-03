@@ -19,14 +19,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class SfeWorkOrderPriorityFormView extends BaseComponentController implements OnInit, OnDestroy {
-    sfeWorkOrderPriorityFormViewService: SfeWorkOrderPriorityFormViewService;
-    angularDataService: AngularDataService;
-    domain: SfeWorkOrderPriorityDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newSfeWorkOrderPriorityRecord: any;
-    record: SfeWorkOrderPriority;
-    vari: any[];
+    sfeWorkOrderPriorityFormViewService: SfeWorkOrderPriorityFormViewService,
+    angularDataService: AngularDataService,
+    domain: SfeWorkOrderPriorityDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newSfeWorkOrderPriorityRecord: any,
+    record: SfeWorkOrderPriority,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -99,8 +99,8 @@ export class SfeWorkOrderPriorityFormView extends BaseComponentController implem
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -108,8 +108,8 @@ export class SfeWorkOrderPriorityFormView extends BaseComponentController implem
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

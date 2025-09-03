@@ -33,40 +33,40 @@ export class DmReleaseService {
     getSerialAssignGridColumns(lang: Map<string, string>, readOnly: boolean): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'approvalGroup',
-                "dataType":     'string',
-                "caption":      lang['APPROVAL_GROUP_LOGIN_ID'],
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "dataType": 'string',
+                "caption": lang['APPROVAL_GROUP_LOGIN_ID'],
                 "allowEditing": !readOnly,
                 "cellTemplate": readOnly? null: "approvalGroupLoginIdViewTemplate",
                 "editCellTemplate": readOnly? null: "approvalGroupLoginIdEditTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'nextEscDate',
-                "dataType":     'date',
-                "caption":      lang['DATE_NEXT_EXCALATION_DUE'],
+                "alignment": 'center',
+                "dataField": 'nextEscDate',
+                "dataType": 'date',
+                "caption": lang['DATE_NEXT_EXCALATION_DUE'],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'lastEscLoginid',
-                "dataType":     'string',
-                "caption":      lang['LAST_EXCALATION_ID'],
+                "alignment": 'center',
+                "dataField": 'lastEscLoginid',
+                "dataType": 'string',
+                "caption": lang['LAST_EXCALATION_ID'],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'isVerified',
-                "dataType":     'string',
-                "caption":      lang['IS_DOCUMENT_VIEWED'],
+                "alignment": 'center',
+                "dataField": 'isVerified',
+                "dataType": 'string',
+                "caption": lang['IS_DOCUMENT_VIEWED'],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'docReviewDate',
-                "dataType":     'datetime',
-                "caption":      lang['DATE_DOCUMENT_VIEWED'],
+                "alignment": 'center',
+                "dataField": 'docReviewDate',
+                "dataType": 'datetime',
+                "caption": lang['DATE_DOCUMENT_VIEWED'],
                 "allowEditing": false
             },
             // {
@@ -77,55 +77,55 @@ export class DmReleaseService {
             //     "allowEditing": false
             // },
             {
-                "alignment":    'center',
-                "dataField":    'docRev',
-                "dataType":     'string',
-                "caption":      lang['DOCUMENT_REVISION'],
+                "alignment": 'center',
+                "dataField": 'docRev',
+                "dataType": 'string',
+                "caption": lang['DOCUMENT_REVISION'],
                 "allowEditing": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplier',
-                "dataType":  'string',
-                "caption":   lang["SUPPLIER"],
+                "dataType": 'string',
+                "caption": lang["SUPPLIER"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly',
                 // "cellTemplate": "supplierViewTemplate",
-                // "editCellTemplate": "supplierEditTemplate",
+                // "editCellTemplate": "supplierEditTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'supplierName',
-                "dataType":     'string',
-                "caption":      lang["SUPPLIER_NAME"],
+                "alignment": 'center',
+                "dataField": 'supplierName',
+                "dataType": 'string',
+                "caption": lang["SUPPLIER_NAME"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'siteCode',
-                "dataType":     'string',
-                "caption":      lang["SITE_CODE"],
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "dataType": 'string',
+                "caption": lang["SITE_CODE"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'customer',
-                "dataType":  'string',
-                "caption":   lang["CUSTOMER"],
+                "dataType": 'string',
+                "caption": lang["CUSTOMER"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly',
                 // "cellTemplate": "customerViewTemplate",
                 // "editCellTemplate": "customerEditTemplate"
             },
             {
-                "alignment":    'center',
-                "dataField":    'customerName',
-                "dataType":     'string',
-                "caption":      lang["CUSTOMER_NAME"],
+                "alignment": 'center',
+                "dataField": 'customerName',
+                "dataType": 'string',
+                "caption": lang["CUSTOMER_NAME"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
 
         ];

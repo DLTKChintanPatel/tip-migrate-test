@@ -22,135 +22,135 @@ export class WOBomService {
             {
                 "alignment": 'center',
                 "dataField": 'llPartNumber',
-                "caption":   lang.PART_NUMBER
+                "caption": lang.PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'llPnRev',
-                "caption":   lang.PART_REVISION
+                "caption": lang.PART_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'llOrder',
-                "caption":   lang.DISPLAY_ORDER
+                "caption": lang.DISPLAY_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'llCustCode',
-                "caption":   lang.CUSTOMER_CODE
+                "caption": lang.CUSTOMER_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'llRefDesignator',
-                "caption":   lang.REFERENCE_DESIGNATOR
+                "caption": lang.REFERENCE_DESIGNATOR
             },
             {
                 "alignment": 'center',
                 "dataField": 'llQuantity',
-                "caption":   lang.QUANTITY
+                "caption": lang.QUANTITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'llQtyType',
-                "caption":   lang.QUANTITY_TYPE
+                "caption": lang.QUANTITY_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'traceBySerialNumber',
-                "caption":   lang.TRACE_BY_SERIAL_NUMBER
+                "caption": lang.TRACE_BY_SERIAL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'traceByLotCode',
-                "caption":   lang.TRACE_BY_LOT_CODE
+                "caption": lang.TRACE_BY_LOT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'traceByDateCode',
-                "caption":   lang.TRACE_BY_DATE_CODE
+                "caption": lang.TRACE_BY_DATE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'traceByReceiverNumber',
-                "caption":   lang.TRACE_BY_RECEIVER_NUMBER
+                "caption": lang.TRACE_BY_RECEIVER_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'traceByHeatCode',
-                "caption":   lang.TRACE_BY_HEAT_CODE
+                "caption": lang.TRACE_BY_HEAT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'traceByTraceCode',
-                "caption":   lang.TRACE_BY_TRACE_CODE
+                "caption": lang.TRACE_BY_TRACE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'traceByUid',
-                "caption":   lang.TRACE_BY_UID
+                "caption": lang.TRACE_BY_UID
             },
             {
                 "alignment": 'center',
                 "dataField": 'llComponentFindNumber',
-                "caption":   lang.COMPONENT_FIND_NUMBER
+                "caption": lang.COMPONENT_FIND_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'llComponentLnNumber',
-                "caption":   lang.COMPONENT_LINE_NUMBER
+                "caption": lang.COMPONENT_LINE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'llComponentType',
-                "caption":   lang.COMPONENT_TYPE
+                "caption": lang.COMPONENT_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'llComponentRelease',
-                "caption":   lang.COMPONENT_RELEASED
+                "caption": lang.COMPONENT_RELEASED
             },
             {
                 "alignment": 'center',
                 "dataField": 'llComponentReleaseDate',
-                "dataType":  "date",
-                "caption":   lang.COMPONENT_RELEASE_DATE
+                "dataType": "date",
+                "caption": lang.COMPONENT_RELEASE_DATE
             },
             {
                 "alignment": 'center',
                 "dataField": 'llComponentBomConfigId',
-                "caption":   lang.BOM_CONFIGURATION_ID
+                "caption": lang.BOM_CONFIGURATION_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'llMakeBuy',
-                "caption":   lang.MAKE_OR_BUY
+                "caption": lang.MAKE_OR_BUY
             },
             {
                 "alignment": 'center',
                 "dataField": 'llEffectStartDate',
-                "dataType":  "date",
-                "caption":   lang.COMPONENT_EFFECTIVE_START_DATE
+                "dataType": "date",
+                "caption": lang.COMPONENT_EFFECTIVE_START_DATE
             },
             {
                 "alignment": 'center',
                 "dataField": 'llEffectEndDate',
-                "dataType":  "date",
-                "caption":   lang.COMPONENT_EFFECTIVE_END_DATE
+                "dataType": "date",
+                "caption": lang.COMPONENT_EFFECTIVE_END_DATE
             },
             {
                 "alignment": 'center',
                 "dataField": 'storedUid',
-                "caption":   lang.STORED_UID
+                "caption": lang.STORED_UID
             },
             {
                 "alignment": 'center',
                 "dataField": 'traceByShelfLife',
-                "caption":   lang.TRACE_BY_SHELF_LIFE
+                "caption": lang.TRACE_BY_SHELF_LIFE
             },
             {
-                "alignment":    'center',
-                "dataField":    'llSupplyType',
-                "caption":      lang.SUPPLY_TYPE,
+                "alignment": 'center',
+                "dataField": 'llSupplyType',
+                "caption": lang.SUPPLY_TYPE,
                 "allowEditing": false
             }
         ];

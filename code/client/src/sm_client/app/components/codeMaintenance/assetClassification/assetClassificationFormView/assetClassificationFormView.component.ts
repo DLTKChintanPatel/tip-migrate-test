@@ -23,11 +23,11 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class AssetClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    domain: AssetClassificationDomain;
-    navigationService: NavigationService;
-    record: GtToolClass;
-    vari: any[];
+    angularDataService: AngularDataService,
+    domain: AssetClassificationDomain,
+    navigationService: NavigationService,
+    record: GtToolClass,
+    vari: any[],
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
@@ -64,11 +64,11 @@ export class AssetClassificationFormView extends BaseComponentController impleme
             return;
         }
         let params = {
-            "isNew":         this.domain.newRecord,
-            "businessUnit":  this.userData.businessUnit,
-            "toolClass":     this.record.toolClass,
+            "isNew": this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit,
+            "toolClass": this.record.toolClass,
             "toolClassDesc": this.record.toolClassDesc,
-            "status":        "A",
+            "status": "A"
         };
 
         this.assetClassificationFormViewService.saveUpdateAssetClassification(params)
@@ -93,8 +93,8 @@ export class AssetClassificationFormView extends BaseComponentController impleme
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -102,8 +102,8 @@ export class AssetClassificationFormView extends BaseComponentController impleme
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

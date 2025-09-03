@@ -12,7 +12,7 @@ import {AssetInventoryQuery} from './assetInventoryQuery.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {AssetInventoryQuery} from './assetInventoryQuery.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/assetinventoryquery'])
+// this.router.navigate(['/assetinventoryquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('assetInventoryQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('assetInventoryQuery')]);

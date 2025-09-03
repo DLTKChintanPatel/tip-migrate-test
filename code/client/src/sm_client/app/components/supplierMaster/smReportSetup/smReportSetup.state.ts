@@ -13,7 +13,7 @@ import { SmReportSetupComponent } from "./smReportSetup.component";
   };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { SmReportSetupComponent } from "./smReportSetup.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/smreportsetup'])
+// this.router.navigate(['/smreportsetup']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('smReportSetup')])
+// this.router.navigate([this.navigationService.getRouteForState('smReportSetup')]);

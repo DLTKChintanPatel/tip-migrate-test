@@ -47,6 +47,6 @@ import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZo
         CaClosureComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class CaClosureModule { }

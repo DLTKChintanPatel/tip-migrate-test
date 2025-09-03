@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
 })
 export class PreventionControl extends BaseComponentController implements OnInit, OnDestroy{
-    preventionControlService: PreventionControlService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: PreventionControlDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    preventionControlService: PreventionControlService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: PreventionControlDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -59,8 +59,7 @@ export class PreventionControl extends BaseComponentController implements OnInit
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].PREVENTION_CONTROL);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -73,10 +72,10 @@ export class PreventionControl extends BaseComponentController implements OnInit
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":            false,
+            "isNew": false,
             "preventionControl": this.domain.currentSelectedRecord,
-            "businessUnit":     this.userData.businessUnit,
-            "reactivate":       isReactivating
+            "businessUnit": this.userData.businessUnit,
+            "reactivate": isReactivating
         };
         params.preventionControl.RStatus = isReactivating ? "A" : "I";
         this.preventionControlService.saveUpdatePreventionControl(params).subscribe(data => {

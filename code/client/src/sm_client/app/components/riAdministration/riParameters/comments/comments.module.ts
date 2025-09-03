@@ -29,7 +29,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
   }
 ]),
         Comments
-    ],
+    ]
 })
 class CommentsModule { }
 

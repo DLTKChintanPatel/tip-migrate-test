@@ -27,14 +27,14 @@ import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPl
         FormsModule
     ],  })
 export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
-    mdManufacturingPlanRoutingRouteService: MdManufacturingPlanRoutingRouteService;
-    domain: MdManufacturingPlanDomain;
-    gRouteCode: GRouteCode;
-    historyRecord: GRouteCode;
-    mdManufacturingPlanRoutingComponent : MdManufacturingPlanRoutingComponent;
-    messageDialogBoxService: MessageDialogBoxService;
-    focusId: string;
-    mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
+    mdManufacturingPlanRoutingRouteService: MdManufacturingPlanRoutingRouteService,
+    domain: MdManufacturingPlanDomain,
+    gRouteCode: GRouteCode,
+    historyRecord: GRouteCode,
+    mdManufacturingPlanRoutingComponent !: MdManufacturingPlanRoutingComponent;
+    messageDialogBoxService: MessageDialogBoxService,
+    focusId: string,
+    mfgRoutingDomain: MdManufacturingPlanRoutingDomain,
     planAccessType: string;
 
     constructor(mdManufacturingPlanRoutingRouteService : MdManufacturingPlanRoutingRouteService, angularDataService : AngularDataService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufacturingPlanRoutingComponent : MdManufacturingPlanRoutingComponent, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService, private router: Router) {
@@ -145,14 +145,13 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
 
     saveRecord () {
         let params = {
-            "businessUnit":   this.userData.businessUnit,
-            "isNew":          this.domain.newRouteRecord,
-            "routeCode":      this.gRouteCode,
-            "operationSteps": this.domain.routingData.operationSteps,
+            "businessUnit": this.userData.businessUnit,
+            "isNew": this.domain.newRouteRecord,
+            "routeCode": this.gRouteCode,
+            "operationSteps": this.domain.routingData.operationSteps
         };
         this.domain.oldRouteCode = lodash.cloneDeep(this.domain.routingData.gRouteCode);
-        this.mdManufacturingPlanRoutingRouteService.saveUpdateRouting( params )
-            .subscribe( data => {
+        this.mdManufacturingPlanRoutingRouteService.saveUpdateRouting( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_ROUTING" ) {
@@ -190,16 +189,15 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
 
     usehistory () {
         let params = {
-            "planNumber":             this.domain.currentSelectedRecord.planNumber,
-            "planRevision":           this.domain.currentSelectedRecord.planRevision,
-            "mrpRouteRev":            this.domain.currentSelectedRecord.mrpRouteRev,
-            "routeCode":              this.historyRecord,
-            "businessUnit":           this.userData.businessUnit,
+            "planNumber": this.domain.currentSelectedRecord.planNumber,
+            "planRevision": this.domain.currentSelectedRecord.planRevision,
+            "mrpRouteRev": this.domain.currentSelectedRecord.mrpRouteRev,
+            "routeCode": this.historyRecord,
+            "businessUnit": this.userData.businessUnit,
             "overwritePlanAlternate": false,
-            "useHistory":             true
+            "useHistory": true
         };
-        this.mdManufacturingPlanRoutingRouteService.addRouteToPlanForMfg( params )
-            .subscribe( data => {
+        this.mdManufacturingPlanRoutingRouteService.addRouteToPlanForMfg( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -250,11 +248,11 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
         if (eventType != "stateChange") {
             return true;
         } else if (this.domain.routeRecordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         } else if (!transitionInfo.goingToState.includes("routing") && this.mdManufacturingPlanRoutingComponent.canAddToPlan()) {
             return this.showMessageBox('WARN_ON_NO_ADD_TO_PLAN', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                return choice == this.enums.MESSAGE_DIALOG_BOX.YES;
+                return choice == this.enums.MESSAGE_DIALOG_BOX.YES
             });
         }
         return true;

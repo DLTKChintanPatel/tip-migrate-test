@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { VoidChIdentificationStatusRequestDTO } from 'src/sm_client/app/common/dataservice/dto/voidChIdentificationStatusRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class ChVoidComplaintFormViewService {

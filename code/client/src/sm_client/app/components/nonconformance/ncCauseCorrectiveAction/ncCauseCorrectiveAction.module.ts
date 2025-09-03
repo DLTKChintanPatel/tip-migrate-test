@@ -40,6 +40,6 @@ import { DataSegmentFindFormModule } from 'src/sm_client/app/components/common/f
         NcCauseCorrectiveActionComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class NcCauseCorrectiveActionModule {}

@@ -17,15 +17,15 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 	selector: 'view-consumable-transactions',
     templateUrl: './viewConsumableTransactions.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent]
     
   })
 export class ViewConsumableTransactions extends BaseComponentController implements OnInit, OnDestroy{
-    viewConsumableTransactionsService: ViewConsumableTransactionsService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ViewConsumableTransactionsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    viewConsumableTransactionsService: ViewConsumableTransactionsService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ViewConsumableTransactionsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -80,7 +80,7 @@ export class ViewConsumableTransactions extends BaseComponentController implemen
     }
 
     allowNext() {
-        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults() 
+        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults();
             && this.domain.getCurrentRecordIndex() < this.domain.getCurrentGridResults().length - 1;
     }
 

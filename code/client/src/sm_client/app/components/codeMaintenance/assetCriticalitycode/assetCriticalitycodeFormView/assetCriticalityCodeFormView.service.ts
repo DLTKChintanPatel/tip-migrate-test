@@ -5,7 +5,7 @@ import { GtToolCriticalityRequestDTO } from 'src/sm_client/app/common/dataservic
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class AssetCriticalityCodeFormViewService {
     angularDataService: AngularDataService;
@@ -15,7 +15,7 @@ export class AssetCriticalityCodeFormViewService {
     }
 
     saveUpdateAssetCriticality(params: GtToolCriticalityRequestDTO) {
-        return this.angularDataService.saveUpdateAssetCriticality(params)
+        return this.angularDataService.saveUpdateAssetCriticality(params);
             .pipe(map(response => response.body));
     }
 

@@ -27,23 +27,23 @@ import dxDataGrid from 'devextreme/ui/data_grid';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class RskTypeRelProcessReport extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<RskTypeRptTypeRel, RskTypeDomain, RskTypeRelProcessReportService> {
 
-    selectedRelationIndex: number;
-    selectedRelation: RskTypeRptTypeRel;
-    selectedRelationOriginalData: RskTypeRptTypeRel;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: RskTypeRptTypeRel[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<RskTypeRptTypeRel>;
-    gridContainer: string;
-    gridContainerGenericName: string;
+    selectedRelationIndex: number,
+    selectedRelation: RskTypeRptTypeRel,
+    selectedRelationOriginalData: RskTypeRptTypeRel,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: RskTypeRptTypeRel[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<RskTypeRptTypeRel>,
+    gridContainer: string,
+    gridContainerGenericName: string,
     processReportList: string[];
     @ViewChild("rskTypeRelProcessReportGrid") dataGrid: GridComponent;
 

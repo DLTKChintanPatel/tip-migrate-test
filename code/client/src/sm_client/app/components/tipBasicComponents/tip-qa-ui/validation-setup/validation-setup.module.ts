@@ -11,7 +11,7 @@ import { ValidationSetupComponent  } from './validation-setup.component';
     ],
     exports: [
         ValidationSetupComponent
-    ],
+    ]
 })
 class ValidationSetupModule { }
 

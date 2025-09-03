@@ -29,13 +29,13 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         FormsModule,
         LanguageOptionsComponent,
         DownloadModuleTypeSettingsComponent
-    ],    
+    ]    
 })
 export class CmTypeListComponent extends CmTypeCommonController implements OnInit, OnDestroy {
-    cmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    cmTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    cmTypeListGridHelper: GridHelper;
-    cmTypeListGridDataSource: TipGridDataSource<CmType>;
+    cmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    cmTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    cmTypeListGridHelper: GridHelper,
+    cmTypeListGridDataSource: TipGridDataSource<CmType>,
     cmTypeListGridConfig: TipGridConfig<CmType>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
@@ -78,7 +78,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCmTypeGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.loadData();
     }
@@ -126,7 +126,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
             "mode": 'standard'
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
 
@@ -139,13 +139,13 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
             }
             this.cmTypeListGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.cmTypeListGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.cmTypeListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
+            this.cmTypeListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
         gridConfig.stateStoring = this.cmTypeListGridHelper.initGridStateStoring(this.domain.getGridSetting());
         gridConfig.toolbar = this.cmTypeListGridHelper.getToolBarConfig(gridConfig.columns);
@@ -157,7 +157,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
                     this.navigateToActivationTab();
                 } else {
                     this.domain.currentRecordIndex = this.domain.cmTypeGridResults.findIndex(row => {
-                        return row.type == e.data.type && row.typeRev == e.data.typeRev && row.businessUnit == e.data.businessUnit;
+                        return row.type == e.data.type && row.typeRev == e.data.typeRev && row.businessUnit == e.data.businessUnit
                     });
                     this.setRecord(e.data);
                 }

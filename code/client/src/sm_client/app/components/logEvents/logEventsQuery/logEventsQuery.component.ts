@@ -40,14 +40,14 @@ import { CommonModule } from '@angular/common';
 
 export class LogEventsQuery extends LogEventsCommonController implements OnInit, OnDestroy {
 
-    logEventsQueryService: LogEventsQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: LogEventsDomain;
+    logEventsQueryService: LogEventsQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: LogEventsDomain,
     navigationService: NavigationService;
     eventTypeList = [ '' ];
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
     segmentMRUValues: string[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -64,7 +64,7 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
 
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-		this.dataSegmentFindForm.componentSetter(element)
+		this.dataSegmentFindForm.componentSetter(element);
 	}
 
     constructor(logEventsQueryService: LogEventsQueryService, logEventsDomain: LogEventsDomain, tipSharedService: TipSharedService) {
@@ -126,7 +126,7 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
             "eventType": this.domain.userData.eventType,
             "segment": this.domain.userData.segment,
             "segmentResult": this.domain.userData.segmentResult,
-            "rStatus": this.domain.userData.active == true ? "A" : "I",
+            "rStatus": this.domain.userData.active == true ? "A" !: "I";
             "businessUnit": this.userData.businessUnit
         };
         this.logEventsQueryService.getLogEventSummaryList(params).subscribe(data => {
@@ -148,7 +148,7 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
             this.partNumberFindForm.loadComponent().then(element => {
                 let params = {
                     "forceTraceBySerialNumber": 'T'
-                };
+                },
                 element.showFindForm(false, params);
             })
         }, 0);
@@ -180,7 +180,7 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
             this.dataSegmentFindForm.loadComponent().then(component => {
                 let params = {
                     "appliesTo": 'fleetManagement'
-                };
+                },
                 component.showFindForm(params);
             });
         }, 0);

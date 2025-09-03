@@ -12,7 +12,7 @@ import {ChVoidComplaintFormView} from './chVoidComplaintFormView.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {ChVoidComplaintFormView} from './chVoidComplaintFormView.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chvoidcomplaintform'])
+// this.router.navigate(['/chvoidcomplaintform']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chVoidComplaintFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('chVoidComplaintFormView')]);

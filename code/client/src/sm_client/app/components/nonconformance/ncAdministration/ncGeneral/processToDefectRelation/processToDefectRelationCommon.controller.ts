@@ -15,8 +15,8 @@ import { ProcessListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { NcGeneralProcessDataDTO } from 'src/sm_client/app/common/dataservice/dto/ncGeneralProcessDataDTO.model';
 
 export class ProcessToDefectRelationCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    processToDefectRelationService: ProcessToDefectRelationService;
+    messageDialogBoxService: MessageDialogBoxService,
+    processToDefectRelationService: ProcessToDefectRelationService,
     domain: ProcessToDefectRelationDomain;
 
     constructor(name: string, processToDefectRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
@@ -38,12 +38,11 @@ export class ProcessToDefectRelationCommonController extends BaseComponentContro
     fetchProcessToDefectRelationDataFromDb(processData: NcGeneralProcessDataDTO) {
         let params: ProcessListRequestDTO = {
             "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? 
-                processData.businessUnit : this.userData.businessUnit,
-            "processCode":  processData.processCode,
-            "queryLbu":     this.domain.userData.usingChildren
+                processData.businessUnit !: this.userData.businessUnit;
+            "processCode": processData.processCode,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        return firstValueFrom(this.processToDefectRelationService.getProcessDefectData(params))
-            .then(data => {
+        return firstValueFrom(this.processToDefectRelationService.getProcessDefectData(params)).then(data => {
                 // TODO: Fix hlog usage - $log.info('ProcessDefectData: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

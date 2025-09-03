@@ -26,15 +26,15 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 })
 export class RiLabel extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
     
-    isTraceableRecord: boolean;
-    riPrintSerialLabelData: any[];
-    selectedSerialList: any[];
-    riPrintSerialLabelGridConfig: TipGridConfig<any>;
+    isTraceableRecord: boolean,
+    riPrintSerialLabelData: any[],
+    selectedSerialList: any[],
+    riPrintSerialLabelGridConfig: TipGridConfig<any>,
     form: any = {};
-    completeLabelCount: number;
-    riPrintSerialLabelGridContainer: string;
-    riPrintSerialLabelGenericName: string;
-    RITraceableResultGridContainer: string;
+    completeLabelCount: number,
+    riPrintSerialLabelGridContainer: string,
+    riPrintSerialLabelGenericName: string,
+    RITraceableResultGridContainer: string,
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('riqtyperlabelmodal', { static: false }) riqtyperlabelmodal: ElementRef;
@@ -75,9 +75,9 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
             }
         } else if (this.userData.businessUnitObj.printCsvLblFile == 'P') {
             this.form = {
-                "riLabelOption":          '1',
+                "riLabelOption": '1',
                 "printSerialLabelOption": '1',
-                "pdfType":                'M',
+                "pdfType": 'M'
             };
             ($(this.rilabeloptionmodal.nativeElement) as any).modal('show');
         } else {
@@ -88,7 +88,7 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
     saveLabelData() {
         let riResultCSVData = this.prepParamsForCsv();
         let params: any = {
-            "businessUnit":    this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "riResultCSVData": riResultCSVData
         };
 
@@ -200,64 +200,64 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
 
     prepParamsForLabel (qty) {
         return {
-            "riLabelOption":   this.form.riLabelOption,
-            "receiverNum":     this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-            "poNumber":        this.domain.modifiedRiIdentRec.riRecord.poNumber,
-            "lineNumber":      this.domain.modifiedRiIdentRec.riRecord.lineNumber,
-            "partNumber":      this.domain.modifiedRiIdentRec.riRecord.partNumber,
-            "partRevision":    this.domain.modifiedRiIdentRec.riRecord.partRevision,
-            "partDesc":        this.domain.riIdentRec.partDesc,
-            "supplier":        this.domain.modifiedRiIdentRec.riRecord.supplier,
+            "riLabelOption": this.form.riLabelOption,
+            "receiverNum": this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+            "poNumber": this.domain.modifiedRiIdentRec.riRecord.poNumber,
+            "lineNumber": this.domain.modifiedRiIdentRec.riRecord.lineNumber,
+            "partNumber": this.domain.modifiedRiIdentRec.riRecord.partNumber,
+            "partRevision": this.domain.modifiedRiIdentRec.riRecord.partRevision,
+            "partDesc": this.domain.riIdentRec.partDesc,
+            "supplier": this.domain.modifiedRiIdentRec.riRecord.supplier,
             "shelfLifeExpire":  ((this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length >=1) ?
                                 dateToFrmtDate(this.domain.modifiedRiIdentRec.transactList[0].shelfLifeExpire):null),
-            "lotQty":          this.domain.modifiedRiIdentRec.riRecord.lotQty,
-            "acceptedQty":     this.domain.modifiedRiIdentRec.riRecord.qtyAccepted,
-            "qty":             qty,
-            "inspectedBy":     this.domain.modifiedRiIdentRec.riRecord.inspBy,
-            "siteCode":        this.domain.modifiedRiIdentRec.riRecord.siteCode,
-            "dateRec":         dateToFrmtDate(this.domain.modifiedRiIdentRec.riRecord.dateRec),
-            "dateCompleted":   dateToFrmtDateDetailed(this.domain.modifiedRiIdentRec.riRecord.dateCompleted),
-            "uom":             this.domain.modifiedRiIdentRec.riRecord.inventoryUom,
-            "job":             this.domain.modifiedRiIdentRec.riRecord.wdsProject,
-            "iitype":          this.domain.modifiedRiIdentRec.riRecord.iitype,
-            "serialList":      this.selectedSerialList,
-            "pdfType":         this.form.pdfType,
+            "lotQty": this.domain.modifiedRiIdentRec.riRecord.lotQty,
+            "acceptedQty": this.domain.modifiedRiIdentRec.riRecord.qtyAccepted,
+            "qty": qty,
+            "inspectedBy": this.domain.modifiedRiIdentRec.riRecord.inspBy,
+            "siteCode": this.domain.modifiedRiIdentRec.riRecord.siteCode,
+            "dateRec": dateToFrmtDate(this.domain.modifiedRiIdentRec.riRecord.dateRec),
+            "dateCompleted": dateToFrmtDateDetailed(this.domain.modifiedRiIdentRec.riRecord.dateCompleted),
+            "uom": this.domain.modifiedRiIdentRec.riRecord.inventoryUom,
+            "job": this.domain.modifiedRiIdentRec.riRecord.wdsProject,
+            "iitype": this.domain.modifiedRiIdentRec.riRecord.iitype,
+            "serialList": this.selectedSerialList,
+            "pdfType": this.form.pdfType
         };
     }
 
     createCsv () {
         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST",
-                name:  'ri/downloadCSV', 
+            this.tipDownloadFileComponent.downloadFileFromServer({method!: "POST";
+                name: 'ri/downloadCSV',
                 fields: { 'data': JSON.stringify(this.prepParamsForCsv()) }});
         });
     }
 
     prepParamsForCsv () {
         return {
-            "receiverNum":     this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-            "poNumber":        this.domain.modifiedRiIdentRec.riRecord.poNumber,
-            "lineNumber":      this.domain.modifiedRiIdentRec.riRecord.lineNumber,
-            "partNumber":      this.domain.modifiedRiIdentRec.riRecord.partNumber,
-            "partDesc":        this.domain.riIdentRec.partDesc,
-            "partRevision":    this.domain.modifiedRiIdentRec.riRecord.partRevision,
-            "supplier":        this.domain.modifiedRiIdentRec.riRecord.supplier,
+            "receiverNum": this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+            "poNumber": this.domain.modifiedRiIdentRec.riRecord.poNumber,
+            "lineNumber": this.domain.modifiedRiIdentRec.riRecord.lineNumber,
+            "partNumber": this.domain.modifiedRiIdentRec.riRecord.partNumber,
+            "partDesc": this.domain.riIdentRec.partDesc,
+            "partRevision": this.domain.modifiedRiIdentRec.riRecord.partRevision,
+            "supplier": this.domain.modifiedRiIdentRec.riRecord.supplier,
             "shelfLifeExpire":  ((this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length >=1) ?
                                     dateToFrmtDate(this.domain.modifiedRiIdentRec.transactList[0].shelfLifeExpire):null),
-            "lotQty":          this.domain.modifiedRiIdentRec.riRecord.lotQty,
-            "acceptedQty":     this.domain.modifiedRiIdentRec.riRecord.qtyAccepted,
-            "inspectedBy":     this.domain.modifiedRiIdentRec.riRecord.inspBy,
-            "remarks":         this.domain.modifiedRiIdentRec.riRecord.resultText,
-            "siteCode":        this.domain.modifiedRiIdentRec.riRecord.siteCode,
-            "wdsProject":      this.domain.modifiedRiIdentRec.riRecord.wdsProject,
-            "projectDesc":     this.domain.riIdentRec.projectDesc,
-            "dateCompleted":   dateToFrmtDateDetailed(this.domain.modifiedRiIdentRec.riRecord.dateCompleted),
-            "uom":             this.domain.modifiedRiIdentRec.riRecord.inventoryUom,
+            "lotQty": this.domain.modifiedRiIdentRec.riRecord.lotQty,
+            "acceptedQty": this.domain.modifiedRiIdentRec.riRecord.qtyAccepted,
+            "inspectedBy": this.domain.modifiedRiIdentRec.riRecord.inspBy,
+            "remarks": this.domain.modifiedRiIdentRec.riRecord.resultText,
+            "siteCode": this.domain.modifiedRiIdentRec.riRecord.siteCode,
+            "wdsProject": this.domain.modifiedRiIdentRec.riRecord.wdsProject,
+            "projectDesc": this.domain.riIdentRec.projectDesc,
+            "dateCompleted": dateToFrmtDateDetailed(this.domain.modifiedRiIdentRec.riRecord.dateCompleted),
+            "uom": this.domain.modifiedRiIdentRec.riRecord.inventoryUom,
             "serialList":      this.domain.originalRiTraceableResultList.map( entry => {
                 return {
                     "serialNumber": '',
-                    "lotCode":      entry.lotCode
-                };
+                    "lotCode": entry.lotCode
+                }
             } )
         };
     }

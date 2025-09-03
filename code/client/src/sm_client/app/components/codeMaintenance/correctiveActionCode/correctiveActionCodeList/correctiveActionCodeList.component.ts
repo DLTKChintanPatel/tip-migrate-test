@@ -25,17 +25,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    correctiveActionCodeListService: CorrectiveActionCodeListService;
-    dataSerice: AngularDataService;
-    domain: CorrectiveActionCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    correctiveActionCodeListService: CorrectiveActionCodeListService,
+    dataSerice: AngularDataService,
+    domain: CorrectiveActionCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    correctiveActionCodeGridHelper: GridHelper;
-    correctiveActionCodeGridConfig: TipGridConfig<GCaCode>
-    correctiveActionCodeGridDataSource: TipGridDataSource<GCaCode>;
-    gridListGenericName: string;
-    gridListContainer: string;
+    correctiveActionCodeGridHelper: GridHelper,
+    correctiveActionCodeGridConfig: TipGridConfig<GCaCode>,
+    correctiveActionCodeGridDataSource: TipGridDataSource<GCaCode>,
+    gridListGenericName: string,
+    gridListContainer: string,
     correctiveActionCodeGridData: GCaCode [];
 
     constructor(correctiveActionCodeListService: CorrectiveActionCodeListService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
@@ -75,7 +75,7 @@ export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonControll
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setGridDataResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
 
         this.loadData();
@@ -111,10 +111,10 @@ export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonControll
             superOnContentReady(e);
             this.correctiveActionCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.correctiveActionCodeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.correctiveActionCodeGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));

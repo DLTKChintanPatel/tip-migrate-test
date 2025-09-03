@@ -20,41 +20,41 @@ import { CommonModule } from '@angular/common';
     selector: 'tip-ca6m-popup',
     templateUrl: './ca6mPopUp.html',
     standalone: true,
-    imports: [TipTreeListComponent, FormsModule, CommonModule],
+    imports: [TipTreeListComponent, FormsModule, CommonModule]
     
 })
 export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
 	@Output() onOkClicked = new EventEmitter<void>();
 
-    angularDataService: AngularDataService;
-    userData: any;
-    vari: any[];
-    enums: Enums;
-    name: string;
-    ca6mPopUpGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    ca6mPopUpAddCodesGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    ca6mPopupGridData: Ca6MPopupDTO[];
-    lookupKeys: number[];
-    ca6mPopupCodes: Ca6MPopupDTO[];
-    ca6mPopupData: Ca6MPopup;
-    isStatusViewOnly: boolean;
-    selectedRowKeys: number[];
-    expandRowKey: number[];
-    ca6mPopupAddCodesGridData: Ca6MPopupDTO[];
-    recordEdited: boolean;
-    saveDataDisable: boolean;
-    addCauseSelectedRows: Ca6MPopupDTO[];
-    selectedRows: Ca6MPopupDTO[];
-    addCodeData: Ca6MPopupDTO;
-    codeTypeOptions: Ca6MPopupDTO[];
+    angularDataService: AngularDataService,
+    userData: any,
+    vari: any[],
+    enums: Enums,
+    name: string,
+    ca6mPopUpGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    ca6mPopUpAddCodesGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    ca6mPopupGridData: Ca6MPopupDTO[],
+    lookupKeys: number[],
+    ca6mPopupCodes: Ca6MPopupDTO[],
+    ca6mPopupData: Ca6MPopup,
+    isStatusViewOnly: boolean,
+    selectedRowKeys: number[],
+    expandRowKey: number[],
+    ca6mPopupAddCodesGridData: Ca6MPopupDTO[],
+    recordEdited: boolean,
+    saveDataDisable: boolean,
+    addCauseSelectedRows: Ca6MPopupDTO[],
+    selectedRows: Ca6MPopupDTO[],
+    addCodeData: Ca6MPopupDTO,
+    codeTypeOptions: Ca6MPopupDTO[],
     primaryCauseList: { value: number; label: string; }[];
     secondaryCauseList: { value: number; label: string; }[];
     tertiaryCauseList: { value: number; label: string; }[];
-    ca6mPopUpGridConfig: TipTreeListConfig<Ca6MPopupDTO>;
-    ca6mPopUpAddCodesGridConfig: TipTreeListConfig<Ca6MPopupDTO>;
-    screenIsViewOnly: boolean = false;   
-    caRecord: ExtendedCaRecord;
+    ca6mPopUpGridConfig: TipTreeListConfig<Ca6MPopupDTO>,
+    ca6mPopUpAddCodesGridConfig: TipTreeListConfig<Ca6MPopupDTO>,
+    screenIsViewOnly: boolean = false;
+    caRecord: ExtendedCaRecord,
     caLineItem: CaLineItem;
     
     @ViewChild('ca6mPopUpGridTree') popUpGridTreeListComponent: TipTreeListComponent;   
@@ -138,7 +138,7 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
     clickCa6mPopUpOkFunction() {
         let params: Ca6MPopupDataDTO = {
             "ca6MPopupCodes": this.ca6mPopupCodes,
-            "ca6MPopupData":  this.ca6mPopupData
+            "ca6MPopupData": this.ca6mPopupData
         };
         this.ca6mPopUpService.saveCa6MPopupData(params).subscribe(data => {
             if (data.message) {
@@ -156,7 +156,7 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
 
     getPopupData() {
         let params: CaClsLetterRequestDTO = {
-            "casn":         this.caRecord.casn,
+            "casn": this.caRecord.casn,
             "businessUnit": this.caRecord.businessUnit
         };
         if (this.caLineItem) {
@@ -173,11 +173,11 @@ export class Ca6mPopUpComponent implements OnInit, AfterViewInit {
                 this.ca6mPopupData = data.ca6MPopupData;
                 if (this.ca6mPopupData == null) {
                     this.ca6mPopupData = {
-                        "casn":           this.caRecord.casn,
-                        "businessUnit":   this.caRecord.businessUnit,
-                        "primaryCause":   0,
+                        "casn": this.caRecord.casn,
+                        "businessUnit": this.caRecord.businessUnit,
+                        "primaryCause": 0,
                         "secondaryCause": 0,
-                        "tertiaryCause":  0
+                        "tertiaryCause": 0
                     };
                     if (this.caLineItem) {
                         this.ca6mPopupData.caLetter = this.caLineItem.caLetter;

@@ -16,7 +16,7 @@ import { ChNotificationTemplate } from "./chNotificationTemplate.component";
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         ChNotificationTemplate
-    ],
+    ]
 })
 class ChNotificationTemplateModule { }
 

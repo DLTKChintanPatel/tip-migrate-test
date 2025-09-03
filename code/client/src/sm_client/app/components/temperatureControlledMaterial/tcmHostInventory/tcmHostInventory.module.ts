@@ -24,7 +24,7 @@ import { TcmHostInventoryListModule } from './tcmHostInventoryList/tcmHostInvent
   }
 ]),
         TcmHostInventory
-    ],
+    ]
 })
 
 export class TcmHostInventoryModule {};

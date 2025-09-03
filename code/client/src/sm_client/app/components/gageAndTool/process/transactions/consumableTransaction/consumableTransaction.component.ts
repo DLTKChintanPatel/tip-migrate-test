@@ -29,12 +29,12 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         FormsModule,
         LoginIdFindFormComponent,
         ConsumableInventoryFindFormComponent
-    ],    
+    ]    
 })
 
 export class ConsumableTransaction extends ConsumableTransactionCommonController  implements OnInit, OnDestroy, AfterViewInit {
 
-    duplicateFound: Boolean;
+    duplicateFound: Boolean,
     multiSelectItemNumber: Boolean;
 
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
@@ -72,10 +72,10 @@ export class ConsumableTransaction extends ConsumableTransactionCommonController
     getGtType() {
         let params: GtTypeGetRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "gtType":       this.userData.gtData.gtype
+            "gtType": this.userData.gtData.gtype
         };
         this.consumableTransactionService.getGtType(params).subscribe(data => {
-            this.domain.gtSetup = data.gtType;
+            this.domain.gtSetup = data.gtType,
             this.doFocus('requestingEmployee');
         });
     }
@@ -86,8 +86,8 @@ export class ConsumableTransaction extends ConsumableTransactionCommonController
         this.domain.header = {
             ...this.domain.header,
             "firstName": '',
-            "lastName":  '',
-            "deptNum":   '',
+            "lastName": '',
+            "deptNum": '',
             "workShift": ''
         };
     }
@@ -118,7 +118,7 @@ export class ConsumableTransaction extends ConsumableTransactionCommonController
                 }
             } else {
                 let params: FindFormLoginIdRequestDTO = {
-                    "loginId":      this.domain.header.loginId,
+                    "loginId": this.domain.header.loginId,
                     "businessUnit": this.userData.businessUnit
                 };
                 this.consumableTransactionService.getLoginIdList(params).subscribe(data => {
@@ -150,7 +150,7 @@ export class ConsumableTransaction extends ConsumableTransactionCommonController
 
     validatePassword() {
         let params: ValidatePasswordRequestDTO = {
-            "loginId":  this.domain.requestingEmployee.loginId,
+            "loginId": this.domain.requestingEmployee.loginId,
             "password": this.domain.requestingEmployee.password
         };
         this.consumableTransactionService.validatePassword(params).subscribe(data => {
@@ -212,8 +212,8 @@ export class ConsumableTransaction extends ConsumableTransactionCommonController
     createRecord() {
         if (!isNullOrEmpty(this.domain.header.itemNumber)) {
             let params: GtInventoryListRequestDTO = {
-                "itemNumber":   this.domain.header.itemNumber,
-                "rStatus":      "A",
+                "itemNumber": this.domain.header.itemNumber,
+                "rStatus": "A",
                 "businessUnit": this.userData.businessUnit
             };
             this.consumableTransactionService.getConsumableInventoryList(params).subscribe(data => {
@@ -272,15 +272,15 @@ export class ConsumableTransaction extends ConsumableTransactionCommonController
 
     cleanup(eventType?: string) {
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 if (this.domain.originalGridData && this.domain.originalGridData.length > 0 && this.name != 'consumableTransaction') {
                     this.showWarningMessage('SAVE_DATA_WARNING');
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

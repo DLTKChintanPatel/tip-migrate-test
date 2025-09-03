@@ -19,7 +19,7 @@ import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeReq
 import { GBusinessUnitResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gBusinessUnitResponseDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SmPartCertificationService {
     constructor(public angularDataService: AngularDataService) {}
@@ -56,14 +56,14 @@ export class SmPartCertificationService {
         let columns: TipGridColumn[] = [
             {
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'siteCode',
-                "caption":      lang['SITE_CODE']
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption": lang['SITE_CODE']
             },
             {
-                "alignment":    'center',
-                "dataField":    'partNumber',
-                "caption":      lang['PART_NUMBER'],
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption": lang['PART_NUMBER'],
                 "setCellValue": function (rowData, value, currentRowData) {
                     let newValue = value ? lodash.toUpper(value) : "";
                     this.defaultSetCellValue(rowData, newValue, currentRowData);
@@ -71,25 +71,25 @@ export class SmPartCertificationService {
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'partDescription',
-                "caption":      lang['PART_NUMBER_DESCRIPTION']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'partDescription',
+                "caption": lang['PART_NUMBER_DESCRIPTION']
             },
             {
-                "alignment":    'center',
-                "dataField":    'mfgPartNumber',
-                "caption":      lang['MFG_PART_NUMBER'],
+                "alignment": 'center',
+                "dataField": 'mfgPartNumber',
+                "caption": lang['MFG_PART_NUMBER'],
                 "setCellValue": function (rowData, value, currentRowData) {
                     let newValue = value ? lodash.toUpper(value) : "";
                     this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'certificationFlag',
-                "caption":            lang['CERTIFIED'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'certificationFlag',
+                "caption": lang['CERTIFIED'],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.certificationFlag == 'T' || data.certificationFlag == true) ? true : false;
                     return cellvalue;
@@ -100,18 +100,18 @@ export class SmPartCertificationService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'pnCertRevCode',
-                "caption":      lang['CERT_REV_CODE'],
+                "alignment": 'center',
+                "dataField": 'pnCertRevCode',
+                "caption": lang['CERT_REV_CODE'],
                 "setCellValue": function (rowData, value, currentRowData) {
                     let newValue = value ? lodash.toUpper(value) : "";
                     this.defaultSetCellValue(rowData, newValue, currentRowData);
                 }
             }, {
-                "alignment":          'center',
-                "dataField":          'skipLotApproved',
-                "caption":            lang['SKIP_LOT_APPROVED'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'skipLotApproved',
+                "caption": lang['SKIP_LOT_APPROVED'],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.skipLotApproved == 'T' || data.skipLotApproved == true) ? true : false;
                     return cellvalue;
@@ -123,35 +123,35 @@ export class SmPartCertificationService {
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'loginId',
-                "caption":      lang['REVISED_BY']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'loginId',
+                "caption": lang['REVISED_BY']
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'changeDate',
-                "dataType":     'date',
-                "caption":      lang['DATE_REVISED']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'changeDate',
+                "dataType": 'date',
+                "caption": lang['DATE_REVISED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostOrganization',
-                "caption":   lang['HOST_ORGANIZATION'],
+                "caption": lang['HOST_ORGANIZATION'],
                 "lookup": {
-                    "dataSource":  hostOrganizationList,
-                    "valueExpr":   'name',
+                    "dataSource": hostOrganizationList,
+                    "valueExpr": 'name',
                     "displayExpr": 'name'
                 }
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT']
             }
         ];
         return columns;
@@ -162,42 +162,42 @@ export class SmPartCertificationService {
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang['PART_NUMBER']
+                "caption": lang['PART_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'partDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'commRefNum',
-                "caption":   lang['COMMODITY_CODE']
+                "caption": lang['COMMODITY_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'partBuyer',
-                "caption":   lang['BUYER']
+                "caption": lang['BUYER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeCodeSn',
-                "caption":   lang['ROUTE_CODE']
+                "caption": lang['ROUTE_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'partGroup',
-                "caption":   lang['PART_GROUP']
+                "caption": lang['PART_GROUP']
             },
             {
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   lang['PART_REVISION']
+                "caption": lang['PART_REVISION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             }
         ];
         return columns;

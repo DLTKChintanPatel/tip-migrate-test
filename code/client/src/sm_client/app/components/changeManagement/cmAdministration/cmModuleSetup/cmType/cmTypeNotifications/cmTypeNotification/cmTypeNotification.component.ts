@@ -18,7 +18,7 @@ import { CmTypeNotificationService } from "./cmTypeNotification.svc";
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class CmTypeNotificationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();

@@ -12,7 +12,7 @@ import {StandardTextQuery} from './standardTextQuery.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {StandardTextQuery} from './standardTextQuery.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/standardtextquery'])
+// this.router.navigate(['/standardtextquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('standardTextQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('standardTextQuery')]);

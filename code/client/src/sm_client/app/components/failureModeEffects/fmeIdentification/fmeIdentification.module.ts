@@ -58,6 +58,6 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         TipQaUiModule,
         TipAttachmentBarModule,
         FmeIdentificationComponent
-    ],
+    ]
 })
 export class FmeIdentificationModule {};

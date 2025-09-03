@@ -25,10 +25,10 @@ import { SerialNumAssignmentsService } from '../serialNumAssignments.service';
         FormsModule,
         GridComponent],    })
 export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    serialNumAssignmentsListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    serialNumAssignmentsListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    serialNumAssignmentsListGridConfig: TipGridConfig<SerialNumberAssignmentsQueryResultObj>;
-    gridDataSource: TipGridDataSource<SerialNumberAssignmentsQueryResultObj>;
+    serialNumAssignmentsListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    serialNumAssignmentsListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    serialNumAssignmentsListGridConfig: TipGridConfig<SerialNumberAssignmentsQueryResultObj>,
+    gridDataSource: TipGridDataSource<SerialNumberAssignmentsQueryResultObj>,
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -97,7 +97,7 @@ export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonControll
             "enabled": true
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 10
         };
         gridConfig.scrolling = {
@@ -113,10 +113,10 @@ export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonControll
             if (this.domain.serialNumAssignmentsGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 });
             }
             e.component.endUpdate();
@@ -171,14 +171,14 @@ export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonControll
     }
 
     navigateToDetailPage() {
-        this.router.navigate([this.navigationService.getRouteForState('app.serialnumassignments.serialnumassignmentsformview')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.serialnumassignments.serialnumassignmentsformview')]);
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 if (this.domain.dataChanged && !transitionInfo.goingToState.includes("serialnumassignments")) {
                     doLogout = false;
@@ -187,14 +187,14 @@ export class SerialNumAssignmentsList extends SerialNumAssignmentsCommonControll
                     return false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
             case "unloadHandler": {
                 super.cleanup("unloadHandler");
                 break;
             }
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info("unloadHandler");
                 doLogout = false;
                 break;

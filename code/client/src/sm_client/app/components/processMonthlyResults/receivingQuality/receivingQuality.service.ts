@@ -4,7 +4,7 @@ import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDa
 import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ReceivingQualityService {
@@ -17,127 +17,127 @@ export class ReceivingQualityService {
     getReceivingQualityGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'receivingQualityGrid1',
+				"id": 'receivingQualityGrid1',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'supplier',
-                "caption":      lang['SUPPLIER']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'supplier',
+                "caption": lang['SUPPLIER']
             },
             {
-				"id":	'receivingQualityGrid2',
+				"id": 'receivingQualityGrid2',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'siteCode',
-                "caption":      lang['SITE_CODE']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'siteCode',
+                "caption": lang['SITE_CODE']
             },
             {
-				"id":	'receivingQualityGrid3',
+				"id": 'receivingQualityGrid3',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'receiverNum',
-                "caption":      lang['RECEIVER_NUMBER']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'receiverNum',
+                "caption": lang['RECEIVER_NUMBER']
             },
             {
-				"id":	'receivingQualityGrid4',
+				"id": 'receivingQualityGrid4',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'lotQty',
-                "caption":      lang['LOT_QUANTITY']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'lotQty',
+                "caption": lang['LOT_QUANTITY']
             },
             {
-				"id":	'receivingQualityGrid5',
+				"id": 'receivingQualityGrid5',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'qtyAccepted',
-                "caption":      lang['QUANTITY_ACCEPTED']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'qtyAccepted',
+                "caption": lang['QUANTITY_ACCEPTED']
             },
             {
-				"id":	'receivingQualityGrid6',
+				"id": 'receivingQualityGrid6',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'qtyRejected',
-                "caption":      lang['QUANTITY_REJECTED']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'qtyRejected',
+                "caption": lang['QUANTITY_REJECTED']
             },
             {
-				"id":	'receivingQualityGrid7',
+				"id": 'receivingQualityGrid7',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'qtyScrap',
-                "caption":      lang['QUANTITY_SCRAPPED']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'qtyScrap',
+                "caption": lang['QUANTITY_SCRAPPED']
             },
             {
-				"id":	'receivingQualityGrid8',
+				"id": 'receivingQualityGrid8',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'dateRec',
-                "dataType":     'date',
-                "caption":      lang['DATE_RECEIVED']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'dateRec',
+                "dataType": 'date',
+                "caption": lang['DATE_RECEIVED']
             },
             {
-				"id":	'receivingQualityGrid9',
+				"id": 'receivingQualityGrid9',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'partNumber',
-                "caption":      lang['PART_NUMBER']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption": lang['PART_NUMBER']
             },
             {
-				"id":	'receivingQualityGrid10',
+				"id": 'receivingQualityGrid10',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'dueDate',
-                "dataType":     'date',
-                "caption":      lang['DATE_MRP_NEEDED']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'dueDate',
+                "dataType": 'date',
+                "caption": lang['DATE_MRP_NEEDED']
             },
             {
-				"id":	'receivingQualityGrid11',
+				"id": 'receivingQualityGrid11',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'poNumber',
-                "caption":      lang['PO_NUMBER']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'poNumber',
+                "caption": lang['PO_NUMBER']
             },
             {
-				"id":	'receivingQualityGrid12',
+				"id": 'receivingQualityGrid12',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'lineNumber',
-                "caption":      lang['PO_LINE_NUMBER']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'lineNumber',
+                "caption": lang['PO_LINE_NUMBER']
             },
             {
-				"id":	'receivingQualityGrid13',
+				"id": 'receivingQualityGrid13',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'dateCompleted',
-                "dataType":     'date',
-                "caption":      lang['DATE_COMPLETED']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'dateCompleted',
+                "dataType": 'date',
+                "caption": lang['DATE_COMPLETED']
             },
             {
-				"id":	'receivingQualityGrid14',
+				"id": 'receivingQualityGrid14',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'qmiOverall',
-                "caption":      lang['QUALITATIVE_RATING']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'qmiOverall',
+                "caption": lang['QUALITATIVE_RATING']
             },
             {
-				"id":	'receivingQualityGrid15',
+				"id": 'receivingQualityGrid15',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT']
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT']
             }
         ];
         return columns;

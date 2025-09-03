@@ -10,7 +10,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class DmLoginIdRelationService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
@@ -41,34 +41,34 @@ export class DmLoginIdRelationService implements RelationTabServiceInterface {
     getListGridColumns ( lang ) {
         let columns: TipGridColumn[] = [
             {
-                "id":        'dmloginid',
+                "id": 'dmloginid',
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   lang.LOGIN_ID,
+                "caption": lang.LOGIN_ID,
                 "editCellTemplate": 'loginIdEditTemplate',
-                "cellTemplate": "loginIdViewTemplate",
+                "cellTemplate": "loginIdViewTemplate"
             },
             {
-                "id":           'dmfirstName',
-                "alignment":    'center',
-                "dataField":    'firstName',
-                "caption":      lang.FIRST_NAME,
+                "id": 'dmfirstName',
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption": lang.FIRST_NAME,
                 "allowEditing": false
             },
             {
-                "id":           'dmlastName',
-                "alignment":    'center',
-                "dataField":    'lastName',
-                "caption":      lang.LAST_NAME,
+                "id": 'dmlastName',
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption": lang.LAST_NAME,
                 "allowEditing": false
             },
             {
-                "id":                 'dmuseAsPrimary',
-                "alignment":          'center',
-                "dataField":          'useAsPrimary',
-                "caption":            lang.PRIMARY_DM_EMAIL_RECIPIENT,
-                "allowEditing":       true,
-                "dataType":           'boolean',
+                "id": 'dmuseAsPrimary',
+                "alignment": 'center',
+                "dataField": 'useAsPrimary',
+                "caption": lang.PRIMARY_DM_EMAIL_RECIPIENT,
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.useAsPrimary == 'T' || data.useAsPrimary == true) ? true : false;
                     return cellvalue;
@@ -79,12 +79,12 @@ export class DmLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
-                "id":                 'dmuseAsEscalation',
-                "alignment":          'center',
-                "dataField":          'useAsEscalation',
-                "caption":            lang.USE_FOR_DM_ESCALATION,
-                "allowEditing":       true,
-                "dataType":           'boolean',
+                "id": 'dmuseAsEscalation',
+                "alignment": 'center',
+                "dataField": 'useAsEscalation',
+                "caption": lang.USE_FOR_DM_ESCALATION,
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.useAsEscalation == 'T' || data.useAsEscalation == true) ? true : false;
                     return cellvalue;
@@ -95,12 +95,12 @@ export class DmLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
-                "id":                 'dmappliesToApprovals',
-                "alignment":          'center',
-                "dataField":          'appliesToApprovals',
-                "caption":            lang.APPLIES_TO_APPROVALS,
-                "allowEditing":       true,
-                "dataType":           'boolean',
+                "id": 'dmappliesToApprovals',
+                "alignment": 'center',
+                "dataField": 'appliesToApprovals',
+                "caption": lang.APPLIES_TO_APPROVALS,
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToApprovals == 'T' || data.appliesToApprovals == true) ? true : false;
                     return cellvalue;
@@ -111,24 +111,24 @@ export class DmLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
-                "id":                 'dmwhoModified',
-                "alignment":          'center',
-                "dataField":          'whoModified',
-                "caption":            lang.REVISED_BY,
-                "allowEditing":       false,
-                "cssClass":           'readonly',
+                "id": 'dmwhoModified',
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass": 'readonly',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.whoModified) ? data.whoModified : null;
                     return cellvalue;
                 }
             },
             {
-                "id":                 'dmdateModified',
-                "alignment":          'center',
-                "dataField":          'dateModified',
-                "caption":            lang.DATE_REVISED,
-                "allowEditing":       false,
-                "cssClass":           'readonly',
+                "id": 'dmdateModified',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang.DATE_REVISED,
+                "allowEditing": false,
+                "cssClass": 'readonly',
                 "calculateCellValue":  (data) => {
                     let cellvalue = (data.dateModified) ? this.angularDataService.dateToFrmtDateDetailed(data.dateModified) : null;
                     return cellvalue;
@@ -136,12 +136,12 @@ export class DmLoginIdRelationService implements RelationTabServiceInterface {
                 "dataType": 'date'
             },
             {
-                "id":           'dmbusinessUnit',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "id": 'dmbusinessUnit',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }];
         return columns;
     }

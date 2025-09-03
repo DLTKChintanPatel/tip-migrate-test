@@ -21,11 +21,11 @@ import { GenericApprovalComponent } from 'src/sm_client/app/components/common/ge
     ]
 })
 export class SpecificInstructionApprovalsComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
-    specificInstructionApprovalsService: SpecificInstructionApprovalsService;
-    domain: SpecificInstructionDomain;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
-    screenIsViewOnly: boolean;
+    specificInstructionApprovalsService: SpecificInstructionApprovalsService,
+    domain: SpecificInstructionDomain,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
+    screenIsViewOnly: boolean,
     isFromMfgPlan: any;
    
     constructor(specificInstructionApprovalsService: SpecificInstructionApprovalsService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, navigationService: NavigationService, specificInstrucionListService: SpecificInstructionListService, public notificationService: NotificationService, private router: Router) {
@@ -54,7 +54,7 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
 
         this.subscribeToEventQueueService(this.domain, 'CURRENT_OPERATION_SWITCH_TOGGLED', () => {
             if (self.domain.showCurrentOperationSelected == false) {
-                this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist')]);
             }
         });
         
@@ -128,15 +128,15 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if(transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedSpecificInstructionRecord?.specInstSn) {
                     this.unsubscribeRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.notificationService, this.domain);
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 if(this.domain?.currentSelectedSpecificInstructionRecord?.specInstSn) {
                     if (this.domain.lockedSn > 0) {

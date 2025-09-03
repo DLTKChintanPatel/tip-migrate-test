@@ -13,27 +13,27 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type CommonCalibrationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CommonCalibrationDomain extends EventQueueService<CommonCalibrationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtCommCrit, CommonCalibrationDomainEventTypes> {
-    businessUnit: string;
-    originalGridData: GtCommCrit[];
-    currentGridResults: GtCommCrit[];
-    currentSelectedRecord: GtCommCrit;
-    currentRecordIndex: number;
-    gridSettings: any;
-    dataGrid: GridComponent;
-    newRecord: boolean;
-    recordEdited: boolean;
-    viewOnly: boolean;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    originalGridData: GtCommCrit[],
+    currentGridResults: GtCommCrit[],
+    currentSelectedRecord: GtCommCrit,
+    currentRecordIndex: number,
+    gridSettings: any,
+    dataGrid: GridComponent,
+    newRecord: boolean,
+    recordEdited: boolean,
+    viewOnly: boolean,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     queryData: {
-        critCode: string;
-        skillLevel: string;
-        critDesc: string;
-        classification: string;
+        critCode: string,
+        skillLevel: string,
+        critDesc: string,
+        classification: string,
         newArticle: boolean,
         calArticle: boolean,
         appliesToPmNewArticle: boolean,
@@ -43,13 +43,13 @@ export class CommonCalibrationDomain extends EventQueueService<CommonCalibration
         appliesToPmSemiAnnual: boolean,
         appliesToPmIntervals: boolean,
         appliesToPmMonthly: boolean,
-        appliesToPmAnnual: boolean,
+        appliesToPmAnnual: boolean
     }
     userData: {
-        critCode: string;
-        skillLevel: string;
-        critDesc: string;
-        classification: string;
+        critCode: string,
+        skillLevel: string,
+        critDesc: string,
+        classification: string,
         newArticle: boolean,
         calArticle: boolean,
         appliesToPmNewArticle: boolean,
@@ -59,9 +59,9 @@ export class CommonCalibrationDomain extends EventQueueService<CommonCalibration
         appliesToPmSemiAnnual: boolean,
         appliesToPmIntervals: boolean,
         appliesToPmMonthly: boolean,
-        appliesToPmAnnual: boolean,
+        appliesToPmAnnual: boolean
     }
-    skillLevelList: GInspSkillLevel[];
+    skillLevelList: GInspSkillLevel[],
     classCodeList: GClassCode[];
     isReactivating?: boolean;
     
@@ -101,36 +101,36 @@ export class CommonCalibrationDomain extends EventQueueService<CommonCalibration
 
     clearQueryData(): void {
         this.queryData = {
-            "critCode":              "",
-            "skillLevel":            "",
-            "critDesc":              "",
-            "classification":        "",
-            "newArticle":            undefined,
-            "calArticle":            undefined,
+            "critCode": "",
+            "skillLevel": "",
+            "critDesc": "",
+            "classification": "",
+            "newArticle": undefined,
+            "calArticle": undefined,
             "appliesToPmNewArticle": undefined,
-            "appliesToPmQuarterly":  undefined,
-            "appliesToPmUses":       undefined,
-            "appliesToPmWeekly":     undefined,
+            "appliesToPmQuarterly": undefined,
+            "appliesToPmUses": undefined,
+            "appliesToPmWeekly": undefined,
             "appliesToPmSemiAnnual": undefined,
-            "appliesToPmIntervals":  undefined,
-            "appliesToPmMonthly":    undefined,
-            "appliesToPmAnnual":     undefined,
+            "appliesToPmIntervals": undefined,
+            "appliesToPmMonthly": undefined,
+            "appliesToPmAnnual": undefined
         };
         this.userData = {
-            "critCode":              "",
-            "skillLevel":            "",
-            "critDesc":              "",
-            "classification":        "",
-            "newArticle":            undefined,
-            "calArticle":            undefined,
+            "critCode": "",
+            "skillLevel": "",
+            "critDesc": "",
+            "classification": "",
+            "newArticle": undefined,
+            "calArticle": undefined,
             "appliesToPmNewArticle": undefined,
-            "appliesToPmQuarterly":  undefined,
-            "appliesToPmUses":       undefined,
-            "appliesToPmWeekly":     undefined,
+            "appliesToPmQuarterly": undefined,
+            "appliesToPmUses": undefined,
+            "appliesToPmWeekly": undefined,
             "appliesToPmSemiAnnual": undefined,
-            "appliesToPmIntervals":  undefined,
-            "appliesToPmMonthly":    undefined,
-            "appliesToPmAnnual":     undefined,
+            "appliesToPmIntervals": undefined,
+            "appliesToPmMonthly": undefined,
+            "appliesToPmAnnual": undefined
         };
     }
 
@@ -220,51 +220,51 @@ export class CommonCalibrationDomain extends EventQueueService<CommonCalibration
 
     getNewRecord(userData: any): GtCommCrit {
         return {
-            "gtCommCritPk":               0,
-            "critSn":                     0,
-            "critCode":                   "",
-            "critRev":                    0,
-            "critDesc":                   null,
-            "measurementReq":             "F",
-            "alwNumValues":               "F",
-            "critDate":                   null,
-            "whoModified":                null,
-            "specMin":                    null,
-            "specMax":                    null,
-            "target":                     null,
-            "newArticle":                 "F",
-            "calArticle":                 "F",
-            "instMtsn":                   null,
-            "skillLevel":                 null,
-            "classification":             null,
-            "attachmentGrp":              0,
-            "businessUnit":               userData.businessUnit,
-            "passFailRequired":           "F",
-            "units2":                     null,
-            "appliesToPmNewArticle":      "F",
-            "appliesToPmMonthly":         "F",
-            "appliesToPmQuarterly":       "F",
-            "appliesToPmSemiAnnual":      "F",
-            "appliesToPmAnnual":          "F",
-            "attachmentGrpTemplate":      0,
-            "appliesToPmWeekly":          "F",
-            "negativeTolerance":          null,
-            "bilateralTolerance":         null,
-            "positiveTolerance":          null,
-            "measurementType":            "A",
-            "toleranceType":              "T",
-            "preloadQtyType":             "1",
-            "numberRowsPerPiece":         null,
-            "attachmentGrpViewable":      null,
-            "gdtPrimary":                 null,
-            "gdtDescription":             null,
-            "toolNumbersRequired":        "F",
+            "gtCommCritPk": 0,
+            "critSn": 0,
+            "critCode": "",
+            "critRev": 0,
+            "critDesc": null,
+            "measurementReq": "F",
+            "alwNumValues": "F",
+            "critDate": null,
+            "whoModified": null,
+            "specMin": null,
+            "specMax": null,
+            "target": null,
+            "newArticle": "F",
+            "calArticle": "F",
+            "instMtsn": null,
+            "skillLevel": null,
+            "classification": null,
+            "attachmentGrp": 0,
+            "businessUnit": userData.businessUnit,
+            "passFailRequired": "F",
+            "units2": null,
+            "appliesToPmNewArticle": "F",
+            "appliesToPmMonthly": "F",
+            "appliesToPmQuarterly": "F",
+            "appliesToPmSemiAnnual": "F",
+            "appliesToPmAnnual": "F",
+            "attachmentGrpTemplate": 0,
+            "appliesToPmWeekly": "F",
+            "negativeTolerance": null,
+            "bilateralTolerance": null,
+            "positiveTolerance": null,
+            "measurementType": "A",
+            "toleranceType": "T",
+            "preloadQtyType": "1",
+            "numberRowsPerPiece": null,
+            "attachmentGrpViewable": null,
+            "gdtPrimary": null,
+            "gdtDescription": null,
+            "toolNumbersRequired": "F",
             "minimumNumberToolsRequired": null,
-            "allowAttributeSpecs":        "F",
-            "appliesToPmUses":            "F",
-            "appliesToPmIntervals":       "F",
-            "minimumDecimalPrecision":    null,
-            "appliesToPmDays":            null,
+            "allowAttributeSpecs": "F",
+            "appliesToPmUses": "F",
+            "appliesToPmIntervals": "F",
+            "minimumDecimalPrecision": null,
+            "appliesToPmDays": null
         };
     }
 }

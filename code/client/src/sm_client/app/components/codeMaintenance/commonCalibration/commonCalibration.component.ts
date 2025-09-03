@@ -55,7 +55,7 @@ export class CommonCalibrationComponent extends CommonCalibrationCommonControlle
 
     deleteSelectedRecord() {
         let params: GtCommCritRequestDTO = {
-            "critCode":     this.domain.currentSelectedRecord.critCode,
+            "critCode": this.domain.currentSelectedRecord.critCode,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
         this.commonCalibrationService.deleteCommonCalibration(params).subscribe(data => {

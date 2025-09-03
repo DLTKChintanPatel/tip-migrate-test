@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class KeyWordList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    keyWordListService: KeyWordListService;
-    domain: KeyWordDomain;
-    angularDataService: AngularDataService;
-    vari: anyarray;
+    keyWordListService: KeyWordListService,
+    domain: KeyWordDomain,
+    angularDataService: AngularDataService,
+    vari: anyarray,
     gridInfo: CodeMaintenanceGridInfo<GKeyword> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(keyWordListService: KeyWordListService, angularDataService: AngularDataService,
-        keyWordDomain: KeyWordDomain, 
+        keyWordDomain: KeyWordDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("keyWordList", angularDataService, navigationService, keyWordDomain, tipSharedService);
 

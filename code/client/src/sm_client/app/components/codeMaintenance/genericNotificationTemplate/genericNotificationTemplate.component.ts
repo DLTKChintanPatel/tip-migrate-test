@@ -20,7 +20,7 @@ import DxHtmlEditor from 'devextreme/ui/html_editor';
 
 const ELEMENT_TYPE = {
     "EDITOR":  'editor',
-    "SUBJECT": 'subject',
+    "SUBJECT": 'subject'
 };
 
 interface ModGNotificationTemplate extends GNotificationTemplate {
@@ -42,18 +42,18 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
     @Input() moduleType: string;
     @Input() readOnly: boolean;
 
-    currentSelectedTemplate: ModGNotificationTemplate;
-    templateList: ModGNotificationTemplate[];
+    currentSelectedTemplate: ModGNotificationTemplate,
+    templateList: ModGNotificationTemplate[],
     insertFieldList: {displayKey: string , displayValue: string}[];
-    recordEdited: boolean;
-    newRecord: boolean;
-    contentEdited: boolean;
-    editorOptions: Properties;
-    currentFocusElement: string;
-    selectedField: string;
-    template: ModGNotificationTemplate;
-    notificationTemplate: ModGNotificationTemplate;
-    myValue: number;
+    recordEdited: boolean,
+    newRecord: boolean,
+    contentEdited: boolean,
+    editorOptions: Properties,
+    currentFocusElement: string,
+    selectedField: string,
+    template: ModGNotificationTemplate,
+    notificationTemplate: ModGNotificationTemplate,
+    myValue: number,
     memoLoading: boolean;
 
     @ViewChild("templateEditorContainer") templateEditor: DxHtmlEditorComponent;
@@ -95,11 +95,11 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
 
     createNewTemplate() {
         this.currentSelectedTemplate = {
-            "description":  '',
-            "content":      '',
-            "subject":      '',
-            "fromEmail":    '',
-            "moduleType":   this.moduleType,
+            "description": '',
+            "content": '',
+            "subject": '',
+            "fromEmail": '',
+            "moduleType": this.moduleType,
             "businessUnit": this.userData.businessUnit
         };
         setTimeout(() => {
@@ -114,9 +114,9 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
     copyTemplate() {
         this.currentSelectedTemplate = {
             ...this.currentSelectedTemplate,
-            "description":             '',
-            "contentMtsn":             0,
-            "gNotificationTemplatePk": 0,
+            "description": '',
+            "contentMtsn": 0,
+            "gNotificationTemplatePk": 0
         };
         this.newRecord = true;
         this.recordEdited = true;
@@ -146,8 +146,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
 
     saveEditTemplate() {
         if (this.validateAllFields()) {
-            this.saveTemplateInDb(this.currentSelectedTemplate)
-                .then((updatedTemplate: ModGNotificationTemplate) => {
+            this.saveTemplateInDb(this.currentSelectedTemplate).then((updatedTemplate: ModGNotificationTemplate) => {
                     if (this.newRecord) {
                         setTimeout(()=> {
                             this.templateList.push(updatedTemplate);
@@ -226,9 +225,9 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
         editorConfig.width = '100%';
         const items : any[] = this.genericNotificationTemplateService.getToolBarItems();
         items.push({
-            "widget":  "dxButton",
+            "widget": "dxButton",
             "options": {
-                "text":        this.vari[0].INSERT_FIELD,
+                "text": this.vari[0].INSERT_FIELD,
                 "stylingMode": "outlined",
                 "onClick":     () => {
                     ($(this.insertFieldModal.nativeElement) as any).modal('show');
@@ -282,8 +281,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('DO_YOU_WISH_TO_DELETE_THIS_NOTIFICATION_TEMPLATE'),
             this.enums.MESSAGE_DIALOG_BOX.YESNO).then(pressedButton => {
             if (pressedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteTemplateFromDb(template)
-                    .then(() => {
+                this.deleteTemplateFromDb(template).then(() => {
                         setTimeout(()=>{
                             this.templateList = this.templateList.filter(row =>
                                 !(row.description == template.description
@@ -321,7 +319,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
     saveTemplateInDb(template: ModGNotificationTemplate) {
         let params : SaveNotificationTemplateDTO = {
             "template": {
-                ...template,
+                ...template
             },
             "businessUnit": this.userData.businessUnit
         };
@@ -342,7 +340,7 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
 
     getNotificationTemplates() {
         let params : GetNotificationTemplateRequestDTO = {
-            "moduleType":   this.moduleType,
+            "moduleType": this.moduleType,
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.genericNotificationTemplateService.getNotificationTemplates(params))

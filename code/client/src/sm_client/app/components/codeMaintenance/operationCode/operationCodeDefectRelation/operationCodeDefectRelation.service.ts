@@ -7,7 +7,7 @@ import { SaveOperationCodeDataRequestDTO } from 'src/sm_client/app/common/datase
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class OperationCodeDefectRelationService {
     angularDataService: AngularDataService;
@@ -26,32 +26,32 @@ export class OperationCodeDefectRelationService {
     getDefectRelationGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'operationCodeDefectRelationGrid1',
+				"id": 'operationCodeDefectRelationGrid1',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'gOperationDefect.defectCode',
-                "caption":      lang["DEFECT_CODE"]
+                "alignment": 'center',
+                "dataField": 'gOperationDefect.defectCode',
+                "caption": lang["DEFECT_CODE"]
             },
             {
-				"id":	'operationCodeDefectRelationGrid2',
+				"id": 'operationCodeDefectRelationGrid2',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'defectCodeDesc',
-                "caption":      lang["DESCRIPTION"]
+                "alignment": 'center',
+                "dataField": 'defectCodeDesc',
+                "caption": lang["DESCRIPTION"]
             },
             {
-				"id":	'operationCodeDefectRelationGrid3',
+				"id": 'operationCodeDefectRelationGrid3',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'gOperationDefect.businessUnit',
-                "caption":      lang["BUSINESS_UNIT"]
+                "alignment": 'center',
+                "dataField": 'gOperationDefect.businessUnit',
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
-				"id":	'operationCodeDefectRelationGrid4',
-                "alignment":    'center',
-                "dataField":    'gOperationDefect.origBusinessUnit',
+				"id": 'operationCodeDefectRelationGrid4',
+                "alignment": 'center',
+                "dataField": 'gOperationDefect.origBusinessUnit',
                 "allowEditing": false,
-                "caption":      lang["ORIGINATING_BUSINESS_UNIT"]
+                "caption": lang["ORIGINATING_BUSINESS_UNIT"]
             }
 
         ];

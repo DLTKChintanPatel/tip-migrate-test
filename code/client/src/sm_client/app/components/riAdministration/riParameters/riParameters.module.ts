@@ -49,7 +49,7 @@ import { DownloadModuleTypeSettingsModule } from '../../downloadModuleTypeSettin
   }
 ]),
         RiParameters
-    ],
+    ]
 })
 class RiParametersModule { }
 

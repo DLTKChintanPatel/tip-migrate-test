@@ -17,7 +17,7 @@ import { CmTypeIntegrationService } from "./cmTypeIntegration.svc";
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class CmTypeIntegrationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     

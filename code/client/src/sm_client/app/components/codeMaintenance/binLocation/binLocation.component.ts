@@ -26,12 +26,12 @@ import * as lodash from 'lodash';
 
 export class BinLocation extends BinLocationCommonController implements OnInit, OnDestroy {
     
-    domain: BinLocationDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    userData: any;
+    domain: BinLocationDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    userData: any,
     binLocationService: BinLocationService;
     
     constructor(binlocationservice: BinLocationService, angularDataService: AngularDataService, binlocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService,  navigationService: NavigationService, tipSharedService: TipSharedService) {
@@ -102,15 +102,14 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
 
     deleteSegment() {
         let params = {
-            "isNew":          false,
-            "binRecord":      this.domain.currentSelectedRecord,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": false,
+            "binRecord": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
         params.binRecord.RStatus = "I";
 
-        this.binLocationService.deleteOrReactivateBinLocation( params )
-            .subscribe( data => {
+        this.binLocationService.deleteOrReactivateBinLocation( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'binLocation: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message];
@@ -140,19 +139,17 @@ export class BinLocation extends BinLocationCommonController implements OnInit, 
     reactivateSegment() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].BIN_LOCATION);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
-                        "isNew":          false,
-                        "binRecord":      this.domain.currentSelectedRecord,
-                        "businessUnit":   this.userData.businessUnit,
+                        "isNew": false,
+                        "binRecord": this.domain.currentSelectedRecord,
+                        "businessUnit": this.userData.businessUnit,
                         "isReactivating": true
                     };
                     params.binRecord.RStatus = "A";
 
-                    this.binLocationService.deleteOrReactivateBinLocation( params )
-                        .subscribe( data => {
+                    this.binLocationService.deleteOrReactivateBinLocation( params ).subscribe( data => {
                             // TODO: Fix hlog usage - $log.info( 'binLocation: ', data );
                             if ( data.message ) {
                                 params.binRecord.RStatus = "I";

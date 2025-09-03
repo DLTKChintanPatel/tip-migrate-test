@@ -16,25 +16,25 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type CaTaskPlanTemplateDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CaTaskPlanTemplateDomain extends EventQueueService<CaTaskPlanTemplateDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<CaTaskPlanTemplateUpper, CaTaskPlanTemplateDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (CaTaskPlanTemplateUpper) [];
-    recordEdited: boolean;
-    currentSelectedRecord: CaTaskPlanTemplateUpper;
-    originalGridData: (CaTaskPlanTemplateUpper) [];
-    newRecord: boolean;
-    queryData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string}; //Add properties, or create a separate type for queryData
+    currentRecordIndex: number,
+    currentGridResults: (CaTaskPlanTemplateUpper) [],
+    recordEdited: boolean,
+    currentSelectedRecord: CaTaskPlanTemplateUpper,
+    originalGridData: (CaTaskPlanTemplateUpper) [],
+    newRecord: boolean,
+    queryData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string}; //Add properties, or create a separate type for queryData;
     userData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    lowerGridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    lowerGridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     caTaskPlanTemplateRelationList: CaTaskPlanTemplateLowerDTO[];
 
     constructor (private navigationService : NavigationService) {
@@ -122,9 +122,9 @@ export class CaTaskPlanTemplateDomain extends EventQueueService<CaTaskPlanTempla
 
     getNewRecord(queryData: any) {
         return {
-            "templateName":     '',
-            "templateDesc":     '',
-            "businessUnit":     queryData.businessUnit,
+            "templateName": '',
+            "templateDesc": '',
+            "businessUnit": queryData.businessUnit
         };
     }
 
@@ -166,13 +166,13 @@ export class CaTaskPlanTemplateDomain extends EventQueueService<CaTaskPlanTempla
             active: true,
             usingChildren: false,
             templateName: '',
-            templateDesc: '',
+            templateDesc: ''
         };
         this.userData = {
             active: true,
             usingChildren: false,
             templateName: '',
-            templateDesc: '',
+            templateDesc: ''
         };
     }
 }

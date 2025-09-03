@@ -5,7 +5,7 @@ import { CmVoidRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cmVoi
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class CmVoidFormViewService {
@@ -16,7 +16,7 @@ export class CmVoidFormViewService {
     }
 
     voidCm(params: CmVoidRequestDTO) {
-        return this.angularDataService.voidCm(params)
+        return this.angularDataService.voidCm(params);
         .pipe(map(response => response.body));
     }
 }

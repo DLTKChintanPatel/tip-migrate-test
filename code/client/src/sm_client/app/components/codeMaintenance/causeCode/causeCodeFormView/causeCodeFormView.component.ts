@@ -25,14 +25,14 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class CauseCodeFormView extends CauseCodeCommonController implements OnInit, OnDestroy {
-    causeCodeFormViewService: CauseCodeFormViewService;
-    causeCodeService: CauseCodeService;
-    angularDataService: AngularDataService;
-    domain: CauseCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newCauseCodeRecord: any;
-    record: GCauseCodes;
+    causeCodeFormViewService: CauseCodeFormViewService,
+    causeCodeService: CauseCodeService,
+    angularDataService: AngularDataService,
+    domain: CauseCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newCauseCodeRecord: any,
+    record: GCauseCodes,
     vari: any[];
 
     constructor(causeCodeFormViewService: CauseCodeFormViewService, angularDataService: AngularDataService,
@@ -88,22 +88,22 @@ export class CauseCodeFormView extends CauseCodeCommonController implements OnIn
 
     getNewCauseCodeRecord() {
         return {
-            "businessUnit":         this.userData.businessUnit,
-            "chargeV":              'F',
-            "allowPortalView":      'F',
-            "ncTrace":              'F',
-            "ncTraceCauseScr":      'F',
-            "caTrace":              'F',
-            "chTrace":              'F',
-            "appliesToFracas":      'F',
-            "appliesToSpr":         'F',
-            "resetSkipLot":         'F',
-            "appliesToSampling":    'F',
-            "updateSkipLotWca":     'F',
-            "updateSkipLotWcl":     'F',
-            "updateSkipLotCls":     'F',
+            "businessUnit": this.userData.businessUnit,
+            "chargeV": 'F',
+            "allowPortalView": 'F',
+            "ncTrace": 'F',
+            "ncTraceCauseScr": 'F',
+            "caTrace": 'F',
+            "chTrace": 'F',
+            "appliesToFracas": 'F',
+            "appliesToSpr": 'F',
+            "resetSkipLot": 'F',
+            "appliesToSampling": 'F',
+            "updateSkipLotWca": 'F',
+            "updateSkipLotWcl": 'F',
+            "updateSkipLotCls": 'F',
             "costpointDisposition": 'C',
-            "preventClosureIfUsed": 'N',
+            "preventClosureIfUsed": 'N'
         };
     }
 
@@ -133,8 +133,8 @@ export class CauseCodeFormView extends CauseCodeCommonController implements OnIn
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -142,8 +142,8 @@ export class CauseCodeFormView extends CauseCodeCommonController implements OnIn
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

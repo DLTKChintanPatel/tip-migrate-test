@@ -5,7 +5,7 @@ import {KeywordRequestDTO} from "src/sm_client/app/common/dataservice/dto/keywor
 import {map} from "rxjs/operators";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class KeyWordService {
@@ -16,7 +16,7 @@ export class KeyWordService {
   }
 
   deleteOrReactivateKeywordRecord(params: KeywordRequestDTO) {
-    return this.angularDataService.deleteOrReactivateKeywordRecord(params)
+    return this.angularDataService.deleteOrReactivateKeywordRecord(params);
         .pipe(map(response => response.body));
   }
 }

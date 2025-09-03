@@ -9,11 +9,11 @@ import { ApqNotificationTemplate } from "./apqNotificationTemplate.component";
 
   name: "app.apqnotificationtemplate",
   url: "/apqnotificationtemplate",
-  component: ApqNotificationTemplate,
+  component: ApqNotificationTemplate
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { ApqNotificationTemplate } from "./apqNotificationTemplate.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/apqnotificationtemplate'])
+// this.router.navigate(['/apqnotificationtemplate']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apqNotificationTemplate')])
+// this.router.navigate([this.navigationService.getRouteForState('apqNotificationTemplate')]);

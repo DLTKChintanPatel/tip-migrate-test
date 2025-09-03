@@ -12,7 +12,7 @@ import {RiMaintainLocByInspectionQuery} from './riMaintainLocByInspectionQuery.c
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {RiMaintainLocByInspectionQuery} from './riMaintainLocByInspectionQuery.c
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rimaintainlocbyinspectionquery'])
+// this.router.navigate(['/rimaintainlocbyinspectionquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riMaintainLocByInspectionQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('riMaintainLocByInspectionQuery')]);

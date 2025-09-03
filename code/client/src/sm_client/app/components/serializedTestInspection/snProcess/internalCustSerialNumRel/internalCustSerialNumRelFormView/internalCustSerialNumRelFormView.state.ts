@@ -9,12 +9,12 @@ import  {InternalCustSerialNumRelFormView} from "./internalCustSerialNumRelFormV
 export const InternalCustSerialNumRelFormViewState: Ng2StateDeclaration = { // declares that 'contacts' is a child of 'app'
     name: "app.internalcustserialnumrel.internalcustserialnumrelformview",
     url: "/internalcustserialnumrelformview",
-    component: InternalCustSerialNumRelFormView,
+    component: InternalCustSerialNumRelFormView
 };
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -25,7 +25,7 @@ export const InternalCustSerialNumRelFormViewState: Ng2StateDeclaration = { // d
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/internalcustserialnumrelformview'])
+// this.router.navigate(['/internalcustserialnumrelformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('InternalCustSerialNumRelFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('InternalCustSerialNumRelFormView')]);

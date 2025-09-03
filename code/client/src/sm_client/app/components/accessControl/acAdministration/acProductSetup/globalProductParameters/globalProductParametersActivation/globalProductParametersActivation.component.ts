@@ -17,10 +17,10 @@ import {
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class GlobalProductParametersActivationComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy {
-    domain: GlobalProductParametersDomain;
+    domain: GlobalProductParametersDomain,
     loginIdFindFormCalledFrm: string;
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
@@ -46,9 +46,8 @@ export class GlobalProductParametersActivationComponent extends GlobalProductPar
 
     openLoginIdForm(whereFrm) : void  {
         this.loginIdFindFormCalledFrm = whereFrm;
-        this.loginIdFindForm.loadComponent()
-            .then( component => {
-                component.showFindForm()
+        this.loginIdFindForm.loadComponent().then( component => {
+                component.showFindForm();
             })
     }
 

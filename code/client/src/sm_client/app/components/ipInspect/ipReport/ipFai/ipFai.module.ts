@@ -33,7 +33,7 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
   }
 ]),
         IpFai
-    ],
+    ]
 })
 class IpFaiModule { }
 export { IpFaiModule }

@@ -90,5 +90,5 @@ export class DmType implements BaseInterface{
     dmTypeExt?: DmTypeExt;
     validateAssignedToDueDateWe?: string;
     validateAssignedToDueDateWr?: string;
-    requireCommentOnDateExtended?: string
+    requireCommentOnDateExtended?!: string;
 }

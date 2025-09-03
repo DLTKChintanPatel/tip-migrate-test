@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class ProcedureCodeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    procedureCodeListService: ProcedureCodeListService;
-    domain: ProcedureCodeDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    procedureCodeListService: ProcedureCodeListService,
+    domain: ProcedureCodeDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GtCommCodeReponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(procedureCodeListService: ProcedureCodeListService, angularDataService: AngularDataService,
-        procedureCodeDomain: ProcedureCodeDomain, 
+        procedureCodeDomain: ProcedureCodeDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("procedureCodeList", angularDataService, navigationService, procedureCodeDomain, tipSharedService);
 

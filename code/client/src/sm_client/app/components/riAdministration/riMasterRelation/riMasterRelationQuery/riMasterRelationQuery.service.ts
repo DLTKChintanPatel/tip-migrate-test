@@ -6,7 +6,7 @@ import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RiMasterRelationQueryService {
   angularDataService: AngularDataService;
@@ -16,12 +16,12 @@ export class RiMasterRelationQueryService {
   }
 
   getRiMasterRelationQueryResult(params: RiMasterQueryRequestDTO) {
-    return this.angularDataService.getRiMasterRelationQueryResult(params)
+    return this.angularDataService.getRiMasterRelationQueryResult(params);
       .pipe(map(response => response.body));
   }
 
   getSupplierName(params: SupplierNameRequestDTO) {
-    return this.angularDataService.getSupplierName(params)
+    return this.angularDataService.getSupplierName(params);
       .pipe(map(response => response.body));
   }
 }

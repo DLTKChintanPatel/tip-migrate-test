@@ -24,6 +24,6 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     ],
     exports: [
         CategoryCodeFindFormComponent
-    ],
+    ]
 })
 export class CategoryCodeFindFormModule {}

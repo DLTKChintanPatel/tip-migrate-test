@@ -22,6 +22,6 @@ import { ChForceCodeUsageModule } from "./chForceCodeUsage/chForceCodeUsage.modu
         // ChGeneralCodeUsageModule
         ,
         ChCodeUsageComponent
-    ],
+    ]
 })
 export class ChCodeUsageModule {}

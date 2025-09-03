@@ -48,10 +48,10 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<InventoryItemNumberFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<TCMInventoryListFindFormRecordDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -61,9 +61,9 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent : WorkOrderFindFormComponent;
     @ViewChild(ReceiverFindFormComponent) receiverFindFormComponent : ReceiverFindFormComponent;
 
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    inventoryStatusList: string[];
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    inventoryStatusList: string[],
     findFormQueryInventoryActiveStatus: string;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
@@ -86,23 +86,22 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'inventoryItemNumberFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
     getInventoryStatus() {
         let params : TcmInventoryStatusByStatusTypeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "statusType":   this.statusType
+            "statusType": this.statusType
         };
-        this.angularDataService.getInventoryStatusByStatusType(params)
-            .subscribe(data => {
+        this.angularDataService.getInventoryStatusByStatusType(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let inventoryStatusList = data.inventoryStatusList ? data.inventoryStatusList : [];
                     this.inventoryStatusList = inventoryStatusList.map(row => row.title).sort();
@@ -115,53 +114,53 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'inventoryItemNumber',
-                "caption":   this.lang.INVENTORY_ITEM_NUMBER
+                "caption": this.lang.INVENTORY_ITEM_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "caption":   this.lang.LOT_CODE
+                "caption": this.lang.LOT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'container',
-                "caption":   this.lang.CONTAINER
+                "caption": this.lang.CONTAINER
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolNum',
-                "caption":   this.lang.STORAGE_LOCATION_ASSET_NUMBER
+                "caption": this.lang.STORAGE_LOCATION_ASSET_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'inventoryStatus',
-                "caption":   this.lang.INVENTORY_STATUS
+                "caption": this.lang.INVENTORY_STATUS
             },
             {
                 "alignment": 'center',
                 "dataField": 'poNumber',
-                "caption":   this.lang.PO_NUMBER
+                "caption": this.lang.PO_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateOfInventory',
-                "dataType":  'date',
-                "caption":   this.lang.DATE_OF_INVENTORY
+                "dataType": 'date',
+                "caption": this.lang.DATE_OF_INVENTORY
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   this.lang.WORK_ORDER
+                "caption": this.lang.WORK_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'receiverNumber',
-                "caption":   this.lang.RECEIVER_NUMBER
+                "caption": this.lang.RECEIVER_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   this.lang.PART_NUMBER
+                "caption": this.lang.PART_NUMBER
             }
     ];
 
@@ -184,23 +183,23 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
 
         let params : TCMInventoryFindFormQueryRequestDTO = {
             "inventoryItemNumber": this.findFormData.inventoryItemNumber,
-            "lotCode":             this.findFormData.lotCode,
-            "container":           this.findFormData.container,
-            "toolNum":             this.findFormData.toolNum,
-            "inventoryStatus":     this.findFormData.inventoryStatus,
-            "poNumber":            this.findFormData.poNumber,
-            "dateOfInventory":     this.findFormData.dateOfInventory,
-            "workOrder":           this.findFormData.workOrder,
-            "receiverNumber":      this.findFormData.receiverNumber,
-            "partNumber":          this.findFormData.partNumber,
+            "lotCode": this.findFormData.lotCode,
+            "container": this.findFormData.container,
+            "toolNum": this.findFormData.toolNum,
+            "inventoryStatus": this.findFormData.inventoryStatus,
+            "poNumber": this.findFormData.poNumber,
+            "dateOfInventory": this.findFormData.dateOfInventory,
+            "workOrder": this.findFormData.workOrder,
+            "receiverNumber": this.findFormData.receiverNumber,
+            "partNumber": this.findFormData.partNumber,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,
-            "rStatus":             inventoryRStatus,
-            "statusType":          this.statusType
+            "rStatus": inventoryRStatus,
+            "statusType": this.statusType
         };
         this.angularDataService.findInventoryItemNumberList(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.inventoryList;
                 this.findFormComponent.navigateToListTab();

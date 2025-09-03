@@ -25,13 +25,13 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]
 })
 export class CustomerMasterGeneral extends CustomerMasterCommonController implements OnInit, OnDestroy {
-    domain: CustomerMasterDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    customerMasterGeneralService: CustomerMasterGeneralService
+    domain: CustomerMasterDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    customerMasterGeneralService: CustomerMasterGeneralService,
 
-    copyGeneralData: GCustomer;
-    generalDataObj: GCustomer;
-    accessType: string;
+    copyGeneralData: GCustomer,
+    generalDataObj: GCustomer,
+    accessType: string,
     currentScreenViewOnly: boolean;
 
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
@@ -70,10 +70,10 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CREATE_RECORD, () => {
             this.copyGeneralData  = lodash.cloneDeep(this.generalDataObj);
             this.generalDataObj = {
-                "businessUnit":    this.userData.businessUnit,
-                "gcustomerPk":     0,
+                "businessUnit": this.userData.businessUnit,
+                "gcustomerPk": 0,
                 "appliesToFracas": "F",
-                "RStatus":         "A",
+                "RStatus": "A"
             };
             this.domain.newRecord = true;
             this.setIsCurrentScreenViewOnly();
@@ -108,10 +108,10 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
         if (this.domain.newRecord) {
             this.generalDataObj = {};
             this.generalDataObj = {
-                "businessUnit":    this.userData.businessUnit,
-                "gcustomerPk":     0,
+                "businessUnit": this.userData.businessUnit,
+                "gcustomerPk": 0,
                 "appliesToFracas": "F",
-                "RStatus":         "A",
+                "RStatus": "A"
             };
             this.domain.newRecord = true;
         }
@@ -173,8 +173,8 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
     cleanup(eventType, transitionInfo?) : boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -182,8 +182,8 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

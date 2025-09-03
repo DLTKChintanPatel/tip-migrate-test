@@ -9,7 +9,7 @@ import { WOBomComponent } from "./woBom.component";
 
   name: "app.masterdata.mdworkorder.wobom",
   url: "/wobom",
-  component: WOBomComponent,
+  component: WOBomComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

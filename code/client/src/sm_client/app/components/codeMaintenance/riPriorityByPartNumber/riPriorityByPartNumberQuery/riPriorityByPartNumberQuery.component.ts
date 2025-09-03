@@ -31,12 +31,12 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class RiPriorityByPartNumberQuery extends BaseComponentController implements OnInit, OnDestroy {
-    riPriorityByPartNumberQueryService: RiPriorityByPartNumberQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RiPriorityByPartNumberDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    riPriorityByPartNumberQueryService: RiPriorityByPartNumberQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RiPriorityByPartNumberDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     partNumberMRUValues: string[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -77,14 +77,13 @@ export class RiPriorityByPartNumberQuery extends BaseComponentController impleme
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "partNumber":         this.domain.userData.partNumber,
-            "inspPriority":       this.domain.userData.inspPriority,
-            "businessUnit":       this.userData.businessUnit,
+            "partNumber": this.domain.userData.partNumber,
+            "inspPriority": this.domain.userData.inspPriority,
+            "businessUnit": this.userData.businessUnit,
             "onlyWithPartNumber": true
         };
         this.updateMRUs();
-        this.riPriorityByPartNumberQueryService.getRiPriorityList( params )
-            .subscribe( data => {
+        this.riPriorityByPartNumberQueryService.getRiPriorityList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'riPriorityList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

@@ -12,23 +12,23 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type RiPriorityByPoLineNumberDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RiPriorityByPoLineNumberDomain extends EventQueueService<RiPriorityByPoLineNumberDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiPriorityWithNamesDTO, RiPriorityByPoLineNumberDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (RiPriorityWithNamesDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: RiPriorityWithNamesDTO;
-    originalGridData: (RiPriorityWithNamesDTO) [];
-    newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (RiPriorityWithNamesDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: RiPriorityWithNamesDTO,
+    originalGridData: (RiPriorityWithNamesDTO) [],
+    newRecord: boolean,
+    queryData: queryDataType; //Add properties, or create a separate type for queryData;
+    userData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
     numberOfRecords?: number;
 
@@ -125,7 +125,7 @@ export class RiPriorityByPoLineNumberDomain extends EventQueueService<RiPriority
 
     getNewRecord(queryData: any) {
         return {
-            businessUnit:     queryData.businessUnit,
+            businessUnit: queryData.businessUnit
         };
     }
 
@@ -164,7 +164,7 @@ export class RiPriorityByPoLineNumberDomain extends EventQueueService<RiPriority
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 }

@@ -6,7 +6,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class RiSpecificCriteriaUsageService {
@@ -17,7 +17,7 @@ export class RiSpecificCriteriaUsageService {
     }
 
     getRiCriteriaUsageList(params: RiCriteriaUsageListRequestDTO) {
-        return this.angularDataService.getRiCriteriaUsageList(params)
+        return this.angularDataService.getRiCriteriaUsageList(params);
             .pipe(map(response => response.body));
     }
 
@@ -51,19 +51,19 @@ export class RiSpecificCriteriaUsageService {
             {
                 alignment: 'center',
                 dataField: 'dateRec',
-                dataType : 'date',
+                dataType !: 'date';
                 caption: lang['DATE_RECEIVED']
             }, 
             {
                 alignment: 'center',
                 dataField: 'dateInsp',
-                dataType : 'date',
+                dataType !: 'date';
                 caption: lang['DATE_INSPECTION_STARTED']
             },
                         {
                 alignment: 'center',
                 dataField: 'dateCompleted',
-                dataType : 'date',
+                dataType !: 'date';
                 caption: lang['DATE_INSPECTION_COMPLETED']
             },
             {

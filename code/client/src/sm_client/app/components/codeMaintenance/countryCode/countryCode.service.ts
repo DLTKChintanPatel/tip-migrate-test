@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { SaveCountryCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/saveCountryCodeRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class CountryCodeService {
@@ -16,7 +16,7 @@ export class CountryCodeService {
   }
 
   deleteOrReactivateCountryCodeRecord(params: SaveCountryCodeRequestDTO) {
-    return this.angularDataService.saveOrUpdateCountryCode(params)
+    return this.angularDataService.saveOrUpdateCountryCode(params);
       .pipe(map(response => response.body));
   }
 }

@@ -12,7 +12,7 @@ import {NcProcessReportTypeIntroduction} from './ncProcessReportTypeIntroduction
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {NcProcessReportTypeIntroduction} from './ncProcessReportTypeIntroduction
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ncprocessreporttypeintroduction'])
+// this.router.navigate(['/ncprocessreporttypeintroduction']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncProcessReportTypeIntroduction')])
+// this.router.navigate([this.navigationService.getRouteForState('ncProcessReportTypeIntroduction')]);

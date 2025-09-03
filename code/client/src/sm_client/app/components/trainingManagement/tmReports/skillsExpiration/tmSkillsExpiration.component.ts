@@ -39,13 +39,13 @@ import { PersonnelIdFindFormModule } from 'src/sm_client/app/components/common/f
     ]
 })
 export class TmSkillsExpiration extends TmReportsCommonController implements OnInit, OnDestroy {
-    tmSkillsExpirationService: TmSkillsExpirationService;
-    angularDataService: AngularDataService;
-    domain: TmReportsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: TmSkillsReportRequestDTO;
-    vari: any[];
+    tmSkillsExpirationService: TmSkillsExpirationService,
+    angularDataService: AngularDataService,
+    domain: TmReportsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: TmSkillsReportRequestDTO,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -53,7 +53,7 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
     @ViewChild(PersonnelIdFindFormComponent) personnelIdFindFormComponent: PersonnelIdFindFormComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
 
-    screenIsViewOnly: boolean;
+    screenIsViewOnly: boolean,
     isSupervisorFindForm: boolean;
 
     constructor(tmSkillsExpirationService: TmSkillsExpirationService,
@@ -94,8 +94,8 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
         dateSkillExpiresTo.setDate(dateSkillExpiresFrom.getDate() + 90);
         this.record = {
             "dateSkillExpiresFrom": dateSkillExpiresFrom,
-            "dateSkillExpiresTo":   dateSkillExpiresTo,
-            "groupBy":              "loginId"
+            "dateSkillExpiresTo": dateSkillExpiresTo,
+            "groupBy": "loginId"
         };
         if (this.domain.tmPwadmin.personnelAccess == 0) {
             this.record.loginId = this.userData.loginId;
@@ -158,7 +158,7 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
         }
         let params : TmSkillsReportRequestDTO = {
             ...this.record,
-            'businessUnit': this.userData.businessUnit
+            'businessUnit'!: this.userData.businessUnit;
         };
         this.tipDownloadFileComponent
         .downloadFileFromServer({method: "PUT", name: 'tm/skillsExpiration', fields: params});

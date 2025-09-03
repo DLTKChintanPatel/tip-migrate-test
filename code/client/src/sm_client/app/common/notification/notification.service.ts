@@ -5,10 +5,10 @@ import { environment } from '../../../../environments/environment';
 import Stomp from 'stompjs';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class NotificationService implements OnDestroy {
-    ws: any;
+    ws: any,
     connected: boolean;
     // Array to track all subscribers for proper cleanup
     TopicSubscibers: any[];

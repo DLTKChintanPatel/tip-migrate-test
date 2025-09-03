@@ -60,7 +60,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DataSegmentFindFormModule,
         TipQaUiModule,
         AuditIdentificationComponent
-    ],
+    ]
 })
 class AuditIdentificationModule {};
 export {AuditIdentificationModule}

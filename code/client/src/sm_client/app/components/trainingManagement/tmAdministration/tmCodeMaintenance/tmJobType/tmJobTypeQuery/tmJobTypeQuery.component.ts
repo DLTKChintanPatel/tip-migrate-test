@@ -18,13 +18,13 @@ import { TmJobTypeDomain } from '../tmJobType.domain';
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],    
+    ]    
   })
   export class TmJobTypeQuery extends TmJobTypeCommonController implements OnInit, OnDestroy {
-    tmJobTypeQueryService: TmJobTypeQueryService;
-    vari: any[];
-    domain: TmJobTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    tmJobTypeQueryService: TmJobTypeQueryService,
+    vari: any[],
+    domain: TmJobTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     constructor(tmJobTypeQueryService: TmJobTypeQueryService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
@@ -51,7 +51,7 @@ import { TmJobTypeDomain } from '../tmJobType.domain';
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.userData = {
             "jobCode": '',
-            "jobCodeDesc":''
+            "jobCodeDesc": ''
         }
         this.domain.active = true;
         this.domain.usingChildren = false;
@@ -60,14 +60,13 @@ import { TmJobTypeDomain } from '../tmJobType.domain';
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
-            "jobCode":      this.domain.userData.jobCode,
-            "jobCodeDesc":  this.domain.userData.jobCodeDesc,
-            "rStatus":      this.domain.active == true ? "A" : "I",
+            "jobCode": this.domain.userData.jobCode,
+            "jobCodeDesc": this.domain.userData.jobCodeDesc,
+            "rStatus":      this.domain.active == true ? "A" !: "I";
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.usingChildren
+            "queryLbu": this.domain.usingChildren
         };
-        this.tmJobTypeQueryService.getTmJobTypeList( params )
-            .subscribe( data => {
+        this.tmJobTypeQueryService.getTmJobTypeList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getTmJobTypeList: ', data );
                 if ( data.message ) {
                     let message = data.message;

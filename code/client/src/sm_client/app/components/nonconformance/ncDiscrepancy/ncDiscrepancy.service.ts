@@ -196,31 +196,31 @@ export class NcDiscrepancyService {
             {
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "caption":   lang["QUANTITY"],
-                "dataType":  "number"
+                "caption": lang["QUANTITY"],
+                "dataType": "number"
             },
             {
-                "alignment":    'center',
-                "dataField":    'serialNumber',
-                "caption":      lang["SERIAL_NUMBER"],
+                "alignment": 'center',
+                "dataField": 'serialNumber',
+                "caption": lang["SERIAL_NUMBER"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'lotCode',
-                "caption":      lang["LOT_CODE"],
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "caption": lang["LOT_CODE"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'heatCode',
-                "caption":      lang["HEAT_CODE"],
+                "alignment": 'center',
+                "dataField": 'heatCode',
+                "caption": lang["HEAT_CODE"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateCode',
-                "caption":      lang["DATE_CODE"],
+                "alignment": 'center',
+                "dataField": 'dateCode',
+                "caption": lang["DATE_CODE"],
                 "allowEditing": false
             }
         ];
@@ -232,32 +232,32 @@ export class NcDiscrepancyService {
             {
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "caption":   lang["QUANTITY"],
-                "width":     80
+                "caption": lang["QUANTITY"],
+                "width": 80
             },
             {
                 "alignment": 'center',
                 "dataField": 'serialNumber',
-                "caption":   lang["SERIAL_NUMBER"],
-                "width":     110
+                "caption": lang["SERIAL_NUMBER"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "caption":   lang["LOT_CODE"],
-                "width":     110
+                "caption": lang["LOT_CODE"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'heatCode',
-                "caption":   lang["HEAT_CODE"],
-                "width":     110
+                "caption": lang["HEAT_CODE"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',
-                "caption":   lang["DATE_CODE"],
-                "width":     110
+                "caption": lang["DATE_CODE"],
+                "width": 110
             }
 
         ];
@@ -269,32 +269,32 @@ export class NcDiscrepancyService {
             {
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "caption":   lang["QUANTITY"],
-                "width":     80
+                "caption": lang["QUANTITY"],
+                "width": 80
             },
             {
                 "alignment": 'center',
                 "dataField": 'serialNumber',
-                "caption":   lang["SERIAL_NUMBER"],
-                "width":     110
+                "caption": lang["SERIAL_NUMBER"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "caption":   lang["LOT_CODE"],
-                "width":     110
+                "caption": lang["LOT_CODE"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'heatCode',
-                "caption":   lang["HEAT_CODE"],
-                "width":     110
+                "caption": lang["HEAT_CODE"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',
-                "caption":   lang["DATE_CODE"],
-                "width":     110
+                "caption": lang["DATE_CODE"],
+                "width": 110
             }
         ];
         return columns;
@@ -305,27 +305,27 @@ export class NcDiscrepancyService {
             {
                 "alignment": 'center',
                 "dataField": 'shortDesc',
-                "caption":   lang["STANDARD_TEXT_CODE"]
+                "caption": lang["STANDARD_TEXT_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'standardDispMtsn',
-                "visible":   false
+                "visible": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'attachmentGrp',
-                "visible":   false
+                "visible": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'standardDispMtsn',
-                "visible":   false
+                "visible": false
             }
 
         ];
@@ -337,39 +337,39 @@ export class NcDiscrepancyService {
             {
                 "alignment": 'center',
                 "dataField": 'approvalGroup',
-                "caption":   lang["APPROVAL_GROUP"]
+                "caption": lang["APPROVAL_GROUP"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   lang["LOGIN_ID"]
+                "caption": lang["LOGIN_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstName',
-                "caption":   lang["FIRST_NAME"]
+                "caption": lang["FIRST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastName',
-                "caption":   lang["LAST_NAME"]
+                "caption": lang["LAST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'datetime',
-                "format":    'MM/dd/yyyy hh:mm:ss a',
-                "caption":   lang["DATE_MODIFIED"]
+                "dataType": 'datetime',
+                "format": 'MM/dd/yyyy hh:mm:ss a',
+                "caption": lang["DATE_MODIFIED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang["WHO_MODIFIED"]
+                "caption": lang["WHO_MODIFIED"]
             }
 
         ];
@@ -381,17 +381,17 @@ export class NcDiscrepancyService {
             {
                 "alignment": 'center',
                 "dataField": 'llPartNumber',
-                "caption":   lang["PART_NUMBER"]
+                "caption": lang["PART_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'llPnRev',
-                "caption":   lang["DESIGN_REVISION"]
+                "caption": lang["DESIGN_REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'llRefDesignator',
-                "caption":   lang["REFERENCE_NUMBER"]
+                "caption": lang["REFERENCE_NUMBER"]
             }
         ];
         return columns;
@@ -401,17 +401,17 @@ export class NcDiscrepancyService {
             {
                 "alignment": 'center',
                 "dataField": 'ncTaskPlanTemplateUpper.templateName',
-                "caption":   lang["TASK_PLAN_TEMPLATES_NAME"]
+                "caption": lang["TASK_PLAN_TEMPLATES_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncTaskPlanTemplateUpper.templateDesc',
-                "caption":   lang["TASK_PLAN_DESCRIPTION"]
+                "caption": lang["TASK_PLAN_DESCRIPTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncTaskPlanTemplateUpper.businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             }
         ];
         return columns;
@@ -422,27 +422,27 @@ export class NcDiscrepancyService {
             {
                 "alignment": 'center',
                 "dataField": 'taskCode',
-                "caption":   lang["TASK_CODE"]
+                "caption": lang["TASK_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskDesc',
-                "caption":   lang["DESCRIPTION"]
+                "caption": lang["DESCRIPTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskSequence',
-                "caption":   lang["TASK_SEQUENCE"]
+                "caption": lang["TASK_SEQUENCE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskSquence',
-                "caption":   lang["TASK_SEQUENCE"]
+                "caption": lang["TASK_SEQUENCE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             }
         ];
         return columns;

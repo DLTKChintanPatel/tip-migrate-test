@@ -22,7 +22,7 @@ export const ncDisPopup2: TipPopupUiElement = {
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-1 tip-pop-up-box-1 form-control",
                 "cssClassLabel":        "col-sm-1",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncWd2SketchReq",
@@ -36,7 +36,7 @@ export const ncDisPopup2: TipPopupUiElement = {
                 "bindValue":            "sketchReq",
                 "cssClass":             "col-sm-1",
                 "cssClassLabel":        "col-sm-8",
-                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncWd2DesChgReq",
@@ -50,7 +50,7 @@ export const ncDisPopup2: TipPopupUiElement = {
                 "bindValue":            "desChgReq",
                 "cssClass":             "col-sm-1",
                 "cssClassLabel":        "col-sm-7",
-                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncWd2MajorMinor",
@@ -65,7 +65,7 @@ export const ncDisPopup2: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-1 form-control",
                 "cssClassLabel":        "col-sm-5",
                 "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
-                "maxlength":            7,
+                "maxlength":            7
             },
             {
                 "id":                   "ncWd2WOReq",
@@ -79,7 +79,7 @@ export const ncDisPopup2: TipPopupUiElement = {
                 "bindValue":            "woreq",
                 "cssClass":             "col-sm-1",
                 "cssClassLabel":        "col-sm-8",
-                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline"
             },
             {
                 "id":                   "ncWd2WONumber",
@@ -94,7 +94,7 @@ export const ncDisPopup2: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-4 form-control",
                 "cssClassLabel":        "col-sm-3",
                 "cssClassParent":       "col-sm-8 tip-pop-up-parent-div form-inline",
-                "maxlength":            20,
+                "maxlength":            20
             },
             {
                 "id":                   "ncWd2SpecNumber",
@@ -109,7 +109,7 @@ export const ncDisPopup2: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-2 form-control",
                 "cssClassLabel":        "col-sm-5",
                 "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
-                "maxlength":            16,
+                "maxlength":            16
             },
             {
                 "id":                   "ncWd2ParaNumber",
@@ -124,7 +124,7 @@ export const ncDisPopup2: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-2 form-control",
                 "cssClassLabel":        "col-sm-3",
                 "cssClassParent":       "col-sm-8 tip-pop-up-parent-div form-inline",
-                "maxlength":            11,
+                "maxlength":            11
             },
             {
                 "id":                   "ncWd2RFactor",
@@ -139,7 +139,7 @@ export const ncDisPopup2: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-1 form-control",
                 "cssClassLabel":        "col-sm-5",
                 "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
-                "maxlength":            3,
+                "maxlength":            3
             },
             {
                 "id":                   "ncWd2COQ",
@@ -161,7 +161,7 @@ export const ncDisPopup2: TipPopupUiElement = {
                         "cssClass":             "col-sm-1 tip-pop-up-box-1 form-control",
                         "cssClassLabel":        "col-sm-4",
                         "cssClassParent":       "col-sm-4",
-                        "maxlength":            2,
+                        "maxlength":            2
                     },
                     {
                         "id":                   "ncWd2Hours",
@@ -177,7 +177,7 @@ export const ncDisPopup2: TipPopupUiElement = {
                         "cssClassLabel":        "col-sm-4",
                         "cssClassParent":       "col-sm-4",
                         "integerLen":           8,
-                        "floatLen":             2,
+                        "floatLen":             2
                     },
                     {
                         "id":                   "ncWd2Cost",
@@ -193,7 +193,7 @@ export const ncDisPopup2: TipPopupUiElement = {
                         "cssClassLabel":        "col-sm-4",
                         "cssClassParent":       "col-sm-4",
                         "integerLen":           11,
-                        "floatLen":             4,
+                        "floatLen":             4
                     }]
             }];
     }

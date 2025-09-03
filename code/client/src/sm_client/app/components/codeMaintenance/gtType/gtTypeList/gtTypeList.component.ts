@@ -30,15 +30,15 @@ import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleType
 })
 export class GtTypeList extends GtTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any;
-	gtTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-	gtTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-	gtTypeListGridConfig: TipGridConfig<ExtendedGtType>;
+	stateParams: any,
+	gtTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+	gtTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+	gtTypeListGridConfig: TipGridConfig<ExtendedGtType>,
 	gtTypeListGridData: ExtendedGtType[];
 	@ViewChild("gtTypeListGrid") dataGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
-    gridHelper: GridHelper;
-    gridDataSource: TipGridDataSource<ExtendedGtType>;
+    gridHelper: GridHelper,
+    gridDataSource: TipGridDataSource<ExtendedGtType>,
 	screenIsViewOnly: boolean;
 	
     constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, private gtTypeListService: GtTypeListService, gtTypeService: GtTypeService, private router: Router) {
@@ -80,8 +80,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
 			let params: GtTypeRequestDTO = {
 				businessUnit: this.userData.businessUnit
 			};
-			this.gtTypeListService.getGTTypeList(params)
-                .subscribe( data => {
+			this.gtTypeListService.getGTTypeList(params).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
 						this.router.navigate(['error'], { queryParams: { "data": data.message }  });
@@ -125,10 +124,10 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
 			if (this.domain.originalGridData.length > 0) {
 				this.gridDataSource.initializeSelectionOnContentReady(e.component, {
 					forceSelection: true,
-					changeRecordSelection: this.changeSelectedRow.bind(this),
+					changeRecordSelection: this.changeSelectedRow.bind(this)
 				})
 				this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-					changeRecordSelection: this.changeSelectedRow.bind(this),
+					changeRecordSelection: this.changeSelectedRow.bind(this)
 				});
 			}
 			e.component.endUpdate();
@@ -143,7 +142,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
                 this.manageScreenAccess();
                 this.formatDate();
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.gttype.gttypeactivation')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.gttype.gttypeactivation')]);
                 }
             }
         };

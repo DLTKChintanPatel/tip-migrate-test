@@ -20,14 +20,14 @@ import {NcProcessReportTypeRequestDTO} from "src/sm_client/app/common/dataservic
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
 export class NcProcessReportType extends NcProcessReportTypeCommonController implements OnInit, OnDestroy{
-    ncProcessReportTypeService: NcProcessReportTypeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: NcProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    ncProcessReportTypeService: NcProcessReportTypeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: NcProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     constructor(ncProcessReportTypeService: NcProcessReportTypeService, angularDataService: AngularDataService,
@@ -67,29 +67,28 @@ export class NcProcessReportType extends NcProcessReportTypeCommonController imp
 
     saveData() {
         let params: NcProcessReportTypeRequestDTO = {
-            "processRecord":      this.domain.record,
-            "isNew":              this.domain.newRecord,
-            "delete":             false,
-            "headerMemo":         this.domain.record.reportMemoText,
-            "headerEdited":       this.domain.record.headerEdited,
-            "introductionMemo":   this.domain.record.introductionMemoText,
+            "processRecord": this.domain.record,
+            "isNew": this.domain.newRecord,
+            "delete": false,
+            "headerMemo": this.domain.record.reportMemoText,
+            "headerEdited": this.domain.record.headerEdited,
+            "introductionMemo": this.domain.record.introductionMemoText,
             "introductionEdited": this.domain.record.introductionEdited,
-            "closingMemo":        this.domain.record.closingMemoText,
-            "closingEdited":      this.domain.record.closingEdited,
-            "footerMemo":         this.domain.record.reportFooterMemoText,
-            "footerEdited":       this.domain.record.footerEdited,
-            "businessUnit":       this.userData.businessUnit,
+            "closingMemo": this.domain.record.closingMemoText,
+            "closingEdited": this.domain.record.closingEdited,
+            "footerMemo": this.domain.record.reportFooterMemoText,
+            "footerEdited": this.domain.record.footerEdited,
+            "businessUnit": this.userData.businessUnit
         };
 
-        this.ncProcessReportTypeService.updateSaveDeleteNcProcessReportRecord( params )
-            .subscribe( data => {
+        this.ncProcessReportTypeService.updateSaveDeleteNcProcessReportRecord( params ).subscribe( data => {
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let ncProcessReportRecord = data.processRecord;
                     this.updateNcProcessReportTypeGridData(ncProcessReportRecord);
                     this.domain.saveCancel();
-                    this.setRecord(ncProcessReportRecord)
+                    this.setRecord(ncProcessReportRecord);
                 }
             } );
     }
@@ -118,8 +117,7 @@ export class NcProcessReportType extends NcProcessReportTypeCommonController imp
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
                 }
@@ -128,22 +126,21 @@ export class NcProcessReportType extends NcProcessReportTypeCommonController imp
 
     deleteSegment() {
         let params: NcProcessReportTypeRequestDTO = {
-            "isNew":              false,
-            "delete":             true,
-            "processRecord":      this.domain.record,
-            "headerMemo":         "",
-            "headerEdited":       false,
-            "introductionMemo":   "",
+            "isNew": false,
+            "delete": true,
+            "processRecord": this.domain.record,
+            "headerMemo": "",
+            "headerEdited": false,
+            "introductionMemo": "",
             "introductionEdited": false,
-            "closingMemo":        "",
-            "closingEdited":      false,
-            "footerMemo":         "",
-            "footerEdited":       false,
-            "businessUnit":       this.userData.businessUnit,
+            "closingMemo": "",
+            "closingEdited": false,
+            "footerMemo": "",
+            "footerEdited": false,
+            "businessUnit": this.userData.businessUnit
         };
 
-        this.ncProcessReportTypeService.updateSaveDeleteNcProcessReportRecord( params )
-            .subscribe( data => {
+        this.ncProcessReportTypeService.updateSaveDeleteNcProcessReportRecord( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

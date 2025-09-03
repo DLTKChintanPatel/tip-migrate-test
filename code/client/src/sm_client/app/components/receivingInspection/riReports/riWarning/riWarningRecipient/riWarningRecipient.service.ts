@@ -7,11 +7,11 @@ import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/datase
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class RiWarningRecipientService {
-    angularDataService: AngularDataService
+    angularDataService: AngularDataService,
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
     }
@@ -19,32 +19,32 @@ export class RiWarningRecipientService {
     getGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'riWarningRecipientGrid1',
+				"id": 'riWarningRecipientGrid1',
                 "alignment": 'center',
                 "dataField": 'loginId',
-                "caption":   lang.LOGIN_ID,
+                "caption": lang.LOGIN_ID,
                 "cellTemplate": 'loginViewTemplate',
                 "editCellTemplate": 'loginEditTemplate',
-                "validationRules": [
+                "validationRules": [,
                     {
-                        "type":    "required",
+                        "type": "required",
                         "message": lang.ENTER_VALID_LOGIN_ID
                     }
                 ]
             },
             {
-				"id":	'riWarningRecipientGrid2',
-                "alignment":    'center',
-                "dataField":    'firstName',
+				"id": 'riWarningRecipientGrid2',
+                "alignment": 'center',
+                "dataField": 'firstName',
                 "allowEditing": false,
-                "caption":      lang.FIRST_NAME
+                "caption": lang.FIRST_NAME
             },
             {
-				"id":	'riWarningRecipientGrid3',
-                "alignment":    'center',
-                "dataField":    'lastName',
+				"id": 'riWarningRecipientGrid3',
+                "alignment": 'center',
+                "dataField": 'lastName',
                 "allowEditing": false,
-                "caption":      lang.LAST_NAME
+                "caption": lang.LAST_NAME
             }
         ];
         return columns;

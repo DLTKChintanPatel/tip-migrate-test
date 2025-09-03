@@ -29,7 +29,7 @@ import { MdManufacturingPlanSpecificInstructionDetailsModule } from "./MdMfgSpec
   }
 ])
   
-  ],
+  ]
 })
 class MdManufacturingPlanSpecificInstructionsModule { }
 

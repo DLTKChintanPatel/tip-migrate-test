@@ -11,7 +11,7 @@ import { FindFormTextAttachmentComponent  } from './findFormTextAttachment.compo
     ],
     exports: [
         FindFormTextAttachmentComponent
-    ],
+    ]
 })
 class FindFormTextAttachmentModule { }
 

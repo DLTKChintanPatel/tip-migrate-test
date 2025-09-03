@@ -50,7 +50,7 @@ export class ChTypeCommonController extends BaseComponentController {
     createLocalizationService(): LocalizationService {
         let localizationService: LocalizationService = new LocalizationService(this.tipSharedService, {
             "labelEditEnabled": this.isUiLabelEditEnabled(),
-            "exceptionOccurred": (message: string) => this.showWarningMessage(message),
+            "exceptionOccurred": (message: string) => this.showWarningMessage(message);
             "selectingNewLanguage": () => {
                 return this.isSelectingNewLanguageAllowed();
             },

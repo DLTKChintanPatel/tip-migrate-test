@@ -13,23 +13,23 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type AmEscalationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class AmEscalationDomain extends EventQueueService<AmEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AmEscalationDTO, AmEscalationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (AmEscalationDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: AmEscalationDTO;
-    originalGridData: (AmEscalationDTO) [];
-    newRecord: boolean;
-    queryData: QueryType;
-    userData: QueryType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (AmEscalationDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: AmEscalationDTO,
+    originalGridData: (AmEscalationDTO) [],
+    newRecord: boolean,
+    queryData: QueryType,
+    userData: QueryType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -45,14 +45,14 @@ export class AmEscalationDomain extends EventQueueService<AmEscalationDomainEven
         baseUrl = baseUrl + "." + baseScreenName;
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": baseUrl + "list",
+                "title": "LIST"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "form",
-                "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
+                "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url": baseUrl + "form",
+                "title": formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]
     }

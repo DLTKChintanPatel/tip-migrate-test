@@ -6,10 +6,10 @@ import { CustomElementGetByPkDTO } from 'src/sm_client/app/common/dataservice/dt
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class DataSegmentListService {
-    angularDataService: AngularDataService
+    angularDataService: AngularDataService,
 
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
@@ -29,17 +29,17 @@ export class DataSegmentListService {
         return levelTypes;
     }
 
-    getListGridColumns(lang: Map<string, string>, segmentTypeList: { id: string; name: string; }[], self: any) {
+    getListGridColumns(lang: Map<string, string>, segmentTypeList: { id: string, name: string; }[], self: any) {
         let columns: TipGridColumn[] = [
             {
                 "alignment": 'center',
                 "dataField": 'label',
-                "caption":   lang['SEGMENT_NAME']
+                "caption": lang['SEGMENT_NAME']
             },
             {
-                "alignment":    'center',
-                "dataField":    'elementType',
-                "caption":      lang['SEGMENT_TYPE'],
+                "alignment": 'center',
+                "dataField": 'elementType',
+                "caption": lang['SEGMENT_TYPE'],
                 "cellTemplate": (container, options) => {
                     let cellElement = $(container);
                     let segmentType = segmentTypeList.find( x => x.id === options.data.elementType );
@@ -50,12 +50,12 @@ export class DataSegmentListService {
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             },
             {
-                "alignment":    'center',
-                "dataField":    'dataCaptureLevel',
-                "caption":      lang['DATA_CAPTURE_LEVEL'],
+                "alignment": 'center',
+                "dataField": 'dataCaptureLevel',
+                "caption": lang['DATA_CAPTURE_LEVEL'],
                 "cellTemplate": (container, options) => {
                     let cellElement = $(container);
                     let segmentType = this.getSegmentTypeList(lang).find( x => x.type === options.data.dataCaptureLevel );
@@ -64,160 +64,160 @@ export class DataSegmentListService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToOperation',
-                "caption":            lang['APPLIES_TO_OPERATION'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToOperation',
+                "caption": lang['APPLIES_TO_OPERATION'],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToOperation == 'T' || data.appliesToOperation == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToAM',
-                "caption":            lang['APPLIES_TO_AM'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToAM',
+                "caption": lang['APPLIES_TO_AM'],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToAM == 'T' || data.appliesToAM == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToFleetManagement',
-                "caption":            lang['APPLIES_TO_FLEET_MANAGEMENT'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToFleetManagement',
+                "caption": lang['APPLIES_TO_FLEET_MANAGEMENT'],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToFleetManagement == 'T' || data.appliesToFleetManagement == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToDM',
-                "caption":            lang['APPLIES_TO_DM'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToDM',
+                "caption": lang['APPLIES_TO_DM'],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToDM == 'T' || data.appliesToDM == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToGT',
-                "caption":            lang['APPLIES_TO_GT'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToGT',
+                "caption": lang['APPLIES_TO_GT'],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToGT == 'T' || data.appliesToGT == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToCA',
-                "caption":            lang['APPLIES_TO_CA_NAME'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToCA',
+                "caption": lang['APPLIES_TO_CA_NAME'],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToCA == 'T' || data.appliesToCA == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToNC',
-                "caption":            lang['APPLIES_TO_NC_NAME'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToNC',
+                "caption": lang['APPLIES_TO_NC_NAME'],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToNC == 'T' || data.appliesToNC == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToRI',
-                "caption":            lang['APPLIES_TO_RI'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToRI',
+                "caption": lang['APPLIES_TO_RI'],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToRI == 'T' || data.appliesToRI == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToIP',
-                "caption":            lang['APPLIES_TO_IP'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToIP',
+                "caption": lang['APPLIES_TO_IP'],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToIP == 'T' || data.appliesToIP == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToCH',
-                "caption":            lang['APPLIES_TO_CH'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToCH',
+                "caption": lang['APPLIES_TO_CH'],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToCH == 'T' || data.appliesToCH == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToSR',
-                "caption":            lang['APPLIES_TO_SR'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToSR',
+                "caption": lang['APPLIES_TO_SR'],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToSR == 'T' || data.appliesToSR == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToAPQ',
-                "caption":            lang['APPLIES_TO_APQ'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToAPQ',
+                "caption": lang['APPLIES_TO_APQ'],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToAPQ == 'T' || data.appliesToAPQ == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToRSK',
-                "caption":            lang['APPLIES_TO_RSK'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToRSK',
+                "caption": lang['APPLIES_TO_RSK'],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToRSK == 'T' || data.appliesToRSK == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToFME',
-                "caption":            lang['APPLIES_TO_FME'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToFME',
+                "caption": lang['APPLIES_TO_FME'],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToFME == 'T' || data.appliesToFME == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToCM',
-                "caption":            lang['APPLIES_TO_CM'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToCM',
+                "caption": lang['APPLIES_TO_CM'],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToCM == 'T' || data.appliesToCM == true) ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToSN',
-                "caption":            lang['APPLIES_TO_SN'],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToSN',
+                "caption": lang['APPLIES_TO_SN'],
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToSN == 'T' || data.appliesToSN == true) ? true : false;
                     return cellvalue;

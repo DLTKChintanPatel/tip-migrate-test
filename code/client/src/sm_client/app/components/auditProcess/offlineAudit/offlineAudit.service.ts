@@ -11,7 +11,7 @@ import { map } from "rxjs/operators";
 import { RecordLockingResponseDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockingResponseDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class OfflineAuditService {

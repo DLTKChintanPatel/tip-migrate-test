@@ -53,17 +53,17 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         SkillLevelFindFormComponent,
         PersonnelIdFindFormModule,
         TipAttributeDirectivesModule
-    ],    
+    ]    
 })
 export class TmClassComponent extends TmClassSchedulingCommonController implements OnInit, OnDestroy, AfterViewInit {
-    record: TmTrainingClassRecord;
-    courseTemplateData: TmCourseTemplates;
-    skillLevelData: GInspSkillLevel;
-    durationTypeList: string[];
-    reasonModified: string;
-    disableCourseId: boolean;
-    useTemplate: boolean;
-    classPurposeAttachSettings: TipAttachmentSettings;
+    record: TmTrainingClassRecord,
+    courseTemplateData: TmCourseTemplates,
+    skillLevelData: GInspSkillLevel,
+    durationTypeList: string[],
+    reasonModified: string,
+    disableCourseId: boolean,
+    useTemplate: boolean,
+    classPurposeAttachSettings: TipAttachmentSettings,
     instructorCommentsAttachSettings: TipAttachmentSettings;
     skillLevelFindForm = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
     courseTemplateFindForm = new LazyLoadedChildHelper<CourseTemplateFindFormComponent>();
@@ -164,29 +164,29 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
     initializeAttachmentSetting(): void {
         this.classPurposeAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "TM",
+            "isViewOnly": false,
+            "moduleType": "TM",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.classPurposeAttachSettings);
 
         this.instructorCommentsAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "TM",
+            "isViewOnly": false,
+            "moduleType": "TM",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.instructorCommentsAttachSettings);
@@ -378,10 +378,10 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     showInfoDrilldownFrom(fieldData: string, caption: string, type: INFO_DRILLDOWN_TYPE): void {
         if (!isNullOrEmpty(fieldData) && type != null) {
             let  params: InfoDrilldownRequestDTO = {
-                "drilldownValue":  "",
+                "drilldownValue": "",
                 "drilldownValue2": fieldData,
-                "businessUnit":    this.userData.businessUnit,
-                "drilldownType":   type
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
             };
             this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);
@@ -392,9 +392,9 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     getSkillLevel(): void {
         if (this.record.skillLevel) {
             let params: FindFormSkillLevelRequestDTO = {
-                'businessUnit': this.userData.businessUnit,
-                'moduleType':   'TM',
-                'skillLevel':   this.record.skillLevel
+                'businessUnit'!: this.userData.businessUnit;
+                'moduleType'!: 'TM';
+                'skillLevel'!: this.record.skillLevel;
             };
             this.angularDataService.findSkillLevelList(params).subscribe(data => {
                 if (!data.message && data.skillLevelList.length > 0) {
@@ -460,7 +460,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     async validCourseId(): Promise<boolean> {
         if (!this.record.tmTrainingClassPk || (this.record.tmTrainingClassPk && this.record.courseId != this.domain.currentSelectedRecord.courseId)) {
             let params: TmCourseTemplateListRequestDTO = {
-                "courseId":     this.record.courseId,
+                "courseId": this.record.courseId,
                 "businessUnit": this.userData.businessUnit
             };
             let courseTemplate: TmCourseTemplateListResponseDTO = await firstValueFrom(this.angularDataService.getTmCourseTemplateList(params));
@@ -537,14 +537,14 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
     async copyAttachmentGroup(attachmentGrp: number): Promise<number> {
         let  copyToAttachmentDTO: AttachmentRequestDTO = {
-            "moduleType":    this.classPurposeAttachSettings.moduleType,
-            "rStatus":       "A",
-            "businessUnit":  this.classPurposeAttachSettings.businessUnit,
+            "moduleType": this.classPurposeAttachSettings.moduleType,
+            "rStatus": "A",
+            "businessUnit": this.classPurposeAttachSettings.businessUnit,
             "attachmentGrp": 0
         };
         let copyAttachmentsDTO: AttachmentCopyRequestDTO = {
             "copyFromAttachmentDTO": {},
-            "copyToAttachmentDTO":   copyToAttachmentDTO
+            "copyToAttachmentDTO": copyToAttachmentDTO
         };
         copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = this.classPurposeAttachSettings.moduleType;
         copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
@@ -622,8 +622,8 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     reasonForRevisionOkClick(): void {
         let params: UpdatePersonnelToSkillRecordsRequestDTO = {
             "tmClassScheduleDTO": this.domain.currentSelectedRecord as TmClassScheduleDTO,
-            "businessUnit":       this.domain.currentSelectedRecord.businessUnit,
-            "reasonModified":     this.reasonModified
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "reasonModified": this.reasonModified
         };
         this.convertDateBackToDbCompatible(params.tmClassScheduleDTO);
         this.tmClassService.applyUpdatePersonnelToSkillRelationRecords(params).subscribe(data => {
@@ -650,7 +650,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
     getFailedPersonnelIds(personnelIdList: string[]): string {
         let failedPersonnelIds: string  = '' + personnelIdList[0];
-        for (let  i: number = 1; i < personnelIdList.length; i++) {
+        for (let  i: number = 1, i < personnelIdList.length; i++) {
             failedPersonnelIds += (', ' + personnelIdList[i]);
         }
         return failedPersonnelIds;
@@ -669,7 +669,7 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     }
 
     isApplyButtonDisable(): boolean {
-        return (this.isTmClassReadOnly()
+        return (this.isTmClassReadOnly();)
             || this.record.updatePersonnelToSkillRel == 'F'
             || !this.domain.saveDataDisable
             || (this.record.testingReq == 'F' && this.skillLevelData && this.skillLevelData.testingReq == 'T')
@@ -679,9 +679,9 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     isUpdatePersonnelToSkillRelDisable(): boolean {
         let personnelToSkillRelScreenAccess: any = this.userData?.menuAccessMap?.TMfrmGEmpToInspSkills571;
         this.skillLevelData = this.domain.skillLevelList.find(item => {
-            return item.skillLevel == this.record.skillLevel;
+            return item.skillLevel == this.record.skillLevel
         });
-        return this.isTmClassReadOnly()
+        return this.isTmClassReadOnly();
             || isNullOrEmpty(personnelToSkillRelScreenAccess)
             || personnelToSkillRelScreenAccess.accessType != 'E'
             || (this.record.testingReq == 'F' && this.skillLevelData && this.skillLevelData.testingReq == 'T');
@@ -690,16 +690,16 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showMessageBox('SAVE_DATA_WARNING', MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -708,8 +708,8 @@ export class TmClassComponent extends TmClassSchedulingCommonController implemen
 
     checkValidInstructorId() {
         let params = {
-            "personnelId":    this.record.instructorId,
-            "businessUnit":   this.userData.businessUnit,
+            "personnelId": this.record.instructorId,
+            "businessUnit": this.userData.businessUnit
         };
         this.angularDataService.findPersonnelIdList(params).subscribe(data => {
             if (data.message) {

@@ -25,17 +25,17 @@ export type CommonToolbarConfig = {
 }
 
 export class TipDxListHelper {
-    container: string;
-    genericConfigName: string;
-    lang: any;
-    configList: any[];
+    container: string,
+    genericConfigName: string,
+    lang: any,
+    configList: any[],
     configListMap: Map<number, any>;
-    userData: any;
-    selectBoxInstance: dxSelectBox;
-    securityGroups: any;
-    selectedLayoutConfig: any;
-    instance: dxDataGrid | dxTreeList | dxPivotGrid;
-    warningMessage: string;
+    userData: any,
+    selectBoxInstance: dxSelectBox,
+    securityGroups: any,
+    selectedLayoutConfig: any,
+    instance: dxDataGrid | dxTreeList | dxPivotGrid,
+    warningMessage: string,
     selectedGridColumnsWithOriginalOrder: any;
     
     // MEMORY LEAK FIX: Track all subscriptions for proper cleanup
@@ -83,7 +83,7 @@ export class TipDxListHelper {
                         ? Promise.resolve(predefinedState) : this.getGridLayout();
                 } else {
                     return !objectIsEmpty(predefinedState) 
-                        ? Promise.resolve(predefinedState) 
+                        ? Promise.resolve(predefinedState);
                         : this.getGridLayout().then((state) => state.selectedRowKeys = []);
                 }
                 
@@ -200,13 +200,13 @@ export class TipDxListHelper {
     
     flashSelectedGridConfig() {
         let newConfig = {
-            "configName":   "",
-            "configPk":     0,
-            "canEdit":      true,
+            "configName": "",
+            "configPk": 0,
+            "canEdit": true,
             "hasSecGroups": true
         };
         //Update the map with changed configuration
-        this.configListMap.delete(newConfig.configPk)
+        this.configListMap.delete(newConfig.configPk);
         this.configListMap.set(newConfig.configPk, newConfig);
         this.selectedLayoutConfig = lodash.cloneDeep(newConfig);
 
@@ -251,7 +251,7 @@ export class TipDxListHelper {
                     this.configListMap.delete(this.selectedLayoutConfig.configPk);
                     this.mapSecurityGroupAndSelectGridLayoutConfig();
                     this.restoreOriginalGridConfig();
-                    this.selectBoxInstance.reset()
+                    this.selectBoxInstance.reset();
                 }
             });
         }
@@ -275,7 +275,7 @@ export class TipDxListHelper {
         if (this.selectedGridColumnsWithOriginalOrder && this.selectedGridColumnsWithOriginalOrder.length > 0) {
             columns = this.selectedGridColumnsWithOriginalOrder;
         } else {
-            columns = (listInstance as any).option("columns")
+            columns = (listInstance as any).option("columns");
         }
         listInstance.beginUpdate();
         if(!(listInstance instanceof dxTreeList)) {
@@ -386,7 +386,7 @@ export class TipDxListHelper {
             this.selectedLayoutConfig.hasSecGroups = !lodash.isEqual(this.securityGroups, {});
             //Get the grid config from map
             if(this.instance instanceof dxPivotGrid) {
-                this.instance.getDataSource().state(this.configListMap.get(selectedValue).ldata)
+                this.instance.getDataSource().state(this.configListMap.get(selectedValue).ldata);
             } else {
                 this.instance.state(this.configListMap.get(selectedValue).ldata);
             }
@@ -434,16 +434,15 @@ export class TipDxListHelper {
         }
         let configPk = this.selectedLayoutConfig.configPk || overWriteConfigPk;
         //Save the settings in database
-        this.angularDataService.updateGridLayoutCofig(this.getUser(), this.genericConfigName, configPk, this.selectedLayoutConfig.configName, gridSetting, this.selectedLayoutConfig.isPublic, securityGroups)
-            .subscribe(result => {
+        this.angularDataService.updateGridLayoutCofig(this.getUser(), this.genericConfigName, configPk, this.selectedLayoutConfig.configName, gridSetting, this.selectedLayoutConfig.isPublic, securityGroups).subscribe(result => {
             if (!result.message && result.success) {
                 let newConfig = {
-                    "configName":      this.selectedLayoutConfig.configName,
+                    "configName": this.selectedLayoutConfig.configName,
                     "gUserSettingsPk": result.gUserSettingsPk,
-                    "isPublic":        this.selectedLayoutConfig.isPublic,
-                    "ldata":           gridSetting,
-                    "canEdit":         this.selectedLayoutConfig.canEdit,
-                    "securityGroups":  securityGroups
+                    "isPublic": this.selectedLayoutConfig.isPublic,
+                    "ldata": gridSetting,
+                    "canEdit": this.selectedLayoutConfig.canEdit,
+                    "securityGroups": securityGroups
                 };
                 //Update the map with changed configuration
                 this.configListMap.delete(result.gUserSettingsPk);
@@ -460,7 +459,7 @@ export class TipDxListHelper {
                 if (!found) {
                     this.configList.push({
                         "value": this.selectedLayoutConfig.configPk,
-                        "text":  this.selectedLayoutConfig.configName
+                        "text": this.selectedLayoutConfig.configName
                     });
                 }
                 if (!found || confirm) {
@@ -474,7 +473,7 @@ export class TipDxListHelper {
     }
 
     static getColumnIndex ( columns, dataIndex ) {
-        for ( let i = 0; i < columns.length; i++ ) {
+        for (let i = 0; i < columns.length; i++) {
             if ( columns[i].index == dataIndex ) {
                 return i;
             }
@@ -482,7 +481,7 @@ export class TipDxListHelper {
     }
     
     /**
-     * MEMORY LEAK FIX: Dispose method to clean up resources
+     * MEMORY LEAK FIX: Dispose method to clean up resources,
      * Components should call this in their ngOnDestroy to prevent memory leaks
      */
     dispose() {

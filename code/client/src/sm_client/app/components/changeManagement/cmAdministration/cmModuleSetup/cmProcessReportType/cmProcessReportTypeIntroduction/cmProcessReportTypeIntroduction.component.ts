@@ -32,11 +32,11 @@ import { CommonModule } from '@angular/common';
 	]
 })
 export class CmProcessReportTypeIntroduction extends CmProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cmProcessReportTypeIntroductionService: CmProcessReportTypeIntroductionService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CmProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    cmProcessReportTypeIntroductionService: CmProcessReportTypeIntroductionService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CmProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild("introHtmlEditor") introHtmlEditorComponent: DxHtmlEditorComponent;
@@ -120,22 +120,22 @@ export class CmProcessReportTypeIntroduction extends CmProcessReportTypeCommonCo
 
     openZoomMemoPageHeader( ) {
         let pageHeaderElement : ZoomElementDataType = {
-            "id":            "pageHeader",
-            "isReadOnly":    this.isFieldReadOnly(),
-            "dataSource":    this.domain.record,
-            "bindValue":     'pageHeaderText',
-            "ngChangeEvent": this.pageHeaderTextEdit.bind(this),
+            "id": "pageHeader",
+            "isReadOnly": this.isFieldReadOnly(),
+            "dataSource": this.domain.record,
+            "bindValue": 'pageHeaderText',
+            "ngChangeEvent": this.pageHeaderTextEdit.bind(this)
         };
         this.headerZoomMemoFormComponent.openZoomMemoForm( pageHeaderElement );
     }
 
     openZoomMemoIntroduction( ) {
         let pageIntroElement : ZoomElementDataType = {
-            "id":            "pageIntro",
-            "isReadOnly":    this.isFieldReadOnly(),
-            "dataSource":    this.domain.record,
-            "bindValue":     'introText',
-            "ngChangeEvent": this.introTextEdit.bind(this),
+            "id": "pageIntro",
+            "isReadOnly": this.isFieldReadOnly(),
+            "dataSource": this.domain.record,
+            "bindValue": 'introText',
+            "ngChangeEvent": this.introTextEdit.bind(this)
         };
         this.introZoomMemoFormComponent.openZoomMemoForm( pageIntroElement );
     }

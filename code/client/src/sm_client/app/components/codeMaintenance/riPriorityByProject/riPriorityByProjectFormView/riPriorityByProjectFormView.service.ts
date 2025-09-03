@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 import { RiPriorityUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/riPriorityUpdateResponseDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class RiPriorityByProjectFormViewService {

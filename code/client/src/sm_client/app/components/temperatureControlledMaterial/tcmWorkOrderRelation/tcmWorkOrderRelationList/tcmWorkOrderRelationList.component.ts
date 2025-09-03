@@ -23,17 +23,17 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],     
+    ]     
 })
 
 export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    tcmWorkOrderRelationListGridHelper: GridHelper;
-    tcmWorkOrderGridData: TCMWORelationDTO[]; 
-    firstLoad: boolean;
-    gridListContainer: string;
-    gridListGenericName: string;
-    gridListConfig: TipGridConfig<TCMWORelationDTO>;
-    mapSource: DataSource;
+    tcmWorkOrderRelationListGridHelper: GridHelper,
+    tcmWorkOrderGridData: TCMWORelationDTO[],
+    firstLoad: boolean,
+    gridListContainer: string,
+    gridListGenericName: string,
+    gridListConfig: TipGridConfig<TCMWORelationDTO>,
+    mapSource: DataSource,
     tcmWorkOrderRowData: TCMWORelationDTO;
     @ViewChild(GridComponent) tcmWorkOrderRelationListGrid: GridComponent;
 
@@ -51,7 +51,7 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
         // CLEAR UNSAVED CHANGES ON PAGE CHANGE
         this.domain.currentInputField = {
             "parentWorkOrder": "",
-            "childWorkOrder":  ""
+            "childWorkOrder": ""
         };
         this.domain.currentBuffer = [];
     }
@@ -88,12 +88,11 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
 
     loadData() {
         let params: TCMWORelationsRequestDTO = {
-            "rStatus":          'A',
-            "businessUnit":     this.userData.businessUnit,
+            "rStatus": 'A',
+            "businessUnit": this.userData.businessUnit,
             "parentIdentifier": this.domain.currentInputField.parentWorkOrder
         };
-        this.tcmWorkOrderRelationListService.getTcmWorkOrderRelationList(params)
-            .subscribe(data => {
+        this.tcmWorkOrderRelationListService.getTcmWorkOrderRelationList(params).subscribe(data => {
                 if (data.message === null) {
                     if (data.tcmWoRelationList != null) {
                         for (let tcmWoRelation of data.tcmWoRelationList) {
@@ -128,7 +127,7 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
     reLoadData() {
         this.tcmWorkOrderGridData = this.domain.originalGridData;
         this.mapSource = new DataSource({
-            "store":    this.domain.originalGridData,
+            "store": this.domain.originalGridData,
             "paginate": false
         });
         if (this.domain.mode == this.enums.GRID_CONTAINERS_GENERIC_NAMES.FROM_MODE_BROWSE) {
@@ -175,18 +174,17 @@ export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommo
 
                 if (!this.mapSource) {
                     this.mapSource = new DataSource({
-                        "store":    this.domain.originalGridData,
+                        "store": this.domain.originalGridData,
                         "paginate": false
                     });
                 }
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.currentTcmWorkOrderGridResults = (this.mapSource.store() as any)_array.slice();
+                this.domain.currentTcmWorkOrderGridResults = (this.mapSource.store() as any)._array.slice();
 
                 if (filter || sortOptions) {
-                    this.mapSource.load()
-                        .then((items) => {
+                    this.mapSource.load().then((items) => {
                             this.domain.currentTcmWorkOrderGridResults = items;
                         });
                 }

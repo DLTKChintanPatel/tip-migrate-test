@@ -114,11 +114,11 @@ interface NcSerialDiscrepancy extends NcSerialMaster {
         GridComponent,
         TipQaUiComponent,
         TipAdminUiDrawerComponent
-    ],    
+    ]    
 })
 export class NcDiscrepancyComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
 	@ViewChild('serialAssignGrid') serialAssignGrid: GridComponent;
     @ViewChild('llBomListGrid') llBomListGrid: GridComponent;
     @ViewChild('loginIdGrid') loginIdGrid: GridComponent;
@@ -130,8 +130,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     @ViewChild('ncTraceableHistoryGrid') ncTraceableHistoryGrid: GridComponent;
     @ViewChild('taskPlanTemplateUpperGrid') taskPlanTemplateUpperGrid: GridComponent;
     @ViewChild('taskPlanTemplateLowerGrid') taskPlanTemplateLowerGrid: GridComponent;
-	llBomListGridHelper: GridHelper;
-	popUp75PnGridHelper: GridHelper;
+	llBomListGridHelper: GridHelper,
+	popUp75PnGridHelper: GridHelper,
 	ncTraceableHistoryGridHelper: GridHelper;
     @ViewChild("standardDispoAttach") standardDispoAttach: TipAttachmentBarComponent;
     @ViewChild("causeAttachment") causeAttachment: TipAttachmentBarComponent;
@@ -157,7 +157,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.reassignFindForm.componentSetter(element);
     }
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element)
+        this.dataSegmentFindForm.componentSetter(element);
     }
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
@@ -172,151 +172,151 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     stateName: string;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
-	screenPermNew: boolean;
-	screenPermSpr: boolean;
-	screenPermWpd: boolean;
-	screenPermWca: boolean;
-	screenPermWd: boolean;
-	llBomListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-	llBomListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    stateParams: any,
+	screenPermNew: boolean,
+	screenPermSpr: boolean,
+	screenPermWpd: boolean,
+	screenPermWca: boolean,
+	screenPermWd: boolean,
+	llBomListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+	llBomListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
 	standardDispoGridContainer: string = 'standardDispoGridContainer';
 	serialAssignGridContainer: string = 'serialAssignGridContainer';
 	traceGridContainer: string = 'traceGridContainer';
 	assignGridContainer: string = 'assignGridContainer';
 	loginIdContainer: string = 'loginIdContainer';
-	popUp75SerialNumContainer: string;
-	popUp75SerialNumList: NcSerialMaster[];
-	popUp75SerialNumGridConfig: TipGridConfig<NcSerialMaster>;
-	popUp75PnContainer: string;
-	popUp75PnGenericName: string;
-	ncTraceableHistoryGridContainer: string;
-	ncTraceableHistoryGenericName: string;
+	popUp75SerialNumContainer: string,
+	popUp75SerialNumList: NcSerialMaster[],
+	popUp75SerialNumGridConfig: TipGridConfig<NcSerialMaster>,
+	popUp75PnContainer: string,
+	popUp75PnGenericName: string,
+	ncTraceableHistoryGridContainer: string,
+	ncTraceableHistoryGenericName: string,
 	serialAssignGridData: NcSerialDiscrepancy[] = [];
 	currentLetterScope: {currentNumber?: number; letterHighest?: string;} = {"currentNumber": -1, "letterHighest": ""};
-	selectLlBom: () => void;
-	taskPlanEnable: boolean = true;
-	hasDependency: boolean = true;
-	taskPlanHide: boolean = false;
-	processClick: boolean = false;
-	creatingNC: boolean = false;
-	currentNumber: number;
-	caChanged: Set<number> = new Set();
-	textLoadedSet: Set<number> = new Set();
-	investTextLoadedSet: Set<number> = new Set();
+	selectLlBom: () => void,
+	taskPlanEnable: boolean = true,
+	hasDependency: boolean = true,
+	taskPlanHide: boolean = false,
+	processClick: boolean = false,
+	creatingNC: boolean = false,
+	currentNumber: number,
+	caChanged: Set<number> = new Set(),
+	textLoadedSet: Set<number> = new Set(),
+	investTextLoadedSet: Set<number> = new Set(),
 	oldCaValues: Map<number, string> = new Map();
-	userClickedOkayForNcDescWarning: number[] = [];
-	userClickedOkayForNcInvestWarning: number[] = [];
-	defaultContacts: SupplierContactDTO[] = [];
-	traceGridData: NcSerialDiscrepancy[] = [];
-	assignGridData: NcSerialDiscrepancy[] = [];
-	divIdIndex: number = 1;
-	discrepancyAttachSettings: TipAttachmentSettings;
-	standardDispoAttachSettings: TipAttachmentSettings;
-	investigationAttachSettings: TipAttachmentSettings;
-	causeAttachmentSettings: TipAttachmentSettings;
-	caAttachmentSettings: TipAttachmentSettings;
-	ncTaskTemplateCodeAttachSettings: TipAttachmentSettings;
-	canEditWithoutReverse: boolean = false;
-	canEditThisStatus: boolean = false;
-	isQtyReadOnly: boolean = false;
+	userClickedOkayForNcDescWarning: number[] = [],
+	userClickedOkayForNcInvestWarning: number[] = [],
+	defaultContacts: SupplierContactDTO[] = [],
+	traceGridData: NcSerialDiscrepancy[] = [],
+	assignGridData: NcSerialDiscrepancy[] = [],
+	divIdIndex: number = 1,
+	discrepancyAttachSettings: TipAttachmentSettings,
+	standardDispoAttachSettings: TipAttachmentSettings,
+	investigationAttachSettings: TipAttachmentSettings,
+	causeAttachmentSettings: TipAttachmentSettings,
+	caAttachmentSettings: TipAttachmentSettings,
+	ncTaskTemplateCodeAttachSettings: TipAttachmentSettings,
+	canEditWithoutReverse: boolean = false,
+	canEditThisStatus: boolean = false,
+	isQtyReadOnly: boolean = false,
 	ncStdDisElement: TipQaUiElement = {
-		"id":         "tancstddis",
+		"id": "tancstddis",
 		"isReadOnly": true,
 		"dataSource": this,
-		"bindValue":  "standardDispoModalValue"
+		"bindValue": "standardDispoModalValue"
 	};
-	serialAssignGridConfig: TipGridConfig<NcSerialDiscrepancy>;
+	serialAssignGridConfig: TipGridConfig<NcSerialDiscrepancy>,
 	acceptedWarning: boolean = false;
-	dataLoading: boolean;
-    sortableOptionsGeneralView: TipUiSortableOptions;
-    sortableOptionsSubAssyView: TipUiSortableOptions;
-    sortableOptionsPopupView: TipUiSortableOptions;
-    sortableOptionsStandardView: TipUiSortableOptions;
-    sortableOptionsChildView: TipUiSortableOptions;
-	ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[];
-	isStatusViewOnly: boolean;
+	dataLoading: boolean,
+    sortableOptionsGeneralView: TipUiSortableOptions,
+    sortableOptionsSubAssyView: TipUiSortableOptions,
+    sortableOptionsPopupView: TipUiSortableOptions,
+    sortableOptionsStandardView: TipUiSortableOptions,
+    sortableOptionsChildView: TipUiSortableOptions,
+	ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[],
+	isStatusViewOnly: boolean,
 	generalView: TipQaUiElement[] = [];
 	standardView: TipQaUiElement[] = [];
 	subAssyView: TipQaUiElement[] = [];
     childView: TipQaUiElement[] = [];
-    inactiveDefectCode: GDefectCodes;
-    ncLineItemOrig: NcLineItem;
-    userCanEdit: boolean;
-    isNcNonTraceable: boolean;
-    currentLineIndex: number;
-    llBomListGridConfig: TipGridConfig<SnBomLower>;
-    llBomListGridData: SnBomLower[];
-    onProcess: boolean;
-    origIdx: number;
-    showOverWriteTaskPlan: boolean;
-    checkForTaskPlan: boolean;
-    llBomModalOkEnabled: boolean;
-    nextStatusAssignee: string;
-    loginIdGridData: GApprGroupsToLoginRel[];
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-    assignToTemp: string;
-    autoAssignSerial: boolean;
-    causeCommentsModel: string;
-    caCommentsModel: string;
-    traceGridConfig: TipGridConfig<NcSerialDiscrepancy>;
-    assignGridConfig: TipGridConfig<NcSerialDiscrepancy>;
-    isPopup75ModalReadOnly: boolean;
-    serialsMovedToAssignedList: NcSerialDiscrepancy[];
-    serialsMovedToUnAssignedList: NcSerialDiscrepancy[];
-    origAssignGridData: NcSerialDiscrepancy[];
-    origTraceGridData: NcSerialDiscrepancy[];
-    qtyError: boolean;
+    inactiveDefectCode: GDefectCodes,
+    ncLineItemOrig: NcLineItem,
+    userCanEdit: boolean,
+    isNcNonTraceable: boolean,
+    currentLineIndex: number,
+    llBomListGridConfig: TipGridConfig<SnBomLower>,
+    llBomListGridData: SnBomLower[],
+    onProcess: boolean,
+    origIdx: number,
+    showOverWriteTaskPlan: boolean,
+    checkForTaskPlan: boolean,
+    llBomModalOkEnabled: boolean,
+    nextStatusAssignee: string,
+    loginIdGridData: GApprGroupsToLoginRel[],
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
+    assignToTemp: string,
+    autoAssignSerial: boolean,
+    causeCommentsModel: string,
+    caCommentsModel: string,
+    traceGridConfig: TipGridConfig<NcSerialDiscrepancy>,
+    assignGridConfig: TipGridConfig<NcSerialDiscrepancy>,
+    isPopup75ModalReadOnly: boolean,
+    serialsMovedToAssignedList: NcSerialDiscrepancy[],
+    serialsMovedToUnAssignedList: NcSerialDiscrepancy[],
+    origAssignGridData: NcSerialDiscrepancy[],
+    origTraceGridData: NcSerialDiscrepancy[],
+    qtyError: boolean,
     saveCancelQtyDisable: boolean = true;
-    moveData: NcSerialDiscrepancy[];
-    ncSerialDispList: NcSerialDisp[];
-    moveDataTransSn: number[];
-    ncSerialMasterListBasedOnLetterForAssign: NcSerialMaster[];
-    ncSerialMasterListBasedOnLetterForTrace: NcSerialMaster[];
-    originalSerialAssignGridData: NcSerialDiscrepancy[];
-    standardDispoGridData: StandardDispDTO[];
-    standardDispoGridConfig: TipGridConfig<StandardDispDTO>;
-    zoomElement: TipQaUiElement;
-    standardDispoModalValue: string;
-	standardDispAttachTemplate: number;
-    continueWithoutSaving: boolean;
-    isFromPopup75: boolean;
-    popup75ObjHeader: NcTracePopupHeader;
-    popup75Obj: Popup75InfoObjDTO;
-    popUp75PnList: NcTracePopupDetailInfoDTO[];
-    popUp75PnGridConfig: TipGridConfig<NcTracePopupDetailInfoDTO>;
-    gridDataCopyBeforeInserting: NcTracePopupDetailInfoDTO[];
-    oldRecord: NcTracePopupDetailInfoDTO;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectFindForm: boolean;
-    newRec: number;
-    selectedRelationIndex: number;
-    selectedRelation: NcTracePopupDetailInfoDTO;
-    selectedRelationCopy: NcTracePopupDetailInfoDTO;
-    gridKey: NcTracePopupDetailInfoDTO;
-    ncTraceableHistoryFilterPart: boolean;
-    ncTraceableHistoryFilterDisp: boolean;
-    taskPlanTemplateUpperGridContainer: string;
-    taskPlanTemplateLowerGridContainer: string;
-    taskPlanTemplateUpperGridConfig: TipGridConfig<NcTaskPlanTemplateResponseDTO>;
-    screenPerm: boolean;
-    taskTemplateModalOpened: boolean;
-    forceProcessChildNc: boolean;
-    ncTraceableHistoryData: NcTraceableHistObj[];
-    ncTraceableHistoryGridConfig: TipGridConfig<NcTraceableHistObj>;
-    taskPlanTemplates: NcTaskPlanTemplateResponseDTO[];
-    taskPlanTemplateLower: NcTaskPlanTemplateLower[];
-    taskPlanTemplateLowerGridConfig: TipGridConfig<NcTaskPlanTemplateLower>;
-    ncTaskTemplateCodeText: string;
-    ncTaskPlanGridData: NcTaskPlanExtended[];
-    thisContext: NcDiscrepancyComponent;
-    isCreateApprovalGroup: boolean;
-    splittedWarningMsgs: string[];
-    prevCauseAttachGrp: number;
-    prevCaAttachGrp: number;
-    ncLineItemCauseCodesList: GCauseCodesExtended[];
+    moveData: NcSerialDiscrepancy[],
+    ncSerialDispList: NcSerialDisp[],
+    moveDataTransSn: number[],
+    ncSerialMasterListBasedOnLetterForAssign: NcSerialMaster[],
+    ncSerialMasterListBasedOnLetterForTrace: NcSerialMaster[],
+    originalSerialAssignGridData: NcSerialDiscrepancy[],
+    standardDispoGridData: StandardDispDTO[],
+    standardDispoGridConfig: TipGridConfig<StandardDispDTO>,
+    zoomElement: TipQaUiElement,
+    standardDispoModalValue: string,
+	standardDispAttachTemplate: number,
+    continueWithoutSaving: boolean,
+    isFromPopup75: boolean,
+    popup75ObjHeader: NcTracePopupHeader,
+    popup75Obj: Popup75InfoObjDTO,
+    popUp75PnList: NcTracePopupDetailInfoDTO[],
+    popUp75PnGridConfig: TipGridConfig<NcTracePopupDetailInfoDTO>,
+    gridDataCopyBeforeInserting: NcTracePopupDetailInfoDTO[],
+    oldRecord: NcTracePopupDetailInfoDTO,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectFindForm: boolean,
+    newRec: number,
+    selectedRelationIndex: number,
+    selectedRelation: NcTracePopupDetailInfoDTO,
+    selectedRelationCopy: NcTracePopupDetailInfoDTO,
+    gridKey: NcTracePopupDetailInfoDTO,
+    ncTraceableHistoryFilterPart: boolean,
+    ncTraceableHistoryFilterDisp: boolean,
+    taskPlanTemplateUpperGridContainer: string,
+    taskPlanTemplateLowerGridContainer: string,
+    taskPlanTemplateUpperGridConfig: TipGridConfig<NcTaskPlanTemplateResponseDTO>,
+    screenPerm: boolean,
+    taskTemplateModalOpened: boolean,
+    forceProcessChildNc: boolean,
+    ncTraceableHistoryData: NcTraceableHistObj[],
+    ncTraceableHistoryGridConfig: TipGridConfig<NcTraceableHistObj>,
+    taskPlanTemplates: NcTaskPlanTemplateResponseDTO[],
+    taskPlanTemplateLower: NcTaskPlanTemplateLower[],
+    taskPlanTemplateLowerGridConfig: TipGridConfig<NcTaskPlanTemplateLower>,
+    ncTaskTemplateCodeText: string,
+    ncTaskPlanGridData: NcTaskPlanExtended[],
+    thisContext: NcDiscrepancyComponent,
+    isCreateApprovalGroup: boolean,
+    splittedWarningMsgs: string[],
+    prevCauseAttachGrp: number,
+    prevCaAttachGrp: number,
+    ncLineItemCauseCodesList: GCauseCodesExtended[],
     forceNavigate: boolean;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncDiscrepancyService: NcDiscrepancyService, private router: Router) {
@@ -490,7 +490,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.ncData = this.domain.getNcData();
         this.ncDataCopy = lodash.cloneDeep(this.ncData);
         this.getNcTypeTaskPlanTemplates().then(ncTypeTaskPlanTemplates => {
-            this.ncTypeTaskPlanTemplates = ncTypeTaskPlanTemplates;
+            this.ncTypeTaskPlanTemplates = ncTypeTaskPlanTemplates
         });
         this.ncData.nclines = sortByLetter(this.ncData.nclines, item => item.ncLetter);
         this.ncRecord = this.ncData.ncRecord;
@@ -613,74 +613,74 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     initAttachmentBars (): void {
         this.discrepancyAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "NC",
+            "isViewOnly": false,
+            "moduleType": "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.standardDispoAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "NC",
+            "isViewOnly": true,
+            "moduleType": "NC",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.investigationAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "NC",
+            "isViewOnly": false,
+            "moduleType": "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.causeAttachmentSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "NC",
+            "isViewOnly": false,
+            "moduleType": "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.caAttachmentSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "NC",
+            "isViewOnly": false,
+            "moduleType": "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.ncTaskTemplateCodeAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "NC",
+            "isViewOnly": true,
+            "moduleType": "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.discrepancyAttachSettings);
@@ -733,381 +733,381 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     defaultUiFields(): void {
         this.NCDrawerView = [
             {
-                "id":                      "responsibleUser",
-                "elementType":             "lowercasesearchableinput",
-                "displayLabelID":          "RESPONSIBLE_USER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSourceName":          "ncLineItem",
-                "dataSource":              this.ncLineItem,
-                "bindValue":               "responsibleUser",
-                "ngClickEvent":            this.openResponsibleUserFindForm.bind(this),
-                "ngChangeEvent":           this.responsibleUserChanged.bind(this),
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "responsibleUser",
+                "elementType": "lowercasesearchableinput",
+                "displayLabelID": "RESPONSIBLE_USER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSourceName": "ncLineItem",
+                "dataSource": this.ncLineItem,
+                "bindValue": "responsibleUser",
+                "ngClickEvent": this.openResponsibleUserFindForm.bind(this),
+                "ngChangeEvent": this.responsibleUserChanged.bind(this),
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "maxlength":               8,
-                "helpdoc_key":             "RESPONSIBLE_USER"
+                "maxlength": 8,
+                "helpdoc_key": "RESPONSIBLE_USER"
             }
         ];
         this.popupView = [];
         this.generalView = [
             {
-                "id":             "ncLetter",
-                "elementType":    "input",
+                "id": "ncLetter",
+                "elementType": "input",
                 "displayLabelID": "LETTER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSource":     this.ncLineItem,
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.ncLineItem,
                 "dataSourceName": "ncLineItem",
-                "bindValue":      "ncLetter",
-                "helpdoc_key":    "LETTER"
+                "bindValue": "ncLetter",
+                "helpdoc_key": "LETTER"
             },
             {
-                "id":             "letterHighest",
-                "elementType":    "input",
+                "id": "letterHighest",
+                "elementType": "input",
                 "displayLabelID": "HIGHEST_LETTER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSource": 	  this.currentLetterScope,
-                "dataSourceName":"currentLetterScope",
-                "bindValue":      "letterHighest",
-                "helpdoc_key":    "HIGHEST_LETTER"
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.currentLetterScope,
+                "dataSourceName": "currentLetterScope",
+                "bindValue": "letterHighest",
+                "helpdoc_key": "HIGHEST_LETTER"
             },
             {
-                "id":                      "defectCode",
-                "elementType":             "codeWithDescription",
-                "displayLabelID":          "DEFECT_CODE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.ncLineItem,
-                "dataSourceName":          "ncLineItem",
-                "dropdownselection":       "ncDefectCodes",
-                "bindValue":               "defectCode",
-                "codePropertyName":        "defectCode",
+                "id": "defectCode",
+                "elementType": "codeWithDescription",
+                "displayLabelID": "DEFECT_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "dropdownselection": "ncDefectCodes",
+                "bindValue": "defectCode",
+                "codePropertyName": "defectCode",
                 "descriptionPropertyName": "defLongDesc",
-                "ngChangeEvent":           this.defectCodeModified.bind(this),
-                "drawRedBorder":           false,
-                "helpdoc_key":             "DEFECT_CODE"
+                "ngChangeEvent": this.defectCodeModified.bind(this),
+                "drawRedBorder": false,
+                "helpdoc_key": "DEFECT_CODE"
             },
 
             {
-                "id":                "lineQty",
-                "elementType":       "number",
-                "displayLabelID":    "QUANTITY",
-                "isVisible":         true,
-                "isReadOnly":        true,
-                "dataSource":        this.ncLineItem,
-                "dataSourceName":    "ncLineItem",
-                "bindValue":         "lineQty",
-                "drawRedBorder":     false,
-                "numMinValue":       0,
-                "ngBlurEvent":       this.limitByNCQty.bind(this),
-                "ngChangeEvent":     this.dataModified.bind(this),
-                "helpdoc_key":       "QUANTITY"
-            },
-            {
-                "id":                      "defectQty",
-                "elementType":             "number",
-                "displayLabelID":          "DEFECT_QTY",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.ncLineItem,
-                "dataSourceName":          "ncLineItem",
-                "bindValue":               "defectQty",
-                "drawRedBorder":           false,
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
-                "numMinValue":             0,
-                "ngBlurEvent":             this.limitByNCQty.bind(this),
-                "helpdoc_key":             "DEFECT_QTY"
-            },
-            {
-                "id":                      "disposition",
-                "elementType":             "codeWithDescription",
-                "displayLabelID":          "PREDISPOSITION",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.ncLineItem,
-                "dataSourceName":          "ncLineItem",
-                "dropdownselection":       "ncPreDispCodes",
-                "bindValue":               "disposition",
-                "codePropertyName":        "disCode",
-                "descriptionPropertyName": "disLongDesc",
-                "ngChangeEvent":           this.changeDisposition.bind(this),
-                "drawRedBorder":           false,
-                "helpdoc_key":             "PREDISPOSITION"
-            },
-            {
-                "id":                      "defectLocation",
-                "elementType":             "dropdown",
-                "displayLabelID":          "DEFECT_LOCATION",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.ncLineItem,
-                "dataSourceName":          "ncLineItem",
-                "bindValue":               "defectLocation",
-                "ngChangeEvent":           this.defectLocationChanged.bind(this),
-                "dropdownselection":       "ncDefectLocations",
-                "drawRedBorder":           false,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
-                "helpdoc_key":             "DEFECT_LOCATION"
-            },
-            {
-                "id":                      "causeCode",
-                "elementType":             "codeWithDescription",
-                "displayLabelID":          "CAUSE_CODE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.ncLineItem,
-                "dataSourceName":          "ncLineItem",
-                "dropdownselection":       "ncCauseCodes",
-                "bindValue":               "causeCode",
-                "codePropertyName":        "causeCode",
-                "descriptionPropertyName": "causeLongDesc",
-                "ngChangeEvent":           this.causeCodeModified.bind(this),
-                "drawRedBorder":           false,
-                "helpdoc_key":             "CAUSE_CODE"
-            },
-            {
-                "id":                      "processCode",
-                "elementType":             "codeWithDescription",
-                "displayLabelID":          "PROCESS_CODE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.ncLineItem,
-                "dataSourceName":          "ncLineItem",
-                "dropdownselection":       "ncProcessCodes",
-                "bindValue":               "processCode",
-                "codePropertyName":        "processCode",
-                "descriptionPropertyName": "processDesc",
-                "ngChangeEvent":           this.processCodeChanged.bind(this),
-                "drawRedBorder":           false,
-                "helpdoc_key":             "PROCESS_CODE"
-            },
-            {
-                "id":                    "canumber",
-                "elementType":           "searchableinput",
-                "displayLabelID":        "CANUMBER",
-                "isVisible":             true,
-                "isReadOnly":            true,
-                "dataSource":            this.ncLineItem,
-                "dataSourceName":        "ncLineItem",
-                "bindValue":             "canumber",
-                "ngChangeEvent":         this.handleCaChange.bind(this),
-                "ngClickEvent":          this.handleCaSearch.bind(this),
-                "externalLinkEvent":     this.navigateToCorrectiveAction.bind(this),
-                "showSearch":            false,
-                "helpdoc_key":           "CA_NUMBER"
-            },
-            {
-                "id":                "detailTaskPlanReq",
-                "elementType":       "checkbox",
-                "displayLabelID":    "TASK_PLAN_REQUIRED",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "ngChangeEvent":     this.enableDisableTaskPlanButton.bind(this),
-                "dataSource":        this.ncLineItem,
-                "dataSourceName":    "ncLineItem",
-                "bindValue":         "detailTaskPlanReq",
-                "helpdoc_key":       "TASK_PLAN_REQUIRED"
-            },
-            {
-                "id":                      "loginid",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "REVISED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.ncLineItem,
-                "dataSourceName":          "ncLineItem",
-                "bindValue":               "loginid",
-                "isDrilldown":             true,
-                "ngChangeEvent":           this.drilldownRevisedBy.bind(this),
-                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
-            },
-            {
-                "id":             "ndate",
-                "elementType":    "datetime",
-                "showSeconds":    true,
-                "displayLabelID": "DATE_REVISED",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-3',
-                "dataSource":     this.ncLineItem,
+                "id": "lineQty",
+                "elementType": "number",
+                "displayLabelID": "QUANTITY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.ncLineItem,
                 "dataSourceName": "ncLineItem",
-                "bindValue":      "ndate",
-                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
+                "bindValue": "lineQty",
+                "drawRedBorder": false,
+                "numMinValue": 0,
+                "ngBlurEvent": this.limitByNCQty.bind(this),
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "QUANTITY"
+            },
+            {
+                "id": "defectQty",
+                "elementType": "number",
+                "displayLabelID": "DEFECT_QTY",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "bindValue": "defectQty",
+                "drawRedBorder": false,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "numMinValue": 0,
+                "ngBlurEvent": this.limitByNCQty.bind(this),
+                "helpdoc_key": "DEFECT_QTY"
+            },
+            {
+                "id": "disposition",
+                "elementType": "codeWithDescription",
+                "displayLabelID": "PREDISPOSITION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "dropdownselection": "ncPreDispCodes",
+                "bindValue": "disposition",
+                "codePropertyName": "disCode",
+                "descriptionPropertyName": "disLongDesc",
+                "ngChangeEvent": this.changeDisposition.bind(this),
+                "drawRedBorder": false,
+                "helpdoc_key": "PREDISPOSITION"
+            },
+            {
+                "id": "defectLocation",
+                "elementType": "dropdown",
+                "displayLabelID": "DEFECT_LOCATION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "bindValue": "defectLocation",
+                "ngChangeEvent": this.defectLocationChanged.bind(this),
+                "dropdownselection": "ncDefectLocations",
+                "drawRedBorder": false,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
+                "isValidationIconVisible": false,
+                "helpdoc_key": "DEFECT_LOCATION"
+            },
+            {
+                "id": "causeCode",
+                "elementType": "codeWithDescription",
+                "displayLabelID": "CAUSE_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "dropdownselection": "ncCauseCodes",
+                "bindValue": "causeCode",
+                "codePropertyName": "causeCode",
+                "descriptionPropertyName": "causeLongDesc",
+                "ngChangeEvent": this.causeCodeModified.bind(this),
+                "drawRedBorder": false,
+                "helpdoc_key": "CAUSE_CODE"
+            },
+            {
+                "id": "processCode",
+                "elementType": "codeWithDescription",
+                "displayLabelID": "PROCESS_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "dropdownselection": "ncProcessCodes",
+                "bindValue": "processCode",
+                "codePropertyName": "processCode",
+                "descriptionPropertyName": "processDesc",
+                "ngChangeEvent": this.processCodeChanged.bind(this),
+                "drawRedBorder": false,
+                "helpdoc_key": "PROCESS_CODE"
+            },
+            {
+                "id": "canumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "CANUMBER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "bindValue": "canumber",
+                "ngChangeEvent": this.handleCaChange.bind(this),
+                "ngClickEvent": this.handleCaSearch.bind(this),
+                "externalLinkEvent": this.navigateToCorrectiveAction.bind(this),
+                "showSearch": false,
+                "helpdoc_key": "CA_NUMBER"
+            },
+            {
+                "id": "detailTaskPlanReq",
+                "elementType": "checkbox",
+                "displayLabelID": "TASK_PLAN_REQUIRED",
+                "isVisible": true,
+                "isReadOnly": false,
+                "ngChangeEvent": this.enableDisableTaskPlanButton.bind(this),
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "bindValue": "detailTaskPlanReq",
+                "helpdoc_key": "TASK_PLAN_REQUIRED"
+            },
+            {
+                "id": "loginid",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "REVISED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "bindValue": "loginid",
+                "isDrilldown": true,
+                "ngChangeEvent": this.drilldownRevisedBy.bind(this),
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
+            },
+            {
+                "id": "ndate",
+                "elementType": "datetime",
+                "showSeconds": true,
+                "displayLabelID": "DATE_REVISED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "bindValue": "ndate",
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             }
     ];
 
         this.subAssyView = [
             {
-                "id":                      "dispPn",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PART_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.ncLineItem,
-                "dataSourceName":          "ncLineItem",
-                "ngBlurEvent":             this.validatePartNum.bind(this),
-                "bindValue":               "dispPn",
-                "ngClickEvent":            this.insertPartNumber.bind(this),
-                "ngChangeEvent":           this.partNumberChanged.bind(this),
-                "ngEnterEvent":            this.handleNcLineItemPartNumberBarcode.bind(this),
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true,
-                "helpdoc_key":             "PART_NUMBER"
-            },
-            {
-                "id":                "dispPnSn",
-                "elementType":       "input",
-                "displayLabelID":    "SERIAL_NUMBER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSource":        this.ncLineItem,
-                "dataSourceName":    "ncLineItem",
-                "bindValue":         "dispPnSn",
-                "ngChangeEvent":     this.dataModified.bind(this),
-                "ngEnterEvent":      this.handleNcLineItemSerialNumberBarcode.bind(this),
+                "id": "dispPn",
+                "elementType": "searchableinput",
+                "displayLabelID": "PART_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "ngBlurEvent": this.validatePartNum.bind(this),
+                "bindValue": "dispPn",
+                "ngClickEvent": this.insertPartNumber.bind(this),
+                "ngChangeEvent": this.partNumberChanged.bind(this),
+                "ngEnterEvent": this.handleNcLineItemPartNumberBarcode.bind(this),
                 "isLockIconVisible": true,
-                "helpdoc_key":       "SERIAL_NUMBERS_NC"
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
+                "isValidationIconVisible": true,
+                "helpdoc_key": "PART_NUMBER"
             },
             {
-                "id":                    "referenceDesignator",
-                "elementType":           "input",
-                "displayLabelID":        "REFERENCE_NUMBER",
-                "isVisible":             true,
-                "isReadOnly":            false,
-                "dataSource":            this.ncLineItem,
-                "dataSourceName":        "ncLineItem",
-                "cssClass":              'uppercase',
-                "bindValue":             "referenceDesignator",
-                "ngChangeEvent":         this.dataModified.bind(this),
-                "isRequiredIconVisible": this.ncType.activateDispositionManager === 'F',
-                "helpdoc_key":           "REFERENCE_DESIGNATOR"
+                "id": "dispPnSn",
+                "elementType": "input",
+                "displayLabelID": "SERIAL_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "bindValue": "dispPnSn",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngEnterEvent": this.handleNcLineItemSerialNumberBarcode.bind(this),
+                "isLockIconVisible": true,
+                "helpdoc_key": "SERIAL_NUMBERS_NC"
+            },
+            {
+                "id": "referenceDesignator",
+                "elementType": "input",
+                "displayLabelID": "REFERENCE_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "cssClass": 'uppercase',
+                "bindValue": "referenceDesignator",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isRequiredIconVisible": this.ncType.activateDispositionManager === 'F';
+                "helpdoc_key": "REFERENCE_DESIGNATOR"
             }
     ];
 
         this.standardView = [
             {
-                "id":                      "ncDesc",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "NC_DESC",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "dataSource":              this.ncLineItem,
-                "dataSourceName":          "ncLineItem",
-                "bindValue":               "ncDesc",
-                "attachmentSettings":      this.discrepancyAttachSettings,
-                "attachmentSaveEvent":     this.saveDiscrepancyAttachments.bind(this),
-                "ngChangeEvent":     	   this.updateDiscrepancyText.bind(this),
-                "drawRedBorder":           false,
-                "zoomMemoEvent":           this.openZoomMemoFormDiscrepancy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "ncDesc",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "NC_DESC",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "bindValue": "ncDesc",
+                "attachmentSettings": this.discrepancyAttachSettings,
+                "attachmentSaveEvent": this.saveDiscrepancyAttachments.bind(this),
+                "ngChangeEvent": this.updateDiscrepancyText.bind(this),
+                "drawRedBorder": false,
+                "zoomMemoEvent": this.openZoomMemoFormDiscrepancy.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "NC_DESC"
+                "helpdoc_key": "NC_DESC"
             },
             {
-                "id":                      "ncInvestigation",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "INVESTIGATION",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "dataSource":              this.ncLineItem,
-                "dataSourceName":          "ncLineItem",
-                "bindValue":               "ncInvestigation",
-                "attachmentSettings":      this.investigationAttachSettings,
-                "attachmentSaveEvent":     this.saveInvestigationAttachments.bind(this),
-                "ngChangeEvent":     	   this.updateInvestigationText.bind(this),
-                "drawRedBorder":           false,
-                "zoomMemoEvent":           this.openZoomMemoFormDiscrepancy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "ncInvestigation",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "INVESTIGATION",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "bindValue": "ncInvestigation",
+                "attachmentSettings": this.investigationAttachSettings,
+                "attachmentSaveEvent": this.saveInvestigationAttachments.bind(this),
+                "ngChangeEvent": this.updateInvestigationText.bind(this),
+                "drawRedBorder": false,
+                "zoomMemoEvent": this.openZoomMemoFormDiscrepancy.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "INVESTIGATION"
+                "helpdoc_key": "INVESTIGATION"
             },
             {
-                "id":             "splitToNcnumber",
-                "elementType":    "input",
+                "id": "splitToNcnumber",
+                "elementType": "input",
                 "displayLabelID": "SPLIT_TO_NCNUMBER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "dataSource":     this.ncLineItem,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "dataSource": this.ncLineItem,
                 "dataSourceName": "ncLineItem",
-                "bindValue":      "splitToNcnumber",
-                "helpdoc_key":    "SPLIT_TO_NCNUMBER"
+                "bindValue": "splitToNcnumber",
+                "helpdoc_key": "SPLIT_TO_NCNUMBER"
             },
             {
-                "id":             "splitFromNcnumber",
-                "elementType":    "input",
+                "id": "splitFromNcnumber",
+                "elementType": "input",
                 "displayLabelID": "SPLIT_FROM_NC_NUMBER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "dataSource":     this.ncLineItem,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "dataSource": this.ncLineItem,
                 "dataSourceName": "ncLineItem",
-                "bindValue":      "splitFromNcnumber",
-                "helpdoc_key":    "SPLIT_FROM_NC_NUMBER"
+                "bindValue": "splitFromNcnumber",
+                "helpdoc_key": "SPLIT_FROM_NC_NUMBER"
             }
         ];
 
         this.childView = [
             {
-                "id":                   "childNcStatus",
-                "elementType":          "input",
-                "displayLabelID":       "STATUS",
-                "isVisible":            true,
-                "isReadOnly":           true,
-                "isRequired":           false,
-                "dataSource":           this.ncLineItem.childNc,
-                "dataSourceName":       "ncLineItem.childNc",
-                "bindValue":            "ncStatus",
-                "helpdoc_key":          "NC_STATUS"
+                "id": "childNcStatus",
+                "elementType": "input",
+                "displayLabelID": "STATUS",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "dataSource": this.ncLineItem.childNc,
+                "dataSourceName": "ncLineItem.childNc",
+                "bindValue": "ncStatus",
+                "helpdoc_key": "NC_STATUS"
             },
             {
-                "id":                   "ncWhoResp",
-                "elementType":          "input",
-                "displayLabelID":       "ASSIGNED_TO",
-                "isVisible":            true,
-                "isReadOnly":           true,
-                "isRequired":           false,
-                "dataSource":           this.ncLineItem.childNc,
-                "dataSourceName":       "ncLineItem.childNc",
-                "bindValue":            "ncWhoResp",
-                "helpdoc_key":          "ASSIGNED_TO"
+                "id": "ncWhoResp",
+                "elementType": "input",
+                "displayLabelID": "ASSIGNED_TO",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "dataSource": this.ncLineItem.childNc,
+                "dataSourceName": "ncLineItem.childNc",
+                "bindValue": "ncWhoResp",
+                "helpdoc_key": "ASSIGNED_TO"
             },
             {
-                "id":                   "childNcsn",
-                "elementType":          "input",
-                "displayLabelID":       "CHILD_NC",
-                "isVisible":            true,
-                "isReadOnly":           true,
-                "isRequired":           false,
-                "dataSource":           this.ncLineItem,
-                "dataSourceName":       "ncLineItem",
-                "bindValue":            "childDocNcsn",
+                "id": "childNcsn",
+                "elementType": "input",
+                "displayLabelID": "CHILD_NC",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "dataSource": this.ncLineItem,
+                "dataSourceName": "ncLineItem",
+                "bindValue": "childDocNcsn",
                 "externalLinkEvent":    this.navigateToChildNc.bind(this, [this.stateName]),
-                "helpdoc_key":          "NC_CHILD_NUMBER"
+                "helpdoc_key": "NC_CHILD_NUMBER"
             }
         ];
 
@@ -1129,7 +1129,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     handleNcLineItemPartNumberBarcode(): void {
         this.handleBarcode(this.ncLineItem.dispPn,
             value => {
-                this.ncLineItem.dispPn = value;
+                this.ncLineItem.dispPn = value
             },
             value => {
                 this.ncLineItem.dispPnSn = value;
@@ -1139,7 +1139,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     handleNcLineItemSerialNumberBarcode(): void {
         this.handleBarcode(this.ncLineItem.dispPnSn,
             value => {
-                this.ncLineItem.dispPn = value;
+                this.ncLineItem.dispPn = value
             },
             value => {
                 this.ncLineItem.dispPnSn = value;
@@ -1154,8 +1154,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     openResponsibleUserFindForm(){
-        this.loginIdFindForm.loadComponent()
-        .then(element => {
+        this.loginIdFindForm.loadComponent().then(element => {
             element.showFindForm(false);
         })
     }
@@ -1205,10 +1204,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (ncType && ncType.useFactoryToDef == "T" && this.ncRecord.ncFactoryCode) {
             let req: GDefectCodeFromProcessCodeAndDefLocRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "factoryCode":  this.ncRecord.ncFactoryCode
+                "factoryCode": this.ncRecord.ncFactoryCode
             };
-            return firstValueFrom(this.ncDiscrepancyService.getDefectCodeBasedOnFactoryForNc(req))
-                .then(data => {
+            return firstValueFrom(this.ncDiscrepancyService.getDefectCodeBasedOnFactoryForNc(req)).then(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.doFocus();
@@ -1228,10 +1226,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (ncType && ncType.useDefectLocRel == "T" && this.ncLineItem.defectLocation) {
             let req: GDefectCodeFromProcessCodeAndDefLocRequestDTO = {
                 "defectLocation": this.ncLineItem.defectLocation,
-                "businessUnit":   this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
-            return firstValueFrom(this.ncDiscrepancyService.getDefectCodeBasedOnDefLocationForNc(req))
-                .then(data =>{
+            return firstValueFrom(this.ncDiscrepancyService.getDefectCodeBasedOnDefLocationForNc(req)).then(data =>{
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.doFocus();
@@ -1250,11 +1247,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         let ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         if (ncType && ncType.useProcessToDefect == "T" && this.ncLineItem.processCode) {
             let req: GDefectCodeFromProcessCodeAndDefLocRequestDTO = {
-                "processCode":  this.ncLineItem.processCode,
+                "processCode": this.ncLineItem.processCode,
                 "businessUnit": this.userData.businessUnit
             };
-            return firstValueFrom(this.ncDiscrepancyService.getDefectCodesBasedOnProcCodeForNc(req))
-                .then(data =>{
+            return firstValueFrom(this.ncDiscrepancyService.getDefectCodesBasedOnProcCodeForNc(req)).then(data =>{
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.doFocus();
@@ -1273,13 +1269,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         let ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         if (ncType && ncType.useDefToTypRel == "T") {
             let req: SimpleCodeRequestDTO = {
-                "loginid":      this.userData.loginId,
-                "typeCode":     this.ncType.typeCode,
+                "loginid": this.userData.loginId,
+                "typeCode": this.ncType.typeCode,
                 "businessUnit": this.userData.businessUnit,
                 "useRelation": ncType.useDefToTypRel
             };
-            return firstValueFrom(this.ncDiscrepancyService.getDefectCodeBasedOnType(req))
-                .then(data => {
+            return firstValueFrom(this.ncDiscrepancyService.getDefectCodeBasedOnType(req)).then(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.doFocus();
@@ -1298,7 +1293,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.bindDataToScreen();
     }
 
-    /** bindDataToScreen binds the CADiscrepancy information to the UI: Fields, grids and the CADiscrepancy Objective attachment bar. */
+    /** bindDataToScreen binds the CADiscrepancy information to the UI!: Fields, grids and the CADiscrepancy Objective attachment bar. */;
     bindDataToScreen(): void {
         if (this.isFromNcUIConfig == false) {
             // this.ncDiscrepancyData = this.domain.getNcData();
@@ -1410,8 +1405,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         } else {
             if (this.ncLineItem.detailTaskPlanReq == 'F' && this.ncLineItemOrig.detailTaskPlanReq == 'T') {
                 let warningMessage = this.vari[0].WARN_CLEAR_TASK_PLANS;
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                    .then(response => {
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.taskPlanEnable = false;
                             this.ncLineItem.deleteTaskPlans = true;
@@ -1431,7 +1425,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         // this.lookUpUIElementById.get(element).isReadOnly = (readOnlyValue == 'T' || this.getIsStatusViewOnly())? true : false;
         if (readOnlyValue == 'T' || (this.ncRecord && ((this.ncRecord.ncStatus == 'NEW' && !this.screenPermNew)
                 || (this.ncRecord.ncStatus == 'WPD' && !this.screenPermWpd) || (this.ncRecord.ncStatus == 'SPR' && !this.screenPermSpr)
-                || (this.getIsStatusViewOnly() && !(element == "canumber" && (this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WD')))))
+                || (this.getIsStatusViewOnly() && !(element == "canumber" && (this.ncRecord.ncStatus == 'WCA' || this.ncRecord.ncStatus == 'WD')))));
                 || this.domain.readOnlyForSupplierRestrictedUser) {
             this.lookUpUIElementById.get(element).isReadOnly = true;
             if(this.lookUpUIElementById.get(element).attachmentSettings){
@@ -1466,7 +1460,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             if (!alreadyHidden) {
                 //Field is on screen, then move field to side drawer
                 let elmentToMove = uiLayoutUtils.getClonedElementWithoutComponents(this.lookUpUIElementById.get(element));
-                this.lookUpUIElementById.delete(element)
+                this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
                 this.generalView = this.generalView.filter((el) => {
                     return el.id != element;
@@ -1546,7 +1540,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 }
 
                 switch (this.ncRecord.ncStatus) {
-                    case "NEW":
+                    case "NEW":;
                         this.setElementState("causeCode", "F", "O", this.ncType.fillCcNew, this.ncType.editCauseOnCreateTab);
                         this.setElementState("defectCode", "F", "O", this.ncType.fillDefNew, this.ncType.editDefectOnCreateTab);
                         this.setElementState("disposition", "F", "O", this.ncType.fillDisNew, this.ncType.editDispOnCreateTab);
@@ -1554,14 +1548,14 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.setElementState("defectLocation", this.ncType.lockDefLocFld, "O", this.ncType.fillDefLocNew, this.ncType.editDefectLocOnCreateTab);
                         this.setElementState("detailTaskPlanReq", "F", this.ncType.activateDis === 'T' ? "D" : "O", "F", "F");
                         break;
-                    case "SPR":
+                    case "SPR":;
                         this.setElementState("causeCode", "F", "O", this.ncType.fillCcSpr, this.ncType.editCauseOnCreateTab);
                         this.setElementState("defectCode", "F", "O", this.ncType.fillDefSpr, this.ncType.editDefectOnCreateTab);
                         this.setElementState("disposition", "F", "O", this.ncType.fillDisSpr, this.ncType.editDispOnCreateTab);
                         this.setElementState("processCode", "F", "O", this.ncType.fillPcSpr, this.ncType.editProcessOnCreateTab);
                         this.setElementState("defectLocation", this.ncType.lockDefLocFld, "O", this.ncType.fillDefLocSpr, this.ncType.editDefectLocOnCreateTab);
                         break;
-                    default:
+                    default:;
                         this.setElementState("causeCode", "F", "O", this.ncType.fillCcWpd, this.ncType.editCauseOnCreateTab);
                         this.setElementState("defectCode", "F", "O", this.ncType.fillDefWpd, this.ncType.editDefectOnCreateTab);
                         this.setElementState("disposition", "F", "O", this.ncType.fillDisWpd, this.ncType.editDispOnCreateTab);
@@ -1640,11 +1634,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             let savePromise = this.saveData();
             savePromise.then(() => {
                 let params = {
-                    "currentLetter":    this.ncLineItem.ncLetter,
-                    "fromState":        this.tipSharedService.stateInfoService.getPreviousState(),
+                    "currentLetter": this.ncLineItem.ncLetter,
+                    "fromState": this.tipSharedService.stateInfoService.getPreviousState(),
                     "recordIsViewOnly": this.getIsStatusViewOnly(),
-                    "lineNumber":       1,
-                    "currentNumber":    this.currentLetterScope.currentNumber
+                    "lineNumber": 1,
+                    "currentNumber": this.currentLetterScope.currentNumber
                 };
                 super.navigateToPage('nctaskplan', params);
             }).catch(() => {
@@ -1655,8 +1649,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     getDefaultContacts(): void {
         if (this.ncRecord && this.ncRecord.ncSupplier) {
             let params = {
-                "supplier":     this.ncRecord.ncSupplier,
-                "siteCode":     isNullOrEmpty(this.ncRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
+                "supplier": this.ncRecord.ncSupplier,
+                "siteCode": isNullOrEmpty(this.ncRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
                 "businessUnit": this.ncRecord.businessUnit
             };
             this.ncDiscrepancyService.getSupplierDefaultContacts(params).subscribe(data =>{
@@ -1680,14 +1674,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     isAutomaticProcessToClose(): Promise<boolean> {
         if (this.ncRecord && this.ncType
             && this.ncRecord.ncStatus === 'NEW'
-            && !this.isNullOrUndefined(this.ncType.autoCloseBelowExtendedCost)
-            && !this.isNullOrUndefined(this.ncRecord.partExtendedCost)
+            && !this.isNullOrUndefined(this.ncType.autoCloseBelowExtendedCost);
+            && !this.isNullOrUndefined(this.ncRecord.partExtendedCost);
             && (this.ncType.autoCloseBelowExtendedCost > this.ncRecord.partExtendedCost)
        ) {
             let msg = this.vari[0].THIS_NONCONFORMANCE_WILL_BE_AUTOMATICALLY_CLOSED;
             return this.tipSharedService.messageDialogBoxService
-                .show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES);
+                .show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES);
         }
         return Promise.resolve(false);
     }
@@ -1792,7 +1785,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     // Need memos loaded so we can do validation correctly
     preloadAllMemos(): Promise<any[]> {
         var promiseList = [];
-        for (let i = 0; i < this.ncData.nclines.length;i++) {
+        for (let i = 0; i < this.ncData.nclines.length; i++) {
             let promise = this.loadMemosForLine(i);
             promiseList.push(promise);
         }
@@ -1954,7 +1947,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
             if (this.ncLineItem.canumber && this.lookUpUIElementById.get("canumber").isVisible && !this.lookUpUIElementById.get("canumber").isReadOnly) {
                 let params: CorrectiveActionVerifyRequestDTO = {
-                    "caNumber":     this.ncLineItem.canumber,
+                    "caNumber": this.ncLineItem.canumber,
                     "businessUnit": this.userData.businessUnit
                 };
                 if (this.ncType.useTypeToCaTypeRel === 'T') {
@@ -2003,15 +1996,15 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         return new Promise((resolve, reject) => {
             if ((this.ncRecord.workOrder || this.ncRecord.ncPn) && this.domain.getNcData().ncTypeObject && this.domain.getNcData().ncTypeObject.useRefdesigCompFromBom === 'T' && (this.ncLineItem.dispPn || this.ncLineItem.referenceDesignator)) {
                 let params = {
-                    "workOrder":           this.ncRecord.workOrder,
-                    "partNumber":          this.ncRecord.ncPn,
-                    "partRev":             this.ncRecord.ncPnRev,
-                    "compPartNumber":      this.ncLineItem.dispPn,
+                    "workOrder": this.ncRecord.workOrder,
+                    "partNumber": this.ncRecord.ncPn,
+                    "partRev": this.ncRecord.ncPnRev,
+                    "compPartNumber": this.ncLineItem.dispPn,
                     "referenceDesignator": this.ncLineItem.referenceDesignator,
-                    "businessUnit":        this.ncRecord.businessUnit
+                    "businessUnit": this.ncRecord.businessUnit
                 };
                 this.tipSharedService.angularDataService.getTraceableBOMDrilldown(params).pipe(map(response => response.body)).subscribe(result => {
-                    let data = result;
+                    let data = result,
                     if (data.message) {
                         this.focusId = null;
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -2057,7 +2050,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         return new Promise((resolve, reject) => {
             if (this.ncRecord.ncSerials != 'T') {
                 //Do this for lot controlled and non serialized
-                for (let i = 0; i < this.ncData.nclines.length;i++) {
+                for (let i = 0; i < this.ncData.nclines.length; i++) {
                     nclinesQtyTotal = nclinesQtyTotal + this.ncData.nclines[i].lineQty;
                 }
                 //TWJ-8783 issue: NC qty with more than two decimal points are not processing
@@ -2077,11 +2070,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             } else if (this.ncRecord.ncSerials == 'T') {
                 //Do this for serialized
                 let params = {
-                    "ncsn":         this.ncRecord.ncsn,
+                    "ncsn": this.ncRecord.ncsn,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.ncDiscrepancyService.validateSerialAllotment(params)
-                    .subscribe(data =>{
+                this.ncDiscrepancyService.validateSerialAllotment(params).subscribe(data =>{
                         if (data.message) {
                             let message = this.vari[0].SERIAL_NUMBER_AVAILABLE_AND_NOT_ALLOCATED;
                             message = message.replace("%1%", data.avaliableSerialNums);
@@ -2115,8 +2107,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 promise3 = new Promise<void>((resolve, reject) => {
                     if (this.showOverWriteTaskPlan) {
                         let warningMessage = this.vari[0].NC_DISP_TASK_PLAN_OVERWRITE;
-                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                            .then(response => {
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     overWriteTaskPlan = true;
                                     resolve();
@@ -2135,17 +2126,17 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     for (let i = 0; i < ncLineList.length; i++) {
                         ncLineList[i].ndate = dateToFrmtDateDetailed(ncLineList[i].ndate);
                         if (ncLineList[i].ncDesc) {
-                            ncLineList[i].ncDesc = ncLineList[i].ncDesc.replace(new RegExp("&lt;blank&gt;", 'g'), "<blank>");
+                            ncLineList[i].ncDesc = ncLineList[i].ncDesc.replace(new RegExp("&lt,blank&gt;", 'g'), "<blank>");
                         }
                         if (this.domain.isNcUpdating && this.ncLineItem.ncLetter == ncLineList[i].ncLetter) {
                             ncLineList[i].isLetterUpdating = "T";
                         }
                     }
                     let params: NclineListDTO = {
-                        "ncLineList":        ncLineList,
-                        "ncsn":              this.ncRecord.ncsn,
-                        "businessUnit":      this.userData.businessUnit,
-                        "loginId":           this.userData.loginId,
+                        "ncLineList": ncLineList,
+                        "ncsn": this.ncRecord.ncsn,
+                        "businessUnit": this.userData.businessUnit,
+                        "loginId": this.userData.loginId,
                         "overWriteTaskPlan": overWriteTaskPlan
                     };
                     let currentLine = lodash.cloneDeep(this.ncLineItem);
@@ -2153,9 +2144,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         super.saveAndCleanup(params, cleanup);
                     } else {
                         this.updateMemosTextForLetter();
-                        return firstValueFrom(this.ncDiscrepancyService.saveNcDiscrepancy(params))
-                            .then(data => {
-                                let message = data.message;
+                        return firstValueFrom(this.ncDiscrepancyService.saveNcDiscrepancy(params)).then(data => {
+                                let message = data.message,
                                 if (message) {
                                     if (message.indexOf("exception") >= 0) {
                                         this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2188,16 +2178,16 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                                 let newCaNumber = line.canumber || null;
                                                 if (oldCaNumber != newCaNumber) {
                                                     let params2: CaLinkedDocumentInsertRequestDTO = {
-                                                        "oldCaNumber":  oldCaNumber,
-                                                        "oldCaSn":      null,
-                                                        "caNumber":     newCaNumber,
-                                                        "caSn":         null,
-                                                        "modLinkFrom":  'NC',
-                                                        "modLinkSn":    this.ncRecord.ncsn,
-                                                        "modLinkNum":   this.ncRecord.ncnumber,
-                                                        "isMaster":     'F',
+                                                        "oldCaNumber": oldCaNumber,
+                                                        "oldCaSn": null,
+                                                        "caNumber": newCaNumber,
+                                                        "caSn": null,
+                                                        "modLinkFrom": 'NC',
+                                                        "modLinkSn": this.ncRecord.ncsn,
+                                                        "modLinkNum": this.ncRecord.ncnumber,
+                                                        "isMaster": 'F',
                                                         "businessUnit": this.userData.businessUnit,
-                                                        "loginId":      this.userData.loginId
+                                                        "loginId": this.userData.loginId
                                                     };
                                                     this.ncDiscrepancyService.insertCaLinkedDocument(params2);
                                                 }
@@ -2252,9 +2242,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.domain.previousStateToReturn = this.domain.stateToReturn;
         if (!isNullOrEmptyString(this.ncType.childDocType)) {
             let params: NcTypeRequestDTO = {
-                "typeCode":     this.ncType.childDocType,
+                "typeCode": this.ncType.childDocType,
                 "businessUnit": this.userData.businessUnit,
-                "typeRev":      0
+                "typeRev": 0
             };
             this.ncDiscrepancyService.nonconformanceGetNcType(params)
                 .subscribe(data => {
@@ -2365,12 +2355,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     processToNextNcStatus(isAutoClose: boolean): void {
         let params: NcProcessToNextStatusRequestDTO = {
-            "ncsn":                       this.ncRecord.ncsn,
-            "businessUnit":               this.userData.businessUnit,
-            "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true : false,
-            "locateCode":                 this.ncRecord.ncLocation,
-            "isCreateApprovalGroup":      false,
-            "loginId":                    this.userData.loginId
+            "ncsn": this.ncRecord.ncsn,
+            "businessUnit": this.userData.businessUnit,
+            "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true !: false;
+            "locateCode": this.ncRecord.ncLocation,
+            "isCreateApprovalGroup": false,
+            "loginId": this.userData.loginId
         };
         this.ncDiscrepancyService.getNextStatusAssignTo(params).subscribe(data => {
             if (data.message) {
@@ -2383,11 +2373,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.processToNextStatus(isAutoClose);
                     } else {
                         let params: ApprovalGroupRequestDTO = {
-                            "businessUnit":  this.userData.businessUnit,
+                            "businessUnit": this.userData.businessUnit,
                             "approvalGroup": this.nextStatusAssignee
                         };
-                        this.ncDiscrepancyService.getApprovalData(params)
-                            .subscribe(result => {
+                        this.ncDiscrepancyService.getApprovalData(params).subscribe(result => {
                                 if (result.message) {
                                     this.tipSharedService.messageDialogBoxService.show(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
@@ -2422,18 +2411,17 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     processToNextStatus(isAutoClose: boolean = false): void {
         let params: NcProcessToNextStatusRequestDTO = {
-            "ncsn":                       this.ncRecord.ncsn,
-            "businessUnit":               this.userData.businessUnit,
-            "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true : false,
-            "locateCode":                 this.ncRecord.ncLocation,
-            "loginId":                    this.userData.loginId,
-            "ncWhoResp":                  this.ncRecord.ncWhoResp,
-            "userAcceptedAllWarnings":    this.acceptedWarning,
-            "autoClose":                  isAutoClose,
+            "ncsn": this.ncRecord.ncsn,
+            "businessUnit": this.userData.businessUnit,
+            "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true !: false;
+            "locateCode": this.ncRecord.ncLocation,
+            "loginId": this.userData.loginId,
+            "ncWhoResp": this.ncRecord.ncWhoResp,
+            "userAcceptedAllWarnings": this.acceptedWarning,
+            "autoClose": isAutoClose,
             "alreadyCheckedPopupData":    this.ncType.typePrePopup != TIP_POPUP_IDS.NC_5_WHY_POPUP
         };
-        this.ncDiscrepancyService.processToNextNcStatus(params)
-            .subscribe(data =>{
+        this.ncDiscrepancyService.processToNextNcStatus(params).subscribe(data =>{
                 if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     if (data.message && data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2479,16 +2467,15 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         });
                     } else {
                         let reqParams: NonconformanceGetRequestDTO = {
-                            "ncnumber":       data.ncRecord.ncnumber,
-                            "loginId":        this.userData.loginId,
-                            "businessUnit":   this.userData.businessUnit,
-                            "ncsn":           data.ncRecord.ncsn,
-                            "siteCode":       data.ncRecord.siteCode,
+                            "ncnumber": data.ncRecord.ncnumber,
+                            "loginId": this.userData.loginId,
+                            "businessUnit": this.userData.businessUnit,
+                            "ncsn": data.ncRecord.ncsn,
+                            "siteCode": data.ncRecord.siteCode,
                             "supplierNumber": data.ncRecord.ncSupplier,
                             "securityGroups": this.userData.securityGroups
                         };
-                        this.ncDiscrepancyService.getNcRecord(reqParams)
-                            .subscribe(ncData => {
+                        this.ncDiscrepancyService.getNcRecord(reqParams).subscribe(ncData => {
                                 if (ncData.message) {
                                     this.tipSharedService.messageDialogBoxService.show(ncData.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
@@ -2608,18 +2595,16 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     handleDefaultDiscrepancyDesc(discrepancyDesc: string): void {
         let params: StandardDispositionListRequestDTO = {
-            "shortDesc":    discrepancyDesc,
-            "rStatus":      "A",
+            "shortDesc": discrepancyDesc,
+            "rStatus": "A",
             "businessUnit": this.userData.businessUnit
         };
-         this.ncDiscrepancyService.getStandardDispositionList(params)
-            .subscribe(data => {
+         this.ncDiscrepancyService.getStandardDispositionList(params).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let dispositionDataListGridData = data.dispositionRecordList;
-                    this.getStandardDispoMemoText(dispositionDataListGridData[0])
-                        .then(() => {
+                    this.getStandardDispoMemoText(dispositionDataListGridData[0]).then(() => {
                             this.actuallyAppendStandardDispo('R').then(()=>{
                                 if (this.autoAssignSerial) {
                                     this.closeAllocateDeallocate();
@@ -2635,47 +2620,47 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         let lineQty = this.getLineQtyBasedOnTraceability();
         this.ncLineItem =
             {
-                "ncsn":                       this.ncRecord.ncsn,
-                "ncLetter":                   this.getLetterFromNumber(this.currentLetterScope.currentNumber),
-                "lineQty":                    lineQty,
-                "causeCode":                  '',
-                "disposition":                '',
-                "defectCode":                 '',
-                "nclineMtsn":                 0,
-                "loginid":                    null,
-                "ndate":                      null,
-                "canumber":                   '',
-                "ncLetterOrd":                0,
-                "popupComplete":              'F',
-                "defectQty":                  lineQty,
-                "attachmentGrp":              0,
-                "businessUnit":               this.userData.businessUnit,
-                "defectLocation":             '',
-                "complainCode":               '',
-                "revision":                   1,
-                "isTextRevised":              'F',
-                "dispPn":                     '',
-                "dispPnSn":                   '',
-                "childDocNcsn":               0,
-                "processCode":                '',
-                "isPopupRevised":             'F',
-                "isAttachmentRevised":        'F',
-                "detailTaskPlanReq":          'F',
-                "isLetterDeleted":            'F',
-                "referenceDesignator":        null,
-                "investigationMtsn":          0,
+                "ncsn": this.ncRecord.ncsn,
+                "ncLetter": this.getLetterFromNumber(this.currentLetterScope.currentNumber),
+                "lineQty": lineQty,
+                "causeCode": '',
+                "disposition": '',
+                "defectCode": '',
+                "nclineMtsn": 0,
+                "loginid": null,
+                "ndate": null,
+                "canumber": '',
+                "ncLetterOrd": 0,
+                "popupComplete": 'F',
+                "defectQty": lineQty,
+                "attachmentGrp": 0,
+                "businessUnit": this.userData.businessUnit,
+                "defectLocation": '',
+                "complainCode": '',
+                "revision": 1,
+                "isTextRevised": 'F',
+                "dispPn": '',
+                "dispPnSn": '',
+                "childDocNcsn": 0,
+                "processCode": '',
+                "isPopupRevised": 'F',
+                "isAttachmentRevised": 'F',
+                "detailTaskPlanReq": 'F',
+                "isLetterDeleted": 'F',
+                "referenceDesignator": null,
+                "investigationMtsn": 0,
                 "attachmentGrpInvestigation": 0,
-                "isInvestTextRevised":        'F',
-                "isInvestAttachmentRevised":  'F',
-                "modLinkFrom":                null,
-                "modLinkSn":                  0,
-                "causeCodeDescription":       '',
-                "defectCodeDescription":      '',
-                "preDispCodeDescription":     '',
-                "processCodeDescription":     '',
-                "ncDesc":                     '',
-                "ncInvestigation":            '',
-                "responsibleUser":            null,
+                "isInvestTextRevised": 'F',
+                "isInvestAttachmentRevised": 'F',
+                "modLinkFrom": null,
+                "modLinkSn": 0,
+                "causeCodeDescription": '',
+                "defectCodeDescription": '',
+                "preDispCodeDescription": '',
+                "processCodeDescription": '',
+                "ncDesc": '',
+                "ncInvestigation": '',
+                "responsibleUser": null
             };
         if (this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.ncLetter == 'A') {
             this.ncLineItem.ncDesc = lodash.cloneDeep(this.ncRecord.ncSummary);
@@ -2796,12 +2781,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.hasDependency = true;
             this.enableDisableFields();
             let params: NcLetterRequestDTO = {
-                "ncsn":         this.ncRecord.ncsn,
+                "ncsn": this.ncRecord.ncsn,
                 "businessUnit": this.ncRecord.businessUnit,
-                "ncLetter":     this.ncLineItem.ncLetter
+                "ncLetter": this.ncLineItem.ncLetter
             };
             this.ncDiscrepancyService.checkModifyNcline(params).subscribe(data => {
-                this.hasDependency = !data.modifiable;
+                this.hasDependency = !data.modifiable,
                 this.enableDisableFields();
                 this.disableCaGenerate();
             });
@@ -2905,9 +2890,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.textLoadedSet.add(lineIndex);
                 // Nonconformance Description
                 let memoTextReqDto: MemoRequestDTO = {
-                    "moduleType":   "NC",
-                    "rStatus":      "A",
-                    "mtsn":         this.ncData.nclines[lineIndex].nclineMtsn,
+                    "moduleType": "NC",
+                    "rStatus": "A",
+                    "mtsn": this.ncData.nclines[lineIndex].nclineMtsn,
                     "businessUnit": this.userData.businessUnit
                 };
 
@@ -2918,8 +2903,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.ncData.nclines[lineIndex].ncDesc = memoText;
                         resolve();
                     } else {
-                        return this.ncDiscrepancyService.getMemoText(memoTextReqDto)
-                            .subscribe(data => {
+                        return this.ncDiscrepancyService.getMemoText(memoTextReqDto).subscribe(data => {
                                 if (data && data.text !== null && data.text !== "") {
                                     if (data.memoHtml) {
                                         data.memoHtml =  data.memoHtml.replace(new RegExp("<blank>", 'g'), "&lt;blank&gt;");
@@ -2956,9 +2940,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.investTextLoadedSet.add(lineIndex);
                 // Investigation Description
                 let memoTextReqDto: MemoRequestDTO = {
-                    "moduleType":   "NC",
-                    "rStatus":      "A",
-                    "mtsn":         this.ncData.nclines[lineIndex].investigationMtsn,
+                    "moduleType": "NC",
+                    "rStatus": "A",
+                    "mtsn": this.ncData.nclines[lineIndex].investigationMtsn,
                     "businessUnit": this.userData.businessUnit
                 };
 
@@ -2972,8 +2956,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         }
                         resolve();
                     } else {
-                        return this.ncDiscrepancyService.getMemoText(memoTextReqDto)
-                            .subscribe(data => {
+                        return this.ncDiscrepancyService.getMemoText(memoTextReqDto).subscribe(data => {
                                 if (data && data.text !== null && data.text !== "") {
                                     this.ncData.nclines[lineIndex].ncInvestigation = data.memoHtml;
                                     this.domain.setMemoText(memoTextReqDto.mtsn, data.memoHtml);
@@ -3060,10 +3043,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         let loadCustomElementPromise = this.loadCustomElements();
         Promise.all([loadCustomElementPromise]).then(() => {
             let params: LoadLayoutRequestDTO = {
-                "loginId":      this.userData.loginId,
-                "screenName":   this.name,
-                "typeCode":     this.ncType.typeCode,
-                "typeRev":      this.ncType.typeRev,
+                "loginId": this.userData.loginId,
+                "screenName": this.name,
+                "typeCode": this.ncType.typeCode,
+                "typeRev": this.ncType.typeRev,
                 "businessUnit": this.userData.businessUnit
             };
             super.loadUILayout(params).then(result =>{
@@ -3109,19 +3092,19 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 } else {
                     let usrStatEdit;
                     switch (this.ncRecord.ncStatus) {
-                        case "NEW":
+                        case "NEW":;
                             usrStatEdit = this.screenPermNew ? true : false;
                             this.canEditThisStatus = usrStatEdit;
                             break;
-                        case "SPR":
+                        case "SPR":;
                             usrStatEdit = this.screenPermSpr ? true : false;
                             this.canEditThisStatus = usrStatEdit;
                             break;
-                        case "WPD":
+                        case "WPD":;
                             usrStatEdit = this.screenPermWpd ? true : false;
                             this.canEditThisStatus = usrStatEdit;
                             break;
-                        default:
+                        default:;
                             usrStatEdit = true;
                             this.canEditThisStatus = false;
                             break;
@@ -3131,13 +3114,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     if (this.userCanEdit) {
                         if (!this.canEditThisStatus) {
                             switch (this.ncRecord.ncStatus) {
-                                case "VD":
+                                case "VD":;
                                     this.canEditWithoutReverse = false;
                                     break;
-                                case "CLS":
+                                case "CLS":;
                                     this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRevCls == 'T') ? true : false;
                                     break;
-                                default:
+                                default:;
                                     this.canEditWithoutReverse = (this.ncPwAdmin.alwEditWoRev == 'T') ? true : false;
                             }
                         }
@@ -3148,8 +3131,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.setScreenViewOnly(canEditThisStatus);
                     }
                     this.isPopup75ModalReadOnly = !this.domain.userHasEditAccess || !this.canEditThisStatus || !this.ncRecord || !this.ncRecord.ncStatus || this.ncData.recordAlreadyLocked
-                    || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC))
-                    || (this.domain.isNCOnHold())
+                    || (this.userData.restrictSupplier && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC));
+                    || (this.domain.isNCOnHold());
                     || (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WCA" || this.ncRecord.ncStatus == "CLS"
                     || ((this.ncRecord.ncStatus == "WD" || this.ncRecord.ncStatus == "WA" || this.ncRecord.ncStatus == "WCL") && (this.ncPwAdmin.alwEditWoRev == 'F' || this.ncType.editPopupWoReverseWpd == 'F'))
                     || !this.domain.relatedNcTypeAllowsEdit);
@@ -3211,12 +3194,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         let ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
         if (ncType.dispPnValidate == "V") {
             let params = {
-                "businessUnit":       this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit,
                 "masterBusinessUnit": this.userData.masterBusinessUnit,
-                "partNumber":         this.ncLineItem.dispPn
+                "partNumber": this.ncLineItem.dispPn
             };
-            this.ncDiscrepancyService.validatePartNum(params)
-                .subscribe(data =>{
+            this.ncDiscrepancyService.validatePartNum(params).subscribe(data =>{
                     if (data.message) {
                         this.lookUpUIElementById.get("dispPn").drawRedBorder = true;
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -3243,10 +3225,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params: SaveLayoutRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     ncType,
-            "typeRev":      typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": ncType,
+            "typeRev": typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -3284,8 +3266,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -3472,14 +3454,14 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (ncSerialMasterList) {
             for (var i = 0; i < ncSerialMasterList.length; i++) {
                 let element: NcSerialDiscrepancy = {
-                    "ncsn":         ncSerialMasterList[i].ncsn,
-                    "ncLetter":     this.ncLineItem.ncLetter,
+                    "ncsn": ncSerialMasterList[i].ncsn,
+                    "ncLetter": this.ncLineItem.ncLetter,
                     "serialNumber": ncSerialMasterList[i].sn,
-                    "lotCode":      ncSerialMasterList[i].lotCode,
-                    "dateCode":     ncSerialMasterList[i].dateCode,
-                    "heatCode":     ncSerialMasterList[i].heatCode,
+                    "lotCode": ncSerialMasterList[i].lotCode,
+                    "dateCode": ncSerialMasterList[i].dateCode,
+                    "heatCode": ncSerialMasterList[i].heatCode,
                     "businessUnit": ncSerialMasterList[i].businessUnit,
-                    "quantity":     ncSerialMasterList[i].quantity,
+                    "quantity": ncSerialMasterList[i].quantity,
                     "ncTransactSn": ncSerialMasterList[i].ncTransactSn
                 };
                 gridData.push(element);
@@ -3490,12 +3472,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     getAllocatedBasedOnLetter(notUpdateViews: boolean = false): Promise<void> {
         if ((this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T') && this.ncLineItem.ncLetter) {
             let params: NcSerialCreateDTO = {
-                "ncsn":         this.ncRecord.ncsn,
+                "ncsn": this.ncRecord.ncsn,
                 "businessUnit": this.userData.businessUnit,
-                "ncLetter":     this.ncLineItem.ncLetter
+                "ncLetter": this.ncLineItem.ncLetter
             };
-            return firstValueFrom(this.ncDiscrepancyService.getAllocatedBasedOnLetter(params))
-                .then(data => {
+            return firstValueFrom(this.ncDiscrepancyService.getAllocatedBasedOnLetter(params)).then(data => {
                     if (!data.message && data.ncSerialMasterList || data.ncSerialMasterForUnassigned) {
                         this.ncSerialMasterListBasedOnLetterForAssign = data.ncSerialMasterList;
                         this.ncSerialMasterListBasedOnLetterForTrace = data.ncSerialMasterForUnassigned;
@@ -3537,11 +3518,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (moveData) {
             for (var i = 0; i < moveData.length; i++) {
                 let element: NcSerialCreateDTO = {
-                    "ncsn":         moveData[i].ncsn,
-                    "ncLetter":     moveData[i].ncLetter,
+                    "ncsn": moveData[i].ncsn,
+                    "ncLetter": moveData[i].ncLetter,
                     "businessUnit": moveData[i].businessUnit,
                     "ncTransactSn": moveData[i].ncTransactSn,
-                    "quantity":     moveData[i].quantity,
+                    "quantity": moveData[i].quantity
                 };
                 ncSerailCreateList.push(element);
             }
@@ -3549,8 +3530,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         let params: NcSerialCreateListDTO = {
             "ncSerailCreateList": ncSerailCreateList
         };
-        this.ncDiscrepancyService.saveNcSerialCreatePerLetterPerTraceability(params)
-            .subscribe(data => {
+        this.ncDiscrepancyService.saveNcSerialCreatePerLetterPerTraceability(params).subscribe(data => {
                 if (!data.message) {
                     this.getAllocatedBasedOnLetter().then(() => {
                         this.moveData = [];
@@ -3565,21 +3545,20 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     deleteNcSerialCreate(moveData: NcSerialDiscrepancy[]): Promise<void> {
         let ncSerailCreateList = [];
         if (!listNullOrEmpty(moveData)) {
-            for (var i = 0;i < moveData.length ; i++) {
+            for (var i = 0; i < moveData.length ; i++) {
                 let element: NcSerialCreateDTO = {
-                    "ncsn":         moveData[i].ncsn,
-                    "ncLetter":     moveData[i].ncLetter,
+                    "ncsn": moveData[i].ncsn,
+                    "ncLetter": moveData[i].ncLetter,
                     "businessUnit": moveData[i].businessUnit,
                     "ncTransactSn": moveData[i].ncTransactSn,
-                    "quantity":     moveData[i].quantity,
+                    "quantity": moveData[i].quantity
                 };
                 ncSerailCreateList.push(element);
             }
             let params: NcSerialCreateListDTO = {
                 "ncSerailCreateList": ncSerailCreateList
             };
-            return firstValueFrom(this.ncDiscrepancyService.deleteNcSerialCreate(params))
-                .then(data => {
+            return firstValueFrom(this.ncDiscrepancyService.deleteNcSerialCreate(params)).then(data => {
                     if (!data.message) {
                         this.getAllocatedBasedOnLetter(true);
                         this.moveData = [];
@@ -3611,8 +3590,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.standardDispoModalValue = '';
 
         let useFactory = (this.ncType.useFctryStdDsp && this.ncType.useFctryStdDsp == 'T') ? true : false;
-        this.ncDiscrepancyService.getStandardDispData(useFactory, useFactory ? this.ncRecord.ncFactoryCode : '')
-            .subscribe(data => {
+        this.ncDiscrepancyService.getStandardDispData(useFactory, useFactory ? this.ncRecord.ncFactoryCode : '').subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -3651,17 +3629,16 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     getStandardDispoMemoText(selectedRowData: StandardDispDTO): Promise<void> {
         let standardDispoMemoReqDto: MemoRequestDTO = {
-            "moduleType":   "NC",
-            "rStatus":      "A",
-            "mtsn":         selectedRowData.standDispMtsn || selectedRowData.standardDispMtsn,
+            "moduleType": "NC",
+            "rStatus": "A",
+            "mtsn": selectedRowData.standDispMtsn || selectedRowData.standardDispMtsn,
             "businessUnit": selectedRowData.businessUnit
         };
 
         let memoTextPromise = Promise.resolve();
         if (standardDispoMemoReqDto.mtsn != null && standardDispoMemoReqDto.mtsn != 0) {
-            memoTextPromise = firstValueFrom(this.ncDiscrepancyService.getMemoText(standardDispoMemoReqDto))
-                .then(data => {
-                    this.standardDispoModalValue = data.text;
+            memoTextPromise = firstValueFrom(this.ncDiscrepancyService.getMemoText(standardDispoMemoReqDto)).then(data => {
+                    this.standardDispoModalValue = data.text
                 });
         } else {
             this.standardDispoModalValue = '';
@@ -3703,21 +3680,20 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.discrepancyAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp;
 
-            responsePromise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO))
-                .then(result => {
-                    this.ncLineItem.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result;
+            responsePromise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO)).then(result => {
+                    this.ncLineItem.attachmentGrp = this.discrepancyAttachSettings.attachmentGrp = result,
                     this.ncLineItem.isAttachmentRevised = 'T';
                 });
         }
 
         switch (appendOrReplace) {
-            case "A":
+            case "A":;
                 this.ncLineItem.ncDesc = (this.ncLineItem.ncDesc  || '') + '\n' + (this.standardDispoModalValue || '');
                 break;
-            case "R":
+            case "R":;
                 this.ncLineItem.ncDesc =  (this.standardDispoModalValue || '');
                 break;
-            default:
+            default:;
                 break;
         }
         this.updateDiscrepancyText();
@@ -3796,8 +3772,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating && !this.forceNavigate) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                                .then(response => {
+                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         this.contWithoutSave();
                                     }
@@ -3821,13 +3796,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     }
                     break;
                 }
-                case "tip:download":
+                case "tip!: download":;
                     break;
                 case "unloadHandler": {
                     super.cleanup("unloadHandler");
                     break;
                 }
-                case "tip:logout":
+                case "tip!: logout":;
                     super.cleanup();
                     if (this.ncRecord && this.ncRecord.ncsn > 0) {
                         this.saveData(true);
@@ -3863,21 +3838,21 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     createNCApprovalGroup (newWhoResp: string, approvalGroup: string): void {
         if (newWhoResp) {
             let params: NcProcessToNextStatusRequestDTO = {
-                "ncsn":                       this.ncRecord.ncsn,
-                "ncType":                     this.ncType.typeCode,
-                "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true : false,
-                "locateCode":                 this.ncRecord.ncLocation,
-                "businessUnit":               this.userData.businessUnit,
-                "loginId":                    this.userData.loginId,
-                "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
-                "isInternalUser":             this.internalUser,
-                "isCreateApprovalGroup":      true,
-                "ncWhoResp":                  newWhoResp,
-                "userAcceptedAllWarnings":    this.acceptedWarning
+                "ncsn": this.ncRecord.ncsn,
+                "ncType": this.ncType.typeCode,
+                "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true !: false;
+                "locateCode": this.ncRecord.ncLocation,
+                "businessUnit": this.userData.businessUnit,
+                "loginId": this.userData.loginId,
+                "groupId": approvalGroup ? approvalGroup : newWhoResp,
+                "isInternalUser": this.internalUser,
+                "isCreateApprovalGroup": true,
+                "ncWhoResp": newWhoResp,
+                "userAcceptedAllWarnings": this.acceptedWarning
 
             };
             this.createApproval(params).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -3897,7 +3872,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     openZoomMemoFormDiscrepancy: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     navigateToCorrectiveAction(): void {
@@ -3951,7 +3926,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     selectedDefectCode.defLongDesc = this.ncData.allNcDefectCodes?.find(x => x.defectCode == this.ncLineItem.defectCode)?.defLongDesc;
                 }
                 if (this.ncSerialMasterListBasedOnLetterForAssign?.length > 0) {
-                    selectedLetterSerialList.push(this.ncSerialMasterListBasedOnLetterForAssign[0].sn)
+                    selectedLetterSerialList.push(this.ncSerialMasterListBasedOnLetterForAssign[0].sn);
                 }
                 this.prepareAdditionalDataForFailureLevel(additionalParams, selectedLetterSerialList, selectedDefectCode);
             }
@@ -3964,7 +3939,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             "escapeTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_13_ESCP_TYPE && code.rstatus == 'A').map((code) => {
                 return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
             "departmentResponsibleList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_13_DEPERTMENT_RESPONSIBLE && code.rstatus == 'A').map((code) => {
-                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}})
         };
     }
 
@@ -3976,7 +3951,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             "escapeTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_ESCP_TYPE && code.rstatus == 'A').map((code) => {
                 return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
             "inspectionTypeList": this.domain.popupCodeSetupData.gDllCodes.filter(code => code.codetypeSn == TIP_POPUP_CODE_TYPES.NC_PREDISP_POPUP_7_INSP_TYPE && code.rstatus == 'A').map((code) => {
-                return {"codeId": code.codeId, "codeDesc": code.codeDesc}}),
+                return {"codeId": code.codeId, "codeDesc": code.codeDesc}})
         };
     }
 
@@ -4034,8 +4009,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 250;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.onContentReady = (e) => {
             var keys = e.component.getSelectedRowKeys();
@@ -4111,10 +4086,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     loadPopup75PnData(): void {
         let params: NcBaseDTO = {
             "businessUnit": this.userData.businessUnit,
-            "ncsn":         this.ncRecord.ncsn,
+            "ncsn": this.ncRecord.ncsn
         };
-        this.ncDiscrepancyService.getNcPopup75Data(params)
-            .subscribe(data => {
+        this.ncDiscrepancyService.getNcPopup75Data(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -4130,8 +4104,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     getNcSerialMaster(): void {
         let params: NcBaseDTO = {
-            "ncsn":         this.ncRecord.ncsn,
-            "businessUnit": this.ncRecord.businessUnit,
+            "ncsn": this.ncRecord.ncsn,
+            "businessUnit": this.ncRecord.businessUnit
         };
 
         this.ncDiscrepancyService.getNcSerialMaster(params).subscribe(data => {
@@ -4147,15 +4121,15 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params: NcTracePopupDetailInfoDTO = {
-            "partNumber":           "",
-            "partDesc":             "",
-            "serialNumber":         "",
-            "businessUnit":         this.userData.businessUnit,
+            "partNumber": "",
+            "partDesc": "",
+            "serialNumber": "",
+            "businessUnit": this.userData.businessUnit,
             "ncTracePopupDetailPk": 0,
-            "whoModified":          "",
-            "dateModified":         null,
-            "ncsn":                 this.ncRecord.ncsn,
-            "popupId":              0
+            "whoModified": "",
+            "dateModified": null,
+            "ncsn": this.ncRecord.ncsn,
+            "popupId": 0
         };
         this.popUp75PnList.push(params);
         this.selectedRelationIndex = this.popUp75PnList.length - 1;
@@ -4167,8 +4141,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     deleteNcPopup75PnRelation(): void {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
                 }
@@ -4182,9 +4155,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     deleteRelation(): void {
         let params = {
             "ncTracePopupDetailInfo": [],
-            "ncsn":                   this.popup75ObjHeader.ncsn,
-            "businessUnit":           this.popup75ObjHeader.businessUnit,
-            "isDeleting":             true
+            "ncsn": this.popup75ObjHeader.ncsn,
+            "businessUnit": this.popup75ObjHeader.businessUnit,
+            "isDeleting": true
         };
         params.ncTracePopupDetailInfo.push(this.selectedRelation);
         this.tipSharedService.angularDataService.saveUpdateNcPopup75DetailData(params).pipe(map(response => response.body)).subscribe(data => {
@@ -4220,9 +4193,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         } else {
             let params = {
                 "ncTracePopupDetailInfo": [ this.selectedRelation ],
-                "ncsn":                   this.popup75ObjHeader.ncsn,
-                "businessUnit":           this.popup75ObjHeader.businessUnit,
-                "isDeleting":             false
+                "ncsn": this.popup75ObjHeader.ncsn,
+                "businessUnit": this.popup75ObjHeader.businessUnit,
+                "isDeleting": false
             };
             this.tipSharedService.angularDataService.saveUpdateNcPopup75DetailData(params).pipe(map(response => response.body)).subscribe(result => {
                 if (result.message) {
@@ -4302,9 +4275,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     getPopup75SerialNumGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'sn',
-                "caption":      lang["TRACEABLE_SERIAL_NUMBER"],
+                "alignment": 'center',
+                "dataField": 'sn',
+                "caption": lang["TRACEABLE_SERIAL_NUMBER"],
                 "allowEditing": false
             }
         ];
@@ -4316,37 +4289,37 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang["DETAIL_SUBCOMPONENT_PART_NUMBER"],
+                "caption": lang["DETAIL_SUBCOMPONENT_PART_NUMBER"],
                 "cellTemplate": "partNumberViewTemplate",
-                "editCellTemplate": "partNumberEditTemplate",
+                "editCellTemplate": "partNumberEditTemplate"
             },
             {
                 "alignment": 'center',
                 "dataField": 'serialNumber',
-                "caption":   lang["SERIAL_NUMBER"],
+                "caption": lang["SERIAL_NUMBER"]
             },
             {
-                "alignment":    'center',
-                "dataField":    'partDesc',
-                "caption":      lang["PART_DESCRIPTION"],
+                "alignment": 'center',
+                "dataField": 'partDesc',
+                "caption": lang["PART_DESCRIPTION"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'partCritDesc',
-                "caption":      lang["PART_CRITICALITY_DESC"],
+                "alignment": 'center',
+                "dataField": 'partCritDesc',
+                "caption": lang["PART_CRITICALITY_DESC"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang["REVISED_BY"],
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang["REVISED_BY"],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "caption":      lang["DATE_REVISED"],
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang["DATE_REVISED"],
                 "allowEditing": false
             }
         ];
@@ -4362,11 +4335,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     elem.transactSn = elem.ncTransactSn;
                 });
                 let params: UpdateTraceableQtyRequestDTO = {
-                    "businessUnit":        this.ncRecord.businessUnit,
+                    "businessUnit": this.ncRecord.businessUnit,
                     "traceGridDataToSave": dataToSave,
-                    "screenName":          "NC_DESC",
-                    "ncLetter":            this.ncLineItem.ncLetter,
-                    "ncsn":                this.ncRecord.ncsn
+                    "screenName": "NC_DESC",
+                    "ncLetter": this.ncLineItem.ncLetter,
+                    "ncsn": this.ncRecord.ncsn
                 };
                 this.ncDiscrepancyService.updateNcTraceQty(params).subscribe(data =>{
                     if (data.message) {
@@ -4396,7 +4369,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     validateQtyForSaving(): boolean {
-        for (let i = 0;i < this.serialAssignGridData.length;i++) {
+        for (let i = 0; i < this.serialAssignGridData.length; i++) {
             if (!this.serialAssignGridData[i].quantity || this.serialAssignGridData[i].quantity <= 0) {
                 this.tipSharedService.messageDialogBoxService.show(this.vari[0].QUANTITY_CANNOT_BE_LESS_THAN_OR_EQUAL_TO_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.serialAssignGridData = lodash.cloneDeep(this.originalSerialAssignGridData);
@@ -4432,11 +4405,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
         let params: NcCaCoLetterRequestDTO = {
             "businessUnit": this.ncLineItem.businessUnit,
-            "ncsn":         this.ncLineItem.ncsn,
-            "ncLetter":     this.ncLineItem.ncLetter,
+            "ncsn": this.ncLineItem.ncsn,
+            "ncLetter": this.ncLineItem.ncLetter
         };
-        this.ncDiscrepancyService.getNcCaCoLetter(params)
-            .subscribe(data => {
+        this.ncDiscrepancyService.getNcCaCoLetter(params).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -4446,9 +4418,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.prevCauseAttachGrp = data.nclineC.attachGrpCause;
                         this.prevCaAttachGrp = data.nclineC.attachGrpCa;
                         let params1: MemoRequestDTO = {
-                            "moduleType":   "NC",
-                            "rStatus":      "A",
-                            "mtsn":         data.nclineC.causeMtsn,
+                            "moduleType": "NC",
+                            "rStatus": "A",
+                            "mtsn": data.nclineC.causeMtsn,
                             "businessUnit": data.nclineC.businessUnit
                         };
                         if (params1.mtsn != null && params1.mtsn != 0) {
@@ -4461,9 +4433,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                             });
                         }
                         let params2: MemoRequestDTO = {
-                            "moduleType":   "NC",
-                            "rStatus":      "A",
-                            "mtsn":         data.nclineC.correctMtsn,
+                            "moduleType": "NC",
+                            "rStatus": "A",
+                            "mtsn": data.nclineC.correctMtsn,
                             "businessUnit": data.nclineC.businessUnit
                         };
                         if (params2.mtsn != null && params2.mtsn != 0) {
@@ -4536,13 +4508,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     traceableHistoryClick(): void {
         let params: NcSerialCreateDTO = {
-            "ncsn":         this.ncRecord.ncsn,
+            "ncsn": this.ncRecord.ncsn,
             "businessUnit": this.userData.businessUnit,
-            "ncLetter":     this.ncLineItem.ncLetter,
-            "lineNumber":   this.ncLineItem.lineNumber
+            "ncLetter": this.ncLineItem.ncLetter,
+            "lineNumber": this.ncLineItem.lineNumber
         };
-        this.ncDiscrepancyService.getAllocatedBasedOnLetter(params)
-            .subscribe(data => {
+        this.ncDiscrepancyService.getAllocatedBasedOnLetter(params).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -4567,7 +4538,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        for (var i = 0;i < serialList.length;i++) {
+        for (var i = 0; i < serialList.length; i++) {
             if (serialList[i].sn != undefined && serialList[i].sn != null && serialList[i].sn != "") {
                 sn.push(serialList[i].sn);
             }
@@ -4586,12 +4557,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         }
         let params: NcTraceableHistoryRequestDTO = {
             "businessUnit": this.ncRecord.businessUnit,
-            "partNumber":   this.ncRecord.ncPn,
-            "sn":           sn,
-            "lotCode":      lotCode,
-            "dateCode":     dateCode,
-            "heatCode":     heatCode,
-            "traceCode":    traceCode
+            "partNumber": this.ncRecord.ncPn,
+            "sn": sn,
+            "lotCode": lotCode,
+            "dateCode": dateCode,
+            "heatCode": heatCode,
+            "traceCode": traceCode
         };
         this.ncDiscrepancyService.getNcTraceableHistory(params).subscribe(data =>{
             if (data.message) {
@@ -4637,530 +4608,530 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     getNcTraceableHistoryGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'ncnumber',
-                "dataType":     'string',
-                "caption":      lang["NC_NUMBER"],
-                "cellTemplate": "ncNumberTraceableHistory",
+                "alignment": 'center',
+                "dataField": 'ncnumber',
+                "dataType": 'string',
+                "caption": lang["NC_NUMBER"],
+                "cellTemplate": "ncNumberTraceableHistory"
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncStatus',
-                "dataType":  'string',
-                "caption":   lang["STATUS"]
+                "dataType": 'string',
+                "caption": lang["STATUS"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncWhoResp',
-                "dataType":  'string',
-                "caption":   lang["ASSIGNED_TO"]
+                "dataType": 'string',
+                "caption": lang["ASSIGNED_TO"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'assignToFullName',
-                "dataType":  'string',
-                "caption":   lang["ASSIGNED_TO_NAME"]
+                "dataType": 'string',
+                "caption": lang["ASSIGNED_TO_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": '',
-                "dataType":  'string',
-                "caption":   lang["ASSIGNEE_DEPARTMENT"]
+                "dataType": 'string',
+                "caption": lang["ASSIGNEE_DEPARTMENT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncDateCreat',
-                "dataType":  'string',
-                "caption":   lang["DATE_CREATED"]
+                "dataType": 'string',
+                "caption": lang["DATE_CREATED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncSummary',
-                "dataType":  'string',
-                "caption":   lang["SUMMARY"]
+                "dataType": 'string',
+                "caption": lang["SUMMARY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncPn',
-                "dataType":  'string',
-                "caption":   lang["PART_NUMBER"]
+                "dataType": 'string',
+                "caption": lang["PART_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'partDesc',
-                "dataType":  'string',
-                "caption":   lang["PART_DESCRIPTION"]
+                "dataType": 'string',
+                "caption": lang["PART_DESCRIPTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncPartCriticality',
-                "dataType":  'string',
-                "caption":   lang["PART_CRITICALITY_CODE"]
+                "dataType": 'string',
+                "caption": lang["PART_CRITICALITY_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": '',
-                "dataType":  'string',
-                "caption":   lang["AUTHOR"]
+                "dataType": 'string',
+                "caption": lang["AUTHOR"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'authorFullName',
-                "dataType":  'string',
-                "caption":   lang["AUTHOR_NAME"]
+                "dataType": 'string',
+                "caption": lang["AUTHOR_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncSupplier',
-                "dataType":  'string',
-                "caption":   lang["SM_SUPPLIER_NAME"]
+                "dataType": 'string',
+                "caption": lang["SM_SUPPLIER_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'siteCode',
-                "dataType":  'string',
-                "caption":   lang["SITE_CODE"]
+                "dataType": 'string',
+                "caption": lang["SITE_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncBuyer',
-                "dataType":  'string',
-                "caption":   lang["BUYER"]
+                "dataType": 'string',
+                "caption": lang["BUYER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "dataType":  'string',
-                "caption":   lang["WORK_ORDER"]
+                "dataType": 'string',
+                "caption": lang["WORK_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncRecNum',
-                "dataType":  'string',
-                "caption":   lang["RECEIVER_NUMBER"]
+                "dataType": 'string',
+                "caption": lang["RECEIVER_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncPo',
-                "dataType":  'string',
-                "caption":   lang["PO_NUMBER"]
+                "dataType": 'string',
+                "caption": lang["PO_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncLn',
-                "dataType":  'string',
-                "caption":   lang["PO_LINE_NUMBER"]
+                "dataType": 'string',
+                "caption": lang["PO_LINE_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncCommodity',
-                "dataType":  'string',
-                "caption":   lang["COMMODITY_CODE"]
+                "dataType": 'string',
+                "caption": lang["COMMODITY_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncFactoryCode',
-                "dataType":  'string',
-                "caption":   lang["FACTORY_CODE"]
+                "dataType": 'string',
+                "caption": lang["FACTORY_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncLocation',
-                "dataType":  'string',
-                "caption":   lang["LOCATION_CODE"]
+                "dataType": 'string',
+                "caption": lang["LOCATION_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncContract',
-                "dataType":  'string',
-                "caption":   lang["CONTRACT"]
+                "dataType": 'string',
+                "caption": lang["CONTRACT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncProject',
-                "dataType":  'string',
-                "caption":   lang["PROJECT"]
+                "dataType": 'string',
+                "caption": lang["PROJECT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncPriority',
-                "dataType":  'string',
-                "caption":   lang["PRIORITY_RAITING"]
+                "dataType": 'string',
+                "caption": lang["PRIORITY_RAITING"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncProgramcode',
-                "dataType":  'string',
-                "caption":   lang["PROGRAM_CODE"]
+                "dataType": 'string',
+                "caption": lang["PROGRAM_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncType',
-                "dataType":  'string',
-                "caption":   lang["NC_TYPE"]
+                "dataType": 'string',
+                "caption": lang["NC_TYPE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncTypeRev',
-                "dataType":  'string',
-                "caption":   lang["NC_TYPE_REVISION"]
+                "dataType": 'string',
+                "caption": lang["NC_TYPE_REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang["NC_REVISION"]
+                "caption": lang["NC_REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncLotQty',
-                "dataType":  'string',
-                "caption":   lang["LOT_QUANTITY"]
+                "dataType": 'string',
+                "caption": lang["LOT_QUANTITY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncQtyNc',
-                "dataType":  'string',
-                "caption":   lang["QUANTITY_NC"]
+                "dataType": 'string',
+                "caption": lang["QUANTITY_NC"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'planner',
-                "dataType":  'string',
-                "caption":   lang["PLANNER"]
+                "dataType": 'string',
+                "caption": lang["PLANNER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'manufacturer',
-                "dataType":  'string',
-                "caption":   lang["MANUFACTURER"]
+                "dataType": 'string',
+                "caption": lang["MANUFACTURER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'processCode',
-                "dataType":  'string',
-                "caption":   lang["PROCESS_CODE"]
+                "dataType": 'string',
+                "caption": lang["PROCESS_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'workCenter',
-                "dataType":  'string',
-                "caption":   lang["WORK_CENTER"]
+                "dataType": 'string',
+                "caption": lang["WORK_CENTER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'nextEscDate',
-                "dataType":  'string',
-                "caption":   lang["DATE_NEXT_ESCALATION_DUE"]
+                "dataType": 'string',
+                "caption": lang["DATE_NEXT_ESCALATION_DUE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastEscLoginid',
-                "dataType":  'string',
-                "caption":   lang["LAST_ESCALATION_ID"]
+                "dataType": 'string',
+                "caption": lang["LAST_ESCALATION_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncsn',
-                "dataType":  'string',
-                "caption":   lang["NCSN"]
+                "dataType": 'string',
+                "caption": lang["NCSN"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerNumber',
-                "dataType":  'string',
-                "caption":   lang["CUSTOMER"]
+                "dataType": 'string',
+                "caption": lang["CUSTOMER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerName',
-                "dataType":  'string',
-                "caption":   lang["CUSTOMER_NAME"]
+                "dataType": 'string',
+                "caption": lang["CUSTOMER_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncDateCca',
-                "dataType":  'string',
-                "caption":   lang["DATE_CAUSE"]
+                "dataType": 'string',
+                "caption": lang["DATE_CAUSE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncDatePre',
-                "dataType":  'string',
-                "caption":   lang["DATE_PREDISPOSITIONED"]
+                "dataType": 'string',
+                "caption": lang["DATE_PREDISPOSITIONED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncDateDis',
-                "dataType":  'string',
-                "caption":   lang["DATE_DISPOSITIONED"]
+                "dataType": 'string',
+                "caption": lang["DATE_DISPOSITIONED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncDateAppr',
-                "dataType":  'string',
-                "caption":   lang["DATE_APPROVED"]
+                "dataType": 'string',
+                "caption": lang["DATE_APPROVED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncDateCls',
-                "dataType":  'string',
-                "caption":   lang["DATE_CLOSED"]
+                "dataType": 'string',
+                "caption": lang["DATE_CLOSED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'string',
-                "caption":   lang["DATE_REVISED"]
+                "dataType": 'string',
+                "caption": lang["DATE_REVISED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dueDate',
-                "dataType":  'string',
-                "caption":   lang["DATE_DUE"]
+                "dataType": 'string',
+                "caption": lang["DATE_DUE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncDrawNum',
-                "dataType":  'string',
-                "caption":   lang["DRAWING_NUMBER"]
+                "dataType": 'string',
+                "caption": lang["DRAWING_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncEndItemSn',
-                "dataType":  'string',
-                "caption":   lang["END_ITEM_SERIAL_NUMBER"]
+                "dataType": 'string',
+                "caption": lang["END_ITEM_SERIAL_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "dataType":  'string',
-                "caption":   lang["OPERATION"]
+                "dataType": 'string',
+                "caption": lang["OPERATION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'assocReceiverAdded',
-                "dataType":  'string',
-                "caption":   lang["PRODUCTION_RECEIVING_OR_COMPLAINT"]
+                "dataType": 'string',
+                "caption": lang["PRODUCTION_RECEIVING_OR_COMPLAINT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncDocumentPriority',
-                "dataType":  'string',
-                "caption":   lang["NC_DOCUMENT_PRIORITY"]
+                "dataType": 'string',
+                "caption": lang["NC_DOCUMENT_PRIORITY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerNcnumber',
-                "dataType":  'string',
-                "caption":   lang["CUSTOMER_NC_NUMBER"]
+                "dataType": 'string',
+                "caption": lang["CUSTOMER_NC_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncReferenceDoc',
-                "dataType":  'string',
-                "caption":   lang["REFERENCE_DOCUMENT"]
+                "dataType": 'string',
+                "caption": lang["REFERENCE_DOCUMENT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'fracasIdentifier',
-                "dataType":  'string',
-                "caption":   lang["FRACAS_IDENTIFIER"]
+                "dataType": 'string',
+                "caption": lang["FRACAS_IDENTIFIER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'productGroup',
-                "dataType":  'string',
-                "caption":   lang["PRODUCT_GROUP"]
+                "dataType": 'string',
+                "caption": lang["PRODUCT_GROUP"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'productSubgroup',
-                "dataType":  'string',
-                "caption":   lang["PRODUCT_SUBGROUP"]
+                "dataType": 'string',
+                "caption": lang["PRODUCT_SUBGROUP"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'newNcLetter',
-                "dataType":  'string',
-                "caption":   lang["NEW"] + " - " + lang["NC_LETTER"]
+                "dataType": 'string',
+                "caption": lang["NEW"] + " - " + lang["NC_LETTER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'newLineQty',
-                "caption":   lang["NEW"] + " - " + lang["LINE_QUANTITY"]
+                "caption": lang["NEW"] + " - " + lang["LINE_QUANTITY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'newDefectQty',
-                "dataType":  'string',
-                "caption":   lang["NEW"] + " - " + lang["DEFECT_QUANTITY"]
+                "dataType": 'string',
+                "caption": lang["NEW"] + " - " + lang["DEFECT_QUANTITY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'newCauseCode',
-                "dataType":  'string',
-                "caption":   lang["NEW"] + " - " + lang["CAUSE_CODE"]
+                "dataType": 'string',
+                "caption": lang["NEW"] + " - " + lang["CAUSE_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'newDisposition',
-                "dataType":  'string',
-                "caption":   lang["NEW"] + " - " + lang["DISPOSITION_CODE"]
+                "dataType": 'string',
+                "caption": lang["NEW"] + " - " + lang["DISPOSITION_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'newDefectCode',
-                "dataType":  'string',
-                "caption":   lang["NEW"] + " - " + lang["DEFECT_CODE"]
+                "dataType": 'string',
+                "caption": lang["NEW"] + " - " + lang["DEFECT_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'newDefectDesc',
-                "dataType":  'string',
-                "caption":   lang["NEW"] + " - " + lang["DEFECT_DESCRIPTION"]
+                "dataType": 'string',
+                "caption": lang["NEW"] + " - " + lang["DEFECT_DESCRIPTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'newProcessCode',
-                "dataType":  'string',
-                "caption":   lang["NEW"] + " - " + lang["PROCESS_CODE"]
+                "dataType": 'string',
+                "caption": lang["NEW"] + " - " + lang["PROCESS_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'newProcessDesc',
-                "dataType":  'string',
-                "caption":   lang["NEW"] + " - " + lang["PROCESS_DESCRIPTION"]
+                "dataType": 'string',
+                "caption": lang["NEW"] + " - " + lang["PROCESS_DESCRIPTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'newDispPn',
-                "dataType":  'string',
-                "caption":   lang["NEW"] + " - " + lang["SUBASSY_COMPONENT_PART"]
+                "dataType": 'string',
+                "caption": lang["NEW"] + " - " + lang["SUBASSY_COMPONENT_PART"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'newDispPnSn',
-                "dataType":  'string',
-                "caption":   lang["NEW"] + " - " + lang["SUBASSY_SERIAL_NUMBER"]
+                "dataType": 'string',
+                "caption": lang["NEW"] + " - " + lang["SUBASSY_SERIAL_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'newChildDocNcsn',
-                "dataType":  'string',
-                "caption":   lang["NEW"] + " - " + lang["NC_CHILD_NUMBER"]
+                "dataType": 'string',
+                "caption": lang["NEW"] + " - " + lang["NC_CHILD_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'newDefectLocation',
-                "dataType":  'string',
-                "caption":   lang["NEW"] + " - " + lang["DEFECT_LOCATION"]
+                "dataType": 'string',
+                "caption": lang["NEW"] + " - " + lang["DEFECT_LOCATION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'newComplaintCode',
-                "dataType":  'string',
-                "caption":   lang["NEW"] + " - " + lang["COMPLAINT_CODE"]
+                "dataType": 'string',
+                "caption": lang["NEW"] + " - " + lang["COMPLAINT_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'newCaNumber',
-                "dataType":  'string',
-                "caption":   lang["NEW"] + " - " + lang["CA_NUMBER"]
+                "dataType": 'string',
+                "caption": lang["NEW"] + " - " + lang["CA_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'wdNcLetter',
-                "dataType":  'string',
-                "caption":   lang["WD"] + " - " + lang["NC_LETTER"]
+                "dataType": 'string',
+                "caption": lang["WD"] + " - " + lang["NC_LETTER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'wdLineNumber',
-                "dataType":  'string',
-                "caption":   lang["WD"] + " - " + lang["LINE_NUMBER"]
+                "dataType": 'string',
+                "caption": lang["WD"] + " - " + lang["LINE_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'wdLineQty',
-                "caption":   lang["WD"] + " - " + lang["QUANTITY"]
+                "caption": lang["WD"] + " - " + lang["QUANTITY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'wdDisposition',
-                "dataType":  'string',
-                "caption":   lang["WD"] + " - " + lang["DISPOSITION_CODE"]
+                "dataType": 'string',
+                "caption": lang["WD"] + " - " + lang["DISPOSITION_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'wdDispDesc',
-                "dataType":  'string',
-                "caption":   lang["WD"] + " - " + lang["DISPOSITION_DESCRIPTION"]
+                "dataType": 'string',
+                "caption": lang["WD"] + " - " + lang["DISPOSITION_DESCRIPTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'wdCauseCode',
-                "dataType":  'string',
-                "caption":   lang["WD"] + " - " + lang["CAUSE_CODE"]
+                "dataType": 'string',
+                "caption": lang["WD"] + " - " + lang["CAUSE_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'wdCostOfQuality',
-                "dataType":  'string',
-                "caption":   lang["WD"] + " - " + lang["COST_OF_QUALITY"]
+                "dataType": 'string',
+                "caption": lang["WD"] + " - " + lang["COST_OF_QUALITY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'wdRouteCode',
-                "dataType":  'string',
-                "caption":   lang["WD"] + " - " + lang["ROUTE_CODE"]
+                "dataType": 'string',
+                "caption": lang["WD"] + " - " + lang["ROUTE_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'wdDispPn',
-                "dataType":  'string',
-                "caption":   lang["WD"] + " - " + lang["SUBASSY_COMPONENT_PART"]
+                "dataType": 'string',
+                "caption": lang["WD"] + " - " + lang["SUBASSY_COMPONENT_PART"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'wdDispPnSn',
-                "dataType":  'string',
-                "caption":   lang["WD"] + " - " + lang["SUBASSY_SERIAL_NUMBER"]
+                "dataType": 'string',
+                "caption": lang["WD"] + " - " + lang["SUBASSY_SERIAL_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'wdReferenceDesignator',
-                "dataType":  'string',
-                "caption":   lang["WD"] + " - " + lang["REFERENCE_DESIGNATOR"]
+                "dataType": 'string',
+                "caption": lang["WD"] + " - " + lang["REFERENCE_DESIGNATOR"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'sn',
-                "dataType":  'string',
-                "caption":   lang["SERIAL_NUMBER"]
+                "dataType": 'string',
+                "caption": lang["SERIAL_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "dataType":  'string',
-                "caption":   lang["LOT_CODE"]
+                "dataType": 'string',
+                "caption": lang["LOT_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',
-                "dataType":  'string',
-                "caption":   lang["DATE_CODE"]
+                "dataType": 'string',
+                "caption": lang["DATE_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'heatCode',
-                "dataType":  'string',
-                "caption":   lang["HEAT_CODE"]
+                "dataType": 'string',
+                "caption": lang["HEAT_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'traceCode',
-                "dataType":  'string',
-                "caption":   lang["TRACE_CODE"]
+                "dataType": 'string',
+                "caption": lang["TRACE_CODE"]
             }
     ];
         return columns;
@@ -5275,12 +5246,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     updateDefectCodeIfInactive(): Promise<void> {
         if (this.lineItemDefectCodeNotInDropdown()) {
             let params: DefectCodeFindFormRequestDTO = {
-                "defectCode":   this.ncLineItem.defectCode,
+                "defectCode": this.ncLineItem.defectCode,
                 "businessUnit": this.ncLineItem.businessUnit,
-                "rStatus":      "I"
+                "rStatus": "I"
             };
-            return firstValueFrom(this.ncDiscrepancyService.getInactiveDefectCode(params))
-                .then(data => {
+            return firstValueFrom(this.ncDiscrepancyService.getInactiveDefectCode(params)).then(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.defectRecord) {
@@ -5308,7 +5278,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     changeDisposition(): void {
         this.ncLineItem.detailTaskPlanReq = this.detailTaskPlanReqValue(this.ncLineItem.disposition);
         if (this.ncLineItem.detailTaskPlanReq === 'T'
-        && this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition, this.ncTypeTaskPlanTemplates)
+        && this.isNCDescriptionTaskPlanTextRequired(this.ncLineItem.detailTaskPlanReq, this.ncLineItem.disposition, this.ncTypeTaskPlanTemplates);
         && !(this.ncType.activatePre === 'T' && this.ncType.activateTaskPlanningDis === 'T'))  {
             this.ncLineItem.ncDesc = this.getNcDescText();
             this.ncLineItem.isTextRevised = 'T';
@@ -5331,8 +5301,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             let oldDispTaskPlansPromise = this.getTaskPlanTemplates(this.ncLineItemOrig.disposition);
             let currDispTaskPlansPromise = this.getTaskPlanTemplates(this.ncLineItem.disposition);
             return new Promise((resolve) => {
-                Promise.all([ oldDispTaskPlansPromise, currDispTaskPlansPromise ])
-                    .then(([ oldDispTaskPlans, currDispTaskPlans ]) => {
+                Promise.all([ oldDispTaskPlansPromise, currDispTaskPlansPromise ]).then(([ oldDispTaskPlans, currDispTaskPlans ]) => {
                         if (this.shouldCompareTaskPlanTemplates(oldDispTaskPlans, currDispTaskPlans)) {
                             let taskPlanMatchFound = true;
                             oldDispTaskPlans.forEach(oldtaskPlanTemplates => {
@@ -5369,12 +5338,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.taskPlanTemplateUpperGridConfig = this.getTaskPlanTemplateUpperGridConfig();
         this.taskPlanTemplateLowerGridConfig = this.getTaskPlanTemplateLowerGridConfig();
         let request = {
-            "ncType":       this.ncRecord.ncType,
-            "disposition":  this.ncLineItem.disposition,
+            "ncType": this.ncRecord.ncType,
+            "disposition": this.ncLineItem.disposition,
             "businessUnit": this.userData.businessUnit
         };
-        return firstValueFrom(this.ncDiscrepancyService.getTaskPlanTemplate(request))
-            .then(data => {
+        return firstValueFrom(this.ncDiscrepancyService.getTaskPlanTemplate(request)).then(data => {
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 } else {
@@ -5390,7 +5358,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     getTaskPlanTemplateUpperGridConfig(): TipGridConfig<NcTaskPlanTemplateResponseDTO> {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateUpperGridContainer)
+        let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateUpperGridContainer);
         gridConfig.columns = this.ncDiscrepancyService.getTaskPlanGridTemplateUpperColumns(this.vari[0]);
         gridConfig.height = 250;
         gridConfig.onRowClick = (e) => {
@@ -5403,7 +5371,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     getTaskPlanTemplateLowerGridConfig(): TipGridConfig<NcTaskPlanTemplateLower> {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateLowerGridContainer)
+        let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateLowerGridContainer);
         gridConfig.columns = this.ncDiscrepancyService.getTaskPlanGridTemplateLowerColumns(this.vari[0]);
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -5446,15 +5414,14 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     loadNcTaskTemplateCodeMemoText(rows: NcTaskPlanTemplateLower[]): void {
         rows.forEach((rowData) => {
             let ncTaskTemplateCodeTextReqDto: MemoRequestDTO = {
-                "moduleType":   "NC",
-                "rStatus":      "A",
-                "mtsn":         rowData.taskPlanMtsn,
+                "moduleType": "NC",
+                "rStatus": "A",
+                "mtsn": rowData.taskPlanMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             if (ncTaskTemplateCodeTextReqDto.mtsn != null && ncTaskTemplateCodeTextReqDto.mtsn != 0) {
-                this.ncDiscrepancyService.getMemoText(ncTaskTemplateCodeTextReqDto)
-                    .subscribe(data => {
-                        rowData.ncTaskCodeText = data.text;
+                this.ncDiscrepancyService.getMemoText(ncTaskTemplateCodeTextReqDto).subscribe(data => {
+                        rowData.ncTaskCodeText = data.text,
                         this.ncTaskTemplateCodeText = data.text;
                     });
             } else {
@@ -5488,9 +5455,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
                 copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.userData.businessUnit;
                 copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = 0;
-                let promise = this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO)
-                    .subscribe(result => {
-                        rowData.attachGrpTaskPlan = result;
+                let promise = this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO).subscribe(result => {
+                        rowData.attachGrpTaskPlan = result
                     });
                 promiseList.push(promise);
             }
@@ -5498,15 +5464,14 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         selectedRows.forEach((rowData) => {
             if (rowData.taskPlanMtsn) {
                 let ncTaskCodeTextReqDto: MemoRequestDTO = {
-                    "moduleType":   "NC",
-                    "rStatus":      "A",
-                    "mtsn":         rowData.taskPlanMtsn,
+                    "moduleType": "NC",
+                    "rStatus": "A",
+                    "mtsn": rowData.taskPlanMtsn,
                     "businessUnit": rowData.businessUnit
                 };
                 if (ncTaskCodeTextReqDto.mtsn != null && ncTaskCodeTextReqDto.mtsn != 0) {
-                    let promise = this.ncDiscrepancyService.getMemoText(ncTaskCodeTextReqDto)
-                        .subscribe(data => {
-                            rowData.ncTaskCodeText = data.text;
+                    let promise = this.ncDiscrepancyService.getMemoText(ncTaskCodeTextReqDto).subscribe(data => {
+                            rowData.ncTaskCodeText = data.text
                         });
                     promiseList.push(promise);
                 } else {
@@ -5527,48 +5492,48 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
         for (let i = 0; i < selectedRows.length; i++) {
             let taskObject: NcTaskPlanExtended = {
-                "index":                   0,
-                "assignTo":                selectedRows[i].assignTo ? selectedRows[i].assignTo : null,
-                "attachGrpTaskPlan":       selectedRows[i].attachGrpTaskPlan,
-                "attachGrpResult":         0,
-                "businessUnit":            this.userData.businessUnit,
-                "completedBy":             null,
-                "dateActionDue":           null,
-                "dateCompleted":           null,
-                "dateExtended":            null,
-                "dateInspected":           null,
-                "dateModified":            null,
-                "escsn":                   null,
-                "extendedBy":              null,
-                "inspectedBy":             null,
-                "inspectComplete":         "F",
-                "inspectCompleteBool":     false,
-                "isResultTextRevised":     "F",
-                "isTaskPlanTextRevised":   selectedRows[i].ncTaskCodeText ? "T" : "F",
-                "lastEscLoginid":          null,
-                "lineNumber":              this.ncLineItem.lineNumber ? this.ncLineItem.lineNumber : 1,
-                "ncsn":                    this.ncRecord.ncsn,
-                "ncLetter":                this.ncLineItem.ncLetter ? this.ncLineItem.ncLetter : 'A',
-                "ncLetterOrd":             0,
-                "nextEscDate":             null,
-                "parentTpsn":              0,
-                "predecessorId":           0,
-                "resultMtsn":              0,
-                "revision":                1,
-                "skillLevel":              selectedRows[i].skillLevel,
-                "taskCode":                selectedRows[i].taskCode,
-                "taskComplete":            "F",
-                "taskCompleteBool":        false,
-                "taskDesc":                selectedRows[i].taskDesc,
-                "taskId":                  1,
-                "taskPlanMtsn":            0,
-                "taskSequence":            ++lastSequence,
-                "tpsn":                    0,
-                "whoModified":             this.userData.loginId,
-                "resultsText":             '',
-                "taskPlanText":            selectedRows[i].ncTaskCodeText,
-                "taskPlanType":            selectedRows[i].taskPlanType,
-                "isEditable":              true,
+                "index": 0,
+                "assignTo": selectedRows[i].assignTo ? selectedRows[i].assignTo : null,
+                "attachGrpTaskPlan": selectedRows[i].attachGrpTaskPlan,
+                "attachGrpResult": 0,
+                "businessUnit": this.userData.businessUnit,
+                "completedBy": null,
+                "dateActionDue": null,
+                "dateCompleted": null,
+                "dateExtended": null,
+                "dateInspected": null,
+                "dateModified": null,
+                "escsn": null,
+                "extendedBy": null,
+                "inspectedBy": null,
+                "inspectComplete": "F",
+                "inspectCompleteBool": false,
+                "isResultTextRevised": "F",
+                "isTaskPlanTextRevised": selectedRows[i].ncTaskCodeText ? "T" : "F",
+                "lastEscLoginid": null,
+                "lineNumber": this.ncLineItem.lineNumber ? this.ncLineItem.lineNumber : 1,
+                "ncsn": this.ncRecord.ncsn,
+                "ncLetter": this.ncLineItem.ncLetter ? this.ncLineItem.ncLetter : 'A',
+                "ncLetterOrd": 0,
+                "nextEscDate": null,
+                "parentTpsn": 0,
+                "predecessorId": 0,
+                "resultMtsn": 0,
+                "revision": 1,
+                "skillLevel": selectedRows[i].skillLevel,
+                "taskCode": selectedRows[i].taskCode,
+                "taskComplete": "F",
+                "taskCompleteBool": false,
+                "taskDesc": selectedRows[i].taskDesc,
+                "taskId": 1,
+                "taskPlanMtsn": 0,
+                "taskSequence": ++lastSequence,
+                "tpsn": 0,
+                "whoModified": this.userData.loginId,
+                "resultsText": '',
+                "taskPlanText": selectedRows[i].ncTaskCodeText,
+                "taskPlanType": selectedRows[i].taskPlanType,
+                "isEditable": true,
                 "preventPriorTaskEditSeq": selectedRows[i].preventPriorTaskEditSeq,
                 "isInspectionCompleteViewOnly": false,
                 "isTaskCompleteViewOnly": false
@@ -5583,16 +5548,15 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         let lineNumbers = [ 1 ];
         let request: NcTaskPlanUpdateDTO = {
             "businessUnit": this.userData.businessUnit,
-            "ncsn":         this.ncRecord.ncsn,
-            "loginId":      this.userData.loginId,
-            "ncTaskPlans":  this.ncTaskPlanGridData,
-            "letters":      ncLettersList,
-            "lineNumbers":  lineNumbers
+            "ncsn": this.ncRecord.ncsn,
+            "loginId": this.userData.loginId,
+            "ncTaskPlans": this.ncTaskPlanGridData,
+            "letters": ncLettersList,
+            "lineNumbers": lineNumbers
         };
 
-        return firstValueFrom(this.ncDiscrepancyService.saveNcTaskPlans(request))
-            .then(data => {
-                let message = data.message;
+        return firstValueFrom(this.ncDiscrepancyService.saveNcTaskPlans(request)).then(data => {
+                let message = data.message,
                 if (message) {
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
@@ -5626,13 +5590,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     isTaskCompleteEditable(taskPlanType: string): boolean {
         if ( (this.ncRecord.ncStatus.toLowerCase() == 'wpd' || this.ncRecord.ncStatus.toLowerCase() == 'wd' || this.ncRecord.ncStatus.toLowerCase() == 'wca' || this.ncRecord.ncStatus.toLowerCase() == 'wcl') ) {//&& request.ncPwadmin.allowMarkTaskComplete == 'T') {
             switch (taskPlanType.toLowerCase()) {
-                case 't':
+                case 't':;
                     return true;
-                case 'i':
+                case 'i':;
                     return false;
-                case 'b':
+                case 'b':;
                     return true;
-                default:
+                default:;
                     // TODO: Fix hlog usage - $log.error('isTaskCompleteEditable - invalid case: ', taskPlanType);
                     return false;
             }
@@ -5644,13 +5608,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     isInspectionCompleteEditable(taskCode: string): boolean {
         if (taskCode != null) {
             switch (taskCode.toLowerCase()) {
-                case 'a':
+                case 'a':;
                     return false;
-                case 'i':
+                case 'i':;
                     return true;
-                case 'b':
+                case 'b':;
                     return true;
-                default:
+                default:;
                     // TODO: Fix hlog usage - $log.error('isInspectionCompleteEditable - invalid case: ', taskCode);
                     return false;
             }
@@ -5679,12 +5643,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     moveToTaskPlan(): void {
         let params = {
-            "currentLetter":    this.ncLineItem.ncLetter,
-            "fromState":        this.tipSharedService.stateInfoService.getCurrentState(),
+            "currentLetter": this.ncLineItem.ncLetter,
+            "fromState": this.tipSharedService.stateInfoService.getCurrentState(),
             "recordIsViewOnly": !(this.domain.userHasEditAccess && this.screenPerm && this.domain.relatedNcTypeAllowsEdit) || this.domain.lockedByOther,
-            "lineNumber":       1,
-            "currentNumber":    this.currentLetterScope.currentNumber,
-            "currentDisp":      this.ncLineItem.disposition
+            "lineNumber": 1,
+            "currentNumber": this.currentLetterScope.currentNumber,
+            "currentDisp": this.ncLineItem.disposition
         };
         super.navigateToPage('nctaskplan', params);
     }
@@ -5720,8 +5684,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     showWarningMessageYesNo(): void {
-        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.clickWarningYes();
                 } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
@@ -5808,32 +5771,32 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             let prevLine = this.ncDataCopy.nclines?.find(row => row.nclinePk == savedLine.nclinePk);
             if (discrepancyAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
                 let tempObjForDmWhereDTO = {
-                    moduleType:     discrepancyAttachment.settings.moduleType,
-                    businessUnit:   discrepancyAttachment.settings.businessUnit,
-                    partAssetNum:   this.domain.ncData.ncPn,
+                    moduleType: discrepancyAttachment.settings.moduleType,
+                    businessUnit: discrepancyAttachment.settings.businessUnit,
+                    partAssetNum: this.domain.ncData.ncPn,
                     critTaskSerial: null,
-                    seqSuppNum:     this.ncRecord.ncsn.toString(),
-                    attachBarName:  "Nonconformance Description",
+                    seqSuppNum: this.ncRecord.ncsn.toString(),
+                    attachBarName: "Nonconformance Description"
                 };
                 discrepancyAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
                     attachmentGrp: savedLine.attachmentGrp ?? 0,
-                    ...tempObjForDmWhereDTO,
+                    ...tempObjForDmWhereDTO
                 });
             }
             if (investigationAttachment && (!prevLine || savedLine.attachmentGrpInvestigation != prevLine.attachmentGrpInvestigation)) {
                 let tempObjForDmWhereDTO = {
-                    moduleType:     investigationAttachment.settings.moduleType,
-                    businessUnit:   investigationAttachment.settings.businessUnit,
-                    partAssetNum:   this.domain.ncData.ncPn,
+                    moduleType: investigationAttachment.settings.moduleType,
+                    businessUnit: investigationAttachment.settings.businessUnit,
+                    partAssetNum: this.domain.ncData.ncPn,
                     critTaskSerial: null,
-                    seqSuppNum:     this.ncRecord.ncsn.toString(),
-                    attachBarName:  "Discrepancy Investigation",
+                    seqSuppNum: this.ncRecord.ncsn.toString(),
+                    attachBarName: "Discrepancy Investigation"
                 };
                 investigationAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachmentGrpInvestigation : 0,
                     attachmentGrp: savedLine.attachmentGrpInvestigation ?? 0,
-                    ...tempObjForDmWhereDTO,
+                    ...tempObjForDmWhereDTO
                 });
             }
         };
@@ -5846,8 +5809,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             this.ncTaskTemplateCodeAttach.settings.dmWhereUsedDTOList.push({
                 prevAttachGrp: 0,
                 attachmentGrp: savedRow.attachGrpTaskPlan,
-                moduleType:    this.ncTaskTemplateCodeAttach.settings.moduleType,
-                businessUnit:  this.ncTaskTemplateCodeAttach.settings.businessUnit,
+                moduleType: this.ncTaskTemplateCodeAttach.settings.moduleType,
+                businessUnit: this.ncTaskTemplateCodeAttach.settings.businessUnit
             });
         }
         TipAttachmentBarComponent.updateDmWhereUsedList([this.ncTaskTemplateCodeAttach]);

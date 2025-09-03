@@ -8,11 +8,11 @@ import { ApqTypeRelProcessReport } from './apqTypeRelProcessReport.component';
 
   name: "app.apqtype.apqtyperelations.apqtyperelprocessreport",
   url: "/apqtyperelprocessreport",
-  component: ApqTypeRelProcessReport,
+  component: ApqTypeRelProcessReport
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ApqTypeRelProcessReport } from './apqTypeRelProcessReport.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/apqtyperelprocessreport'])
+// this.router.navigate(['/apqtyperelprocessreport']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apqTypeRelProcessReport')])
+// this.router.navigate([this.navigationService.getRouteForState('apqTypeRelProcessReport')]);

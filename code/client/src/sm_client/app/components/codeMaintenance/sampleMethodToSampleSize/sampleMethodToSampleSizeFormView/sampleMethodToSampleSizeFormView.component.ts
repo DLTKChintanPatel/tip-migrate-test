@@ -30,14 +30,14 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
     ]
 })
 export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService;
-    sampleMethodToSampleSizeFormViewService: SampleMethodToSampleSizeFormViewService;
-    sampleSizeGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    sampleSizeGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    sampleSizeGridConfig: TipGridConfig<GAqlSampleDTO>;
-    sampleSizeGridHelper: GridHelper;
-    sampleSizeGridDataSource: TipGridDataSource<GAqlSampleDTO>;
-    samplePlanTypes: GAqlSampleDTO[];
+    messageDialogBoxService: MessageDialogBoxService,
+    sampleMethodToSampleSizeFormViewService: SampleMethodToSampleSizeFormViewService,
+    sampleSizeGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    sampleSizeGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    sampleSizeGridConfig: TipGridConfig<GAqlSampleDTO>,
+    sampleSizeGridHelper: GridHelper,
+    sampleSizeGridDataSource: TipGridDataSource<GAqlSampleDTO>,
+    samplePlanTypes: GAqlSampleDTO[],
     domain: SampleMethodToSampleSizeDomain;
 
     @ViewChild(GridComponent) sampleSizeDataGrid: GridComponent;
@@ -85,7 +85,7 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
     async changeRecordTo(record: GSamplePlans) {
         this.gridcanedit = !this.domain.screenReadOnly && (record && record.tipDefault && record.tipDefault != 'T');
         let params: GetSampleMethodToSampleSizeListRequestDTO = {
-            "planCode":     record.planCode,
+            "planCode": record.planCode,
             "businessUnit": record.businessUnit
         };
         await firstValueFrom(this.sampleMethodToSampleSizeFormViewService.getSampleMethodToSampleSizeList(params)).then(response => {
@@ -111,7 +111,7 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
             this.domain.getCurrentSampleSizeIndex.bind(this.domain),
             this.domain.setCurrentSampleMethodToSampleSizeGridResults.bind(this.domain),
             this.domain.setCurrentSampleSizeRecord.bind(this.domain),
-            this.domain.setCurrentSampleSizeIndex.bind(this.domain)
+            this.domain.setCurrentSampleSizeIndex.bind(this.domain);
         );
     }
 
@@ -145,10 +145,10 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
             this.domain.firstLoad = false;
             this.sampleSizeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.sampleSizeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
             this.sampleSizeGridDataSource.storeState(e.component, this.domain.setSampleSizeGridListState.bind(this.domain));
@@ -310,15 +310,14 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
 
     deleteSelectedRecordSize(): void {
         let params: SampleMethodToSampleSizeSaveOrUpdateRequestDTO = {
-            "aqlSample":    this.domain.currentSampleSizeRecord,
-            "planCode":     this.domain.currentSelectedRecord.planCode,
-            "isNew":        false,
+            "aqlSample": this.domain.currentSampleSizeRecord,
+            "planCode": this.domain.currentSelectedRecord.planCode,
+            "isNew": false,
             "businessUnit": this.userData.businessUnit
         };
         params.aqlSample.rStatus = 'I';
 
-        this.sampleMethodToSampleSizeFormViewService.sampleMethodToSampleSizeSaveOrUpdate(params)
-        .subscribe(data => {
+        this.sampleMethodToSampleSizeFormViewService.sampleMethodToSampleSizeSaveOrUpdate(params).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -336,17 +335,17 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
 
     createNewSampleMethodToSampleSize(): void {
         let newRecord: GAqlSampleDTO = {
-            "planCode":       this.domain.currentSelectedRecord.planCode,
-            "aql":            null,
-            "sampleCode":     null,
-            "sampleSize":     null,
-            "rejectQty":      null,
+            "planCode": this.domain.currentSelectedRecord.planCode,
+            "aql": null,
+            "sampleCode": null,
+            "sampleSize": null,
+            "rejectQty": null,
             "samplePlanType": 'A',
-            "revisedBy":      null,
-            "dateRevised":    null,
-            "tipDefault":     'F',
-            "rStatus":        'A',
-            "businessUnit":   this.userData.businessUnit
+            "revisedBy": null,
+            "dateRevised": null,
+            "tipDefault": 'F',
+            "rStatus": 'A',
+            "businessUnit": this.userData.businessUnit
         };
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
@@ -370,14 +369,13 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
 
     saveData(): void {
         let params: SampleMethodToSampleSizeSaveOrUpdateRequestDTO = {
-            "aqlSample":    this.domain.currentSampleSizeRecord,
-            "planCode":     this.domain.currentSelectedRecord.planCode,
-            "isNew":        this.domain.newRecord,
+            "aqlSample": this.domain.currentSampleSizeRecord,
+            "planCode": this.domain.currentSelectedRecord.planCode,
+            "isNew": this.domain.newRecord,
             "businessUnit": this.userData.businessUnit
         };
 
-        this.sampleMethodToSampleSizeFormViewService.sampleMethodToSampleSizeSaveOrUpdate(params)
-        .subscribe(data => {
+        this.sampleMethodToSampleSizeFormViewService.sampleMethodToSampleSizeSaveOrUpdate(params).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK).then(() => {
                     let index = this.domain.currentSampleMethodToSampleSizeGridResults.indexOf(this.domain.currentSampleSizeRecord);

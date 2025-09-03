@@ -8,7 +8,7 @@ import { SaveUpdateGdProgramToLoginRequestDTO } from 'src/sm_client/app/common/d
 import { GdProgramToLoginListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gdProgramToLoginListRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ProgramToPlanApprovalRelationFormViewService {
     angularDataService: AngularDataService;
@@ -38,51 +38,51 @@ export class ProgramToPlanApprovalRelationFormViewService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'programToPlanApprovalRelationFormViewGrid1',
-                "alignment":    'center',
-                "dataField":    'loginid',
-                "caption":      lang['LOGIN_ID'],
+				"id": 'programToPlanApprovalRelationFormViewGrid1',
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption": lang['LOGIN_ID'],
                 "allowEditing": true,
                 "cellTemplate": "loginIdViewTemplate",
                 "editCellTemplate": "loginIdEditTemplate"
             },
             {
-				"id":	'programToPlanApprovalRelationFormViewGrid2',
-                "alignment":    'center',
-                "dataField":    'firstname',
-                "caption":      lang['FIRST_NAME'],
+				"id": 'programToPlanApprovalRelationFormViewGrid2',
+                "alignment": 'center',
+                "dataField": 'firstname',
+                "caption": lang['FIRST_NAME'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'programToPlanApprovalRelationFormViewGrid3',
-                "alignment":    'center',
-                "dataField":    'lastname',
-                "caption":      lang['LAST_NAME'],
+				"id": 'programToPlanApprovalRelationFormViewGrid3',
+                "alignment": 'center',
+                "dataField": 'lastname',
+                "caption": lang['LAST_NAME'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'programToPlanApprovalRelationFormViewGrid4',
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang['REVISED_BY'],
+				"id": 'programToPlanApprovalRelationFormViewGrid4',
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang['REVISED_BY'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'programToPlanApprovalRelationFormViewGrid5',
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "caption":      lang['DATE_REVISED'],
+				"id": 'programToPlanApprovalRelationFormViewGrid5',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang['DATE_REVISED'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'programToPlanApprovalRelationFormViewGrid6',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT'],
+				"id": 'programToPlanApprovalRelationFormViewGrid6',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT'],
                 "allowEditing": false,
                 "cssClass": 'readonly'
             }

@@ -13,7 +13,7 @@ import { ChCodeUsageComponent } from "./chCodeUsage.component";
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { ChCodeUsageComponent } from "./chCodeUsage.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chcodeusage'])
+// this.router.navigate(['/chcodeusage']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chCodeUsage')])
+// this.router.navigate([this.navigationService.getRouteForState('chCodeUsage')]);

@@ -97,7 +97,7 @@ export type ToolbarConfig = CommonToolbarConfig;
 export type RowDraggingConfig = {
     allowReordering?: DxoRowDraggingComponent["allowReordering"],
     onReorder?: DxoRowDraggingComponent["onReorder"],
-    showDragIcons?: DxoRowDraggingComponent["showDragIcons"],
+    showDragIcons?: DxoRowDraggingComponent["showDragIcons"]
 }
 export type MasterDetailConfig = {
     enabled?: boolean,
@@ -180,7 +180,7 @@ export type TipGridDropdownDTO = {
 
 export type TipGridRowCickTrackerType = {
 	"clickTimerId"?: number,
-	"lastRowClickedId"?: any,
+	"lastRowClickedId"?: any
 }
 
 export type TipGridConfigPreparationParams = {
@@ -190,11 +190,11 @@ export type TipGridConfigPreparationParams = {
 	"isListGrid"?: boolean,
 	"performTaskAfterQueryFunc": () => void,
 	"onHeaderSelectionChangedFunc"?: (data: any, navigateToRecord: boolean) => void,
-	"isMultiSelect"?: boolean,
+	"isMultiSelect"?: boolean
 }
 
 export type TipPaginatedGridStateInfo = {
-	"loadOptions"?:  { [key: string]: string };
+	"loadOptions"?:  { [key: string]: string },
 	"currentPageIndex"?: number,
     "pageSize"?: number,
     "pageCount"?: number,

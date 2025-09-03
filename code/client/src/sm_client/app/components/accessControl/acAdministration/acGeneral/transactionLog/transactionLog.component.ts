@@ -17,15 +17,15 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 	selector: 'transaction-log',
     templateUrl: './transactionLog.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent]
     
   })
 export class TransactionLog extends BaseComponentController implements OnInit, OnDestroy{
-    transactionLogService: TransactionLogService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: TransactionLogDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    transactionLogService: TransactionLogService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: TransactionLogDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -55,8 +55,7 @@ export class TransactionLog extends BaseComponentController implements OnInit, O
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].TRANSACTION_LOG);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }

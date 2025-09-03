@@ -8,9 +8,9 @@ import { EmailIntegrationEventViewerComponent } from "./emailIntegrationEventVie
 
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration.emailintegrationeventviewer',
     url: '/emailintegrationeventviewer',
-    component: EmailIntegrationEventViewerComponent,
+    component: EmailIntegrationEventViewerComponent
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)

@@ -12,7 +12,7 @@ import {ConsumableItemFormView} from './consumableItemFormView.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {ConsumableItemFormView} from './consumableItemFormView.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/consumableitemformview'])
+// this.router.navigate(['/consumableitemformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('consumableItemFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('consumableItemFormView')]);

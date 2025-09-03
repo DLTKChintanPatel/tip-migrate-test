@@ -35,16 +35,16 @@ export class LocationFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<LocationFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent : LoginIdFindFormComponent;
 
-    findFormParams: any;
+    findFormParams: any,
     loginIdType: string;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
@@ -55,16 +55,16 @@ export class LocationFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'locationFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -73,18 +73,18 @@ export class LocationFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'locateCode',
-                "caption":   this.lang.LOCATION_CODE
+                "caption": this.lang.LOCATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'locateCodeDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToAm',
-                "caption":            this.lang.APPLIES_TO_AM,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToAm',
+                "caption": this.lang.APPLIES_TO_AM,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true) ? true : false;
                     return cellvalue;
@@ -92,13 +92,13 @@ export class LocationFindFormComponent implements OnInit {
                "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
                     this.defaultSetCellValue(rowData, newValue, currentRowData);
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToCa',
-                "caption":            this.lang.APPLIES_TO_CA,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToCa',
+                "caption": this.lang.APPLIES_TO_CA,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true) ? true : false;
                     return cellvalue;
@@ -106,13 +106,13 @@ export class LocationFindFormComponent implements OnInit {
                "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
                     this.defaultSetCellValue(rowData, newValue, currentRowData);
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToCh',
-                "caption":            this.lang.APPLIES_TO_CH,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToCh',
+                "caption": this.lang.APPLIES_TO_CH,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToCh == 'T' || data.appliesToCh == true) ? true : false;
                     return cellvalue;
@@ -120,12 +120,12 @@ export class LocationFindFormComponent implements OnInit {
                "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
                     this.defaultSetCellValue(rowData, newValue, currentRowData);
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToDm',
-                "caption":            this.lang.APPLIES_TO_DM,
+                "alignment": 'center',
+                "dataField": 'appliesToDm',
+                "caption": this.lang.APPLIES_TO_DM,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToDm == 'T' || data.appliesToDm == true) ? true : false;
                     return cellvalue;
@@ -133,12 +133,12 @@ export class LocationFindFormComponent implements OnInit {
                "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
                     this.defaultSetCellValue(rowData, newValue, currentRowData);
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToGt',
-                "caption":            this.lang.APPLIES_TO_GT,
+                "alignment": 'center',
+                "dataField": 'appliesToGt',
+                "caption": this.lang.APPLIES_TO_GT,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToGt == 'T' || data.appliesToGt == true) ? true : false;
                     return cellvalue;
@@ -146,12 +146,12 @@ export class LocationFindFormComponent implements OnInit {
                "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
                     this.defaultSetCellValue(rowData, newValue, currentRowData);
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToIp',
-                "caption":            this.lang.APPLIES_TO_IP,
+                "alignment": 'center',
+                "dataField": 'appliesToIp',
+                "caption": this.lang.APPLIES_TO_IP,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true) ? true : false;
                     return cellvalue;
@@ -159,12 +159,12 @@ export class LocationFindFormComponent implements OnInit {
                "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
                     this.defaultSetCellValue(rowData, newValue, currentRowData);
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToNc',
-                "caption":            this.lang.APPLIES_TO_NC,
+                "alignment": 'center',
+                "dataField": 'appliesToNc',
+                "caption": this.lang.APPLIES_TO_NC,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true) ? true : false;
                     return cellvalue;
@@ -172,12 +172,12 @@ export class LocationFindFormComponent implements OnInit {
                "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
                     this.defaultSetCellValue(rowData, newValue, currentRowData);
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToRi',
-                "caption":            this.lang.APPLIES_TO_RI,
+                "alignment": 'center',
+                "dataField": 'appliesToRi',
+                "caption": this.lang.APPLIES_TO_RI,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToRi == 'T' || data.appliesToRi == true) ? true : false;
                     return cellvalue;
@@ -185,12 +185,12 @@ export class LocationFindFormComponent implements OnInit {
                "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
                     this.defaultSetCellValue(rowData, newValue, currentRowData);
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToSn',
-                "caption":            this.lang.APPLIES_TO_SN,
+                "alignment": 'center',
+                "dataField": 'appliesToSn',
+                "caption": this.lang.APPLIES_TO_SN,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToSn == 'T' || data.appliesToSn == true) ? true : false;
                     return cellvalue;
@@ -198,12 +198,12 @@ export class LocationFindFormComponent implements OnInit {
                "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
                     this.defaultSetCellValue(rowData, newValue, currentRowData);
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToTm',
-                "caption":            this.lang.APPLIES_TO_TM,
+                "alignment": 'center',
+                "dataField": 'appliesToTm',
+                "caption": this.lang.APPLIES_TO_TM,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToTm == 'T' || data.appliesToTm == true) ? true : false;
                     return cellvalue;
@@ -211,27 +211,27 @@ export class LocationFindFormComponent implements OnInit {
                "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
                     this.defaultSetCellValue(rowData, newValue, currentRowData);
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'primaryLocationContact',
-                "caption":   this.lang.PRIMARY_CONTACT
+                "caption": this.lang.PRIMARY_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'secondaryLocationContact',
-                "caption":   this.lang.SECONDARY_CONTACT
+                "caption": this.lang.SECONDARY_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'alternateLocationContact',
-                "caption":   this.lang.ALTERNATE_CONTACT
+                "caption": this.lang.ALTERNATE_CONTACT
             },
             {
-                "alignment":          'center',
-                "dataField":          'useLocToBinLocRel',
-                "caption":            this.lang.USE_LOCATION_TO_BIN_LOCATION_RELATION,
+                "alignment": 'center',
+                "dataField": 'useLocToBinLocRel',
+                "caption": this.lang.USE_LOCATION_TO_BIN_LOCATION_RELATION,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.useLocToBinLocRel == 'T' || data.useLocToBinLocRel == true) ? true : false;
                     return cellvalue;
@@ -239,12 +239,12 @@ export class LocationFindFormComponent implements OnInit {
                "setCellValue": function (rowData, value, currentRowData) {
                     var newValue = (value == true ? 'T' : 'F') ;
                     this.defaultSetCellValue(rowData, newValue, currentRowData);
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -255,15 +255,15 @@ export class LocationFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
 
         let params : FindFormLocationCodeRequestDTO = {
-            "locationCode":          this.findFormData.locationCode,
-            "description":           this.findFormData.description,
-            "moduleType":            this.moduleType,
-            "businessUnit":          this.userData.businessUnit,
-            "primaryContact":        this.findFormData.primaryContact,
-            "alternateContact":      this.findFormData.alternateContact,
-            "secondaryContact":      this.findFormData.secondaryContact,
-            "useContractToLocation": (this.findFormParams?.useContractToLocation == "T") ? "T" : "F",
-            "contract":              (this.findFormParams?.contract) ? this.findFormParams.contract : "",
+            "locationCode": this.findFormData.locationCode,
+            "description": this.findFormData.description,
+            "moduleType": this.moduleType,
+            "businessUnit": this.userData.businessUnit,
+            "primaryContact": this.findFormData.primaryContact,
+            "alternateContact": this.findFormData.alternateContact,
+            "secondaryContact": this.findFormData.secondaryContact,
+            "useContractToLocation": (this.findFormParams?.useContractToLocation == "T") ? "T" !: "F";
+            "contract": (this.findFormParams?.contract) ? this.findFormParams.contract : ""
         };
 
         this.angularDataService.getLocationList(params).subscribe(data => {
@@ -278,7 +278,7 @@ export class LocationFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

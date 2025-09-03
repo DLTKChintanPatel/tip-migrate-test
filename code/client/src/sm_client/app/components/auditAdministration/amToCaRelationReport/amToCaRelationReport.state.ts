@@ -8,9 +8,9 @@ import { AmToCaRelationReport } from "./amToCaRelationReport.component";
 
     name: 'app.auditadministration.amtocarelationreport',
     url: '/amtocarelationreport',
-    component: AmToCaRelationReport,
+    component: AmToCaRelationReport
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)

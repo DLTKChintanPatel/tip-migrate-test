@@ -21,14 +21,14 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class DmCategoryQuery extends BaseComponentController implements OnInit, OnDestroy {
-    dmCategoryQueryService: DmCategoryQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: DmCategoryDomain;
+    dmCategoryQueryService: DmCategoryQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: DmCategoryDomain,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(dmCategoryQueryService: DmCategoryQueryService, angularDataService: AngularDataService, 
-        dmCategoryDomain: DmCategoryDomain, messageDialogBoxService: MessageDialogBoxService, 
+        dmCategoryDomain: DmCategoryDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService ) {
         super("dmCategoryQuery", angularDataService, navigationService, dmCategoryDomain, tipSharedService);
         this.dmCategoryQueryService = dmCategoryQueryService;
@@ -45,14 +45,13 @@ export class DmCategoryQuery extends BaseComponentController implements OnInit, 
     }
     getQueryData() {
         let params: DMCategoryRequestDTO = {
-            "dmCategory":     this.domain.userData.dmCategory,
+            "dmCategory": this.domain.userData.dmCategory,
             "dmCategoryDesc": this.domain.userData.dmCategoryDesc,
-            "rstatus":        this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":   this.userData.businessUnit,
-            "queryLbu":       this.domain.userData.usingChildren
+            "rstatus":        this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.dmCategoryQueryService.getDmCategoryList(params)
-            .subscribe(data => {
+        this.dmCategoryQueryService.getDmCategoryList(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

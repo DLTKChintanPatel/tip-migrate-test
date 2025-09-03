@@ -6,7 +6,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { BinLocationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/binLocationListRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class BinLocationQueryService {
 

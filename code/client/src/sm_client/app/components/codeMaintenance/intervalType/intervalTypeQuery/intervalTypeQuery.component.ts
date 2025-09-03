@@ -24,11 +24,11 @@ import $log from 'hlog'
     imports: [GenericCodeMaintenanceComponent, FormsModule, DxCheckBoxModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class IntervalTypeQuery extends BaseComponentController {
-    intervalTypeQueryService: IntervalTypeQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: IntervalTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    intervalTypeQueryService: IntervalTypeQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: IntervalTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(intervalTypeQueryService: IntervalTypeQueryService, angularDataService: AngularDataService, 
@@ -47,8 +47,7 @@ export class IntervalTypeQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.intervalTypeQueryService.listIntervalType(params)
-            .subscribe(data => {
+        this.intervalTypeQueryService.listIntervalType(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

@@ -13,7 +13,7 @@ import { SnParams } from './snParams.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { SnParams } from './snParams.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/snparams'])
+// this.router.navigate(['/snparams']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('snParams')])
+// this.router.navigate([this.navigationService.getRouteForState('snParams')]);

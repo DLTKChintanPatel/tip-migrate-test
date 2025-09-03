@@ -23,6 +23,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     ],
     exports: [
         ProcessFindFormComponent
-    ],
+    ]
 })
 export class ProcessFindFormModule { }

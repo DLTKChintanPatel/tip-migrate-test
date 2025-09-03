@@ -5,7 +5,7 @@ import { RepairOrderListRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RepairOrderQueryService {
   angularDataService: AngularDataService;
@@ -15,7 +15,7 @@ export class RepairOrderQueryService {
   }
 
   getRepairOrderList(params: RepairOrderListRequestDTO) {
-    return this.angularDataService.getRepairOrderList(params)
+    return this.angularDataService.getRepairOrderList(params);
       .pipe(map(response => response.body));
   }
 }

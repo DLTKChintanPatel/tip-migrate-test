@@ -40,7 +40,7 @@ import { ExportLicenseCountryCodeRelModule } from './exportLicenseCountryCodeRel
         TipInfoDrilldownModule,
         PartNumberFindFormModule,
         ExportLicense
-    ],
+    ]
 })
 class ExportLicenseModule { }
 

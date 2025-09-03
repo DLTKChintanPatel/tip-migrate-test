@@ -21,7 +21,7 @@ import { WOBomComponent } from "./woBom.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         WOBomComponent
-    ],
+    ]
 })
 class WOBomModule {};
 

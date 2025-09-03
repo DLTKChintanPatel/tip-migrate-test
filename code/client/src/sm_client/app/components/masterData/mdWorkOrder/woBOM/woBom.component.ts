@@ -23,12 +23,12 @@ import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
     ],})
 export class WOBomComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
 
-    woBOMGridContainer: string;
-    woBOMGridGenericName: string;
-    woBOMGridCanEdit: boolean;
-    gridCanEdit: boolean;
-    woBOMGridConfig: TipGridConfig<SnBomLower>;
-    woBOMGridData: SnBomLower[];
+    woBOMGridContainer: string,
+    woBOMGridGenericName: string,
+    woBOMGridCanEdit: boolean,
+    gridCanEdit: boolean,
+    woBOMGridConfig: TipGridConfig<SnBomLower>,
+    woBOMGridData: SnBomLower[],
     woBOMGridHelper: GridHelper;
 
     @ViewChild(GridComponent) woBOMGridComponent: GridComponent;
@@ -122,13 +122,12 @@ export class WOBomComponent extends MdWorkOrderCommonController implements OnIni
     getWoBOM(): void {
         if (this.domain.selectedListRow) {
             let request: WoBOMRequestDTO = {
-                "workOrder":    this.domain.selectedListRow.workOrder,
+                "workOrder": this.domain.selectedListRow.workOrder,
                 "businessUnit": this.userData.businessUnit,
-                "partNumber":   this.domain.selectedListRow.partNumber
+                "partNumber": this.domain.selectedListRow.partNumber
             };
 
-            this.woBOMService.getWoBOM(request)
-                .subscribe(data => {
+            this.woBOMService.getWoBOM(request).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
                         this.router.navigate(['error'], { queryParams: { "data": data.message } });

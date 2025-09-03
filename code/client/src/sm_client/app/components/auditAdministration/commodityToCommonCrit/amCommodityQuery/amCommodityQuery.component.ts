@@ -19,16 +19,16 @@ import { AmCommodityQueryService } from "./amCommodityQuery.service";
     ]
 })
 export class AmCommodityQuery extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy {
-    amCommodityQueryService: AmCommodityQueryService;
-    commodityCode: string;
-    commodityCodeMRUValues: string[];
-    description: string;
+    amCommodityQueryService: AmCommodityQueryService,
+    commodityCode: string,
+    commodityCodeMRUValues: string[],
+    description: string,
     domain: AmCommodityToCommonRealtionDomain;
 
     constructor(
         amCommodityQueryService: AmCommodityQueryService,
         domain: AmCommodityToCommonRealtionDomain,
-        tipSharedService: TipSharedService
+        tipSharedService: TipSharedService,
     ) {
         super('amCommodityQuery', domain, tipSharedService);
 
@@ -50,12 +50,12 @@ export class AmCommodityQuery extends AmCommodityToCommoncritCommonController im
             this.angularDataService.addMRUEntry('commodityCodeMRU', this.commodityCode);
         }
         let params = {
-            "description":            this.description,
-            "commodityCode":          this.commodityCode ? this.commodityCode.toUpperCase() : this.commodityCode,
-            "businessUnit":           this.userData.businessUnit,
-            "parentBusinessUnit":     this.userData.masterBusinessUnit,
+            "description": this.description,
+            "commodityCode": this.commodityCode ? this.commodityCode.toUpperCase() : this.commodityCode,
+            "businessUnit": this.userData.businessUnit,
+            "parentBusinessUnit": this.userData.masterBusinessUnit,
             "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-            "usingChildren":          this.domain.usingChildren
+            "usingChildren": this.domain.usingChildren
         };
         this.amCommodityQueryService.getCommodityListForCommToCommonRel(params).subscribe(data =>{
             if (data.message) {

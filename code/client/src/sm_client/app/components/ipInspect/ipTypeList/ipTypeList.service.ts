@@ -4,7 +4,7 @@ import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDa
 import {map} from "rxjs/operators";
 import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class IpTypeListService {
     constructor ( public angularDataService: AngularDataService) {}
@@ -16,22 +16,22 @@ export class IpTypeListService {
     getIpTypeListGridColumns(lang: Map<string, string>){
         let columns : Array<TipGridColumn>  = [
             {
-				"id":	'ipTypeListGrid1',
+				"id": 'ipTypeListGrid1',
                 "alignment": 'center',
                 "dataField": 'typeCode',
-                "caption":   lang["IP_TYPE"]
+                "caption": lang["IP_TYPE"]
             },
             {
-				"id":	'ipTypeListGrid2',
+				"id": 'ipTypeListGrid2',
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang["TYPE_DESC"]
+                "caption": lang["TYPE_DESC"]
             },
             {
-				"id":	'ipTypeListGrid3',
+				"id": 'ipTypeListGrid3',
                 "alignment": 'center',
                 "dataField": 'typeRev',
-                "caption":   lang["TYPE_REVISION"]
+                "caption": lang["TYPE_REVISION"]
             }
         ];
         return columns;

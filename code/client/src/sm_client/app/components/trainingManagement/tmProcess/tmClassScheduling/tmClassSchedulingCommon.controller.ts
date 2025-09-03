@@ -15,9 +15,9 @@ import { TmSchedulingDTO } from 'src/sm_client/app/common/dataservice/dto/tmSche
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 export class TmClassSchedulingCommonController extends BaseComponentController {
-    angularDataService: AngularDataService;
-    userAcceptedAllWarnings: boolean;
-    prevClassPurposeAttachGrp: number;
+    angularDataService: AngularDataService,
+    userAcceptedAllWarnings: boolean,
+    prevClassPurposeAttachGrp: number,
     prevInstructorAttachGrp: number;
 
     constructor(public, name: string, public domain: TmClassSchedulingDomain, public tmClassSchedulingService: TmClassSchedulingService, public tipSharedService: TipSharedService, private router: Router) {
@@ -66,8 +66,8 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
         this.domain.deptNumList = [];
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit) {
             let params: PersonnelToDeptNumRequestDTO = {
-                "personnelId":  this.domain.currentSelectedRecord.instructorId,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                "personnelId": this.domain.currentSelectedRecord.instructorId,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.tmClassSchedulingService.getPersonnelIdDeptNum(params).subscribe(data => {
                 if (data.message) {
@@ -111,13 +111,13 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
                 this.convertDateBackToDbCompatible(record);
                 record.trainingClassDesc = !isNullOrEmpty(this.domain.currentSelectedRecord?.trainingClassDesc) ? this.domain.currentSelectedRecord?.trainingClassDesc : lodash.cloneDeep(record.courseDesc);
                 let params: SaveClassSchedulingRequestDTO = {
-                    "isNew":                 this.domain.newRecord,
-                    "tmClassScheduleDTO":    record as TmClassScheduleDTO,
-                    "businessUnit":          this.userData.businessUnit,
-                    "isClassUpdated":        true,
+                    "isNew": this.domain.newRecord,
+                    "tmClassScheduleDTO": record as TmClassScheduleDTO,
+                    "businessUnit": this.userData.businessUnit,
+                    "isClassUpdated": true,
                     "isClassPurposeRevised": record.isClassPurposeRevised,
                     "isInstCommentsRevised": record.isInstCommentsRevised,
-                    "userAcceptedWarnings":  this.userAcceptedAllWarnings
+                    "userAcceptedWarnings": this.userAcceptedAllWarnings
                 };
 
                 this.tmClassSchedulingService.saveUpdateClassScheduling(params).subscribe(data => {
@@ -257,8 +257,7 @@ export class TmClassSchedulingCommonController extends BaseComponentController {
             let fieldName: string = savedDataWarningMsgs.pop();
             let  errorMsg: string = this.getVariMessage('YES_NO_VARIABLE');
             errorMsg = errorMsg.replace("%1%", this.getElementByBindValueForValidationOnly(fieldName));
-            this.showMessageBox(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+            this.showMessageBox(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         this.showNextWarningMessage(savedDataWarningMsgs, record);
                     }

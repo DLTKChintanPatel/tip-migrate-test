@@ -27,12 +27,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     ]
 })
 export class ItemMasterSnControl extends ItemMasterCommonController implements OnInit, OnDestroy {
-    domain: ItemMasterDomain;
+    domain: ItemMasterDomain,
     itemMasterSnControlService: ItemMasterSnControlService;
 
-    isDataModified: boolean;
-    dataLoading: boolean;
-    isScreenReadOnly: boolean;
+    isDataModified: boolean,
+    dataLoading: boolean,
+    isScreenReadOnly: boolean,
     itemMasterRecord: GetItemMasterQueryResponseObject;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -229,8 +229,8 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
     cleanup(eventType, transitionInfo?): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -240,8 +240,8 @@ export class ItemMasterSnControl extends ItemMasterCommonController implements O
                     this.updateDomainItemMasterObjectOnTabChange();
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -23,7 +23,7 @@ import { CommonModule } from '@angular/common';
         GridModule,
         DxTextBoxModule,
         amProcessToCommonCritComponent
-    ],
+    ]
 })
 class AmProcessToCommonCritModule { }
 

@@ -36,11 +36,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     ]
 })
 export class RskEscalationQuery extends BaseComponentController {
-    rskEscalationQueryService: RskEscalationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RskEscalationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    rskEscalationQueryService: RskEscalationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RskEscalationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -79,15 +79,14 @@ export class RskEscalationQuery extends BaseComponentController {
     queryData(){
         if (this.domain.userData.selectedStatus) {
             let params : RskListForEscRequestDTO = {
-                selectedRSKType:     this.domain.userData.rskType ? this.domain.userData.rskType : null,
-                rskNumber:           this.domain.userData.rskNumber ? this.domain.userData.rskNumber : null,
-                nextEscDate:         this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
-                businessUnit:        this.userData.businessUnit,
-                selectedRSKStatus:   this.domain.userData.selectedStatus,
+                selectedRSKType: this.domain.userData.rskType ? this.domain.userData.rskType : null,
+                rskNumber: this.domain.userData.rskNumber ? this.domain.userData.rskNumber : null,
+                nextEscDate: this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
+                businessUnit: this.userData.businessUnit,
+                selectedRSKStatus: this.domain.userData.selectedStatus,
                 supplierSiteCodeMap: this.userData.supplierSiteCodeMap
             };
-            this.rskEscalationQueryService.getRskListForEscRsk(params)
-                .subscribe(data => {
+            this.rskEscalationQueryService.getRskListForEscRsk(params).subscribe(data => {
                     if (data?.message) {
                         let warningMessage = this.getVariMessage(data.message);
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

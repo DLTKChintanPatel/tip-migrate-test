@@ -93,73 +93,73 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
   ]
 })
 export class TraceableElementTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService;
-    angularDataService: AngularDataService;
-    domain: TraceableElementTransactionsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService,
+    angularDataService: AngularDataService,
+    domain: TraceableElementTransactionsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
-    isFromSfe: boolean;
-    historyListGridContainer: string;
+    stateParams: any,
+    isFromSfe: boolean,
+    historyListGridContainer: string,
     historyListGenericName: string;
     @ViewChild("historyListDataGrid") historyListDataGrid: GridComponent;
-    historyListGridHelper: GridHelper;
-    sfeTimeLapseInfoGridContainer: string;
+    historyListGridHelper: GridHelper,
+    sfeTimeLapseInfoGridContainer: string,
     sfeTimeLapseInfoGridGenericName : string;
     @ViewChild("sfeTimeLapseInfoDataGrid") sfeTimeLapseInfoDataGrid: GridComponent;
-    sfeTimeLapseInfoGridHelper: GridHelper;
-    shopToolsGridContainer: string;
-    historyList: SnTransHistAudit[];
+    sfeTimeLapseInfoGridHelper: GridHelper,
+    shopToolsGridContainer: string,
+    historyList: SnTransHistAudit[],
     shopToolsGridData: SFEToolUsageDTO[];
     @ViewChild("shopToolsDataGrid") shopToolsDataGrid: GridComponent;
-    toolNumEntry: any;
-    tempPercent: number;
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    workCenterMRUValues: string[];
-    supplierMRUValues: string[];
-    commentsAttachSettings: TipAttachmentSettings;
-    commentsHistAttachSettings: TipAttachmentSettings;
-    visibleAttachmentSettings: TipAttachmentSettings;
-    snSpecInstAttachSettings: TipAttachmentSettings;
+    toolNumEntry: any,
+    tempPercent: number,
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    workCenterMRUValues: string[],
+    supplierMRUValues: string[],
+    commentsAttachSettings: TipAttachmentSettings,
+    commentsHistAttachSettings: TipAttachmentSettings,
+    visibleAttachmentSettings: TipAttachmentSettings,
+    snSpecInstAttachSettings: TipAttachmentSettings,
     overrideAttachSettings: TipAttachmentSettings;
 
-    isSfeReadOnly: boolean;
-    dateUidConfirmed: string;
-    dateModifiedString: string;
-    snComments: string;
-    snSpecInstText: string;
-    customDataCaptureInstView: any[];
-    customRecordDetail: GUiCustomRecords;
-    snCommentsHist: string;
-    traceElementTransHistoryListGridConfig: TipGridConfig<any>;
-    selectedHistRec: any;
-    siteCodeList: string[];
-    focusId: string;
-    modalYesEvent: any;
-    shopToolsGridConfig: TipGridConfig<SFEToolUsageDTO>;
-    customElementInstData: any;
-    recordIsViewOnly: boolean;
-    currentSnCustomData: any;
-    customDataCalcGridData: any;
-    currentCustomGrid: any;
-    editCustomDataRow: any;
-    elementIdSn: number;
-    sfeDomain: ShopFloorExecutionDomain;
-    numOfCustomRows: any;
-    customDataCalculationElements: any[];
-    elementIdtoCustomElement: any;
-    groupNoToAssetVal: any[];
-    groupToRequiredAssetValMap: any;
-    timeLapseInfoGridDataCollection: any;
-    timeLapseInfoGridConfig: TipGridConfig<any>;
-    record: TraceElemTransactionsQueryResponseObj;
+    isSfeReadOnly: boolean,
+    dateUidConfirmed: string,
+    dateModifiedString: string,
+    snComments: string,
+    snSpecInstText: string,
+    customDataCaptureInstView: any[],
+    customRecordDetail: GUiCustomRecords,
+    snCommentsHist: string,
+    traceElementTransHistoryListGridConfig: TipGridConfig<any>,
+    selectedHistRec: any,
+    siteCodeList: string[],
+    focusId: string,
+    modalYesEvent: any,
+    shopToolsGridConfig: TipGridConfig<SFEToolUsageDTO>,
+    customElementInstData: any,
+    recordIsViewOnly: boolean,
+    currentSnCustomData: any,
+    customDataCalcGridData: any,
+    currentCustomGrid: any,
+    editCustomDataRow: any,
+    elementIdSn: number,
+    sfeDomain: ShopFloorExecutionDomain,
+    numOfCustomRows: any,
+    customDataCalculationElements: any[],
+    elementIdtoCustomElement: any,
+    groupNoToAssetVal: any[],
+    groupToRequiredAssetValMap: any,
+    timeLapseInfoGridDataCollection: any,
+    timeLapseInfoGridConfig: TipGridConfig<any>,
+    record: TraceElemTransactionsQueryResponseObj,
     warningMessOkEvent: any;
     @ViewChild("snCommentsContainer") snCommentsContainer: DxHtmlEditorComponent;
     @ViewChild("snCommentsHistContainer") snCommentsHistContainer: DxHtmlEditorComponent;
@@ -254,7 +254,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         this.linkedNcCreationPrompt.componentSetter(element);
     }
 
-    fldName: string;
+    fldName: string,
     lookupParams: any;
     
     constructor(traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService, traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, sfeDomain: ShopFloorExecutionDomain, private router: Router) {
@@ -325,71 +325,71 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
         this.subscribeToEventQueueService(this.sfeDomain,  'OPERATION_CHANGED', () => {
             if (this.domain.isShopFloorTransaction) {
-                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist')]);
             }
         } );
 
         this.commentsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "SN",
+            "isViewOnly": true,
+            "moduleType": "SN",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.commentsHistAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "SN",
+            "isViewOnly": true,
+            "moduleType": "SN",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.snSpecInstAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "SN",
+            "isViewOnly": true,
+            "moduleType": "SN",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "attachmentGrpList":   null,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "attachmentGrpList": null,
+            "viewingDoc": false
         };
 
         this.visibleAttachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "SN",
+            "isViewOnly": true,
+            "moduleType": "SN",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "attachmentGrpList":   null,
-            "insertFileOnly":      true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "attachmentGrpList": null,
+            "insertFileOnly": true
         };
 
         this.overrideAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "SN",
+            "isViewOnly": true,
+            "moduleType": "SN",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
@@ -448,16 +448,16 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -505,15 +505,14 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     loadCommentsData() {
         if (this.record) {
             let memoTextReqDto = {
-                "moduleType":   "SN",
-                "rStatus":      "A",
-                "mtsn":         this.record.transHistMtsn,
+                "moduleType": "SN",
+                "rStatus": "A",
+                "mtsn": this.record.transHistMtsn,
                 "businessUnit": this.record.businessUnit
             };
 
             if (this.record.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto)
-                    .subscribe(data => {
+                return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto).subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snComments = data.memoHtml;
                             this.record.commentText = this.snComments;
@@ -532,15 +531,14 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     loadOverrideTextData() {
         if (this.record && this.record.overrideBy) {
             let memoTextReqDto = {
-                "moduleType":   "SN",
-                "rStatus":      "A",
-                "mtsn":         this.record.overrideMtsn,
+                "moduleType": "SN",
+                "rStatus": "A",
+                "mtsn": this.record.overrideMtsn,
                 "businessUnit": this.record.businessUnit
             };
 
             if (this.record.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto)
-                    .subscribe(data => {
+                return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto).subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.record.overrideText = data.text;
                         } else {
@@ -571,9 +569,9 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         this.visibleAttachmentSettings.attachmentGrpList = [0];
         if (this.record && this.record.snsn && this.record.businessUnit) {
             let params = {
-                "revision":     this.record.revision,
+                "revision": this.record.revision,
                 "businessUnit": this.record.businessUnit,
-                "snsn":         this.record.snsn
+                "snsn": this.record.snsn
             };
             this.traceableElementTransactionsFormViewService.getSnSpecInstructionsForSnTransHist(params).subscribe(data =>{
                 if (data.message) {
@@ -607,7 +605,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     openAuditTrail() {
         if (this.domain.currentSelectedRecord) {
             let params: GetTraceStatusInternCustSnRelHistRequestDTO = {
-                "snsn":         this.domain.currentSelectedRecord.snsn,
+                "snsn": this.domain.currentSelectedRecord.snsn,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             this.traceableElementTransactionsFormViewService.getTraceElementTransactionsAuditTrail(params).subscribe(data =>{
@@ -645,9 +643,9 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             pageSize: 10
         };
         gridConfig.editing = {
-            'allowUpdating': false,
-            'allowDeleting': false,
-            'allowAdding':   false,
+            'allowUpdating'!: false;
+            'allowDeleting'!: false;
+            'allowAdding'!: false;
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -669,15 +667,14 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         if (this.selectedHistRec) {
             this.commentsHistAttachSettings.attachmentGrp = this.selectedHistRec.attachmentGrp;
             let memoTextReqDto = {
-                "moduleType":   "SN",
-                "rStatus":      "A",
-                "mtsn":         this.selectedHistRec.transHistMtsn,
+                "moduleType": "SN",
+                "rStatus": "A",
+                "mtsn": this.selectedHistRec.transHistMtsn,
                 "businessUnit": this.selectedHistRec.businessUnit
             };
 
             if (this.record.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto)
-                    .subscribe(data => {
+                return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto).subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snCommentsHist = data.memoHtml;
                         } else {
@@ -779,7 +776,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     openProjectFindFormModal() {
         this.projectFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -869,10 +866,10 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         if (this.record && this.record.compvend) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.record.compvend
+                "supplier": this.record.compvend
             };
             this.traceableElementTransactionsFormViewService.getSupplierName(params).subscribe(data => {
-                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
                 if (this.siteCodeList && this.record.siteCode && this.siteCodeList.indexOf(this.record.siteCode) < 0) {
                     this.record.siteCode = "";
                 }
@@ -999,13 +996,13 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 if (element.elementType === 'timeLapseEvent') {
                     if (this.isFromSfe && this.sfeDomain.currentOperationInfo) {
                         var dataFetchParams = {
-                            "businessUnit":   this.userData.businessUnit,
-                            "gOperationPk":   this.sfeDomain.currentOperationInfo.operation.goperationPk,
-                            "gUiElementPk":   element.guiElementsPk,
+                            "businessUnit": this.userData.businessUnit,
+                            "gOperationPk": this.sfeDomain.currentOperationInfo.operation.goperationPk,
+                            "gUiElementPk": element.guiElementsPk,
                             "opCodeRevision": this.sfeDomain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
-                            "workOrder":      this.sfeDomain.selectedWorkOrderData.workOrder,
-                            "snsn":           this.elementIdSn,
-                            "screenName":     "specificInstructions"
+                            "workOrder": this.sfeDomain.selectedWorkOrderData.workOrder,
+                            "snsn": this.elementIdSn,
+                            "screenName": "specificInstructions"
                         };
                         this.traceableElementTransactionsFormViewService.getTimeLapseInfoGridData(dataFetchParams).subscribe(data => {
                             // if (data.message) {
@@ -1053,11 +1050,11 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     let gridString = JSON.stringify(customJson);
                     let snCustomDataCalc = {
                         "customDataCalc": gridString,
-                        "businessUnit":   this.userData.businessUnit,
-                        "opCodePk":       this.domain.currentOperationInfo.operation.goperationPk,
-                        "gUiElementsFk":  element.guiElementsPk,
-                        "elementId":      element.elementId,
-                        "moduleName":     "SN"
+                        "businessUnit": this.userData.businessUnit,
+                        "opCodePk": this.domain.currentOperationInfo.operation.goperationPk,
+                        "gUiElementsFk": element.guiElementsPk,
+                        "elementId": element.elementId,
+                        "moduleName": "SN"
                     };
                     this.currentSnCustomData[element.id] = snCustomDataCalc;
                     this.customDataCalcGridData[element.id] = lodash.cloneDeep(gridData);
@@ -1070,9 +1067,9 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 if (element.elementType === 'recordAsset') {
                     let getAssetSpecParam = {
                         "GUiCustomRecordsPk": this.customRecordDetail.guiCustomRecordsPk,
-                        "GUiElementsId":      element.elementId,
-                        "screenName":         "specificInstructions",
-                        "businessUnit":       this.userData.businessUnit
+                        "GUiElementsId": element.elementId,
+                        "screenName": "specificInstructions",
+                        "businessUnit": this.userData.businessUnit
                     };
                     this.traceableElementTransactionsFormViewService.getGUiAssetSpecData(getAssetSpecParam).subscribe(data => {
                         if (data.message) {
@@ -1194,15 +1191,15 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     getAttachmentSettings() {
         let attachmentSetting = {
-            "isViewOnly":          true,
-            "moduleType":          "SN",
+            "isViewOnly": true,
+            "moduleType": "SN",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(attachmentSetting);
         return attachmentSetting;
@@ -1330,7 +1327,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             "mode": "none"
         };
         gridConfig.headerFilter =  {
-            "visible":     false,
+            "visible": false,
             "allowSearch": false
         };
         gridConfig.filterRow = {
@@ -1423,7 +1420,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             duration = 1;
         }
         gridData.forEach(row => {
-            row.duration = duration;
+            row.duration = duration
         });
     }
 
@@ -1447,10 +1444,10 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         if (stepSn) {
             let params: MinStepSnRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "stepSn":       !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepSn : this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn
+                "stepSn": !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepSn : this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn
             };
             return this.traceableElementTransactionsFormViewService.getMinStepSn(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -1474,11 +1471,11 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         if ((this.isFromSfe && this.sfeDomain.currentOperationInfo.woOperationStepRecord && this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn)
         || (!this.isFromSfe && this.record.operationStepSn)) {
             let params = {
-                "businessUnit": this.userData.businessUnit,
-                "stepSn":       this.isFromSfe ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn : this.record.operationStepSn
+                "businessUnit": this.userData.businessUnit;
+                "stepSn": this.isFromSfe ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn : this.record.operationStepSn
             };
             return this.traceableElementTransactionsFormViewService.getMinStepSn(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     showModal('#sfeWarningMess')
@@ -1495,14 +1492,14 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     getSavedElementsInstDataByMinStepSn(minStepSn, elementIdList, snTransHistSn) {
         if (minStepSn) {
             let params = {
-                "elementId":     elementIdList,
-                "moduleSn":      minStepSn,
+                "elementId": elementIdList,
+                "moduleSn": minStepSn,
                 "snTransHistSn": snTransHistSn,
-                "businessUnit":  this.userData.businessUnit,
-                "screenName":    "specificInstructions"
+                "businessUnit": this.userData.businessUnit,
+                "screenName": "specificInstructions"
             };
             return this.traceableElementTransactionsFormViewService.getSavedCustomElementDataForSn(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     showModal('#sfeInstWarningMess');
@@ -1527,7 +1524,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     getItemType (partNumber) {
         if (partNumber) {
             let params = {
-                "partNumber":   partNumber,
+                "partNumber": partNumber,
                 "businessUnit": this.userData.businessUnit
             };
             this.traceableElementTransactionsFormViewService.getItemMaster(params).subscribe(data => {
@@ -1552,12 +1549,12 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                                 this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
                                 break;
                             }
-                            case 'textarea':
+                            case 'textarea':;
                             case 'attachmentbarWithTextarea': {
                                 if (dataFromDb[i].textMtsn) {
                                     this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                        this.customElementInstData[dataFromDb[i].elementId] = data.text;
+                                        this.customElementInstData[dataFromDb[i].elementId] = data.text,
                                         this.customDataCaptureInstView[j].memoTextOriginal = lodash.cloneDeep(this.customElementInstData[dataFromDb[i].elementId]);
                                     });
                                 } else {
@@ -1572,7 +1569,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                                 if (dataFromDb[i].textMtsn) {
                                     this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                        this.customElementInstData[dataFromDb[i].elementId] = data.text;
+                                        this.customElementInstData[dataFromDb[i].elementId] = data.text,
                                         this.customDataCaptureInstView[j].memoTextOriginal = lodash.cloneDeep(this.customElementInstData[dataFromDb[i].elementId]);
                                         let fields = JSON.parse(data.text);
                                         this.customDataCaptureInstView[j].showSpcDataEntryGrid = fields.showSpcDataEntryGrid || false;
@@ -1585,8 +1582,8 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                                 this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
                                 break;
                             }
-                            case 'date':
-                            case 'datetime':
+                            case 'date':;
+                            case 'datetime':;
                             case 'datetimewithstamp': {
                                 this.customElementInstData[dataFromDb[i].elementId] = frmtDateToDate(dataFromDb[i].dateValue);
                                 break;
@@ -1684,9 +1681,9 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         let evaluations = [];
         if (evaluations.length == 0) {
             evaluations.push({
-                "letter":     'A',
+                "letter": 'A',
                 "defectCode": "",
-                "ncDesc":     ""
+                "ncDesc": ""
             });
         }
         if (evaluations.length == 1) {
@@ -1699,24 +1696,23 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         serialList.push({"sn": record.serialnum});
 
         let params: LinkedNcCreationParams = {
-            "parentRecord":                record, //Object from where you want to copy data to NC identification
-            "parentLines":                 evaluations, //Object(s) from where you want to copy data to NC Discrepancy
-            "propertyMap":                 propertyMap, //Map which map properties of two module
-            "currentModule":               'SN', //Module in which you are currently in
+            "parentRecord": record, //Object from where you want to copy data to NC identification,
+            "parentLines": evaluations, //Object(s) from where you want to copy data to NC Discrepancy,
+            "propertyMap": propertyMap, //Map which map properties of two module,
+            "currentModule": 'SN', //Module in which you are currently in,
             //letterFieldName: 'ncLetter',    //Filled name of letter eg: ncLetter, chLetter
-            "allowLetterSelect":           false, //If you want to create CA using multiple letter then true, else false
-            "defaultLine":                 evaluations[0], //allowLetterSelect is false than set the current line as default lines
-            "serialList":                  record.serialnum ? serialList : null,
-            "ncDataField":                 'ncsn', //ncsn or ncnumber in defaultLine/serialList
-            "isSerialized":                record.serialnum ? true : false,
-            "lotControlled":               false,
+            "allowLetterSelect": false, //If you want to create CA using multiple letter then true, else false,
+            "defaultLine": evaluations[0], //allowLetterSelect is false than set the current line as default lines,
+            "serialList": record.serialnum ? serialList : null,
+            "ncDataField": 'ncsn', //ncsn or ncnumber in defaultLine/serialList,
+            "isSerialized": record.serialnum ? true : false,
+            "lotControlled": false,
             "selectLinesNotSerialNumbers": true,
-            "screenName":                  "TRACEABLE_ELEMENT_TRANSACTIONS",
-            "isFromSfe":                   this.isFromSfe
+            "screenName": "TRACEABLE_ELEMENT_TRANSACTIONS",
+            "isFromSfe": this.isFromSfe
         };
         setTimeout(() => {
-            this.linkedNcCreationPrompt.loadComponent()
-                .then(element => element.openLinkedNcCreationPrompt(params))
+            this.linkedNcCreationPrompt.loadComponent().then(element => element.openLinkedNcCreationPrompt(params));
         }, 0);
     }
 
@@ -1728,8 +1724,8 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     getToolNumEntry() {
         return {
-            "toolNumDesc":        "",
-            "toolNum":            "",
+            "toolNumDesc": "",
+            "toolNum": "",
             "toolBeingValidated": false
         };
     }
@@ -1738,14 +1734,13 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         if (this.record && (this.record.workOrder || this.record.partNumber)) {
             let params: SFEToolUsageRequestDTO = {
                 "operationCode": this.record.operation ? this.record.operation : null,
-                "stepOrder":     this.record.stepOrder ? this.record.stepOrder : null,
-                "stepOrderSub":  this.record.stepOrderSub ? this.record.stepOrderSub : null,
-                "partNumber":    this.record.partNumber ? this.record.partNumber : null,
-                "workOrder":     this.record.workOrder,
-                "businessUnit":  this.userData.businessUnit
+                "stepOrder": this.record.stepOrder ? this.record.stepOrder : null,
+                "stepOrderSub": this.record.stepOrderSub ? this.record.stepOrderSub : null,
+                "partNumber": this.record.partNumber ? this.record.partNumber : null,
+                "workOrder": this.record.workOrder,
+                "businessUnit": this.userData.businessUnit
             };
-            this.traceableElementTransactionsFormViewService.getShopRecordToolsData(params)
-                .subscribe(data => {
+            this.traceableElementTransactionsFormViewService.getShopRecordToolsData(params).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
                         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -1787,7 +1782,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         //Check for duplicate entry for this operation.
         this.toolNumEntry.toolBeingValidated = true;
         this.validateToolNumber(this.toolNumEntry.toolNum, this.shopToolsGridData, this.domain.snSetupObj.gageValidate).subscribe(validation => {
-            this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
+            this.toolNumEntry.toolNumDesc = validation.toolNumDesc,
             $('#txtToolNumber').focus();
             this.focusId = "txtToolNumber";
             if (!validation.validated) {
@@ -1825,17 +1820,17 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     saveToolNumEntered(toolNumEntry, shopToolsGridData) {
         //add tool to grid.
         let newTool:SFEToolUsageDTO = {
-            "moduleSn":        0,
-            "module":          "SN",
-            "toolNum":         toolNumEntry.toolNum,
-            "loginid":         this.userData.loginId,
-            "dateUsed":        null,
-            "businessUnit":    this.userData.businessUnit,
-            "partNumber":      this.record.partNumber ? this.record.partNumber : null,
-            "workOrder":       this.record.workOrder ? this.record.workOrder : null,
-            "operation":       this.record.operation ? this.record.operation : null,
-            "stepOrder":       this.record.stepOrder ? this.record.stepOrder : null,
-            "stepOrderSub":    this.record.stepOrderSub ? this.record.stepOrderSub : null,
+            "moduleSn": 0,
+            "module": "SN",
+            "toolNum": toolNumEntry.toolNum,
+            "loginid": this.userData.loginId,
+            "dateUsed": null,
+            "businessUnit": this.userData.businessUnit,
+            "partNumber": this.record.partNumber ? this.record.partNumber : null,
+            "workOrder": this.record.workOrder ? this.record.workOrder : null,
+            "operation": this.record.operation ? this.record.operation : null,
+            "stepOrder": this.record.stepOrder ? this.record.stepOrder : null,
+            "stepOrderSub": this.record.stepOrderSub ? this.record.stepOrderSub : null,
             "gtMasterUsagePk": 0
         };
         //Save to database
@@ -1858,8 +1853,8 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     doToolValidation(toolNum: string, gageValidate: string) {
         //call server to validate tool and skill.
         return this.traceableElementTransactionsFormViewService.validateToolNumber(toolNum, gageValidate).pipe(map(result => {
-            return { "validated": result.validated, "message": result.message, "askToContinue": result.askToContinue, "toolNumDesc": result.toolNumDesc };
-        }));
+            return { "validated": result.validated, "message": result.message, "askToContinue": result.askToContinue, "toolNumDesc": result.toolNumDesc }
+        });
     }
 
     saveTool(sfeToolUsageRec: SFEToolUsageDTO) {
@@ -1877,7 +1872,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     deleteToolData(toolNum, shopToolsGridData) {
         let index = -1;
-        for (let i = 0; (i < shopToolsGridData.length) && (index == -1); i++) {
+        for (let i = 0, (i < shopToolsGridData.length) && (index == -1); i++) {
             if (shopToolsGridData[i].toolNum === toolNum) {
                 index = i;
             }
@@ -1885,9 +1880,9 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
         if (index > -1) {
             let params: SFEToolUsageDTO = {
-                "toolNum":      shopToolsGridData[index].toolNum,
-                "operation":    this.record.operation ? this.record.operation : null,
-                "stepOrder":    this.record.stepOrder ? this.record.stepOrder : null,
+                "toolNum": shopToolsGridData[index].toolNum,
+                "operation": this.record.operation ? this.record.operation : null,
+                "stepOrder": this.record.stepOrder ? this.record.stepOrder : null,
                 "stepOrderSub": this.record.stepOrderSub ? this.record.stepOrderSub : null,
                 "businessUnit": this.userData.businessUnit
             };
@@ -1914,8 +1909,8 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": fieldData,
-                "businessUnit":   this.userData.businessUnit,
-                "drilldownType":  type
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
             };
             this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);
@@ -1926,15 +1921,15 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     formKeyForRecordAssetDataSegment(elementId, groupNo) {
         let key = {
             "elementId": elementId,
-            "groupNo":   groupNo
+            "groupNo": groupNo
         };
         return JSON.stringify(key);
     }
 
     setHasCustomElementData(moduleFk, moduleRev, moduleName) {
         this.domain.hasCustomElement = {
-            "moduleFk":   moduleFk,
-            "moduleRev":  moduleRev,
+            "moduleFk": moduleFk,
+            "moduleRev": moduleRev,
             "moduleName": moduleName
         };
     }

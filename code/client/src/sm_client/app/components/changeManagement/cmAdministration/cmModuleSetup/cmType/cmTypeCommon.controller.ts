@@ -10,8 +10,8 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import dxDataGrid from 'devextreme/ui/data_grid';
 
 export class CmTypeCommonController extends BaseComponentController {
-    domain: CmTypeDomain;
-    cmTypeService: CmTypeService;
+    domain: CmTypeDomain,
+    cmTypeService: CmTypeService,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(name: string, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService, private router: Router) {
@@ -53,7 +53,7 @@ export class CmTypeCommonController extends BaseComponentController {
     validateLoginId(field: string): void {
         if (this.domain.currentSelectedRecord[field]) {
             let params: NcBaseDTO = {
-                "loginId": this.domain.currentSelectedRecord[field],
+                "loginId": this.domain.currentSelectedRecord[field]
             };
             this.cmTypeService.validateAssignToData(params, true).subscribe(data => {
                 if (data.message) {
@@ -99,7 +99,7 @@ export class CmTypeCommonController extends BaseComponentController {
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.checkShouldPreventStateChange(transitionInfo)) {
@@ -107,8 +107,8 @@ export class CmTypeCommonController extends BaseComponentController {
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

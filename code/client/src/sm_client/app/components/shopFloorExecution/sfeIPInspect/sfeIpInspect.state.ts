@@ -8,11 +8,11 @@ import { IpInspectComponent } from "../../ipInspect/ipInspect.component";
 
   name: 'app.shopfloorexecution.sfeipinspect',
   url:  '/sfeipinspect',
-  component: IpInspectComponent,
+  component: IpInspectComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { IpInspectComponent } from "../../ipInspect/ipInspect.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/sfeipinspect'])
+// this.router.navigate(['/sfeipinspect']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeIpInspect')])
+// this.router.navigate([this.navigationService.getRouteForState('sfeIpInspect')]);

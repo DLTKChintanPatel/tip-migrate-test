@@ -8,7 +8,7 @@ import { DmReleasedDocumentComponent } from './dmReleasedDocument.component';
 
   name: "app.documentmanagement.dmprocess.dmreleaseddocument",
   url: "/dmreleaseddocument",
-  component: DmReleasedDocumentComponent,
+  component: DmReleasedDocumentComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

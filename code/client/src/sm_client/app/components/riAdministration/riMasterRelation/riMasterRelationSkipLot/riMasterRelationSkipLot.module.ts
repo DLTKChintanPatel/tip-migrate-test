@@ -32,7 +32,7 @@ import { RiMasterRelationSkipLot } from './riMasterRelationSkipLot.component';
         RouterModule,
         TipInfoDrilldownModule,
         RiMasterRelationSkipLot
-    ],
+    ]
 })
 class RiMasterRelationSkipLotModule { }
 

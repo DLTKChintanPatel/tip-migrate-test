@@ -12,26 +12,26 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type CaEscalationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CaEscalationDomain extends EventQueueService<CaEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<Correct, CaEscalationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (Correct) [];
-    recordEdited: boolean;
-    currentSelectedRecord: Correct;
-    originalGridData: (Correct) [];
-    newRecord: boolean;
-    queryData: CaEscalationQueryData;
-    userData: CaEscalationQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    caTypeList: CaType[];
-    allOpenStatusSelected: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (Correct) [],
+    recordEdited: boolean,
+    currentSelectedRecord: Correct,
+    originalGridData: (Correct) [],
+    newRecord: boolean,
+    queryData: CaEscalationQueryData,
+    userData: CaEscalationQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    caTypeList: CaType[],
+    allOpenStatusSelected: boolean,
     dateFields: string[];
 
     constructor () {
@@ -111,7 +111,7 @@ export class CaEscalationDomain extends EventQueueService<CaEscalationDomainEven
 
     getNewRecord(userData: any): Object {
         return {
-            businessUnit: userData.businessUnit,
+            businessUnit: userData.businessUnit
         }
     }
 

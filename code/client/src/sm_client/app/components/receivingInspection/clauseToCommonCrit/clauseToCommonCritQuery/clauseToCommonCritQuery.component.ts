@@ -21,12 +21,12 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
     })
 export class ClauseToCommonCritQuery extends BaseComponentController {
-    clauseToCommonCritQueryService: ClauseToCommonCritQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ClauseToCommonCritDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    clauseToCommonCritQueryService: ClauseToCommonCritQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ClauseToCommonCritDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     uiRouter: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(clauseToCommonCritQueryService: ClauseToCommonCritQueryService, 
@@ -45,8 +45,7 @@ export class ClauseToCommonCritQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.clauseToCommonCritQueryService.listClauseCodes(params)
-            .subscribe(data => {
+        this.clauseToCommonCritQueryService.listClauseCodes(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

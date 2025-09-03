@@ -31,10 +31,10 @@ export class ProductGroupFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<ProductGroupFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<ChProductGroup> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -51,16 +51,16 @@ export class ProductGroupFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'productGroupFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickProductGroupOkFunction.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -70,17 +70,17 @@ export class ProductGroupFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'productGroup',
-                caption:   this.lang.PRODUCT_GROUP
+                caption: this.lang.PRODUCT_GROUP
             },
             {
                 alignment: 'center',
                 dataField: 'productGroupDesc',
-                caption:   this.lang.DESCRIPTION
+                caption: this.lang.DESCRIPTION
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT
+                caption: this.lang.BUSINESS_UNIT
             }
 
         ];
@@ -92,14 +92,14 @@ export class ProductGroupFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params : FindFormProductGroupRequestDTO = {
-            description:  this.findFormData.description,
+            description: this.findFormData.description,
             productGroup: this.findFormData.productGroup,
             businessUnit: this.userData.businessUnit
         };
         this.angularDataService.findProductGroupList(params).subscribe(data =>{
             if (data?.message) {
                 let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
-                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
+                this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.productGroup;
                 this.findFormComponent.navigateToListTab();
@@ -111,7 +111,7 @@ export class ProductGroupFindFormComponent implements OnInit {
     }
 
     clickProductGroupOkFunction() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

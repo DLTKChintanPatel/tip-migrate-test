@@ -10,13 +10,13 @@ import {SerialNumAssignmentsQuery} from './serialNumAssignmentsQuery.component';
   url: "/serialnumassignmentsquery",
   component: SerialNumAssignmentsQuery,
   params:   {
-    "accessType": null,
-  },
-};
+    "accessType": null
+  }
+},
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -27,7 +27,7 @@ import {SerialNumAssignmentsQuery} from './serialNumAssignmentsQuery.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/serialnumassignmentsquery'])
+// this.router.navigate(['/serialnumassignmentsquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('SerialNumAssignmentsQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('SerialNumAssignmentsQuery')]);

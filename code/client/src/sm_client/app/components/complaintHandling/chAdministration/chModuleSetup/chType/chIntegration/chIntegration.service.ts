@@ -8,7 +8,7 @@ import { NcTypeListResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 import { NcTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ChIntegrationService {
     constructor(public angularDataService: AngularDataService) {
@@ -16,12 +16,12 @@ export class ChIntegrationService {
     }
 
     getNcTypeListForChildrenAndParentBU(params: NcTypeRequestDTO): Observable<NcTypeListResponseDTO> {
-        return this.angularDataService.getNcTypeListForChildrenAndParentBU(params)
+        return this.angularDataService.getNcTypeListForChildrenAndParentBU(params);
             .pipe(map(response => response.body));
     }
 
     getNcTypeList(params: NcTypeRequestDTO): Observable<NcTypeListResponseDTO> {
-        return this.angularDataService.getNcTypeList(params)
+        return this.angularDataService.getNcTypeList(params);
             .pipe(map(response => response.body));
     }
 

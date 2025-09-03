@@ -12,7 +12,7 @@ import {RiPriorityByPartNumberFormView} from './riPriorityByPartNumberFormView.c
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {RiPriorityByPartNumberFormView} from './riPriorityByPartNumberFormView.c
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/riprioritybypartnumberformview'])
+// this.router.navigate(['/riprioritybypartnumberformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riPriorityByPartNumberFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('riPriorityByPartNumberFormView')]);

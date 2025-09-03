@@ -53,11 +53,11 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
   ]
   })
 export class SpecificCriteriaQuery extends SpecificCriteriaCommonController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    vari: anyarray;
-    domain: SpecificCriteriaDomain;
-    specificCriteriaQueryService: SpecificCriteriaQueryService;
-    messageDialogBoxService: MessageDialogBoxService;
+    angularDataService: AngularDataService,
+    vari: anyarray,
+    domain: SpecificCriteriaDomain,
+    specificCriteriaQueryService: SpecificCriteriaQueryService,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
     processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
@@ -88,9 +88,9 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
         this.skillLevelFindForm.componentSetter(e);
     }
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    critStatusArray: stringarray;
-    accountabilityArray: stringarray;
-    findFormTarget: string;
+    critStatusArray: stringarray,
+    accountabilityArray: stringarray,
+    findFormTarget: string,
     selectedField: string;
 
     constructor(specificCriteriaQueryService: SpecificCriteriaQueryService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService) {
@@ -125,33 +125,33 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
         let queryDataCopy = lodash.cloneDeep(this.domain.userData);
         this.convertDataForServer(queryDataCopy);
         let params: IpSpecificCriteriaRequestDTO = {
-            "critCode":              queryDataCopy.critCode,
-            "operationCode":         queryDataCopy.operationCode,
-            "stepOrderSub":          queryDataCopy.stepOrderSub,
-            "partNumber":            queryDataCopy.partNumber,
-            "defectLocation":        queryDataCopy.defectLocation,
-            "customer":              queryDataCopy.customer,
-            "revisedBy":             queryDataCopy.revisedBy,
-            "skillLevel":            queryDataCopy.skillLevel,
-            "accountability":        queryDataCopy.accountability,
-            "stepOrder":             queryDataCopy.stepOrder,
-            "processCode":           queryDataCopy.processCode,
-            "partRevision":          queryDataCopy.partRevision,
-            "refrenceLocation":      queryDataCopy.refrenceLocation,
-            "revisionRequired":      booleanToTf(queryDataCopy.revisionRequired),
-            "approvedBy":            queryDataCopy.approvedBy,
-            "completedBy":           queryDataCopy.completedBy,
-            "activeDeactive":        queryDataCopy.active ? "A" : "I",
-            "businessUnit":          this.userData.businessUnit,
-            "critStatus":            queryDataCopy.critStatus,
+            "critCode": queryDataCopy.critCode,
+            "operationCode": queryDataCopy.operationCode,
+            "stepOrderSub": queryDataCopy.stepOrderSub,
+            "partNumber": queryDataCopy.partNumber,
+            "defectLocation": queryDataCopy.defectLocation,
+            "customer": queryDataCopy.customer,
+            "revisedBy": queryDataCopy.revisedBy,
+            "skillLevel": queryDataCopy.skillLevel,
+            "accountability": queryDataCopy.accountability,
+            "stepOrder": queryDataCopy.stepOrder,
+            "processCode": queryDataCopy.processCode,
+            "partRevision": queryDataCopy.partRevision,
+            "refrenceLocation": queryDataCopy.refrenceLocation,
+            "revisionRequired": booleanToTf(queryDataCopy.revisionRequired),
+            "approvedBy": queryDataCopy.approvedBy,
+            "completedBy": queryDataCopy.completedBy,
+            "activeDeactive": queryDataCopy.active ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "critStatus": queryDataCopy.critStatus,
             "prvntIfPriorCritIncmp": booleanToTf(queryDataCopy.prvntIfPriorCritIncmp),
-            "approved":              booleanToTf(queryDataCopy.approved),
-            "completed":             booleanToTf(queryDataCopy.completed),
-            "dateRevised":           queryDataCopy.dateRevised,
-            "dateApproved":          queryDataCopy.dateApproved,
-            "dateCompleted":         queryDataCopy.dateCompleted,
-            "machineDataDeviceId":   queryDataCopy.deviceId,
-            "queryLbu":              queryDataCopy.usingChildren
+            "approved": booleanToTf(queryDataCopy.approved),
+            "completed": booleanToTf(queryDataCopy.completed),
+            "dateRevised": queryDataCopy.dateRevised,
+            "dateApproved": queryDataCopy.dateApproved,
+            "dateCompleted": queryDataCopy.dateCompleted,
+            "machineDataDeviceId": queryDataCopy.deviceId,
+            "queryLbu": queryDataCopy.usingChildren
         };
         this.specificCriteriaQueryService.getSpecificCriteriaList(params)
             .subscribe( data => {

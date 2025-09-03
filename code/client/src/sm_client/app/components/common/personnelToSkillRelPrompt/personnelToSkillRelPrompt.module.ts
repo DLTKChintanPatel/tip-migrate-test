@@ -9,7 +9,7 @@ import { PersonnelToSkillRelPromptComponent  } from './personnelToSkillRelPrompt
         FormsModule,
         PersonnelToSkillRelPromptComponent
     ],
-    exports: [PersonnelToSkillRelPromptComponent],
+    exports: [PersonnelToSkillRelPromptComponent]
 })
 class PersonnelToSkillRelPromptModule{};
 export { PersonnelToSkillRelPromptModule };

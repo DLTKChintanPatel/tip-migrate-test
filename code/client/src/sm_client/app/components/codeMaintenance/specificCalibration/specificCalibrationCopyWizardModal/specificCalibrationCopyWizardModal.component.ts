@@ -34,30 +34,30 @@ let childScope: any;
         GridComponent,        FormsModule
     ],})
 export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    specCalCopyWizListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    specCalCopyWizListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    specCalCopyWizCurrSelectGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    specCalCopyWizCurrSelectGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    specCalCopyWizPrevDataGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    specCalCopyWizPrevDataGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    screenNames: stringToString;
-    assetNumberFindFormDataField: string;
-    specCalCopyWizListGridConfig: TipGridConfig<any>;
-    specCalCopyWizCurrSelectGridConfig: TipGridConfig<any>;
-    specCalCopyWizPrevDataGridConfig: TipGridConfig<any>;
-    visibleTabs: stringToBoolean;
-    prevCritListGridData: GtCalCriteria[];
-    queryCriteriaCode: string;
-    queryToolNumber: string;
+    specCalCopyWizListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    specCalCopyWizListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    specCalCopyWizCurrSelectGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    specCalCopyWizCurrSelectGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    specCalCopyWizPrevDataGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    specCalCopyWizPrevDataGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    screenNames: stringToString,
+    assetNumberFindFormDataField: string,
+    specCalCopyWizListGridConfig: TipGridConfig<any>,
+    specCalCopyWizCurrSelectGridConfig: TipGridConfig<any>,
+    specCalCopyWizPrevDataGridConfig: TipGridConfig<any>,
+    visibleTabs: stringToBoolean,
+    prevCritListGridData: GtCalCriteria[],
+    queryCriteriaCode: string,
+    queryToolNumber: string,
     newHeaderToolNumber: string;
 
     @ViewChild('listGridContainer') listDataGrid: GridComponent;
     @ViewChild('currSelectGridContainer') currentSelectedDataGrid: GridComponent;
     @ViewChild('prevDataGridContainer') prevDataGrid: GridComponent;
-    listGridHelper: GridHelper;
-    currentSelectedGridHelper: GridHelper;
-    prevGridHelper: GridHelper;
-    selectedCritFromList: GtCalCritValidateDTO[];
+    listGridHelper: GridHelper,
+    currentSelectedGridHelper: GridHelper,
+    prevGridHelper: GridHelper,
+    selectedCritFromList: GtCalCritValidateDTO[],
     critListGridData: GtCalCriteria[];
 
     isCritCreated: boolean;
@@ -75,19 +75,19 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
         this.specCalCopyWizPrevDataGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GRID_CONTAINER;
         this.specCalCopyWizPrevDataGenericName = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_CALIBRATION_COPY_WIZ_PREV_DATA_GENERIC_NAME;
         this.screenNames = {
-            "query":    "query",
+            "query": "query",
             "copyFrom": "copyFrom",
-            "copyTo":   "copyTo",
-            "result":   "result",
+            "copyTo": "copyTo",
+            "result": "result"
         };
         childScope = this;
 
         this.isCritCreated = false;
         this.visibleTabs = {
-            "query":    true,
+            "query": true,
             "copyFrom": false,
-            "copyTo":   false,
-            "result":   false,
+            "copyTo": false,
+            "result": false
         };
 
         this.subscribeToEventQueueService(this.domain, 'ASSET_NUMBER_FIND_FORM_GRID_CLICK_OK', (event: any) => {
@@ -112,10 +112,10 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
     openAssetFindForm(dataField: string): void {
         this.domain.assetNumberFindFormOpenedFrom = "copyWizard"
         let gtData = {
-            "gtype":         this.userData.gtData.gtype,
-            "stockRoom":     this.userData.gtData.stockRoom,
+            "gtype": this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
             "stockRoomList": this.userData.gtData.stockRoomList,
-            "readOnly":      true
+            "readOnly": true
         };
         this.domain.assetNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false, gtData, null);
@@ -145,19 +145,19 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
 
     navNextToTab(screenName: string): void {
         switch (screenName) {
-            case this.screenNames.result:
+            case this.screenNames.result:;
                 this.visibleTabs.result = true;
                 this.visibleTabs.copyTo = true;
                 this.visibleTabs.copyFrom = true;
                 break;
-            case this.screenNames.copyTo:
+            case this.screenNames.copyTo:;
                 this.visibleTabs.copyTo = true;
                 this.visibleTabs.copyFrom = true;
                 break;
-            case this.screenNames.copyFrom:
+            case this.screenNames.copyFrom:;
                 this.visibleTabs.copyFrom = true;
                 break;
-            default:
+            default:;
                 break;
         }
         this.triggerTab(screenName);
@@ -165,12 +165,12 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
 
     navBackToTab(screenName: string): void {
         switch (screenName) {
-            case this.screenNames.query:
+            case this.screenNames.query:;
                 this.visibleTabs.copyFrom = false;
                 this.visibleTabs.copyTo = false;
                 this.visibleTabs.result = false;
                 break;
-            case this.screenNames.copyFrom:
+            case this.screenNames.copyFrom:;
                 this.visibleTabs.copyTo = false;
                 this.visibleTabs.result = false;
                 setTimeout(() => {
@@ -178,10 +178,10 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
                     dataGrid.selectRows(dataGrid.getSelectedRowKeys(), false);
                 }, 300);
                 break;
-            case this.screenNames.copyTo:
+            case this.screenNames.copyTo:;
                 this.visibleTabs.result = false;
                 break;
-            default:
+            default:;
                 break;
         }
         this.triggerTab(screenName);
@@ -194,16 +194,16 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
 
     triggerTab(screenName: string): void {
         switch (screenName) {
-            case this.screenNames.result:
+            case this.screenNames.result:;
                 this.triggerResultTab();
                 break;
-            case this.screenNames.copyTo:
+            case this.screenNames.copyTo:;
                 this.triggerCopyToTab();
                 break;
-            case this.screenNames.copyFrom:
+            case this.screenNames.copyFrom:;
                 this.triggerCopyFromTab();
                 break;
-            case this.screenNames.query:
+            case this.screenNames.query:;
                 this.triggerQueryTab();
                 break;
             default: break;
@@ -222,7 +222,7 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
 
     loadExistingCrit(): any {
         let params: ExistingCriteriaRequestDTO = {
-            "toolNum":      this.newHeaderToolNumber || '',
+            "toolNum": this.newHeaderToolNumber || '',
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.specificCalibrationCopyWizardModalService.existingCriteriaList(params)).then(data => {
@@ -332,8 +332,8 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
 
     loadCopyFromGridData(): void {
         let params: GtCalCriteriaSpecificCalibrationRequestDTO = {
-            "toolNum":      this.queryToolNumber || '',
-            "critCode":     this.queryCriteriaCode || '',
+            "toolNum": this.queryToolNumber || '',
+            "critCode": this.queryCriteriaCode || '',
             "businessUnit": this.userData.businessUnit
         };
         this.specificCalibrationCopyWizardModalService.getSpecificCalibrationList(params).subscribe(data => {
@@ -348,7 +348,7 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
     validateCritsForTool(): any {
         return new Promise<void>((resolve, reject) => {
             let params: CopyGtCalCritsRequestDTO = {
-                "toolNum":      this.newHeaderToolNumber || '',
+                "toolNum": this.newHeaderToolNumber || '',
                 "criteriaList": this.selectedCritFromList || [],
                 "businessUnit": this.userData.businessUnit
             };
@@ -385,7 +385,7 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
             "mode": "virtual"
         };
         gridConfig.selection = {
-            "mode":               'multiple',
+            "mode": 'multiple',
             "showCheckBoxesMode": 'none'
         };
         gridConfig.height = window.innerHeight - 205;
@@ -410,110 +410,110 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
     getGridColumns(lang: Map<string, string>, errorVisible: boolean): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'critCode',
-                "caption":      lang['CRITERIA_CODE'],
+                "alignment": 'center',
+                "dataField": 'critCode',
+                "caption": lang['CRITERIA_CODE'],
                 "allowEditing": errorVisible ? true : false
             },
             {
-                "alignment":    'center',
-                "dataField":    'critDesc',
-                "caption":      lang['CRITERIA_DESC'],
-                "allowEditing": false,
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'critRev',
-                "caption":      lang['REVISION'],
-                "allowEditing": false,
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'skillLevel',
-                "caption":      lang['SKILL_LEVEL'],
+                "alignment": 'center',
+                "dataField": 'critDesc',
+                "caption": lang['CRITERIA_DESC'],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'toolNum',
-                "caption":      lang['ASSET_NUMBER'],
+                "alignment": 'center',
+                "dataField": 'critRev',
+                "caption": lang['REVISION'],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'alwNumValues',
-                "caption":      lang['ALLOW_NUMERIC_VALUES_ONLY'],
+                "alignment": 'center',
+                "dataField": 'skillLevel',
+                "caption": lang['SKILL_LEVEL'],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'measurementReq',
-                "caption":      lang['MEASUREMENT_REQURED'],
+                "alignment": 'center',
+                "dataField": 'toolNum',
+                "caption": lang['ASSET_NUMBER'],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'critDate',
-                "dataType":     'datetime',
-                "caption":      lang['DATE_REVISED'],
+                "alignment": 'center',
+                "dataField": 'alwNumValues',
+                "caption": lang['ALLOW_NUMERIC_VALUES_ONLY'],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang['REVISED_BY'],
+                "alignment": 'center',
+                "dataField": 'measurementReq',
+                "caption": lang['MEASUREMENT_REQURED'],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'specMin',
-                "caption":      lang['MINIMUM'],
+                "alignment": 'center',
+                "dataField": 'critDate',
+                "dataType": 'datetime',
+                "caption": lang['DATE_REVISED'],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'specMax',
-                "caption":      lang['MAXIMUM'],
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang['REVISED_BY'],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'target',
-                "caption":      lang['TARGET'],
+                "alignment": 'center',
+                "dataField": 'specMin',
+                "caption": lang['MINIMUM'],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'newArticle',
-                "caption":      lang['NEW_ARTICLE'],
+                "alignment": 'center',
+                "dataField": 'specMax',
+                "caption": lang['MAXIMUM'],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'calArticle',
-                "caption":      lang['INSPECTION_CALIBRATION'],
+                "alignment": 'center',
+                "dataField": 'target',
+                "caption": lang['TARGET'],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'critCodeOrder',
-                "caption":      lang['DISPLAY_ORDER'],
+                "alignment": 'center',
+                "dataField": 'newArticle',
+                "caption": lang['NEW_ARTICLE'],
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'classification',
-                "caption":      lang['CLASSIFICATION_CODE'],
+                "alignment": 'center',
+                "dataField": 'calArticle',
+                "caption": lang['INSPECTION_CALIBRATION'],
+                "allowEditing": false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'critCodeOrder',
+                "caption": lang['DISPLAY_ORDER'],
+                "allowEditing": false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'classification',
+                "caption": lang['CLASSIFICATION_CODE'],
                 "allowEditing": false
             }
         ];
 
         if (errorVisible) {
             columns.unshift({
-                "alignment":          'center',
-                "dataField":          'error', //validCrit
-                "caption":            lang['ERROR'],
-                "allowEditing":       false,
+                "alignment": 'center',
+                "dataField": 'error', //validCrit,
+                "caption": lang['ERROR'],
+                "allowEditing": false,
                 "calculateCellValue": (data) => {
                     return data.validCrit == 'T' ? 'F' : 'T';
                 }
@@ -537,8 +537,8 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
             "mode": "virtual"
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            'allowUpdating': true
+            "mode": 'cell',
+            'allowUpdating'!: true;
         };
         gridConfig.height = 400;
         let superOnContentReady = gridConfig.onContentReady;
@@ -551,7 +551,7 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
         };
         gridConfig.onRowUpdating = (e) => {
             let params: CopyGtCalCritsRequestDTO = {
-                "toolNum":      this.newHeaderToolNumber || '',
+                "toolNum": this.newHeaderToolNumber || '',
                 "criteriaList": [ e.newData ],
                 "businessUnit": this.userData.businessUnit
             };
@@ -606,7 +606,7 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
     saveSelectedCritCodes(): Promise<void> {
         return new Promise<void>((resolve, reject) => {
             let params: CopyGtCalCritsRequestDTO = {
-                "toolNum":      this.newHeaderToolNumber || '',
+                "toolNum": this.newHeaderToolNumber || '',
                 "criteriaList": this.selectedCritFromList || [],
                 "businessUnit": this.userData.businessUnit
             };

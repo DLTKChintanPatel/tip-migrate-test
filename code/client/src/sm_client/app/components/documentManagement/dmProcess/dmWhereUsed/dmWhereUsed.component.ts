@@ -24,11 +24,11 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
         GridComponent,        FormsModule
     ],})
 export class DmWhereUsedComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-    stateName: string;
-    dmWhereUsedGridHelper: GridHelper;
-    dmWhereUsedGridConfig: TipGridConfig<DmWhereUsed>;
-    dmWhereUsedGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    dmWhereUsedGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    stateName: string,
+    dmWhereUsedGridHelper: GridHelper,
+    dmWhereUsedGridConfig: TipGridConfig<DmWhereUsed>,
+    dmWhereUsedGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    dmWhereUsedGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
     dmWhereUsedGridData: DmWhereUsed[];
     @ViewChild("dmWhereUsedGrid") dmWhereUsedGrid: GridComponent;
 
@@ -44,7 +44,7 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
         this.dmWhereUsedGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.DM_WHERE_USED_GRID_GENERIC_NAME;
         this.dmWhereUsedGridData = [];
         this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName }).then(() => window.location.reload());
         });
         super.recordLockCheck();
     }
@@ -63,7 +63,7 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
     loadData(): void {
         if (this.domain.dmData.dmRecord) {
             let params: DmDocumentManagementRequestDTO = {
-                "dmsn":         this.domain.dmData.dmRecord.dmsn,
+                "dmsn": this.domain.dmData.dmRecord.dmsn,
                 "businessUnit": this.domain.dmData.dmRecord.businessUnit
             };
             this.dmWhereUsedService.getDmWhereUsedList(params).subscribe(data => {

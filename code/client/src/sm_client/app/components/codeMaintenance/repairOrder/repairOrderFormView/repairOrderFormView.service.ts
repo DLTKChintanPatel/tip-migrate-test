@@ -6,7 +6,7 @@ import { RepairOrderUpdateRequestDTO } from 'src/sm_client/app/common/dataservic
 import { RepairOrderCloseCheckRequestDTO } from 'src/sm_client/app/common/dataservice/dto/repairOrderCloseCheckRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class RepairOrderFormViewService {
     angularDataService: AngularDataService;
@@ -16,12 +16,12 @@ export class RepairOrderFormViewService {
     }
 
     checkRepairOrderClose(params: RepairOrderCloseCheckRequestDTO) {
-        return this.angularDataService.checkRepairOrderClose(params)
+        return this.angularDataService.checkRepairOrderClose(params);
           .pipe(map(response => response.body));
     }
 
     saveUpdateRepairOrder(params: RepairOrderUpdateRequestDTO) {
-        return this.angularDataService.saveUpdateRepairOrder(params)
+        return this.angularDataService.saveUpdateRepairOrder(params);
             .pipe(map(response => response.body));
     }
 }

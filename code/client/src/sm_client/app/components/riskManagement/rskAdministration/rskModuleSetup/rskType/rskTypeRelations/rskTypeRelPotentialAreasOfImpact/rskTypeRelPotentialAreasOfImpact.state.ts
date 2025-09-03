@@ -8,11 +8,11 @@ import { RskTypeRelPotentialAreasOfImpact } from './rskTypeRelPotentialAreasOfIm
 
   name: "app.rsktype.rsktyperelations.rsktyperelpotentialareasofimpact",
   url: "/rsktyperelpotentialareasofimpact",
-  component: RskTypeRelPotentialAreasOfImpact,
+  component: RskTypeRelPotentialAreasOfImpact
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { RskTypeRelPotentialAreasOfImpact } from './rskTypeRelPotentialAreasOfIm
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rsktyperelpotentialareasofimpact'])
+// this.router.navigate(['/rsktyperelpotentialareasofimpact']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskTypeRelPotentialAreasOfImpact')])
+// this.router.navigate([this.navigationService.getRouteForState('rskTypeRelPotentialAreasOfImpact')]);

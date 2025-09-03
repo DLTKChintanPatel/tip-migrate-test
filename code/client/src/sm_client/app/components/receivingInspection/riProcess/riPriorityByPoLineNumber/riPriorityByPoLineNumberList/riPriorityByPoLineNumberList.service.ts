@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class RiPriorityByPoLineNumberListService {
@@ -14,63 +14,63 @@ export class RiPriorityByPoLineNumberListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'riPriorityByPoLineNumberListGrid1',
+				"id": 'riPriorityByPoLineNumberListGrid1',
               alignment: 'center',
               dataField: 'inspPriority',
               caption: lang['PRIORITY']
           },
           {
-				"id":	'riPriorityByPoLineNumberListGrid2',
+				"id": 'riPriorityByPoLineNumberListGrid2',
               alignment: 'center',
               dataField: 'poNumber',
               caption: lang['PO_NUMBER']
           },
           {
-				"id":	'riPriorityByPoLineNumberListGrid3',
+				"id": 'riPriorityByPoLineNumberListGrid3',
               alignment: 'center',
               dataField: 'lineNumber',
               caption: lang['PO_LINE_NUMBER']
           },
           {
-				"id":	'riPriorityByPoLineNumberListGrid4',
+				"id": 'riPriorityByPoLineNumberListGrid4',
               alignment: 'center',
               dataField: 'clearDateText',
               caption: lang['DATE_PRIORITY_ENDS']
           },
           {
-				"id":	'riPriorityByPoLineNumberListGrid5',
+				"id": 'riPriorityByPoLineNumberListGrid5',
               alignment: 'center',
               dataField: 'dateAdded',
-              dataType : 'date',
+              dataType !: 'date';
               caption: lang['DATE_ADDED_TO_SYSTEM']
           },
           {
-				"id":	'riPriorityByPoLineNumberListGrid6',
+				"id": 'riPriorityByPoLineNumberListGrid6',
               alignment: 'center',
               dataField: 'addedBy',
               caption: lang['ADDED_BY']
           },
           {
-				"id":	'riPriorityByPoLineNumberListGrid7',
+				"id": 'riPriorityByPoLineNumberListGrid7',
               alignment: 'center',
               dataField: 'addedByName',
               caption: lang['ADDED_BY_NAME']
           },
           {
-				"id":	'riPriorityByPoLineNumberListGrid8',
+				"id": 'riPriorityByPoLineNumberListGrid8',
               alignment: 'center',
               dataField: 'editDate',
-              dataType : 'date',
+              dataType !: 'date';
               caption: lang['DATE_REVISED']
           },
           {
-				"id":	'riPriorityByPoLineNumberListGrid9',
+				"id": 'riPriorityByPoLineNumberListGrid9',
               alignment: 'center',
               dataField: 'editBy',
               caption: lang['REVISED_BY']
           },
           {
-				"id":	'riPriorityByPoLineNumberListGrid10',
+				"id": 'riPriorityByPoLineNumberListGrid10',
               alignment: 'center',
               dataField: 'editByName',
               caption: lang['REVISED_BY_NAME']

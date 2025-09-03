@@ -12,7 +12,7 @@ import { FmeTypeCommentsComponent } from "./fmeTypeComments.component";
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { FmeTypeCommentsComponent } from "./fmeTypeComments.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/fmetypecomments'])
+// this.router.navigate(['/fmetypecomments']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('fmeTypeComments')])
+// this.router.navigate([this.navigationService.getRouteForState('fmeTypeComments')]);

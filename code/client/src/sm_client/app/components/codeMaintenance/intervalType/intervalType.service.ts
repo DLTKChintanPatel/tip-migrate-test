@@ -5,7 +5,7 @@ import { GtIntervalRequestDTO } from 'src/sm_client/app/common/dataservice/dto/g
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class IntervalTypeService {
@@ -16,7 +16,7 @@ export class IntervalTypeService {
   }
 
   deleteIntervalType(params: GtIntervalRequestDTO) {
-    return this.angularDataService.deleteIntervalType(params)
+    return this.angularDataService.deleteIntervalType(params);
       .pipe(map(response => response.body));
   }
 }

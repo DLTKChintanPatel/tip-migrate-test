@@ -5,7 +5,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { PersonnelTypeUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/personnelTypeUpdateRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
 export class TmPersonnelTypeService {
 

@@ -7,7 +7,7 @@ import { SaveJobCodeToSkillRelRequestDTO } from 'src/sm_client/app/common/datase
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class TmJobToSkillRelationService {
@@ -32,30 +32,30 @@ export class TmJobToSkillRelationService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'tmJobToSkillRelationGrid1',
+				"id": 'tmJobToSkillRelationGrid1',
                 alignment: 'center',
                 dataField: 'skillLevel',
                 caption: lang["SKILL_LEVEL"],
                 cssClass: 'uppercase',
                 "cellTemplate": "skillLevelViewTemplate",
-                "editCellTemplate": "skillLevelEditTemplate",
+                "editCellTemplate": "skillLevelEditTemplate"
             },
             {
-				"id":	'tmJobToSkillRelationGrid2',
+				"id": 'tmJobToSkillRelationGrid2',
                 alignment: 'center',
                 allowEditing: false,
                 dataField: 'skillDesc',
                 caption: lang["DESCRIPTION"]
             },
             {
-				"id":	'tmJobToSkillRelationGrid3',
+				"id": 'tmJobToSkillRelationGrid3',
                 alignment: 'center',
                 allowEditing: false,
                 dataField: 'origBusinessUnit',
                 caption: lang["ORIGINATING_BUSINESS_UNIT"]
             },
             {
-				"id":	'tmJobToSkillRelationGrid4',
+				"id": 'tmJobToSkillRelationGrid4',
                 alignment: 'center',
                 allowEditing: false,
                 dataField: 'businessUnit',

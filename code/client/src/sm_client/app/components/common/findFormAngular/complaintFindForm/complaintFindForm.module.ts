@@ -32,7 +32,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ],
     exports: [
         ComplaintFindFormComponent
-    ],
+    ]
 })
 class ComplaintFindFormModule { }
 

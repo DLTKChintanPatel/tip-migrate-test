@@ -58,49 +58,49 @@ export interface ChCcaExtendedDTO extends ChCca {
         CommonModule,
         TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
 })
 export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
     
-    stateName: string;
-    processClick: boolean;
-    siState: string;
-    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    loginIdGridData: GApprGroupsToLoginRel[];
-    loginIdGridHelper: GridHelper;
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-    chLineItem: ChCcaExtendedDTO;
-    chLineItemOrig: ChCcaExtendedDTO;
-    currentNumber: number;
-    letterHighest: string;
-    hasDependency: boolean;
-    internalUser: boolean;
-    dataLoading: boolean;
-    chTypeObject: ChType;
-    chPwAdmin: ChPwadmin;
-    isStatusViewOnly: boolean;
-    origIdx: number;
-    nextStatusAssignee: string;
-    assignToTemp: string;
-    isCreateApprovalGroup: boolean;
-    canEditThisStatus: boolean;
-    canEditWithoutReverse: boolean;
-    insertPaText: boolean;
-    inserCaText: boolean;
-    insertCauseText: boolean;
+    stateName: string,
+    processClick: boolean,
+    siState: string,
+    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    loginIdGridData: GApprGroupsToLoginRel[],
+    loginIdGridHelper: GridHelper,
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
+    chLineItem: ChCcaExtendedDTO,
+    chLineItemOrig: ChCcaExtendedDTO,
+    currentNumber: number,
+    letterHighest: string,
+    hasDependency: boolean,
+    internalUser: boolean,
+    dataLoading: boolean,
+    chTypeObject: ChType,
+    chPwAdmin: ChPwadmin,
+    isStatusViewOnly: boolean,
+    origIdx: number,
+    nextStatusAssignee: string,
+    assignToTemp: string,
+    isCreateApprovalGroup: boolean,
+    canEditThisStatus: boolean,
+    canEditWithoutReverse: boolean,
+    insertPaText: boolean,
+    inserCaText: boolean,
+    insertCauseText: boolean,
     validData: boolean;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
-    sortableOptionsGeneralView : TipUiSortableOptions;
-    sortableOptionsAdminDrawerView: TipUiSortableOptions;
+    stateParams: any,
+    sortableOptionsGeneralView !: TipUiSortableOptions;
+    sortableOptionsAdminDrawerView: TipUiSortableOptions,
     generalView: TipQaUiElement[] = [];
 
-    preventiveActionAttachSettings: TipAttachmentSettings;
-    correctiveActionAttachSettings: TipAttachmentSettings;
+    preventiveActionAttachSettings: TipAttachmentSettings,
+    correctiveActionAttachSettings: TipAttachmentSettings,
     causeAttachSettings: TipAttachmentSettings;
 
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild('loginIdGrid') loginIdDataGrid: GridComponent;
 
@@ -297,7 +297,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             },
             "stop": () => {
                 self.chTypeDomain.recordEdited = true;
-            },
+            }
         };
         this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView, this.updateChType.bind(this));
 
@@ -313,37 +313,37 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
     initAttachmentBars (): void {
         this.causeAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "CH",
+            "isViewOnly": false,
+            "moduleType": "CH",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.correctiveActionAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "CH",
+            "isViewOnly": false,
+            "moduleType": "CH",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.preventiveActionAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "CH",
+            "isViewOnly": false,
+            "moduleType": "CH",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.causeAttachSettings );
@@ -374,7 +374,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         // TODO: Fix hlog usage - $log.info("isElementValid --> " + element);
 
         if (element.isRequired && element.isCustomElement && this.customElementData && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F')
-         || this.isNullOrEmpty(this.customElementData[element.bindValue]))) { 
+         || this.isNullOrEmpty(this.customElementData[element.bindValue])) { 
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
@@ -412,7 +412,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             return;
         }
         this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-            drilldownType:  INFO_DRILLDOWN_TYPE.ASSIGNTO,
+            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
             drilldownValue: this.chLineItem.whoModified,
             businessUnit: this.chLineItem.businessUnit
         });
@@ -423,135 +423,135 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
         this.generalView = [
             {
-                "id":             "chLetter",
-                "elementType":    "input",
+                "id": "chLetter",
+                "elementType": "input",
                 "displayLabelID": "LETTER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-3',
-                "dataSource":     this.chLineItem,
+                "isVisible": true,
+                "isReadOnly": true,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dataSource": this.chLineItem,
                 "dataSourceName": "chLineItem",
-                "bindValue":      "chLetter",
-                "helpdoc_key":    "LETTER"
+                "bindValue": "chLetter",
+                "helpdoc_key": "LETTER"
             },
             {
-                "id":             "letterHighest",
-                "elementType":    "input",
+                "id": "letterHighest",
+                "elementType": "input",
                 "displayLabelID": "HIGHEST_LETTER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-3',
-                "dataSource":     this,
-                "bindValue":      "letterHighest",
-                "helpdoc_key":    "HIGHEST_LEVEL"
+                "isVisible": true,
+                "isReadOnly": true,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dataSource": this,
+                "bindValue": "letterHighest",
+                "helpdoc_key": "HIGHEST_LEVEL"
             },
             {
-                "id":                      "whoModified",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "REVISED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "width":                   'col-xs-6 col-sm-3 col-md-3',
-                "dataSource":              this.chLineItem,
-                "dataSourceName":          "chLineItem",
-                "bindValue":               "whoModified",
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
-                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
-            },
-            {
-                "id":             "dateModified",
-                "elementType":    "input",
-                "displayLabelID": "DATE_REVISED",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-3',
-                "dataSource":      this.chLineItem,
+                "id": "whoModified",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "REVISED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dataSource": this.chLineItem,
                 "dataSourceName": "chLineItem",
-                "bindValue":      "dateModified",
-                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
+                "bindValue": "whoModified",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownRevisedBy.bind(this),
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":                      "causeCode",
-                "elementType":             "codeWithDescription",
-                "displayLabelID":          "CAUSE_CODE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.chLineItem,
-                "dataSourceName":          "chLineItem",
-                "width":                   'col-xs-6 col-sm-3 col-md-3',
-                "dropdownselection":       "causeCodeList",
-                "bindValue":               "causeCode",
-                "codePropertyName":        "causeCode",
+                "id": "dateModified",
+                "elementType": "input",
+                "displayLabelID": "DATE_REVISED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dataSource": this.chLineItem,
+                "dataSourceName": "chLineItem",
+                "bindValue": "dateModified",
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
+            },
+            {
+                "id": "causeCode",
+                "elementType": "codeWithDescription",
+                "displayLabelID": "CAUSE_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.chLineItem,
+                "dataSourceName": "chLineItem",
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dropdownselection": "causeCodeList",
+                "bindValue": "causeCode",
+                "codePropertyName": "causeCode",
                 "descriptionPropertyName": "causeLongDesc",
-                "ngChangeEvent":           this.causeCodeModified.bind(this),
-                "drawRedBorder":           false,
-                "helpdoc_key":             "CAUSE_CODE"
+                "ngChangeEvent": this.causeCodeModified.bind(this),
+                "drawRedBorder": false,
+                "helpdoc_key": "CAUSE_CODE"
             },
             {
-                "id":                      "correctCode",
-                "elementType":             "codeWithDescription",
-                "displayLabelID":          "CORRECTIVE_ACTION",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":               this.chLineItem,
-                "dataSourceName":          "chLineItem",
-                "width":                   'col-xs-6 col-sm-3 col-md-3',
-                "dropdownselection":       "correctCodeList",
-                "bindValue":               "correctCode",
-                "codePropertyName":        "correctCode",
+                "id": "correctCode",
+                "elementType": "codeWithDescription",
+                "displayLabelID": "CORRECTIVE_ACTION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.chLineItem,
+                "dataSourceName": "chLineItem",
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dropdownselection": "correctCodeList",
+                "bindValue": "correctCode",
+                "codePropertyName": "correctCode",
                 "descriptionPropertyName": "correctLongDesc",
-                "ngChangeEvent":           this.correctCodeModified.bind(this),
-                "drawRedBorder":           false,
-                "helpdoc_key":             "CORRECTIVE_ACTION"
+                "ngChangeEvent": this.correctCodeModified.bind(this),
+                "drawRedBorder": false,
+                "helpdoc_key": "CORRECTIVE_ACTION"
             },
             {
-                "id":                      "causeDescription",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "CAUSE_DESCRIPTION",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "width":                   'col-xs-12 col-sm-6 col-md-6',
-                "dataSource":               this.chLineItem,
-                "dataSourceName":           "chLineItem",
-                "bindValue":               "causeDescription",
-                "attachmentSettings":      this.causeAttachSettings,
-                "attachmentSaveEvent":     this.saveCauseAttachments.bind(this),
-                "ngChangeEvent":           this.updateCauseDescription.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoForChProduct.bind(this),
-                "helpdoc_key":             "CAUSE_DESCRIPTION"
+                "id": "causeDescription",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "CAUSE_DESCRIPTION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "width": 'col-xs-12 col-sm-6 col-md-6',
+                "dataSource": this.chLineItem,
+                "dataSourceName": "chLineItem",
+                "bindValue": "causeDescription",
+                "attachmentSettings": this.causeAttachSettings,
+                "attachmentSaveEvent": this.saveCauseAttachments.bind(this),
+                "ngChangeEvent": this.updateCauseDescription.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForChProduct.bind(this),
+                "helpdoc_key": "CAUSE_DESCRIPTION"
             },
             {
-                "id":                      "correctiveActionDescription",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "CORRECTIVE_ACTION_DESCRIPTION",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "width":                   'col-xs-12 col-sm-6 col-md-6',
-                "dataSource":               this.chLineItem,
-                "dataSourceName":           "chLineItem",
-                "bindValue":               "correctiveActionDescription",
-                "attachmentSettings":      this.correctiveActionAttachSettings,
-                "attachmentSaveEvent":     this.saveCorrectiveActionAttachments.bind(this),
-                "ngChangeEvent":           this.updateCorrectiveActionDescription.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoForChProduct.bind(this),
-                "helpdoc_key":             "CORRECTIVE_ACTION_DESCRIPTION"
+                "id": "correctiveActionDescription",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "CORRECTIVE_ACTION_DESCRIPTION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "width": 'col-xs-12 col-sm-6 col-md-6',
+                "dataSource": this.chLineItem,
+                "dataSourceName": "chLineItem",
+                "bindValue": "correctiveActionDescription",
+                "attachmentSettings": this.correctiveActionAttachSettings,
+                "attachmentSaveEvent": this.saveCorrectiveActionAttachments.bind(this),
+                "ngChangeEvent": this.updateCorrectiveActionDescription.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForChProduct.bind(this),
+                "helpdoc_key": "CORRECTIVE_ACTION_DESCRIPTION"
             },
             {
-                "id":                      "preventiveActionDescription",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "PREVENTIVE_ACTION_DESCRIPTION",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "width":                   'col-xs-12 col-sm-6 col-md-6',
-                "dataSource":              this.chLineItem,
-                "dataSourceName":          "chLineItem",
-                "bindValue":               "preventiveActionDescription",
-                "attachmentSettings":      this.preventiveActionAttachSettings,
-                "attachmentSaveEvent":     this.savePreventiveActionAttachments.bind(this),
-                "ngChangeEvent":           this.updatePreventiveActionDescription.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoForChProduct.bind(this),
-                "helpdoc_key":             "PREVENTATIVE_ACTION_DESCRIPTION"
+                "id": "preventiveActionDescription",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "PREVENTIVE_ACTION_DESCRIPTION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "width": 'col-xs-12 col-sm-6 col-md-6',
+                "dataSource": this.chLineItem,
+                "dataSourceName": "chLineItem",
+                "bindValue": "preventiveActionDescription",
+                "attachmentSettings": this.preventiveActionAttachSettings,
+                "attachmentSaveEvent": this.savePreventiveActionAttachments.bind(this),
+                "ngChangeEvent": this.updatePreventiveActionDescription.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForChProduct.bind(this),
+                "helpdoc_key": "PREVENTATIVE_ACTION_DESCRIPTION"
             }
         ];
 
@@ -608,9 +608,9 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         let chLineList: ChCca[] = lodash.cloneDeep( this.chDomainData.causeCorrectiveActions );
         let params: ChCcaListDTO = {
             "causeCorrectiveActions": chLineList,
-            "chsn":                   this.chRecord.chsn,
-            "businessUnit":           this.userData.businessUnit,
-            "loginId":                this.userData.loginId
+            "chsn": this.chRecord.chsn,
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId
         };
 
         this.domain.clearMemoText();
@@ -619,8 +619,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             super.saveAndCleanup( params, cleanup );
             return Promise.resolve();
         } else {
-            return firstValueFrom(this.chCauseCorrectiveActionService.saveCaCoForCh( params ))
-                .then( data => {
+            return firstValueFrom(this.chCauseCorrectiveActionService.saveCaCoForCh( params )).then( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     let message = data.message;
                     if ( message ) {
@@ -648,11 +647,11 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
     checkFromState (): void {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
         } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]);
         }
     }
 
@@ -730,7 +729,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     //             "chLetter":     this.chLineItem.chLetter
     //         };
     //         this.chCauseCorrectiveActionService.checkModifyChlineC(params).then(data => {
-    //             this.hasDependency = !data.modifiable;
+    //             this.hasDependency = !data.modifiable,
     //             this.enableDisableFields();
     //         });
     //     }
@@ -770,9 +769,9 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     loadMemoTextForLetter (): void {
         let self = this;
         let causeMemoReqDto: MemoRequestDTO = {
-            "moduleType":   "CH",
-            "rStatus":      "A",
-            "mtsn":         this.chLineItem.causeMtsn,
+            "moduleType": "CH",
+            "rStatus": "A",
+            "mtsn": this.chLineItem.causeMtsn,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -782,9 +781,8 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             if ( caMemoText != null ) {
                 this.chLineItem.causeDescription = caMemoText;
             } else {
-                this.chCauseCorrectiveActionService.getMemoText( causeMemoReqDto )
-                    .subscribe( data => {
-                        self.chLineItem.causeDescription = data.text;
+                this.chCauseCorrectiveActionService.getMemoText( causeMemoReqDto ).subscribe( data => {
+                        self.chLineItem.causeDescription = data.text,
                         self.domain.setMemoText( causeMemoReqDto.mtsn, data.text );
                     } );
             }
@@ -793,9 +791,9 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         }
 
         let correctMemoReqDto: MemoRequestDTO = {
-            "moduleType":   "CH",
-            "rStatus":      "A",
-            "mtsn":         this.chLineItem.correctMtsn,
+            "moduleType": "CH",
+            "rStatus": "A",
+            "mtsn": this.chLineItem.correctMtsn,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -805,9 +803,8 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             if ( coMemoText != null ) {
                 this.chLineItem.correctiveActionDescription = coMemoText;
             } else {
-                this.chCauseCorrectiveActionService.getMemoText( correctMemoReqDto )
-                    .subscribe( data => {
-                        self.chLineItem.correctiveActionDescription = data.text;
+                this.chCauseCorrectiveActionService.getMemoText( correctMemoReqDto ).subscribe( data => {
+                        self.chLineItem.correctiveActionDescription = data.text,
                         self.domain.setMemoText( correctMemoReqDto.mtsn, data.text );
                     } );
             }
@@ -816,9 +813,9 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         }
 
         let preventMemoReqDto: MemoRequestDTO = {
-            "moduleType":   "CH",
-            "rStatus":      "A",
-            "mtsn":         this.chLineItem.preventMtsn,
+            "moduleType": "CH",
+            "rStatus": "A",
+            "mtsn": this.chLineItem.preventMtsn,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -828,9 +825,8 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             if ( coMemoText != null ) {
                 this.chLineItem.preventiveActionDescription = coMemoText;
             } else {
-                this.chCauseCorrectiveActionService.getMemoText( preventMemoReqDto )
-                    .subscribe( data => {
-                        self.chLineItem.preventiveActionDescription = data.text;
+                this.chCauseCorrectiveActionService.getMemoText( preventMemoReqDto ).subscribe( data => {
+                        self.chLineItem.preventiveActionDescription = data.text,
                         self.domain.setMemoText( preventMemoReqDto.mtsn, data.text );
                     } );
             }
@@ -881,7 +877,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     resetMemoTextFlags (): void {
         console.log( "resetMemoTextFlags" );
         if ( this.chDomainData.causeCorrectiveActions ) {
-            for ( let i = 0; i < this.chDomainData.causeCorrectiveActions.length; i++ ) {
+            for (let i = 0; i < this.chDomainData.causeCorrectiveActions.length; i++) {
                 this.chDomainData.causeCorrectiveActions[i].isCauseTextRevised = 'F';
                 this.chDomainData.causeCorrectiveActions[i].isCaTextRevised = 'F';
                 this.chDomainData.causeCorrectiveActions[i].isPaTextRevised = 'F';
@@ -966,7 +962,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         this.warningMessage = '';
         this.origIdx = this.currentNumber;
 
-        for ( let i = 0; i < this.chDomainData.causeCorrectiveActions.length; i++ ) {
+        for (let i = 0; i < this.chDomainData.causeCorrectiveActions.length; i++) {
             if ( this.currentNumber != i ) {
                 this.currentNumber = i;
                 this.chLineItem = this.getCHLine( this.chDomainData.causeCorrectiveActions, this.getLetterFromNumber( this.currentNumber ) );
@@ -992,10 +988,10 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     processToNextChStatus (): void {
         let self = this;
         let params: ChProcessToNextStatusRequestDTO = {
-            "chsn":                       this.chRecord.chsn,
-            "businessUnit":               this.userData.businessUnit,
-            "isCreateApprovalGroup":      false,
-            "loginId":                    this.userData.loginId
+            "chsn": this.chRecord.chsn,
+            "businessUnit": this.userData.businessUnit,
+            "isCreateApprovalGroup": false,
+            "loginId": this.userData.loginId
         };
         this.chCauseCorrectiveActionService.getNextStatusAssignTo( params ).subscribe( data => {
             if ( data.message ) {
@@ -1008,11 +1004,10 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                         self.processToNextStatus();
                     } else {
                         let approvalDataParams: ApprovalGroupRequestDTO = {
-                            "businessUnit":  self.userData.businessUnit,
+                            "businessUnit": self.userData.businessUnit,
                             "approvalGroup": self.nextStatusAssignee
                         };
-                        self.chCauseCorrectiveActionService.getApprovalData( approvalDataParams )
-                            .subscribe( result => {
+                        self.chCauseCorrectiveActionService.getApprovalData( approvalDataParams ).subscribe( result => {
                                 if ( result.message ) {
                                     this.messageDialogBoxService.show(this.getVariMessage(result.message), MESSAGE_DIALOG_BOX.OK);
                                 } else {
@@ -1037,7 +1032,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     clickOkWarnModal (): void {
         hideModal("#warningMessChCause");
         if ( this.warningMessage == this.vari[0].SAVE_IDENTIFICATION_FIRST ) {
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chidentification')]));
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chidentification')]);
             // super.navigateToPage( 'chidentification' );
         } else {
             this.doFocus();
@@ -1059,13 +1054,12 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     processToNextStatus () {
         let self = this;
         let params: ChProcessToNextStatusRequestDTO = {
-            "chsn":                       this.chRecord.chsn,
-            "businessUnit":               this.userData.businessUnit,
-            "loginId":                    this.userData.loginId,
-            "chWhoResp":                  this.chRecord.chWhoResp
+            "chsn": this.chRecord.chsn,
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "chWhoResp": this.chRecord.chWhoResp
         };
-        this.chCauseCorrectiveActionService.processToNextChStatus( params )
-            .subscribe( data => {
+        this.chCauseCorrectiveActionService.processToNextChStatus( params ).subscribe( data => {
                 if ( data.message && data.message == "THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES" ) {
                     this.messageDialogBoxService.show(this.getVariMessage("THE_ASSOCIATED_POPUP_IS_NOT_COMPLETE_WITH_ALL_REQUIRED_DATA_ENTRIES"), MESSAGE_DIALOG_BOX.OK);
                 } else if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
@@ -1080,19 +1074,18 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                             fromModule: "CH_APPROVALS"
                         }
                         this.domain.reassignFindFormComponent.loadComponent().then(reassignFindForm => {
-                            this.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                            this.isCreateApprovalGroup = data.isCreateApprovalGroup,
                             reassignFindForm.showPersonApprovalFindForm();
                         })
                     } else {
                         let reqParams: ChRecordGetRequestDTO = {
-                            "chnumber":       data.chRecord.chnumber,
-                            "loginId":        self.userData.loginId,
-                            "businessUnit":   self.userData.businessUnit,
-                            "chsn":           data.chRecord.chsn,
+                            "chnumber": data.chRecord.chnumber,
+                            "loginId": self.userData.loginId,
+                            "businessUnit": self.userData.businessUnit,
+                            "chsn": data.chRecord.chsn,
                             "securityGroups": self.userData.securityGroups
                         };
-                        self.chCauseCorrectiveActionService.getChRecord( reqParams )
-                            .subscribe( chData => {
+                        self.chCauseCorrectiveActionService.getChRecord( reqParams ).subscribe( chData => {
                                 if ( chData.message ) {
                                     this.messageDialogBoxService.show(this.getVariMessage(chData.message), MESSAGE_DIALOG_BOX.OK);
                                 } else {
@@ -1112,15 +1105,15 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
     changeState (): void {
         if ( this.chRecord.chStatus == 'WPD' ) {
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chdiscrepancy')]));
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chdiscrepancy')]);
             super.navigateToPage( 'chdiscrepancy' );
         } else if ( this.chRecord.chStatus == 'WD' ) {
             super.navigateToPage( 'chdisposition' );
         } else if ( this.chRecord.chStatus == 'WA' ) {
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chapprovals')]));
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chapprovals')]);
             super.navigateToPage( 'chapprovals' );
         } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS' ) {
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chclosure')]));
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chclosure')]);
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chTypeObject.typeClsPopup == 83 && this.chRecord.chStatus == 'WCL') : false;
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
         }
@@ -1136,10 +1129,10 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             let typeRev = self.chTypeObject.typeRev;
             let businessUnit = this.chTypeObject.businessUnit;
             let params: LoadLayoutRequestDTO = {
-                "loginId":      self.userData.loginId,
-                "screenName":   self.name,
-                "typeCode":     chType,
-                "typeRev":      typeRev,
+                "loginId": self.userData.loginId,
+                "screenName": self.name,
+                "typeCode": chType,
+                "typeRev": typeRev,
                 "businessUnit": businessUnit
             };
             super.loadUILayout( params ).then( result => {
@@ -1179,10 +1172,10 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                         self.canEditThisStatus = ( self.chRecord.chStatus == "WCA" );
                         if ( !self.canEditThisStatus ) {
                             switch ( self.chRecord.chStatus ) {
-                                case "VD":
+                                case "VD":;
                                     self.canEditWithoutReverse = false;
                                     break;
-                                default:
+                                default:;
                                     self.canEditWithoutReverse = ( self.chPwAdmin.alwEditWoRev == 'T' ) ? true : false;
                             }
                         }
@@ -1298,10 +1291,10 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         let uiLayoutString = JSON.stringify( uiLayout ); //Angular toJson strips out any $$ properties.
 
         let params: SaveLayoutRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     this.chTypeObject.chType,
-            "typeRev":      this.chTypeObject.typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": this.chTypeObject.chType,
+            "typeRev": this.chTypeObject.typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -1319,7 +1312,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
     openTaskPlanning (): void {
         let params = {
             "currentLetter": this.chLineItem.chLetter,
-            "fromState":     this.stateName
+            "fromState": this.stateName
         };
         // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chtaskplan')]), { queryParams: params });
         super.navigateToPage( 'chtaskplan', params );
@@ -1329,8 +1322,8 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         if ( this.chRecord && this.chRecord.chSupplier) {
             let self = this;
             let params: SupplierDefaultContactRequestDTO = {
-                "supplier":     this.chRecord.chSupplier,
-                "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
+                "supplier": this.chRecord.chSupplier,
+                "siteCode": this.isNullOrEmpty( this.chRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
                 "businessUnit": this.chRecord.businessUnit
             };
             this.complainthandlingservice.getSupplierDefaultContacts( params ).subscribe( data => {
@@ -1396,7 +1389,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
         var doLogout = true;
         if ( this.chRecord ) {
             switch ( eventType ) {
-                case "stateChange":
+                case "stateChange":;
                     super.cleanup();
                     // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                     if (this.domain.isChUpdating) {
@@ -1413,7 +1406,7 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                     this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     doLogout = false;
                     break;
-                case "tip:download":
+                case "tip!: download":;
                     if ( this.causeAttachSettings.viewingDoc || this.correctiveActionAttachSettings.viewingDoc || this.preventiveActionAttachSettings.viewingDoc) {
                         this.causeAttachSettings.viewingDoc = false;
                         this.correctiveActionAttachSettings.viewingDoc = false;
@@ -1421,10 +1414,10 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                         doLogout = false;
                     }
                     break;
-                case "unloadHandler":
+                case "unloadHandler":;
                     super.cleanup("unloadHandler");
                     break;
-                case "tip:logout":
+                case "tip!: logout":;
                     super.cleanup();
                     if ( this.chRecord && this.chRecord.chsn > 0 ) {
                         this.saveData( true );
@@ -1446,18 +1439,18 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             let self = this;
             let params: ChProcessToNextStatusRequestDTO = {
 
-                "chsn":                       this.chRecord.chsn,
-                "chType":                     this.chTypeObject.typeCode,
-                "businessUnit":               this.userData.businessUnit,
-                "loginId":                    this.userData.loginId,
-                "groupId":                    approvalGroup,
-                "chWhoResp":                  newWhoResp,
-                "isInternalUser":             this.internalUser,
-                "isCreateApprovalGroup":      true,
+                "chsn": this.chRecord.chsn,
+                "chType": this.chTypeObject.typeCode,
+                "businessUnit": this.userData.businessUnit,
+                "loginId": this.userData.loginId,
+                "groupId": approvalGroup,
+                "chWhoResp": newWhoResp,
+                "isInternalUser": this.internalUser,
+                "isCreateApprovalGroup": true
 
             };
             this.chCauseCorrectiveActionService.processToNextChStatus(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if ( message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -1511,31 +1504,31 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
 
     openStandardTextFind(insertCauseText: boolean, inserCaText: boolean, insertPaText: boolean): void {
         this.domain.standardTextFindFormComponent.loadComponent().then(standardTextFindForm => {
-            this.insertCauseText = insertCauseText;
+            this.insertCauseText = insertCauseText,
             this.inserCaText = inserCaText;
             this.insertPaText = insertPaText;
             this.domain.standartTextAppliesToModule = "appliesToChCause";
             if (insertCauseText) {
                 let copyToAttachmentDTO = {
-                    "moduleType":    this.causeAttachSettings.moduleType,
-                    "rStatus":       "A",
-                    "businessUnit":  this.causeAttachSettings.businessUnit,
+                    "moduleType": this.causeAttachSettings.moduleType,
+                    "rStatus": "A",
+                    "businessUnit": this.causeAttachSettings.businessUnit,
                     "attachmentGrp": this.causeAttachSettings.attachmentGrp
                 };
                 standardTextFindForm.showFindForm(false, copyToAttachmentDTO, this.domain.standartTextAppliesToModule);
             } else if (inserCaText) {
                 let copyToAttachmentDTO = {
-                    "moduleType":    this.correctiveActionAttachSettings.moduleType,
-                    "rStatus":       "A",
-                    "businessUnit":  this.correctiveActionAttachSettings.businessUnit,
+                    "moduleType": this.correctiveActionAttachSettings.moduleType,
+                    "rStatus": "A",
+                    "businessUnit": this.correctiveActionAttachSettings.businessUnit,
                     "attachmentGrp": this.correctiveActionAttachSettings.attachmentGrp
                 };
                 standardTextFindForm.showFindForm(false, copyToAttachmentDTO, this.domain.standartTextAppliesToModule);
             } else {
                 let copyToAttachmentDTO = {
-                    "moduleType":    this.preventiveActionAttachSettings.moduleType,
-                    "rStatus":       "A",
-                    "businessUnit":  this.preventiveActionAttachSettings.businessUnit,
+                    "moduleType": this.preventiveActionAttachSettings.moduleType,
+                    "rStatus": "A",
+                    "businessUnit": this.preventiveActionAttachSettings.businessUnit,
                     "attachmentGrp": this.preventiveActionAttachSettings.attachmentGrp
                 };
                 standardTextFindForm.showFindForm(false, copyToAttachmentDTO, this.domain.standartTextAppliesToModule);
@@ -1620,9 +1613,9 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 causeAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachGrpCause : 0,
                     attachmentGrp: savedLine.attachGrpCause ?? 0,
-                    moduleType:    causeAttachment.settings.moduleType,
-                    businessUnit:  causeAttachment.settings.businessUnit,
-                    seqSuppNum:    savedLine.chsn?.toString(),
+                    moduleType: causeAttachment.settings.moduleType,
+                    businessUnit: causeAttachment.settings.businessUnit,
+                    seqSuppNum: savedLine.chsn?.toString(),
                     attachBarName: "Cause Description"
                 });
             }
@@ -1630,9 +1623,9 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 correctiveAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachGrpCorr : 0,
                     attachmentGrp: savedLine.attachGrpCorr ?? 0,
-                    moduleType:    correctiveAttachment.settings.moduleType,
-                    businessUnit:  correctiveAttachment.settings.businessUnit,
-                    seqSuppNum:    savedLine.chsn?.toString(),
+                    moduleType: correctiveAttachment.settings.moduleType,
+                    businessUnit: correctiveAttachment.settings.businessUnit,
+                    seqSuppNum: savedLine.chsn?.toString(),
                     attachBarName: "Corrective Action Description"
                 });
             }
@@ -1640,9 +1633,9 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
                 preventiveAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevLine ? prevLine.attachGrpPrev : 0,
                     attachmentGrp: savedLine.attachGrpPrev ?? 0,
-                    moduleType:    preventiveAttachment.settings.moduleType,
-                    businessUnit:  preventiveAttachment.settings.businessUnit,
-                    seqSuppNum:    savedLine.chsn?.toString(),
+                    moduleType: preventiveAttachment.settings.moduleType,
+                    businessUnit: preventiveAttachment.settings.businessUnit,
+                    seqSuppNum: savedLine.chsn?.toString(),
                     attachBarName: "Preventive Action Description"
                 });
             }

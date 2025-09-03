@@ -22,16 +22,16 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class TitleOccupationQuery extends TitleOccupationCommonController implements OnInit, OnDestroy {
-    titleOccupationQueryService: TitleOccupationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: TitleOccupationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    titleOccupationQueryService: TitleOccupationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: TitleOccupationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     titleOccupationQuery: any;
 
     constructor(titleOccupationQueryService: TitleOccupationQueryService, angularDataService: AngularDataService, 
-        titleOccupationDomain: TitleOccupationDomain, messageDialogBoxService: MessageDialogBoxService, 
+        titleOccupationDomain: TitleOccupationDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("titleOccupationQuery", angularDataService, navigationService, titleOccupationDomain, tipSharedService);
 
@@ -63,16 +63,15 @@ export class TitleOccupationQuery extends TitleOccupationCommonController implem
 
     performQuery() {
         let params: TitleOccupationQueryRequestDTO = {
-            "personnelTitle":     this.titleOccupationQuery.personnelTitle,
+            "personnelTitle": this.titleOccupationQuery.personnelTitle,
             "personnelTitleDesc": this.titleOccupationQuery.personnelTitleDesc,
             "rStatus":            this.domain.active == true
                 ? "A"
-                : (this.domain.active == false ? "I" : this.domain.active),
+                : (this.domain.active == false ? "I" !: this.domain.active);
             "includeChildBU": this.titleOccupationQuery.includeChildBU
         };
 
-        this.titleOccupationQueryService.getTitleOccupationQueryResult(params)
-        .subscribe(data => {
+        this.titleOccupationQueryService.getTitleOccupationQueryResult(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

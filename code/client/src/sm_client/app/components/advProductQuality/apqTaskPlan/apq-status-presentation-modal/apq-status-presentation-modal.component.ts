@@ -28,14 +28,14 @@ export class ApqStatusPresentationModalComponent {
     @Input() lang: any;
 
     enums = new Enums();
-    apqStatusPresentationContainer: string;
-    gridVisible: boolean;
-    apqRecordWithDetails: ApqProcessHeaderInfo;
-    taskList: ApqTaskPlan[];
-    includeDetails: boolean;
-    headerTaskList: ApqTaskPlan[];
-    apqStatusPresentationGridConfig: TipGridConfig<ApqTaskPlan>;
-    taskListForGantt: ApqTaskPlan[];
+    apqStatusPresentationContainer: string,
+    gridVisible: boolean,
+    apqRecordWithDetails: ApqProcessHeaderInfo,
+    taskList: ApqTaskPlan[],
+    includeDetails: boolean,
+    headerTaskList: ApqTaskPlan[],
+    apqStatusPresentationGridConfig: TipGridConfig<ApqTaskPlan>,
+    taskListForGantt: ApqTaskPlan[],
     childTaskListMap: Map<number, ApqTaskPlan[]>;
 
     @ViewChild(GridComponent) apqStatusPresentationGrid: GridComponent;

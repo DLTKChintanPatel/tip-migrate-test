@@ -22,11 +22,11 @@ import { Router } from '@angular/router';
     imports: [FormsModule, CommonModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class AmPassFailCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
-    amPassFailCodeQueryService: AmPassFailCodeQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AmPassFailCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    amPassFailCodeQueryService: AmPassFailCodeQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AmPassFailCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -52,10 +52,10 @@ export class AmPassFailCodeQuery extends BaseComponentController implements OnIn
 
     queryData(){
         let params: AmPassFailCodesRequestDTO = {
-            pfCode : this.domain.userData.pfCodeQuery,
-            rStatus: this.domain.userData.active == true ? "A" : "I",
-            pfCodeDesc : this.domain.userData.pfCodeDescQuery,
-            pfCodeStatus:this.domain.userData.pfCodeStatQuery,
+            pfCode !: this.domain.userData.pfCodeQuery;
+            rStatus: this.domain.userData.active == true ? "A" !: "I";
+            pfCodeDesc !: this.domain.userData.pfCodeDescQuery;
+            pfCodeStatus: this.domain.userData.pfCodeStatQuery,
             businessUnit: this.userData.businessUnit,
             queryLbu: this.domain.userData.usingChildren
         };

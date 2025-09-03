@@ -8,11 +8,11 @@ import { PassOrFailCodeRelationComponent } from './passOrFailCodeRelation.compon
 
   name: "app.amtype.amtyperelations.passorfailcoderelation",
   url: "/passorfailcoderelation",
-  component: PassOrFailCodeRelationComponent,
+  component: PassOrFailCodeRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { PassOrFailCodeRelationComponent } from './passOrFailCodeRelation.compon
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/passorfailcoderelation'])
+// this.router.navigate(['/passorfailcoderelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('passOrFailCodeRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('passOrFailCodeRelation')]);

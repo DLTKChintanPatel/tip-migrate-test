@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class RiClauseList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    riClauseListService: RiClauseListService;
-    domain: RiClauseDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    riClauseListService: RiClauseListService,
+    domain: RiClauseDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GClauseCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(riClauseListService: RiClauseListService, angularDataService: AngularDataService,
-        riClauseDomain: RiClauseDomain, 
+        riClauseDomain: RiClauseDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riClauseList", angularDataService, navigationService, riClauseDomain, tipSharedService);
 

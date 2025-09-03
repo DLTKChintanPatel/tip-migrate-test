@@ -17,7 +17,7 @@ import { Observable } from 'rxjs';
 import { Subject } from 'rxjs';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ItemMasterService {
@@ -70,14 +70,14 @@ export class ItemMasterService {
     }
 
     getMemoText(params: MemoRequestDTO) {
-        return this.angularDataService.getMemo(params)
+        return this.angularDataService.getMemo(params);
             .pipe(map(response => response.body));
     }
 
     getUpdateTcBomListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'itemMasterGrid1',
+				"id": 'itemMasterGrid1',
                 "alignment": 'center',
                 "dataField": 'bomRecordLock',
                 "caption": lang['BOM_RECORD_LOCKED'],
@@ -85,7 +85,7 @@ export class ItemMasterService {
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.bomRecordLock == 'T' || data.bomRecordLock == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -130,7 +130,7 @@ export class ItemMasterService {
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.traceBySerialNumber == 'T' || data.traceBySerialNumber == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -140,7 +140,7 @@ export class ItemMasterService {
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.traceByLotCode == 'T' || data.traceByLotCode == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -150,7 +150,7 @@ export class ItemMasterService {
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.traceByDateCode == 'T' || data.traceByDateCode == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -160,7 +160,7 @@ export class ItemMasterService {
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.traceByReceiverNumber == 'T' || data.traceByReceiverNumber == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -170,7 +170,7 @@ export class ItemMasterService {
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.traceByHeatCode == 'T' || data.traceByHeatCode == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -180,7 +180,7 @@ export class ItemMasterService {
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.traceByTraceCode == 'T' || data.traceByTraceCode == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -190,7 +190,7 @@ export class ItemMasterService {
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.traceByWorkOrder == 'T' || data.traceByWorkOrder == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -200,7 +200,7 @@ export class ItemMasterService {
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.traceByUid == 'T' || data.traceByUid == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -210,7 +210,7 @@ export class ItemMasterService {
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.traceByUid == 'T' || data.traceByUid == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -225,7 +225,7 @@ export class ItemMasterService {
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.timeControlledItem == 'T' || data.timeControlledItem == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -235,7 +235,7 @@ export class ItemMasterService {
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.softwareRequired == 'T' || data.softwareRequired == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -251,7 +251,7 @@ export class ItemMasterService {
                         cellvalue = lang['CSCI'];
                     }
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -266,7 +266,7 @@ export class ItemMasterService {
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.traceByInventoryItemNumber == 'T' || data.traceByInventoryItemNumber == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',

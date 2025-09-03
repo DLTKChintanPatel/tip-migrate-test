@@ -8,11 +8,11 @@ import { ChToNcRelation } from "./chToNcRelation.component";
 
   name: "app.chreports.chtoncrelation",
   url: "/chtoncrelation",
-  component: ChToNcRelation,
+  component: ChToNcRelation
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ChToNcRelation } from "./chToNcRelation.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chtoncrelation'])
+// this.router.navigate(['/chtoncrelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chToNcRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('chToNcRelation')]);

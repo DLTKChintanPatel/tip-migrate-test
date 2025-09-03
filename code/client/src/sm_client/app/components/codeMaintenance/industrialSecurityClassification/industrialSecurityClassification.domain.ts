@@ -11,23 +11,23 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type IndustrialSecurityClassificationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class IndustrialSecurityClassificationDomain extends EventQueueService<IndustrialSecurityClassificationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtIndustrialSecClassResponseDTO, IndustrialSecurityClassificationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GtIndustrialSecClassResponseDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GtIndustrialSecClassResponseDTO;
-    originalGridData: (GtIndustrialSecClassResponseDTO) [];
-    newRecord: boolean;
-    queryData: IndustrialSecurityClassificationQueryData;
-    userData: IndustrialSecurityClassificationQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (GtIndustrialSecClassResponseDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GtIndustrialSecClassResponseDTO,
+    originalGridData: (GtIndustrialSecClassResponseDTO) [],
+    newRecord: boolean,
+    queryData: IndustrialSecurityClassificationQueryData,
+    userData: IndustrialSecurityClassificationQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -118,7 +118,7 @@ export class IndustrialSecurityClassificationDomain extends EventQueueService<In
 
     getNewRecord(userData: any) {
         return {
-            "businessUnit":         userData.businessUnit,
+            "businessUnit": userData.businessUnit
         };
     }
 

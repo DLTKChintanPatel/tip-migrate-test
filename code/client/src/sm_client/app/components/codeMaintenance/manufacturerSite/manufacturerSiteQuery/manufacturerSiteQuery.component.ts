@@ -21,11 +21,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class ManufacturerSiteQuery extends BaseComponentController {
-    manufacturerSiteQueryService: ManufacturerSiteQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ManufacturerSiteDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    manufacturerSiteQueryService: ManufacturerSiteQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ManufacturerSiteDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(manufacturerSiteQueryService: ManufacturerSiteQueryService, angularDataService: AngularDataService, 
@@ -44,8 +44,7 @@ export class ManufacturerSiteQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.manufacturerSiteQueryService.getManufacturerSiteList(params)
-            .subscribe(data => {
+        this.manufacturerSiteQueryService.getManufacturerSiteList(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

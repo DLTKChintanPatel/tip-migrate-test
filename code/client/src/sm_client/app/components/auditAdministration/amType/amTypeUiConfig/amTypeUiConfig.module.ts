@@ -23,7 +23,7 @@ import { AmTypeUiConfigAmResultModule } from './amTypeUiConfigAmResult/amTypeUiC
         AmTypeUiConfigAmIdentificationModule,
         AmTypeUiConfigAmResultModule,
         AmTypeUiConfigComponent
-    ],
+    ]
 })
 class AmTypeUiConfigModule { }
 

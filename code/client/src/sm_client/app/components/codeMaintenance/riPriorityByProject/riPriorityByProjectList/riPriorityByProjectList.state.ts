@@ -12,7 +12,7 @@ import {RiPriorityByProjectList} from './riPriorityByProjectList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {RiPriorityByProjectList} from './riPriorityByProjectList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/riprioritybyprojectlist'])
+// this.router.navigate(['/riprioritybyprojectlist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riPriorityByProjectList')])
+// this.router.navigate([this.navigationService.getRouteForState('riPriorityByProjectList')]);

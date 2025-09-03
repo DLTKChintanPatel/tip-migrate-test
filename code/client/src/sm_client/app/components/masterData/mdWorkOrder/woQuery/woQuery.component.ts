@@ -38,15 +38,15 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDateFieldModule,        DxCheckBoxModule,        FormsModule
     ],})
 export class  WOQueryComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    customerNumberMRUValues: string[];
-    allOpenStatusSelected: boolean;
-    toggleBtn: string;
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    customerNumberMRUValues: string[],
+    allOpenStatusSelected: boolean,
+    toggleBtn: string,
     dataObject: QueryType = {};
-    selectedWOStatusList: string[];
-    workOrderQueryResult: WorkOrderQueryResult[];
-    woFindField: string;
+    selectedWOStatusList: string[],
+    workOrderQueryResult: WorkOrderQueryResult[],
+    woFindField: string,
     workOrderStatusList: WoStatusType[];
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
@@ -168,19 +168,19 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
     initializeWorkOrderStatuseLists(): void {
         this.workOrderStatusList = [
             {
-                "key":     "REL",
+                "key": "REL",
                 "display": this.vari[0].RELEASED
             },
             {
-                "key":     "WIP",
+                "key": "WIP",
                 "display": this.vari[0].STARTED
             },
             {
-                "key":     "CLS",
+                "key": "CLS",
                 "display": this.vari[0].CANCELLED
             },
             {
-                "key":     "CMP",
+                "key": "CMP",
                 "display": this.vari[0].COMPLETE
             }
         ];
@@ -200,8 +200,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.woQueryService.getPreWOQueryData(params)
-            .subscribe(data => {
+        this.woQueryService.getPreWOQueryData(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -385,8 +384,8 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
             let userData = this.angularDataService.getUser().getUserData();
             let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": value,
-                "businessUnit":   userData.businessUnit,
-                "drilldownType":  type
+                "businessUnit": userData.businessUnit,
+                "drilldownType": type
             };
             this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);
@@ -396,66 +395,66 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
 
     setBaseParams(): WorkOrderQueryRequestDTO {
         return {
-            "businessUnit":            this.userData.businessUnit ? this.userData.businessUnit : null,
-            "RStatus":                 this.dataObject.mdActive ? 'A' : 'I',
-            "workOrder":               this.dataObject.mdWorkOrder ? this.dataObject.mdWorkOrder : null,
-            "workOrderStatus":         this.dataObject.mdWOStatus ? this.dataObject.mdWOStatus : [],
-            "workOrderType":           this.dataObject.mdWOType ? this.dataObject.mdWOType : null,
-            "partNumber":              this.dataObject.mdPartNumber ? this.dataObject.mdPartNumber : null,
-            "partRevision":            this.dataObject.mdPartRevision ? this.dataObject.mdPartRevision : null,
-            "snPattern":               this.dataObject.mdSNPatternFormat ? this.dataObject.mdSNPatternFormat : null,
-            "adddateFrom":             this.dataObject.mdDateAddedToSystemFrom ? dateToFrmtDate(this.dataObject.mdDateAddedToSystemFrom) : null,
-            "adddateTo":               this.dataObject.mdDateAddedToSystemTo ? dateToFrmtDate(this.dataObject.mdDateAddedToSystemTo) : null,
-            "subjobNum":               this.dataObject.mdSubJobNumber ? this.dataObject.mdSubJobNumber : null,
-            "customerId":              this.dataObject.mdCustomerNumber ? this.dataObject.mdCustomerNumber : null,
-            "orderQty":                this.dataObject.mdOrderQty ? this.dataObject.mdOrderQty : null,
+            "businessUnit": this.userData.businessUnit ? this.userData.businessUnit : null,
+            "RStatus": this.dataObject.mdActive ? 'A' : 'I',
+            "workOrder": this.dataObject.mdWorkOrder ? this.dataObject.mdWorkOrder : null,
+            "workOrderStatus": this.dataObject.mdWOStatus ? this.dataObject.mdWOStatus : [],
+            "workOrderType": this.dataObject.mdWOType ? this.dataObject.mdWOType : null,
+            "partNumber": this.dataObject.mdPartNumber ? this.dataObject.mdPartNumber : null,
+            "partRevision": this.dataObject.mdPartRevision ? this.dataObject.mdPartRevision : null,
+            "snPattern": this.dataObject.mdSNPatternFormat ? this.dataObject.mdSNPatternFormat : null,
+            "adddateFrom": this.dataObject.mdDateAddedToSystemFrom ? dateToFrmtDate(this.dataObject.mdDateAddedToSystemFrom) : null,
+            "adddateTo": this.dataObject.mdDateAddedToSystemTo ? dateToFrmtDate(this.dataObject.mdDateAddedToSystemTo) : null,
+            "subjobNum": this.dataObject.mdSubJobNumber ? this.dataObject.mdSubJobNumber : null,
+            "customerId": this.dataObject.mdCustomerNumber ? this.dataObject.mdCustomerNumber : null,
+            "orderQty": this.dataObject.mdOrderQty ? this.dataObject.mdOrderQty : null,
             // date released
-            "dateReleasedFrom":        this.dataObject.mdDateReleasedFrom ? dateToFrmtDate(this.dataObject.mdDateReleasedFrom) : null,
-            "dateReleasedTo":          this.dataObject.mdDateReleasedTo ? dateToFrmtDate(this.dataObject.mdDateReleasedTo) : null,
-            "schCompleteDateFrom":     this.dataObject.mdDateCompletionScheduledFrom ? dateToFrmtDate(this.dataObject.mdDateCompletionScheduledFrom) : null,
-            "schCompleteDateTo":       this.dataObject.mdDateCompletionScheduledTo ? dateToFrmtDate(this.dataObject.mdDateCompletionScheduledTo) : null,
-            "contract":                this.dataObject.mdContract ? this.dataObject.mdContract : null,
-            "woPriority":              this.dataObject.mdWOPriority ? this.dataObject.mdWOPriority : null,
-            "woOffset":                this.dataObject.mdWOOffset ? this.dataObject.mdWOOffset : null,
-            "planner":                 this.dataObject.mdPlanner ? this.dataObject.mdPlanner : null,
-            "project":                 this.dataObject.mdProject ? this.dataObject.mdProject : null,
-            "bomConfigId":             this.dataObject.mdBOMConfigID ? this.dataObject.mdBOMConfigID : null,
-            "productGroup":            this.dataObject.mdProductGroup ? this.dataObject.mdProductGroup : null,
-            "productSubgroup":         this.dataObject.mdProdSubGroup ? this.dataObject.mdProdSubGroup : null,
-            "acctClassCode":           this.dataObject.mdAcctClassCode ? this.dataObject.mdAcctClassCode : null,
-            "repairNumber":            this.dataObject.mdRepairNum ? this.dataObject.mdRepairNum : null,
-            "workSupervisor":          this.dataObject.mdWorkSupervisor ? this.dataObject.mdWorkSupervisor : null,
-            "fracasIdentifier":        this.dataObject.mdFracasIdentifier ? this.dataObject.mdFracasIdentifier : null,
-            "serialNmber":             this.dataObject.mdSerialNumber ? this.dataObject.mdSerialNumber : null,
-            "warehouse":               this.dataObject.mdWareHouse ? this.dataObject.mdWareHouse : null,
-            "partStdCost":             this.dataObject.mdPartStandardCost ? this.dataObject.mdPartStandardCost : null,
-            "actualCost":              this.dataObject.mdActualCost ? this.dataObject.mdActualCost : null,
-            "totalIncurredCost":       this.dataObject.mdTotalIncurCost ? this.dataObject.mdTotalIncurCost : null,
-            "templateRouteCodeUsed":   this.dataObject.mdRoutingTemplateUsed ? this.dataObject.mdRoutingTemplateUsed : null,
-            "templateRouteRevUsed":    this.dataObject.mdRoutingTemplateRev ? this.dataObject.mdRoutingTemplateRev : null,
+            "dateReleasedFrom": this.dataObject.mdDateReleasedFrom ? dateToFrmtDate(this.dataObject.mdDateReleasedFrom) : null,
+            "dateReleasedTo": this.dataObject.mdDateReleasedTo ? dateToFrmtDate(this.dataObject.mdDateReleasedTo) : null,
+            "schCompleteDateFrom": this.dataObject.mdDateCompletionScheduledFrom ? dateToFrmtDate(this.dataObject.mdDateCompletionScheduledFrom) : null,
+            "schCompleteDateTo": this.dataObject.mdDateCompletionScheduledTo ? dateToFrmtDate(this.dataObject.mdDateCompletionScheduledTo) : null,
+            "contract": this.dataObject.mdContract ? this.dataObject.mdContract : null,
+            "woPriority": this.dataObject.mdWOPriority ? this.dataObject.mdWOPriority : null,
+            "woOffset": this.dataObject.mdWOOffset ? this.dataObject.mdWOOffset : null,
+            "planner": this.dataObject.mdPlanner ? this.dataObject.mdPlanner : null,
+            "project": this.dataObject.mdProject ? this.dataObject.mdProject : null,
+            "bomConfigId": this.dataObject.mdBOMConfigID ? this.dataObject.mdBOMConfigID : null,
+            "productGroup": this.dataObject.mdProductGroup ? this.dataObject.mdProductGroup : null,
+            "productSubgroup": this.dataObject.mdProdSubGroup ? this.dataObject.mdProdSubGroup : null,
+            "acctClassCode": this.dataObject.mdAcctClassCode ? this.dataObject.mdAcctClassCode : null,
+            "repairNumber": this.dataObject.mdRepairNum ? this.dataObject.mdRepairNum : null,
+            "workSupervisor": this.dataObject.mdWorkSupervisor ? this.dataObject.mdWorkSupervisor : null,
+            "fracasIdentifier": this.dataObject.mdFracasIdentifier ? this.dataObject.mdFracasIdentifier : null,
+            "serialNmber": this.dataObject.mdSerialNumber ? this.dataObject.mdSerialNumber : null,
+            "warehouse": this.dataObject.mdWareHouse ? this.dataObject.mdWareHouse : null,
+            "partStdCost": this.dataObject.mdPartStandardCost ? this.dataObject.mdPartStandardCost : null,
+            "actualCost": this.dataObject.mdActualCost ? this.dataObject.mdActualCost : null,
+            "totalIncurredCost": this.dataObject.mdTotalIncurCost ? this.dataObject.mdTotalIncurCost : null,
+            "templateRouteCodeUsed": this.dataObject.mdRoutingTemplateUsed ? this.dataObject.mdRoutingTemplateUsed : null,
+            "templateRouteRevUsed": this.dataObject.mdRoutingTemplateRev ? this.dataObject.mdRoutingTemplateRev : null,
             "templateRouteNumberUsed": this.dataObject.mdRoutingNum ? this.dataObject.mdRoutingNum : null,
-            "mrpRouteRev":             this.dataObject.mdMRPRev ? this.dataObject.mdMRPRev : null,
-            "routeReleased":           this.dataObject.routingReleased == true ? 'T' : (this.dataObject.routingReleased == false ? 'F' : this.dataObject.routingReleased),
-            "routingFromHost":         this.dataObject.fromHost == true ? 'T' : (this.dataObject.fromHost == false ? 'F' : this.dataObject.fromHost),
-            "woRoutingTemplate":       this.dataObject.mdWOTemplateUsed ? this.dataObject.mdWOTemplateUsed : null,
-            "woRoutingTemplateRev":    this.dataObject.mdWOTemplateRev ? this.dataObject.mdWOTemplateRev : null,
-            "routeType":               this.dataObject.mdRoutingType ? this.dataObject.mdRoutingType : null,
-            'planNumber':              this.dataObject.planNumber,
-            'planRevision':            this.dataObject.planRevision,
-            'alternate':               this.dataObject.alternate,
-            'priority':                this.dataObject.priority,
-            'taskName':                this.dataObject.taskName || null,
-            'planningGroup':           this.dataObject.planningGroup || null,
-            'lotCode':                 this.dataObject.lotCode ? this.dataObject.lotCode : null,
-            'projectPriorityRating':   this.dataObject.projectPriorityRating || null,
-            'prioritySequence':        this.dataObject.prioritySequence || null,
-            'hostWorkOrderPriority':   this.dataObject.hostWorkOrderPriority || null,
-            'groupNumber':             this.dataObject.groupNumber ? this.dataObject.groupNumber : null,
-            'defaultBuildTo':          this.dataObject.defaultBuildTo ? this.dataObject.defaultBuildTo : null,
-            'subassembly':             this.dataObject.subassembly ? this.dataObject.subassembly : null,
-            'rawMaterial':             this.dataObject.rawMaterial ? this.dataObject.rawMaterial : null,
-            'commonStock':             this.dataObject.commonStock ? this.dataObject.commonStock : null,
-            'projAbbrev':              this.dataObject.projAbbrev ? this.dataObject.projAbbrev : null,
+            "mrpRouteRev": this.dataObject.mdMRPRev ? this.dataObject.mdMRPRev : null,
+            "routeReleased":           this.dataObject.routingReleased == true ? 'T' : (this.dataObject.routingReleased == false ? 'F' !: this.dataObject.routingReleased);
+            "routingFromHost":         this.dataObject.fromHost == true ? 'T' : (this.dataObject.fromHost == false ? 'F' !: this.dataObject.fromHost);
+            "woRoutingTemplate": this.dataObject.mdWOTemplateUsed ? this.dataObject.mdWOTemplateUsed : null,
+            "woRoutingTemplateRev": this.dataObject.mdWOTemplateRev ? this.dataObject.mdWOTemplateRev : null,
+            "routeType": this.dataObject.mdRoutingType ? this.dataObject.mdRoutingType : null,
+            'planNumber'!: this.dataObject.planNumber;
+            'planRevision'!: this.dataObject.planRevision;
+            'alternate'!: this.dataObject.alternate;
+            'priority'!: this.dataObject.priority;
+            'taskName'!: this.dataObject.taskName || null;
+            'planningGroup'!: this.dataObject.planningGroup || null;
+            'lotCode'!: this.dataObject.lotCode ? this.dataObject.lotCode : null;
+            'projectPriorityRating'!: this.dataObject.projectPriorityRating || null;
+            'prioritySequence'!: this.dataObject.prioritySequence || null;
+            'hostWorkOrderPriority'!: this.dataObject.hostWorkOrderPriority || null;
+            'groupNumber'!: this.dataObject.groupNumber ? this.dataObject.groupNumber : null;
+            'defaultBuildTo'!: this.dataObject.defaultBuildTo ? this.dataObject.defaultBuildTo : null;
+            'subassembly'!: this.dataObject.subassembly ? this.dataObject.subassembly : null;
+            'rawMaterial'!: this.dataObject.rawMaterial ? this.dataObject.rawMaterial : null;
+            'commonStock'!: this.dataObject.commonStock ? this.dataObject.commonStock : null;
+            'projAbbrev'!: this.dataObject.projAbbrev ? this.dataObject.projAbbrev : null;
             'currentSNAssignment':     this.dataObject.mdCurrentSNAssignment == true ? 'T' : (this.dataObject.mdCurrentSNAssignment == false ? 'F' : this.dataObject.mdCurrentSNAssignment)
         };
     }

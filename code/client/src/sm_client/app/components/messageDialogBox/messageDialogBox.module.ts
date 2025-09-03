@@ -8,7 +8,7 @@ import { FormsModule } from '@angular/forms';
         CommonModule,
         FormsModule,
         MessageDialogBox
-    ],
+    ]
 })
 
 export class MessageDialogBoxModule {};

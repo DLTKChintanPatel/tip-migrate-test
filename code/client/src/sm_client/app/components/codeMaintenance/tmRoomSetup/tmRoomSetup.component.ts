@@ -27,11 +27,11 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class TmRoomSetup extends BaseComponentController implements OnInit, OnDestroy{
-    tmRoomSetupService: TmRoomSetupService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: TmRoomSetupDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    tmRoomSetupService: TmRoomSetupService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: TmRoomSetupDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -65,8 +65,7 @@ export class TmRoomSetup extends BaseComponentController implements OnInit, OnDe
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].TRAINING_ROOM_SETUP);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -81,14 +80,13 @@ export class TmRoomSetup extends BaseComponentController implements OnInit, OnDe
         
         let record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         let params = {
-            "isNew":           false,
+            "isNew": false,
             "roomSetupRecord": record,
-            "businessUnit":    this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         params.roomSetupRecord.RStatus = isReactivating == true ? "A" : "I";
 
-        this.tmRoomSetupService.deleteOrReactivateSelectedRecord( params )
-            .subscribe( data => {
+        this.tmRoomSetupService.deleteOrReactivateSelectedRecord( params ).subscribe( data => {
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {

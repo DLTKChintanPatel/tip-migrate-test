@@ -28,11 +28,11 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class Stockroom extends BaseComponentController implements OnInit, OnDestroy{
-    stockroomService: StockroomService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: StockroomDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    stockroomService: StockroomService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: StockroomDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -62,8 +62,7 @@ export class Stockroom extends BaseComponentController implements OnInit, OnDest
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].STOCKROOM);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -76,19 +75,18 @@ export class Stockroom extends BaseComponentController implements OnInit, OnDest
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : GtStockRoomRequestDTO = {
-            isNew:          false,
-            businessUnit:   this.userData.businessUnit,
-            stockRoom:      this.domain.currentSelectedRecord.stockRoom,
-            stockRoomDesc:  this.domain.currentSelectedRecord.stockRoomDesc,
-            rstatus:         "I",
+            isNew: false,
+            businessUnit: this.userData.businessUnit,
+            stockRoom: this.domain.currentSelectedRecord.stockRoom,
+            stockRoomDesc: this.domain.currentSelectedRecord.stockRoomDesc,
+            rstatus: "I",
             empNumScanOnly: "F"
         };
         if (isReactivating) {
             params.rstatus = 'A';
         }
 
-        this.stockroomService.deleteStockRoom(params)
-            .subscribe( data => {
+        this.stockroomService.deleteStockRoom(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info('deleteStockRoom: ', data);
                 if ( data?.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU

@@ -6,7 +6,7 @@ import { DmTypeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/d
 import { GEscalationDocumentQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gEscalationDocumentQueryRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class DmVoidDocumentQueryService {

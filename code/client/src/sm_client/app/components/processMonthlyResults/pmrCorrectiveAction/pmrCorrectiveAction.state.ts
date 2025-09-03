@@ -8,12 +8,12 @@ import {PmrCorrectiveAction} from "./pmrCorrectiveAction.component";
 
     name: "app.processmonthlyresults.pmrcorrectiveaction",
     url: "/pmrcorrectiveaction",
-    component: PmrCorrectiveAction,
+    component: PmrCorrectiveAction
 };
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import {PmrCorrectiveAction} from "./pmrCorrectiveAction.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/pmrcorrectiveaction'])
+// this.router.navigate(['/pmrcorrectiveaction']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('PmrCorrectiveAction')])
+// this.router.navigate([this.navigationService.getRouteForState('PmrCorrectiveAction')]);

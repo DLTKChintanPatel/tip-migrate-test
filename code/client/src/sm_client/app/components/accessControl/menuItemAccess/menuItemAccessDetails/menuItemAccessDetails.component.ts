@@ -53,29 +53,29 @@ export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
         GridComponent,
         FormsModule,
         TipDownloadFileComponent
-    ],    
+    ]    
   })
 export class MenuItemAccessDetails extends MenuItemAccessCommonController implements OnInit, OnDestroy, AfterViewInit {
-    defaultAccessType: string;
-    viewonlyAccessType: string;
-    menuItemAccessListGridCanEdit: boolean;
-    menuItemAccessListGridContainer: string;
-    menuItemAccessListGenericName: string;
+    defaultAccessType: string,
+    viewonlyAccessType: string,
+    menuItemAccessListGridCanEdit: boolean,
+    menuItemAccessListGridContainer: string,
+    menuItemAccessListGenericName: string,
     menuTypeDefinition: {[key: string]: string};
     accessTypes: {[key: string]: string}[];
-    accessTypeOptions: BasicDropdownElement[];
-    viewonlysecgrp: boolean;
-    showSqlQueryOnReport: boolean;
-    currentRecordIndex: number;
-    menuItemAccessListGridConfig: TipGridConfig<ExtendedAcMenuItemDTO>;
-    unChangedMenuItemAccessData: ExtendedAcMenuItemDTO[];
-    menuItemAccessGridData: ExtendedAcMenuItemDTO[];
-    currentGridResults: ExtendedAcMenuItemDTO[];
-    currentSelectedMenuItemAccessRecord: ExtendedAcMenuItemDTO;
-    originalMenuItemAccessRecord: ExtendedAcMenuItemDTO;
-    gridSettings: any;
-    warningNoStockroom: string;
-    menuItemAccessGridHelper: GridHelper;
+    accessTypeOptions: BasicDropdownElement[],
+    viewonlysecgrp: boolean,
+    showSqlQueryOnReport: boolean,
+    currentRecordIndex: number,
+    menuItemAccessListGridConfig: TipGridConfig<ExtendedAcMenuItemDTO>,
+    unChangedMenuItemAccessData: ExtendedAcMenuItemDTO[],
+    menuItemAccessGridData: ExtendedAcMenuItemDTO[],
+    currentGridResults: ExtendedAcMenuItemDTO[],
+    currentSelectedMenuItemAccessRecord: ExtendedAcMenuItemDTO,
+    originalMenuItemAccessRecord: ExtendedAcMenuItemDTO,
+    gridSettings: any,
+    warningNoStockroom: string,
+    menuItemAccessGridHelper: GridHelper,
     menuItemAccessGridDataSource: TipGridDataSource<ExtendedAcMenuItemDTO>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild("MenuItemAccessReportModal") MenuItemAccessReportModal: ElementRef;
@@ -211,10 +211,10 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
         this.currentSelectedMenuItemAccessRecord = null;
         this.currentRecordIndex = 0;
         this.menuTypeDefinition = {
-            'M': this.vari[0].MAIN_MENU,
-            'S': this.vari[0].SUBMENU,
-            'F': this.vari[0].FORM,
-            'T': this.vari[0].TABSHEET
+            'M'!: this.vari[0].MAIN_MENU;
+            'S'!: this.vari[0].SUBMENU;
+            'F'!: this.vari[0].FORM;
+            'T'!: this.vari[0].TABSHEET;
         };
 
         this.domain.isCreatingNewSecurityGroup = false;
@@ -243,7 +243,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             this.getCurrentRecordIndex.bind(this),
             this.setCurrentGridResults.bind(this),
             this.setSelectedListRow.bind(this),
-            this.setCurrentRecordIndex.bind(this)
+            this.setCurrentRecordIndex.bind(this);
         );
 
         this.loadMenuItemAccessList();
@@ -258,10 +258,10 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             this.domain.currentSelectedSecurityGroupRecord &&
             this.domain.currentSelectedSecurityGroupRecord.viewOnlySecurityGroup == "T") {
             this.accessTypeOptions = [ {
-                "id":   'V',
+                "id": 'V',
                 "name": this.vari[0].VIEW_ONLY_ACCESS
             }, {
-                "id":   'N',
+                "id": 'N',
                 "name": this.vari[0].NO_ACCESS
             } ];
             this.accessTypes = [
@@ -271,13 +271,13 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             this.viewonlysecgrp = true;
         } else {
             this.accessTypeOptions = [ {
-                "id":   'E',
+                "id": 'E',
                 "name": this.vari[0].EDIT_ACCESS
             }, {
-                "id":   'V',
+                "id": 'V',
                 "name": this.vari[0].VIEW_ONLY_ACCESS
             }, {
-                "id":   'N',
+                "id": 'N',
                 "name": this.vari[0].NO_ACCESS
             } ];
             this.accessTypes = [
@@ -298,8 +298,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
 
     confirmCancelChanges() {
         let confirmMessage = this.vari[0].CANCEL_CURRENT_CHANGES;
-        this.tipSharedService.messageDialogBoxService.show(confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.tipSharedService.messageDialogBoxService.show(confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.cancelAccessTypeChanges();
                 }
@@ -397,10 +396,10 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     saveMenuItemAccessList() {
         this.dataGrid.getGridInstance().saveEditData().then(() => {
             const params = {
-                "businessUnit":       this.userData.businessUnit,
-                "securityGroup":      this.domain.currentSelectedSecurityGroupRecord.securityGroup,
-                "moduleType":         this.domain.currentSelectedModule,
-                "acModuleAccessList": this.generateAcModuleAccessListForSave()
+                "businessUnit": this.userData.businessUnit,
+                "securityGroup": this.domain.currentSelectedSecurityGroupRecord.securityGroup,
+                "moduleType":         this.domain.currentSelectedModule;
+                "acModuleAccessList": this.generateAcModuleAccessListForSave();
             };
             this.menuItemAccessDetailsService.saveMenuItemAccessList(params).subscribe(data => {
                 if (data.message) {
@@ -437,11 +436,11 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             return;
         }
         let params = {
-            "businessUnit":  this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "securityGroup": this.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            "moduleType":    this.domain.currentSelectedModule,
-            "acGtsn":        this.domain.gtTool?.menuGtAccessRecord?.acGtsn ?
-                this.domain.gtTool.menuGtAccessRecord.acGtsn : -1
+            "moduleType": this.domain.currentSelectedModule,
+            "acGtsn": this.domain.gtTool?.menuGtAccessRecord?.acGtsn ?,
+                this.domain.gtTool.menuGtAccessRecord.acGtsn !: -1;
         };
         this.menuItemAccessDetailsService.getMenuItemAccessList(params).subscribe(data => {
             if (data.message) {
@@ -478,15 +477,15 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             "enabled": false
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 16
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !this.domain.viewOnlyUser,
+            "mode": 'cell',
+            "allowUpdating": !this.domain.viewOnlyUser
         };
         gridConfig.columnChooser = {
-            "enabled": false,
+            "enabled": false
         };
         gridConfig.grouping = {
             "autoExpandAll": false
@@ -510,13 +509,13 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
             }
             this.menuItemAccessGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.menuItemAccessGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.menuItemAccessGridDataSource.storeState(e.component, this.setGridSetting.bind(this))
+            this.menuItemAccessGridDataSource.storeState(e.component, this.setGridSetting.bind(this));
         };
 
         gridConfig.onRowClick = (e) => {
@@ -540,7 +539,7 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
                     column.allowEditing = true;
                     column.lookup = {
                         "dataSource": this.accessTypes,
-                        "valueExpr":   'dbValue',
+                        "valueExpr": 'dbValue',
                         "displayExpr": 'dispValue'
                     };
                     column.setCellValue = (rowData, value, currentRowData) => {
@@ -780,65 +779,65 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
 
     openModuleSetup() {
           switch (this.domain.currentSelectedModule) {
-             case "AC":
+             case "AC":;
                 this.loadAcessControlModule();
                  break;
-             case "NC":
+             case "NC":;
                 this.loadNonConformanceModule();
                 break;
-            case "RI":
+            case "RI":;
                 this.loadReceivingInspectionModule();
                 break;
-            case "CA":
+            case "CA":;
                 this.loadCorrectiveActionModule();
                 break;
-            case "CH":
+            case "CH":;
                 this.loadComplaintHandlingModule();
                 break;
-            case "AM":
+            case "AM":;
                 this.loadAuditManagementModule();
                 break;
-            case "DM":
+            case "DM":;
                 this.loadDocumentManagementModule();
                 break;    
-            case "IP":
+            case "IP":;
                 this.loadInProcessInspectionModule();
                 break;
-            case "SN":
+            case "SN":;
                 this.loadSerialNumberModule();
                 break;
         
-            case "GT":
+            case "GT":;
                 this.loadGageAndToolModule();
                 break;
-            case "SFE":
+            case "SFE":;
                 this.loadShopFloorExecutionModul();
                 break;
-            case "APQ":
+            case "APQ":;
                 this.loadAdvProductQualityModule();
                 break;
-            case "RSK":
+            case "RSK":;
                 this.loadRiskManagementModule();
                 break;
-            case "FME":
+            case "FME":;
                 this.loadFailureModeEffectsModule();
                 break;
-            case "CM":
+            case "CM":;
                 this.loadChangeManagementModule();
                 break;
-            case "SPC":
+            case "SPC":;
                 this.loadStatisticalProcessControlModule();
                 break;
-            case "SR":
+            case "SR":;
                 this.loadSupplierRatingModule();
                 break;
-            case "TCM":
+            case "TCM":;
                 this.loadTemperatureControlledInventoryModule();
                 break;
-	        case "TM":
+	        case "TM":;
                 this.loadTrainingManagementModule();
                 break;
-            default:
+            default:;
                  break;
         }
     }
@@ -851,16 +850,16 @@ export class MenuItemAccessDetails extends MenuItemAccessCommonController implem
     downloadMenuItemAccessReport () {
         let menuItemAccessListForReport = lodash.cloneDeep(this.menuItemAccessGridData);
         menuItemAccessListForReport.forEach(row => {
-            row.menuType = this.menuTypeDefinition[row.menuType];
+            row.menuType = this.menuTypeDefinition[row.menuType]
         });
         let params = {
             "menuItemAccessList": menuItemAccessListForReport,
-            "showSqlQuery":       this.showSqlQueryOnReport,
-            "businessUnit":       this.userData.businessUnit,
-            "securityGroup":      this.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            "moduleType":         this.domain.currentSelectedModule,
-            "acGtsn":             this.domain.gtTool.menuGtAccessRecord.acGtsn ?
-                this.domain.gtTool.menuGtAccessRecord.acGtsn : -1
+            "showSqlQuery": this.showSqlQueryOnReport,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "moduleType": this.domain.currentSelectedModule,
+            "acGtsn": this.domain.gtTool.menuGtAccessRecord.acGtsn ?,
+                this.domain.gtTool.menuGtAccessRecord.acGtsn !: -1;
         };
         this.tipDownloadFileComponent
             .downloadFileFromServer({method: "PUT", name: 'ac/getMenuItemAccessReport', fields: params});

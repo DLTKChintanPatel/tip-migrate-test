@@ -22,12 +22,12 @@ import * as lodash from 'lodash';
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
   
   export class TmPersonnelType extends TmPersonnelTypeCommonController implements OnInit, OnDestroy  {
    
-    tmPersonnelTypeService: TmPersonnelTypeService;
+    tmPersonnelTypeService: TmPersonnelTypeService,
     messageDialogBoxService: MessageDialogBoxService;
    
     constructor(tmPersonnelTypeService: TmPersonnelTypeService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
@@ -104,14 +104,13 @@ import * as lodash from 'lodash';
         let record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         record.dateRevised = dateToFrmtDateDetailed(record.dateRevised);
         let params = {
-            "isNew":         false,
+            "isNew": false,
             "personnelType": record,
-            "businessUnit":  this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         params.personnelType.RStatus = rStatus;
 
-        this.tmPersonnelTypeService.deleteOrReactivateTmPersonnelType( params )
-            .subscribe( data => {
+        this.tmPersonnelTypeService.deleteOrReactivateTmPersonnelType( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateTmPersonnelType: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

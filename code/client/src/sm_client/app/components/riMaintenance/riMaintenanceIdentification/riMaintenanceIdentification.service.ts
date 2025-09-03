@@ -13,7 +13,7 @@ import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/g
 import { LocationCodeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/locationCodeListRequestDTO.model";
 import { PartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/partNumberRequestDTO.model";
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
 export class ReceivingInspectionIdentificationService {
     constructor(public angularDataService: AngularDataService) {}
@@ -51,29 +51,29 @@ export class ReceivingInspectionIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'lotQty',
-                "caption":   lang["LOT_QUANTITY"]
+                "caption": lang["LOT_QUANTITY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'scheduleDate',
-                "dataType":  'date',
-                "caption":   lang["DATE_SCHEDULED"]
+                "dataType": 'date',
+                "caption": lang["DATE_SCHEDULED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateOrgPromised',
-                "dataType":  'date',
-                "caption":   lang["DATE_ORIGINALLY_PROMISED"]
+                "dataType": 'date',
+                "caption": lang["DATE_ORIGINALLY_PROMISED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostOrderNumber',
-                "caption":   lang["HOST_ORDER_NUMBER"]
+                "caption": lang["HOST_ORDER_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'shipmentNum',
-                "caption":   lang["SHIPMENT_NUMBER"]
+                "caption": lang["SHIPMENT_NUMBER"]
             }];
         return columns;
     }

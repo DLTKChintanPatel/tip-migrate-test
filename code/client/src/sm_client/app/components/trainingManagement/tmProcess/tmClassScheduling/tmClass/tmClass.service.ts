@@ -13,7 +13,7 @@ import { TrainingMethodListRequestDTO } from 'src/sm_client/app/common/dataservi
 import { TrainingMethodListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/trainingMethodListResponseDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class TmClassService {
 

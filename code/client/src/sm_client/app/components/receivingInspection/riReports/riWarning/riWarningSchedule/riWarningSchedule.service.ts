@@ -7,11 +7,11 @@ import { ChangeAgentStatusRequestDTO } from "src/sm_client/app/common/dataservic
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class RiWarningScheduleService {
-    angularDataService: AngularDataService
+    angularDataService: AngularDataService,
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
     }

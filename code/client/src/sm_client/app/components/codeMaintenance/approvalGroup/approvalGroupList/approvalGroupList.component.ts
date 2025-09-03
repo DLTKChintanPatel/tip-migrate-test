@@ -30,12 +30,12 @@ import { DownloadModuleTypeSettingsComponent } from "../../../downloadModuleType
 })
 export class ApprovalGroupListComponent extends ApprovalGroupCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    approvalGroupListGridContainer: string;
-    approvalGroupListGenericName: string;
-    approvalGroupListGridCanEdit: boolean;
-    approvalGroupGridData: GApprGroups[];
-    mapSource: DataSource;
-    approvalGroupListGridConfig: TipGridConfig<GApprGroups>;
+    approvalGroupListGridContainer: string,
+    approvalGroupListGenericName: string,
+    approvalGroupListGridCanEdit: boolean,
+    approvalGroupGridData: GApprGroups[],
+    mapSource: DataSource,
+    approvalGroupListGridConfig: TipGridConfig<GApprGroups>,
     approvalGroupGridHelper: GridHelper;
 
     @ViewChild(GridComponent) gridComponent: GridComponent;
@@ -76,7 +76,7 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
             this.approvalGroupListGridConfig = this.listGetGridConfig();
         });
         this.mapSource = new DataSource({
-            "store":    this.domain.approvalGroupGridData,
+            "store": this.domain.approvalGroupGridData,
             "paginate": false
         });
     }
@@ -128,8 +128,7 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
                 this.domain.originalGridData  = this.mapSource.store() ? (this.mapSource.store() as any)._[] : [];
 
                 if (filter || sortOptions) {
-                    this.mapSource.load()
-                        .then((items) => {
+                    this.mapSource.load().then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.originalGridData = items;
                             if (!this.domain.firstLoad) {
@@ -150,7 +149,7 @@ export class ApprovalGroupListComponent extends ApprovalGroupCommonController im
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
                 this.changeSelectedRow();
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.approvalgroup.approvalgroupformview.amloginidrelation')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.approvalgroup.approvalgroupformview.amloginidrelation')]);
                 }
             }
         };

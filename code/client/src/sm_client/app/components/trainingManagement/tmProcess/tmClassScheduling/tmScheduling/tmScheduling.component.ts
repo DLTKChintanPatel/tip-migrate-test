@@ -44,22 +44,22 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         FormsModule,
         PersonnelIdFindFormComponent,
         ExpiredSkillSearchFormComponent
-    ],    
+    ]    
 })
 export class TmSchedulingComponent extends TmClassSchedulingCommonController implements OnInit, OnDestroy, AfterViewInit {
-    tmClassSchedulingListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    tmClassSchedulingListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    tmClassSchedulingListGridHelper: GridHelper;
-    tmClassSchedulingListGridConfig: TipGridConfig<TmSchedulingDTO>;
-    tmClassSchedulingListDataSource: TipGridDataSource<TmSchedulingDTO>;
-    tmClassSchedulingListData: TmSchedulingDTO[];
-    originalClassSchedulingListData: TmSchedulingDTO[];
-    newlyCreatedTmClassSchedulingListData: TmSchedulingDTO[];
-    gridDataKey: TmSchedulingDTO;
-    selectedRelationKey: TmSchedulingDTO;
-    gridcanedit: boolean;
-    newRelation: boolean;
-    numScheduled: number;
+    tmClassSchedulingListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    tmClassSchedulingListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    tmClassSchedulingListGridHelper: GridHelper,
+    tmClassSchedulingListGridConfig: TipGridConfig<TmSchedulingDTO>,
+    tmClassSchedulingListDataSource: TipGridDataSource<TmSchedulingDTO>,
+    tmClassSchedulingListData: TmSchedulingDTO[],
+    originalClassSchedulingListData: TmSchedulingDTO[],
+    newlyCreatedTmClassSchedulingListData: TmSchedulingDTO[],
+    gridDataKey: TmSchedulingDTO,
+    selectedRelationKey: TmSchedulingDTO,
+    gridcanedit: boolean,
+    newRelation: boolean,
+    numScheduled: number,
     numRegisted: number;
     personnelIdFindForm = new LazyLoadedChildHelper<PersonnelIdFindFormComponent>();
     expiredSkillSearchForm = new LazyLoadedChildHelper<ExpiredSkillSearchFormComponent>();
@@ -75,8 +75,8 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
 
     @ViewChild("tmSchedulingAttachment") tmSchedulingAttachment: TipAttachmentBarComponent;
     @ViewChild("tmSchedulingHtmlEditor") tmSchedulingHtmlEditorComponent: DxHtmlEditorComponent;
-    tmSchedulingAttachmentSettings: TipAttachmentSettings;
-    memoText: string;
+    tmSchedulingAttachmentSettings: TipAttachmentSettings,
+    memoText: string,
     readOnly: boolean;
     
     constructor(public, tmSchedulingService: TmSchedulingService, tmClassSchedulingService: TmClassSchedulingService, tmClassSchedulingDomain: TmClassSchedulingDomain, tipSharedService: TipSharedService) {
@@ -145,19 +145,19 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         let gridConfig: TipGridConfig<TmSchedulingDTO> = GridComponent.getGridDefaultConfig(this.tmClassSchedulingListGridContainer);
         gridConfig.columns = this.tmSchedulingService.getLocationCodeBinLocationGridColumns(this.vari[0], this.isReadOnlyScheduledConfirmedAttandenceColumn(), this);
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": this.gridcanedit
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 16
         };
         gridConfig.scrolling = {
             "mode": 'standard',
-            "showScrollbar":   "always",
-            "useNative":       false,
+            "showScrollbar": "always",
+            "useNative": false,
             "scrollByContent": true,
-            "scrollByThumb":   true
+            "scrollByThumb": true
         };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
@@ -297,19 +297,19 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
 
     createNewRelation(record?: TmSchedulingDTO): void {
         let entry: TmSchedulingDTO = {
-            "businessUnit":    this.userData.businessUnit,
-            "dateAdded":       new Date(),
-            "personnelId":     record ? record.personnelId : "",
-            "lastname":        record ? record.lastname : "",
-            "firstname":       record ? record.firstname : "",
+            "businessUnit": this.userData.businessUnit,
+            "dateAdded": new Date(),
+            "personnelId": record ? record.personnelId : "",
+            "lastname": record ? record.lastname : "",
+            "firstname": record ? record.firstname : "",
             "trainingClassSn": this.domain.currentSelectedRecord.trainingClassSn,
-            "scheduled":       "F",
-            "confirmed":       "F",
-            "attachmentGrp":   0,
+            "scheduled": "F",
+            "confirmed": "F",
+            "attachmentGrp": 0,
             "classScheduleSn": 0,
-            "reasonModified":  "I",
-            "revision":        0,
-            "memoText":        ""
+            "reasonModified": "I",
+            "revision": 0,
+            "memoText": ""
         };
         this.tmClassSchedulingListData.push(entry);
         this.newlyCreatedTmClassSchedulingListData.push(entry);
@@ -343,8 +343,8 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                 this.domain.currentSelectedRecord.newRelationInserted = this.newRelation;
                 let params: SaveClassSchedulingRequestDTO = {
                     "tmClassScheduleDTO": this.domain.currentSelectedRecord as TmClassScheduleDTO,
-                    "businessUnit":       this.userData.businessUnit,
-                    "isClassUpdated":     false
+                    "businessUnit": this.userData.businessUnit,
+                    "isClassUpdated": false
                 };
                 let repeatCount: number = 0;
                 let  personnelPresentWithReasonForAbsence: boolean = false;
@@ -364,8 +364,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
                     this.convertDateBackToDbCompatible(params.tmClassScheduleDTO);
 
                     TipAttachmentBarComponent
-                    .saveAttachmentBars([this.tmSchedulingAttachment])
-                    .then(() => {
+                    .saveAttachmentBars([this.tmSchedulingAttachment]).then(() => {
                         this.tmClassSchedulingService.saveUpdateClassScheduling(params).subscribe(data => {
                             if (data.message) {
                                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
@@ -434,10 +433,10 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         if (this.domain.recordEdited) {
             this.domain.currentSelectedRecord.tmSchedulingDTO = [ record ];
             let  params: SaveClassSchedulingRequestDTO = {
-                "isDeleting":         true,
+                "isDeleting": true,
                 "tmClassScheduleDTO": this.domain.currentSelectedRecord as TmClassScheduleDTO,
-                "businessUnit":       this.userData.businessUnit,
-                "isClassUpdated":     false
+                "businessUnit": this.userData.businessUnit,
+                "isClassUpdated": false
             };
             this.convertDateBackToDbCompatible(params.tmClassScheduleDTO);
             this.tmClassSchedulingService.saveUpdateClassScheduling(params).subscribe(data => {
@@ -464,8 +463,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     }
 
     cancelRelationData(): void {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.tmSchedulingAttachment])
-            .then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([this.tmSchedulingAttachment]).then(() => {
                 this.tmClassSchedulingListData = lodash.cloneDeep(this.originalClassSchedulingListData);
                 this.domain.recordEdited = false;
                 this.domain.saveDataDisable = true;
@@ -545,9 +543,9 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
 
     onPersonnelIdChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
         let  params: PersonnelIdFindFormRequestDTO = {
-            "personnelId":  e.value,
+            "personnelId": e.value,
             "businessUnit": this.userData.businessUnit,
-            "ignoreFld":    ""
+            "ignoreFld": ""
         };
         this.angularDataService.findPersonnelIdList(params).subscribe(data =>{
             if (data.message) {
@@ -572,16 +570,16 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showMessageBox('SAVE_DATA_WARNING', MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -609,15 +607,15 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
 
     getAttachmentSettings() {
         this.tmSchedulingAttachmentSettings = {
-            isViewOnly:          this.isScreenReadOnly() || ( this.domain.isRecordEdited() && !this.newRelation ) || isObjectNullOrEmpty(this.selectedRelationKey),
-            moduleType:          "TM",
+            isViewOnly: this.isScreenReadOnly() || ( this.domain.isRecordEdited() && !this.newRelation ) || isObjectNullOrEmpty(this.selectedRelationKey),
+            moduleType: "TM",
             canInsertAttachment: true,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  true,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: true,
             businessUnit:        lodash.get(this.selectedRelationKey, 'businessUnit', this.userData.businessUnit),
             attachmentGrp:       lodash.get(this.selectedRelationKey, 'attachmentGrp', 0),
-            viewingDoc:          false
+            viewingDoc: false
         };
         this.setupAttachBars(this.tmSchedulingAttachmentSettings);
     }

@@ -20,12 +20,12 @@ import * as lodash from 'lodash';
     ]
 })
 export class DepartmentFormView extends DepartmentCommonController implements OnInit, OnDestroy{
-    departmentFormViewService: DepartmentFormViewService;
-    angularDataService: AngularDataService;
-    domain: DepartmentDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    departmentFormViewService: DepartmentFormViewService,
+    angularDataService: AngularDataService,
+    domain: DepartmentDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     record: any;
     constructor(departmentFormViewService: DepartmentFormViewService, angularDataService: AngularDataService, navigationService: NavigationService,
                 tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -47,7 +47,7 @@ export class DepartmentFormView extends DepartmentCommonController implements On
         }
         if (this.domain.recordEdited) {
             this.record = {
-                "businessUnit":      this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit,
                 "appliesToDmViewer": "F"
             };
         }
@@ -69,7 +69,7 @@ export class DepartmentFormView extends DepartmentCommonController implements On
         this.subscribeToEventQueueService(this.domain, 'CREATE_DATA', () => {
             this.record = [];
             this.record = {
-                "businessUnit":      this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit,
                 "appliesToDmViewer": "F"
             };
         })
@@ -98,8 +98,8 @@ export class DepartmentFormView extends DepartmentCommonController implements On
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
@@ -107,8 +107,8 @@ export class DepartmentFormView extends DepartmentCommonController implements On
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -12,24 +12,24 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type StandardTextDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class StandardTextDomain extends EventQueueService<StandardTextDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GStandardText, StandardTextDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GStandardText) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GStandardText;
-    originalGridData: (GStandardText) [];
-    newRecord: boolean;
-    queryData: QueryDataType; //Add properties, or create a separate type for queryData
-    userData: QueryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GStandardText) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GStandardText,
+    originalGridData: (GStandardText) [],
+    newRecord: boolean,
+    queryData: QueryDataType; //Add properties, or create a separate type for queryData;
+    userData: QueryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     standardTextUpdated: boolean;
 
     constructor () {
@@ -124,27 +124,27 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
     getNewRecord(userData: any) {
         this.standardTextUpdated = true;
         return {
-            whoModified:                 userData.loginId,
-            businessUnit:                userData.businessUnit,
-            appliesToAmCriteriaValue:    false,
-            appliesToAmResultValue:      false,
-            appliesToChProductValue:     false,
-            appliesToChComplaintValue:   false,
-            appliesToChEvalValue:        false,
-            appliesToChCauseValue:       false,
-            appliesToChCloseValue:       false,
-            appliesToGtCriteriaValue:    false,
-            appliesToGtResultValue:      false,
-            appliesToSnTestInspValue:    false,
-            appliesToIpCriteriaValue:    false,
-            appliesToIpResultValue:      false,
-            appliesToIpFaiScopeValue:    false,
-            appliesToRiCriteriaValue:    false,
-            appliesToRiResultValue:      false,
+            whoModified: userData.loginId,
+            businessUnit: userData.businessUnit,
+            appliesToAmCriteriaValue: false,
+            appliesToAmResultValue: false,
+            appliesToChProductValue: false,
+            appliesToChComplaintValue: false,
+            appliesToChEvalValue: false,
+            appliesToChCauseValue: false,
+            appliesToChCloseValue: false,
+            appliesToGtCriteriaValue: false,
+            appliesToGtResultValue: false,
+            appliesToSnTestInspValue: false,
+            appliesToIpCriteriaValue: false,
+            appliesToIpResultValue: false,
+            appliesToIpFaiScopeValue: false,
+            appliesToRiCriteriaValue: false,
+            appliesToRiResultValue: false,
             appliesToCaDiscrepancyValue: false,
-            appliesToCaCauseValue:       false,
-            appliesToCaFollowupValue:    false,
-            standardTextComments:        '',
+            appliesToCaCauseValue: false,
+            appliesToCaFollowupValue: false,
+            standardTextComments: ''
         };
     }
 
@@ -183,18 +183,18 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 
 }
 
 type QueryDataType = GStandardText & {
-    active: boolean;
+    active: boolean,
     usingChildren: boolean;
     [key: string]: any;
 }

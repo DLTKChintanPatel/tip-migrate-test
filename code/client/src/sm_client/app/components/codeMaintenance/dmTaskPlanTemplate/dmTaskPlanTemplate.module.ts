@@ -28,6 +28,6 @@ import { DmTaskPlanTemplateQueryModule } from './dmTaskPlanTemplateQuery/dmTaskP
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         DmTaskPlanTemplate
-    ],
+    ]
 })
 export class DmTaskPlanTemplateModule {}

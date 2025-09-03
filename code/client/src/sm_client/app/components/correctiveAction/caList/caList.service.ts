@@ -158,7 +158,7 @@ export class CaListService {
                 "alignment": 'center',
                 "dataField": 'caDateCreat',
                 "dataType": "date",
-                "format":    "MM/dd/yyyy hh:mm:ss a",
+                "format": "MM/dd/yyyy hh:mm:ss a",
                 "caption": lang.DATE_CREATED
             },
             {
@@ -919,7 +919,7 @@ export class CaListService {
                 "alignment": 'center',
                 "dataField": 'dateEffectivenessDue',
                 "dataType": 'datetime',
-                "format":    "MM/dd/yyyy",
+                "format": "MM/dd/yyyy",
                 "caption": lang.DATE_EFFECTIVENESS_DUE
             }
         ];

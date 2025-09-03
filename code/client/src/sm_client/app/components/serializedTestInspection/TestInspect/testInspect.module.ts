@@ -26,6 +26,6 @@ import { TestInspectCreateModule } from "./testInspectCreate/testInspectCreate.m
   }
 ]),
         TestInspectComponent
-    ],
+    ]
 })
   export class TestInspectModule {}

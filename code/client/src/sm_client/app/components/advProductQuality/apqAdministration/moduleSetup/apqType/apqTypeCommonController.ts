@@ -14,13 +14,13 @@ import { StateInfoService } from 'src/sm_client/app/common/stateInfoService/stat
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 class ApqTypeCommonController extends BaseComponentController {
-    apqTypeService: ApqTypeService;
-    domain: ApqTypeDomain;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    templateList: any[];
-    stateInfoService: StateInfoService;
+    apqTypeService: ApqTypeService,
+    domain: ApqTypeDomain,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    templateList: any[],
+    stateInfoService: StateInfoService,
     hasSavedAttachmentBars: boolean;
 
     constructor(name: string, apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -82,7 +82,7 @@ class ApqTypeCommonController extends BaseComponentController {
             this.checkTemplateExist(field);
         } else {
             let params = {
-                "moduleType":   'APQ',
+                "moduleType": 'APQ',
                 "businessUnit": this.userData.businessUnit
             };
             this.angularDataService.getNotificationTemplates(params).subscribe(data => {
@@ -118,15 +118,14 @@ class ApqTypeCommonController extends BaseComponentController {
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
                 if (shouldPreventStateChange) {
                     if (!this.domain.saveDataWarningModalActive) {
                         this.domain.saveDataWarningModalActive = true;
-                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
-                            .then(() => this.domain.saveDataWarningModalActive = false);
+                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => this.domain.saveDataWarningModalActive = false);
                     }
                     return false; 
                 } else if (this.stateInfoService.getCurrentState().includes('apqtypecomments')) {
@@ -144,8 +143,8 @@ class ApqTypeCommonController extends BaseComponentController {
                     this.domain.apqTypeGridData = [];
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

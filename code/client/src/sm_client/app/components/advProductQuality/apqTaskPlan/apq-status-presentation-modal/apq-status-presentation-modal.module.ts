@@ -16,6 +16,6 @@ import { DxCheckBoxModule } from 'devextreme-angular';
     ],
     exports: [
         ApqStatusPresentationModalComponent
-    ],
+    ]
 })
 export class ApqStatusPresentationModalModule {}

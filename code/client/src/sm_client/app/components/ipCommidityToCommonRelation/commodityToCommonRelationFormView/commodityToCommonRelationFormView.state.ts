@@ -12,7 +12,7 @@ import {CommodityToCommonCriteria} from './commodityToCommonRelationFormView.com
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {CommodityToCommonCriteria} from './commodityToCommonRelationFormView.com
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/commoditytocommoncriteria'])
+// this.router.navigate(['/commoditytocommoncriteria']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('commodityToCommonCrireria')])
+// this.router.navigate([this.navigationService.getRouteForState('commodityToCommonCrireria')]);

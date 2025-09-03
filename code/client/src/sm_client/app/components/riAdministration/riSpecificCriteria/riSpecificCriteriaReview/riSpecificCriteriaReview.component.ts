@@ -27,11 +27,11 @@ import { FormsModule } from '@angular/forms';
     ]
 })
 export class RiSpecificCriteriaReview extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService;
-    domain: RiSpecificCriteriaDomain;
-    riSpecificCriteriaReviewService: RiSpecificCriteriaReviewService;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    angularDataService: AngularDataService,
+    domain: RiSpecificCriteriaDomain,
+    riSpecificCriteriaReviewService: RiSpecificCriteriaReviewService,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("reviewApprovalComments") reviewApprovalComments: DxHtmlEditorComponent;
@@ -71,7 +71,7 @@ export class RiSpecificCriteriaReview extends RiSpecificCriteriaCommonController
             this.critRecord.approvedBy = this.userData.loginId;
             this.critRecord.isApprovedByModified = "T";
             this.domain.record = this.critRecord;
-            this.codeMaintenanceFormViewComponent.valueChanged()
+            this.codeMaintenanceFormViewComponent.valueChanged();
             this.saveDataToDb();
         }
     }

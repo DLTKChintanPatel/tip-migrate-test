@@ -22,11 +22,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class DmEscalation extends BaseComponentController implements OnInit, OnDestroy{
-    dmEscalationService: DmEscalationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: DmEscalationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    dmEscalationService: DmEscalationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: DmEscalationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

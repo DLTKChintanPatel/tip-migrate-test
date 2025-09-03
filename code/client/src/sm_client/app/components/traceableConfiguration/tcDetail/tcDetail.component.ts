@@ -87,142 +87,142 @@ import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components
         TipSfeIncompleteOperationComponent
     ],})
 export class TcDetail extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit{
-    stateParams: any;
-    isTcDetailFromChange: boolean;
-    enableTcLowerApply: boolean;
-    tcLowerAuditGridGenericName: string;
-    tcLowerAuditGridContainer: string;
-    tcLowerLevelConfigGenericName: string;
-    tcLowerLevelGridContainer: string;
-    tcUpperLevelAuditGridGenericName: string;
-    tcUpperLevelAuditGridContainer: string;
-    tcUpperLevelAuditList: SnUpperLevelDTO[];
-    deletedLowerLevelList: any[];
-    snLowerLevelEntry: any;
-    isOperationalizedBom: boolean;
+    stateParams: any,
+    isTcDetailFromChange: boolean,
+    enableTcLowerApply: boolean,
+    tcLowerAuditGridGenericName: string,
+    tcLowerAuditGridContainer: string,
+    tcLowerLevelConfigGenericName: string,
+    tcLowerLevelGridContainer: string,
+    tcUpperLevelAuditGridGenericName: string,
+    tcUpperLevelAuditGridContainer: string,
+    tcUpperLevelAuditList: SnUpperLevelDTO[],
+    deletedLowerLevelList: any[],
+    snLowerLevelEntry: any,
+    isOperationalizedBom: boolean,
     snUpperLevelFilter: any = {};
-    oldSnUpperLevelFilter: any;
+    oldSnUpperLevelFilter: any,
     snUpperLevel: any = {};
-    tcLowerLevelList: TcLowerLevel[];
-    tcModifiedLowerLevelList: any[];
-    isUpperLevelCommentsChange: boolean;
-    otherFilter: any;
-    sortableObptions3: any;
-    snSetupObj: SnSetupDTO;
-    snPwadmin: SnPwadmin;
-    opStepSub: boolean;
-    tiOnly: boolean;
-    tiMissing: boolean;
-    partNumFilter: string;
-    workOrderMRUValues: any;
-    receiverNumberMRUValues: any;
-    warningMessageYesNo: string;
-    allowShowConfirmRow: boolean;
-    savedEnableConfirmRow: boolean;
-    enableConfirmRow: any;
-    showConfirmRow: any;
-    showUnconfirmRow: boolean;
-    uidLowerEnabled: boolean;
-    uidUpperEnabled: boolean;
-    targetRow: TcLowerLevel;
-    isFromUIConfig: boolean;
-    stateName: string;
-    snParamsDomain: any;
-    gridCanEdit: boolean;
-    userCanEditLower: boolean;
-    selectBOMPartRevContainer: string;
-    tcLowerAuditList: LowerLevelResponseDTO[];
-    nextId: number;
-    upperLevelAuditComments: string;
-    lowerLevelAuditComments:string;
-    tcLowerLevelGridConfig: TipGridConfig<any>;
-    bomPartRevGridConfig: TipGridConfig<any>;
-    confirmRowButtonClicked: boolean;
-    self: any;
-    upperLevelAuditTextArea: any;
-    lowerLevelAuditTextArea: any;
-    upperLevelAuditAttachSettings: any;
-    lowerLevelAuditAttachSettings: any;
-    upperLevelFilterElements: any;
-    lowerLevelEntryElements: any;
-    configurationComplete: any;
-    isScreenViewOnly: any;
-    upperLevelTextArea: any;
-    lowerLevelTextArea:any;
-    upperLevelAttachSettings: any;
-    lowerLevelAttachSettings: any;
-    currentLowerRecord: any;
-    lowerRowData: any;
-    currentLowerRecordOrig: TcLowerLevel;
-    lowerGridResults: any;
-    customEditField: any;
-    oldDataForCancel: any;
-    oldLlSerialNumber: any;
-    evaluatedLowerRecord: TcLowerLevel;
-    isTcLowerUpdated: boolean;
-    latestSnUpperLevel: any;
-    errorMessageKeyValue: string;
-    tcUpperLevelAuditGridConfig: TipGridConfig<any>;
-    tcLowerAuditGridConfig: TipGridConfig<any>;
-    deviceApprovalListGridConfig: TipGridConfig<any>;
-    deviceApprovalListGridData: any;
-    isSerialized: boolean;
-    selectedRow: any;
-    password: string;
-    filterLockedUpperLevels: any[];
-    failedOpCodeList: any[];
-    warningMessage: string;
+    tcLowerLevelList: TcLowerLevel[],
+    tcModifiedLowerLevelList: any[],
+    isUpperLevelCommentsChange: boolean,
+    otherFilter: any,
+    sortableObptions3: any,
+    snSetupObj: SnSetupDTO,
+    snPwadmin: SnPwadmin,
+    opStepSub: boolean,
+    tiOnly: boolean,
+    tiMissing: boolean,
+    partNumFilter: string,
+    workOrderMRUValues: any,
+    receiverNumberMRUValues: any,
+    warningMessageYesNo: string,
+    allowShowConfirmRow: boolean,
+    savedEnableConfirmRow: boolean,
+    enableConfirmRow: any,
+    showConfirmRow: any,
+    showUnconfirmRow: boolean,
+    uidLowerEnabled: boolean,
+    uidUpperEnabled: boolean,
+    targetRow: TcLowerLevel,
+    isFromUIConfig: boolean,
+    stateName: string,
+    snParamsDomain: any,
+    gridCanEdit: boolean,
+    userCanEditLower: boolean,
+    selectBOMPartRevContainer: string,
+    tcLowerAuditList: LowerLevelResponseDTO[],
+    nextId: number,
+    upperLevelAuditComments: string,
+    lowerLevelAuditComments: string,
+    tcLowerLevelGridConfig: TipGridConfig<any>,
+    bomPartRevGridConfig: TipGridConfig<any>,
+    confirmRowButtonClicked: boolean,
+    self: any,
+    upperLevelAuditTextArea: any,
+    lowerLevelAuditTextArea: any,
+    upperLevelAuditAttachSettings: any,
+    lowerLevelAuditAttachSettings: any,
+    upperLevelFilterElements: any,
+    lowerLevelEntryElements: any,
+    configurationComplete: any,
+    isScreenViewOnly: any,
+    upperLevelTextArea: any,
+    lowerLevelTextArea: any,
+    upperLevelAttachSettings: any,
+    lowerLevelAttachSettings: any,
+    currentLowerRecord: any,
+    lowerRowData: any,
+    currentLowerRecordOrig: TcLowerLevel,
+    lowerGridResults: any,
+    customEditField: any,
+    oldDataForCancel: any,
+    oldLlSerialNumber: any,
+    evaluatedLowerRecord: TcLowerLevel,
+    isTcLowerUpdated: boolean,
+    latestSnUpperLevel: any,
+    errorMessageKeyValue: string,
+    tcUpperLevelAuditGridConfig: TipGridConfig<any>,
+    tcLowerAuditGridConfig: TipGridConfig<any>,
+    deviceApprovalListGridConfig: TipGridConfig<any>,
+    deviceApprovalListGridData: any,
+    isSerialized: boolean,
+    selectedRow: any,
+    password: string,
+    filterLockedUpperLevels: any[],
+    failedOpCodeList: any[],
+    warningMessage: string,
     modifyTcRecord: any = {};
     itemMasterRec: any = {};
-    partSelectWarnMessage: string;
+    partSelectWarnMessage: string,
     newTcRecord: any = {};
-    currentState: string;       
-    ulPartRevFromServer: any;
-    isTraceBomConfirmed:any;
-    specifyUseTraceBom: boolean;
+    currentState: string,
+    ulPartRevFromServer: any,
+    isTraceBomConfirmed: any,
+    specifyUseTraceBom: boolean,
     processReport:any = {};
-    skipValidation: boolean;
-    warningMessageYesNo2: string;
-    softWarningClickYes2: any;
-    softWarningClickNo2: any;
-    forModifyKeyData: boolean;
-    llPartNumberFindFormOpened: boolean;
-    lowerLevelToSet: any;
-    serialAssignListGridData: any;
-    receiverFindFromLowerLevelGrid: boolean;
-    woFindFromLowerLevelGrid: boolean;
-    warningMessage2: string;
-    warningMessageYesNo3: string;
-    snBOMUpperList: any[];
-    showInspectionText: boolean;
-    upperLevelUidForm: any;
-    adminDrawerView: TipQaUiElement[];
-    upperLevelView: TipQaUiElement[] = [];
-    lowerLevelView: TipQaUiElement[];
+    skipValidation: boolean,
+    warningMessageYesNo2: string,
+    softWarningClickYes2: any,
+    softWarningClickNo2: any,
+    forModifyKeyData: boolean,
+    llPartNumberFindFormOpened: boolean,
+    lowerLevelToSet: any,
+    serialAssignListGridData: any,
+    receiverFindFromLowerLevelGrid: boolean,
+    woFindFromLowerLevelGrid: boolean,
+    warningMessage2: string,
+    warningMessageYesNo3: string,
+    snBOMUpperList: any[],
+    showInspectionText: boolean,
+    upperLevelUidForm: any,
+    adminDrawerView: TipQaUiElement[],
+    upperLevelView: TipQaUiElement[] = [],
+    lowerLevelView: TipQaUiElement[],
     lookUpUIElementById: Map<any,any>;
-    customElementData: any;
-    hasCustomElement: boolean;
-    isCustomElementUpdated: boolean;
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsUpperLevelView: any;
-    sortableOptionsLowerLevelView: any;
-    receiving: boolean;
-    updating: boolean;
-    movedFromView: string;
+    customElementData: any,
+    hasCustomElement: boolean,
+    isCustomElementUpdated: boolean,
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsUpperLevelView: any,
+    sortableOptionsLowerLevelView: any,
+    receiving: boolean,
+    updating: boolean,
+    movedFromView: string,
     operationFindFormParams: {};
-    requiredCustomElementWarningMessage: any;
-    onlyToleranceVal: any;
-    toleranceValidationWarningMessages: any;
-    onlyRequiredVal: any;
-    tcLowerLevelListGridHelper: GridHelper;
-    deviceApprovalListGridGenericName: string;
-    deviceApprovalListGridContainer: string;
-    recordSaved: any;
+    requiredCustomElementWarningMessage: any,
+    onlyToleranceVal: any,
+    toleranceValidationWarningMessages: any,
+    onlyRequiredVal: any,
+    tcLowerLevelListGridHelper: GridHelper,
+    deviceApprovalListGridGenericName: string,
+    deviceApprovalListGridContainer: string,
+    recordSaved: any,
     oldTcLowerLevel: TcLowerLevel;
     thisContext = this;
     recordLockIsProcessing: boolean = false;
 
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
     @ViewChild('tcLowerLevelGrid') tcLowerLevelGrid: GridComponent;
     @ViewChild('tcLowerAuditGrid') tcLowerAuditGrid: GridComponent;
     @ViewChild('incompOpGrid') incompOpGrid: GridComponent;
@@ -292,7 +292,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
      @ViewChild('shelfLifeUpdateModal', { static: false }) shelfLifeUpdateModal: ElementRef;
      @ViewChild('stockRoomLocation', { static: false }) stockRoomLocationField: ElementRef;
      @ViewChild('incompleteOpModalTcDetail') incompleteOpModalTcDetail: ElementRef;
-     incompleteOpCodeGridId: string;
+     incompleteOpCodeGridId: string,
      priorOpNotCompletedMsg: string;
 
      @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
@@ -364,24 +364,24 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
        this.deletedLowerLevelList = [];
 
        this.snUpperLevelFilter = {
-           "ulLotCode":        null,
-           "ulSerialNumber":   null,
-           "ulHeatCode":       null,
-           "ulDateCode":       null,
-           "workOrder":        null,
+           "ulLotCode": null,
+           "ulSerialNumber": null,
+           "ulHeatCode": null,
+           "ulDateCode": null,
+           "workOrder": null,
            "ulReceiverNumber": null,
-           "ulTraceCode":      null,
-           "ulPartNumber":     null
+           "ulTraceCode": null,
+           "ulPartNumber": null
        };
        this.oldSnUpperLevelFilter = {
-           "ulLotCode":        null,
-           "ulSerialNumber":   null,
-           "ulHeatCode":       null,
-           "ulDateCode":       null,
-           "workOrder":        null,
+           "ulLotCode": null,
+           "ulSerialNumber": null,
+           "ulHeatCode": null,
+           "ulDateCode": null,
+           "workOrder": null,
            "ulReceiverNumber": null,
-           "ulTraceCode":      null,
-           "ulPartNumber":     null
+           "ulTraceCode": null,
+           "ulPartNumber": null
        };
        this.snLowerLevelEntry = {};
        this.isOperationalizedBom = false;
@@ -570,7 +570,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
     }
 
-    populateDataSource(){
+    populateDataSource(): void {
         this.tcLowerLevelListGridHelper = new GridHelper(this.angularDataService, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.tcLowerLevelGrid.getGridInstance());
         this.domain.tcLowerLevelListGridDataSource = new TipGridDataSource(
             this.domain.getLowerLevelOriginalGridData.bind(this.domain),
@@ -585,7 +585,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(this.vari[0]);
     }
 
-    setLanguageFromUiConfiguration() {
+    setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "snParamsDomain.localizationService.modifiedLang", null);
         if (lang) {
             this.vari = [ lang ];
@@ -599,42 +599,42 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     initAuditAttachmentBars () {
         this.upperLevelAuditTextArea = {
-            "id":            "upperLevelAuditTextArea",
-            "isReadOnly":    true,
-            "dataSource":    this,
-            "bindValue":     "upperLevelAuditComments",
+            "id": "upperLevelAuditTextArea",
+            "isReadOnly": true,
+            "dataSource": this,
+            "bindValue": "upperLevelAuditComments",
             "ngChangeEvent": "updateUpperLevelAuditCommentsText"
         };
 
         this.lowerLevelAuditTextArea = {
-            "id":            "lowerLevelAuditTextArea",
-            "isReadOnly":    true,
-            "dataSource":    this,
-            "bindValue":     "lowerLevelAuditComments",
+            "id": "lowerLevelAuditTextArea",
+            "isReadOnly": true,
+            "dataSource": this,
+            "bindValue": "lowerLevelAuditComments",
             "ngChangeEvent": "updateLowerLevelAuditCommentsText"
         };
 
         this.upperLevelAuditAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "SN",
+            "isViewOnly": true,
+            "moduleType": "SN",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.lowerLevelAuditAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "SN",
+            "isViewOnly": true,
+            "moduleType": "SN",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars( this.upperLevelAuditAttachSettings );
         this.setupAttachBars( this.lowerLevelAuditAttachSettings );
@@ -644,15 +644,15 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if ( upperLevelData ) {
             this.upperLevelAuditAttachSettings.attachmentGrp = upperLevelData.attachmentGrp;
             let upperLevelTextReqDto = {
-                "moduleType":   "SN",
-                "rStatus":      "A",
-                "mtsn":         upperLevelData.ulConfigMtsn,
+                "moduleType": "SN",
+                "rStatus": "A",
+                "mtsn": upperLevelData.ulConfigMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             if ( upperLevelTextReqDto.mtsn != null && upperLevelTextReqDto.mtsn != 0 ) {
                 this.tcDetailService.getMemoText( upperLevelTextReqDto )
                     .subscribe( data => {
-                        this.upperLevelAuditComments = data.text;
+                        this.upperLevelAuditComments = data.text
                     } );
             } else {
                 this.upperLevelAuditComments = '';
@@ -664,15 +664,15 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if ( lowerLevelData ) {
             this.lowerLevelAuditAttachSettings.attachmentGrp = lowerLevelData.attachmentGrp;
             let upperLevelTextReqDto = {
-                "moduleType":   "SN",
-                "rStatus":      "A",
-                "mtsn":         lowerLevelData.llCustMtsn,
+                "moduleType": "SN",
+                "rStatus": "A",
+                "mtsn": lowerLevelData.llCustMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             if ( upperLevelTextReqDto.mtsn != null && upperLevelTextReqDto.mtsn != 0 ) {
                 this.tcDetailService.getMemoText( upperLevelTextReqDto )
                     .subscribe( data => {
-                        this.lowerLevelAuditComments = data.text;
+                        this.lowerLevelAuditComments = data.text
                     } );
             } else {
                 this.lowerLevelAuditComments = '';
@@ -732,85 +732,85 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
         this.upperLevelFilterElements = [
             {
-                "id":             1,
-                "elementType":    "sectionHeader",
+                "id": 1,
+                "elementType": "sectionHeader",
                 "displayLabelID": "UPPER_LEVEL_FILTERS",
-                "isVisible":      true,
+                "isVisible": true
             }, {
-                "id":              2,
-                "elementType":     "input",
-                "displayLabelID":  "LOT_CODE",
-                "isVisible":       showTraceCodes,
-                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "id": 2,
+                "elementType": "input",
+                "displayLabelID": "LOT_CODE",
+                "isVisible": showTraceCodes,
+                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E');
                 "ngBlurEvent": this.upperLevelFilterChanged.bind(this),
-                "dataSource":  this.snUpperLevelFilter,
-                "bindValue":       "ulLotCode",
+                "dataSource": this.snUpperLevelFilter,
+                "bindValue": "ulLotCode"
             }, {
-                "id":              3,
-                "elementType":     "checkbox",
-                "displayLabelID":  "CURRENT_OPERATION_STEP_ORDER_SUB_STEP_ORDER",
-                "isVisible":       showTraceCodes,
-                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
-                "dataSource":  this.otherFilter,
-                "bindValue":       "opStepSub",
+                "id": 3,
+                "elementType": "checkbox",
+                "displayLabelID": "CURRENT_OPERATION_STEP_ORDER_SUB_STEP_ORDER",
+                "isVisible": showTraceCodes,
+                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E');
+                "dataSource": this.otherFilter,
+                "bindValue": "opStepSub",
                 "ngBlurEvent": this.upperLevelFilterChanged.bind(this)
             },
             {
             
-                "id":              4,
-                "elementType":     "input",
-                "displayLabelID":  "SERIAL_NUMBER",
-                "isVisible":       showTraceCodes,
-                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "id": 4,
+                "elementType": "input",
+                "displayLabelID": "SERIAL_NUMBER",
+                "isVisible": showTraceCodes,
+                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E');
                 "ngBlurEvent": this.upperLevelFilterChanged.bind(this),
-                "dataSource":  this.snUpperLevelFilter,
-                "bindValue":       "ulSerialNumber",
+                "dataSource": this.snUpperLevelFilter,
+                "bindValue": "ulSerialNumber"
             }, 
             {
-                "id":              5,
-                "elementType":     "input",
-                "displayLabelID":  "HEAT_CODE",
-                "isVisible":       showTraceCodes,
-                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "id": 5,
+                "elementType": "input",
+                "displayLabelID": "HEAT_CODE",
+                "isVisible": showTraceCodes,
+                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E');
                 "ngBlurEvent": this.upperLevelFilterChanged.bind(this),
-                "dataSource":  this.snUpperLevelFilter,
-                "bindValue":       "ulHeatCode",
+                "dataSource": this.snUpperLevelFilter,
+                "bindValue": "ulHeatCode"
             }, {
-                "id":              6,
-                "elementType":     "input",
-                "displayLabelID":  "DATE_CODE",
-                "isVisible":       showTraceCodes,
-                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "id": 6,
+                "elementType": "input",
+                "displayLabelID": "DATE_CODE",
+                "isVisible": showTraceCodes,
+                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E');
                 "ngBlurEvent": this.upperLevelFilterChanged.bind(this),
-                "dataSource":  this.snUpperLevelFilter,
-                "bindValue":       "ulDateCode",
+                "dataSource": this.snUpperLevelFilter,
+                "bindValue": "ulDateCode"
             }, {
-                "id":              7,
-                "elementType":     "input",
-                "displayLabelID":  "WORK_ORDER",
-                "isVisible":       showTraceCodes,
-                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "id": 7,
+                "elementType": "input",
+                "displayLabelID": "WORK_ORDER",
+                "isVisible": showTraceCodes,
+                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E');
                 "ngBlurEvent": this.upperLevelFilterChanged.bind(this),
-                "dataSource":  this.snUpperLevelFilter,
-                "bindValue":       "workOrder",
+                "dataSource": this.snUpperLevelFilter,
+                "bindValue": "workOrder"
             }, {
-                "id":              8,
-                "elementType":     "input",
-                "displayLabelID":  "RECEIVER",
-                "isVisible":       showTraceCodes,
-                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "id": 8,
+                "elementType": "input",
+                "displayLabelID": "RECEIVER",
+                "isVisible": showTraceCodes,
+                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E');
                 "ngBlurEvent": this.upperLevelFilterChanged.bind(this),
-                "dataSource":  this.snUpperLevelFilter,
-                "bindValue":       "ulReceiverNumber",
+                "dataSource": this.snUpperLevelFilter,
+                "bindValue": "ulReceiverNumber"
             }, {
-                "id":              9,
-                "elementType":     "input",
-                "displayLabelID":  "TRACE_CODE",
-                "isVisible":       showTraceCodes,
-                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "id": 9,
+                "elementType": "input",
+                "displayLabelID": "TRACE_CODE",
+                "isVisible": showTraceCodes,
+                "isReadOnly":      !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E');
                 "ngBlurEvent": this.upperLevelFilterChanged.bind(this),
-                "dataSource":  this.snUpperLevelFilter,
-                "bindValue":       "ulTraceCode",
+                "dataSource": this.snUpperLevelFilter,
+                "bindValue": "ulTraceCode",
             // }, {
             //     "id":             19,
             //     "elementType":    "input",
@@ -818,75 +818,75 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             //     "isVisible":      showTraceCodes,
             //     "isReadOnly":     !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
             //     "dataSourceName": "snUpperLevelFilter",
-            //     "bindValue":      "ulPartNumber",
+            //     "bindValue":      "ulPartNumber"
             }
         ];
 
         this.lowerLevelEntryElements = [
             {
-                "id":             10,
-                "elementType":    "sectionHeader",
+                "id": 10,
+                "elementType": "sectionHeader",
                 "displayLabelID": "LOWER_LEVEL_DATA_ENTRY",
-                "isVisible":      true,
+                "isVisible": true
             }, {
-                "id":               11,
-                "elementType":      "button",
-                "displayLabelID":   "DEFAULT_ALL_SELECTED",
-                "isVisible":        true,
-                "isDisabled":       (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "id": 11,
+                "elementType": "button",
+                "displayLabelID": "DEFAULT_ALL_SELECTED",
+                "isVisible": true,
+                "isDisabled":       (this.domain.externalDomain == null && this.domain.accessType != 'E');
                 "ngClickEvent": this.defaultAllSelected.bind(this)
             }, {
-                "id":          12,
+                "id": 12,
                 "elementType": "filler",
-                "isVisible":   true
+                "isVisible": true
             }, {
-                "id":             13,
-                "elementType":    "input",
+                "id": 13,
+                "elementType": "input",
                 "displayLabelID": "LOT_CODE",
-                "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "isVisible": showTraceCodes,
+                "isReadOnly":     !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E');
                 "dataSource": this.snLowerLevelEntry,
-                "bindValue":      "lotCode",
+                "bindValue": "lotCode"
             }, {
-                "id":             14,
-                "elementType":    "input",
+                "id": 14,
+                "elementType": "input",
                 "displayLabelID": "HEAT_CODE",
-                "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "isVisible": showTraceCodes,
+                "isReadOnly":     !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E');
                 "dataSource": this.snLowerLevelEntry,
-                "bindValue":      "heatCode",
+                "bindValue": "heatCode"
             }, {
-                "id":             15,
-                "elementType":    "input",
+                "id": 15,
+                "elementType": "input",
                 "displayLabelID": "DATE_CODE",
-                "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "isVisible": showTraceCodes,
+                "isReadOnly":     !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E');
                 "dataSource": this.snLowerLevelEntry,
-                "bindValue":      "dateCode",
+                "bindValue": "dateCode"
             }, {
-                "id":             16,
-                "elementType":    "input",
+                "id": 16,
+                "elementType": "input",
                 "displayLabelID": "WORK_ORDER",
-                "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "isVisible": showTraceCodes,
+                "isReadOnly":     !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E');
                 "dataSource": this.snLowerLevelEntry,
-                "bindValue":      "workOrder",
+                "bindValue": "workOrder"
             }, {
-                "id":             17,
-                "elementType":    "input",
+                "id": 17,
+                "elementType": "input",
                 "displayLabelID": "RECEIVER",
-                "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "isVisible": showTraceCodes,
+                "isReadOnly":     !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E');
                 "dataSource": this.snLowerLevelEntry,
-                "bindValue":      "receiverNumber",
+                "bindValue": "receiverNumber"
             }, {
-                "id":             18,
-                "elementType":    "input",
+                "id": 18,
+                "elementType": "input",
                 "displayLabelID": "TRACE_CODE",
-                "isVisible":      showTraceCodes,
-                "isReadOnly":     !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E'),
+                "isVisible": showTraceCodes,
+                "isReadOnly":     !showTraceCodes || (this.domain.externalDomain == null && this.domain.accessType != 'E');
                 "dataSource": this.snLowerLevelEntry,
-                "bindValue":      "traceCode",
+                "bindValue": "traceCode"
             }
         ];
 
@@ -956,7 +956,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
 
         rows.forEach(row => {
-            row.validateHeatCode = false;
+            row.validateHeatCode = false,
             row.validateDateCode = false;
             row.validateTraceCode = false;
             row.validateLotCode = false;
@@ -1153,42 +1153,42 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     initAttachmentBars () {
         this.upperLevelTextArea = {
-            "id":            "upperLevelTextArea",
-            "isReadOnly":    this.isUpperCommentReadOnly(),
-            "dataSource":    this.domain,
-            "bindValue":     "upperLevelComments",
+            "id": "upperLevelTextArea",
+            "isReadOnly": this.isUpperCommentReadOnly(),
+            "dataSource": this.domain,
+            "bindValue": "upperLevelComments",
             "ngChangeEvent": "updateUpperLevelCommentsText"
         };
 
         this.lowerLevelTextArea = {
-            "id":            "lowerLevelTextArea",
-            "isReadOnly":    this.isLowerCommentReadOnly(),
-            "dataSource":    this,
-            "bindValue":     "lowerLevelComments",
+            "id": "lowerLevelTextArea",
+            "isReadOnly": this.isLowerCommentReadOnly(),
+            "dataSource": this,
+            "bindValue": "lowerLevelComments",
             "ngChangeEvent": "updateLowerLevelCommentsText"
         };
 
         this.upperLevelAttachSettings = {
-            "isViewOnly":          this.isUpperCommentReadOnly(),
-            "moduleType":          "SN",
+            "isViewOnly": this.isUpperCommentReadOnly(),
+            "moduleType": "SN",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.lowerLevelAttachSettings = {
-            "isViewOnly":          this.isLowerCommentReadOnly(),
-            "moduleType":          "SN",
+            "isViewOnly": this.isLowerCommentReadOnly(),
+            "moduleType": "SN",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars( this.upperLevelAttachSettings );
         this.setupAttachBars( this.lowerLevelAttachSettings );
@@ -1236,7 +1236,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         };
         gridConfig.editing = {
             "mode": 'cell',
-           'allowUpdating': this.gridCanEdit
+           'allowUpdating'!: this.gridCanEdit;
         };
        
         var self = this;
@@ -1248,10 +1248,10 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
             this.domain.tcLowerLevelListGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this),
+                changeRecordSelection: this.changeSelectedRow.bind(this)
             })
             this.domain.tcLowerLevelListGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this),
+                changeRecordSelection: this.changeSelectedRow.bind(this)
             });
             
             e.component.endUpdate();
@@ -1414,7 +1414,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         gridConfig.onRowUpdated = ( e: RowUpdatedEvent<TcLowerLevel, number> ) => {
             let rowdata: any = {};
             this.tcLowerLevelGrid.getGridInstance().byKey( e.key ).then( result => {
-                rowdata = result;
+                rowdata = result,
                 this.checkAndClearQaConfirmedFields(result);
                 if (rowdata.llSerialNumber != this.oldTcLowerLevel.llSerialNumber) {
                     this.handleLlSerialNumberChange(this.oldTcLowerLevel, rowdata.llSerialNumber);
@@ -1590,7 +1590,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 (data.traceByInventoryItemNumber == 'T' && data.inventoryItemNumber)) && data.receiverNumber;
     }
 
-    gridValueChanged(field, value) {
+    gridValueChanged(field: any, value: any): void {
         if (this.domain.currentLowerRecord) {
             this.domain.currentLowerRecord[field] = value;
         }
@@ -1616,7 +1616,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 this.domain.partList = [];
                 let params = {
                     "serialNumber": this.stateParams.serialNum,
-                    "partNumber":   this.stateParams.partNumber,
+                    "partNumber": this.stateParams.partNumber,
                     "businessUnit": this.userData.businessUnit
                 };
                 let self = this;
@@ -1633,7 +1633,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             } else if ( this.stateParams.ulsn ) {
                 this.domain.partList = [];
                 let params = {
-                    "ulsn":         this.stateParams.ulsn,
+                    "ulsn": this.stateParams.ulsn,
                     "businessUnit": this.userData.businessUnit
                 };
                 let self = this;
@@ -1650,16 +1650,16 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             } else if ( this.stateParams && (this.stateParams.receiverNumber || this.stateParams.ipsn)) {
                 this.domain.partList = [];
                 let params = {
-                    "serialNumber":   this.stateParams.serialNum,
-                    "lotCode":        this.stateParams.lotCode,
-                    "dateCode":       this.stateParams.dateCode,
-                    "traceCode":      this.stateParams.traceCode,
-                    "heatCode":       this.stateParams.heatCode,
-                    "partNumber":     this.stateParams.partNumber,
+                    "serialNumber": this.stateParams.serialNum,
+                    "lotCode": this.stateParams.lotCode,
+                    "dateCode": this.stateParams.dateCode,
+                    "traceCode": this.stateParams.traceCode,
+                    "heatCode": this.stateParams.heatCode,
+                    "partNumber": this.stateParams.partNumber,
                     "receiverNumber": this.stateParams.receiverNumber,
-                    "workOrder":      this.stateParams.workOrder,
-                    "ipsn":           this.stateParams.ipsn,
-                    "businessUnit":   this.userData.businessUnit
+                    "workOrder": this.stateParams.workOrder,
+                    "ipsn": this.stateParams.ipsn,
+                    "businessUnit": this.userData.businessUnit
                 };
                 let self = this;
                 return this.getTcDetailData( params ).then( message => {
@@ -1674,8 +1674,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             } else if ( this.stateParams && this.stateParams.workOrder && this.stateParams.partNumber ) {
                 this.domain.partList = [];
                 let params = {
-                    "workOrder":    this.stateParams.workOrder,
-                    "partNumber":   this.stateParams.partNumber,
+                    "workOrder": this.stateParams.workOrder,
+                    "partNumber": this.stateParams.partNumber,
                     "businessUnit": this.userData.businessUnit
                 };
                 let self = this;
@@ -1691,8 +1691,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 } );
             } else if ( !objectIsEmpty(this.domain.tcSelectedRow) ) {
                 let params = {
-                    "ulsn":         this.domain.tcSelectedRow.ulsn,
-                    "rStatus":      this.domain.tcSelectedRow.rstatus,
+                    "ulsn": this.domain.tcSelectedRow.ulsn,
+                    "rStatus": this.domain.tcSelectedRow.rstatus,
                     "businessUnit": this.userData.businessUnit
                 };
                 let self = this;
@@ -1716,14 +1716,14 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     getTcLowerLevelListForMassDataEntry () {
        
         let params = {
-            "businessUnit":            this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
            
-            "workOrder":               this.snUpperLevel.workOrder ? this.snUpperLevel.workOrder : null,
-            "lowerLevelElementIdList": this.domain.lowerLevelCustomElementIds,
+            "workOrder": this.snUpperLevel.workOrder ? this.snUpperLevel.workOrder : null,
+            "lowerLevelElementIdList": this.domain.lowerLevelCustomElementIds
           
         };
         this.tcDetailService.filterTraceableConfiguration( params ).subscribe( data => {
-            let message = data.message;
+            let message = data.message,
             if ( message ) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                
@@ -1752,17 +1752,17 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             let row = rows[0];
 
             let params = {
-                "serialNumber":        row.llSerialNumber,
-                "partNumber":          row.llPartNumber,
+                "serialNumber": row.llSerialNumber,
+                "partNumber": row.llPartNumber,
                 "traceBySerialNumber": row.traceBySerialNumber,
                 "inventoryItemNumber": row.inventoryItemNumber,
-                "workOrder":           row.workOrder,
-                "lotCode":             row.lotCode,
-                "heatCode":            row.heatCode,
-                "traceCode":           row.traceCode,
-                "dateCode":            row.dateCode,
-                "receiverNumber":      row.receiverNumber,
-                "businessUnit":        this.userData.businessUnit
+                "workOrder": row.workOrder,
+                "lotCode": row.lotCode,
+                "heatCode": row.heatCode,
+                "traceCode": row.traceCode,
+                "dateCode": row.dateCode,
+                "receiverNumber": row.receiverNumber,
+                "businessUnit": this.userData.businessUnit
             };
             let self = this;
             this.getTraceableDrillDownData( params ).then( message => {
@@ -1773,9 +1773,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 } else {
                     self.domain.partNumberList.push( row.llPartNumber );
                     self.domain.partList.push({
-                        "partNo":   self.snUpperLevel.ulPartNumber,
-                        "ulsn":     self.snUpperLevel.ulsn,
-                        "ulRev":    self.snUpperLevel.ulRev,
+                        "partNo": self.snUpperLevel.ulPartNumber,
+                        "ulsn": self.snUpperLevel.ulsn,
+                        "ulRev": self.snUpperLevel.ulRev,
                         "partDesc": self.snUpperLevel.partDescription
                     });
                 }
@@ -1789,8 +1789,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             let upperLevelData = this.domain.partList[this.domain.partList.length - drillUpLevel];
 
             let params = {
-                "ulsn":         upperLevelData.ulsn,
-                "ulRev":        upperLevelData.ulRev,
+                "ulsn": upperLevelData.ulsn,
+                "ulRev": upperLevelData.ulRev,
                 "businessUnit": this.userData.businessUnit
             };
             let self = this;
@@ -1813,7 +1813,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             let index = this.domain.partList.findIndex( d=> d == item );
             if ( this.domain.partList.length - 1 != index ) {
                 let params = {
-                    "ulsn":         item.ulsn,
+                    "ulsn": item.ulsn,
                     "businessUnit": this.userData.businessUnit
                 };
                 let self = this;
@@ -1854,9 +1854,9 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
             if (!lodash.size(self.domain.partList)) {
                 self.domain.partList.push({
-                    "partNo":   self.snUpperLevel.ulPartNumber,
-                    "ulsn":     self.snUpperLevel.ulsn,
-                    "ulRev":    self.snUpperLevel.ulRev,
+                    "partNo": self.snUpperLevel.ulPartNumber,
+                    "ulsn": self.snUpperLevel.ulsn,
+                    "ulRev": self.snUpperLevel.ulRev,
                     "partDesc": self.snUpperLevel.partDescription
                 });
             }
@@ -1945,15 +1945,15 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if ( upperLevelData ) {
             this.upperLevelAttachSettings.attachmentGrp = upperLevelData.attachmentGrp;
             let upperLevelTextReqDto = {
-                "moduleType":   "SN",
-                "rStatus":      "A",
-                "mtsn":         upperLevelData.ulConfigMtsn,
+                "moduleType": "SN",
+                "rStatus": "A",
+                "mtsn": upperLevelData.ulConfigMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             if ( upperLevelTextReqDto.mtsn != null && upperLevelTextReqDto.mtsn != 0 ) {
                 this.tcDetailService.getMemoText( upperLevelTextReqDto )
                     .subscribe( data => {
-                        this.domain.upperLevelComments = data.text;
+                        this.domain.upperLevelComments = data.text
                     } );
             } else {
                 this.domain.upperLevelComments = '';
@@ -1970,15 +1970,15 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.lowerLevelAttachSettings.attachmentGrp = lowerLevelData.attachmentGrp;
             if (!lowerLevelData.isLowerLevelTextRevised) {
                 let upperLevelTextReqDto = {
-                    "moduleType":   "SN",
-                    "rStatus":      "A",
-                    "mtsn":         lowerLevelData.llCustMtsn,
+                    "moduleType": "SN",
+                    "rStatus": "A",
+                    "mtsn": lowerLevelData.llCustMtsn,
                     "businessUnit": this.userData.businessUnit
                 };
                 if ( upperLevelTextReqDto.mtsn != null && upperLevelTextReqDto.mtsn != 0 ) {
                     this.tcDetailService.getMemoText( upperLevelTextReqDto )
                         .subscribe( data => {
-                            this.domain.lowerLevelComments = data.text;
+                            this.domain.lowerLevelComments = data.text
                         } );
                 } else {
                     this.domain.lowerLevelComments = '';
@@ -2011,7 +2011,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                             
                                 return new Promise((resolve, reject) => {
                                     this.tcDetailService.updateSnUpperLevel( snUpperLevel ).subscribe( data =>{
-                                        let message = data.message;
+                                        let message = data.message,
                                         if (message) {
                                             if (message.includes("YES_NO")) {
                                                 this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.YESNO)
@@ -2068,7 +2068,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         //sfeTcDetailFrom.$pristine = true;
     }
 
-    isInputFieldDataChange() {
+    isInputFieldDataChange(): boolean {
         this.dataModified();
         // $("#saveSFETcDetailFrom").removeAttr("disabled");
     }
@@ -2119,7 +2119,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         params.ulsn = this.snUpperLevel.ulsn;
         var self = this;
         this.tcDetailService.getTcUpperLevelAudit( params ).subscribe ( data => {
-            let message = data.message;
+            let message = data.message,
             if ( message ) {
                 self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
       
@@ -2171,7 +2171,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             var self = this;
 
             this.tcDetailService.getTcLowerLevelAudit( params ).subscribe ( data => {
-                let message = data.message;
+                let message = data.message,
                 if ( message ) {
                 } else {
                     self.tcLowerAuditList = data.lowerLevelHistList ? data.lowerLevelHistList : [];
@@ -2209,7 +2209,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     getIndenturedList () {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "ulsn":         this.domain.tcSelectedRow.ulsn,
+            "ulsn":         this.domain.tcSelectedRow.ulsn
         };
 
         this.tcDetailService.getTcManageIndentureList( params )
@@ -2347,7 +2347,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.domain.listRefreshForDetail = true;
     }
 
-    triggerDeviceApprovalAfterTcComplete() {
+    triggerDeviceApprovalAfterTcComplete(): void {
         if (this.snPwadmin && this.snPwadmin.allowDeviceApprConfig == "T") {
             this.messageDialogBoxService.show(this.getVariMessage("THE_CONFIGURATION_IS_COMPLETE_DO_YOU_WISH_TO_PERFORM_DEVICE_APPROVAL"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(clickedButton => {
@@ -2629,7 +2629,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         params.partNumber = row.llPartNumber;
         var self = this;
         this.tcDetailService.getTcLowerAudit( params ).subscribe ( data => {
-            let message = data.message;
+            let message = data.message,
             if ( message ) {
                 self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
              
@@ -2736,7 +2736,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     updateModifiedRow ( row ) {
         if ( row.isConfigComplete !== 'T' ) {
-            for ( let i = 0; i < this.tcModifiedLowerLevelList.length; i++ ) {
+            for (let i = 0; i < this.tcModifiedLowerLevelList.length; i++) {
                 let existingRow = this.tcModifiedLowerLevelList[i];
                 if ( row.businessUnit == existingRow.businessUnit && row.llsn == existingRow.llsn ) {
                     this.tcModifiedLowerLevelList.splice( i, 1, row );
@@ -2911,7 +2911,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                                 "businessUnit": self.userData.businessUnit
                             };
                             self.tcDetailService.completeTraceableConfigureation( params ).subscribe( data => {
-                                let message = data.message;
+                                let message = data.message,
                                 if ( message ) {
                                     self.warningMessage = self.vari[0][message] ? self.vari[0][message] : message;
                                    
@@ -2953,7 +2953,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 this.getRealSelectedUpperLevels(true).then(results => {
                     let promises = results.map((upperLevel: any) => {
                         return this.completeValidations(upperLevel.snUpperLevel, false, false).then(success => {
-                            upperLevel.validated = success;
+                            upperLevel.validated = success,
                             return upperLevel;
                         });
                     });
@@ -2983,7 +2983,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         });
                     }).then(promises => {
                         Promise.all(promises).then(results1 => {
-                            this.domain.attemptedUpperLevels = results1;
+                            this.domain.attemptedUpperLevels = results1,
                             this.domain.listRefreshForDetail = true;
                             let completedUpperLevels = this.domain.attemptedUpperLevels.filter(upperLevel => upperLevel.completeSuccess == true).map(upperLevel => upperLevel.snUpperLevel);
                             this.getTcLowerLevelListForMassDataEntry().then(() => {
@@ -3003,12 +3003,12 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             let params = {
                 "businessUnit": upperLevel.businessUnit,
                 "ulsn":         upperLevel.ulsn
-            };
+            },
             return firstValueFrom(this.tcDetailService.getTraceableConfig(params)).then(result => result).then(data => {
                 return {
                     "snUpperLevel":     data.snUpperLevel,
                     "isConfigComplete": data.snUpperLevel.isConfigComplete == 'T'
-                };
+                }
             });
         });
         return Promise.all(promises);
@@ -3028,7 +3028,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     "businessUnit":   row.businessUnit,
                     "ulsn":           row.llUlsn,
                     "ulRev":          row.ulRev,
-                    "ulSerialNumber": row.ulSerialNumber,
+                    "ulSerialNumber": row.ulSerialNumber;
                     "ulPartNumber":   row.ulPartNumber
                 };
                 upperLevelMap.set(key, upperLevel);
@@ -3195,7 +3195,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     // Navigation
@@ -3398,7 +3398,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     reloadTcDetail() {
-        this.router.navigate([this.navigationService.getRouteForState("app.traceableconfiguration.tcdetail")]).then(() => window.location.reload());
+        this.router.navigate([this.navigationService.getRouteForState("app.traceableconfiguration.tcdetail")]).then(() => window.location.reload());;
     }
 
     validateModifyKeyData() {
@@ -3456,8 +3456,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 this.warningMessageYesNo2 = this.vari[0].WOULD_YOU_LIKE_TO_TO_USE_OPERATION_CODE;
                 this.warningMessageYesNo2 = this.warningMessageYesNo2.replace("%1%", localStorage.getItem('dfltOpCodeForTc'));
                 
-                this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo2, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+                this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo2, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         
                         this.softWarningClickYes2(true);
@@ -3567,8 +3566,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         };
         this.findFormLoaded.operation = true;
         setTimeout(() => {
-            this.operationFindForm.loadComponent()
-            .then(element => {
+            this.operationFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
         }, 0);
@@ -3859,8 +3857,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         if (!this.isTraceBomConfirmed && this.domain.snPwadmin.promptUserForBom == 'T' ) {
             this.warningMessageYesNo2 = this.vari[0].DO_YOU_WANT_TO_USE_BOM;
             
-            this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo2, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo2, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.useTcBom();
                 } else {
@@ -3995,7 +3992,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                            // "partDesc": data.snUpperLevelList[0].partDescription  //TODO
                         });
                         setTimeout(() => {
-                            this.router.navigate([this.navigationService.getRouteForState("app.traceableconfiguration.tcdetail")]).then(() => window.location.reload());
+                            this.router.navigate([this.navigationService.getRouteForState("app.traceableconfiguration.tcdetail")]).then(() => window.location.reload());;
                         }, 0);
                     }
                     hideModal('#tcCreateModal');
@@ -4284,8 +4281,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             this.errorMessageKeyValue = "DELETE_TC_RECORD";
             this.warningMessageYesNo3 = this.vari[0].DELETE_RECORD_CONFIRM;
        
-            this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo3, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNo3, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.softWarningClickYes3(true);
                 }else if(this.enums.MESSAGE_DIALOG_BOX.NO){
@@ -4373,7 +4369,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         data.allowRevDifference = (this.snSetupObj && this.snSetupObj.defaultAllowRevDiffValue == 'T') ? 'T' : 'F';
         if (this.domain.lowerLevelCustomElementIds) {
             this.domain.lowerLevelCustomElementIds.forEach(elemId => {
-                data[elemId] = null;
+                data[elemId] = null
             });
         }
         return data;
@@ -4388,11 +4384,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         let index = dataGrid.getRowIndexByKey(keys[0]);
 
         if (barCodeString.startsWith("PN:")) {
-            var codeEntries = barCodeString.split(';');
+            var codeEntries = barCodeString.split(',');
             //var isCarriageReturn = barCodeString.slice(-1) === '\n';
             var i = 0;
             var decodedData = {};
-            for (i = 0; i < codeEntries.length; i++) {
+            for (i = 0, i < codeEntries.length; i++) {
                 var codeEntry = codeEntries[i].trim().split(':');
                 decodedData[codeEntry[0]] = codeEntry[1];
             }
@@ -4671,7 +4667,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                     this.setScreenViewOnly();
                     this.updateLockStatus(0, true);
                 },
-                "onClickOkInPrompt": () => this.clearRecordChanged()
+                "onClickOkInPrompt": () => this.clearRecordChanged();
             });
         }
     }
@@ -4924,8 +4920,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             && this.modifyTcRecord.deviceApproved && this.modifyTcRecord.deviceApproved === 'T'
             && this.snUpperLevel.isConfigComplete && this.snUpperLevel.isConfigComplete === 'T'
             && this.snUpperLevel.deviceApproved && this.snUpperLevel.deviceApproved === 'T') {
-            this.messageDialogBoxService.show(this.getVariMessage('UNCHECKING_CONFIGURATION_COMPLETE_FLAG_WARNING'), this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+            this.messageDialogBoxService.show(this.getVariMessage('UNCHECKING_CONFIGURATION_COMPLETE_FLAG_WARNING'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.modifyTcRecord.deviceApproved = 'F';
                     } else {
@@ -5048,7 +5043,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.tcDetailService.getAllCustomElements(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 } else {
@@ -5109,8 +5104,8 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
         }
         elementToView.dataSource = this.customElementData;
-        elementToView.ngChangeEvent = this.dataModified.bind(this);
-        elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
+        elementToView.ngChangeEvent = this.dataModified.bind(this),
+        elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this),
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
@@ -5194,7 +5189,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "rStatus":                 this.domain.tcSelectedRow.rstatus
             };
             return firstValueFrom(this.tcDetailService.getSavedCustomElementDataForTraceableConfig(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 } else {
@@ -5229,7 +5224,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                             case 'attachmentbarWithTextarea':
                                 if (dataFromDb[i].textMtsn) {
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then( data => {
-                                        this.customElementData[dataFromDb[i].elementId] = data.text;
+                                        this.customElementData[dataFromDb[i].elementId] = data.text,
                                         this.lookUpUIElementById.get(key).prevMtsn = dataFromDb[i].textMtsn;
                                         this.lookUpUIElementById.get(key).memoTextOriginal = lodash.cloneDeep(this.customElementData[dataFromDb[i].elementId]);
                                     });
@@ -5384,7 +5379,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             "bindValue":           "lowerLevelComments",
             "ngChangeEvent":       this.updateLowerLevelCommentsText.bind(this),
             "width":               'col-xs-12 col-sm-6 col-md-6',
-            "zoomMemoEvent":       this.openZoomMemoForm.bind(this),
+            "zoomMemoEvent":       this.openZoomMemoForm.bind(this);
             "helpdoc_key":         "COMMENTS_GLOBAL"
         });
 
@@ -5424,11 +5419,10 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
 
     addDataSegment() {
         let findFormParams = {
-            "appliesTo": "SN",
+            "appliesTo": "SN"
         };
 
-        this.dataSegmentFindForm.loadComponent()
-        .then(element => {
+        this.dataSegmentFindForm.loadComponent().then(element => {
             element.showFindForm(findFormParams);
         });
     }
@@ -5540,7 +5534,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "businessUnit":      this.userData.businessUnit
             };
             return firstValueFrom(this.tcDetailService.updateRecordsToElementsRelation(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 } else {
@@ -5592,7 +5586,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 "screenName":         this.name
             };
             return firstValueFrom(this.tcDetailService.saveCustomElementDataForTraceableConfig(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 }
@@ -5673,7 +5667,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             let state = dataGrid.state();
 
             customElementIds.forEach(key => {
-                let columnObj = null;
+                let columnObj = null,
                 switch (this.lookUpUIElementById.get(key).elementType) {
                     case 'input':
                         columnObj = {
@@ -5920,8 +5914,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     reactivateTc() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].TRACEABLE_CONFIGURATION);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.newTcRecord = lodash.cloneDeep(this.snUpperLevel);
                     this.newTcRecord.reactivating = true;
@@ -6071,7 +6064,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                         moduleType:    lowerLevelAttachment.settings.moduleType,
                         businessUnit:  lowerLevelAttachment.settings.businessUnit,
                         partAssetNum:  savedLowerLevel.llPartNumber,
-                        attachBarName: "Lower Level Comments",
+                        attachBarName: "Lower Level Comments"
                     });
                 }
             }

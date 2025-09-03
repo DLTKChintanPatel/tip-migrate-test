@@ -32,19 +32,19 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         DefectCodeFindFormComponent
     ],  })
 export class OperationCodeDefectRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
-    operationCodeDefectRelationService: OperationCodeDefectRelationService;
-    domain: OperationCodeDomain;
-    warningMessage : string;
-    qyeryButton: boolean;
-    operationCodeDefectRelationListGridContainer: string;
-    operationCodeDefectRelationListGenericName: string;
-    operationCodeDefectRelationListData: OperationDefectRelationDTO[];
-    isDataModified: boolean;
-    angularDataService: AngularDataService;
+    operationCodeDefectRelationService: OperationCodeDefectRelationService,
+    domain: OperationCodeDomain,
+    warningMessage !: string;
+    qyeryButton: boolean,
+    operationCodeDefectRelationListGridContainer: string,
+    operationCodeDefectRelationListGenericName: string,
+    operationCodeDefectRelationListData: OperationDefectRelationDTO[],
+    isDataModified: boolean,
+    angularDataService: AngularDataService,
     operationCodeDefectRelationListGridConfig: TipGridConfig<any>;
     @ViewChild(DefectCodeFindFormComponent) findFormComponent : DefectCodeFindFormComponent;
-    gridHelper: GridHelper;
-    screenIsViewOnly: boolean;
+    gridHelper: GridHelper,
+    screenIsViewOnly: boolean,
     originalDefectRelationData: OperationDefectRelationDTO[];
     @ViewChild('defectRelationSetGrid') defectRelationSetGrid: GridComponent;
     messageDialogBoxService: MessageDialogBoxService;
@@ -195,9 +195,9 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
         if ( this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.operationCode ) {
             let params = {
                 "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
-                "businessUnit":  this.domain.currentSelectedOperationRecord.businessUnit,
-                "planNumber":    this.domain.currentSelectedOperationRecord.planNumber,
-                "planRevision":  this.domain.currentSelectedOperationRecord.planRevision,
+                "businessUnit": this.domain.currentSelectedOperationRecord.businessUnit,
+                "planNumber": this.domain.currentSelectedOperationRecord.planNumber,
+                "planRevision": this.domain.currentSelectedOperationRecord.planRevision
             };
             this.operationCodeDefectRelationService.getOperationDefectRelationList( params ).subscribe( data =>{
                 if ( data.message ) {
@@ -232,8 +232,8 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
             //self = this;
             let isDefectExist = false;
             let duplicateDefect = "";
-            parentLoop: for ( let j = 0;j < selectedRows.length;j++ ) {
-                for ( let i = 0;i < this.operationCodeDefectRelationListData.length; i++ ) {
+            parentLoop: for (let j = 0; j < selectedRows.length; j++) {
+                for (let i = 0; i < this.operationCodeDefectRelationListData.length; i++) {
                     if ( selectedRows[j].defectCode == this.operationCodeDefectRelationListData[i].gOperationDefect.defectCode ) {
                         isDefectExist = true;
                         duplicateDefect = selectedRows[j].defectCode;
@@ -247,18 +247,18 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
                 showModal("#operationCodeDefectRelationWarningModal");
             } else {
                 //save grid data
-                for ( let i = 0;i < selectedRows.length;i++ ) {
+                for (let i = 0; i < selectedRows.length; i++) {
                     let opCodeToDefectRel = {
-                        "defectCode":             selectedRows[i].defectCode,
-                        "operationCode":          this.domain.currentSelectedOperationRecord.operationCode,
-                        "businessUnit":           this.userData.businessUnit,
+                        "defectCode": selectedRows[i].defectCode,
+                        "operationCode": this.domain.currentSelectedOperationRecord.operationCode,
+                        "businessUnit": this.userData.businessUnit,
                         "GOperationToSnDefectPk": 0,
-                        "origBusinessUnit":       selectedRows[i].businessUnit
+                        "origBusinessUnit": selectedRows[i].businessUnit
                     };
                     let desc = selectedRows[i].defLongDesc;
                     let element = {
                         "gOperationDefect": opCodeToDefectRel,
-                        "defectCodeDesc":   desc
+                        "defectCodeDesc": desc
                     };
                     this.operationCodeDefectRelationListData.push( element );
                 }
@@ -271,12 +271,12 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
         if ( this.isDataModified ) {
             this.domain.currentSelectedOperationRecord.operationCode = this.domain.currentSelectedOperationRecord.operationCode.toUpperCase();
             let params = {
-                "isOperationCodeDetailUpdated":   false,
+                "isOperationCodeDetailUpdated": false,
                 "isOpCodeToSkillLevelRelUpdated": false,
                 "isOpCodeToDefectCodeRelUpdated": true,
-                "operationRecord":                this.domain.currentSelectedOperationRecord,
-                "opeartionCodeToSkillLevelList":  [],
-                "operationCodeToDefectCodeList":  this.operationCodeDefectRelationListData
+                "operationRecord": this.domain.currentSelectedOperationRecord,
+                "opeartionCodeToSkillLevelList": [],
+                "operationCodeToDefectCodeList": this.operationCodeDefectRelationListData
             };
             this.operationCodeDefectRelationService.saveOrUpdateOperationCodeData( params ).subscribe( data =>{
                 if ( data.message ) {
@@ -331,8 +331,8 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ( this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -343,8 +343,8 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
                     this.unsubscribeRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 this.saveData();
                 if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {

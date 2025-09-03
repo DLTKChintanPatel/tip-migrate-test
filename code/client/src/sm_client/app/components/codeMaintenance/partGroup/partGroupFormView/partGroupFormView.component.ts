@@ -29,16 +29,16 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class PartGroupFormView extends BaseComponentController implements OnInit, OnDestroy {
-    partGroupFormViewService: PartGroupFormViewService;
-    angularDataService: AngularDataService;
-    domain: PartGroupDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newPartGroupRecord: any;
-    record: PartGroupDTO;
-    vari: any[];
-    readOnly: boolean;
-    warningMessOkClickAction: any;
+    partGroupFormViewService: PartGroupFormViewService,
+    angularDataService: AngularDataService,
+    domain: PartGroupDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newPartGroupRecord: any,
+    record: PartGroupDTO,
+    vari: any[],
+    readOnly: boolean,
+    warningMessOkClickAction: any,
     test: any;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -132,14 +132,13 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
             return;
         }
         let params: PartGroupUpdateRequestDTO = {
-            "isNew":           this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "partGroupRecord": this.record,
-            "businessUnit":    this.userData.businessUnit,
-            "reactivating":    false
+            "businessUnit": this.userData.businessUnit,
+            "reactivating": false
         };
 
-        this.partGroupFormViewService.saveUpdatePartGroup( params )
-            .subscribe( data => {
+        this.partGroupFormViewService.saveUpdatePartGroup( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdatePartGroup: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -171,8 +170,8 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean  {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -180,8 +179,8 @@ export class PartGroupFormView extends BaseComponentController implements OnInit
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

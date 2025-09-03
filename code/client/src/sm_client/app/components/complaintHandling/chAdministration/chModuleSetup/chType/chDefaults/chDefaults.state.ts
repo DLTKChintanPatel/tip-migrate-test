@@ -12,7 +12,7 @@ import { ChDefaultsComponent } from "./chDefaults.component";
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ChDefaultsComponent } from "./chDefaults.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chdefaults'])
+// this.router.navigate(['/chdefaults']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chDefaults')])
+// this.router.navigate([this.navigationService.getRouteForState('chDefaults')]);

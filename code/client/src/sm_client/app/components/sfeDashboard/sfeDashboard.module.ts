@@ -30,7 +30,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 ]),
         SfeDashboard
     ],
-    exports: [],
+    exports: []
 })
 class SfeDashboardModule { }
 

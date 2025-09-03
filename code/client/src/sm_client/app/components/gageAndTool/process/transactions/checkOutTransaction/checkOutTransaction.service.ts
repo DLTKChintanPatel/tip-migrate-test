@@ -39,74 +39,74 @@ import { FindPartNumberRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { PartNumberInfoRequestDTO } from "src/sm_client/app/common/dataservice/dto/partNumberInfoRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CheckOutTransactionService {
     constructor ( private angularDataService: AngularDataService ) {
     }
 
     getGtType(params: GtTypeGetRequestDTO): Observable<GtTypeRespDTO> {
-        return this.angularDataService.getGtType(params)
+        return this.angularDataService.getGtType(params);
             .pipe(map(response => response.body));
     }
 
     getLoginIdList(params: FindFormLoginIdRequestDTO): Observable<FindFormLoginIdResponseDTO> {
-        return this.angularDataService.getLoginIdList(params)
+        return this.angularDataService.getLoginIdList(params);
             .pipe(map(response => response.body));
     }
 
     getTransactionInFromSupplierList(params: GetTransactionInFromSupplierListRequestDTO): Observable<GetTransactionInFromSupplierListResponseDTO> {
-        return this.angularDataService.getTransactionInFromSupplierList(params)
+        return this.angularDataService.getTransactionInFromSupplierList(params);
             .pipe(map(response => response.body));
     }
 
     getTransactionInFromTransferList(params: GetTransactionInFromTransferListRequestDTO): Observable<GetTransactionInFromTransferListResponseDTO> {
-        return this.angularDataService.getTransactionInFromTransferList(params)
+        return this.angularDataService.getTransactionInFromTransferList(params);
             .pipe(map(response => response.body));
     }
 
     getTransactionInByEmployeeList(params: GetTransactionInByEmployeeListRequestDTO): Observable<GetTransactionInByEmployeeListResponseDTO> {
-        return this.angularDataService.getTransactionInByEmployeeList(params)
+        return this.angularDataService.getTransactionInByEmployeeList(params);
             .pipe(map(response => response.body));
     }
 
     getTransactionInFromCustomerList(params: GetTransactionInFromCustomerListRequestDTO): Observable<GetTransactionInFromCustomerListResponseDTO> {
-        return this.angularDataService.getTransactionInFromCustomerList(params)
+        return this.angularDataService.getTransactionInFromCustomerList(params);
             .pipe(map(response => response.body));
     }
 
     checkOutTransactionOutToSupplier(params: SaveGtTransactionOutRequestDTO): Observable<GtTransactionOutToSupResponseDTO> {
-        return this.angularDataService.checkOutTransactionOutToSupplier(params)
+        return this.angularDataService.checkOutTransactionOutToSupplier(params);
             .pipe(map(response => response.body));
     }
 
     checkOutTransactionOutToCustomer(params: SaveGtTransactionOutRequestDTO): Observable<GtTransactionOutToCustResponseDTO> {
-        return this.angularDataService.checkOutTransactionOutToCustomer(params)
+        return this.angularDataService.checkOutTransactionOutToCustomer(params);
             .pipe(map(response => response.body));
     }
 
     checkOutTransactionOutByEmployee(params: SaveGtTransactionOutRequestDTO): Observable<GtTransactionOutByEmployeeResponseDTO> {
-        return this.angularDataService.checkOutTransactionOutByEmployee(params)
+        return this.angularDataService.checkOutTransactionOutByEmployee(params);
             .pipe(map(response => response.body));
     }
 
     checkOutTransactionOutToTransfer(params: SaveGtTransactionOutRequestDTO): Observable<GtTransactionOutToTransResponseDTO> {
-        return this.angularDataService.checkOutTransactionOutToTransfer(params)
+        return this.angularDataService.checkOutTransactionOutToTransfer(params);
             .pipe(map(response => response.body));
     }
 
     validatePassword(params: ValidatePasswordRequestDTO): Observable<ValidatePasswordResponseDTO> {
-        return this.angularDataService.validatePassword(params)
+        return this.angularDataService.validatePassword(params);
             .pipe(map(response => response.body));
     }
 
     getDateOfExpectedReturnForCheckOut(request: DateOfExpectedReturnForGtCheckOutRequestDTO): Observable<DateOfExpectedReturnForGtCheckOutResponseDTO> {
-        return this.angularDataService.getDateOfExpectedReturnForCheckOut(request)
+        return this.angularDataService.getDateOfExpectedReturnForCheckOut(request);
             .pipe(map(response => response.body));
     }
 
     validateAssetNumberWithStatus(request: FindFormAssetNumberRequestDTO): Observable<FindFormAssetNumberResponseDTO> {
-        return this.angularDataService.validateAssetNumberWithStatus(request)
+        return this.angularDataService.validateAssetNumberWithStatus(request);
             .pipe(map(response => response.body));
     }
 
@@ -117,69 +117,69 @@ export class CheckOutTransactionService {
     getPreventDefaultColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'checkOutTransactionGrid1',
+				"id": 'checkOutTransactionGrid1',
                 "alignment": 'center',
                 "dataField": 'intervalType',
-                "caption":   lang['INTERVAL_TYPE']
+                "caption": lang['INTERVAL_TYPE']
             },
             {
-				"id":	'checkOutTransactionGrid2',
+				"id": 'checkOutTransactionGrid2',
                 "alignment": 'center',
                 "dataField": 'intervalsQtyToDate',
-                "caption":   lang['CURRENT_INTERVAL']
+                "caption": lang['CURRENT_INTERVAL']
             },
             {
-				"id":	'checkOutTransactionGrid3',
+				"id": 'checkOutTransactionGrid3',
                 "alignment": 'center',
                 "dataField": 'commRefNum',
-                "caption":   lang['PROCEDURE_CODE']
+                "caption": lang['PROCEDURE_CODE']
             },
             {
-				"id":	'checkOutTransactionGrid4',
+				"id": 'checkOutTransactionGrid4',
                 "alignment": 'center',
                 "dataField": 'pmDueDate',
-                "dataType":  'date',
-                "caption":   lang['DATE_NEXT_PM_DUE']
+                "dataType": 'date',
+                "caption": lang['DATE_NEXT_PM_DUE']
             },
             {
-				"id":	'checkOutTransactionGrid5',
+				"id": 'checkOutTransactionGrid5',
                 "alignment": 'center',
                 "dataField": 'pmLastIntervalCompleted',
-                "caption":   lang['LAST_INTERVAL_COMPLETED']
+                "caption": lang['LAST_INTERVAL_COMPLETED']
             },
             {
-				"id":	'checkOutTransactionGrid6',
+				"id": 'checkOutTransactionGrid6',
                 "alignment": 'center',
                 "dataField": 'pmIntervalFrequency',
-                "caption":   lang['INTERVAL_FREQUENCY']
+                "caption": lang['INTERVAL_FREQUENCY']
             },
             {
-				"id":	'checkOutTransactionGrid7',
+				"id": 'checkOutTransactionGrid7',
                 "alignment": 'center',
                 "dataField": 'pmIntervalsDue',
-                "caption":   lang['INTERVAL_DUE']
+                "caption": lang['INTERVAL_DUE']
             }
         ];
         return columns;
     }
 
     getgtMasterPreventiveMaintenance(params: GtPreventMaintenanceRequestDTO): Observable<GtPreventMaintenanceResponseDTO> {
-        return this.angularDataService.getgtMasterPreventiveMaintenance(params)
+        return this.angularDataService.getgtMasterPreventiveMaintenance(params);
             .pipe(map(response => response.body));
     }
 
     getMemoText ( request: MemoRequestDTO ): Observable<MemoResponseDTO> {
-        return this.angularDataService.getMemo( request )
+        return this.angularDataService.getMemo( request );
             .pipe(map(response => response.body ));
     }
 
     getCurrentDBTime(): Observable<CurrentDateResponseDTO> {
-        return this.angularDataService.getCurrentDBTime()
+        return this.angularDataService.getCurrentDBTime();
             .pipe(map(response => response));
     }
 
     getAssetStatusList(request: GetAssetStatusListRequestDTO): Observable<GetAssetStatusListResponseDTO> {
-        return this.angularDataService.getAssetStatusList(request)
+        return this.angularDataService.getAssetStatusList(request);
             .pipe(map(response => response));
     }
 }

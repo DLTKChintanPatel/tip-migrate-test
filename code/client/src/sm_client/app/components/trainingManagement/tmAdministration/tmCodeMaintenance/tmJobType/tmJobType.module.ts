@@ -26,6 +26,6 @@ import { TmJobType }  from './tmJobType.component';
         TmJobTypeListModule,
         TmJobTypeFormViewModule,
         TmJobType
-    ],
+    ]
 })
 export class TmJobTypeModule { }

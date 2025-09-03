@@ -15,7 +15,7 @@ import { NcListComponent } from "./ncList.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -26,7 +26,7 @@ import { NcListComponent } from "./ncList.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/nclist'])
+// this.router.navigate(['/nclist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncList')])
+// this.router.navigate([this.navigationService.getRouteForState('ncList')]);

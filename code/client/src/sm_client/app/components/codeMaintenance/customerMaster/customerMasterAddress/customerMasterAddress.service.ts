@@ -7,7 +7,7 @@ import {CustomerMasterSaveAddressRequestDTO} from "src/sm_client/app/common/data
 import {CustomerMasterDeleteAddressRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerMasterDeleteAddressRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class CustomerMasterAddressService {

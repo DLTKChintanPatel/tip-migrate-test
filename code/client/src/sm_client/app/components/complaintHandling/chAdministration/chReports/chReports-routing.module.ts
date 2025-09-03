@@ -71,13 +71,13 @@ const routes: Routes = [
           breadcrumb: 'Letter'
         }
       }
-    ],
+    ]
   }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [],
+  exports: []
 })
 export class ChReportsRoutingModule {
   

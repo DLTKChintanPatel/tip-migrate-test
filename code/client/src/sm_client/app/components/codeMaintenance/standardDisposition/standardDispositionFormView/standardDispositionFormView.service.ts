@@ -6,7 +6,7 @@ import { StandardDispositionUpdateRequestDTO } from 'src/sm_client/app/common/da
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class StandardDispositionFormViewService {
     angularDataService: AngularDataService;
@@ -16,12 +16,12 @@ export class StandardDispositionFormViewService {
     }
 
     saveUpdateStandardDisposition(params: StandardDispositionUpdateRequestDTO) {
-        return this.angularDataService.saveUpdateStandardDisposition(params)
+        return this.angularDataService.saveUpdateStandardDisposition(params);
             .pipe(map(response => response.body));
     }
 
     getMemo(params : MemoRequestDTO) {
-        return this.angularDataService.getMemo(params)
+        return this.angularDataService.getMemo(params);
             .pipe(map(response => response.body));
     }
 }

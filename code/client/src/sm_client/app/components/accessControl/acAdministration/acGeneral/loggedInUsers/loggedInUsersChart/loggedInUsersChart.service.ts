@@ -7,7 +7,7 @@ import { LoggedInUsersHistResponseDTO } from 'src/sm_client/app/common/dataservi
 import { LoggedInUsersRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loggedInUsersRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class LoggedInUsersChartService {

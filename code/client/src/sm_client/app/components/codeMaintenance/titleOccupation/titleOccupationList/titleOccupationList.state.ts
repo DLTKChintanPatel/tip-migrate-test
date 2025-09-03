@@ -12,7 +12,7 @@ import {TitleOccupationList} from './titleOccupationList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {TitleOccupationList} from './titleOccupationList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/titleoccupationlist'])
+// this.router.navigate(['/titleoccupationlist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('titleOccupationList')])
+// this.router.navigate([this.navigationService.getRouteForState('titleOccupationList')]);

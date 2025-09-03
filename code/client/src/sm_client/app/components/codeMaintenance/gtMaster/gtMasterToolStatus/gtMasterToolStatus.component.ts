@@ -58,21 +58,21 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
     ]
 })
 export class GtMasterToolStatusComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    stateName: string;
-    tabViewOnly: boolean;
-    sortableOptionsGTDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsCalibrationDueView: TipUiSortableOptions;
-    sortableOptionsCommentView: TipUiSortableOptions;
-    sortableOptionsSfeMaterialView: TipUiSortableOptions;
-    criticalView: TipQaUiElement[];
-    calibrationDueView: TipQaUiElement[];
-    commentView: TipQaUiElement[];
-    sfeMaterialView: TipQaUiElement[];
-    receiving: boolean;
-    commentAttachSettings: TipAttachmentSettings;
-    isStatusViewOnly: boolean;
-    goingToStateWithoutSaving: string;
+    stateName: string,
+    tabViewOnly: boolean,
+    sortableOptionsGTDrawer: TipUiSortableOptions,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    sortableOptionsCalibrationDueView: TipUiSortableOptions,
+    sortableOptionsCommentView: TipUiSortableOptions,
+    sortableOptionsSfeMaterialView: TipUiSortableOptions,
+    criticalView: TipQaUiElement[],
+    calibrationDueView: TipQaUiElement[],
+    commentView: TipQaUiElement[],
+    sfeMaterialView: TipQaUiElement[],
+    receiving: boolean,
+    commentAttachSettings: TipAttachmentSettings,
+    isStatusViewOnly: boolean,
+    goingToStateWithoutSaving: string,
     priorityList: TipQaDropDownSelectOptions[] = this.getPriorityListObjectArray();
     
     criticalityFindForm = new LazyLoadedChildHelper<AssetCriticalityFindFormComponent>();
@@ -253,7 +253,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         this.sortableOptionsGTDrawer = {
             "stop":        () => {
                 this.updateGtType();
-            },
+            }
         };
         this.sortableOptionsCriticalView = {
             "stop":        () => {
@@ -339,34 +339,34 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
         if (this.userData.isWebAdmin == false || !this.isFromGtMasterUIConfig || !this.gtTypeDomain || this.gtTypeDomain.screenIsViewOnly) {
             this.sortableOptionsGTDrawer = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsCriticalView = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsCalibrationDueView = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsSfeMaterialView = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsCommentView = {
-                "disabled": true,
+                "disabled": true
             };
         }
     }
 
     initAttachmentBars () {
         this.commentAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "GT",
+            "isViewOnly": false,
+            "moduleType": "GT",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars( this.commentAttachSettings );
     }
@@ -494,15 +494,14 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     loadCommentData() {
         if ( this.domain.gtMaster && this.domain.gtMaster.toolLimitationMtsn > 0 && this.domain.gtMaster.toolLimitationMtsn != this.domain.gtMaster.toolLimitationMtsnLoaded ) {
             let memoRequestDto: MemoRequestDTO = {
-                "moduleType":   "GT",
-                "rStatus":      this.domain.gtMaster.rstatus,
-                "mtsn":         this.domain.gtMaster.toolLimitationMtsn,
+                "moduleType": "GT",
+                "rStatus": this.domain.gtMaster.rstatus,
+                "mtsn": this.domain.gtMaster.toolLimitationMtsn,
                 "businessUnit": this.userData.businessUnit
             };
             if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
-                this.gtMasterToolStatusService.getMemo(memoRequestDto)
-                    .subscribe(data => {
-                        this.domain.gtMaster.toolLimitationComments = data.text;
+                this.gtMasterToolStatusService.getMemo(memoRequestDto).subscribe(data => {
+                        this.domain.gtMaster.toolLimitationComments = data.text,
                         this.domain.gtMaster.toolLimitationMtsnLoaded = lodash.cloneDeep(memoRequestDto.mtsn);
                     });
             } else {
@@ -518,10 +517,10 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let gtType = this.tipSharedService.stateInfoService.getCurrentState().includes('gttypeuiconfig') ? this.gtTypeDomain.gtType : this.gtType;
             let params: LoadLayoutRequestDTO = {
-                "loginId":      this.userData.loginId,
-                "screenName":   this.currentScreenName,
-                "typeCode":     gtType.gtype,
-                "typeRev":      1,   //GT Master record is not tied to GT type hence use static value for saving UI layout
+                "loginId": this.userData.loginId,
+                "screenName": this.currentScreenName,
+                "typeCode": gtType.gtype,
+                "typeRev": 1,   //GT Master record is not tied to GT type hence use static value for saving UI layout,
                 "businessUnit": gtType.businessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -730,269 +729,269 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
         this.criticalView = [
             {
-                "id":                      "gtStatusCode",
-                "elementType":             "codeWithDescription",
-                "displayLabelID":          "ASSET_STATUS",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "dropdownselection":       "assetStatusList",
-                "bindValue":               "gtStatusCode",
-                "codePropertyName":        "gtStatusCode",
+                "id": "gtStatusCode",
+                "elementType": "codeWithDescription",
+                "displayLabelID": "ASSET_STATUS",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "dropdownselection": "assetStatusList",
+                "bindValue": "gtStatusCode",
+                "codePropertyName": "gtStatusCode",
                 "descriptionPropertyName": "statusDesc",
-                "ngChangeEvent":           this.gtStatusCodeUpdated.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "ngChangeEvent": this.gtStatusCodeUpdated.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "ASSET_STATUS"
+                "helpdoc_key": "ASSET_STATUS"
             },
             {
-                "id":                      "statusCodeLogin",
-                "elementType":             "input",
-                "displayLabelID":          "STATUS_REVISED_BY",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "statusCodeLogin",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "statusCodeLogin",
+                "elementType": "input",
+                "displayLabelID": "STATUS_REVISED_BY",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": true,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "statusCodeLogin",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.statusCodeLoginDrillDownOpen.bind(this),
-                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
+                "isDrilldown": true,
+                "drilldownClickEvent": this.statusCodeLoginDrillDownOpen.bind(this),
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":                      "statusCodeDate",
-                "elementType":             "input",
-                "displayLabelID":          "DATE_STATUS_REVISED",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "statusCodeDate",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "statusCodeDate",
+                "elementType": "input",
+                "displayLabelID": "DATE_STATUS_REVISED",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": true,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "statusCodeDate",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_STATUS_CHANGED_REVISED"
+                "helpdoc_key": "DATE_STATUS_CHANGED_REVISED"
             },
             {
-                "id":                      "toolCriticalityCode",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "TOOL_CRITICALITY_CODE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "toolCriticalityCode",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngClickEvent":            this.openCriticalityCodeFindForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "toolCriticalityCode",
+                "elementType": "searchableinput",
+                "displayLabelID": "TOOL_CRITICALITY_CODE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "toolCriticalityCode",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngClickEvent": this.openCriticalityCodeFindForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               20,
-                "helpdoc_key":             "CRITICALITY_CODE"
+                "maxlength": 20,
+                "helpdoc_key": "CRITICALITY_CODE"
             },
             {
-                "id":                      "toolLimitationCode",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "TOOL_LIMITATION_CODE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "maxlength":               15,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "toolLimitationCode",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngClickEvent":            this.assetLimitaionQuery.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "toolLimitationCode",
+                "elementType": "searchableinput",
+                "displayLabelID": "TOOL_LIMITATION_CODE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "maxlength": 15,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "toolLimitationCode",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngClickEvent": this.assetLimitaionQuery.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "TOOL_LIMITATION_CODE"
+                "helpdoc_key": "TOOL_LIMITATION_CODE"
             },
             {
-                "id":                      "locationCode",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "LOCATION_CODE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "locationCode",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngClickEvent":            this.openLocationFindForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "locationCode",
+                "elementType": "searchableinput",
+                "displayLabelID": "LOCATION_CODE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "locationCode",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngClickEvent": this.openLocationFindForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               60,
-                "helpdoc_key":             "LOCATION_CODE"
+                "maxlength": 60,
+                "helpdoc_key": "LOCATION_CODE"
             },
             {
-                "id":                      "dueDate",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_OF_EXPECTED_RETURN",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "dueDate",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dueDate",
+                "elementType": "date",
+                "displayLabelID": "DATE_OF_EXPECTED_RETURN",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "dueDate",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_EXPECTED_RETURN"
+                "helpdoc_key": "DATE_EXPECTED_RETURN"
             },
             {
-                "id":                      "priority",
-                "elementType":             "dropdown",
-                "displayLabelID":          "PRIORITY",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "dropdownselection":       this.priorityList,
-                "bindValue":               "priority",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "priority",
+                "elementType": "dropdown",
+                "displayLabelID": "PRIORITY",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "dropdownselection": this.priorityList,
+                "bindValue": "priority",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PRIORITY"
+                "helpdoc_key": "PRIORITY"
             },
             {
-                "id":                      "transOutDisplayMessage",
-                "elementType":             "textareaForTextSummary",
-                "displayLabelID":          "DISPLAY_THE_FOLLOWING_MESSAGE_ON_CHECK_TRANSFER_OUT",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
+                "id": "transOutDisplayMessage",
+                "elementType": "textareaForTextSummary",
+                "displayLabelID": "DISPLAY_THE_FOLLOWING_MESSAGE_ON_CHECK_TRANSFER_OUT",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
                 // "width":                   "col-xs-6 col-sm-6 col-md-6",
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "transOutDisplayMessage",
-                "ngChangeEvent":           this.updateCommentText.bind(this),
-                "drawRedBorder":           false,
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "transOutDisplayMessage",
+                "ngChangeEvent": this.updateCommentText.bind(this),
+                "drawRedBorder": false,
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isSummaryElement":        true,
-                "helpdoc_key":             "COMMENTS_GLOBAL"
+                "isSummaryElement": true,
+                "helpdoc_key": "COMMENTS_GLOBAL"
             }
         ];
 
         this.calibrationDueView = [
             {
-                "id":                      "recalcCalDue",
-                "elementType":             "checkbox",
-                "displayLabelID":          "RECALCULATED_CALIBRATION_DUE_DATE_OUT_TRANSACTIONS",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              true,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "recalcCalDue",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "recalcCalDue",
+                "elementType": "checkbox",
+                "displayLabelID": "RECALCULATED_CALIBRATION_DUE_DATE_OUT_TRANSACTIONS",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": true,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "recalcCalDue",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "RECALCULATE_CALDUEDATE"
+                "helpdoc_key": "RECALCULATE_CALDUEDATE"
             },
             {
-                "id":                      "recalcCalStatusDate",
-                "elementType":             "date",
-                "displayLabelID":          "RECALCULATE_CALIBRATION_STATUS_DATE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "max":                     this.getCurrentFrmtDate(),
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "recalcCalStatusDate",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "recalcCalStatusDate",
+                "elementType": "date",
+                "displayLabelID": "RECALCULATE_CALIBRATION_STATUS_DATE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "max": this.getCurrentFrmtDate(),
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "recalcCalStatusDate",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "RECALCULATE_CALDUEDATE"
+                "helpdoc_key": "RECALCULATE_CALDUEDATE"
             }
         ];
 
         this.commentView = [
             {
-                "id":                      "toolLimitationComments",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "TOOL_LIMITATION_COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "width":                   "col-xs-6 col-sm-6 col-md-6",
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "toolLimitationComments",
-                "attachmentSettings":      this.commentAttachSettings,
-                "attachmentSaveEvent":     this.saveCommentAttachments.bind(this),
-                "ngChangeEvent":           this.updateCommentText.bind(this),
-                "drawRedBorder":           false,
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "toolLimitationComments",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "TOOL_LIMITATION_COMMENTS",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "width": "col-xs-6 col-sm-6 col-md-6",
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "toolLimitationComments",
+                "attachmentSettings": this.commentAttachSettings,
+                "attachmentSaveEvent": this.saveCommentAttachments.bind(this),
+                "ngChangeEvent": this.updateCommentText.bind(this),
+                "drawRedBorder": false,
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "COMMENTS_GLOBAL"
+                "helpdoc_key": "COMMENTS_GLOBAL"
             }
     ];
         this.sfeMaterialView = [
             {
-                "id":                      "setAllocMatCureOnOpComp",
-                "elementType":             "checkbox",
-                "displayLabelID":          "RECORDING_OF_THIS_ASSET_IN_SFE_WILL_SET_ALLOCATED_MATERIAL_TO_BE_CURED_UPON_OP_COMPLETION",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "setAllocMatCureOnOpComp",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "setAllocMatCureOnOpComp",
+                "elementType": "checkbox",
+                "displayLabelID": "RECORDING_OF_THIS_ASSET_IN_SFE_WILL_SET_ALLOCATED_MATERIAL_TO_BE_CURED_UPON_OP_COMPLETION",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "setAllocMatCureOnOpComp",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "initMachHandlExpInSfe",
-                "elementType":             "checkbox",
-                "displayLabelID":          "RECORDING_OF_THIS_ASSET_IN_SFE_INITIATES_STAGING_LIFE_EXPIRATION",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.domain.gtMaster,
-                "bindValue":               "initMachHandlExpInSfe",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "initMachHandlExpInSfe",
+                "elementType": "checkbox",
+                "displayLabelID": "RECORDING_OF_THIS_ASSET_IN_SFE_INITIATES_STAGING_LIFE_EXPIRATION",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.domain.gtMaster,
+                "bindValue": "initMachHandlExpInSfe",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false
             }
     ];
@@ -1015,7 +1014,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         this.bindDataToScreen();
     }
 
-    /** bindDataToScreen binds the CH information to the UI: Fields, grids and the CH Objective attachment bar. */
+    /** bindDataToScreen binds the CH information to the UI!: Fields, grids and the CH Objective attachment bar. */;
     bindDataToScreen() {
         this.populateCodes();
         if (this.userData.restrictSupplier) {
@@ -1057,10 +1056,10 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params: SaveLayoutRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.currentScreenName,
-            "typeCode":     gtType,
-            "typeRev":      1,
+            "loginId": this.userData.loginId,
+            "screenName": this.currentScreenName,
+            "typeCode": gtType,
+            "typeRev": 1,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -1093,7 +1092,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         let doLogout = true;
         if (this.domain.gtMaster) {
             switch (eventType) {
-                case "stateChange":
+                case "stateChange":;
                     if (transitionInfo) {
                         if ((this.domain.recordEdited && this.domain.gtMaster && this.domain.gtMaster.toolNum &&
                             (transitionInfo.goingToState != "app.gtmaster.gtmasterpropertyrecord") &&
@@ -1111,14 +1110,14 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                     this.domain.wasRecordLockedbyOther = this.domain.lockedByOther;
                     this.checkNotGoingToLockedState(transitionInfo);
                     break;
-                case "tip:download":
+                case "tip!: download":;
                     doLogout = false;
                     break;
                 case "unloadHandler": {
                     super.cleanup("unloadHandler");
                     break;
                 }
-                case "tip:logout":
+                case "tip!: logout":;
                     // TODO: Fix hlog usage - $log.info("unloadHandler");
                     super.cleanup();
                     if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
@@ -1134,7 +1133,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
     openDepartmentFindForm() {
         this.departmentFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -1146,7 +1145,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
     openCriticalityCodeFindForm() {
         this.criticalityFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -1159,8 +1158,8 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         this.locationFindForm.loadComponent().then(component => {
             let findFormParams = {
                 moduleType: "GT"
-            };
-            component.showFindForm(findFormParams)
+            },
+            component.showFindForm(findFormParams);
         });
     }
 
@@ -1173,7 +1172,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
     assetLimitaionQuery() {
         this.assetLimitationFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -1195,7 +1194,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
     showWarningMessageWithFocus(message: string) {
         this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.warningClickOk()
+            this.warningClickOk();
         });
     }
 } 

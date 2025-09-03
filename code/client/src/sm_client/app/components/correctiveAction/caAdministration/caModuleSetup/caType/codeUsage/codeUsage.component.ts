@@ -38,25 +38,25 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
         FormsModule,
         ProcessFindFormComponent,
         TipDownloadFileComponent
-    ],    
+    ]    
 })
 export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, OnDestroy {
-	caTypeCodeUsageService: CaTypeCodeUsageService;
-	caTypeService: CaTypeService;
-	domain: CaTypeDomain;
-	angularDataService: AngularDataService;
-	navigationService: NavigationService;
-	standardTextGridContainer: string;
-	standardTextGenericName: string;
-	standardTextGridData: GStandardText[];
-	standardTextRowData: GStandardText;
-	standardTextGridConfig: TipGridConfig<any>;
-	userData: UserData;
-	fieldShowingStandardText: string;
-	currentRowIndex: number;
-	vari: any[];
-	standardTextModalValue: string | undefined;
-	standardTextAttachSettings: TipAttachmentSettings;
+	caTypeCodeUsageService: CaTypeCodeUsageService,
+	caTypeService: CaTypeService,
+	domain: CaTypeDomain,
+	angularDataService: AngularDataService,
+	navigationService: NavigationService,
+	standardTextGridContainer: string,
+	standardTextGenericName: string,
+	standardTextGridData: GStandardText[],
+	standardTextRowData: GStandardText,
+	standardTextGridConfig: TipGridConfig<any>,
+	userData: UserData,
+	fieldShowingStandardText: string,
+	currentRowIndex: number,
+	vari: any[],
+	standardTextModalValue: string | undefined,
+	standardTextAttachSettings: TipAttachmentSettings,
 	disStdTextElement: any;
 
 	@ViewChild("standardTextAttachment") standardTextAttachmentBar: TipAttachmentBarComponent;
@@ -90,7 +90,7 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 	}
 
 	ngAfterViewInit(): void {
-		this.setEditorConfig()
+		this.setEditorConfig();
 	}
 
 	ngOnDestroy(): void {
@@ -189,8 +189,8 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 	async getStandardTextList(dataField: string, shortDesc?: string): Promise<GStandardText[]> {
 		let params: StandardTextListRequestDTO = {
 			"standardText": {
-				"appliesToCaDiscrepancy": dataField == 'discrepancyDesc' ? 'T' : undefined,
-				"appliesToCaFollowup": dataField == 'followUpDesc' ? 'T' : undefined,
+				"appliesToCaDiscrepancy": dataField == 'discrepancyDesc' ? 'T' !: undefined;
+				"appliesToCaFollowup": dataField == 'followUpDesc' ? 'T' !: undefined;
 				"businessUnit": this.userData.businessUnit,
 				"RStatus": 'A',
 				"shortDesc": shortDesc
@@ -275,9 +275,8 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 			"businessUnit": selectedRowData.businessUnit
 		};
 		if (standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0) {
-			this.caTypeCodeUsageService.getMemoText(standardTextMemoReqDto)
-				.subscribe(data => {
-					this.standardTextModalValue = data?.text;
+			this.caTypeCodeUsageService.getMemoText(standardTextMemoReqDto).subscribe(data => {
+					this.standardTextModalValue = data?.text
 				});
 		} else {
 			this.standardTextModalValue = '';

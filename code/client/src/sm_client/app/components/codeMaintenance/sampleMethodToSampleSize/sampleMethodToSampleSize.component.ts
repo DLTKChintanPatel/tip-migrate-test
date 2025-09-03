@@ -21,7 +21,7 @@ import { SampleMethodToSampleSizeCommonController } from './sampleMethodToSample
     ]
 })
 export class SampleMethodToSampleSize extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy {
-    domain: SampleMethodToSampleSizeDomain;
+    domain: SampleMethodToSampleSizeDomain,
     sampleMethodToSampleSizeService: SampleMethodToSampleSizeService;
 
     constructor(sampleMethodToSampleSizeDomain: SampleMethodToSampleSizeDomain,
@@ -126,8 +126,8 @@ export class SampleMethodToSampleSize extends SampleMethodToSampleSizeCommonCont
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout: boolean = true;
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.checkNavigationValidity() && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage('SAVE_DATA_WARNING');
@@ -135,13 +135,13 @@ export class SampleMethodToSampleSize extends SampleMethodToSampleSizeCommonCont
                     doLogout = false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup(eventType);
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 doLogout = false;
                 break;

@@ -20,7 +20,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     ],
     exports: [
         PersonnelTypeFindFormComponent
-    ],
+    ]
 })
 class PersonnelTypeFindFormModule { }
 

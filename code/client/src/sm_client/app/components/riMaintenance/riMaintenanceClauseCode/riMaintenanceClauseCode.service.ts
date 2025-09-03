@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { CommCodeClauseCodeRelationListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/commCodeClauseCodeRelationListRequestDTO.model';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class RiMaintenanceClauseCodeService {
     constructor (public angularDataService: AngularDataService) {}

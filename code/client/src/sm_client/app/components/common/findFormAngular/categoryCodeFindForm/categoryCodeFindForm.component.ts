@@ -32,17 +32,17 @@ export class CategoryCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<CategoryCodeFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: CategoryCodeFindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: CategoryCodeFindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<GCategory> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
-    appliesTo: string;
-    disableAppliesToCa: boolean;
-    disableAppliesToApq: boolean;
+    appliesTo: string,
+    disableAppliesToCa: boolean,
+    disableAppliesToApq: boolean,
     categoryCodeMRUValues: string[];
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
@@ -54,16 +54,16 @@ export class CategoryCodeFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'categoryCodeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.categoryCodeGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -73,27 +73,27 @@ export class CategoryCodeFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'category',
-                caption:   this.lang.CATEGORY
+                caption: this.lang.CATEGORY
             },
             {
                 alignment: 'center',
                 dataField: 'categoryDesc',
-                caption:   this.lang.DESCRIPTION
+                caption: this.lang.DESCRIPTION
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT
+                caption: this.lang.BUSINESS_UNIT
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToCa',
-                caption:   this.lang.APPLIES_TO_CA
+                caption: this.lang.APPLIES_TO_CA
             },
             {
                 alignment: 'center',
                 dataField: 'appliesToApq',
-                caption:   this.lang.APPLIES_TO_APQ
+                caption: this.lang.APPLIES_TO_APQ
             }
         ];
 
@@ -108,12 +108,12 @@ export class CategoryCodeFindFormComponent implements OnInit {
 
         this.gridInfo.gridData = [];
         let params : MDCategoryCodeQueryRequestDTO = {
-            category:     this.findFormData.categoryCode || null,
+            category: this.findFormData.categoryCode || null,
             categoryDesc: this.findFormData.categoryCodeDesc || null,
-            businessUnit:     this.userData.businessUnit,
-            RStatus:          'A',
-            appliesToCa:      this.findFormData.appliesToCa != null ? (this.findFormData.appliesToCa ? "T" : "F") : this.findFormData.appliesToCa,
-            appliesToApq:     this.findFormData.appliesToApq != null ? (this.findFormData.appliesToApq ? "T" : "F") : this.findFormData.appliesToApq,
+            businessUnit: this.userData.businessUnit,
+            RStatus: 'A',
+            appliesToCa:      this.findFormData.appliesToCa != null ? (this.findFormData.appliesToCa ? "T" !: "F") : this.findFormData.appliesToCa;
+            appliesToApq:     this.findFormData.appliesToApq != null ? (this.findFormData.appliesToApq ? "T" !: "F") : this.findFormData.appliesToApq;
         };
 
         this.angularDataService.getGCategoryListFindForm(params).subscribe(data =>{
@@ -128,7 +128,7 @@ export class CategoryCodeFindFormComponent implements OnInit {
     }
 
     categoryCodeGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 
@@ -154,12 +154,12 @@ export class CategoryCodeFindFormComponent implements OnInit {
         this.findFormData.appliesToCa = undefined;
         this.findFormData.appliesToApq = undefined;
         switch (this.appliesTo) {
-            case "CA":
+            case "CA":;
                 this.findFormData.appliesToCa = 'T';
                 this.disableAppliesToCa = false;
                 this.disableAppliesToApq = true;
                 break;
-            case "APQ":
+            case "APQ":;
                 this.findFormData.appliesToApq = 'T';
                 this.disableAppliesToApq = false;
                 this.disableAppliesToCa = true;

@@ -8,7 +8,7 @@ import { SpecificCriteriaList } from 'src/sm_client/app/components/codeMaintenan
 
   name: "app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist",
   url: "/workorderstepspeccritlist",
-  component: SpecificCriteriaList,
+  component: SpecificCriteriaList
 };
 
 */

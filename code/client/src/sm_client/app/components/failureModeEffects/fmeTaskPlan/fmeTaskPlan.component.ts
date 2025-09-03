@@ -58,37 +58,37 @@ import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/ti
     ]
 })
 export class FmeTaskPlanComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    fmeTaskPlanGridContainer: string;
-    fmeTaskPlanGridGenericName: string;
-    fmeTaskPlanRecordsForCaGridContainer: string;
-    fmeTaskPlanRecordsForCaGridGenericName: string;
-    isModified: boolean;
-    fmeRecord: ExtendedFmeRecord;
-    detectionControlList: FmeDetectionControl[];
-    preventionControlList: FmePreventionControl[];
-    failureModeList: FmeFailureMode[];
-    fmeTaskPlanRecordsForCaList: FmeTaskPlanDTO[];
-    fmeTaskPlanGridData: FmeTaskPlanDTO[];
-    originalFmeTaskPlanGridData: FmeTaskPlanDTO[];
-    gridCanEdit: boolean;
-    isScreenViewOnly: boolean;
-    isTaskPlanRestrictToClose: boolean;
-    enableFmeTaskPlanRecordsForCaOk: boolean;
-    selectedFmeTaskPlanRowIndex: number;
-    fmeTaskPlanGridConfig: TipGridConfig<FmeTaskPlanDTO>;
-    fmeTaskPlanRecordsForCaGridConfig: TipGridConfig<FmeTaskPlanDTO>;
-    loginIdFindFormClickIndex: number;
-    rowIndexForFindForm: number;
-    fmeTaskPlanGridHelper: GridHelper;
-    fmeTaskPlanRecordsForCaGridHelper: GridHelper;
+    fmeTaskPlanGridContainer: string,
+    fmeTaskPlanGridGenericName: string,
+    fmeTaskPlanRecordsForCaGridContainer: string,
+    fmeTaskPlanRecordsForCaGridGenericName: string,
+    isModified: boolean,
+    fmeRecord: ExtendedFmeRecord,
+    detectionControlList: FmeDetectionControl[],
+    preventionControlList: FmePreventionControl[],
+    failureModeList: FmeFailureMode[],
+    fmeTaskPlanRecordsForCaList: FmeTaskPlanDTO[],
+    fmeTaskPlanGridData: FmeTaskPlanDTO[],
+    originalFmeTaskPlanGridData: FmeTaskPlanDTO[],
+    gridCanEdit: boolean,
+    isScreenViewOnly: boolean,
+    isTaskPlanRestrictToClose: boolean,
+    enableFmeTaskPlanRecordsForCaOk: boolean,
+    selectedFmeTaskPlanRowIndex: number,
+    fmeTaskPlanGridConfig: TipGridConfig<FmeTaskPlanDTO>,
+    fmeTaskPlanRecordsForCaGridConfig: TipGridConfig<FmeTaskPlanDTO>,
+    loginIdFindFormClickIndex: number,
+    rowIndexForFindForm: number,
+    fmeTaskPlanGridHelper: GridHelper,
+    fmeTaskPlanRecordsForCaGridHelper: GridHelper,
     editableColumns: string[] = [];
 
     @ViewChild('fmeTaskPlanGrid') fmeTaskPlanGridComponent: GridComponent;
     @ViewChild('fmeTaskPlanRecordsForCaGrid') fmeTaskPlanRecordsForCaGridComponent: GridComponent;
     
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
-    reasonDateExtended: any;
-    dateExtendedRecordIndex: number;
+    reasonDateExtended: any,
+    dateExtendedRecordIndex: number,
     isRowFocusedAfterWarning: boolean;
     @ViewChild(TipLinkedCaCreationPromptComponent) set linkedCaCreationPromptInit(element: TipLinkedCaCreationPromptComponent) {
         this.linkedCaCreationPrompt.componentSetter(element);
@@ -180,10 +180,10 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         this.selectedFmeTaskPlanRowIndex = -1;
 
         let promises = [
-            this.getDetectionControlList(),
+            this.getDetectionControlList();
             this.getPreventionControlList(),
             this.getFailureModeList(),
-            this.loadFmeTaskPlanGrid()
+            this.loadFmeTaskPlanGrid();
         ];
 
         Promise.all([promises]).then(() => {
@@ -202,7 +202,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         this.editableColumns = GridHelper.getEditableColumns(gridConfig.columns);
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": this.gridCanEdit,
+            "allowUpdating": this.gridCanEdit
         };
         gridConfig.sorting =  {
             "mode": 'none'
@@ -331,8 +331,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     "loginId": e.newData.assignTo,
                     "businessUnit": this.userData.businessUnit
                 };
-                e.cancel = firstValueFrom(this.tipSharedService.angularDataService.validateAssignToData(params))
-                    .then(data => {
+                e.cancel = firstValueFrom(this.tipSharedService.angularDataService.validateAssignToData(params)).then(data => {
                         if (data.message) {
                             if (data.message.includes("INVALID")) {
                                 e.component.cancelEditData();
@@ -401,9 +400,9 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         let gridConfig = GridComponent.getGridDefaultConfig(this.fmeTaskPlanRecordsForCaGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.fmeTaskPlanService.getTaskPlanRecordsForCaColumns(this.vari[0]);
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": false,
-            "allowAdding":   false,
+            "allowAdding": false,
             "allowDeleting": false
         };
         gridConfig.selection = {
@@ -459,17 +458,17 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
     createCa() {
         let propertyMap = {
-            "caPn":          "fmePn",
-            "caPnRev":       "fmePnRev",
-            "caSupplier":    "fmeSupplier",
-            "siteCode":      "siteCode",
-            "caContract":    "fmeContract",
-            "caProject":     "fmeProject",
-            "modLinkSn":     "fmesn",
+            "caPn": "fmePn",
+            "caPnRev": "fmePnRev",
+            "caSupplier": "fmeSupplier",
+            "siteCode": "siteCode",
+            "caContract": "fmeContract",
+            "caProject": "fmeProject",
+            "modLinkSn": "fmesn",
             "caProgramCode": "fmeProgramcode",
-            "caSummary":     "fmeSummary",
-            "caSupPn":       "fmeSupPn",
-            "mfgPartNumber": "mfgPartNumber",
+            "caSummary": "fmeSummary",
+            "caSupPn": "fmeSupPn",
+            "mfgPartNumber": "mfgPartNumber"
         };
         let list = this.fmeTaskPlanRecordsForCaList.map(row => this.convertRowIntoLetter(row));
         let copiedRecord = lodash.cloneDeep(this.fmeRecord);
@@ -480,20 +479,20 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                                                     : this.fmeTaskPlanGridComponent.getGridInstance().getSelectedRowsData();
         Promise.all(list).then(lines => {
             let params: LinkedCaCreationParams = {
-                "parentRecord":        copiedRecord,     //Object from where you want to copy data to CA identification
-                "parentLines":         lines,       //Object(s) from where you want to copy data to CA Discrepancy
-                "propertyMap":         new Map<string, string>(Object.entries(propertyMap)),      //Map which map properties of two module
-                "currentModule":       'FME',           //Module in which you are currently in
-                "letterFieldName":     'taskSequence',    //Filed name of letter eg: ncLetter, chLetter
-                "allowLetterSelect":   true,     //If you want to create CA using multiple letter then true, else false
-                "defaultLine":         null,     //allowLetterSelect is false than set the current line as default line
-                "caDataField":         'fmenumber',       //casn or canumber in defaultLine/parentLines
-                "moduleFk":            this.domain.getFmeType().fmeTypePk,
-                "moduleRev":           this.domain.getFmeType().typeRev,
-                "moduleName":          "FME",
-                "moduleSn":            this.fmeRecord.fmesn,
-                "screenName":          "fmeProcessing",
-                "skipLetterSelection": true,
+                "parentRecord": copiedRecord,     //Object from where you want to copy data to CA identification,
+                "parentLines": lines,       //Object(s) from where you want to copy data to CA Discrepancy,
+                "propertyMap": new Map<string, string>(Object.entries(propertyMap)),      //Map which map properties of two module,
+                "currentModule": 'FME',           //Module in which you are currently in,
+                "letterFieldName": 'taskSequence',    //Filed name of letter eg: ncLetter, chLetter,
+                "allowLetterSelect": true,     //If you want to create CA using multiple letter then true, else false,
+                "defaultLine": null,     //allowLetterSelect is false than set the current line as default line,
+                "caDataField": 'fmenumber',       //casn or canumber in defaultLine/parentLines,
+                "moduleFk": this.domain.getFmeType().fmeTypePk,
+                "moduleRev": this.domain.getFmeType().typeRev,
+                "moduleName": "FME",
+                "moduleSn": this.fmeRecord.fmesn,
+                "screenName": "fmeProcessing",
+                "skipLetterSelection": true
             };
 
             if (lines.length == 1) {
@@ -516,30 +515,30 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
     convertRowIntoLetter(row: FmeTaskPlanDTO) {
         let lines = [
-            `<b>${this.getVariMessage('ITEM')}</b>`,
-            row.item && row.item.trim() ? row.item : this.getVariMessage('NO_DATA'),
+            `<b>${this.getVariMessage('ITEM')}</b>`;
+            row.item && row.item.trim() ? row.item !: this.getVariMessage('NO_DATA');
             `<b>${this.getVariMessage('FUNCTIONS')}</b>`,
-            row.functions && row.functions.trim() ? row.functions : this.getVariMessage('NO_DATA'),
+            row.functions && row.functions.trim() ? row.functions !: this.getVariMessage('NO_DATA');
             `<b>${this.getVariMessage('REQUIREMENTS')}</b>`,
-            row.requirements && row.requirements.trim() ? row.requirements : this.getVariMessage('NO_DATA'),
+            row.requirements && row.requirements.trim() ? row.requirements !: this.getVariMessage('NO_DATA');
             `<b>${this.getVariMessage('FAILURE_MODE')}</b>`,
-            row.failureMode && row.failureMode.trim() ? row.failureMode : this.getVariMessage('NO_DATA'),
+            row.failureMode && row.failureMode.trim() ? row.failureMode !: this.getVariMessage('NO_DATA');
             `<b>${this.getVariMessage('EFFECTS')}</b>`,
-            row.effects && row.effects.trim() ? row.effects : this.getVariMessage('NO_DATA')
+            row.effects && row.effects.trim() ? row.effects : this.getVariMessage('NO_DATA');
     ];
         let text = lines.join(`<br>${this.getVariMessage('DIVIDER')}<br>`);
         let params: FmeSaveMemoRequestDTO = {
-            "module":       'FME',
+            "module": 'FME',
             "businessUnit": row.businessUnit,
-            "memoText":     text
+            "memoText": text
         };
         return firstValueFrom(this.fmeTaskPlanService.fmeSaveMemo(params)).then(data => {
             return {
-                "taskSequence":         row.taskSequence,
-                "nclineMtsn":           data.mtsn,
-                "businessUnit":         row.businessUnit,
+                "taskSequence": row.taskSequence,
+                "nclineMtsn": data.mtsn,
+                "businessUnit": row.businessUnit,
                 "defaultAttachmentGrp": 0
-            };
+            }
         });
     }
 
@@ -992,7 +991,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     dateExtendedValidation(): boolean {
         let isDateExtendedUpdated = false;
         let index = -1;
-        for (let i = 0;i < this.fmeTaskPlanGridData.length;i++) {
+        for (let i = 0; i < this.fmeTaskPlanGridData.length; i++) {
             if (this.fmeTaskPlanGridData[i].dateExtended && this.fmeTaskPlanGridData[i].dateActionDue) {
                 let dateExtended = frmtDateToDate(lodash.clone(this.fmeTaskPlanGridData[i].dateExtended));
                 let dateActionDue = frmtDateToDate(lodash.clone(this.fmeTaskPlanGridData[i].dateActionDue));
@@ -1051,11 +1050,11 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             return Promise.resolve(false);
         }
         let request: FmeTaskPlanSaveRequestDTO = {
-            "fmesn":              this.fmeRecord.fmesn,
-            "loginId":            this.userData.loginId,
-            "businessUnit":       this.userData.businessUnit,
+            "fmesn": this.fmeRecord.fmesn,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
             "recordBusinessUnit": this.fmeRecord.businessUnit,
-            "fmeTaskPlans":       lodash.cloneDeep(this.fmeTaskPlanGridData)
+            "fmeTaskPlans":       lodash.cloneDeep(this.fmeTaskPlanGridData);
         };
 
         request.fmeTaskPlans.forEach(taskPlan => this.formatTaskPlanDatesToString(taskPlan));
@@ -1166,25 +1165,25 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         ];
 
         let taskObject = {
-            "fmesn":        this.fmeRecord.fmesn,
+            "fmesn": this.fmeRecord.fmesn,
             "businessUnit": this.userData.businessUnit,
-            "rpn":          0,
-            "reEvalRpn":    0,
-            "whoModified":  this.userData.loginId,
+            "rpn": 0,
+            "reEvalRpn": 0,
+            "whoModified": this.userData.loginId,
             "taskSequence": this.getLastSequence() + 1,
             "taskComplete": "F",
-            "existInDb":    "F",
-            "occurrence":   0,
+            "existInDb": "F",
+            "occurrence": 0,
             "daysRequired": 0,
-            "caRequired":   "F",
-            "tpsn":         0,
-            "revision":     0,
-            "escsn":        1,
+            "caRequired": "F",
+            "tpsn": 0,
+            "revision": 0,
+            "escsn": 1,
             "reasonDateExtended": ''
         };
 
         nullFields.forEach(field => {
-            taskObject[field] = null;
+            taskObject[field] = null
         });
         this.fmeTaskPlanGridData.push(taskObject);
         this.selectedFmeTaskPlanRowIndex = this.fmeTaskPlanGridData.length - 1;
@@ -1234,13 +1233,13 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     navBackToFmeProcessing() {
-        this.router.navigate([this.navigationService.getRouteForState('app.failuremodeeffects.fmeprocessing')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.failuremodeeffects.fmeprocessing')]);
     }
 
     loadFmeTaskPlanGrid() {
         let params: FmeTaskPlanListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "fmesn":        this.fmeRecord.fmesn
+            "fmesn": this.fmeRecord.fmesn
         };
         return firstValueFrom(this.fmeTaskPlanService.getFmeTaskPlanList(params)).then(data => {
             // TODO: Fix hlog usage - $log.info( 'Received: ', data );
@@ -1285,7 +1284,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     openDetectionControlFindForm(rowIndex: number) {
         this.rowIndexForFindForm = rowIndex;
         this.detectionControlFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -1303,7 +1302,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     openPreventionControlFindForm(rowIndex: number) {
         this.rowIndexForFindForm = rowIndex;
         this.preventionControlFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -1410,7 +1409,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     isAssignToEditable(row: FmeTaskPlanDTO): boolean {
-        let existingCondition: boolean = !this.isScreenReadOnly() && Boolean(row.dateActionDue || (this.domain.getFmeType() && this.domain.getFmeType().reqTaskActionDueDate != 'T'))
+        let existingCondition: boolean = !this.isScreenReadOnly() && Boolean(row.dateActionDue || (this.domain.getFmeType() && this.domain.getFmeType().reqTaskActionDueDate != 'T'));
         return TaskPlanUtil.isTaskEditable(row, existingCondition, (row) => this.isTaskCompleted(row));
     }
     
@@ -1421,7 +1420,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isModified) {
@@ -1432,8 +1431,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     this.unlockFme(this.fmeRecord.fmesn);
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

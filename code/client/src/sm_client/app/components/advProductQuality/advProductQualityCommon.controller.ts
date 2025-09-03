@@ -41,17 +41,17 @@ type ApqValidationError = {
 }
 
 export class AdvProductQualityCommonController extends BaseComponentController {
-    focusId: string;
-    isFromUIConfig: boolean;
+    focusId: string,
+    isFromUIConfig: boolean,
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    adminDrawerView: any[];
-    hasCustomElement: boolean;
-    isCustomElementUpdated: boolean;
-    dmWhereUsedDataChanged: boolean;
-    customElementData: any;
-    goingToStateWithoutSaving: string;
-    zoomMemoForm: TipZoomMemoFormComponent;
-    zoomElement: TipQaUiElement;
+    adminDrawerView: any[],
+    hasCustomElement: boolean,
+    isCustomElementUpdated: boolean,
+    dmWhereUsedDataChanged: boolean,
+    customElementData: any,
+    goingToStateWithoutSaving: string,
+    zoomMemoForm: TipZoomMemoFormComponent,
+    zoomElement: TipQaUiElement,
     recordLockIsProcessing: boolean;
     constructor(public name: string, public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService, private router: Router) {
         super(name, angularDataService, navigationService, domain, tipSharedService);
@@ -96,8 +96,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             changeSelectedRow(false);
         }
         if (record.apqsn) {
-            return this.getApqData(record)
-                .then(data => {
+            return this.getApqData(record).then(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else if (data.apqRecord) {
@@ -182,7 +181,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     resetApqRecordTextAttachmentEditFlags(apqRecord: ExtendedApqRecord) {
-        let textAttachmentEditFlags: (keyof PickKeysByType<ExtendedApqRecord, string>)[] = ["isApprovalTextRevised", "isClosureTextRevised", "isProcessingTextRevised", "isRiskTextRevised",
+        let textAttachmentEditFlags: (keyof PickKeysByType<ExtendedApqRecord, string>)[] = ["isApprovalTextRevised", "isClosureTextRevised", "isProcessingTextRevised", "isRiskTextRevised";
             "isApprovalAttachmentRevised", "isClosureAttachmentRevised", "isProcessingAttachRevised", "isRiskAttachmentRevised"];
         textAttachmentEditFlags.forEach(flagName => apqRecord[flagName] = 'F');
     }
@@ -190,7 +189,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     getApqData(record: ApqListResultDTO) {
         let params: AdvProductQualityRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "apqsn": record.apqsn,
+            "apqsn": record.apqsn
         };
         return firstValueFrom(this.advProductQualityService.getApqData(params));
     }
@@ -345,7 +344,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     updateCustomElementsValidations() {
         if (this.lookUpUIElementById) {
             for (let key of this.lookUpUIElementById.keys()) {
-                const element = this.lookUpUIElementById.get(key)
+                const element = this.lookUpUIElementById.get(key);
                 if (element.isCustomElement) {
                     if (element.isRequired != element.forceRequired) {
                         element.isRequired = element.forceRequired;
@@ -372,7 +371,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.advProductQualityService.getAllCustomElements(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 } else {
@@ -413,7 +412,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 "businessUnit": apqRecord.businessUnit
             };
             return firstValueFrom(this.advProductQualityService.getSavedCustomElementDataForApq(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 } else {
@@ -431,32 +430,32 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             for (let key of this.lookUpUIElementById.keys()) {
                 if (elementIdList[i] == this.lookUpUIElementById.get(key).elementId) {
                     switch (this.lookUpUIElementById.get(key).elementType) {
-                        case 'input':
-                        case 'checkbox':
-                        case 'dropdown':
-                        case 'radiogroup':
+                        case 'input':;
+                        case 'checkbox':;
+                        case 'dropdown':;
+                        case 'radiogroup':;
                             this.customElementData[elementIdList[i]] = '';
                             break;
-                        case 'textarea':
-                        case 'attachmentbarWithTextarea':
+                        case 'textarea':;
+                        case 'attachmentbarWithTextarea':;
 
                             this.customElementData[elementIdList[i]] = "";
                             if (this.lookUpUIElementById.get(key).attachmentSettings) {
                                 this.lookUpUIElementById.get(key).attachmentSettings.attachmentGrp = null;
                             }
                             break;
-                        case 'number':
+                        case 'number':;
                             this.customElementData[elementIdList[i]] = "";
                             break;
-                        case 'date':
+                        case 'date':;
                             this.customElementData[elementIdList[i]] = "";
                             break;
-                        case 'timeControlled':
+                        case 'timeControlled':;
                             this.customElementData[elementIdList[i]] = "";
                             this.customElementData[elementIdList[i].elementId + 'ev2'] = "";
                             this.customElementData[elementIdList[i].elementId + 'ev3'] = "";
                             break;
-                        default:
+                        default:;
                             break;
                     }
                 }
@@ -472,17 +471,17 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                     const element = this.lookUpUIElementById.get(key);
                     if (dataFromDb[i].elementId == element.elementId) {
                         switch (element.elementType) {
-                            case 'input':
-                            case 'checkbox':
-                            case 'dropdown':
-                            case 'radiogroup':
+                            case 'input':;
+                            case 'checkbox':;
+                            case 'dropdown':;
+                            case 'radiogroup':;
                                 this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
                                 break;
-                            case 'textarea':
-                            case 'attachmentbarWithTextarea':
+                            case 'textarea':;
+                            case 'attachmentbarWithTextarea':;
                                 if (dataFromDb[i].textMtsn) {
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
-                                        this.customElementData[dataFromDb[i].elementId] = data.text;
+                                        this.customElementData[dataFromDb[i].elementId] = data.text,
                                         element.memoTextOriginal = lodash.cloneDeep(this.customElementData[dataFromDb[i].elementId]);
                                     });
                                 } else {
@@ -492,19 +491,19 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                                     element.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
-                            case 'number':
+                            case 'number':;
                                 this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
                                 break;
-                            case 'date':
-                            case 'datetime':
+                            case 'date':;
+                            case 'datetime':;
                                 this.customElementData[dataFromDb[i].elementId] = dateToFrmtDateDetailedWithoutAmPm(dataFromDb[i].dateValue);
                                 break;
-                            case 'timeControlled':
+                            case 'timeControlled':;
                                 this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
                                 this.customElementData[dataFromDb[i].elementId + 'ev2'] = frmtDateToDate(dataFromDb[i].startTime, true);
                                 this.customElementData[dataFromDb[i].elementId + 'ev3'] = frmtDateToDate(dataFromDb[i].endTime, true);
                                 break;
-                            default:
+                            default:;
                                 break;
                         }
                     }
@@ -539,7 +538,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 "screenName": this.name
             };
             return firstValueFrom(this.advProductQualityService.saveCustomElementDataForApq(params)).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                     return Promise.reject();
@@ -574,8 +573,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     showErrorMessageForInvalidFields(errorMessage) {
-        this.showWarningMessage(errorMessage)
-            .then(() => this.doFocus());
+        this.showWarningMessage(errorMessage).then(() => this.doFocus());
     }
 
     getInvalidCustomElements(viewName, invalidCustomElements: TipQaUiElement[]) {
@@ -663,21 +661,21 @@ export class AdvProductQualityCommonController extends BaseComponentController {
 
     getAllValidationRequiredFieldWithDisplayLabel() {
         return {
-            'apqSummary': 'APQ_SUMMARY',
-            'apqPo': 'PO_NUMBER',
-            'apqSupplier': 'SUPPLIER',
-            'siteCode': 'SITE_CODE',
-            'apqPn': 'PART_NUMBER',
-            'apqProgramcode': 'PROGRAM_CODE',
-            'apqProject': 'PROJECT',
-            'apqContract': 'CONTRACT',
-            'customerNumber': 'CUSTOMER',
-            'owner': 'OWNER',
-            'dueDate': 'DATE_DUE',
-            'category': 'CATEGORY_CODE',
-            'riskAssessmentLevel': 'RISK_ASSESSMENT_LEVEL',
-            'apqDocumentCompleted': 'APQP_DOCUMENT_COMPLETE',
-            'customerName': 'CUSTOMER_NAME'
+            'apqSummary'!: 'APQ_SUMMARY';
+            'apqPo'!: 'PO_NUMBER';
+            'apqSupplier'!: 'SUPPLIER';
+            'siteCode'!: 'SITE_CODE';
+            'apqPn'!: 'PART_NUMBER';
+            'apqProgramcode'!: 'PROGRAM_CODE';
+            'apqProject'!: 'PROJECT';
+            'apqContract'!: 'CONTRACT';
+            'customerNumber'!: 'CUSTOMER';
+            'owner'!: 'OWNER';
+            'dueDate'!: 'DATE_DUE';
+            'category'!: 'CATEGORY_CODE';
+            'riskAssessmentLevel'!: 'RISK_ASSESSMENT_LEVEL';
+            'apqDocumentCompleted'!: 'APQP_DOCUMENT_COMPLETE';
+            'customerName'!: 'CUSTOMER_NAME';
         };
     }
 
@@ -736,16 +734,16 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                                 data.attachmentGrp = element.attachmentSettings.attachmentGrp;
                             }
                             break;
-                        case 'number':
+                        case 'number':;
                             data.numberValue = Number(this.customElementData[key]);
                             break;
-                        case 'date':
-                        case 'datetime':
+                        case 'date':;
+                        case 'datetime':;
                             data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
                             break;
-                        case 'timeControlled':
+                        case 'timeControlled':;
                             break;
-                        default:
+                        default:;
                             break;
                     }
                     customElementDataDTO.push(data);
@@ -779,7 +777,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 "businessUnit": this.userData.businessUnit
             };
             this.advProductQualityService.updateRecordsToElementsRelation(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     this.showWarningMessage(message);
                 } else {
@@ -810,11 +808,10 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 "businessUnit": this.userData.businessUnit,
                 "loginId": this.userData.loginId,
                 "lockSN": lockSn,
-                "moduleCode": "APQ",
+                "moduleCode": "APQ"
             };
 
-            return firstValueFrom(this.tipSharedService.angularDataService.lockRecord(params))
-                .then(result => result.body)
+            return firstValueFrom(this.tipSharedService.angularDataService.lockRecord(params)).then(result => result.body);
                 .then(data => {
                     this.handleRecordLockStatusResponse(data.lockStatus, lockSn, false);
                 });
@@ -847,8 +844,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     subscribeForRecordLockNotification() {
         if (this.shouldCheckRecordLockInThisScreen()) {
             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-            this.checkRecordLockStatus(this.getCurrentRecordSn(), true)
-                .then(() => {
+            this.checkRecordLockStatus(this.getCurrentRecordSn(), true).then(() => {
                     if (this.shouldSubscribeToRecordLockForCurrentRecord()) {
                         this.subscribeApqRecord();
                     }
@@ -881,8 +877,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             "lockSN": lockSn,
             "moduleCode": "APQ"
         };
-        return firstValueFrom(this.tipSharedService.angularDataService.recordLockStatus(params))
-            .then(result => result.body)
+        return firstValueFrom(this.tipSharedService.angularDataService.recordLockStatus(params)).then(result => result.body);
             .then(data => {
                 this.handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther, previouslock);
                 return data;
@@ -907,8 +902,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
 
     handleRecordLockedByLoggedInUser(lockSn: number, lockedInOtherSession: string, recordLockStatus: RecordLockStatusDTO) {
         if (lockedInOtherSession === 'T') {
-            return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+            return this.showMessageBox("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         return this.updateRecordLockWithNewSession("APQ", lockSn);
                     } else {
@@ -928,8 +922,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             "lockSN": lockSn,
             "moduleCode": moduleCode
         };
-        return firstValueFrom(this.tipSharedService.angularDataService.updateRecordLockWithNewSession(params))
-            .then(result => result.body)
+        return firstValueFrom(this.tipSharedService.angularDataService.updateRecordLockWithNewSession(params)).then(result => result.body);
             .then(data => {
                 if (data) {
                     if (data.message) {
@@ -1002,7 +995,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             this.unsubscribeApqRecord(); // to make sure only one subscription at a time
             this.notificationService.subscribe(this.getSubscriptionTokenForCurrentApqRecord(), this);
             this.domain.subscribedRecords.push({
-                topicSn: this.getCurrentRecordSn(), 
+                topicSn: this.getCurrentRecordSn(),
                 scope: this
             });
         }
@@ -1020,7 +1013,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 "handleLockInOtherSession": () => {
                     this.setRecordLockedByOther(data);
                 },
-                "onClickOkInPrompt": () => this.resetEditFlags()
+                "onClickOkInPrompt": () => this.resetEditFlags();
             });
         }
     }
@@ -1109,7 +1102,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     isClsAssignedToUser(apqRecord: ExtendedApqRecord, apqType: ApqTypeHist) {
@@ -1122,7 +1115,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 const goingToState = transitionInfo.goingToState
                 if (transitionInfo) {
                     if (!this.isFromUIConfig && this.isEditingRecord() && !this.isGoingToIdentificationToCreate(goingToState)) {
@@ -1135,8 +1128,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                     if (this.isFromUIConfig && "apqTypeDomain" in self) {
                         const apqTypeDomain: ApqTypeDomain = self["apqTypeDomain"] as ApqTypeDomain;
                         if (apqTypeDomain.recordEdited) {
-                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
-                            .then(() => {});
+                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {});
                             return false;
                         }
                     }
@@ -1152,9 +1144,9 @@ export class AdvProductQualityCommonController extends BaseComponentController {
                 }
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup();
                 if (this.getCurrentRecordSn()) {
                     this.unlockApq(this.getCurrentRecordSn());
@@ -1175,11 +1167,10 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         this.domain.isRecordRefreshing = true;
 
         let params: AdvProductQualityRequestDTO = {
-            "apqsn":        this.domain.apqData.apqRecord.apqsn,
-            "businessUnit": self.userData.businessUnit,
+            "apqsn": this.domain.apqData.apqRecord.apqsn,
+            "businessUnit": self.userData.businessUnit
         };
-        this.advProductQualityService.getApqData(params)
-            .subscribe(data => {
+        this.advProductQualityService.getApqData(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {

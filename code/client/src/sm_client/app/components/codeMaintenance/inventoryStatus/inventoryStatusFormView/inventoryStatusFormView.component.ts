@@ -27,26 +27,26 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class InventoryStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
-    inventoryStatusFormViewService: InventoryStatusFormViewService;
-    angularDataService: AngularDataService;
-    domain: InventoryStatusDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newInventoryStatusRecord: any;
-    record: any;
-    vari: any[];
+    inventoryStatusFormViewService: InventoryStatusFormViewService,
+    angularDataService: AngularDataService,
+    domain: InventoryStatusDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newInventoryStatusRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    disabledState: any;
-    inActive: boolean;
-    preReleaseState: boolean;
-    preventCheckIn: boolean;
-    preventCheckOut: boolean;
-    defaultForNew: boolean;
-    dfltOpnCntnrTransVal: boolean;
-    alwTransAllocLabWorkOnly: boolean;
-    defaultForTraceConfig: boolean;
+    disabledState: any,
+    inActive: boolean,
+    preReleaseState: boolean,
+    preventCheckIn: boolean,
+    preventCheckOut: boolean,
+    defaultForNew: boolean,
+    dfltOpnCntnrTransVal: boolean,
+    alwTransAllocLabWorkOnly: boolean,
+    defaultForTraceConfig: boolean,
     preventUseExpiredMaterial: boolean;
 
     constructor(inventoryStatusFormViewService: InventoryStatusFormViewService, angularDataService: AngularDataService,
@@ -65,21 +65,21 @@ export class InventoryStatusFormView extends BaseComponentController implements 
         super.onInit();
 
         this.newInventoryStatusRecord = {
-            "revisedBy":    this.userData.loginId,
+            "revisedBy": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
 
         if (this.domain.newRecord) {
             this.disabledState = {
-                "inventoryStatus":     false,
-                "inventoryStatusDesc": false,
+                "inventoryStatus": false,
+                "inventoryStatusDesc": false
             };
             this.changeRecordTo(this.newInventoryStatusRecord);
             this.setFormNewMode();
         } else {
             this.disabledState = {
-                "inventoryStatus":     true,
-                "inventoryStatusDesc": false,
+                "inventoryStatus": true,
+                "inventoryStatusDesc": false
             };
             this.setFormBrowseMode();
             this.changeRecordTo(this.domain.currentSelectedRecord);
@@ -153,27 +153,27 @@ export class InventoryStatusFormView extends BaseComponentController implements 
         //Update model
         setTimeout(() => {
             this.record = {
-                "title":                     '',
-                "status":                    'INV',
-                "desc":                      '',
-                "businessUnit":              this.userData.businessUnit,
-                "revisedBy":                 this.userData.loginId,
-                "revisedAt":                 '',
-                "defaultForNew":             'F',
-                "preventCheckOut":           'F',
-                "preventCheckIn":            'F',
-                "preReleaseState":           'F',
-                "dfltOpnCntnrTransVal":      'T',
-                "inActive":                  'F',
-                "rStatus":                   "A",
-                "alwTransAllocLabWorkOnly":  "F",
-                'defaultForTraceConfig':     'F',
-                'preventUseExpiredMaterial': 'F'
+                "title": '',
+                "status": 'INV',
+                "desc": '',
+                "businessUnit": this.userData.businessUnit,
+                "revisedBy": this.userData.loginId,
+                "revisedAt": '',
+                "defaultForNew": 'F',
+                "preventCheckOut": 'F',
+                "preventCheckIn": 'F',
+                "preReleaseState": 'F',
+                "dfltOpnCntnrTransVal": 'T',
+                "inActive": 'F',
+                "rStatus": "A",
+                "alwTransAllocLabWorkOnly": "F",
+                'defaultForTraceConfig'!: 'F';
+                'preventUseExpiredMaterial'!: 'F';
             };
 
             this.disabledState = {
-                "inventoryStatus":     false,
-                "inventoryStatusDesc": false,
+                "inventoryStatus": false,
+                "inventoryStatusDesc": false
             };
         }, 0);
     }
@@ -219,7 +219,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
         this.changeInventoryCheckboxFromBoolean();
         let params = {
             ...this.record,
-            "active":                this.domain.newRecord ? "A" : this.record.active,
+            "active": this.domain.newRecord ? "A" : this.record.active,
             "reactiveWhenDuplicate": reactiveWhenDuplicate ? 'T' : 'F',
             "businessUnit": this.domain.newRecord ? this.userData.businessUnit : this.record.businessUnit
         };
@@ -227,7 +227,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
         delete params.revisedAt;
         if (this.domain.newRecord) {
             this.inventoryStatusFormViewService.createInventoryStatus(params).subscribe(response => {
-                let self = this;
+                let self = this,
                 if (response.message) {
                     let message = response.message;
                     if (message == 'REACTIVATE_CONFIRMATION_MESSAGE') {
@@ -265,7 +265,7 @@ export class InventoryStatusFormView extends BaseComponentController implements 
             });
         } else {
             this.inventoryStatusFormViewService.updateInventoryStatus(params).subscribe(response => {
-                let self = this;
+                let self = this,
                 if (response.message) {
                     let message = response.message;
                     let warningMessage = this.vari[0].DUPLICATE_RECORD;
@@ -336,8 +336,8 @@ export class InventoryStatusFormView extends BaseComponentController implements 
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -345,8 +345,8 @@ export class InventoryStatusFormView extends BaseComponentController implements 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

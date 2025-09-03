@@ -4,7 +4,7 @@ import { map } from 'rxjs/operators';
 import { PersonnelClassUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/personnelClassUpdateRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
   export class TmPersonnelClassFormViewService {
     angularDataService: AngularDataService;
@@ -12,7 +12,7 @@ import { PersonnelClassUpdateRequestDTO } from 'src/sm_client/app/common/dataser
       this.angularDataService = angularDataService;
     }
     saveUpdateTmPersonnelClass(params: PersonnelClassUpdateRequestDTO) {
-      return this.angularDataService.saveUpdateTmPersonnelClass(params)
+      return this.angularDataService.saveUpdateTmPersonnelClass(params);
       .pipe(map(response => response.body));
   }
 }

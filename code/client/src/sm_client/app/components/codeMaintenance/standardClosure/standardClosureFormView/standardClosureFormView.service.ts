@@ -6,7 +6,7 @@ import { StandardClosureUpdateRequestDTO } from 'src/sm_client/app/common/datase
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class StandardClosureFormViewService {
     angularDataService: AngularDataService;
@@ -16,12 +16,12 @@ export class StandardClosureFormViewService {
     }
 
     saveUpdateStandardClosure(params: StandardClosureUpdateRequestDTO) {
-        return this.angularDataService.saveUpdateStandardClosure(params)
+        return this.angularDataService.saveUpdateStandardClosure(params);
             .pipe(map(response => response.body));
     }
 
     getMemo(params : MemoRequestDTO) {
-        return this.angularDataService.getMemo(params)
+        return this.angularDataService.getMemo(params);
             .pipe(map(response => response.body));
     }
 }

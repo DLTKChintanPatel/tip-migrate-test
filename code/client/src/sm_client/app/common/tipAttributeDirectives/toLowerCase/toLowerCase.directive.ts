@@ -13,7 +13,7 @@ export class ToLowerCaseDirective {
 
     @HostListener('input', ['$event']) onInput($event) {
         if (this.toLowerCase) {
-            this.lowerCaseInput()
+            this.lowerCaseInput();
         }
     }
 

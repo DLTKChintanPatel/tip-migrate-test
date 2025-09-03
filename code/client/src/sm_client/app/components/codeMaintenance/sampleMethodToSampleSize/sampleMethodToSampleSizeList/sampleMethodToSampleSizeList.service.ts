@@ -4,7 +4,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SampleMethodToSampleSizeListService {
     angularDataService: AngularDataService;
@@ -19,19 +19,19 @@ export class SampleMethodToSampleSizeListService {
                 caption: lang["SAMPLE_METHOD"]
             },
             {
-				"id":	'sampleMethodToSampleSizeListGrid1',
+				"id": 'sampleMethodToSampleSizeListGrid1',
                 alignment: 'center',
                 dataField: 'planName',
                 caption: lang["DESCRIPTION"]
             },
             {
-				"id":	'sampleMethodToSampleSizeListGrid2',
+				"id": 'sampleMethodToSampleSizeListGrid2',
                 alignment: 'center',
                 dataField: 'planOrder',
                 caption: lang["DISPLAY_ORDER"]
             },
             {
-				"id":	'sampleMethodToSampleSizeListGrid3',
+				"id": 'sampleMethodToSampleSizeListGrid3',
                 alignment: 'center',
                 dataField: 'samplForRiTrace',
                 caption: lang["APPLIES_TO_RI"],

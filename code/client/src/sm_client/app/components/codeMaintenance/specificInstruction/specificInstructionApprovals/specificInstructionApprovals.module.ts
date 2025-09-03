@@ -33,7 +33,7 @@ import { GenericApprovalModule } from 'src/sm_client/app/components/common/gener
 ]),
         DxCheckBoxModule,
         SpecificInstructionApprovalsComponent
-    ],
+    ]
 })
 
 class SpecificInstructionApprovalsModule { }

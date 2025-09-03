@@ -32,7 +32,7 @@ import { TransactionInAndOutWarningModule } from "src/sm_client/app/components/c
         MaterialExpirationWarningMessagesModule,
         TransactionInAndOutWarningModule,
         TcmTransactionOutComponent
-    ],
+    ]
 })
 class TcmTransactionOutModule{};
 export {TcmTransactionOutModule};

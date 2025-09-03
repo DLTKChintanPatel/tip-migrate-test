@@ -46,6 +46,6 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
 ]),
         SmCurrentRatingComponent
     ],
-    exports: [],
+    exports: []
 })
 export class SmCurrentRatingModule {}

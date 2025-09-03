@@ -25,40 +25,40 @@ export class CaActionHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'beforeStat',
-                "caption":   lang["STATUS_BEFORE"]
+                "caption": lang["STATUS_BEFORE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'afterStat',
-                "caption":   lang["STATUS_AFTER"]
+                "caption": lang["STATUS_AFTER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'afterResp',
-                "caption":   lang["AFTER_RESP"],
+                "caption": lang["AFTER_RESP"],
                 "cellTemplate": "afterRespDrillDown"
             },
             {
                 "alignment": 'center',
                 "dataField": 'afterDept',
-                "caption":   lang["AFTER_DEPT"],
+                "caption": lang["AFTER_DEPT"],
                 "cellTemplate": "afterDeptDrillDown"
             },
             {
                 "alignment": 'center',
                 "dataField": 'actionDate',
-                "dataType":  'datetime',
-                "caption":   lang["DATE_OF_ACTION"]
+                "dataType": 'datetime',
+                "caption": lang["DATE_OF_ACTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'prevActionDate',
-                "dataType":  'datetime',
-                "caption":   lang["DATE_OF_PREVIOUS_ACTION"]
+                "dataType": 'datetime',
+                "caption": lang["DATE_OF_PREVIOUS_ACTION"]
             },
             {
-                "alignment":          'center',
-                "dataField":          'delayMin',
+                "alignment": 'center',
+                "dataField": 'delayMin',
                 "calculateCellValue": (data) => {
                     let days =  Math.trunc(((data.delayMin) ? (data.delayMin / 24 / 60) : 0));
                     let hrs =  Math.trunc(((data.delayMin) ? (data.delayMin / 60 % 24) : 0));
@@ -71,24 +71,24 @@ export class CaActionHistoryService {
                 "caption": lang["ACTION_DELAY_TIME"]
             },
             {
-                "alignment":    'center',
-                "dataField":    'actionBy',
-                "caption":      lang["ACTION_BY"],
+                "alignment": 'center',
+                "dataField": 'actionBy',
+                "caption": lang["ACTION_BY"],
                 "cellTemplate": "actionByDrillDown"
             },
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang["REVISION"]
+                "caption": lang["REVISION"]
             },
             {
-                "alignment":          'center',
-                "dataField":          'agingMtsn',
-                "caption":            lang["HAS_COMMENTS"],
+                "alignment": 'center',
+                "dataField": 'agingMtsn',
+                "caption": lang["HAS_COMMENTS"],
                 "calculateCellValue": (data) => {
                     let cellvalue = data.agingMtsn ? 'X' : '';
                     return cellvalue;
-                },
+                }
             }
         ];
         return columns;

@@ -26,7 +26,7 @@ import { WorkInstructionSpecificInstructionsDataModule } from "./workInstruction
     component: WorkInstructionSpecificInstructionsListModule
   }
 ])
-    ],
+    ]
   })
   class WorkInstructionStepSpecificInstructionsModule { }
   

@@ -5,7 +5,7 @@ import { FmeVoidRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeV
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class FmeVoidFormViewService {
@@ -16,7 +16,7 @@ export class FmeVoidFormViewService {
     }
 
     voidFme(params: FmeVoidRequestDTO) {
-        return this.angularDataService.voidFme(params)
+        return this.angularDataService.voidFme(params);
         .pipe(map(response => response.body));
     }
 }

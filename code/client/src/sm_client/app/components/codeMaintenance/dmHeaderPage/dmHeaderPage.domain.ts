@@ -14,17 +14,17 @@ const AP = new WeakMap();
 })
 
 export class DmHeaderPageDomain extends EventQueueService<DmHeaderPageDomainEventTypes, any> implements DomainInterface {
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    isScreenReadOnly: boolean;
-    currentRecordIndex: number;
-    firstLoad: boolean;
-    currentSelectedRecord: any;
-    currentSelectedRecordOriginalData: any;
-    dmHeaderPageGridData: DmProcessReport[];
-    dmHeaderPageGridResults: DmProcessReport[];
-    mapSource: any;
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    isScreenReadOnly: boolean,
+    currentRecordIndex: number,
+    firstLoad: boolean,
+    currentSelectedRecord: any,
+    currentSelectedRecordOriginalData: any,
+    dmHeaderPageGridData: DmProcessReport[],
+    dmHeaderPageGridResults: DmProcessReport[],
+    mapSource: any,
     businessUnit: string;
 
     constructor () {
@@ -78,7 +78,7 @@ export class DmHeaderPageDomain extends EventQueueService<DmHeaderPageDomainEven
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.dmHeaderPageGridData.slice(),
+            "store": this.dmHeaderPageGridData.slice(),
             "paginate": false
         });
     }

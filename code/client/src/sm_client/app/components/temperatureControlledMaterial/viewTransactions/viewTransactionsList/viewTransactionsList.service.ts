@@ -8,7 +8,7 @@ import { map } from 'rxjs/operators';
 import { ModuleSetupRequestDTO } from "src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ViewTransactionsListService {
     constructor (private angularDataService: AngularDataService) {}
@@ -33,20 +33,20 @@ export class ViewTransactionsListService {
         let columns: Array<TipGridColumn> = [{
                 alignment: 'center',
                 dataField: 'whoApproved',
-                caption:   lang["WHO_APPROVED"]
+                caption: lang["WHO_APPROVED"]
             },
             {
-				"id":	'viewTransactionsListGrid1',
+				"id": 'viewTransactionsListGrid1',
                 alignment: 'center',
                 dataField: 'dateApproved',
-                dataType:  'datetime',
-                caption:   lang["DATE"]
+                dataType: 'datetime',
+                caption: lang["DATE"]
             },
             {
-				"id":	'viewTransactionsListGrid2',
+				"id": 'viewTransactionsListGrid2',
                 alignment: 'center',
                 dataField: 'comments',
-                caption:   lang["COMMENTS"]
+                caption: lang["COMMENTS"]
             }];
         return columns;
     }
@@ -54,292 +54,292 @@ export class ViewTransactionsListService {
     getListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'viewTransactionsListGrid3',
+				"id": 'viewTransactionsListGrid3',
                 alignment: 'center',
                 dataField: 'transactionSn',
-                dataType:  'number',
-                caption:   lang["TRANSACTION_SN"]
+                dataType: 'number',
+                caption: lang["TRANSACTION_SN"]
             },
             {
-				"id":	'viewTransactionsListGrid4',
+				"id": 'viewTransactionsListGrid4',
                 alignment: 'center',
                 dataField: 'lotCode',
-                caption:   lang["LOT_CODE"]
+                caption: lang["LOT_CODE"]
             },
             {
-				"id":	'viewTransactionsListGrid5',
+				"id": 'viewTransactionsListGrid5',
                 alignment: 'center',
                 dataField: 'container',
-                caption:   lang["CONTAINER"]
+                caption: lang["CONTAINER"]
             },
             {
-				"id":	'viewTransactionsListGrid6',
+				"id": 'viewTransactionsListGrid6',
                 alignment: 'center',
                 dataField: 'inventoryStatus',
-                caption:   lang["INVENTORY_STATUS"]
+                caption: lang["INVENTORY_STATUS"]
             },
             {
-				"id":	'viewTransactionsListGrid7',
+				"id": 'viewTransactionsListGrid7',
                 alignment: 'center',
                 dataField: 'toolNum',
-                caption:   lang["STORAGE_LOCATION"]
+                caption: lang["STORAGE_LOCATION"]
             },
             {
-				"id":	'viewTransactionsListGrid8',
+				"id": 'viewTransactionsListGrid8',
                 alignment: 'center',
                 dataField: 'poNumber',
-                caption:   lang["PO_NUMBER"]
+                caption: lang["PO_NUMBER"]
             },
             {
-				"id":	'viewTransactionsListGrid9',
+				"id": 'viewTransactionsListGrid9',
                 alignment: 'center',
                 dataField: 'poReleaseNum',
-                caption:   lang["PO_RELEASE_NUMBER"]
+                caption: lang["PO_RELEASE_NUMBER"]
             },
             {
-				"id":	'viewTransactionsListGrid10',
+				"id": 'viewTransactionsListGrid10',
                 alignment: 'center',
                 dataField: 'poLine',
-                caption:   lang["PO_LINE_NUMBER"]
+                caption: lang["PO_LINE_NUMBER"]
             },
             {
-				"id":	'viewTransactionsListGrid11',
+				"id": 'viewTransactionsListGrid11',
                 alignment: 'center',
                 dataField: 'supplier',
-                caption:   lang["SUPPLIER"]
+                caption: lang["SUPPLIER"]
             },
             {
-				"id":	'viewTransactionsListGrid12',
+				"id": 'viewTransactionsListGrid12',
                 alignment: 'center',
                 dataField: 'vname',
-                caption:   lang["SUPPLIER_NAME"]
+                caption: lang["SUPPLIER_NAME"]
             },
             {
-				"id":	'viewTransactionsListGrid13',
+				"id": 'viewTransactionsListGrid13',
                 alignment: 'center',
                 dataField: 'siteCode',
-                caption:   lang["SITE_CODE"]
+                caption: lang["SITE_CODE"]
             },
             {
-				"id":	'viewTransactionsListGrid14',
+				"id": 'viewTransactionsListGrid14',
                 alignment: 'center',
                 dataField: 'dateOfInventory',
-                dataType:  'datetime',
-                caption:   lang["DATE_OF_INVENTORY"]
+                dataType: 'datetime',
+                caption: lang["DATE_OF_INVENTORY"]
             },
             {
-				"id":	'viewTransactionsListGrid15',
+				"id": 'viewTransactionsListGrid15',
                 alignment: 'center',
                 dataField: 'receivedBy',
-                caption:   lang["RECEIVED_BY"]
+                caption: lang["RECEIVED_BY"]
             },
             {
-				"id":	'viewTransactionsListGrid16',
+				"id": 'viewTransactionsListGrid16',
                 alignment: 'center',
                 dataField: 'partNumber',
-                caption:   lang["PART_NUMBER"]
+                caption: lang["PART_NUMBER"]
             },
             {
-				"id":	'viewTransactionsListGrid17',
+				"id": 'viewTransactionsListGrid17',
                 alignment: 'center',
                 dataField: 'partDesc',
-                caption:   lang["DESCRIPTION"]
+                caption: lang["DESCRIPTION"]
             },
             {
-				"id":	'viewTransactionsListGrid18',
+				"id": 'viewTransactionsListGrid18',
                 alignment: 'center',
                 dataField: 'partPlanner',
-                caption:   lang["PLANNER"]
+                caption: lang["PLANNER"]
             },
             {
-				"id":	'viewTransactionsListGrid19',
+				"id": 'viewTransactionsListGrid19',
                 alignment: 'center',
                 dataField: 'partBuyer',
-                caption:   lang["BUYER"]
+                caption: lang["BUYER"]
             },
             {
-				"id":	'viewTransactionsListGrid20',
+				"id": 'viewTransactionsListGrid20',
                 alignment: 'center',
                 dataField: 'mslLevel',
-                caption:   lang["MOISTURE_SENSITIVITY_LEVEL"]
+                caption: lang["MOISTURE_SENSITIVITY_LEVEL"]
             },
             {
-				"id":	'viewTransactionsListGrid21',
+				"id": 'viewTransactionsListGrid21',
                 alignment: 'center',
                 dataField: 'cureType',
-                caption:   lang["CURE_TYPE"]
+                caption: lang["CURE_TYPE"]
             },
             {
-				"id":	'viewTransactionsListGrid22',
+				"id": 'viewTransactionsListGrid22',
                 alignment: 'center',
                 dataField: 'msdsNumber',
-                caption:   lang["MSDS_NUMBER"]
+                caption: lang["MSDS_NUMBER"]
             },
             {
-				"id":	'viewTransactionsListGrid23',
+				"id": 'viewTransactionsListGrid23',
                 alignment: 'center',
                 dataField: 'shelfLife',
-                caption:   lang["SHELF_LIFE_DAYS"]
+                caption: lang["SHELF_LIFE_DAYS"]
             },
             {
-				"id":	'viewTransactionsListGrid24',
+				"id": 'viewTransactionsListGrid24',
                 alignment: 'center',
                 dataField: 'roomLifeMinutes',
-                caption:   lang["MECHANICAL_LIFE_MINUTES"]
+                caption: lang["MECHANICAL_LIFE_MINUTES"]
             },
             {
-				"id":	'viewTransactionsListGrid25',
+				"id": 'viewTransactionsListGrid25',
                 alignment: 'center',
                 dataField: 'shelfLifeExpirationDate',
-                dataType:  'date',
-                caption:   lang["SHELF_LIFE_EXPIRATION_DATE"]
+                dataType: 'date',
+                caption: lang["SHELF_LIFE_EXPIRATION_DATE"]
             },
             {
-				"id":	'viewTransactionsListGrid26',
+				"id": 'viewTransactionsListGrid26',
                 alignment: 'center',
                 dataField: 'requalificationPerformed',
-                dataType:  'number',
-                caption:   lang["REQUALIFICATIONS_PERFORMED"]
+                dataType: 'number',
+                caption: lang["REQUALIFICATIONS_PERFORMED"]
             },
             {
-				"id":	'viewTransactionsListGrid27',
+				"id": 'viewTransactionsListGrid27',
                 alignment: 'center',
                 dataField: 'requalificationsAllowed',
-                dataType:  'boolean',
-                caption:   lang["REQUALIFICATIONS_ALLOWED"]
+                dataType: 'boolean',
+                caption: lang["REQUALIFICATIONS_ALLOWED"]
             },
             {
-				"id":	'viewTransactionsListGrid28',
+				"id": 'viewTransactionsListGrid28',
                 alignment: 'center',
                 dataField: 'remainingRoomMinutes',
-                caption:   lang["REMAINING_MECHANICAL_LIFE_MINUTES"]
+                caption: lang["REMAINING_MECHANICAL_LIFE_MINUTES"]
             },
             {
-				"id":	'viewTransactionsListGrid29',
+				"id": 'viewTransactionsListGrid29',
                 alignment: 'center',
                 dataField: 'receiverNumber',
-                caption:   lang["RECEIVER_NUMBER"]
+                caption: lang["RECEIVER_NUMBER"]
             },
             {
-				"id":	'viewTransactionsListGrid30',
+				"id": 'viewTransactionsListGrid30',
                 alignment: 'center',
                 dataField: 'dateReceiverCompleted',
-                dataType:  'date',
-                caption:   lang["DATE_RECEIVER_COMPLETED"]
+                dataType: 'date',
+                caption: lang["DATE_RECEIVER_COMPLETED"]
             },
             {
-				"id":	'viewTransactionsListGrid31',
+				"id": 'viewTransactionsListGrid31',
                 alignment: 'center',
                 dataField: 'inspectedBy',
-                caption:   lang["INSPECTED_BY"]
+                caption: lang["INSPECTED_BY"]
             },
             {
-				"id":	'viewTransactionsListGrid32',
+				"id": 'viewTransactionsListGrid32',
                 alignment: 'center',
                 dataField: 'receiverDisposition',
-                caption:   lang["RECEIVER_DISPOSITION"]
+                caption: lang["RECEIVER_DISPOSITION"]
             },
             {
-				"id":	'viewTransactionsListGrid33',
+				"id": 'viewTransactionsListGrid33',
                 alignment: 'center',
                 dataField: 'certificateNumber',
-                caption:   lang["CERTIFICATE_NUMBER"]
+                caption: lang["CERTIFICATE_NUMBER"]
             },
             {
-				"id":	'viewTransactionsListGrid34',
+				"id": 'viewTransactionsListGrid34',
                 alignment: 'center',
                 dataField: 'preReleaseNumber',
-                caption:   lang["PRE_RELEASE_NUMBER"]
+                caption: lang["PRE_RELEASE_NUMBER"]
             },
             {
-				"id":	'viewTransactionsListGrid35',
+				"id": 'viewTransactionsListGrid35',
                 alignment: 'center',
                 dataField: 'shelfLifeWipExpirationDate',
-                dataType:  'datetime',
-                caption:   lang["SHELF_LIFE_WIP_EXPIRATION_DATE"]
+                dataType: 'datetime',
+                caption: lang["SHELF_LIFE_WIP_EXPIRATION_DATE"]
             },
             {
-				"id":	'viewTransactionsListGrid36',
+				"id": 'viewTransactionsListGrid36',
                 alignment: 'center',
                 dataField: 'statusType',
-                caption:   lang["TRANSACTION_TYPE"]
+                caption: lang["TRANSACTION_TYPE"]
             },
             {
-				"id":	'viewTransactionsListGrid37',
+				"id": 'viewTransactionsListGrid37',
                 alignment: 'center',
                 dataField: 'roomTemperatureExpirationDate',
-                dataType:  'datetime',
-                caption:   lang["MECHANICAL_LIFE_EXPIRATION_DATE"]
+                dataType: 'datetime',
+                caption: lang["MECHANICAL_LIFE_EXPIRATION_DATE"]
             },
             {
-				"id":	'viewTransactionsListGrid38',
+				"id": 'viewTransactionsListGrid38',
                 alignment: 'center',
                 dataField: 'revisedBy',
-                caption:   lang["TRANSACTED_BY"]
+                caption: lang["TRANSACTED_BY"]
             },
             {
-				"id":	'viewTransactionsListGrid39',
+				"id": 'viewTransactionsListGrid39',
                 alignment: 'center',
                 dataField: 'dateRevised',
-                dataType:  'datetime',
-                caption:   lang["DATE_OF_TRANSACTION"]
+                dataType: 'datetime',
+                caption: lang["DATE_OF_TRANSACTION"]
             },
             {
-				"id":	'viewTransactionsListGrid40',
+				"id": 'viewTransactionsListGrid40',
                 alignment: 'center',
                 dataField: 'workOrder',
-                caption:   lang["WORK_ORDER"]
+                caption: lang["WORK_ORDER"]
             },
             {
-				"id":	'viewTransactionsListGrid41',
+				"id": 'viewTransactionsListGrid41',
                 alignment: 'center',
                 dataField: 'locationCode',
-                caption:   lang["LOCATION_CODE"]
+                caption: lang["LOCATION_CODE"]
             },
             {
-				"id":	'viewTransactionsListGrid42',
+				"id": 'viewTransactionsListGrid42',
                 alignment: 'center',
                 dataField: 'revisedBy',
-                caption:   lang["REVISED_BY"]
+                caption: lang["REVISED_BY"]
             },
             {
-				"id":	'viewTransactionsListGrid43',
+				"id": 'viewTransactionsListGrid43',
                 alignment: 'center',
                 dataField: 'dateRevised',
-                dataType:  'datetime',
-                caption:   lang["DATE_REVISED"]
+                dataType: 'datetime',
+                caption: lang["DATE_REVISED"]
             },
             {
-				"id":	'viewTransactionsListGrid44',
+				"id": 'viewTransactionsListGrid44',
                 alignment: 'center',
                 dataField: 'stockRoomLocation',
-                caption:   lang["STOCK_ROOM_LOCATION"]
+                caption: lang["STOCK_ROOM_LOCATION"]
             },
             {
-				"id":	'viewTransactionsListGrid45',
+				"id": 'viewTransactionsListGrid45',
                 alignment: 'center',
                 dataField: 'parentInventoryItemNumber',
-                caption:   lang["PARENT_INVENTORY_ITEM_NUMBER"]
+                caption: lang["PARENT_INVENTORY_ITEM_NUMBER"]
             },
             {
-				"id":	'viewTransactionsListGrid46',
+				"id": 'viewTransactionsListGrid46',
                 alignment: 'center',
                 dataField: 'remainingHandlingLifeMinutes',
-                caption:   lang["REMAINING_HANDLING_LIFE_MINUTES"]
+                caption: lang["REMAINING_HANDLING_LIFE_MINUTES"]
             },
             {
-				"id":	'viewTransactionsListGrid47',
+				"id": 'viewTransactionsListGrid47',
                 alignment: 'center',
                 dataField: 'handlingLifeExpirationDate',
-                dataType:  'datetime',
+                dataType: 'datetime',
                 // format:    'MM/dd/yyyy HH:mm:ss',
-                caption:   lang["HANDLING_LIFE_EXPIRATION_DATE"]
+                caption: lang["HANDLING_LIFE_EXPIRATION_DATE"]
             },
             {
-				"id":	'viewTransactionsListGrid48',
+				"id": 'viewTransactionsListGrid48',
                 alignment: 'center',
                 dataField: 'handlingLifeMinutes',
-                caption:   lang["HANDLING_LIFE_MINUTES"]
+                caption: lang["HANDLING_LIFE_MINUTES"]
             }
         ];
         return columns;

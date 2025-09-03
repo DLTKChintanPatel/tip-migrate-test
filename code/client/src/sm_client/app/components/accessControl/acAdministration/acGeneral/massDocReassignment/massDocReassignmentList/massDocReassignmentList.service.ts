@@ -6,7 +6,7 @@ import { MassDocumentReassignmentUpdateRequestDTO } from 'src/sm_client/app/comm
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class MassDocReassignmentListService {
     angularDataService: AngularDataService;

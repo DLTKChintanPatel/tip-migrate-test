@@ -30,20 +30,20 @@ import { ExtendedRiTransctDTO, RiTransactDTO } from 'src/sm_client/app/common/da
     ]
 })
 export class RiTraceableElementSelect extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxService,
     parentScope: any;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    riTraceableElementSelectGridContainer: string;
-    riTraceableElementSelectGridGenericName: string;
-    uniqueTraceableElementList: ExtendedRiTransctDTO[];
-    riTraceableSelectGridData: RiTransactDTO[];
-    riTraceableElementSelectGridConfig: TipGridConfig<RiTransactDTO>;
-    currentSelectedTraceableElement: RiTransactDTO;
+    riTraceableElementSelectGridContainer: string,
+    riTraceableElementSelectGridGenericName: string,
+    uniqueTraceableElementList: ExtendedRiTransctDTO[],
+    riTraceableSelectGridData: RiTransactDTO[],
+    riTraceableElementSelectGridConfig: TipGridConfig<RiTransactDTO>,
+    currentSelectedTraceableElement: RiTransactDTO,
     originalTransactList: RiTransactDTO[];
     @ViewChild('riTraceableElementSelectId') riTraceableElementSelectId: ElementRef;
-    riTraceableElementSelectGridHelper: GridHelper;
-    lotCode: string;
-    dateCode: string;
+    riTraceableElementSelectGridHelper: GridHelper,
+    lotCode: string,
+    dateCode: string,
     lotQty: number;
     riSerialNumber = new LazyLoadedChildHelper<RISerialNumber>();
     @ViewChild(RISerialNumber) set riSerialNumberInit(element: RISerialNumber) {
@@ -107,10 +107,10 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
         if (failedTraceableElements.length > 0) {
             let warnMessage = this.getVariMessage("MORE_SERIAL_NUMBERS_ARE_REQUIRED_FOR_LOT_CODE_HEAT_CODE_DATE_CODE_RECORD");
             warnMessage = warnMessage
-                .replace("%1%", failedTraceableElements[0].lotCode ? failedTraceableElements[0].lotCode : '')
-                .replace("%2%", failedTraceableElements[0].heatCode ? failedTraceableElements[0].heatCode : '')
-                .replace("%3%", failedTraceableElements[0].dateCode ? failedTraceableElements[0].dateCode : '')
-                .replace("%4%", failedTraceableElements[0].serialsAdded ? failedTraceableElements[0].serialsAdded.length.toString() : "0")
+                .replace("%1%", failedTraceableElements[0].lotCode ? failedTraceableElements[0].lotCode : '');
+                .replace("%2%", failedTraceableElements[0].heatCode ? failedTraceableElements[0].heatCode : '');
+                .replace("%3%", failedTraceableElements[0].dateCode ? failedTraceableElements[0].dateCode : '');
+                .replace("%4%", failedTraceableElements[0].serialsAdded ? failedTraceableElements[0].serialsAdded.length.toString() : "0");
                 .replace("%5%", failedTraceableElements[0].qtySn.toString());
             this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             isValid = false;

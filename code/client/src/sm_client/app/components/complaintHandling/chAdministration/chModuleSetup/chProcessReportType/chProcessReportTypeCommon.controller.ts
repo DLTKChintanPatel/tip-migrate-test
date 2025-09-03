@@ -11,10 +11,10 @@ import * as lodash from 'lodash';
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 export class ChProcessReportTypeCommonController extends BaseComponentController {
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ChProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ChProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     constructor(name, angularDataService: AngularDataService, chProcessReportTypeDomain: ChProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -62,9 +62,9 @@ export class ChProcessReportTypeCommonController extends BaseComponentController
 
     loadChProcessReportTypeMemoText(memoType, mtsn) {
         let chProcessReportTypeIntroRequestDto = {
-            "moduleType":   "CH",
-            "rStatus":      "A",
-            "mtsn":         mtsn,
+            "moduleType": "CH",
+            "rStatus": "A",
+            "mtsn": mtsn,
             "businessUnit": this.domain.record.businessUnit
         };
         if (chProcessReportTypeIntroRequestDto.mtsn != null && chProcessReportTypeIntroRequestDto.mtsn != 0) {
@@ -84,23 +84,23 @@ export class ChProcessReportTypeCommonController extends BaseComponentController
 
     updateMemo(memoType, memoText) {
         switch (memoType) {
-            case "introductionText":
+            case "introductionText":;
                 this.domain.record.introductionTextUpdated = false;
                 this.domain.record.introductionText = memoText;
                 break;
-            case "headerText":
+            case "headerText":;
                 this.domain.record.pageHeaderTextUpdated = false;
                 this.domain.record.pageHeaderText = memoText;
                 break;
-            case "closingText":
+            case "closingText":;
                 this.domain.record.closingTextUpdated = false;
                 this.domain.record.closingText = memoText;
                 break;
-            case "footerText":
+            case "footerText":;
                 this.domain.record.pageFooterTextUpdated = false;
                 this.domain.record.pageFooterText = memoText;
                 break;
-            default:
+            default:;
                 break;
         }
     }
@@ -112,8 +112,8 @@ export class ChProcessReportTypeCommonController extends BaseComponentController
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.leavingState, transitionInfo.goingToState);
                 if (shouldPreventStateChange) {
@@ -121,8 +121,8 @@ export class ChProcessReportTypeCommonController extends BaseComponentController
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

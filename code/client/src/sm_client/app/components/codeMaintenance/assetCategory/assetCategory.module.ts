@@ -28,7 +28,7 @@ import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/gene
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         AssetCategory
-    ],
+    ]
 })
 class AssetCategoryModule { }
 

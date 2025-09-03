@@ -27,7 +27,7 @@ import { DesignAuthorityFindFormModule } from 'src/sm_client/app/components/comm
         DesignAuthorityFindFormModule,
         TipAttributeDirectivesModule,
         ItemMasterIntegration
-    ],
+    ]
 })
 class ItemMasterIntegrationModule {
 }

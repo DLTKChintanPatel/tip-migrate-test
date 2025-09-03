@@ -26,11 +26,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class FactoryCodeQuery extends FactoryCodeCommonController implements OnInit, OnDestroy {
-    factoryCodeQueryService: FactoryCodeQueryService;
-    angularDataService: AngularDataService;
-    domain: FactoryCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    factoryCodeQueryService: FactoryCodeQueryService,
+    angularDataService: AngularDataService,
+    domain: FactoryCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     constructor(factoryCodeQueryService: FactoryCodeQueryService, angularDataService: AngularDataService, factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
         super('factoryCodeQuery', angularDataService, navigationService, factoryCodeDomain, tipSharedService);
@@ -77,20 +77,19 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params: FactoryCodeListRequestDTO = {
-            factoryCode:  this.domain.userData.factoryCode,
-            factoryDesc:  this.domain.userData.factoryDesc,
-            RStatus:      this.domain.active == true ? "A" : "I",
+            factoryCode: this.domain.userData.factoryCode,
+            factoryDesc: this.domain.userData.factoryDesc,
+            RStatus:      this.domain.active == true ? "A" !: "I";
             businessUnit: this.userData.businessUnit,
-            appliesToAm:  this.convertCheckbox(this.domain.userData.appliesToAm),
-            appliesToIp:  this.convertCheckbox(this.domain.userData.appliesToIp),
-            appliesToRi:  this.convertCheckbox(this.domain.userData.appliesToRi),
-            appliesToNc:  this.convertCheckbox(this.domain.userData.appliesToNc),
-            appliesToCa:  this.convertCheckbox(this.domain.userData.appliesToCa),
-            appliesToDm:  this.convertCheckbox(this.domain.userData.appliesToDm),
-            queryLbu:     this.domain.userData.usingChildren
+            appliesToAm: this.convertCheckbox(this.domain.userData.appliesToAm),
+            appliesToIp: this.convertCheckbox(this.domain.userData.appliesToIp),
+            appliesToRi: this.convertCheckbox(this.domain.userData.appliesToRi),
+            appliesToNc: this.convertCheckbox(this.domain.userData.appliesToNc),
+            appliesToCa: this.convertCheckbox(this.domain.userData.appliesToCa),
+            appliesToDm: this.convertCheckbox(this.domain.userData.appliesToDm),
+            queryLbu: this.domain.userData.usingChildren
         };
-        this.factoryCodeQueryService.listFactoryCodes(params)
-            .subscribe(data => {
+        this.factoryCodeQueryService.listFactoryCodes(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('listFactoryCodes: ', data);
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -100,7 +99,7 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
                     this.domain.currentRecordIndex = -1;
                     this.domain.currentSelectedRecord = {};
                     this.domain.gridSettings = {};
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.factorycode.factorycodelist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.factorycode.factorycodelist')]);
                 }
             });
     }

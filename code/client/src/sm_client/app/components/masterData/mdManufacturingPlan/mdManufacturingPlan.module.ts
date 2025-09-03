@@ -49,7 +49,7 @@ import { MdManufacturingPlanSpecificInstructionsModule } from './mdManufacturing
   }
 ]),
         MdManufacturingPlanComponent
-    ],
+    ]
 })
 
 class MdManufacturingPlanModule { }

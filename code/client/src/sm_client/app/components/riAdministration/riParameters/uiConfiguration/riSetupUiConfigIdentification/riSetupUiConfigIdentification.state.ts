@@ -8,11 +8,11 @@ import { ReceivingInspectionIdentification } from "src/sm_client/app/components/
 
   name: "app.riparameters.uiconfiguration.identification",
   url: "/identification",
-  component: ReceivingInspectionIdentification,
+  component: ReceivingInspectionIdentification
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ReceivingInspectionIdentification } from "src/sm_client/app/components/
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/identification'])
+// this.router.navigate(['/identification']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riSetupUiConfigIdentification')])
+// this.router.navigate([this.navigationService.getRouteForState('riSetupUiConfigIdentification')]);

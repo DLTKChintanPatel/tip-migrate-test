@@ -29,7 +29,7 @@ import {DxCheckBoxModule} from 'devextreme-angular';
         RouterModule,
         DxCheckBoxModule,
         AssetStatusQuery
-    ],
+    ]
 })
 class AssetStatusQueryModule { }
 

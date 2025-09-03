@@ -13,7 +13,7 @@ import { ShopFloorExecutionModuleComponent  } from './shopFloorExecutionModule.c
     ],
     exports: [
         ShopFloorExecutionModuleComponent
-    ],
+    ]
 })
 class ShopFloorExecutionModuleModule { }
 export {ShopFloorExecutionModuleModule }

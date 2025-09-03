@@ -17,14 +17,14 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'nc-task-plan-template-list',
 	templateUrl: './ncTaskPlanTemplateList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
     
   })
 export class NcTaskPlanTemplateList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    ncTaskPlanTemplateListService: NcTaskPlanTemplateListService;
-    domain: NcTaskPlanTemplateDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    ncTaskPlanTemplateListService: NcTaskPlanTemplateListService,
+    domain: NcTaskPlanTemplateDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<NcTaskPlanTemplateUpper> = {};
     messageDialogBoxService: MessageDialogBoxService;
 

@@ -24,8 +24,8 @@ import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 })
 export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy {
     
-    segmentRecord: GApprGroups;
-    currentSelectedRecordBackup: GApprGroups;
+    segmentRecord: GApprGroups,
+    currentSelectedRecordBackup: GApprGroups,
     dataChanged: boolean;
     
     constructor(public approvalGroupFormViewService: ApprovalGroupFormViewService, public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService, private router: Router) {
@@ -165,11 +165,10 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.approvalGroup) {
             let params = {
                 "approvalGroup": this.domain.currentSelectedRecord.approvalGroup,
-                "businessUnit":  this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
 
-            return this.approvalGroupFormViewService.getApprovalGroupSupplierAccessList(params)
-                .subscribe(data => {
+            return this.approvalGroupFormViewService.getApprovalGroupSupplierAccessList(params).subscribe(data => {
                     if (data.message) {
                         let warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -188,8 +187,8 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((!this.domain.saveDataDisable || this.domain.relationDataEdited) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -197,8 +196,8 @@ export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonControlle
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -30,8 +30,8 @@ export class PartGroupFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<PartGroupFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: PartGroupFindFormType;
-    userData: any;
+    findFormData: PartGroupFindFormType,
+    userData: any,
     gridInfo: FindFormGridInfo<GPartGroup> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -43,20 +43,20 @@ export class PartGroupFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = "partGroupListGridContainer";
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(,
                 gridContainer, 
                 this.getPartGroupListGridColumns(), 
                 this.multiSelect, 
-                this.partGroupGridClickOK.bind(this)
+                this.partGroupGridClickOK.bind(this);
                 ),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,17 +65,17 @@ export class PartGroupFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'partGroup',
-                "caption":   this.lang.PART_GROUP,
+                "caption": this.lang.PART_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'partGroupDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -85,13 +85,12 @@ export class PartGroupFindFormComponent implements OnInit {
     findPartGroup() {
         this.gridInfo.gridData = [];
         let params = {
-            "partGroup":    this.findFormData.partGroup,
-            "description":  this.findFormData.description,
+            "partGroup": this.findFormData.partGroup,
+            "description": this.findFormData.description,
             "businessUnit": this.userData.businessUnit
         };
 
-        this.angularDataService.findPartGroupList(params)
-            .subscribe(data =>{
+        this.angularDataService.findPartGroupList(params).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
@@ -103,7 +102,7 @@ export class PartGroupFindFormComponent implements OnInit {
     }
 
     partGroupGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

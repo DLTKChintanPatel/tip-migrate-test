@@ -39,6 +39,6 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
         ApqProcessingComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class ApqProcessingModule {}

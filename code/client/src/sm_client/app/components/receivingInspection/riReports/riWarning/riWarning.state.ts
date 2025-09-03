@@ -9,9 +9,9 @@ import { RiWarning } from "./riWarning.component";
     name: 'app.riwarning',
     url: '/riwarning',
     component: RiWarning,
-    abstract: true,
+    abstract: true
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)

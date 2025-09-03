@@ -21,7 +21,7 @@ import { FmeSaveMemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/
 import { viewMoreViewLessFeature } from 'src/sm_client/app/utils/tipUtils';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class RskTaskPlanService {
     constructor(public angularDataService: AngularDataService) {}
@@ -59,28 +59,28 @@ export class RskTaskPlanService {
             {
                 "alignment": 'center',
                 "dataField": 'risk',
-                "caption":   lang['RISK'],
+                "caption": lang['RISK']
             },
             {
                 "alignment": 'center',
                 "dataField": 'ptAreasOfImp',
-                "caption":   lang['POTENTIAL_AREAS_OF_IMPACT'],
+                "caption": lang['POTENTIAL_AREAS_OF_IMPACT']
             },
             {
                 "alignment": 'center',
                 "dataField": 'severity',
-                "caption":   lang['SEVERITY'],
+                "caption": lang['SEVERITY']
             },
             {
                 "alignment": 'center',
                 "dataField": 'likelihood',
-                "caption":   lang['LIKELIHOOD'],
+                "caption": lang['LIKELIHOOD']
             },
             {
-                "alignment":    'center',
-                "dataField":    'riskImpact',
-                "dataType":     'number',
-                "caption":      lang['RISK_IMPACT'],
+                "alignment": 'center',
+                "dataField": 'riskImpact',
+                "dataType": 'number',
+                "caption": lang['RISK_IMPACT'],
                 "cellTemplate": (container, options) => {
                     if (options.data.riskRatio || options.data.riskRatio == 0) {
                         $(container).css('background-color', self.getRiskRatioColor(options.data.riskRatio));
@@ -108,70 +108,70 @@ export class RskTaskPlanService {
         ];
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'taskSequence',
-                "dataType":     'number',
-                "caption":      lang['LINE_NO'],
+                "alignment": 'center',
+                "dataField": 'taskSequence',
+                "dataType": 'number',
+                "caption": lang['LINE_NO'],
                 "allowEditing": false
             },
             {
-                "alignment":          'center',
-                "dataField":          'risk',
-                "caption":            lang['RISK'],
-                "width":              300,
+                "alignment": 'center',
+                "dataField": 'risk',
+                "caption": lang['RISK'],
+                "width": 300,
                 "headerCellTemplate": (columnHeader, headerInfo) => {
                     $(columnHeader).addClass("red-color");
                     $(columnHeader).append(`${lang['RISK']} *`);
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'ptAreasOfImp',
-                "caption":            lang['POTENTIAL_AREAS_OF_IMPACT'],
-                "width":              300,
+                "alignment": 'center',
+                "dataField": 'ptAreasOfImp',
+                "caption": lang['POTENTIAL_AREAS_OF_IMPACT'],
+                "width": 300,
                 "headerCellTemplate": (columnHeader, headerInfo) => {
                     $(columnHeader).addClass("red-color");
                     $(columnHeader).append(`${lang['POTENTIAL_AREAS_OF_IMPACT']} *`);
                 },
                 "lookup": {
-                    "dataSource":  self.domain.potentialAreasOfImpactList,
-                    "valueExpr":   "potAreaOfImpactName",
+                    "dataSource": self.domain.potentialAreasOfImpactList,
+                    "valueExpr": "potAreaOfImpactName",
                     "displayExpr": "potAreaOfImpactName"
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'severity',
-                "caption":            lang['SEVERITY'],
+                "alignment": 'center',
+                "dataField": 'severity',
+                "caption": lang['SEVERITY'],
                 "headerCellTemplate": (columnHeader, headerInfo) => {
                     $(columnHeader).addClass("red-color");
                     $(columnHeader).append(`${lang['SEVERITY']} *`);
                 },
                 "lookup": {
-                    "dataSource":  severityList,
-                    "valueExpr":   "value",
+                    "dataSource": severityList,
+                    "valueExpr": "value",
                     "displayExpr": "label"
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'likelihood',
-                "caption":            lang['LIKELIHOOD'],
+                "alignment": 'center',
+                "dataField": 'likelihood',
+                "caption": lang['LIKELIHOOD'],
                 "headerCellTemplate": (columnHeader, headerInfo) => {
                     $(columnHeader).addClass("red-color");
                     $(columnHeader).append(`${lang['LIKELIHOOD']} *`);
                 },
                 "lookup": {
-                    "dataSource":  likelihoodList,
-                    "valueExpr":   "value",
+                    "dataSource": likelihoodList,
+                    "valueExpr": "value",
                     "displayExpr": "label"
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'riskImpact',
-                "dataType":     'number',
-                "caption":      lang['RISK_IMPACT'],
+                "alignment": 'center',
+                "dataField": 'riskImpact',
+                "dataType": 'number',
+                "caption": lang['RISK_IMPACT'],
                 "allowEditing": false,
                 "cellTemplate": (container, options) => {
                     if (options.data.riskRatio || options.data.riskRatio == 0) {
@@ -181,10 +181,10 @@ export class RskTaskPlanService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'riskRatio',
-                "dataType":     'number',
-                "caption":      lang['RISK_RATIO'],
+                "alignment": 'center',
+                "dataField": 'riskRatio',
+                "dataType": 'number',
+                "caption": lang['RISK_RATIO'],
                 "allowEditing": false,
                 "cellTemplate": (container, options) => {
                     if (options.data.riskRatio || options.data.riskRatio == 0) {
@@ -194,33 +194,33 @@ export class RskTaskPlanService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'reEvalRequired',
-                "dataType":           'boolean',
-                "caption":            lang['RE_EVALUATION_REQUIRED'],
-                "allowEditing":       false,
+                "alignment": 'center',
+                "dataField": 'reEvalRequired',
+                "dataType": 'boolean',
+                "caption": lang['RE_EVALUATION_REQUIRED'],
+                "allowEditing": false,
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.reEvalRequired == 'T' || data.reEvalRequired == true) ? true : false;
                     return cellvalue;
-                },
-            },
-            {
-                "alignment":        'center',
-                "dataField":        'owner',
-                "caption":          lang['OWNER'],
-                "cellTemplate":     'ownerViewTemplate',
-                "editCellTemplate": 'ownerEditTemplate',
+                }
             },
             {
                 "alignment": 'center',
-                "caption":   lang['RECOMMENDED_ACTION'],
-                "columns":   [
+                "dataField": 'owner',
+                "caption": lang['OWNER'],
+                "cellTemplate": 'ownerViewTemplate',
+                "editCellTemplate": 'ownerEditTemplate'
+            },
+            {
+                "alignment": 'center',
+                "caption": lang['RECOMMENDED_ACTION'],
+                "columns": [,
                     {
-                        "alignment":          'center',
-                        "dataField":          'caRequired',
-                        "dataType":           'boolean',
-                        "caption":            lang['CA_REQUIRED'],
-                        "allowEditing":       self.isEditCaRequiredAllowed(),
+                        "alignment": 'center',
+                        "dataField": 'caRequired',
+                        "dataType": 'boolean',
+                        "caption": lang['CA_REQUIRED'],
+                        "allowEditing": self.isEditCaRequiredAllowed(),
                         "calculateCellValue": (data) => {
                             let cellvalue = (data.caRequired == 'T' || data.caRequired == true) ? true : false;
                             return cellvalue;
@@ -231,52 +231,52 @@ export class RskTaskPlanService {
                         }
                     },
                     {
-                        "alignment":    'center',
-                        "dataField":    'caNumber',
-                        "caption":      lang['CANUMBER'],
+                        "alignment": 'center',
+                        "dataField": 'caNumber',
+                        "caption": lang['CANUMBER'],
                         "allowEditing": false,
-                        "width":        130
+                        "width": 130
                     },
                     {
-                        "alignment":    'center',
-                        "dataField":    'caStatus',
-                        "caption":      lang['CA_STATUS'],
-                        "allowEditing": false,
+                        "alignment": 'center',
+                        "dataField": 'caStatus',
+                        "caption": lang['CA_STATUS'],
+                        "allowEditing": false
                     },
                     {
-                        "alignment":    'center',
-                        "dataField":    'action',
-                        "caption":      lang['ACTION'],
-                        "width":        300,
+                        "alignment": 'center',
+                        "dataField": 'action',
+                        "caption": lang['ACTION'],
+                        "width": 300,
                         "allowEditing": true
                     },
                     {
-                        "alignment":        'center',
-                        "dataField":        'assignTo',
-                        "caption":          lang['ASSIGNED_TO'],
-                        "cellTemplate":     'assignToViewTemplate',
-                        "editCellTemplate": 'assignToEditTemplate',
+                        "alignment": 'center',
+                        "dataField": 'assignTo',
+                        "caption": lang['ASSIGNED_TO'],
+                        "cellTemplate": 'assignToViewTemplate',
+                        "editCellTemplate": 'assignToEditTemplate'
                     },
                     {
                         "alignment": 'center',
                         "dataField": 'dateActionDue',
-                        "caption":   lang['DATE_ACTION_DUE'],
-                        "dataType":  "date"
+                        "caption": lang['DATE_ACTION_DUE'],
+                        "dataType": "date"
                     },
                     {
                         "alignment": 'center',
                         "dataField": 'dateExtended',
-                        "caption":   lang['DATE_EXTENDED'],
-                        "dataType":  "date",
+                        "caption": lang['DATE_EXTENDED'],
+                        "dataType": "date",
                         "setCellValue": function (rowData, value, currentRowData) {
                             rowData.isDateExtendedUpdated = true;
                             this.defaultSetCellValue(rowData, value, currentRowData);
                         }
                     },
                     {
-                        "alignment":    'left',
-                        "dataField":    'reasonDateExtended',
-                        "caption":      lang["REASON_DATE_EXTENDED"],
+                        "alignment": 'left',
+                        "dataField": 'reasonDateExtended',
+                        "caption": lang["REASON_DATE_EXTENDED"],
                         "allowEditing": false,
                         "cellTemplate": function(container, options) {
                             viewMoreViewLessFeature(container, options, "reasonDateExtended", 20);
@@ -286,44 +286,44 @@ export class RskTaskPlanService {
             },
             {
                 "alignment": 'center',
-                "caption":   lang['REEVALUATION'],
-                "columns":   [
+                "caption": lang['REEVALUATION'],
+                "columns": [,
                     {
-                        "alignment":          'center',
-                        "dataField":          'reEvalSeverity',
-                        "dataType":           'number',
-                        "caption":            lang['SEVERITY'],
-                        "allowEditing":       true,
+                        "alignment": 'center',
+                        "dataField": 'reEvalSeverity',
+                        "dataType": 'number',
+                        "caption": lang['SEVERITY'],
+                        "allowEditing": true,
                         "headerCellTemplate": (columnHeader, headerInfo) => {
                             $(columnHeader).addClass("red-color");
                             $(columnHeader).append(`${lang['SEVERITY']} *`);
                         },
                         "lookup": {
-                            "dataSource":  severityList,
-                            "valueExpr":   "value",
+                            "dataSource": severityList,
+                            "valueExpr": "value",
                             "displayExpr": "label"
                         }
                     },
                     {
-                        "alignment":          'center',
-                        "dataField":          'reEvalLikelihood',
-                        "dataType":           'number',
-                        "caption":            lang['LIKELIHOOD'],
-                        "allowEditing":       true,
+                        "alignment": 'center',
+                        "dataField": 'reEvalLikelihood',
+                        "dataType": 'number',
+                        "caption": lang['LIKELIHOOD'],
+                        "allowEditing": true,
                         "headerCellTemplate": (columnHeader, headerInfo) => {
                             $(columnHeader).addClass("red-color");
                             $(columnHeader).append(`${lang['LIKELIHOOD']} *`);
                         },
                         "lookup": {
-                            "dataSource":  likelihoodList,
-                            "valueExpr":   "value",
+                            "dataSource": likelihoodList,
+                            "valueExpr": "value",
                             "displayExpr": "label"
                         }
                     },
                     {
-                        "alignment":    'center',
-                        "dataField":    'reEvalRiskImpact',
-                        "caption":      lang['RISK_IMPACT'],
+                        "alignment": 'center',
+                        "dataField": 'reEvalRiskImpact',
+                        "caption": lang['RISK_IMPACT'],
                         "allowEditing": true,
                         "cellTemplate": (container, options) => {
                             if (options.data.reEvalRiskRatio || options.data.reEvalRiskRatio == 0) {
@@ -333,47 +333,47 @@ export class RskTaskPlanService {
                         }
                     },
                     {
-                        "alignment":    'center',
-                        "dataField":    'reEvalRiskRatio',
-                        "dataType":     'number',
-                        "caption":      lang['RISK_RATIO'],
+                        "alignment": 'center',
+                        "dataField": 'reEvalRiskRatio',
+                        "dataType": 'number',
+                        "caption": lang['RISK_RATIO'],
                         "allowEditing": false,
                         "cellTemplate": (container, options) => {
                             if (options.data.reEvalRiskRatio || options.data.reEvalRiskRatio == 0) {
                                 $(container).css('background-color', self.getRiskRatioColor(options.data.reEvalRiskRatio));
                                 $(container).append(options.data.reEvalRiskRatio || options.data.reEvalRiskRatio == 0 ? options.data.reEvalRiskRatio : '');
                             }
-                        },
+                        }
                     }]
             },
             {
-                "alignment":    'center',
-                "dataField":    'nextEscDate',
-                "caption":      lang['DATE_NEXT_ESCALATION_DUE'],
+                "alignment": 'center',
+                "dataField": 'nextEscDate',
+                "caption": lang['DATE_NEXT_ESCALATION_DUE'],
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "dataType":     'date'
+                "cssClass": 'readonly',
+                "dataType": 'date'
             },
             {
-                "alignment":    'center',
-                "dataField":    'lastEscLoginid',
-                "caption":      lang['LAST_ESC_LOGINID'],
+                "alignment": 'center',
+                "dataField": 'lastEscLoginid',
+                "caption": lang['LAST_ESC_LOGINID'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateCompleted',
-                "caption":      lang['DATE_COMPLETED'],
+                "alignment": 'center',
+                "dataField": 'dateCompleted',
+                "caption": lang['DATE_COMPLETED'],
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "dataType":     "date"
+                "cssClass": 'readonly',
+                "dataType": "date"
             },
             {
-                "alignment":    'center',
-                "dataField":    'completedBy',
-                "caption":      lang['COMPLETED_BY'],
-                "cssClass":     'readonly',
+                "alignment": 'center',
+                "dataField": 'completedBy',
+                "caption": lang['COMPLETED_BY'],
+                "cssClass": 'readonly',
                 "allowEditing": false
             }];
         return columns;

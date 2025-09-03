@@ -8,7 +8,7 @@ import { GtInventoryListRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { ValidatePasswordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/validatePasswordRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ConsumableTransactionService {

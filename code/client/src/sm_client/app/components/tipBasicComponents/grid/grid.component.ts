@@ -117,7 +117,7 @@ export class GridComponent implements OnInit, OnChanges {
 			},
 			"rowAlternationEnabled": true,
 			"selection": {
-				"mode": 'single',
+				"mode": 'single'
 			},
 			"paging": {
 				"enabled": false
@@ -216,7 +216,7 @@ export class GridComponent implements OnInit, OnChanges {
 				exportDataGrid({
 					component: e.component,
 					worksheet,
-					autoFilterEnabled: true,
+					autoFilterEnabled: true
 				}).then(() => {
 					workbook.xlsx.writeBuffer().then((buffer) => {
 						saveAs(new Blob([buffer], { type: 'application/octet-stream' }), fileName + '.xlsx');
@@ -249,7 +249,7 @@ export class GridComponent implements OnInit, OnChanges {
 									if (!groupItem) {
 										groupItem = {
 											"column": e.column.dataField,
-											"alignByColumn": true,
+											"alignByColumn": true
 										};
 										groupItems.push(groupItem);
 									}
@@ -265,7 +265,7 @@ export class GridComponent implements OnInit, OnChanges {
 		dxDateBox.defaultOptions({
 			"options": {
 				"useMaskBehavior": true,
-				"showClearButton": true,
+				"showClearButton": true
 			}
 		});
 		return config;
@@ -295,16 +295,16 @@ export class GridComponent implements OnInit, OnChanges {
 				"sorting": true
 			},
 			"paging": {
-				"enabled" : true,
+				"enabled" !: true;
 				"pageSize": 20
 			},
 			"pager": {
 				"visible": true,
 				"showInfo": true,
 				"showNavigationButtons": true,
-				"allowedPageSizes": [20, 50, 100],
+				"allowedPageSizes": [20, 50, 100];
 				"displayMode": 'compact',
-				"infoText": this.getGridFooterInfoText(0),
+				"infoText": this.getGridFooterInfoText(0)
 			},
 			"scrolling": {
 				"mode": 'standard',
@@ -326,7 +326,7 @@ export class GridComponent implements OnInit, OnChanges {
 				if (!state.pageSize) {
 					e.component?.pageSize(20); 
 				}
-			},
+			}
 		}
 
 		config.onExporting = (e) => {
@@ -368,7 +368,7 @@ export class GridComponent implements OnInit, OnChanges {
 		const gridConfig: TipGridConfig<T> = {
 			"onRowClick": (e) => this.paginatedListGridRowClickHandler(e),
 			"onSelectionChanged": (e) => this.paginatedListGridSelectionChangeHandler(e),
-			"onContentReady": (e) => this.paginatedListGridContentReadyHandler(e, superOnContentReady),
+			"onContentReady": (e) => this.paginatedListGridContentReadyHandler(e, superOnContentReady)
 		}
 
 		return gridConfig;
@@ -552,8 +552,8 @@ export class GridComponent implements OnInit, OnChanges {
 				    shouldUpdateHeader = true;
 					const rowIndex = this.getCurrentPageRowIndexesByRowKeys([key])[0];
 					allSelectedRows.push({ 
-					rowKey: key, 
-					pageIndex: currentPageIndex, 
+					rowKey: key,
+					pageIndex: currentPageIndex,
 					rowIndex: rowIndex,
 					rowData: this.currentGridState.pageData.get(currentPageIndex)[rowIndex]
             	});
@@ -635,8 +635,8 @@ export class GridComponent implements OnInit, OnChanges {
 			if (!exists) {
 				const rowIndex = this.currentGridState.pageData.get(newSelectedRow.pageIndex).findIndex(row => row[this.currentGridState.rowKeyProperty] === newSelectedRow.rowKey);
 				allSelectedRows.push({ 
-					rowKey: newSelectedRow.rowKey, 
-					pageIndex: newSelectedRow.pageIndex, 
+					rowKey: newSelectedRow.rowKey,
+					pageIndex: newSelectedRow.pageIndex,
 					rowIndex: rowIndex,
 					rowData: this.currentGridState.pageData.get(newSelectedRow.pageIndex)[rowIndex]
             	});
@@ -663,8 +663,8 @@ export class GridComponent implements OnInit, OnChanges {
 		this.currentGridState.selectedHeaderRowIndex = selectedRow.rowIndex; 
 		this.currentGridState.selectedHeaderRowPageIndex = selectedRow.pageIndex;
 		this.currentGridState.selectedHeaderRow = { 
-			rowKey: selectedRow.rowKey, 
-			pageIndex: selectedRow.pageIndex, 
+			rowKey: selectedRow.rowKey,
+			pageIndex: selectedRow.pageIndex,
 			rowIndex: selectedRow.rowIndex,
 			rowData: selectedRow.rowData 
 		};
@@ -1041,7 +1041,7 @@ function dragHandler(e) {
 	)[0];
 
 	let headerContentWidth = parseFloat(
-		getComputedStyle(headerContent, null).width.replace("px", "")
+		getComputedStyle(headerContent, null).width.replace("px", "");
 	);
 
 	let boundingClientRect = getBoundingRect(headerContent);
@@ -1063,11 +1063,11 @@ function getBoundingRect(headerContent) {
 }
 
 function scrollTo(component, diff) {
-	let scrollable = component.getScrollable(),
+	let scrollable = component.getScrollable();
 		scrollLeft = scrollable.scrollLeft(),
 		scrollWidth = scrollable.scrollWidth(),
 		separator = component
-			.element()
+			.element();
 			.querySelectorAll(".dx-datagrid-columns-separator")[0],
 		step = diff === 0 ? -10 : 10;
 	if (separator !== undefined)

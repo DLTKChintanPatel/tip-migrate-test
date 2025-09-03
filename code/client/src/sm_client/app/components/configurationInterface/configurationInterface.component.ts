@@ -46,15 +46,15 @@ export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommo
 
     filterOriginalGridData(interfaceType: string) {
         return this.domain.originalGridData.filter(item => {
-            return item.interfaceType.includes(interfaceType)
+            return item.interfaceType.includes(interfaceType);
         });
     }
 
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -62,8 +62,8 @@ export class ConfigurationInterfaceComponent extends ConfigurationInterfaceCommo
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

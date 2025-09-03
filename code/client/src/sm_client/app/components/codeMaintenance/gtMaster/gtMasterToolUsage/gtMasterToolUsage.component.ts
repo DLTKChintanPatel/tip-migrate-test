@@ -26,10 +26,10 @@ import { GtMasterUsageRequestDTO } from 'src/sm_client/app/common/dataservice/dt
     ]
 })
 export class GtMasterToolUsageComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridToolUsageListContainer: string;
-    gridToolUsageListGenericName: string;
-    routingListGridData: GtMasterUsageResponseDTO[];
-    gridToolUsageListConfig: TipGridConfig<GtMasterUsageResponseDTO>;
+    gridToolUsageListContainer: string,
+    gridToolUsageListGenericName: string,
+    routingListGridData: GtMasterUsageResponseDTO[],
+    gridToolUsageListConfig: TipGridConfig<GtMasterUsageResponseDTO>,
     toolUsageListGridHelper: GridHelper;
 
     @ViewChild(GridComponent) toolUsageListGridComponent: GridComponent;
@@ -74,11 +74,10 @@ export class GtMasterToolUsageComponent extends GtMasterCommonController impleme
 
     getMasterToolUsageData() {
         let params: GtMasterUsageRequestDTO = {
-            "toolNum":      this.domain.currentSelectedRecord.toolNum,
+            "toolNum": this.domain.currentSelectedRecord.toolNum,
             "businessUnit": this.userData.businessUnit
         };
-        this.gtMasterToolUsageService.getGtMasterToolUsage(params)
-            .subscribe(data=>{
+        this.gtMasterToolUsageService.getGtMasterToolUsage(params).subscribe(data=>{
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

@@ -23,11 +23,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class FracasQuery extends FracasCommonController implements OnInit, OnDestroy {
-    fracasQueryService: FracasQueryService;
-    angularDataService: AngularDataService;
-    domain: FracasDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    fracasQueryService: FracasQueryService,
+    angularDataService: AngularDataService,
+    domain: FracasDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     constructor(fracasQueryService: FracasQueryService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
@@ -62,10 +62,10 @@ export class FracasQuery extends FracasCommonController implements OnInit, OnDes
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : FracasIdentifierListRequestDTO= {
             "fracasIdentifier": this.domain.userData.fracasIdentifier,
-            "description":      this.domain.userData.description,
-            "rStatus":          this.domain.active == true ? "A" : "I",
-            "businessUnit":     this.userData.businessUnit,
-            "queryLbu":         this.domain.userData.usingChildren
+            "description": this.domain.userData.description,
+            "rStatus":          this.domain.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.fracasQueryService.getFracasIdentifierList( params )
             .subscribe( data => {

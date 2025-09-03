@@ -18,7 +18,7 @@ import { CmTypeCommentsComponent } from "./cmTypeComments.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         CmTypeCommentsComponent
-    ],
+    ]
 })
 class CmTypeCommentsModule { }
 

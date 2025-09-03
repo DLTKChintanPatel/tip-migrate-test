@@ -12,7 +12,7 @@ import { OutToTransferComponent } from "./outToTransfer.component";
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { OutToTransferComponent } from "./outToTransfer.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/outtotransfer'])
+// this.router.navigate(['/outtotransfer']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('outToTransfer')])
+// this.router.navigate([this.navigationService.getRouteForState('outToTransfer')]);

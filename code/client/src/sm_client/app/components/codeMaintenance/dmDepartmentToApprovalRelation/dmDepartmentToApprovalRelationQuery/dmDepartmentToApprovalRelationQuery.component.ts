@@ -22,11 +22,11 @@ import { CommonModule } from '@angular/common';
     imports: [CommonModule, GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent, TipInfoDrilldownComponent]
 })
 export class DmDepartmentToApprovalRelationQuery extends BaseComponentController {
-    dmDepartmentToApprovalRelationQueryService: DmDepartmentToApprovalRelationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: DmDepartmentToApprovalRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    dmDepartmentToApprovalRelationQueryService: DmDepartmentToApprovalRelationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: DmDepartmentToApprovalRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(dmDepartmentToApprovalRelationQueryService: DmDepartmentToApprovalRelationQueryService, 
@@ -45,8 +45,7 @@ export class DmDepartmentToApprovalRelationQuery extends BaseComponentController
             businessUnit: this.userData.businessUnit
         };
 
-        this.dmDepartmentToApprovalRelationQueryService.getGDepartmentsQueryList(params)
-            .subscribe(data => {
+        this.dmDepartmentToApprovalRelationQueryService.getGDepartmentsQueryList(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

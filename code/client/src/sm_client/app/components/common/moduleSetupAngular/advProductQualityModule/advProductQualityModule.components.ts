@@ -47,14 +47,14 @@ export interface apqPwadminExtended extends Omit<ApqPwadmin, apqPwadminBooleanKe
 })
 export class AdvProductQualityModuleComponent {
     @Input() lang: any;
-    userData: any;
-    vari: any;
-    viewOnlyUser: boolean;
-    name: string;
-    parentScope: any;
-    angularDataService: AngularDataService;
-    advProductQualityModuleService: AdvProductQualityModuleService;
-    dataToConvert: string[];
+    userData: any,
+    vari: any,
+    viewOnlyUser: boolean,
+    name: string,
+    parentScope: any,
+    angularDataService: AngularDataService,
+    advProductQualityModuleService: AdvProductQualityModuleService,
+    dataToConvert: string[],
     advProductQuality: apqPwadminExtended;
 
     constructor(advProductQualityModuleService: AdvProductQualityModuleService,
@@ -121,10 +121,9 @@ export class AdvProductQualityModuleComponent {
 
     performUpdate(): void {
         let params = {
-            "apqPwadmin": this.processRequestForSave(lodash.cloneDeep(this.advProductQuality))
+            "apqPwadmin": this.processRequestForSave(lodash.cloneDeep(this.advProductQuality));
         };
-        this.advProductQualityModuleService.saveOrUpdateAdvProductQualityModule(params)
-            .subscribe(data => {
+        this.advProductQualityModuleService.saveOrUpdateAdvProductQualityModule(params).subscribe(data => {
                 if (data) {
                     hideModal("#advProductQualityModule");
                 }

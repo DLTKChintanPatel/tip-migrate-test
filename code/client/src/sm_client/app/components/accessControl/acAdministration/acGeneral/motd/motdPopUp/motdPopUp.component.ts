@@ -20,17 +20,17 @@ import { map } from 'rxjs/operators';
         CommonModule,
         TipAttachmentBarComponent,        FormsModule,
         DxHtmlEditorModule
-    ],    
+    ]    
 })
 export class MotdPopUp implements OnInit, AfterViewInit {
-    motdList: ExtendedGMotd[];
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    userData: any;
-    vari: any[];
-    currMotd: ExtendedGMotd;
-    currentRecordIndex: number;
-    currMotdText: string;
+    motdList: ExtendedGMotd[],
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    userData: any,
+    vari: any[],
+    currMotd: ExtendedGMotd,
+    currentRecordIndex: number,
+    currMotdText: string,
     motdAttachmentSettings: TipAttachmentSettings;
     @ViewChild("popMotdMemoContainer") popMotdHtmlEditorComponent: DxHtmlEditorComponent;
     tipSharedService: TipSharedService;
@@ -74,13 +74,13 @@ export class MotdPopUp implements OnInit, AfterViewInit {
         if (motdData) {
             this.userData = this.angularDataService.getUser().getUserData();
             let motdTextParams = {
-                "moduleType":   "G",
-                "rStatus":      "A",
-                "mtsn":         motdData.motdMtsn,
+                "moduleType": "G",
+                "rStatus": "A",
+                "mtsn": motdData.motdMtsn,
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.tipSharedService.angularDataService.getMemoText( motdTextParams )
+            this.tipSharedService.angularDataService.getMemoText( motdTextParams );
                 .pipe(map(response => (response as any).body)).subscribe( (data: any) => {
                     this.currMotdText = data.text;
                 } );
@@ -89,15 +89,15 @@ export class MotdPopUp implements OnInit, AfterViewInit {
 
     initializeAttachmentBar() {
         this.motdAttachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "G",
+            "isViewOnly": true,
+            "moduleType": "G",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       this.currMotd.attachmentGrp,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": this.currMotd.attachmentGrp,
+            "viewingDoc": false
         };
 
         let userData = this.userData;

@@ -48,12 +48,11 @@ export class TipTreeListComponent implements OnInit {
 
     exportTreeList({
       component: this.treeListComponent.instance,
-      worksheet,
+      worksheet
     })
       .then(() => {
         workbook.xlsx
-          .writeBuffer()
-          .then((buffer) => {
+          .writeBuffer().then((buffer) => {
             saveAs(new Blob([buffer], { type: 'application/octet-stream' }), filename + '.xlsx');
           })
           .catch(() => {});
@@ -99,10 +98,10 @@ export class TipTreeListComponent implements OnInit {
       },
       "scrolling": {
         "mode": "virtual",
-        "showScrollbar":   "always",
-        "useNative":       false,
+        "showScrollbar": "always",
+        "useNative": false,
         "scrollByContent": true,
-        "scrollByThumb":   true
+        "scrollByThumb": true
       },
       "height": 500,
       "wordWrapEnabled": true,
@@ -123,7 +122,7 @@ export class TipTreeListComponent implements OnInit {
         for (let i = 0; i < columns.length; i++) {
           (columns[i] as any).index = columns[i].visibleIndex;
         }
-      },
+      }
     };
     return gridDefaultConfig;
   }
@@ -179,7 +178,7 @@ function dragHandler(e) {
     )[0];
 
     let headerContentWidth = parseFloat(
-      getComputedStyle(headerContent, null).width.replace("px", "")
+      getComputedStyle(headerContent, null).width.replace("px", "");
     );
 
     let boundingClientRect = getBoundingRect(headerContent);
@@ -201,11 +200,11 @@ function getBoundingRect(headerContent) {
   }
 
 function scrollTo(component, diff) {
-      let scrollable = component.getScrollable(),
+      let scrollable = component.getScrollable();
       scrollLeft = scrollable.scrollLeft(),
       scrollWidth = scrollable.scrollWidth(),
       separator = component
-        .element()
+        .element();
         .querySelectorAll(".dx-treelist-columns-separator")[0],
       step = diff === 0 ? -10 : 10;
     if (separator !== undefined)

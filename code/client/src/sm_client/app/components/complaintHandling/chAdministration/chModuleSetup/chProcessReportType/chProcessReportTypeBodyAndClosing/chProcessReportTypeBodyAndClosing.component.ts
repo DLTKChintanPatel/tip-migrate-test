@@ -26,14 +26,14 @@ import {
         DxHtmlEditorModule,
         FormsModule,
         TipZoomMemoFormComponent
-    ],    
+    ]    
 })
 export class ChProcessReportTypeBodyAndClosing extends ChProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    chProcessReportTypeBodyAndClosingService: ChProcessReportTypeBodyAndClosingService;
-    angularDataService: AngularDataService;
-    domain: ChProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    chProcessReportTypeBodyAndClosingService: ChProcessReportTypeBodyAndClosingService,
+    angularDataService: AngularDataService,
+    domain: ChProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
     @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;
@@ -64,8 +64,8 @@ export class ChProcessReportTypeBodyAndClosing extends ChProcessReportTypeCommon
     }
 
     ngAfterViewInit(): void {
-        this.setEditorConfigForClose()
-        this.getEditorConfigForFooter()
+        this.setEditorConfigForClose();
+        this.getEditorConfigForFooter();
     }
 
     ngOnDestroy(): void {
@@ -115,11 +115,11 @@ export class ChProcessReportTypeBodyAndClosing extends ChProcessReportTypeCommon
 
     openZoomMemoClosing( ) {
         let closingTextElement : ZoomElementDataType = {
-            "id":            "pageHeader",
-            "isReadOnly":    this.isFieldReadOnly(),
-            "dataSource":    this.domain.record,
-            "bindValue":     'closingText',
-            "ngChangeEvent": this.closingTextEdit.bind(this),
+            "id": "pageHeader",
+            "isReadOnly": this.isFieldReadOnly(),
+            "dataSource": this.domain.record,
+            "bindValue": 'closingText',
+            "ngChangeEvent": this.closingTextEdit.bind(this)
         };
 
         this.closeZoomMemoFormComponent.openZoomMemoForm( closingTextElement );
@@ -127,11 +127,11 @@ export class ChProcessReportTypeBodyAndClosing extends ChProcessReportTypeCommon
 
     openZoomMemoFooter( ) {
         let pageFooterElement : ZoomElementDataType= {
-            "id":            "pageIntro",
-            "isReadOnly":    this.isFieldReadOnly(),
-            "dataSource":    this.domain.record,
-            "bindValue":     'pageFooterText',
-            "ngChangeEvent": this.pageFooterTextEdit.bind(this),
+            "id": "pageIntro",
+            "isReadOnly": this.isFieldReadOnly(),
+            "dataSource": this.domain.record,
+            "bindValue": 'pageFooterText',
+            "ngChangeEvent": this.pageFooterTextEdit.bind(this)
         };
 
         this.footerZoomMemoFormComponent.openZoomMemoForm( pageFooterElement );

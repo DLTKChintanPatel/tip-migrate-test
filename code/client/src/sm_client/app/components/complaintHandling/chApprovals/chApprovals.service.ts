@@ -22,7 +22,7 @@ import { ValidateApprovedGrpResponseDTO } from 'src/sm_client/app/common/dataser
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ChApprovalsService {
     constructor(private angularDataService: AngularDataService) {
@@ -30,101 +30,101 @@ export class ChApprovalsService {
     }
 
     getCHApprovalsData(param: ChApprovalsListRequestDTO): Observable<ChApprovalsListResponseDTO> {
-        return this.angularDataService.getCHApprovals(param)
+        return this.angularDataService.getCHApprovals(param);
             .pipe(map(response => response.body));
     }
 
     getMemoText(request: MemoRequestDTO): Observable<MemoResponseDTO> {
-        return this.angularDataService.getMemo(request)
+        return this.angularDataService.getMemo(request);
             .pipe(map(response => response.body));
     }
 
     updateApprovalComment(request: CHApprovalCommentsRequestDTO): Observable<CHApprovalCommentsResponseDTO> {
-        return this.angularDataService.updateCHApprovalComment(request)
+        return this.angularDataService.updateCHApprovalComment(request);
             .pipe(map(response => response.body));
     }
 
     sortApprovals(request: ChSortApprovalRequestDTO): Observable<BaseDTO> {
-        return this.angularDataService.sortChApprovals(request)
+        return this.angularDataService.sortChApprovals(request);
             .pipe(map(response => response.body));
     }
 
     createOrUpdateChApproval(param: ChProcessToNextStatusRequestDTO): Observable<ChProcessToNextStatusResponseDTO> {
-        return this.angularDataService.createOrUpdateChApproval(param)
+        return this.angularDataService.createOrUpdateChApproval(param);
             .pipe(map(response => response.body));
     }
 
     validateApprovedGrp(param: ValidateApprovedGrpRequestDTO): Observable<ValidateApprovedGrpResponseDTO> {
-        return this.angularDataService.validateApprovedGrp(param)
+        return this.angularDataService.validateApprovedGrp(param);
             .pipe(map(response => response.body));
     }
 
     processToNextChStatus(request: ChProcessToNextStatusRequestDTO): Observable<ChProcessToNextStatusResponseDTO> {
-        return this.angularDataService.processToNextChStatus(request)
+        return this.angularDataService.processToNextChStatus(request);
             .pipe(map(response => response.body));
     }
 
     getChRecord(request: ChRecordGetRequestDTO): Observable<ComplaintHandlingDTO> {
-        return this.angularDataService.getChRecord(request)
+        return this.angularDataService.getChRecord(request);
             .pipe(map(response => response.body));
     }
 
     getApprovalData(request: ApprovalGroupRequestDTO): Observable<ApprovalGroupResponseDTO> {
-        return this.angularDataService.getApprovalData(request)
+        return this.angularDataService.getApprovalData(request);
             .pipe(map(response => response.body));
     }
 
     getNextStatusAssignTo(request: ChProcessToNextStatusRequestDTO): Observable<ApprovalGroupResponseDTO> {
-        return this.angularDataService.getNextStatusAssignToCh(request)
+        return this.angularDataService.getNextStatusAssignToCh(request);
             .pipe(map(response => response.body));
     }
 
     getApprovalsGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'chApprovalsGrid1',
+				"id": 'chApprovalsGrid1',
                 "alignment": 'center',
                 "dataField": 'revision',
-                "dataType":  'number',
-                "caption":   lang['REVISION']
+                "dataType": 'number',
+                "caption": lang['REVISION']
             },
             {
-				"id":	'chApprovalsGrid2',
+				"id": 'chApprovalsGrid2',
                 "alignment": 'center',
                 "dataField": 'presp',
-                "dataType":  'string',
-                "caption":   lang['RESPONSIBLE_APPRO']
+                "dataType": 'string',
+                "caption": lang['RESPONSIBLE_APPRO']
             },
             {
-				"id":	'chApprovalsGrid3',
+				"id": 'chApprovalsGrid3',
                 "alignment": 'center',
                 "dataField": 'datetimeAppr',
-                "dataType":  'string',
-                "caption":   lang['TRANSACTION_COMPLETED']
+                "dataType": 'string',
+                "caption": lang['TRANSACTION_COMPLETED']
             },
             {
-				"id":	'chApprovalsGrid4',
-                "alignment":    'center',
-                "dataField":    'approvedby',
-                "dataType":     'string',
-                "caption":      lang['TRANSACTED_BY'],
-                "cellTemplate": "approvedbyDrillDown",
+				"id": 'chApprovalsGrid4',
+                "alignment": 'center',
+                "dataField": 'approvedby',
+                "dataType": 'string',
+                "caption": lang['TRANSACTED_BY'],
+                "cellTemplate": "approvedbyDrillDown"
             },
             {
-				"id":	'chApprovalsGrid5',
+				"id": 'chApprovalsGrid5',
                 "alignment": 'center',
                 "dataField": 'approvalStatus',
-                "dataType":  'string',
-                "caption":   lang['APPROVAL_STATUS'],
+                "dataType": 'string',
+                "caption": lang['APPROVAL_STATUS']
             },
             {
-				"id":	'chApprovalsGrid6',
+				"id": 'chApprovalsGrid6',
                 "alignment": 'center',
                 "dataField": 'asmntOrder',
-                "dataType":  'number',
-                "caption":   lang['TASK_SEQUENCE'],
+                "dataType": 'number',
+                "caption": lang['TASK_SEQUENCE'],
                 "sortOrder": 'asc',
-                "visible":   false
+                "visible": false
             }
         ];
         return columns;
@@ -133,47 +133,47 @@ export class ChApprovalsService {
     getLoginIdGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'chApprovalsGrid7',
+				"id": 'chApprovalsGrid7',
                 "alignment": 'center',
                 "dataField": 'approvalGroup',
-                "caption":   lang['APPROVAL_GROUP']
+                "caption": lang['APPROVAL_GROUP']
             },
             {
-				"id":	'chApprovalsGrid8',
+				"id": 'chApprovalsGrid8',
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   lang['LOGIN_ID']
+                "caption": lang['LOGIN_ID']
             },
             {
-				"id":	'chApprovalsGrid9',
+				"id": 'chApprovalsGrid9',
                 "alignment": 'center',
                 "dataField": 'firstName',
-                "caption":   lang['FIRST_NAME']
+                "caption": lang['FIRST_NAME']
             },
             {
-				"id":	'chApprovalsGrid10',
+				"id": 'chApprovalsGrid10',
                 "alignment": 'center',
                 "dataField": 'lastName',
-                "caption":   lang['LAST_NAME']
+                "caption": lang['LAST_NAME']
             },
             {
-				"id":	'chApprovalsGrid11',
+				"id": 'chApprovalsGrid11',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             },
             {
-				"id":	'chApprovalsGrid12',
+				"id": 'chApprovalsGrid12',
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
-                "caption":   lang['DATE_MODIFIED']
+                "dataType": 'date',
+                "caption": lang['DATE_MODIFIED']
             },
             {
-				"id":	'chApprovalsGrid13',
+				"id": 'chApprovalsGrid13',
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang['WHO_MODIFIED']
+                "caption": lang['WHO_MODIFIED']
             }
 
         ];

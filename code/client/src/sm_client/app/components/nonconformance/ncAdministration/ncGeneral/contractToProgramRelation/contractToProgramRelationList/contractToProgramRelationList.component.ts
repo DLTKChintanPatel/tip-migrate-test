@@ -21,14 +21,14 @@ import { ContractToProgramRelationService } from '../contractToProgramRelation.s
 	selector: 'contract-to-program-relation-list',
 	templateUrl: './contractToProgramRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceListComponent]
     
   })
 export class ContractToProgramRelationList extends ContractToProgramRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    contractToProgramRelationListService: ContractToProgramRelationListService;
-    domain: ContractToProgramRelationDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    contractToProgramRelationListService: ContractToProgramRelationListService,
+    domain: ContractToProgramRelationDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<NcGeneralContractDataDTO> = {};
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;

@@ -28,17 +28,17 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
         GridComponent,        FormsModule
     ],  })
 export class CriteriaStatusList extends CriteriaStatusCommonController implements OnInit, OnDestroy, AfterViewInit {
-    criteriaStatusListService: CriteriaStatusListService;
-    criteriaStatusService: CriteriaStatusService;
-    criteriaStatusGridContainer: string;
-    criteriaStatusGridGenericName: string;
-    criteriaStatusGridData: any[];
-    criteriaStatusGridDataSource: TipGridDataSource<any>;
-    domain: CriteriaStatusDomain;
-    criteriaStatusGridConfig: TipGridConfig<any>;
-    criteriaStatusGridHelper: GridHelper;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
+    criteriaStatusListService: CriteriaStatusListService,
+    criteriaStatusService: CriteriaStatusService,
+    criteriaStatusGridContainer: string,
+    criteriaStatusGridGenericName: string,
+    criteriaStatusGridData: any[],
+    criteriaStatusGridDataSource: TipGridDataSource<any>,
+    domain: CriteriaStatusDomain,
+    criteriaStatusGridConfig: TipGridConfig<any>,
+    criteriaStatusGridHelper: GridHelper,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -78,7 +78,7 @@ export class CriteriaStatusList extends CriteriaStatusCommonController implement
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentCriteriaStatusGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
         this.loadData();
     }
@@ -116,10 +116,10 @@ export class CriteriaStatusList extends CriteriaStatusCommonController implement
         };
         gridConfig.scrolling = {
             "mode": 'virtual',
-            "showScrollbar":   "always",
-            "useNative":       false,
+            "showScrollbar": "always",
+            "useNative": false,
             "scrollByContent": true,
-            "scrollByThumb":   true
+            "scrollByThumb": true
         };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
@@ -129,13 +129,13 @@ export class CriteriaStatusList extends CriteriaStatusCommonController implement
             superOnContentReady(e);
             this.criteriaStatusGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.criteriaStatusGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.criteriaStatusGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
+            this.criteriaStatusGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
         gridConfig.stateStoring = this.criteriaStatusGridHelper.initGridStateStoring(this.domain.getGridSetting());

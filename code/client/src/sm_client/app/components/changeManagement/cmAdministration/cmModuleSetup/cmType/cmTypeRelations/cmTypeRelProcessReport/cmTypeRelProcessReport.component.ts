@@ -28,23 +28,23 @@ import { CmProcessReportListResponseDTO } from 'src/sm_client/app/common/dataser
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class CmTypeRelProcessReportComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CmTypeRptTypeRel, CmTypeDomain, CmTypeRelProcessReportService> {
 
-    selectedRelationIndex: number;
-    selectedRelation: CmTypeRptTypeRel;
-    selectedRelationOriginalData: CmTypeRptTypeRel;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: CmTypeRptTypeRel[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<CmTypeRptTypeRel>;
-    gridContainer: string;
-    gridContainerGenericName: string;
+    selectedRelationIndex: number,
+    selectedRelation: CmTypeRptTypeRel,
+    selectedRelationOriginalData: CmTypeRptTypeRel,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: CmTypeRptTypeRel[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<CmTypeRptTypeRel>,
+    gridContainer: string,
+    gridContainerGenericName: string,
     processReportList: string[];
     @ViewChild("cmTypeRelProcessReportGrid") dataGrid: GridComponent;
 
@@ -142,7 +142,7 @@ export class CmTypeRelProcessReportComponent extends CmTypeCommonController impl
 
     getGridConfig(): TipGridConfig<CmTypeRptTypeRel> {
         let gridColumns = this.relationService.getGridColumns(this.vari[0], this.processReportList);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CmTypeRptTypeRel,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CmTypeRptTypeRel;
             CmTypeDomain, CmTypeRelProcessReportService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {

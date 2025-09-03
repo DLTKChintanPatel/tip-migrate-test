@@ -33,9 +33,9 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 export class RiCommonCriteriaQuery extends RiCommonCriteriaCommonController implements OnInit, OnDestroy {
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any;
-	accountabilityArray: string[];
-	activeDeactive: boolean;
+	stateParams: any,
+	accountabilityArray: string[],
+	activeDeactive: boolean,
 	commonCriteriaFindFormComponent:  LazyLoadedChildHelper<CommonCriteriaFindFormComponent> = new LazyLoadedChildHelper();
 	@ViewChild(CommonCriteriaFindFormComponent) set commonCriteriaFindFormComponentInit(element : CommonCriteriaFindFormComponent) {
         this.commonCriteriaFindFormComponent.componentSetter(element);

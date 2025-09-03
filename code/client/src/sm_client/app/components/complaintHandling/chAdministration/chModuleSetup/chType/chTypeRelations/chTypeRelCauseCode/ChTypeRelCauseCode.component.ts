@@ -35,23 +35,23 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
         CommonModule,
         GridComponent,        FormsModule,
         CauseCodeFindFormComponent
-    ],    
+    ]    
 })
 export class ChTypeRelCauseCodeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToCauseDTO, ChTypeDomain, ChTypeRelCauseCodeService> {
 
-    messageDialogBoxService: MessageDialogBoxService;
-    selectedRelationIndex: number;
-    selectedRelation: ChTypeToCauseDTO;
-    selectedRelationOriginalData: ChTypeToCauseDTO;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: ChTypeToCauseDTO[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<ChTypeToCauseDTO>;
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    messageDialogBoxService: MessageDialogBoxService,
+    selectedRelationIndex: number,
+    selectedRelation: ChTypeToCauseDTO,
+    selectedRelationOriginalData: ChTypeToCauseDTO,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: ChTypeToCauseDTO[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<ChTypeToCauseDTO>,
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES,
     gridContainerGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -104,7 +104,7 @@ export class ChTypeRelCauseCodeComponent extends ChTypeCommonController implemen
     }
 
     setEditingAccess(): void {
-        let accessType: string = lodash.get(this, "userData.menuAccessMap.CHfrmChType506.accessType", "")
+        let accessType: string = lodash.get(this, "userData.menuAccessMap.CHfrmChType506.accessType", "");
         if (accessType == 'E') {
             if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit) {
                 this.relationIsScreenReadOnly = this.domain.showHistory;

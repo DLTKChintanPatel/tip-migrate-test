@@ -17,7 +17,7 @@ import { ProgramToNotificationRelationListComponent } from "./programToNotificat
         RouterModule,
         GenericCodeMaintenanceListModule,
         ProgramToNotificationRelationListComponent
-    ],
+    ]
 })
 
 class ProgramToNotificationRelationListModule { }

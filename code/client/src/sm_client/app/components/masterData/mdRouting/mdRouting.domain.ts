@@ -14,33 +14,33 @@ export type MdRoutingDomainEventType = "ROUTING_CHANGED" |
     'RECORD_REFRESHED';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class MdRoutingDomain extends EventQueueService<MdRoutingDomainEventType, any> implements DomainInterface, RecordLock{
-    mapSource: any;
+    mapSource: any,
     memoMap: Map<any, any>;
-    screenIsViewOnly: boolean;
-    routingList: any[];
-    active: boolean;
-    gridSettings: any;
-    gridDataResults: any[];
-    selectedRoutingIndex: number;
-    selectedRouting: any;
-    alwEditRouteInspStepOnly: boolean;
-    allowedOpMethods: string[];
-    accessType: string;
-    recordEdited: boolean;
-    newRecord: boolean;
-    routingData: any;
-    sfeSetup: SfePwadmin;
-    applyOrCancelShow: boolean;
-    isRouteReadOnly: boolean;
-    isNew: boolean;
-    userData: any;
-    businessUnit: string;
-    lockedSn: number;
-    recordLockStatusMessage: string;
-    lockedByOther: boolean;
+    screenIsViewOnly: boolean,
+    routingList: any[],
+    active: boolean,
+    gridSettings: any,
+    gridDataResults: any[],
+    selectedRoutingIndex: number,
+    selectedRouting: any,
+    alwEditRouteInspStepOnly: boolean,
+    allowedOpMethods: string[],
+    accessType: string,
+    recordEdited: boolean,
+    newRecord: boolean,
+    routingData: any,
+    sfeSetup: SfePwadmin,
+    applyOrCancelShow: boolean,
+    isRouteReadOnly: boolean,
+    isNew: boolean,
+    userData: any,
+    businessUnit: string,
+    lockedSn: number,
+    recordLockStatusMessage: string,
+    lockedByOther: boolean,
     topicSubscribers: any[] = [];
     readonly recordLockModuleCode: string = MODULE_NAME.RO;
     usingChildren: boolean;
@@ -90,7 +90,7 @@ export class MdRoutingDomain extends EventQueueService<MdRoutingDomainEventType,
             routeDesc: null,
             alternate: null,
             hostOrganization: null,
-            planRevision: null,
+            planRevision: null
         };
     }
 

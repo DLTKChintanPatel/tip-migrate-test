@@ -21,7 +21,7 @@ import { LoginIdCommonController } from "./loginIdCommon.controller";
         DxCheckBoxModule,
         FormsModule,
         PersonnelIdFindFormComponent
-    ],    
+    ]    
 })
 export class LoginIdComponent extends LoginIdCommonController implements OnInit, OnDestroy {
 
@@ -75,7 +75,7 @@ export class LoginIdComponent extends LoginIdCommonController implements OnInit,
             this.dataModified();
         }
         setTimeout(() => {
-           this.doFocus("personnelIdFld")
+           this.doFocus("personnelIdFld");
     }  , 200);
     }
 

@@ -1,4 +1,6 @@
-import { RouterModule } from '@angular/router';'use strict';
+import { RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
+'use strict';
 import * as lodash from 'lodash';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { Component, OnDestroy, OnInit } from "@angular/core";
@@ -27,7 +29,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     ]
 })
 export class AmTypeComponent extends AmTypeCommonController implements OnInit, OnDestroy {
-    isScreenReadOnly: boolean;
+    isScreenReadOnly: boolean,
     warningYesNoMessage: string;
 
     constructor(public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService, private router: Router) {
@@ -112,17 +114,16 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         }
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             const params: AmTypeUpdateSaveRequestDTO = {
-                "amType":         this.domain.currentSelectedRecord,
-                "isDeleting":     false,
-                "businessUnit":   this.userData.businessUnit,
-                "memoText":       this.domain.memoText,
+                "amType": this.domain.currentSelectedRecord,
+                "isDeleting": false,
+                "businessUnit": this.userData.businessUnit,
+                "memoText": this.domain.memoText,
                 "memoTextEdited": this.domain.memoTextEdited,
                 "histReactivate": useHist
             };
 
             return this.amTypeService
-                .updateSaveAmTypeRecord(params)
-                .subscribe(data => {
+                .updateSaveAmTypeRecord(params).subscribe(data => {
                     if (data.message) {
                         if (data.message === 'USE_AM_TYPE_HISTORY') {
                             this.warningYesNoMessage = this.vari[0].USE_AM_TYPE_HISTORY;
@@ -176,10 +177,10 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
 
     softWarningMessageClickYes() {
         switch (this.warningYesNoMessage) {
-            case this.vari[0].DELETE_RECORD_CONFIRM:
+            case this.vari[0].DELETE_RECORD_CONFIRM:;
                 this.deleteAmTypeRecord();
                 break;
-            case this.vari[0].USE_AM_TYPE_HISTORY:
+            case this.vari[0].USE_AM_TYPE_HISTORY:;
                 this.updateSaveAmTypeRecord("true");
                 break;
         }
@@ -187,26 +188,25 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
 
     softWarningMessageClickNo() {
         switch ( this.warningYesNoMessage ) {
-            case this.vari[0].USE_AM_TYPE_HISTORY:
+            case this.vari[0].USE_AM_TYPE_HISTORY:;
                 this.updateSaveAmTypeRecord("false");
                 break;
-            default:
+            default:;
                 break;
         }
     }
 
     deleteAmTypeRecord() {
         const params: AmTypeUpdateSaveRequestDTO = {
-            "amType":         this.domain.currentSelectedRecord,
-            "isDeleting":     true,
-            "businessUnit":   this.userData.businessUnit,
-            "memoText":       this.domain.memoText,
+            "amType": this.domain.currentSelectedRecord,
+            "isDeleting": true,
+            "businessUnit": this.userData.businessUnit,
+            "memoText": this.domain.memoText,
             "memoTextEdited": this.domain.memoTextEdited
         };
 
         return this.amTypeService
-            .updateSaveAmTypeRecord(params)
-            .subscribe(data => {
+            .updateSaveAmTypeRecord(params).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.vari[0][data.message] || data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -225,8 +225,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
     }
 
     cancelChanges() {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents)
-        .then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.currentRecordIndex = this.domain.newRecord ? this.domain.previouslySelectedRecordIndex : this.domain.currentRecordIndex;
             this.domain.clearFlags();
             this.domain.amTypeGridData = lodash.cloneDeep(this.domain.amTypeGridOriginalData);
@@ -239,71 +238,71 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
     createNewAmType() {
         this.domain.newRecord = true;
         const newAuditType: AmType = {
-            "amTypePk":                  0,
-            "auditTypeCode":             '',
-            "typeDesc":                  '',
-            "businessUnit":              this.userData.businessUnit,
-            "schedDateRelTo":            'C',
-            "alwDateInspEdit":           'F',
-            "statusRequired":            'F',
-            "pventClsWOpnCa":            'F',
-            "vupdateResults":            'M',
-            "lockFactoryFld":            'F',
-            "lockProjectFld":            'F',
-            "resetEscIfReassign":        'T',
-            "allowCompleteWithoutCa":    'N',
-            "attachmentGrp":             0,
-            "typeCostPopup":             'N',
-            "popupComplete":             'F',
-            "lockDateCompleted":         'T',
-            "passCritInstToCa":          'T',
-            "reqPassFail":               'N',
-            "clearSupplier":             'F',
-            "clearProject":              'F',
-            "clearLocation":             'F',
-            "clearFactory":              'F',
-            "programValidate":           'O',
-            "customerValidate":          'O',
-            "lockSiteCode":              'F',
-            "clearSiteCode":             'F',
-            "reqSupSiteCode":            'F',
-            "useTypeToCaTypeRel":        'F',
-            "forceSummary":              'F',
-            "alwDateCompleteEdit":       'F',
-            "showAuditScoring":          'O',
-            "activateScheduleComments":  'F',
+            "amTypePk": 0,
+            "auditTypeCode": '',
+            "typeDesc": '',
+            "businessUnit": this.userData.businessUnit,
+            "schedDateRelTo": 'C',
+            "alwDateInspEdit": 'F',
+            "statusRequired": 'F',
+            "pventClsWOpnCa": 'F',
+            "vupdateResults": 'M',
+            "lockFactoryFld": 'F',
+            "lockProjectFld": 'F',
+            "resetEscIfReassign": 'T',
+            "allowCompleteWithoutCa": 'N',
+            "attachmentGrp": 0,
+            "typeCostPopup": 'N',
+            "popupComplete": 'F',
+            "lockDateCompleted": 'T',
+            "passCritInstToCa": 'T',
+            "reqPassFail": 'N',
+            "clearSupplier": 'F',
+            "clearProject": 'F',
+            "clearLocation": 'F',
+            "clearFactory": 'F',
+            "programValidate": 'O',
+            "customerValidate": 'O',
+            "lockSiteCode": 'F',
+            "clearSiteCode": 'F',
+            "reqSupSiteCode": 'F',
+            "useTypeToCaTypeRel": 'F',
+            "forceSummary": 'F',
+            "alwDateCompleteEdit": 'F',
+            "showAuditScoring": 'O',
+            "activateScheduleComments": 'F',
             "reqApprovalBeforeComplete": 'F',
-            "fracasValidate":            'O',
-            "siteCodeValidate":          'O',
-            "locationValidate":          'O',
-            "supplierValidate":          'O',
-            "projectValidate":           'O',
-            "processValidate":           'O',
-            "factoryValidate":           'O',
-            "commodityValidate":         'O',
-            "partgroupValidate":         'O',
-            "pnValidate":                'O',
-            "showTabProcessCode":        'T',
-            "showTabCommCode":           'T',
-            "showTabPartGroup":          'T',
-            "showTabPartNumber":         'T',
-            "auditGrpOrder":             1,
-            "procGrpOrder":              2,
-            "pgrpGrpOrder":              3,
-            "commGrpOrder":              4,
-            "specGrpOrder":              5,
+            "fracasValidate": 'O',
+            "siteCodeValidate": 'O',
+            "locationValidate": 'O',
+            "supplierValidate": 'O',
+            "projectValidate": 'O',
+            "processValidate": 'O',
+            "factoryValidate": 'O',
+            "commodityValidate": 'O',
+            "partgroupValidate": 'O',
+            "pnValidate": 'O',
+            "showTabProcessCode": 'T',
+            "showTabCommCode": 'T',
+            "showTabPartGroup": 'T',
+            "showTabPartNumber": 'T',
+            "auditGrpOrder": 1,
+            "procGrpOrder": 2,
+            "pgrpGrpOrder": 3,
+            "commGrpOrder": 4,
+            "specGrpOrder": 5,
             "useAmTypePassFailCodeRel": 'F',
             "amTypeExt":                 {
-                "amTypePk":             0,
-                "auditTypeCode":        '',
-                "businessUnit":         this.userData.businessUnit,
-                "notiTempltAssigned":   '',
-                "notiTempltAudited":    '',
-                "notiTempltWarnUser":   '',
+                "amTypePk": 0,
+                "auditTypeCode": '',
+                "businessUnit": this.userData.businessUnit,
+                "notiTempltAssigned": '',
+                "notiTempltAudited": '',
+                "notiTempltWarnUser": '',
                 "notiTempltEscalation": '',
                 "useAmTypePassFailCodeRel": 'F'
             },
-            "customerNameValidate":      'O',
+            "customerNameValidate": 'O'
         };
 
         this.domain.amTypeGridData.push(newAuditType);
@@ -313,7 +312,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
         this.setScreenAccess();
         this.domain.isScreenReadOnly = this.isScreenReadOnly;
         this.dataChanged();
-        this.router.navigate([this.navigationService.getRouteForState('app.amtype.amtypeactivation')]))
+        this.router.navigate([this.navigationService.getRouteForState('app.amtype.amtypeactivation')]);
         this.domain.isScreenReadOnly = false;
     }
 
@@ -339,20 +338,19 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
                 if ( shouldPreventStateChange ) {
                     if (!this.domain.saveDataWarningModalActive) {
                         this.domain.saveDataWarningModalActive = true;
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
-                            .then(() => this.domain.saveDataWarningModalActive = false);
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => this.domain.saveDataWarningModalActive = false);
                     }
                     doLogout = false;
                 }
                 break;
             }
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");  
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info("unloadHandler");
                 super.cleanup(eventType);     
                 doLogout = false;
@@ -371,7 +369,7 @@ export class AmTypeComponent extends AmTypeCommonController implements OnInit, O
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.currentSelectedRecord.auditTypeCode
                 , null, null, "AM Type Comments", null);

@@ -29,7 +29,7 @@ import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipI
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ApqEscalationFormView
-    ],
+    ]
 })
 class ApqEscalationFormViewModule { }
 

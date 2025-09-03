@@ -32,32 +32,32 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
   })
 export class MassUpdateRouteController implements AfterViewInit {
 
-    angularDataService: any;
-    userData: any;
+    angularDataService: any,
+    userData: any,
     enums: Enums = new Enums();
-    messageDialogBoxService: MessageDialogBoxService;
-    upperGridContainer: string;
-    lowerGridContainer: string;
-    lowerGridData: GRouteOperationStepsDetails[];
-    currentStep: GRouteOperationStepsDetails;
-    currentStepSn: number | null;
-    upperToLowerMap: any;
-    vari: any;
-    attachmentSettings: TipAttachmentSettings;
-    instructionData: SFEInstructionDataResponseDTO;
-    specificInstructionText: string | undefined;
-    instructionToUpdate: string | undefined;
-    upperGridData: upperDataObject[];
-    routeCodeList: upperDataObject[];
-    currentRouteCode: upperDataObject;
-    applyOnce: boolean;
-    specificInstruction: any;
-    upperGridConfig: any;
-    lowerGridConfig: any;
-    mtsnToHtmlMap: any;
-    lowerGridHelper: GridHelper;
-    upperGridHelper: GridHelper;
-    upperGridGenericName: string;
+    messageDialogBoxService: MessageDialogBoxService,
+    upperGridContainer: string,
+    lowerGridContainer: string,
+    lowerGridData: GRouteOperationStepsDetails[],
+    currentStep: GRouteOperationStepsDetails,
+    currentStepSn: number | null,
+    upperToLowerMap: any,
+    vari: any,
+    attachmentSettings: TipAttachmentSettings,
+    instructionData: SFEInstructionDataResponseDTO,
+    specificInstructionText: string | undefined,
+    instructionToUpdate: string | undefined,
+    upperGridData: upperDataObject[],
+    routeCodeList: upperDataObject[],
+    currentRouteCode: upperDataObject,
+    applyOnce: boolean,
+    specificInstruction: any,
+    upperGridConfig: any,
+    lowerGridConfig: any,
+    mtsnToHtmlMap: any,
+    lowerGridHelper: GridHelper,
+    upperGridHelper: GridHelper,
+    upperGridGenericName: string,
     lowerGridGenericName: string;
 
     @ViewChild("upperGrid") upperGridComponent: GridComponent;
@@ -87,16 +87,16 @@ export class MassUpdateRouteController implements AfterViewInit {
         let params : SFEInstructionDataRequestDTO = {};
         if (!request) {
             params = {
-                "operationCode":  this.currentStep.operationCode,
-                "partNumber":     this.currentRouteCode.partNumber,
-                "partRevision":   this.currentRouteCode.partRevision,
-                "workOrder":      this.currentStep.workOrder,
-                "stepOrder":      this.currentStep.stepOrder,
-                "subStepOrder":   this.currentStep.stepOrderSub,
+                "operationCode": this.currentStep.operationCode,
+                "partNumber": this.currentRouteCode.partNumber,
+                "partRevision": this.currentRouteCode.partRevision,
+                "workOrder": this.currentStep.workOrder,
+                "stepOrder": this.currentStep.stepOrder,
+                "subStepOrder": this.currentStep.stepOrderSub,
                 "opcodeRevision": this.currentStep.opcodeRevision ? this.currentStep.opcodeRevision : 0,
-                "routeCode":      this.currentRouteCode.routeCode,
-                "routeNumber":    this.currentRouteCode.routeNumber,
-                "businessUnit":   this.userData.businessUnit
+                "routeCode": this.currentRouteCode.routeCode,
+                "routeNumber": this.currentRouteCode.routeNumber,
+                "businessUnit": this.userData.businessUnit
             };
         } else {
             params = request;
@@ -105,8 +105,7 @@ export class MassUpdateRouteController implements AfterViewInit {
             }
         }
 
-        this.angularDataService.getSFEInstructionData(request).then(result => result.data)
-            .then(data => {
+        this.angularDataService.getSFEInstructionData(request).then(result => result.data).then(data => {
                 if (data.message && data.messageType == 'ERROR') {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.instructionConcatenated) {
@@ -141,15 +140,15 @@ export class MassUpdateRouteController implements AfterViewInit {
 
     setAttachment() {
         this.attachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "SN",
+            "isViewOnly": true,
+            "moduleType": "SN",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
     }
 
@@ -176,7 +175,7 @@ export class MassUpdateRouteController implements AfterViewInit {
         //     "dataSource": 'vm.results'
         // };
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": true
         };
         // gridConfig.onContentReady = (e) => {
@@ -210,7 +209,7 @@ export class MassUpdateRouteController implements AfterViewInit {
     loadRouteCode() {
         setTimeout(()=>{
             this.upperGridData = this.routeCodeList.map(row => {
-                row.selected = false;
+                row.selected = false,
                 row.updated = false;
                 return row;
             });
@@ -224,16 +223,15 @@ export class MassUpdateRouteController implements AfterViewInit {
             this.lowerGridData = this.upperToLowerMap[this.currentRouteCode.routeCode];
         } else {
             let params = {
-                "routeCode":         this.currentRouteCode.routeCode,
-                "routeRev":          this.currentRouteCode.routeRev,
-                "routeNumber":       this.currentRouteCode.routeNumber,
+                "routeCode": this.currentRouteCode.routeCode,
+                "routeRev": this.currentRouteCode.routeRev,
+                "routeNumber": this.currentRouteCode.routeNumber,
                 "routingSequenceId": this.currentRouteCode.routingSequenceId,
-                "planNumber":        this.currentRouteCode.planNumber,
-                "planRevision":      this.currentRouteCode.planRevision,
-                "businessUnit":      this.currentRouteCode.businessUnit ? this.currentRouteCode.businessUnit : this.userData.businessUnit
+                "planNumber": this.currentRouteCode.planNumber,
+                "planRevision": this.currentRouteCode.planRevision,
+                "businessUnit": this.currentRouteCode.businessUnit ? this.currentRouteCode.businessUnit : this.userData.businessUnit
             };
-            this.angularDataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
-                .then(data => {
+            this.angularDataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data).then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.routeOperationStepList) {
@@ -284,76 +282,76 @@ export class MassUpdateRouteController implements AfterViewInit {
 
     getRouteCodeGridColumns(lang) {
         let columns: TipGridColumn[] = [ {
-            "alignment":    'center',
-            "dataField":    'selected',
-            "caption":      lang.SELECTED,
-            "dataType":     'boolean',
+            "alignment": 'center',
+            "dataField": 'selected',
+            "caption": lang.SELECTED,
+            "dataType": 'boolean',
             "allowEditing": true
         }, {
-            "alignment":    'center',
-            "dataType":     'boolean',
-            "dataField":    'updated',
-            "caption":      lang.UPDATED,
+            "alignment": 'center',
+            "dataType": 'boolean',
+            "dataField": 'updated',
+            "caption": lang.UPDATED,
             "allowEditing": false
         }, {
-            "alignment":    'center',
+            "alignment": 'center',
             "allowEditing": false,
-            "dataField":    'routeCode',
-            "caption":      lang.ROUTE_CODE
+            "dataField": 'routeCode',
+            "caption": lang.ROUTE_CODE
         }, {
-            "alignment":    'center',
+            "alignment": 'center',
             "allowEditing": false,
-            "dataField":    'routeNumber',
-            "caption":      lang.ROUTE_NUMBER
+            "dataField": 'routeNumber',
+            "caption": lang.ROUTE_NUMBER
         }, {
-            "alignment":    'center',
+            "alignment": 'center',
             "allowEditing": false,
-            "dataField":    'routeRev',
-            "caption":      lang.ROUTING_REVISION
+            "dataField": 'routeRev',
+            "caption": lang.ROUTING_REVISION
         }, {
-            "alignment":    'center',
+            "alignment": 'center',
             "allowEditing": false,
-            "dataField":    'routeDesc',
-            "caption":      lang.DESCRIPTION
+            "dataField": 'routeDesc',
+            "caption": lang.DESCRIPTION
         }, {
-            "alignment":    'center',
+            "alignment": 'center',
             "allowEditing": false,
-            "dataField":    'mrpRouteRev',
-            "caption":      lang.MPR_REVISION
+            "dataField": 'mrpRouteRev',
+            "caption": lang.MPR_REVISION
         }, {
-            "alignment":    'center',
+            "alignment": 'center',
             "allowEditing": false,
-            "dataField":    'alternate',
-            "caption":      lang.ALTERNATE
+            "dataField": 'alternate',
+            "caption": lang.ALTERNATE
         }, {
-            "alignment":    'center',
+            "alignment": 'center',
             "allowEditing": false,
-            "dataField":    'hostOrganization',
-            "caption":      lang.HOST_ORG
+            "dataField": 'hostOrganization',
+            "caption": lang.HOST_ORG
         }, {
-            "alignment":    'center',
+            "alignment": 'center',
             "allowEditing": false,
-            "dataField":    'businessUnit',
-            "caption":      lang.BUSINESS_UNIT
+            "dataField": 'businessUnit',
+            "caption": lang.BUSINESS_UNIT
         }, {
-            "alignment":    'center',
+            "alignment": 'center',
             "allowEditing": false,
-            "dataField":    'routeType',
-            "caption":      lang.ROUTING_TYPE
+            "dataField": 'routeType',
+            "caption": lang.ROUTING_TYPE
         }, {
-            "alignment":          'center',
-            "allowEditing":       false,
-            "dataField":          'routeReleased',
-            "caption":            lang.ROUTING_RELEASED,
+            "alignment": 'center',
+            "allowEditing": false,
+            "dataField": 'routeReleased',
+            "caption": lang.ROUTING_RELEASED,
             "calculateCellValue": function (data) {
                 let cellvalue = (data.routeReleased == 'T' || data.routeReleased == true) ? true : false;
                 return cellvalue;
-            },
+            }
         }, {
-            "alignment":    'center',
+            "alignment": 'center',
             "allowEditing": false,
-            "dataField":    'routingSequenceId',
-            "caption":      lang.ROUTE_SEQ_ID
+            "dataField": 'routingSequenceId',
+            "caption": lang.ROUTE_SEQ_ID
         }
     ];
         return columns;
@@ -363,73 +361,73 @@ export class MassUpdateRouteController implements AfterViewInit {
         let columns: TipGridColumn[] = [ {
             "alignment": 'center',
             "dataField": 'stepOrder',
-            "caption":   lang.STEP_ORDER
+            "caption": lang.STEP_ORDER
         },
         {
             "alignment": 'center',
             "dataField": 'stepOrderDesc',
-            "caption":   lang.STEP_ORDER_DESCRIPTION
+            "caption": lang.STEP_ORDER_DESCRIPTION
         },
         {
             "alignment": 'center',
             "dataField": 'stepOrderSub',
-            "caption":   lang.SUB_STEP_ORDER
+            "caption": lang.SUB_STEP_ORDER
         },
         {
             "alignment": 'center',
             "dataField": 'operationCode',
-            "caption":   lang.OPERATION_CODE
+            "caption": lang.OPERATION_CODE
         },
         {
             "alignment": 'center',
             "dataField": 'operationDesc',
-            "caption":   lang.OPERATION_CODE_DESCRIPTION
+            "caption": lang.OPERATION_CODE_DESCRIPTION
         },
         {
             "alignment": 'center',
             "dataField": 'launchExternalType',
-            "caption":   lang.OPERATION_METHOD
+            "caption": lang.OPERATION_METHOD
         },
         {
-            "alignment":          'center',
-            "dataField":          'opControlInspection',
-            "caption":            lang.INSPECTION,
+            "alignment": 'center',
+            "dataField": 'opControlInspection',
+            "caption": lang.INSPECTION,
             "calculateCellValue": function (data) {
                 let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
                 return cellvalue;
-            },
+            }
         },
         {
-            "alignment":          'center',
-            "dataField":          'opControlManufacturing',
-            "caption":            lang.MANUFACTURING,
+            "alignment": 'center',
+            "dataField": 'opControlManufacturing',
+            "caption": lang.MANUFACTURING,
             "calculateCellValue": function (data) {
                 let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
                 return cellvalue;
-            },
+            }
         },
         {
-            "alignment":          'center',
-            "dataField":          'opControlOsp',
-            "caption":            lang.OSP,
+            "alignment": 'center',
+            "dataField": 'opControlOsp',
+            "caption": lang.OSP,
             "calculateCellValue": function (data) {
                 let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
                 return cellvalue;
-            },
+            }
         },
         {
             "alignment": 'center',
             "dataField": 'opcodeRevision',
-            "caption":   lang.OPERATION_CODE_REVISION,
+            "caption": lang.OPERATION_CODE_REVISION
         },
         {
-            "alignment":          'center',
-            "dataField":          'reworkStep',
-            "caption":            lang.REWORK_STEP,
+            "alignment": 'center',
+            "dataField": 'reworkStep',
+            "caption": lang.REWORK_STEP,
             "calculateCellValue": function (data) {
                 let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
                 return cellvalue;
-            },
+            }
         }
     ];
         return columns;
@@ -473,17 +471,16 @@ export class MassUpdateRouteController implements AfterViewInit {
     applyUpdates() {
         let selectedRows = this.upperGridData.filter(row => row.selected == true);
         let params = {
-            "routeCodeList":       selectedRows,
+            "routeCodeList": selectedRows,
             "specificInstruction": this.specificInstruction,
-            "businessUnit":        this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
-        this.angularDataService.massUpdateWorkInstructionForRouteCode(params).then(result => result.data)
-            .then(data => {
+        this.angularDataService.massUpdateWorkInstructionForRouteCode(params).then(result => result.data).then(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     selectedRows.forEach(row => {
-                        row.updated = true;
+                        row.updated = true,
                         row.selected = false;
                     });
                     this.applyOnce = true;
@@ -505,7 +502,7 @@ export class MassUpdateRouteController implements AfterViewInit {
         editorConfig.height = 250;
         editorConfig.readOnly = true;
         editorConfig.bindingOptions = {
-            "value":    'specificInstructionText',
+            "value": 'specificInstructionText',
             "readOnly": true,
             "disabled": 'false'
         };

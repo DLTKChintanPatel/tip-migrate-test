@@ -35,7 +35,7 @@ import { TipConditionFormatModule } from "src/sm_client/app/components/tipBasicC
         DxCheckBoxModule,
         TipConditionFormatModule,
         InventoryMasterListComponent
-    ],
+    ]
 })
 class InventoryMasterListModule {};
 export {InventoryMasterListModule};

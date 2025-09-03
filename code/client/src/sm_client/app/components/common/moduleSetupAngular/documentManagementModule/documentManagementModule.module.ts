@@ -13,7 +13,7 @@ import { DocumentManagementModuleComponent  } from './documentManagementModule.c
     ],
     exports: [
         DocumentManagementModuleComponent
-    ],
+    ]
 })
 
 export class DocumentManagementModuleModule {}

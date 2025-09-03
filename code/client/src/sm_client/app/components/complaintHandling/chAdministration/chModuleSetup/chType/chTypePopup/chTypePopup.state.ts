@@ -12,7 +12,7 @@ import { ChTypePopup } from './chTypePopup.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ChTypePopup } from './chTypePopup.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chtypepopup'])
+// this.router.navigate(['/chtypepopup']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chTypePopup')])
+// this.router.navigate([this.navigationService.getRouteForState('chTypePopup')]);

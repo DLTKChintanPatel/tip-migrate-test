@@ -8,11 +8,11 @@ import { SfeLoginIdRelationComponent } from './sfeLoginIdRelation.component';
 
   name: "app.approvalgroup.approvalgroupformview.sfeloginidrelation",
   url: "/sfeloginidrelation",
-  component: SfeLoginIdRelationComponent,
+  component: SfeLoginIdRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { SfeLoginIdRelationComponent } from './sfeLoginIdRelation.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/sfeloginidrelation'])
+// this.router.navigate(['/sfeloginidrelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeLoginIdRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('sfeLoginIdRelation')]);

@@ -37,9 +37,9 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 })
 export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestroy {
     
-    userCanEdit: any;
-    partNumberMRUValues: any;
-    supplierMRUValues: any;
+    userCanEdit: any,
+    partNumberMRUValues: any,
+    supplierMRUValues: any,
     siteCodeList: string[];
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -89,7 +89,7 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
         } );
 
         let pwAdminParams: pwAdminRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         this.riFaiQueryService.getSiPwAdmin(pwAdminParams).subscribe( data => {
@@ -147,7 +147,7 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
                     this.domain.currentRecord = {};
                     this.domain.setSelectedListRow({});
                 }
-                this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifailist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.rifai.rifailist')]);
             }
         } );
     }
@@ -155,7 +155,7 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
     initQueryData(): void {
         this.domain.userData = {
             "partTypeChoice": [ { "id": 'D', "name": this.vari[0].DETAIL }, { "id": 'A', "name": this.vari[0].ASSEMBLY } ],
-            "faiTypeChoice":  [ { "id": 'P', "name": this.vari[0].PARTIAL }, { "id": 'F', "name": this.vari[0].FULL } ]
+            "faiTypeChoice": [ { "id": 'P', "name": this.vari[0].PARTIAL }, { "id": 'F', "name": this.vari[0].FULL } ]
         };
     }
 
@@ -168,10 +168,10 @@ export class RiFaiQuery extends RiFaiCommonController implements OnInit, OnDestr
         if (this.domain.userData && this.domain.userData.vnumber) {
             let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.domain.userData.vnumber
+                "supplier": this.domain.userData.vnumber
             };
             this.riFaiQueryService.getSupplierName(params).subscribe(data => {
-                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
                 if (this.siteCodeList && this.domain.userData.siteCode && this.siteCodeList.indexOf(this.domain.userData.siteCode) < 0) {
                     this.domain.userData.siteCode = "";
                 }

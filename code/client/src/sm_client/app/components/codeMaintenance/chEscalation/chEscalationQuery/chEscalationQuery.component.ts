@@ -34,13 +34,13 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class ChEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    chEscalationQueryService: ChEscalationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ChEscalationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    chNumberMRUList: string[];
+    chEscalationQueryService: ChEscalationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ChEscalationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    chNumberMRUList: string[],
     toggleBtn: string;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -138,15 +138,14 @@ export class ChEscalationQuery extends BaseComponentController implements OnInit
                 this.chEscalationQueryService.addMRUEntry('chNumberMRU', this.domain.userData.chnumber, this.angularDataService);
             }
             let params = {
-                "chType":           this.domain.userData.chType,
-                "chnumber":         this.domain.userData.chnumber,
-                "nextEscDateFrom":  this.domain.userData.nextEscDateFrom,
-                "nextEscDateTo":    this.domain.userData.nextEscDateTo,
+                "chType": this.domain.userData.chType,
+                "chnumber": this.domain.userData.chnumber,
+                "nextEscDateFrom": this.domain.userData.nextEscDateFrom,
+                "nextEscDateTo": this.domain.userData.nextEscDateTo,
                 "selectedChStatus": this.domain.userData.selectedStatus,
-                "businessUnit":     this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
-            this.chEscalationQueryService.getChEscalationList(params)
-                .subscribe( data => {
+            this.chEscalationQueryService.getChEscalationList(params).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info('chEscalationList: ', data);
                     if ( data.message ) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

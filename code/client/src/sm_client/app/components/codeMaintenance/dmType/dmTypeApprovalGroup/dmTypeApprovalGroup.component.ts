@@ -34,21 +34,21 @@ import { DmTypeService } from '../dmType.service';
 export class DmTypeApprovalGroup extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmTypeToAprovals, DmTypeDomain, DmTypeApprovalGroupService> {
 
-    domain: DmTypeDomain;
-    relationService: DmTypeApprovalGroupService;
-    selectedRelationIndex: number;
-    selectedRelation: DmTypeToAprovals;
-    selectedRelationOriginalData: DmTypeToAprovals;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: DmTypeToAprovals[];
-    originalGridData: DmTypeToAprovals[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<DmTypeToAprovals>;
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    gridContainerGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    domain: DmTypeDomain,
+    relationService: DmTypeApprovalGroupService,
+    selectedRelationIndex: number,
+    selectedRelation: DmTypeToAprovals,
+    selectedRelationOriginalData: DmTypeToAprovals,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: DmTypeToAprovals[],
+    originalGridData: DmTypeToAprovals[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<DmTypeToAprovals>,
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    gridContainerGenericName: GRID_CONTAINERS_GENERIC_NAMES,
     thisContext: DmTypeApprovalGroup;
     @ViewChild("dmTypeApprovalGroupGrid") dataGrid: GridComponent;
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -154,7 +154,7 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
 
     getGridConfig(): TipGridConfig<DmTypeToAprovals> {
         let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmTypeToAprovals,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmTypeToAprovals;
             DmTypeDomain, DmTypeApprovalGroupService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
@@ -226,7 +226,7 @@ export class DmTypeApprovalGroup extends DmTypeCommonController implements OnIni
             "asmntOrder":         null,
             "approvals":          "T",
             "notification":       "T",
-            "businessUnit":       this.domain.dmType.businessUnit,
+            "businessUnit":       this.domain.dmType.businessUnit
         };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;

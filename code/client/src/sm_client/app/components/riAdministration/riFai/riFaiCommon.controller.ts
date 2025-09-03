@@ -10,9 +10,9 @@ import * as lodash from 'lodash';
 import { dateToFrmtDateYyyyMmDd } from "src/sm_client/app/utils/dateUtils";
 
 export class RiFaiCommonController extends BaseComponentController {
-    domain: RiFaiDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    currentModified: boolean;
+    domain: RiFaiDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    currentModified: boolean,
     isNewRecord: boolean;
 
     constructor(name: string, public riFaiDomain: RiFaiDomain , tipSharedService: TipSharedService, public riFaiService: RiFaiService) {
@@ -36,8 +36,8 @@ export class RiFaiCommonController extends BaseComponentController {
         //Get RiFAITransact
         let params: RiFaiTransactRequestDTO = {
             "riFirstArticleId": this.domain.currentRecord.riFirstArticleId,
-            "revision":         this.domain.currentRecord.revision,
-            "businessUnit":     this.domain.currentRecord.businessUnit
+            "revision": this.domain.currentRecord.revision,
+            "businessUnit": this.domain.currentRecord.businessUnit
         };
         this.riFaiService.getRiFaiTransact(params).subscribe( data => {
             // TODO: Fix hlog usage - $log.info( "getRiFaiTransact: ", data );
@@ -74,10 +74,10 @@ export class RiFaiCommonController extends BaseComponentController {
         if (this.domain.currentRecord && this.domain.currentRecord.vnumber) {
             let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.domain.currentRecord.vnumber
+                "supplier": this.domain.currentRecord.vnumber
             };
             this.riFaiService.getSupplierName(params).subscribe(data => {
-                this.domain.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.domain.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
                 if (this.domain.siteCodeList && this.domain.currentRecord.siteCode && this.domain.siteCodeList.indexOf(this.domain.currentRecord.siteCode) < 0) {
                     this.domain.userData.siteCode = "";
                 }

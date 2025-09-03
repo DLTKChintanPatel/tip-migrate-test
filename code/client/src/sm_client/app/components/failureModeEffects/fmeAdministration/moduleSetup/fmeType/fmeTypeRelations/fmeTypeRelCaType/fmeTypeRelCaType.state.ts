@@ -8,11 +8,11 @@ import { FmeTypeRelCaTypeComponent } from './fmeTypeRelCaType.component';
 
   name: "app.fmetype.fmetyperelations.fmetyperelcatype",
   url: "/fmetyperelcatype",
-  component: FmeTypeRelCaTypeComponent,
+  component: FmeTypeRelCaTypeComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { FmeTypeRelCaTypeComponent } from './fmeTypeRelCaType.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/fmetyperelcatype'])
+// this.router.navigate(['/fmetyperelcatype']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('fmeTypeRelCaType')])
+// this.router.navigate([this.navigationService.getRouteForState('fmeTypeRelCaType')]);

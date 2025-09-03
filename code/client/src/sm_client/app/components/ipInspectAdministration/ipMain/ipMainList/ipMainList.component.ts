@@ -17,16 +17,16 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     selector: 'ip-main-list',
     templateUrl: './ipMainList.html',
     standalone: true,
-    imports: [QueryBuilderComponent, DxCheckBoxModule, GridComponent],
+    imports: [QueryBuilderComponent, DxCheckBoxModule, GridComponent]
     
 })
 export class IpMainListComponent extends IpMainCommonController implements OnInit, AfterViewInit, OnDestroy {
-    gridContainer: string;
-    ipListGenericName: string;
-    ipMaintenanceListGridConfig: TipGridConfig<IpInspectRecordType>;
+    gridContainer: string,
+    ipListGenericName: string,
+    ipMaintenanceListGridConfig: TipGridConfig<IpInspectRecordType>,
     addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig;
-    gridHelper: GridHelper;
+    queryArg: QueryBuilderConfig,
+    gridHelper: GridHelper,
     firstLoad: boolean;
 
     @ViewChild(GridComponent) gridComponent: GridComponent;
@@ -69,14 +69,14 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
         this.addCol = {};
         this.addCol.active = {
             "display": 'ACTIVE',
-            "val":     true
+            "val": true
         };
         this.queryArg = {
-            "queryType":    'IP',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     (this.domain.ipMaintenanceListGridData.length > 0) ? false : true,
-            "addCol":       this.addCol
+            "queryType": 'IP',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": (this.domain.ipMaintenanceListGridData.length > 0) ? false : true,
+            "addCol": this.addCol
         };
         this.domain.createMapSource();
         this.activate();
@@ -145,7 +145,7 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
         };
       
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
       
@@ -169,11 +169,10 @@ export class IpMainListComponent extends IpMainCommonController implements OnIni
 
                 this.domain.ipMapSource.filter(filter ? filter : null);
                 this.domain.ipMapSource.sort(sortOptions ? sortOptions : null);
-                this.domain.currentIpGridResults = (this.domain.ipMapSource.store() as any)_array.slice();
+                this.domain.currentIpGridResults = (this.domain.ipMapSource.store() as any)._array.slice();
 
                 if (filter || sortOptions) {
-                    this.domain.ipMapSource.load()
-                        .then((items) => {
+                    this.domain.ipMapSource.load().then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.currentIpGridResults = items;
                             this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.findIndex(x => x.ipsn == this.domain.ipSelectRow.ipsn && x.businessUnit == this.domain.ipSelectRow.businessUnit);

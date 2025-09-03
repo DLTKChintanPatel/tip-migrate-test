@@ -11,19 +11,19 @@ type ConfigurationEventType = "SAVE_CONFIGURATION_INTERFACE_CHANGES" | "RUN_ONCE
 })
 export class ConfigurationInterfaceDomain extends EventQueueService<ConfigurationEventType,any> implements DomainInterface {
 
-    active: boolean;
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    originalGridData: ExtAgentInfoDTO[];
-    originalGridDataFromInterface: InterfaceProfileToBuDTO;
-    currentSelectedAgent: ExtAgentInfoDTO;
-    currentSelectedRecord: any;
-    currentScreenName: string;
-    runOnceEnabled: boolean;
-    hostOrganizationMapOpen: boolean;
-    disableAgent: boolean;
-    saveCloseDisabled: boolean;
+    active: boolean,
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    originalGridData: ExtAgentInfoDTO[],
+    originalGridDataFromInterface: InterfaceProfileToBuDTO,
+    currentSelectedAgent: ExtAgentInfoDTO,
+    currentSelectedRecord: any,
+    currentScreenName: string,
+    runOnceEnabled: boolean,
+    hostOrganizationMapOpen: boolean,
+    disableAgent: boolean,
+    saveCloseDisabled: boolean,
     screenIsViewOnly: boolean;
 
     constructor() {

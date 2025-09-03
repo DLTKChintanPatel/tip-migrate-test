@@ -36,10 +36,10 @@ export class RecordLockFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
-    findForm: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findForm: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<GLockFile> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -53,16 +53,16 @@ export class RecordLockFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'recordLockFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -72,43 +72,43 @@ export class RecordLockFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'lockSn',
-                "caption":   this.lang.SEQUENCE_NUMBER
+                "caption": this.lang.SEQUENCE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'lockValue',
-                "caption":   this.lang.LOCK_VALUE
+                "caption": this.lang.LOCK_VALUE
             },
             {
                 "alignment": 'center',
                 "dataField": 'lockBy',
-                "caption":   this.lang.LOCKED_BY
+                "caption": this.lang.LOCKED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'lockDate',
-                "dataType":  'date',
-                "caption":   this.lang.DATE_LOCKED
+                "dataType": 'date',
+                "caption": this.lang.DATE_LOCKED
             },
             {
                 "alignment": 'center',
                 "dataField": 'moduleCode',
-                "caption":   this.lang.MODULE
+                "caption": this.lang.MODULE
             },
             {
                 "alignment": 'center',
                 "dataField": 'recordLocked',
-                "caption":   this.lang.LOCK_STATUS
+                "caption": this.lang.LOCK_STATUS
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'lockedForOffline',
-                "caption":   this.lang.LOCKED_FOR_OFFLINE
+                "caption": this.lang.LOCKED_FOR_OFFLINE
             }
         ];
 
@@ -131,15 +131,15 @@ export class RecordLockFindFormComponent implements OnInit {
         lockDateTo = lockDateTo ? moment(new Date(lockDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
 
         let params = {
-            "lockSn":           this.findForm.lockSn,
-            "lockValue":        this.findForm.lockValue,
-            "lockBy":           this.findForm.lockBy,
-            "lockDateFrom":     lockDateFrom,
-            "lockDateTo":       lockDateTo,
-            "moduleCode":       this.findForm.moduleCode,
-            "recordLocked":     this.findForm.recordLocked == null ? null : (this.findForm.recordLocked ? 'T' : 'F'),
-            "lockedForOffline": this.findForm.lockedForOffline == null ? null : (this.findForm.lockedForOffline ? 'T' : 'F'),
-            "businessUnit":     this.userData.businessUnit,
+            "lockSn": this.findForm.lockSn,
+            "lockValue": this.findForm.lockValue,
+            "lockBy": this.findForm.lockBy,
+            "lockDateFrom": lockDateFrom,
+            "lockDateTo": lockDateTo,
+            "moduleCode": this.findForm.moduleCode,
+            "recordLocked":     this.findForm.recordLocked == null ? null !: (this.findForm.recordLocked ? 'T' : 'F');
+            "lockedForOffline": this.findForm.lockedForOffline == null ? null !: (this.findForm.lockedForOffline ? 'T' : 'F');
+            "businessUnit": this.userData.businessUnit
         };
 
         this.angularDataService.findRecordLockList(params).subscribe(data =>{
@@ -154,7 +154,7 @@ export class RecordLockFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

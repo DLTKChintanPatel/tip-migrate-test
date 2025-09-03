@@ -23,49 +23,49 @@ export type IpTypeDomainEventTypes =
     'IP_SHOW_HISTORY_CHANGED';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
 export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes, any> implements DomainInterface {
 
-    businessUnit: string;
+    businessUnit: string,
     useHistory: boolean | null;
 
-    accessType: string;
-    screenIsViewOnly: boolean;
-    createNewDisable: boolean;
-    deleteDisable: boolean;
-    savingRecord: boolean;
-    saveDataDisable: boolean;
-    isReactivating: boolean;
-    dataChanged: boolean;
-    showIpTypeHistory: boolean;
-    allowIpTypeValidation: boolean;
-    localizationService: LocalizationService;
-    currentIpTypeParamsRecordIndex: number;
-    criteriaStatusList: string[];
-    currentRecordReportMemoFetched: boolean;
-    currentRecordCommentMemoFetched: boolean;
-    allAttachmentBarSettings: TipAttachmentSettings[];
+    accessType: string,
+    screenIsViewOnly: boolean,
+    createNewDisable: boolean,
+    deleteDisable: boolean,
+    savingRecord: boolean,
+    saveDataDisable: boolean,
+    isReactivating: boolean,
+    dataChanged: boolean,
+    showIpTypeHistory: boolean,
+    allowIpTypeValidation: boolean,
+    localizationService: LocalizationService,
+    currentIpTypeParamsRecordIndex: number,
+    criteriaStatusList: string[],
+    currentRecordReportMemoFetched: boolean,
+    currentRecordCommentMemoFetched: boolean,
+    allAttachmentBarSettings: TipAttachmentSettings[],
     allAttachmentBars: TipAttachmentBarComponent[];
 
-    saveDataWarningModalActive: boolean;
+    saveDataWarningModalActive: boolean,
     ipType : IpTypeSaveDeleteRequestDTO;
 
-    gridSettings: any;
-    dataGrid: GridComponent;
-    ipTypeParamsGridDataSource: TipGridDataSource<any>;
-    ipTypeParamsGridData: IpType[];
-    currentGridResults: IpType[];
-    selectedListRow: IpType;
+    gridSettings: any,
+    dataGrid: GridComponent,
+    ipTypeParamsGridDataSource: TipGridDataSource<any>,
+    ipTypeParamsGridData: IpType[],
+    currentGridResults: IpType[],
+    selectedListRow: IpType,
     originalRecord: IpType;
 
-    messageTypeArray: BasicDropdownElement[];
-    validateOptions: BasicDropdownElement[];
-    buIndependent: boolean;
-    savedCurrentIpTypeParamsRecordIndex: number;
-    savedSelectedListRow: IpType;
-    savedCurrentGridResults: IpType[];
-    savedIpTypeParamsGridData: IpType[];
+    messageTypeArray: BasicDropdownElement[],
+    validateOptions: BasicDropdownElement[],
+    buIndependent: boolean,
+    savedCurrentIpTypeParamsRecordIndex: number,
+    savedSelectedListRow: IpType,
+    savedCurrentGridResults: IpType[],
+    savedIpTypeParamsGridData: IpType[],
     savedGridSettings: any;
 
     constructor () {
@@ -149,11 +149,11 @@ export class IpTypeParamsDomain extends EventQueueService<IpTypeDomainEventTypes
         this.selectedListRow.reportHeaderCommentsText = this.removeHeadAndBodyTagsFromHTML( this.selectedListRow.reportHeaderCommentsText );
         this.selectedListRow.reportFooterCommentsText = this.removeHeadAndBodyTagsFromHTML( this.selectedListRow.reportFooterCommentsText );
         let params = {
-            "ipTypeRecord":   this.selectedListRow,
-            "businessUnit":   this.selectedListRow.businessUnit,
-            "isCreating":     ( this.selectedListRow.ipTypePk != 0 && this.selectedListRow.ipTypePk > 0 ) ? false : true,
-            "isUpdating":     this.selectedListRow.ipTypePk > 0 ? true : false,
-            "isDeleting":     false,
+            "ipTypeRecord": this.selectedListRow,
+            "businessUnit": this.selectedListRow.businessUnit,
+            "isCreating":     ( this.selectedListRow.ipTypePk != 0 && this.selectedListRow.ipTypePk > 0 ) ? false !: true;
+            "isUpdating": this.selectedListRow.ipTypePk > 0 ? true : false,
+            "isDeleting": false,
             "isReactivating": false
         };
         return params;

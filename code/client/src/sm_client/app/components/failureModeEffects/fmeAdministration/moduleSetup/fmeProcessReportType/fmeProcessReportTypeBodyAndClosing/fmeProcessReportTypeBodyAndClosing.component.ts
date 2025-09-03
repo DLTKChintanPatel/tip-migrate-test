@@ -29,11 +29,11 @@ import {
     ]
 })
 export class FmeProcessReportTypeBodyAndClosing extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    fmeProcessReportTypeBodyAndClosingService: FmeProcessReportTypeBodyAndClosingService;
-    angularDataService: AngularDataService;
-    domain: FmeProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    fmeProcessReportTypeBodyAndClosingService: FmeProcessReportTypeBodyAndClosingService,
+    angularDataService: AngularDataService,
+    domain: FmeProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
     @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;
@@ -64,8 +64,8 @@ export class FmeProcessReportTypeBodyAndClosing extends FmeProcessReportTypeComm
     }
 
     ngAfterViewInit(): void {
-        this.setEditorConfigForClose()
-        this.getEditorConfigForFooter()
+        this.setEditorConfigForClose();
+        this.getEditorConfigForFooter();
     }
 
     ngOnDestroy(): void {
@@ -115,11 +115,11 @@ export class FmeProcessReportTypeBodyAndClosing extends FmeProcessReportTypeComm
 
     openZoomMemoClosing( ) {
         let closeTextElement : ZoomElementDataType = {
-            "id":            "pageHeader",
-            "isReadOnly":    this.isFieldReadOnly(),
-            "dataSource":    this.domain.record,
-            "bindValue":     'closeText',
-            "ngChangeEvent": this.closeTextEdit.bind(this),
+            "id": "pageHeader",
+            "isReadOnly": this.isFieldReadOnly(),
+            "dataSource": this.domain.record,
+            "bindValue": 'closeText',
+            "ngChangeEvent": this.closeTextEdit.bind(this)
         };
 
         this.closeZoomMemoFormComponent.openZoomMemoForm( closeTextElement );
@@ -127,11 +127,11 @@ export class FmeProcessReportTypeBodyAndClosing extends FmeProcessReportTypeComm
 
     openZoomMemoFooter( ) {
         let pageFooterElement : ZoomElementDataType= {
-            "id":            "pageIntro",
-            "isReadOnly":    this.isFieldReadOnly(),
-            "dataSource":    this.domain.record,
-            "bindValue":     'pageFooterText',
-            "ngChangeEvent": this.pageFooterTextEdit.bind(this),
+            "id": "pageIntro",
+            "isReadOnly": this.isFieldReadOnly(),
+            "dataSource": this.domain.record,
+            "bindValue": 'pageFooterText',
+            "ngChangeEvent": this.pageFooterTextEdit.bind(this)
         };
 
         this.footerZoomMemoFormComponent.openZoomMemoForm( pageFooterElement );

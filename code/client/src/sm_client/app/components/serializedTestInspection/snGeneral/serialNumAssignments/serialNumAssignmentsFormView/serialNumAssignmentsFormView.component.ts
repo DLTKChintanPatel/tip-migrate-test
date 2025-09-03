@@ -53,16 +53,16 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule
     ]})
 export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    historyListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    historyListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    historyListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    historyListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
     historyList: GSerialAssignAudit[] = [];
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    customerNumberMRUValues: string[];
+    partNumberMRUValues: string[],
+    workOrderMRUValues: string[],
+    customerNumberMRUValues: string[],
     itemStatus: TraceElementQueryResponseObj = {};
-    snAttachmentSettings: TipAttachmentSettings;
-    historyGridHelper: GridHelper;
-    serialNumAssignmentsHistoryListGridConfig: TipGridConfig<GSerialAssignAudit>;
+    snAttachmentSettings: TipAttachmentSettings,
+    historyGridHelper: GridHelper,
+    serialNumAssignmentsHistoryListGridConfig: TipGridConfig<GSerialAssignAudit>,
     snComments: string;
 
     @ViewChild("attachmentGrpForSnParams") attachmentGrpForSnParams: TipAttachmentBarComponent;
@@ -129,15 +129,15 @@ export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonCont
 
     initAttachmentBars () {
         this.snAttachmentSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "G",
+            "isViewOnly": false,
+            "moduleType": "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.snAttachmentSettings );
@@ -158,15 +158,14 @@ export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonCont
             this.snAttachmentSettings.attachmentGrp = this.domain.selectedListRow.custSnAttachmentGrp;
             this.snAttachmentSettings.isViewOnly = this.isSerialNumAssignmentsViewOnly();
             let memoTextReqDto = {
-                "moduleType":   "G",
-                "rStatus":      "A",
-                "mtsn":         this.domain.selectedListRow.custSnMtsn,
+                "moduleType": "G",
+                "rStatus": "A",
+                "mtsn": this.domain.selectedListRow.custSnMtsn,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
 
             if (this.domain.selectedListRow.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                this.serialNumAssignmentsFormViewService.getMemoText(memoTextReqDto)
-                    .subscribe(data => {
+                this.serialNumAssignmentsFormViewService.getMemoText(memoTextReqDto).subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snComments = data.memoHtml;
                             this.domain.selectedListRow.commentsText = this.snComments;
@@ -264,8 +263,8 @@ export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonCont
 
     openAuditTrail(): void {
         let params: GetTraceStatusInternCustSnRelHistRequestDTO = {
-            "partNumber":   this.domain.selectedListRow.partNumber,
-            "serialnum":    this.domain.selectedListRow.serialnum,
+            "partNumber": this.domain.selectedListRow.partNumber,
+            "serialnum": this.domain.selectedListRow.serialnum,
             "businessUnit": this.domain.selectedListRow.businessUnit
         };
         this.serialNumAssignmentsFormViewService.getGSerialAssignHistList(params).subscribe(data =>{
@@ -306,7 +305,7 @@ export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonCont
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         let doLogout = true;
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 if (this.domain.dataChanged) {
                     doLogout = false;
@@ -315,14 +314,14 @@ export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonCont
                     return false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
             case "unloadHandler": {
                 super.cleanup("unloadHandler");
                 break;
             }
-            case "tip:logout":
+            case "tip!: logout":;
                 doLogout = false;
                 break;
         }
@@ -346,12 +345,12 @@ export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonCont
 
     updateItemStatus(): void {
         let params: TraceElementStatusQueryRequestDTO = {
-            "businessUnit":  this.userData.businessUnit,
-            "partNumber":    this.domain.queryObject.partNumber,
-            "serialNumber":  this.domain.selectedListRow.serialnum,
-            "workOrder":     this.domain.queryObject.workOrder,
+            "businessUnit": this.userData.businessUnit,
+            "partNumber": this.domain.queryObject.partNumber,
+            "serialNumber": this.domain.selectedListRow.serialnum,
+            "workOrder": this.domain.queryObject.workOrder,
             "lastOperation": this.domain.queryObject.lastOperation,
-            "operator":      this.domain.queryObject.operator,
+            "operator": this.domain.queryObject.operator
         };
         this.serialNumAssignmentsFormViewService.getTraceElementStatusQueryResult(params).subscribe(data =>{
             if (data.message) {
@@ -364,12 +363,12 @@ export class SerialNumAssignmentsFormView extends SerialNumAssignmentsCommonCont
 
     openUidForm() {
         let rows = [ {
-            "partNumber":      this.domain.selectedListRow.partNumber,
-            "serialNumber":    this.domain.selectedListRow.serialnum,
-            "storedUid":       this.domain.selectedListRow.storedUid,
-            "rawUid":          this.domain.selectedListRow.rawUid,
+            "partNumber": this.domain.selectedListRow.partNumber,
+            "serialNumber": this.domain.selectedListRow.serialnum,
+            "storedUid": this.domain.selectedListRow.storedUid,
+            "rawUid": this.domain.selectedListRow.rawUid,
             "concatenatedUid": this.domain.selectedListRow.concatenatedUid,
-            "isViewOnly":      this.isSerialNumAssignmentsViewOnly()
+            "isViewOnly":      this.isSerialNumAssignmentsViewOnly();
         } ];
 
         this.tipUidFormComponent.openUidForm(this, rows, true);

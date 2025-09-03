@@ -38,7 +38,7 @@ import { TipUidFormModule } from "src/sm_client/app/components/common/uidForm/ti
         TipQaUiModule,
         TipDownloadFileModule,
         TipUidFormModule
-    ],
+    ]
 })
 class SfeIpInspectResultModule { }
 

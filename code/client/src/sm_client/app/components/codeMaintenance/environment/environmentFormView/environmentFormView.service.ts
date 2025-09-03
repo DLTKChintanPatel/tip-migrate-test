@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { EnvironmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/environmentUpdateRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class EnvironmentFormViewService {

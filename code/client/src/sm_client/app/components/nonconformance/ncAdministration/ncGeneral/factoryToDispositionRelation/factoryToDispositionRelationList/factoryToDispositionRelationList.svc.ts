@@ -4,7 +4,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class FactoryToDispositionRelationListService {
@@ -19,17 +19,17 @@ export class FactoryToDispositionRelationListService {
             {
                 "alignment": 'center',
                 "dataField": 'factoryCode',
-                "caption":   lang['FACTORY_CODE']
+                "caption": lang['FACTORY_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'factoryDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             }
         ];
         return columns;

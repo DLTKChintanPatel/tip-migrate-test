@@ -57,25 +57,25 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     @Input() moduleType: any;
     @Output() onOkClicked = new EventEmitter<popupOkClickType>();
     @Output() onCancelClicked = new EventEmitter<void>();
-    angularDataService: AngularDataService;
-    userData: any;
-    name: string;
-    currentPopupData: any;
-    currentPopupHistDataList: any[];
-    currentPopupHistData: any;
-    currentPopupInfo: TipPopupUiElement;
-    currentPopupHistInfo: TipPopupUiElement;
+    angularDataService: AngularDataService,
+    userData: any,
+    name: string,
+    currentPopupData: any,
+    currentPopupHistDataList: any[],
+    currentPopupHistData: any,
+    currentPopupInfo: TipPopupUiElement,
+    currentPopupHistInfo: TipPopupUiElement,
     screenIsViewOnly: boolean = false;
-    popupId: number;
-    record: any;
-    lineItem: any;
-    letter: string;
-    letterOrd: number;
-    isPreview: boolean;
-    isRequired: boolean;
-    dataEdited: boolean;
+    popupId: number,
+    record: any,
+    lineItem: any,
+    letter: string,
+    letterOrd: number,
+    isPreview: boolean,
+    isRequired: boolean,
+    dataEdited: boolean,
     lineNumber: number = 0;
-    activeTabTitle: HTMLElement;
+    activeTabTitle: HTMLElement,
     tabTitlePrefix: string = 'tabTitle';
     activeClassName: string = 'active';
     activeTabIndex: number = 0;
@@ -89,9 +89,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     additionalParams: PopupAdditionalParamsType;
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    moduleSn: any;
-    dropDownStaticValues: any[];
-    isDataSaveEnabled: boolean;
+    moduleSn: any,
+    dropDownStaticValues: any[],
+    isDataSaveEnabled: boolean,
     logInIdFoRespForDefect: number;
     @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
         this.workCenterFindForm.componentSetter(element);
@@ -115,11 +115,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         this.partNumberFindForm.componentSetter(element);
     }
 
-    auditGridContainer: string;
-	auditGridGenericName: string;
+    auditGridContainer: string,
+	auditGridGenericName: string,
 	auditGridConfig: TipGridConfig<any>;
 	@ViewChild('popupAuditTrailGrid') auditDataGrid: GridComponent;
-    selectedFieldForFindForm: string;
+    selectedFieldForFindForm: string,
     selectedFieldDesc: string;
 
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -149,7 +149,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             "popupTitle": "",
             "model": "",
             "moduleType": "",
-            "auditTrail": false,
+            "auditTrail": false
         };
         this.currentPopupHistInfo = lodash.cloneDeep(this.currentPopupInfo);
         this.currentPopupData = {};
@@ -200,7 +200,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     prepareParamsForOkFunction() {
         let popupParams: TipPopupRequestResponseDTO = {
             popupId: this.popupId,
-            moduleType: this.moduleType,
+            moduleType: this.moduleType
         };
         let params = lodash.cloneDeep(this.currentPopupData);
         let popupElements: TipQaUiElement[] = this.extractSubElements(this.currentPopupInfo.elements);
@@ -291,9 +291,9 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     fetchTextFromMtsn(moduleType: string, textField: string, mtsnField: string, fromAuditTrail: boolean = false): Promise<void> {
         let mtsn = fromAuditTrail ? this.currentPopupHistData[mtsnField] : this.currentPopupData[mtsnField];
         let memoTextRequestObj: MemoRequestDTO = {
-            "moduleType":   moduleType,
-            "rStatus":      "A",
-            "mtsn":         mtsn,
+            "moduleType": moduleType,
+            "rStatus": "A",
+            "mtsn": mtsn,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -457,15 +457,15 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
     openLocationFindForm(): void {
         this.locationFindForm.loadComponent().then(element => {
             let findFormParams = {
-                "moduleType":               "NC"
-            };
+                "moduleType": "NC"
+            },
             element.showFindForm(findFormParams);
         });
     }
 
     openLoginIdFindForm(loginIdFromRespForDefect : number): void{
         this.loginIdFindForm.loadComponent().then(element => {
-            this.logInIdFoRespForDefect = loginIdFromRespForDefect;
+            this.logInIdFoRespForDefect = loginIdFromRespForDefect,
             element.showFindForm();
         })
     }
@@ -692,11 +692,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             return Promise.resolve(true);
         } else {
             let params: FindFormLoginIdRequestDTO = {
-                "loginId":      optionLoginId,
+                "loginId": optionLoginId,
                 "businessUnit": this.userData.businessUnit
             };
             return firstValueFrom(this.angularDataService.getLoginIdList(params)).then(data => {
-                data = data.body;
+                data = data.body,
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     return this.showWarningMessage(warningMessage).then(() => {
@@ -767,12 +767,12 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         }
         else {
             let params : FindFormWorkCenterRequestDTO = {
-                "workCenter" : workCenterResp, 
-                "rStatus" : 'A', 
-                "businessUnit" : this.userData.businessUnit
+                "workCenter" !: workCenterResp;
+                "rStatus" !: 'A';
+                "businessUnit" !: this.userData.businessUnit;
             };
             return firstValueFrom(this.angularDataService.findWorkCenterList(params)).then(data => {
-                data = data.body;
+                data = data.body,
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     return this.showWarningMessage(warningMessage).then(() => {
@@ -867,11 +867,11 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
         if(!isNullOrUndefinedOrOnlySpaces(fieldData) && type != null) {
             this.infoDrillDownComponent.loadComponent().then(element => {
                 let params: InfoDrilldownRequestDTO = {
-                    "drilldownValue":  fieldData,
+                    "drilldownValue": fieldData,
                     "drilldownValue2": fieldData2,
-                    "businessUnit":    this.userData.businessUnit,
-                    "drilldownType":   type
-                };
+                    "businessUnit": this.userData.businessUnit,
+                    "drilldownType": type
+                },
                 element.showInfoDrilldown(caption, params);
             })
         }
@@ -1020,12 +1020,12 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 }
 
 export type TipPopupUiElement = {
-    popupId: number;
+    popupId: number,
     popupTitle: string;
     popupAuditTitle?: string;
-    model: string;
-    moduleType: string;
-    auditTrail: boolean;
+    model: string,
+    moduleType: string,
+    auditTrail: boolean,
     elements: TipQaUiElement[];
     subElements?: TipQaUiElement[];
     prepareElements?(self: TipPopupComponent, fromAuditTrail?: boolean): void;
@@ -1050,7 +1050,7 @@ export type PopupAdditionalParamsType = {
 }
 
 export type TipPopupParamsType = {
-    popupId: number;
+    popupId: number,
     screenIsViewOnly: boolean; 
     letter?: string; 
     record?: any;

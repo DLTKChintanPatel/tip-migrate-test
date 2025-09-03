@@ -11,7 +11,7 @@ import { WoOpStepResultTextDTO } from 'src/sm_client/app/common/dataservice/dto/
 
 export class WorkInstructionCommonController extends  BaseComponentController  {
 
-    pnData: GItemMaster;
+    pnData: GItemMaster,
     pnQueryRouteCode: string;
 
     //@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
@@ -37,7 +37,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                     this.domain.workInstructions.header.routingSequenceId = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.routingSequenceId);
                 }
                 break;
-            case "workOrder":
+            case "workOrder":;
                 if ( this.domain.workInstructions.selectedWo ) {
                     this.populateHeaderForWorkOrderType();
                     this.domain.planningApprovalType = this.domain.workInstructions.selectedWo.woPlanningApprovalType ? lodash.cloneDeep(this.domain.workInstructions.selectedWo.woPlanningApprovalType) : lodash.cloneDeep(this.domain.workInstructions.selectedWo.planningApprovalType);
@@ -144,24 +144,23 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         }
         let selectedRecord = this.domain.workInstructions.header;
         let params = {
-            "businessUnit":     this.userData.businessUnit,
-            "operationCode":    selectedOpStep.operationCode,
-            "partNumber":       selectedRecord ? selectedRecord.partNumber : null,
-            "partRevision":     selectedRecord ? selectedRecord.partRevision : null,
-            "workOrder":        selectedRecord ? selectedRecord.workOrder : null,
-            "stepOrder":        selectedOpStep.stepOrder,
-            "stepOrderSub":     selectedOpStep.stepOrderSub,
-            "routeCode":        selectedRecord.routeCode,
-            "routeNumber":      selectedRecord.routingNumber,
-            'planNumber':       selectedOpStep ? selectedOpStep.planNumber : null,
-            'planRevision':     selectedOpStep ? selectedOpStep.planRevision : null,
-            'manageByRoute':    this.domain.workInstructions.queryType == 'routing' ? true : false,
-            'opcodeRevision':   selectedOpStep.opcodeRevision,
-            'goperationHistPk': selectedOpStep.goperationHistPk
+            "businessUnit": this.userData.businessUnit,
+            "operationCode": selectedOpStep.operationCode,
+            "partNumber": selectedRecord ? selectedRecord.partNumber : null,
+            "partRevision": selectedRecord ? selectedRecord.partRevision : null,
+            "workOrder": selectedRecord ? selectedRecord.workOrder : null,
+            "stepOrder": selectedOpStep.stepOrder,
+            "stepOrderSub": selectedOpStep.stepOrderSub,
+            "routeCode": selectedRecord.routeCode,
+            "routeNumber": selectedRecord.routingNumber,
+            'planNumber'!: selectedOpStep ? selectedOpStep.planNumber : null;
+            'planRevision'!: selectedOpStep ? selectedOpStep.planRevision : null;
+            'manageByRoute':    this.domain.workInstructions.queryType == 'routing' ? true !: false;
+            'opcodeRevision'!: selectedOpStep.opcodeRevision;
+            'goperationHistPk'!: selectedOpStep.goperationHistPk;
 
         };
-        this.angularDataService.getWorkInstructionList( params ).pipe(map(response => response.body))
-            .subscribe( data => {
+        this.angularDataService.getWorkInstructionList( params ).pipe(map(response => response.body)).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'workInstruction: ', data );
                 if ( data?.message ) {
                     this.warningMessage = data.message;
@@ -173,18 +172,16 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                         if (this.domain.workInstructions.queryType == 'routing') {
                             params.routeCode = null;
                             params.routeNumber = null;
-                            this.angularDataService.getWorkInstructionList(params).pipe(map(response => response.body))
-                                .subscribe(data2 => {
-                                    this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
+                            this.angularDataService.getWorkInstructionList(params).pipe(map(response => response.body)).subscribe(data2 => {
+                                    this.domain.workInstructions.specificInstructionList = data2.specInstructionList,
                                     this.proceedToNavigation();
                                 });
                         } else {
                             params.workOrder = selectedRecord ? selectedRecord.workOrder : null;
                             params.routeCode = selectedRecord.templateRouteCodeUsed;
                             params.routeNumber = selectedRecord.templateRouteNumberUsed;
-                            this.angularDataService.getWorkInstructionList(params).pipe(map(response => response.body))
-                                .subscribe(data2 => {
-                                    this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
+                            this.angularDataService.getWorkInstructionList(params).pipe(map(response => response.body)).subscribe(data2 => {
+                                    this.domain.workInstructions.specificInstructionList = data2.specInstructionList,
                                     this.proceedToNavigation();
                                 });
                         }
@@ -240,7 +237,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
             let keysToUpdate = [ "holdStepOrder", "holdStepOrderSub", "routeRev", "workOrderRevision", "whoModifiedRouting", "dateModifiedRouting", "planApprovalStatus", "changeEventParentWorkOrder", "changeEventNum" ];
             let nullAllowed = new Set([ "holdStepOrder", "holdStepOrderSub", "changeEventParentWorkOrder" ]);
             keysToUpdate
-                .filter(key => sourceWorkOrderObj[key] != null || nullAllowed.has(key))
+                .filter(key => sourceWorkOrderObj[key] != null || nullAllowed.has(key));
                 .forEach(key => targetWorkOrderObj[key] = sourceWorkOrderObj[key]);
         }
     }
@@ -268,13 +265,12 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     getWoStepRelation ( req, fromChangeEvent?: boolean ) {
         return new Promise<boolean>((resolve, reject) => {
             let params = {
-                "workOrder":    req.workOrder,
-                "routeRev":     req.routeRev,
+                "workOrder": req.workOrder,
+                "routeRev": req.routeRev,
                 "businessUnit": this.userData.businessUnit
             };
     
-            this.angularDataService.getWoOpStepRel( params ).pipe(map(response => response.body))
-                .subscribe( data => {
+            this.angularDataService.getWoOpStepRel( params ).pipe(map(response => response.body)).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'operationList: ', data );
                     if ( data.message ) {
                         this.warningMessage = data.message;
@@ -293,12 +289,11 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         this.clearSpecificInstructionDomain();
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "planNumber":   selectedRecord ? selectedRecord.planNumber : null,
+            "planNumber": selectedRecord ? selectedRecord.planNumber : null,
             "planRevision": selectedRecord ? selectedRecord.planRevision : null,
-            "workOrder":    selectedRecord ? selectedRecord.workOrder : null,
+            "workOrder": selectedRecord ? selectedRecord.workOrder : null
         };
-        this.angularDataService.getWorkinstructionListForWorkOrder( params ).pipe(map(response => response.body))
-            .subscribe( data => {
+        this.angularDataService.getWorkinstructionListForWorkOrder( params ).pipe(map(response => response.body)).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'workInstruction: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;
@@ -312,17 +307,16 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     getRoutingStepRelation ( req ) {
         return new Promise<void>((resolve, reject) => {
             let params = {
-                "businessUnit":      this.userData.businessUnit,
-                "routeCode":         req.routeCode,
+                "businessUnit": this.userData.businessUnit,
+                "routeCode": req.routeCode,
                 // "routeRev":             req.routeRev,
-                "routeNumber":       req.routeNumber,
+                "routeNumber": req.routeNumber,
                 "routingSequenceId": req.routingSequenceId,
-                "planNumber":        req.planNumber,
-                "planRevision":      req.planRevision,
-                "mrpRouteRev":       req.mrpRouteRev
+                "planNumber": req.planNumber,
+                "planRevision": req.planRevision,
+                "mrpRouteRev": req.mrpRouteRev
             };
-            this.angularDataService.getRoutingStepRelation(params)
-                .subscribe( data => {
+            this.angularDataService.getRoutingStepRelation(params).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'routingStep: ', data );
                     if ( data.message ) {
                         this.warningMessage = data.message;
@@ -345,13 +339,12 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
             return;
         }
         let changeCommentsMemoReqDto: MemoRequestDTO = {
-            "moduleType":   "G",
-            "rStatus":      "A",
-            "mtsn":         mtsn,
+            "moduleType": "G",
+            "rStatus": "A",
+            "mtsn": mtsn,
             "businessUnit": this.userData.businessUnit
         };
-        this.angularDataService.getMemoText(changeCommentsMemoReqDto).pipe(map(response => response.body))
-            .subscribe(data => {
+        this.angularDataService.getMemoText(changeCommentsMemoReqDto).pipe(map(response => response.body)).subscribe(data => {
                 if(data.text) {
                     this.domain.workInstructions.header.changeCommentsText = lodash.cloneDeep(data.text);
                     this.domain.workInstructions.selectedWo.changeCommentsText = lodash.cloneDeep(data.text);

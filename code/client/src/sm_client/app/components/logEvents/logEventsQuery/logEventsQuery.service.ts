@@ -8,7 +8,7 @@ import {FailureModeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/
 import {LogEventSummaryListRequestDTO} from "src/sm_client/app/common/dataservice/dto/logEventSummaryListRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class LogEventsQueryService {
@@ -18,12 +18,12 @@ export class LogEventsQueryService {
     }
 
     getEventList(params: EventListRequestDTO) {
-        return this.angularDataService.getEventList(params)
+        return this.angularDataService.getEventList(params);
             .pipe(map(response => response.body));
     }
 
     getLogEventSummaryList(params: LogEventSummaryListRequestDTO) {
-        return this.angularDataService.getLogEventSummaryList(params)
+        return this.angularDataService.getLogEventSummaryList(params);
             .pipe(map(response => response.body));
     }
 }

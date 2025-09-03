@@ -6,7 +6,7 @@ import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.s
 import {TraceableConfigurationDomain} from "../traceableConfiguration.domain";
 
 export class TcManageIndentureCommmonController extends BaseComponentController {
-    domain: TraceableConfigurationDomain;
+    domain: TraceableConfigurationDomain,
     navigationService: NavigationService;
 
     constructor(name: string, traceableConfigurationDomain: TraceableConfigurationDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -44,25 +44,25 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
         if (recordSn && !this.domain.isShopFloorTc) {
             let recordSnList = [];
             switch (moduleName) {
-                case "NC":
+                case "NC":;
                     recordSnList.push({ "ncnumber": recordSn });
                     if (recordSnList.length > 0) {
                         this.generateNcQueryDataAndMove(recordSnList);
                     }
                     break;
-                case "RI":
+                case "RI":;
                     recordSnList.push({ "receiverNumber": recordSn });
                     if (recordSnList.length > 0) {
                         this.generateRiQueryDataAndMove(recordSnList);
                     }
                     break;
-                case "IP":
+                case "IP":;
                     recordSnList.push({ "ipsn": recordSn });
                     if (recordSnList.length > 0) {
                         this.generateIpQueryDataAndMove(recordSnList);
                     }
                     break;
-                default:
+                default:;
                     break;
             }
         }
@@ -73,12 +73,12 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
             "conditions": ""
         };
         let cond = {
-            "relation":   "AND",
-            "conditions": [
+            "relation": "AND",
+            "conditions": [,
                 {
-                    "columnValue":    115,
+                    "columnValue": 115,
                     "operationValue": "10",
-                    "criteriaValue":  [ ]
+                    "criteriaValue": [ ]
                 }]
         };
         cond.conditions[0].criteriaValue = ncList.map(elem => elem.ncnumber);
@@ -93,12 +93,12 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
             "conditions": ""
         };
         let cond = {
-            "relation":   "AND",
-            "conditions": [
+            "relation": "AND",
+            "conditions": [,
                 {
-                    "columnValue":    385,
+                    "columnValue": 385,
                     "operationValue": "10",
-                    "criteriaValue":  [ ]
+                    "criteriaValue": [ ]
                 }]
         };
         cond.conditions[0].criteriaValue = riRecList.map(elem => elem.receiverNumber);
@@ -113,12 +113,12 @@ export class TcManageIndentureCommmonController extends BaseComponentController 
             "conditions": ""
         };
         let cond = {
-            "relation":   "AND",
-            "conditions": [
+            "relation": "AND",
+            "conditions": [,
                 {
-                    "columnValue":    532,
+                    "columnValue": 532,
                     "operationValue": "10",
-                    "criteriaValue":  [ ]
+                    "criteriaValue": [ ]
                 }]
         };
         cond.conditions[0].criteriaValue = ipRecList.map(elem => elem.ipsn);

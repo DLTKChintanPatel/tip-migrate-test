@@ -21,11 +21,11 @@ import { DesignAuthorityCommonController } from '../designAuthorityCommon.contro
     ]
 })
 export class DesignAuthorityQuery extends DesignAuthorityCommonController implements OnInit, OnDestroy {
-    designAuthorityQueryService: DesignAuthorityQueryService;
-    angularDataService: AngularDataService;
-    domain: DesignAuthorityDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    designAuthorityQueryService: DesignAuthorityQueryService,
+    angularDataService: AngularDataService,
+    domain: DesignAuthorityDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
     constructor(designAuthorityQueryService: DesignAuthorityQueryService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
@@ -56,7 +56,7 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
         this.domain.userData = {
             designAuthority: null,
             description: null,
-            usingChildren: false,
+            usingChildren: false
         };
         this.domain.active = true;
     }
@@ -65,13 +65,12 @@ export class DesignAuthorityQuery extends DesignAuthorityCommonController implem
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
             "designAuthority": this.domain.userData.designAuthority,
-            "description":     this.domain.userData.description,
-            "rStatus":         this.domain.active == true ? "A" : "I",
-            "businessUnit":    this.userData.businessUnit,
-            "queryLbu":        this.domain.userData.usingChildren
+            "description": this.domain.userData.description,
+            "rStatus":         this.domain.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.designAuthorityQueryService.getDesignAuthorityList( params ).toPromise()
-            .then( data => {
+        this.designAuthorityQueryService.getDesignAuthorityList( params ).toPromise().then( data => {
                 // TODO: Fix hlog usage - $log.info( 'getDesignAuthorityList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

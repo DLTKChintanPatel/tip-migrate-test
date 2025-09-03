@@ -10,7 +10,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ChLoginIdRelationService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
@@ -41,34 +41,34 @@ export class ChLoginIdRelationService implements RelationTabServiceInterface {
     getListGridColumns ( lang ) {
         let columns: TipGridColumn[] = [
             {
-                "id":        'chloginid',
+                "id": 'chloginid',
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   lang.LOGIN_ID,
+                "caption": lang.LOGIN_ID,
                 "editCellTemplate": 'loginIdEditTemplate',
-                "cellTemplate": "loginIdViewTemplate",
+                "cellTemplate": "loginIdViewTemplate"
             },
             {
-                "id":           'chfirstName',
-                "alignment":    'center',
-                "dataField":    'firstName',
-                "caption":      lang.FIRST_NAME,
+                "id": 'chfirstName',
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption": lang.FIRST_NAME,
                 "allowEditing": false
             },
             {
-                "id":           'chlastName',
-                "alignment":    'center',
-                "dataField":    'lastName',
-                "caption":      lang.LAST_NAME,
+                "id": 'chlastName',
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption": lang.LAST_NAME,
                 "allowEditing": false
             },
             {
-                "id":                 'chuseAsPrimary',
-                "alignment":          'center',
-                "dataField":          'useAsPrimary',
-                "caption":            lang.PRIMARY_CH_EMAIL_RECIPIENT,
-                "allowEditing":       true,
-                "dataType":           'boolean',
+                "id": 'chuseAsPrimary',
+                "alignment": 'center',
+                "dataField": 'useAsPrimary',
+                "caption": lang.PRIMARY_CH_EMAIL_RECIPIENT,
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.useAsPrimary == 'T' || data.useAsPrimary == true) ? true : false;
                     return cellvalue;
@@ -79,12 +79,12 @@ export class ChLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
-                "id":                 'chuseAsEscalation',
-                "alignment":          'center',
-                "dataField":          'useAsEscalation',
-                "caption":            lang.USE_FOR_CH_ESCALATION,
-                "allowEditing":       true,
-                "dataType":           'boolean',
+                "id": 'chuseAsEscalation',
+                "alignment": 'center',
+                "dataField": 'useAsEscalation',
+                "caption": lang.USE_FOR_CH_ESCALATION,
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.useAsEscalation == 'T' || data.useAsEscalation == true) ? true : false;
                     return cellvalue;
@@ -95,24 +95,24 @@ export class ChLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
-                "id":                 'chwhoModified',
-                "alignment":          'center',
-                "dataField":          'whoModified',
-                "caption":            lang.REVISED_BY,
-                "allowEditing":       false,
-                "cssClass":           'readonly',
+                "id": 'chwhoModified',
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass": 'readonly',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.whoModified) ? data.whoModified : null;
                     return cellvalue;
                 }
             },
             {
-                "id":                 'chdateModified',
-                "alignment":          'center',
-                "dataField":          'dateModified',
-                "caption":            lang.DATE_REVISED,
-                "allowEditing":       false,
-                "cssClass":           'readonly',
+                "id": 'chdateModified',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang.DATE_REVISED,
+                "allowEditing": false,
+                "cssClass": 'readonly',
                 "calculateCellValue":  (data) => {
                     let cellvalue = (data.dateModified) ? this.angularDataService.dateToFrmtDateDetailed(data.dateModified) : null;
                     return cellvalue;
@@ -120,12 +120,12 @@ export class ChLoginIdRelationService implements RelationTabServiceInterface {
                 "dataType": 'date'
             },
             {
-                "id":           'chbusinessUnit',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "id": 'chbusinessUnit',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }];
         return columns;
     }

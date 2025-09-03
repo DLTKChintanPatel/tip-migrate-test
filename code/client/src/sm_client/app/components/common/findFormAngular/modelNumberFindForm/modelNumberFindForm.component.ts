@@ -29,8 +29,8 @@ export class ModelNumberFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ModelNumberFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: ModelNumberFindFormType;
-    userData: any;
+    findFormData: ModelNumberFindFormType,
+    userData: any,
     gridInfo: FindFormGridInfo<GModelNumber> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -43,20 +43,20 @@ export class ModelNumberFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = "modelNumberListGridContainer";
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(,
                 gridContainer, 
                 this.getModelNumberListGridColumns(), 
                 this.multiSelect, 
-                this.modelNumberGridClickOK.bind(this)
+                this.modelNumberGridClickOK.bind(this);
                 ),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,17 +65,17 @@ export class ModelNumberFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'modelNumber',
-                "caption":   this.lang.MODEL_NUMBER,
+                "caption": this.lang.MODEL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'modelDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -88,14 +88,13 @@ export class ModelNumberFindFormComponent implements OnInit {
         }
         this.gridInfo.gridData = [];
         let params = {
-            "modelNumber":         this.findFormData.modelNumber,
-            "modelDesc":           this.findFormData.modelDesc,
-            "businessUnit":        this.userData.businessUnit,
+            "modelNumber": this.findFormData.modelNumber,
+            "modelDesc": this.findFormData.modelDesc,
+            "businessUnit": this.userData.businessUnit,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 
-        this.angularDataService.findModelNumberList(params)
-            .subscribe(data =>{
+        this.angularDataService.findModelNumberList(params).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
@@ -107,7 +106,7 @@ export class ModelNumberFindFormComponent implements OnInit {
     }
 
     modelNumberGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

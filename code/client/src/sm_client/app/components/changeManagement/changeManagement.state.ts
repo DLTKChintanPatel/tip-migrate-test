@@ -13,7 +13,7 @@ import { ChangeManagementComponent } from "./changeManagement.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { ChangeManagementComponent } from "./changeManagement.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/changemanagement'])
+// this.router.navigate(['/changemanagement']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('changeManagement')])
+// this.router.navigate([this.navigationService.getRouteForState('changeManagement')]);

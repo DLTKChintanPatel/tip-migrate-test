@@ -66,21 +66,21 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 export class GtProcessPmResultsComponent extends GtResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    maintSchedulingContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    maintSchedulingGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    maintSchedulingGridData: GtPreventMaintenance[];
-    historyList: StandardToolUsedHistoryObj[];
-    loadDataFlag: boolean;
-    maintSchedulingGridConfig: TipGridConfig<any>;
-    savedDataWarningMsgs: string[];
-    userAcceptedAllWarnings: boolean;
-    skipPassFailValidation: boolean;
-    toolValidWarningAccepted: boolean;
-    pmResultDataModified: boolean;
-    orignalPrevMaintRec: GtUpdateCaliResultsRequestObj;
-    gtMaster: GtMaster;
-    inspectorsRemarksSettings: TipAttachmentSettings;
-    lookUpUIElementById: any;
+    maintSchedulingContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    maintSchedulingGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    maintSchedulingGridData: GtPreventMaintenance[],
+    historyList: StandardToolUsedHistoryObj[],
+    loadDataFlag: boolean,
+    maintSchedulingGridConfig: TipGridConfig<any>,
+    savedDataWarningMsgs: string[],
+    userAcceptedAllWarnings: boolean,
+    skipPassFailValidation: boolean,
+    toolValidWarningAccepted: boolean,
+    pmResultDataModified: boolean,
+    orignalPrevMaintRec: GtUpdateCaliResultsRequestObj,
+    gtMaster: GtMaster,
+    inspectorsRemarksSettings: TipAttachmentSettings,
+    lookUpUIElementById: any,
     generalFields: TipQaUiElement[];
     @ViewChild("inspectorsRemarks") inspectorsRemarksAttachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild('inspRemarkContainer') inspRemarkContainerEditorComponent: DxHtmlEditorComponent;
@@ -93,17 +93,17 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     reassigneeFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     maintenanceDetails = new LazyLoadedChildHelper<MaintenanceDetailsComponent>();
-    remarkText: string;
-    warningYesNoMessage: string;
-    critCodeString: string;
-    focusId: string;
-    warningYesNoMessage2: string;
+    remarkText: string,
+    warningYesNoMessage: string,
+    critCodeString: string,
+    focusId: string,
+    warningYesNoMessage2: string,
     validData: boolean;
     @ViewChild('stdToolNum') stdToolNumDataGrid: GridComponent;
     @ViewChild('maintScheduling') maintSchedulingDataGrid: GridComponent; 
-    gridKey: any;
-    selectedRelationIndex: number;
-    isContentLoaded: boolean;
+    gridKey: any,
+    selectedRelationIndex: number,
+    isContentLoaded: boolean,
     prevAttachGrp: number;
     
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
@@ -228,9 +228,9 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     loadData(): void {
         if (this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit) {
             let params: GtProcCalibPmResultsRequestDTO = {
-                "gtsn":         this.domain.gtSelectRow.gtsn,
+                "gtsn": this.domain.gtSelectRow.gtsn,
                 "businessUnit": this.domain.gtSelectRow.businessUnit,
-                "toolNum":      this.domain.gtSelectRow.toolNum
+                "toolNum": this.domain.gtSelectRow.toolNum
             };
             this.gtProcessPmResultsService.getGtCalibrationRecord(params).subscribe(data => {
                 if (data.message) {
@@ -255,7 +255,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                             ncRecord: {
                                 ncNumber: this.tipSharedService.navigationService.getCurrentParams().ncNumber,
                                 ncStatus: this.tipSharedService.navigationService.getCurrentParams().ncStatus,
-                                ncsn: this.tipSharedService.navigationService.getCurrentParams().ncsn,
+                                ncsn: this.tipSharedService.navigationService.getCurrentParams().ncsn
                             },
                             selectedLetters: null
                         }
@@ -274,9 +274,9 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     loadPmSchedulingGridData(): Promise<unknown> {
         if (this.domain.gtSelectRow.gtsn > 0 && this.domain.gtSelectRow.businessUnit) {
             let params: GtProcCalibPmResultsRequestDTO = {
-                "gtsn":         this.domain.gtSelectRow.gtsn,
+                "gtsn": this.domain.gtSelectRow.gtsn,
                 "businessUnit": this.domain.gtSelectRow.businessUnit,
-                "toolNum":      this.domain.gtSelectRow.toolNum
+                "toolNum": this.domain.gtSelectRow.toolNum
             };
             return firstValueFrom(this.gtProcessPmResultsService.getGtPmSchedulingList(params)).then(data => {
                 if (data.message) {
@@ -336,15 +336,15 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     setAttachmentSettings(): void {
         this.inspectorsRemarksSettings = {
-            "isViewOnly":          this.isReadOnlyOrNoEditClsAccess(),
-            "moduleType":          "GT",
+            "isViewOnly": this.isReadOnlyOrNoEditClsAccess(),
+            "moduleType": "GT",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.inspectorsRemarksSettings);
         this.domain.allAttachmentBar = [ this.inspectorsRemarksAttachmentBarComponent ];
@@ -353,7 +353,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     loadResultRemarks(): void {
         this.currentPrevMaintRec.isRemarkRevised = 'F';
         this.getMemoText(this.currentPrevMaintRec.calRecMtsn).then(data => {
-            this.currentPrevMaintRec.remarkText = data;
+            this.currentPrevMaintRec.remarkText = data,
             this.orignalPrevMaintRec.remarkText = data;
         }).catch(err => {
             this.warningMessage = this.getVariMessage(err);
@@ -379,8 +379,8 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
             "mode": 'infinite'
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.height = 300;
 
@@ -416,160 +416,160 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     defaultUiFields(): void {
         this.generalFields = [ {
-            "id":                "startDate",
-            "elementType":       "date",
-            "displayLabelID":    "DATE_STARTED",
-            "isVisible":         true,
-            "isReadOnly":        false,
-            "dataSource":        this.currentPrevMaintRec,
-            "bindValue":         "startDate",
-            "ngChangeEvent":     this.screenDataModified.bind(this),
+            "id": "startDate",
+            "elementType": "date",
+            "displayLabelID": "DATE_STARTED",
+            "isVisible": true,
+            "isReadOnly": false,
+            "dataSource": this.currentPrevMaintRec,
+            "bindValue": "startDate",
+            "ngChangeEvent": this.screenDataModified.bind(this)
         },
         {
-            "id":                      "supplier",
-            "elementType":             "searchableinput",
-            "displayLabelID":          "SUPPLIER",
-            "isVisible":               true,
-            "isReadOnly":              true,
-            "dataSource":              this.currentPrevMaintRec,
-            "bindValue":               "supplier",
-            "ngClickEvent":            this.handleSupplierFindForm.bind(this),
-            "isRequiredIconVisible":   false,
-            "ngChangeEvent":           this.screenDataModified.bind(this),
-            "ngBlurEvent":             this.checkSupplier.bind(this),
-            "isDrilldown":             true,
-            "drilldownClickEvent":     this.supplierDrillDownOpen.bind(this)
+            "id": "supplier",
+            "elementType": "searchableinput",
+            "displayLabelID": "SUPPLIER",
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.currentPrevMaintRec,
+            "bindValue": "supplier",
+            "ngClickEvent": this.handleSupplierFindForm.bind(this),
+            "isRequiredIconVisible": false,
+            "ngChangeEvent": this.screenDataModified.bind(this),
+            "ngBlurEvent": this.checkSupplier.bind(this),
+            "isDrilldown": true,
+            "drilldownClickEvent":     this.supplierDrillDownOpen.bind(this);
 
         },
         {
-            "id":                    "siteCode",
-            "elementType":           "dropdown",
-            "displayLabelID":        "SITE_CODE",
-            "isVisible":             true,
-            "isReadOnly":            true,
-            "dataSource":            this.currentPrevMaintRec,
-            "bindValue":             "siteCode",
+            "id": "siteCode",
+            "elementType": "dropdown",
+            "displayLabelID": "SITE_CODE",
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.currentPrevMaintRec,
+            "bindValue": "siteCode",
             "isRequiredIconVisible": false,
-            "ngChangeEvent":         this.screenDataModified.bind(this),
-            "dropdownselection":     "siteCodeList",
-            "helpdoc_key":           "SITE_CODE"
+            "ngChangeEvent": this.screenDataModified.bind(this),
+            "dropdownselection": "siteCodeList",
+            "helpdoc_key": "SITE_CODE"
         },
         {
-            "id":                "cirtificateNumber",
-            "elementType":       "input",
-            "displayLabelID":    "CERTIFICATE_NUMBER",
-            "isVisible":         true,
-            "isReadOnly":        true,
-            "dataSource":        this.currentPrevMaintRec,
-            "bindValue":         "cirtificateNumber",
-            "ngChangeEvent":     this.screenDataModified.bind(this),
-            "helpdoc_key":       "CERTIFICATE_NUMBER"
+            "id": "cirtificateNumber",
+            "elementType": "input",
+            "displayLabelID": "CERTIFICATE_NUMBER",
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.currentPrevMaintRec,
+            "bindValue": "cirtificateNumber",
+            "ngChangeEvent": this.screenDataModified.bind(this),
+            "helpdoc_key": "CERTIFICATE_NUMBER"
         },
         {
-            "id":                "completeDate",
-            "elementType":       "date",
-            "displayLabelID":    "DATE_PM_COMPLETED",
-            "isVisible":         true,
-            "isReadOnly":        false,
-            "dataSource":        this.currentPrevMaintRec,
-            "bindValue":         "completeDate",
-            "ngChangeEvent":     this.screenDataModified.bind(this),
-            "helpdoc_key":       "DATE_CALIBRATION_COMPLETED"
+            "id": "completeDate",
+            "elementType": "date",
+            "displayLabelID": "DATE_PM_COMPLETED",
+            "isVisible": true,
+            "isReadOnly": false,
+            "dataSource": this.currentPrevMaintRec,
+            "bindValue": "completeDate",
+            "ngChangeEvent": this.screenDataModified.bind(this),
+            "helpdoc_key": "DATE_CALIBRATION_COMPLETED"
         },
         {
-            "id":                "endLogin",
-            "elementType":       "mixedcasesearchableinput",
-            "displayLabelID":    "COMPLETED_BY",
-            "isVisible":         true,
-            "isReadOnly":        false,
-            "dataSource":        this.currentPrevMaintRec,
-            "bindValue":         "endLogin",
-            "ngChangeEvent":     this.screenDataModified.bind(this),
-            "ngClickEvent":      this.openAssignedToFindForm.bind(this),
-            "helpdoc_key":       "COMPLETED_BY"
+            "id": "endLogin",
+            "elementType": "mixedcasesearchableinput",
+            "displayLabelID": "COMPLETED_BY",
+            "isVisible": true,
+            "isReadOnly": false,
+            "dataSource": this.currentPrevMaintRec,
+            "bindValue": "endLogin",
+            "ngChangeEvent": this.screenDataModified.bind(this),
+            "ngClickEvent": this.openAssignedToFindForm.bind(this),
+            "helpdoc_key": "COMPLETED_BY"
         },
         {
-            "id":                "passOrFail",
-            "elementType":       "dropdown",
-            "displayLabelID":    "PASS_OR_FAIL",
-            "isVisible":         true,
-            "isReadOnly":        false,
-            "dataSource":        this.currentPrevMaintRec,
+            "id": "passOrFail",
+            "elementType": "dropdown",
+            "displayLabelID": "PASS_OR_FAIL",
+            "isVisible": true,
+            "isReadOnly": false,
+            "dataSource": this.currentPrevMaintRec,
             "dropdownselection": "passOrFailDropdownList",
-            "bindValue":         "passOrFail",
-            "ngChangeEvent":     this.screenDataModified.bind(this),
+            "bindValue": "passOrFail",
+            "ngChangeEvent": this.screenDataModified.bind(this),
             "isRequired":        this.domain.gtType.reqPassFail == 'P'
         },
         {
-            "id":                    "ncNumber",
-            "elementType":           "input",
-            "displayLabelID":        "NC_NUMBER",
-            "isVisible":             true,
-            "isReadOnly":            true,
-            "dataSource":            this.currentPrevMaintRec,
-            "bindValue":             "ncNumber",
-            "externalLinkEvent":     this.navigateToNcRecordForPm.bind(this),
-            "showSearch":            false,
+            "id": "ncNumber",
+            "elementType": "input",
+            "displayLabelID": "NC_NUMBER",
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.currentPrevMaintRec,
+            "bindValue": "ncNumber",
+            "externalLinkEvent": this.navigateToNcRecordForPm.bind(this),
+            "showSearch": false
         },
         {
-            "id":             "ncStatus",
-            "elementType":    "input",
+            "id": "ncStatus",
+            "elementType": "input",
             "displayLabelID": "NC_STATUS",
-            "isVisible":      true,
-            "isReadOnly":     true,
-            "dataSource":     this.currentPrevMaintRec,
-            "bindValue":      "ncStatus",
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.currentPrevMaintRec,
+            "bindValue": "ncStatus"
         },
         {
-            "id":              "startedBy",
-            "elementType":     "input",
-            "displayLabelID":  "STARTED_BY",
-            "isVisible":       true,
-            "isReadOnly":      true,
-            "dataSource":      this.currentPrevMaintRec,
-            "bindValue":       "startedBy",
+            "id": "startedBy",
+            "elementType": "input",
+            "displayLabelID": "STARTED_BY",
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.currentPrevMaintRec,
+            "bindValue": "startedBy"
         },
         {
-            "id":             "whoModified",
-            "elementType":    "input",
+            "id": "whoModified",
+            "elementType": "input",
             "displayLabelID": "REVISED_BY",
-            "isVisible":      true,
-            "isReadOnly":     true,
-            "dataSource":     this.currentPrevMaintRec,
-            "bindValue":      "whoModified",
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.currentPrevMaintRec,
+            "bindValue": "whoModified"
         },
         {
-            "id":             "dateModifiedString",
-            "elementType":    "input",
+            "id": "dateModifiedString",
+            "elementType": "input",
             "displayLabelID": "DATE_REVISED",
-            "isVisible":      true,
-            "isReadOnly":     true,
-            "dataSource":     this.currentPrevMaintRec,
-            "bindValue":      "dateModifiedString",
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.currentPrevMaintRec,
+            "bindValue": "dateModifiedString"
         },
         {
-            "id":                      "toolStatus",
-            "elementType":             "codeWithDescription",
-            "displayLabelID":          "TOOL_STATUS",
-            "isVisible":               true,
-            "isReadOnly":              true,
-            "dataSource":              this.currentPrevMaintRec,
-            "dropdownselection":       "statusList",
-            "bindValue":               "toolStatus",
-            "codePropertyName":        "gtStatusCode",
-            "descriptionPropertyName": "statusDesc",
+            "id": "toolStatus",
+            "elementType": "codeWithDescription",
+            "displayLabelID": "TOOL_STATUS",
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.currentPrevMaintRec,
+            "dropdownselection": "statusList",
+            "bindValue": "toolStatus",
+            "codePropertyName": "gtStatusCode",
+            "descriptionPropertyName": "statusDesc"
 
         },
         {
-            "id":                    "locationCode",
-            "elementType":           "searchableinput",
-            "displayLabelID":        "LOCATION_CODE",
-            "isVisible":             true,
-            "isReadOnly":            true,
-            "dataSource":            this.currentPrevMaintRec,
-            "bindValue":             "locationCode",
-            "ngClickEvent":          this.openLocationFind.bind(this),
-            "isRequiredIconVisible": false,
+            "id": "locationCode",
+            "elementType": "searchableinput",
+            "displayLabelID": "LOCATION_CODE",
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.currentPrevMaintRec,
+            "bindValue": "locationCode",
+            "ngClickEvent": this.openLocationFind.bind(this),
+            "isRequiredIconVisible": false
         }
     ];
     }
@@ -618,9 +618,9 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     openStandardRemarks(): void {
         let copyToAttachmentDTO = {
-            "moduleType":    this.inspectorsRemarksSettings.moduleType,
-            "rStatus":       "A",
-            "businessUnit":  this.inspectorsRemarksSettings.businessUnit,
+            "moduleType": this.inspectorsRemarksSettings.moduleType,
+            "rStatus": "A",
+            "businessUnit": this.inspectorsRemarksSettings.businessUnit,
             "attachmentGrp": this.inspectorsRemarksSettings.attachmentGrp
         };
         this.standardTextFindFormComponent.loadComponent().then(component => {
@@ -721,15 +721,15 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
             let requireSupplierValidation = this.isSupplierSiteCodeEditable(this.maintSchedulingGridData);
             this.currentPrevMaintRec.remarkText = this.removeHeadAndBodyTagsFromHTML(this.currentPrevMaintRec.remarkText);
             let params: GtUpdateCaliResultsRequestDTO = {
-                "isCompleting":   isComplete ? true : false,
-                "isUpdating":     !isComplete,
+                "isCompleting": isComplete ? true : false,
+                "isUpdating": !isComplete,
                 "gtCalRecordDTO": this.covertDateFieldsForDB(currentPrevMaintRec),
-                "userAcceptedAllWarnings":   this.userAcceptedAllWarnings,
-                "gtType":                    this.domain.gtData.gtype,
-                "businessUnit":              this.domain.gtSelectRow.businessUnit,
-                "gtsn":                      this.domain.gtSelectRow.gtsn,
-                "toolValidWarningAccepted":  this.toolValidWarningAccepted ? true : false,
-                "recordType":                "PREVENTIVE_MAINTENANCE",
+                "userAcceptedAllWarnings": this.userAcceptedAllWarnings,
+                "gtType": this.domain.gtData.gtype,
+                "businessUnit": this.domain.gtSelectRow.businessUnit,
+                "gtsn": this.domain.gtSelectRow.gtsn,
+                "toolValidWarningAccepted": this.toolValidWarningAccepted ? true : false,
+                "recordType": "PREVENTIVE_MAINTENANCE",
                 "requireSupplierValidation": requireSupplierValidation
             };
             this.gtProcessPmResultsService.updateGtCalibResultRecord(params).subscribe(data => {
@@ -805,7 +805,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                 this.toolValidWarningAccepted = true;
                 this.validateBeforeCompletion();
                 break;
-            default:
+            default:;
                 break;
         }
     }
@@ -815,13 +815,13 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
             case this.getVariMessage('CONTINUE_PASS_FAIL_VALUE_ON_RESULTS_TAB'):
                 this.skipPassFailValidation = false;
                 setTimeout( () => {
-                    $("#passOrFail").trigger('focus')
+                    $("#passOrFail").trigger('focus');
                 }, 200);
                 break;
             case this.getVariMessage('GT_COMPLETE_TOOL_VALIDATION_FAILED_YES_NO').replace("%1%", this.critCodeString):
                 this.toolValidWarningAccepted = false;
                 break;
-            default:
+            default:;
                 break;
         }
     }
@@ -951,10 +951,10 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     getResultsText(calResult: any): Promise<void> {
         let params: MemoRequestDTO = {
-            "moduleType":   'GT',
+            "moduleType": 'GT',
             "businessUnit": calResult.businessUnit,
-            "rStatus":      'A',
-            "mtsn":         calResult.calResultMtsn
+            "rStatus": 'A',
+            "mtsn": calResult.calResultMtsn
         };
         return firstValueFrom(this.gtResultsService.getMemoText(params)).then(data => {
             // TODO: Fix hlog usage - $log.info("getMemoText result: ", data);
@@ -1013,17 +1013,17 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
             for (let i = 0; i < this.gtCalResultList.length; i++) {
                 if (this.gtCalResultList[i].passFail == 'F') {
                     evaluations.push({
-                        "letter":     this.getLetterFromNumber(i),
+                        "letter": this.getLetterFromNumber(i),
                         "defectCode": "",
-                        "ncDesc":     this.gtCalResultList[i].memoText
+                        "ncDesc": this.gtCalResultList[i].memoText
                     });
                 }
             }
             if (evaluations.length == 0) {
                 evaluations.push({
-                    "letter":     'A',
+                    "letter": 'A',
                     "defectCode": "",
-                    "ncDesc":     ""
+                    "ncDesc": ""
                 });
             }
             if (evaluations.length == 1) {
@@ -1031,17 +1031,17 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
             }
 
             let params: LinkedNcCreationParams = {
-                "parentRecord":                record, //Object from where you want to copy data to NC identification
-                "parentLines":                 evaluations, //Object(s) from where you want to copy data to NC Discrepancy
-                "propertyMap":                 propertyMap, //Map which map properties of two module
-                "currentModule":               'GT', //Module in which you are currently in
-                "screenName":                  'GT_PROCESS',
+                "parentRecord": record, //Object from where you want to copy data to NC identification,
+                "parentLines": evaluations, //Object(s) from where you want to copy data to NC Discrepancy,
+                "propertyMap": propertyMap, //Map which map properties of two module,
+                "currentModule": 'GT', //Module in which you are currently in,
+                "screenName": 'GT_PROCESS',
                 //letterFieldName: 'ncLetter',    //Filled name of letter eg: ncLetter, chLetter
-                "allowLetterSelect":           false, //If you want to create CA using multiple letter then true, else false
-                "defaultLine":                 evaluations[0], //allowLetterSelect is false than set the current line as default line
-                "serialList":                  null,
-                "ncDataField":                 'ncsn', //ncsn or ncnumber in defaultLine/serialList
-                "isSerialized":                false,
+                "allowLetterSelect": false, //If you want to create CA using multiple letter then true, else false,
+                "defaultLine": evaluations[0], //allowLetterSelect is false than set the current line as default line,
+                "serialList": null,
+                "ncDataField": 'ncsn', //ncsn or ncnumber in defaultLine/serialList,
+                "isSerialized": false,
                 "selectLinesNotSerialNumbers": true
             };
                 this.linkedNcCreationPrompt.loadComponent().then(component => {
@@ -1064,10 +1064,10 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         let datagrid: dxDataGrid = this.stdToolNumDataGrid.getGridInstance();
         this.gridKey = datagrid.getKeyByRowIndex(index);
         let gtData = {
-            "gtype":       this.domain.gtData.gtype,
-            "stockRoom":   this.domain.gtData.stockroom,
+            "gtype": this.domain.gtData.gtype,
+            "stockRoom": this.domain.gtData.stockroom,
             "calStandard": true,
-            "readOnly":    false
+            "readOnly": false
         };
         this.assetNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm(false, gtData, null);
@@ -1076,10 +1076,10 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     openAssetNumberFindFormModalMutiple(): void {
         let gtData = {
-            "gtype":       this.domain.gtData.gtype,
-            "stockRoom":   this.domain.gtData.stockroom,
+            "gtype": this.domain.gtData.gtype,
+            "stockRoom": this.domain.gtData.stockroom,
             "calStandard": true,
-            "readOnly":    false
+            "readOnly": false
         };
         this.assetNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm(true, gtData, null);
@@ -1115,16 +1115,16 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
 
     addToolToGridDataSource(record?: any): void {
         let row: StandardToolUsedObj = {
-            "gtCalStdUsedPk":      0,
-            "gtsn":                this.domain.gtSelectRow.gtsn,
-            "toolNum":             !lodash.isEmpty(record) ? record.toolNum : "",
-            "businessUnit":        !lodash.isEmpty(record) ? record.businessUnit : this.userData.businessUnit,
-            "dateUsed":            null,
-            "autoLoad":            'F',
+            "gtCalStdUsedPk": 0,
+            "gtsn": this.domain.gtSelectRow.gtsn,
+            "toolNum": !lodash.isEmpty(record) ? record.toolNum : "",
+            "businessUnit": !lodash.isEmpty(record) ? record.businessUnit : this.userData.businessUnit,
+            "dateUsed": null,
+            "autoLoad": 'F',
             "appliesToInspection": 'F',
-            "whoModified":         this.userData.loginId,
-            "dateModified":        null,
-            "toolDesc":            !lodash.isEmpty(record) ? record.toolNumDesc : ""
+            "whoModified": this.userData.loginId,
+            "dateModified": null,
+            "toolDesc": !lodash.isEmpty(record) ? record.toolNumDesc : ""
         };
         this.stdToolNumGridData.push(row);
         this.toolGridDataModified();
@@ -1168,9 +1168,9 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         if (this.validateSavingToolData()) {
             let params: GtCalibStdToolSaveUpdateRequestDTO = {
                 "stdToolUsedList": this.stdToolNumGridData,
-                "gtsn":            this.domain.gtSelectRow.gtsn,
-                "businessUnit":    this.domain.gtSelectRow.businessUnit,
-                "inspType":        "PREVENTIVE_MAINTENANCE"
+                "gtsn": this.domain.gtSelectRow.gtsn,
+                "businessUnit": this.domain.gtSelectRow.businessUnit,
+                "inspType": "PREVENTIVE_MAINTENANCE"
             };
             this.gtProcessPmResultsService.saveUpdateDeleteCalibStdTools(params).subscribe(data => {
                 if (data.message && !data.message.includes("STD_TOOL_INVALID_FAILED=") && !data.message.includes("STD_TOOL_DUE_DATE_FAILED=")) {
@@ -1267,7 +1267,7 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited) {
@@ -1284,14 +1284,14 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
                     }
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
             case "unloadHandler": {
                 super.cleanup("unloadHandler");
                 break;
             }
-            case "tip:logout":
+            case "tip!: logout":;
                 if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                     super.unlockRecord(this.domain.gtSelectRow.gtsn);
                     this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
@@ -1327,10 +1327,10 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     showInfoDrilldownFrom(fieldData, caption: string, type: INFO_DRILLDOWN_TYPE, fieldData2) {
         if (!isNullOrEmpty(fieldData) && type != null) {
             let params: InfoDrilldownRequestDTO = {
-                "drilldownValue":  fieldData,
+                "drilldownValue": fieldData,
                 "drilldownValue2": fieldData2,
-                "businessUnit":    this.userData.businessUnit,
-                "drilldownType":   type
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
             };
             this.infoDrillDownComponent.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, params);

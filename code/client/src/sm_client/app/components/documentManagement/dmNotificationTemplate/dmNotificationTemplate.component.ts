@@ -18,7 +18,7 @@ import { GenericNotificationTemplate } from "src/sm_client/app/components/codeMa
     ],})
 export class DmNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {
 
-    viewOnly: boolean;
+    viewOnly: boolean,
     moduleType: string;
 
     constructor(angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService) {

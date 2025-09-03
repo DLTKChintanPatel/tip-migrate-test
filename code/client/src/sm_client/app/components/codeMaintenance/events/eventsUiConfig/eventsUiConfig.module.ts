@@ -19,7 +19,7 @@ import {FormsModule} from "@angular/forms";
   }
 ]),
         EventsUiConfigComponent
-    ],
+    ]
 })
 class EventsUiConfigModule { }
 

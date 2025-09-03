@@ -20,10 +20,10 @@ import { RiParametersService } from '../riParameters.service';
     ]
 })
 export class Validation extends RiParametersCommonController implements OnInit, OnDestroy {
-    validationService: ValidationService;
-    angularDataService: AngularDataService;
-    domain: RiParametersDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    validationService: ValidationService,
+    angularDataService: AngularDataService,
+    domain: RiParametersDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     validateOptions: { id: string; name: string; }[];
     nmpOptions: { id: string; name: string; }[];
 
@@ -42,26 +42,26 @@ export class Validation extends RiParametersCommonController implements OnInit, 
     ngOnInit(): void {
         super.onInit();
         this.validateOptions = [ {
-            "id":   'O',
+            "id": 'O',
             "name": this.vari[0].O_TO_TURN_VALIDATIONS_OFF
         }, {
-            "id":   'L',
+            "id": 'L',
             "name": this.vari[0].L_TO_TURN_LOOKUPS_ON
         }, {
-            "id":   'V',
+            "id": 'V',
             "name": this.vari[0].V_TO_TURN_VALIDATIONS_ON
         }, {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES
         } ];
         this.nmpOptions = [ {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0].NMP_NO_MESSAGE 
         }, {
-            "id":   'M',
+            "id": 'M',
             "name": this.vari[0].NMP_MESSAGE 
         }, {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
     }

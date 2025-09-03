@@ -20,7 +20,7 @@ import { FindingCode }  from './findingCode.component';
         FindingCodeListModule,
         FindingCodeFormViewModule,
         FindingCode
-    ],
+    ]
 })
 class FindingCodeModule { }
 

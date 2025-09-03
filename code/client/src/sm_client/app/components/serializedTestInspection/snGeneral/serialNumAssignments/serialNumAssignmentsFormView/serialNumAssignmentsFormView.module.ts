@@ -36,7 +36,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipUidFormModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
-        GridModule, SerialNumAssignmentsFormView],
+        GridModule, SerialNumAssignmentsFormView]
 })
 class SerialNumAssignmentsFormViewModule { }
 

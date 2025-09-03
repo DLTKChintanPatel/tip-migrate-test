@@ -54,17 +54,17 @@ export class TipConditionFormatListComponent {
                 }
 
                 let tempCondition: ConditionalFormatItem = {
-                    "formatName":          item.formatName,
-                    "enabled":             item.enabled,
-                    "fillColor":           item.fillColor,
-                    "textColor":           item.textColor,
-                    "sendEmail":           item.sendEmail,
-                    "sendSms":             item.sendSms,
-                    "recipients":          item.recipients,
-                    "details":             condDetails,
-                    "conditionValue":      conditionValue,
+                    "formatName": item.formatName,
+                    "enabled": item.enabled,
+                    "fillColor": item.fillColor,
+                    "textColor": item.textColor,
+                    "sendEmail": item.sendEmail,
+                    "sendSms": item.sendSms,
+                    "recipients": item.recipients,
+                    "details": condDetails,
+                    "conditionValue": conditionValue,
                     "conditionalFormatId": item.conditionalFormatId,
-                    "notifiTemplt":        item.notifiTemplt
+                    "notifiTemplt": item.notifiTemplt
                 };
 
                 tempCondition.recipientList = recipientList && recipientList[key] ? recipientList[key] : [];
@@ -119,7 +119,7 @@ export class TipConditionFormatListComponent {
         hideModal("#deleteConditionModal");
         var params = {
             "formatName": this.currentCondition.formatName,
-            "moduleType": this.moduleType,
+            "moduleType": this.moduleType
         };
         this.tipSharedService.angularDataService.deleteConditionalFormat(params).pipe(map(response => response.body)).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("deleteConditionalFormat: ", data);

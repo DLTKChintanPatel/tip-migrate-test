@@ -25,13 +25,13 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class FactoryCodeFormView extends FactoryCodeCommonController implements OnInit, OnDestroy {
-    factoryCodeFormViewService: FactoryCodeFormViewService;
-    angularDataService: AngularDataService;
-    domain: FactoryCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    record: any;
+    factoryCodeFormViewService: FactoryCodeFormViewService,
+    angularDataService: AngularDataService,
+    domain: FactoryCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    record: any,
     warningMessOkClickAction: any;
     constructor(factoryCodeFormViewService: FactoryCodeFormViewService, angularDataService: AngularDataService,
         factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -54,12 +54,12 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
         if (this.domain.recordEdited) {
             this.record = {
                 businessUnit: this.userData.businessUnit,
-                appliesToAm:  'F',
-                appliesToIp:  'F',
-                appliesToRi:  'F',
-                appliesToNc:  'F',
-                appliesToCa:  'F',
-                appliesToDm:  'F'
+                appliesToAm: 'F',
+                appliesToIp: 'F',
+                appliesToRi: 'F',
+                appliesToNc: 'F',
+                appliesToCa: 'F',
+                appliesToDm: 'F'
             };
         }
     }
@@ -93,12 +93,12 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
             this.record = [];
             this.record = {
                 businessUnit: this.userData.businessUnit,
-                appliesToAm:  'T',
-                appliesToIp:  'T',
-                appliesToRi:  'T',
-                appliesToNc:  'T',
-                appliesToCa:  'T',
-                appliesToDm:  'T'
+                appliesToAm: 'T',
+                appliesToIp: 'T',
+                appliesToRi: 'T',
+                appliesToNc: 'T',
+                appliesToCa: 'T',
+                appliesToDm: 'T'
             };
         })
         
@@ -109,20 +109,19 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
 
     saveData(record) {
         let params: FactoryCodeUpdateRequestDTO = {
-            isNew:          this.domain.newRecord,
-            factoryRecord:  record,
-            businessUnit:   this.userData.businessUnit,
+            isNew: this.domain.newRecord,
+            factoryRecord: record,
+            businessUnit: this.userData.businessUnit,
             isReactivating: false
         };
 
-        this.factoryCodeFormViewService.saveUpdateFactoryCode( params )
-            .subscribe( data => {
+        this.factoryCodeFormViewService.saveUpdateFactoryCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateFactoryCode: ', data );
                 if ( data.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     warningMessage = warningMessage.replace("%1%", this.vari[0].FACTORY_CODE);
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let factoryRecord = data.factoryRecord;
                     if (this.domain.newRecord) {
@@ -158,8 +157,8 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -167,8 +166,8 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

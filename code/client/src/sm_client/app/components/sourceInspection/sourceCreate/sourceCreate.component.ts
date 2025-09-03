@@ -50,66 +50,66 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class SourceCreateComponent extends BaseComponentController implements OnInit, OnDestroy {
     @Input() parentScope: any;
     @Input()lang: any;
-    initPromises: Promise<any>[];
-    internalUser: boolean;
-    partNumberMRUValues: string[];
-    supplierMRUValues: string[];
-    defaultContacts: SupplierContactDTO[];
-    poNumber: string;
-    poLineNumber: number;
-    siPoPartNumber: string;
-    internalContact: string;
-    disPartTraceBySerialNumber: boolean;
-    siScheduleDate: Date | any;
-    minusQty: boolean;
-    InspQtyError: boolean;
-    inspQty: number;
-    siPoPartRevision: string;
-    releaseNum: number;
-    createFlag: boolean;
-    deleteFlag: boolean;
-    saveFlag: boolean;
-    cancelFlag: boolean;
-    createHide: boolean;
-    deleteHide: boolean;
-    saveHide: boolean;
-    cancelHide: boolean;
-    siConfigData: RiSetup;
-    canCreateSiSetup: boolean;
-    riPwAdmin: RiPwadmin;
-    canCreateSiModule: boolean;
-    supplierLength: number;
-    supplier: string;
-    disableSupplierField: boolean;
-    siteCode: string;
-    poNumberValidate: string;
-    siPoLock: boolean;
-    reqPoLineSI: boolean;
-    siPoLineLock: boolean;
-    appliesToSiPoNumber: boolean;
-    siPomfgPartNumber: string;
-    disManDropDown: boolean;
-    siPartTraceBySerialNumber: string;
-    isLotControlled: string;
-    invalidSiteCode: boolean;
-    poLineReq: string;
-    siPoRecord: RiPoLineItem;
-    invalidPO: boolean;
-    invalidPOLine: boolean;
-    invalidInput: boolean;
-    siPartRecord: GItemMaster | ItemMasterDTO;
-    shipmentList: RiPoLineShipment[];
-    createdQty: number;
-    zeroQty: boolean;
-    inspectionQty: number;
-    shipmentQty: number;
-    availableQty: number;
-    newWhoResp: string;
-    infoMessage: string;
-    invalidSupplier: boolean;
-    siteCodeList: string[];
-    requiredInspQty: boolean;
-    manufactureReq: boolean;
+    initPromises: Promise<any>[],
+    internalUser: boolean,
+    partNumberMRUValues: string[],
+    supplierMRUValues: string[],
+    defaultContacts: SupplierContactDTO[],
+    poNumber: string,
+    poLineNumber: number,
+    siPoPartNumber: string,
+    internalContact: string,
+    disPartTraceBySerialNumber: boolean,
+    siScheduleDate: Date | any,
+    minusQty: boolean,
+    InspQtyError: boolean,
+    inspQty: number,
+    siPoPartRevision: string,
+    releaseNum: number,
+    createFlag: boolean,
+    deleteFlag: boolean,
+    saveFlag: boolean,
+    cancelFlag: boolean,
+    createHide: boolean,
+    deleteHide: boolean,
+    saveHide: boolean,
+    cancelHide: boolean,
+    siConfigData: RiSetup,
+    canCreateSiSetup: boolean,
+    riPwAdmin: RiPwadmin,
+    canCreateSiModule: boolean,
+    supplierLength: number,
+    supplier: string,
+    disableSupplierField: boolean,
+    siteCode: string,
+    poNumberValidate: string,
+    siPoLock: boolean,
+    reqPoLineSI: boolean,
+    siPoLineLock: boolean,
+    appliesToSiPoNumber: boolean,
+    siPomfgPartNumber: string,
+    disManDropDown: boolean,
+    siPartTraceBySerialNumber: string,
+    isLotControlled: string,
+    invalidSiteCode: boolean,
+    poLineReq: string,
+    siPoRecord: RiPoLineItem,
+    invalidPO: boolean,
+    invalidPOLine: boolean,
+    invalidInput: boolean,
+    siPartRecord: GItemMaster | ItemMasterDTO,
+    shipmentList: RiPoLineShipment[],
+    createdQty: number,
+    zeroQty: boolean,
+    inspectionQty: number,
+    shipmentQty: number,
+    availableQty: number,
+    newWhoResp: string,
+    infoMessage: string,
+    invalidSupplier: boolean,
+    siteCodeList: string[],
+    requiredInspQty: boolean,
+    manufactureReq: boolean,
     invalidContacts: boolean;
 
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
@@ -205,7 +205,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
 
     getPwadmin() {
         let params = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -344,8 +344,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
             "releaseNum":     this.releaseNum,
             "reqPoLineNumSi": ( this.poLineReq == 'T' && this.siPoLineLock ) ? "F" : this.poLineReq
         };
-        this.getSIRecordData(requestData)
-            .then(data => {
+        this.getSIRecordData(requestData).then(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 this.disableSupplierField = false;
                 if (data.message) {
@@ -628,7 +627,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
                 this.requiredInspQty = true;
                 this.warningMessage = this.vari[0].INSP_QTY_REQ;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                   this.doFocus('#inspQty')
+                   this.doFocus('#inspQty');
                 });
                 isValid = false;
             } else {
@@ -716,7 +715,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
                 "supplier":     this.supplier
             };
             this.validateSupplier(params).then(data => {
-                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [],
                 if (!this.siteCode && this.siteCodeList && this.siteCodeList.length > 0) {
                     this.siteCodeList.sort();
                     this.siteCode = this.siteCodeList[0];
@@ -776,8 +775,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
                 case "M":
                     message = this.vari[0].NON_SERIALIZED_WARN_MSG_SOFT;
                     message = message.replace("%1%", this.vari[0].SERIAL_NUMBERS);
-                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                    .then(response => {
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                             this.siPartTraceBySerialNumber = "T";
                         }
@@ -802,8 +800,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
                 case "M":
                     message = this.vari[0].NON_SERIALIZED_WARN_MSG_SOFT;
                     message = message.replace("%1%", this.vari[0].LOT_HEAT_DATE);
-                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                    .then(response => {
+                    this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                             this.isLotControlled = "T";
                         }
@@ -844,7 +841,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
         }
         let params = {
             "poNumber":     this.poNumber,
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
         this.sourceCreateService.getPoNumberList( params ).subscribe( data =>{
             if ( !data.message && data.poLineItemList && data.poLineItemList.length > 0) {

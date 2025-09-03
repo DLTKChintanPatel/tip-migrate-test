@@ -8,7 +8,7 @@ import { HostMappingComponent } from "./hostMapping.component";
 
     name: 'app.configurationinterface.hostmapping',
     url: '/hostmapping ',
-    component: HostMappingComponent,
+    component: HostMappingComponent
  
 }
 

@@ -35,7 +35,7 @@ import { WorkOrderFindFormModule } from 'src/sm_client/app/components/common/fin
   }
 ]),
         TraceElementStatus
-    ],
+    ]
 })
 class TraceElementStatusModule { }
 

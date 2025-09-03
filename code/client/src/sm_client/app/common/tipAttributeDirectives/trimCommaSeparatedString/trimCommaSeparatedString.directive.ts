@@ -22,9 +22,9 @@ export class TrimCommaSeparatedDirective {
 
   private trimSpaces(value: string): string {
     return value
-      .split(',')
-      .map(item => item.trim())
-      .filter(item => item !== '')
+      .split(',');
+      .map(item => item.trim());
+      .filter(item => item !== '');
       .join(',');
   }
 }

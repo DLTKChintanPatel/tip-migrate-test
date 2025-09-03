@@ -23,11 +23,11 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class IndustrialSecurityClassificationFormView extends BaseComponentController {
-    angularDataService: AngularDataService;
-    domain: IndustrialSecurityClassificationDomain;
-    navigationService: NavigationService;
-    record: GtIndustrialSecClassResponseDTO;
-    vari: any[];
+    angularDataService: AngularDataService,
+    domain: IndustrialSecurityClassificationDomain,
+    navigationService: NavigationService,
+    record: GtIndustrialSecClassResponseDTO,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -57,11 +57,11 @@ export class IndustrialSecurityClassificationFormView extends BaseComponentContr
             return;
         }
         let params = {
-            "isNew":                  this.domain.newRecord,
-            "businessUnit":           this.userData.businessUnit,
-            "industrialSecClass":     this.record.industrialSecClass,
+            "isNew": this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit,
+            "industrialSecClass": this.record.industrialSecClass,
             "industrialSecClassDesc": this.record.industrialSecClassDesc,
-            "status":                 "A"
+            "status": "A"
         };
 
         this.industrialSecurityClassificationFormViewService.saveUpdateIndustrialSecurityClassification(params)
@@ -86,8 +86,8 @@ export class IndustrialSecurityClassificationFormView extends BaseComponentContr
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -95,8 +95,8 @@ export class IndustrialSecurityClassificationFormView extends BaseComponentContr
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -9,7 +9,7 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
 import { ItemMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterResponseDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class CmTrackingReportService {

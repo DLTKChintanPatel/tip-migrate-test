@@ -6,7 +6,7 @@ import { SrCategoryListRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { CodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/codeRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class VmrQueryBuildService {
     angularDataService: AngularDataService;

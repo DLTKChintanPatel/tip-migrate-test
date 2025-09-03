@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class SurveyApprovalListService {
@@ -13,40 +13,40 @@ export class SurveyApprovalListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'surveyApprovalListGrid1',
+				"id": 'surveyApprovalListGrid1',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'appClass',
-                "caption":      lang['SURVEY_APPROVAL_CLASS']
+                "alignment": 'center',
+                "dataField": 'appClass',
+                "caption": lang['SURVEY_APPROVAL_CLASS']
             },
             {
-				"id":	'surveyApprovalListGrid2',
+				"id": 'surveyApprovalListGrid2',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'appDescription',
-                "caption":      lang['DESCRIPTION']
+                "alignment": 'center',
+                "dataField": 'appDescription',
+                "caption": lang['DESCRIPTION']
             },
             {
-				"id":	'surveyApprovalListGrid3',
+				"id": 'surveyApprovalListGrid3',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT']
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT']
             },
             {
-				"id":	'surveyApprovalListGrid4',
+				"id": 'surveyApprovalListGrid4',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'dateRevised',
-                "dataType":     'date',
-                "caption":      lang['DATE_REVISED']
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "dataType": 'date',
+                "caption": lang['DATE_REVISED']
             },
             {
-				"id":	'surveyApprovalListGrid5',
+				"id": 'surveyApprovalListGrid5',
                 "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'revisedBy',
-                "caption":      lang['REVISED_BY'],
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption": lang['REVISED_BY']
             }
         ];
         return columns;

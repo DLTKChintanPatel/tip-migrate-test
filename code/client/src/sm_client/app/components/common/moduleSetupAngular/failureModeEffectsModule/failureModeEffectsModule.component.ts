@@ -55,14 +55,14 @@ export interface fmePwadminExtended extends Omit<FmePwadmin, fmePwadminBooleanKe
 })
 export class FailureModeEffectsModuleComponent {
     @Input() lang: any;
-    userData: any;
-    vari: any;
-    viewOnlyUser: boolean;
-    name: string;
-    parentScope: any;
-    angularDataService: AngularDataService;
-    failureModeEffectsModuleService: FailureModeEffectsModuleService;
-    dataToConvert: string[];
+    userData: any,
+    vari: any,
+    viewOnlyUser: boolean,
+    name: string,
+    parentScope: any,
+    angularDataService: AngularDataService,
+    failureModeEffectsModuleService: FailureModeEffectsModuleService,
+    dataToConvert: string[],
     failureModeEffects: fmePwadminExtended;
 
     constructor(angulearDataService: AngularDataService,
@@ -137,10 +137,9 @@ export class FailureModeEffectsModuleComponent {
 
     performUpdate(): void {
         let params = {
-            "fmePwadmin": this.processRequestForSave(lodash.cloneDeep(this.failureModeEffects))
+            "fmePwadmin": this.processRequestForSave(lodash.cloneDeep(this.failureModeEffects));
         };
-        this.failureModeEffectsModuleService.saveOrUpdateFailureModeEffectsModule(params)
-            .subscribe(data => {
+        this.failureModeEffectsModuleService.saveOrUpdateFailureModeEffectsModule(params).subscribe(data => {
                 if (data) {
                     hideModal("#failureModeEffectsModule");
                 }

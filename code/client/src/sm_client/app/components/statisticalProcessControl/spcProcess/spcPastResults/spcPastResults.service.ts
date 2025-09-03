@@ -6,7 +6,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SpcPastResultsService {
     angularDataService: AngularDataService;
@@ -34,16 +34,16 @@ export class SpcPastResultsService {
     getCaTypeListGridColumns ( lang : Map<string, string>) {
         let columns: Array<TipGridColumn>  = [
             {
-				"id":	'spcPastResultsGrid1',
+				"id": 'spcPastResultsGrid1',
                 "alignment": 'center',
                 "dataField": 'type',
-                "caption":   lang["CA_TYPE"]
+                "caption": lang["CA_TYPE"]
             },
             {
-				"id":	'spcPastResultsGrid2',
+				"id": 'spcPastResultsGrid2',
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang["CA_TYPE_DESCRIPTION"]
+                "caption": lang["CA_TYPE_DESCRIPTION"]
             }
         ];
         return columns;

@@ -13,7 +13,7 @@ import {ClauseToCommonCrit} from './clauseToCommonCrit.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import {ClauseToCommonCrit} from './clauseToCommonCrit.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/riclausetocommonrelation'])
+// this.router.navigate(['/riclausetocommonrelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('clauseToCommonCrit')])
+// this.router.navigate([this.navigationService.getRouteForState('clauseToCommonCrit')]);

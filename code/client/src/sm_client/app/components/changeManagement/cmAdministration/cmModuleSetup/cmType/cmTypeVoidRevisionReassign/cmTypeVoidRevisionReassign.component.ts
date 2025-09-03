@@ -15,7 +15,7 @@ import { CmTypeVoidRevisionReassignService } from "./cmTypeVoidRevisionReassign.
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class CmTypeVoidRevisionReassignComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     

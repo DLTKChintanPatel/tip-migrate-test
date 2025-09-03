@@ -13,23 +13,23 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type StockroomDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class StockroomDomain extends EventQueueService<StockroomDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtStockRoomResponseDTO, StockroomDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GtStockRoomResponseDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GtStockRoomResponseDTO;
-    originalGridData: (GtStockRoomResponseDTO) [];
-    newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (GtStockRoomResponseDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GtStockRoomResponseDTO,
+    originalGridData: (GtStockRoomResponseDTO) [],
+    newRecord: boolean,
+    queryData: queryDataType; //Add properties, or create a separate type for queryData;
+    userData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -123,7 +123,7 @@ export class StockroomDomain extends EventQueueService<StockroomDomainEventTypes
 
     getNewRecord(userData: any) {
         return {
-            businessUnit: userData.businessUnit,
+            businessUnit: userData.businessUnit
         };
     }
 

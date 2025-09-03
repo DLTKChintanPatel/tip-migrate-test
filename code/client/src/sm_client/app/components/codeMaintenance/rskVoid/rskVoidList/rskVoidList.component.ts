@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class RskVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    rskVoidListService: RskVoidListService;
-    domain: RskVoidDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    rskVoidListService: RskVoidListService,
+    domain: RskVoidDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<RskVoidDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(rskVoidListService: RskVoidListService, angularDataService: AngularDataService,
-        rskVoidDomain: RskVoidDomain, 
+        rskVoidDomain: RskVoidDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("rskVoidList", angularDataService, navigationService, rskVoidDomain, tipSharedService);
 

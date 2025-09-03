@@ -21,9 +21,9 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class AssetCriticalityCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AssetCriticalityCodeDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AssetCriticalityCodeDomain,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
@@ -50,15 +50,14 @@ export class AssetCriticalityCodeQuery extends BaseComponentController implement
         let params = {
             "toolCriticalityCode": this.domain.userData.toolCriticalityCode,
             "toolCriticalityDesc": this.domain.userData.toolCriticalityDesc,
-            "status":              this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":        this.userData.businessUnit,
+            "status":              this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
             "isDefault":           prepareCheckboxParams(this.domain.userData, "isDefault"),
-            "isNew":               this.domain.newRecord,
-            "priority":            this.domain.userData.priority,
-            "queryLbu":            this.domain.userData.usingChildren
+            "isNew": this.domain.newRecord,
+            "priority": this.domain.userData.priority,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.assetCriticalityCodeQueryService.listAssetCriticalityCode(params)
-            .subscribe( data => {
+        this.assetCriticalityCodeQueryService.listAssetCriticalityCode(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'assetCriticalityCodeList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

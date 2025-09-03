@@ -45,6 +45,6 @@ import { DataSegmentFindFormModule } from 'src/sm_client/app/components/common/f
         NcClosureComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class NcClosureModule {}

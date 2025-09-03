@@ -81,41 +81,41 @@ export interface QueryDataType {
     "appliesToApq":    boolean,
     "appliesToRsk":    boolean,
     "appliesToFme":    boolean,
-    "appliesToCm":     boolean,
+    "appliesToCm":     boolean
 }
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
   
 export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> implements DomainInterface{
-    businessUnit: string;
-    active: boolean;
-    includeChild: boolean;
-    queryData: QueryDataType;
-    userData: QueryDataType;
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    originalGridData: ExtendedGMotd[];
-    currentMotdGridResults: ExtendedGMotd[];
-    accessType: string;
-    readOnly: boolean;
-    assetTypeStockRoomList: string[];
-    gtAccessList: AcGtAccess[];
-    hideCheckAllBtn: boolean;
-    booleanFields: string[];
-    booleanExtFields: string[];
-    selectedRow: ExtendedGMotd;
-    motdListGridData: ExtendedGMotd[];
-    currentRecordIndex: number;
-    queryMotdTitle: string;
-    queryMotdDateExpire: string;
-    mapSource: any;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    customTabSettings: CustomTabInfoListSettings;
-    tabInfoList: TabInfo[];
-    motdDetailsAttachmentBarComponent: TipAttachmentBarComponent
+    businessUnit: string,
+    active: boolean,
+    includeChild: boolean,
+    queryData: QueryDataType,
+    userData: QueryDataType,
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    originalGridData: ExtendedGMotd[],
+    currentMotdGridResults: ExtendedGMotd[],
+    accessType: string,
+    readOnly: boolean,
+    assetTypeStockRoomList: string[],
+    gtAccessList: AcGtAccess[],
+    hideCheckAllBtn: boolean,
+    booleanFields: string[],
+    booleanExtFields: string[],
+    selectedRow: ExtendedGMotd,
+    motdListGridData: ExtendedGMotd[],
+    currentRecordIndex: number,
+    queryMotdTitle: string,
+    queryMotdDateExpire: string,
+    mapSource: any,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    customTabSettings: CustomTabInfoListSettings,
+    tabInfoList: TabInfo[],
+    motdDetailsAttachmentBarComponent: TipAttachmentBarComponent,
     
     constructor () {
         super();
@@ -158,19 +158,19 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
     getTabSettings() {
         return [
             {
-                title:'QUERY',
-                url:'query',
-                name:'query',
+                title: 'QUERY',
+                url: 'query',
+                name: 'query'
             },
             {
-                title:'LIST',
-                url:'list',
-                name:'list',
+                title: 'LIST',
+                url: 'list',
+                name: 'list'
             },
             {
-                title:'MESSAGE_OF_THE_DAY',
-                url:'detail',
-                name:'detail',
+                title: 'MESSAGE_OF_THE_DAY',
+                url: 'detail',
+                name: 'detail'
             }]
     }
     getStockRoomDetailDescription(gtAccess) {

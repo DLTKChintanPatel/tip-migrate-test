@@ -20,7 +20,7 @@ import { SpecificInstructionDetailsComponent } from "./specificInstructionDetail
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -31,7 +31,7 @@ import { SpecificInstructionDetailsComponent } from "./specificInstructionDetail
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/specificinstructiondetails'])
+// this.router.navigate(['/specificinstructiondetails']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('specificInstructionDetails')])
+// this.router.navigate([this.navigationService.getRouteForState('specificInstructionDetails')]);

@@ -160,7 +160,7 @@ export const appConfig: ApplicationConfig = {
       provide: APP_INITIALIZER,
       useFactory: initializeApp,
       deps: [RestService, AngularDataService, UserService],
-      multi: true,
+      multi: true
     },
     
     // Custom elements setup
@@ -168,7 +168,7 @@ export const appConfig: ApplicationConfig = {
       provide: APP_INITIALIZER,
       useFactory: setupCustomElements,
       deps: [Injector],
-      multi: true,
+      multi: true
     }
   ]
 };

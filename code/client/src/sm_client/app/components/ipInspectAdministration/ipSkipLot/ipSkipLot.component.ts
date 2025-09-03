@@ -24,15 +24,15 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class IpSkipLotComponent extends IpSkipLotCommonController implements OnInit, OnDestroy {
-    domain: IpSkipLotDomain;
-    vari: any[];
-    scope: any;
-    ipSkipLotPk: any;
-    businessUnit: string;
-    messageDialogBoxService: MessageDialogBoxService;
+    domain: IpSkipLotDomain,
+    vari: any[],
+    scope: any,
+    ipSkipLotPk: any,
+    businessUnit: string,
+    messageDialogBoxService: MessageDialogBoxService,
     prevState: string;
 
     constructor(ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService, private ipSkipLotService: IpSkipLotService) {
@@ -138,14 +138,13 @@ export class IpSkipLotComponent extends IpSkipLotCommonController implements OnI
 
     deleteIpSkipLotRecord() {
         let params: IpSkipLotSaveUpdateRequestResponseDTO = {
-            "newRecord":       false,
+            "newRecord": false,
             "ipSkipLotRecord": lodash.cloneDeep(this.formatRecordToSave(this.domain.currentSelectedRecord)),
-            "businessUnit":    this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         params.ipSkipLotRecord.rStatus = "I";
 
-        this.ipSkipLotService.saveOrUpdateIpSkipLot(params)
-            .subscribe(data => {
+        this.ipSkipLotService.saveOrUpdateIpSkipLot(params).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -169,8 +168,7 @@ export class IpSkipLotComponent extends IpSkipLotCommonController implements OnI
         let params: BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        this.ipSkipLotService.getIpGlobalSetupParam(params)
-            .subscribe(data => {
+        this.ipSkipLotService.getIpGlobalSetupParam(params).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {

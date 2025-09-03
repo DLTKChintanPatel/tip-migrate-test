@@ -22,9 +22,9 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class AssetCriticalityCode extends BaseComponentController implements OnInit, OnDestroy{
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AssetCriticalityCodeDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AssetCriticalityCodeDomain,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -51,8 +51,7 @@ export class AssetCriticalityCode extends BaseComponentController implements OnI
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_CRITICALITY_CODE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -65,16 +64,15 @@ export class AssetCriticalityCode extends BaseComponentController implements OnI
     
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":               false,
-            "businessUnit":        this.userData.businessUnit,
+            "isNew": false,
+            "businessUnit": this.userData.businessUnit,
             "toolCriticalityCode": this.domain.currentSelectedRecord.toolCriticalityCode,
             "toolCriticalityDesc": this.domain.currentSelectedRecord.toolCriticalityDesc,
-            "isDefault":           this.domain.currentSelectedRecord.isDefault,
-            "priority":            this.domain.currentSelectedRecord.priority,
-            "status":              isReactivating ? "A" : "I",
+            "isDefault": this.domain.currentSelectedRecord.isDefault,
+            "priority": this.domain.currentSelectedRecord.priority,
+            "status": isReactivating ? "A" : "I"
         };
-        this.assetCriticalityCodeService.deleteAssetCriticality(params)
-            .subscribe(data => {
+        this.assetCriticalityCodeService.deleteAssetCriticality(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

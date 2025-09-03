@@ -20,11 +20,11 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class TraceableElementTransactionsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    traceableElementTransactionsListService: TraceableElementTransactionsListService;
-    domain: TraceableElementTransactionsDomain;
-    sfeDomain: ShopFloorExecutionDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    traceableElementTransactionsListService: TraceableElementTransactionsListService,
+    domain: TraceableElementTransactionsDomain,
+    sfeDomain: ShopFloorExecutionDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<TraceElemTransactionsQueryResponseObj> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -75,14 +75,13 @@ export class TraceableElementTransactionsList extends BaseComponentController im
         let workOrderOperationRecord = this.sfeDomain.currentOperationInfo.woOperationStepRecord || null;
         if (workOrderOperationRecord != null) {
             let params: SnTransactionsRequestDTO = {
-                "partNumber":   this.sfeDomain.selectedWorkOrderData.partNumber || null,
-                "workOrder":    this.sfeDomain.currentOperationInfo.woOperationStepRecord.workOrder || null,
-                "stepOrder":    this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder || null,
+                "partNumber": this.sfeDomain.selectedWorkOrderData.partNumber || null,
+                "workOrder": this.sfeDomain.currentOperationInfo.woOperationStepRecord.workOrder || null,
+                "stepOrder": this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder || null,
                 "subStepOrder": this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub || null,
                 "businessUnit": this.userData.businessUnit
             };
-            this.traceableElementTransactionsListService.getTransactionsHistory( params )
-                .subscribe( data => {
+            this.traceableElementTransactionsListService.getTransactionsHistory( params ).subscribe( data => {
                     if ( data.message && data.messageType == 'ERROR' ) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {

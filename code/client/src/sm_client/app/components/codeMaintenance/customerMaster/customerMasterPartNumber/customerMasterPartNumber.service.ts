@@ -9,7 +9,7 @@ import {CustomerMasterDeletePartNumberRelRequestDTO} from "src/sm_client/app/com
 import {SerialNumberRangeRequestDTO} from "src/sm_client/app/common/dataservice/dto/serialNumberRangeRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class CustomerMasterPartNumberService {
@@ -46,63 +46,63 @@ export class CustomerMasterPartNumberService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'customerMasterPartNumberGrid1',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT'],
+				"id": 'customerMasterPartNumberGrid1',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'customerMasterPartNumberGrid2',
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
+				"id": 'customerMasterPartNumberGrid2',
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang['ORIGINATING_BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'customerMasterPartNumberGrid3',
-                "alignment":    'center',
-                "dataField":    'partNumber',
-                "caption":      lang['PART_NUMBER'],
+				"id": 'customerMasterPartNumberGrid3',
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption": lang['PART_NUMBER'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'customerMasterPartNumberGrid4',
-                "alignment":    'center',
-                "dataField":    'partDesc',
-                "caption":      lang['PART_DESCRIPTION'],
+				"id": 'customerMasterPartNumberGrid4',
+                "alignment": 'center',
+                "dataField": 'partDesc',
+                "caption": lang['PART_DESCRIPTION'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'customerMasterPartNumberGrid5',
-                "alignment":          'center',
-                "caption":            lang['TRACE_BY_SERIAL_NUMBER'],
-                "allowEditing":       false,
-                "dataType":           'boolean',
-                "cssClass":           'readonly',
+				"id": 'customerMasterPartNumberGrid5',
+                "alignment": 'center',
+                "caption": lang['TRACE_BY_SERIAL_NUMBER'],
+                "allowEditing": false,
+                "dataType": 'boolean',
+                "cssClass": 'readonly',
                 "calculateCellValue": function (data) {
                     return (data.pTraceBySerialNumber == 'T' || data.pTraceBySerialNumber == true);
                 }
             },
             {
-                "alignment":          'center',
-                "caption":            lang['AUTO_ASSIGN_CUST_SN'],
-                "allowEditing":       false,
-                "dataType":           'boolean',
-                "cssClass":           'readonly',
+                "alignment": 'center',
+                "caption": lang['AUTO_ASSIGN_CUST_SN'],
+                "allowEditing": false,
+                "dataType": 'boolean',
+                "cssClass": 'readonly',
                 "calculateCellValue": function (data) {
                     return (data.autoAssignSerial == 'T' || data.autoAssignSerial == true);
                 }
             },
             {
-                "alignment":    'center',
-                "caption":      lang['SERIAL_NUMBER_CONTROL'],
+                "alignment": 'center',
+                "caption": lang['SERIAL_NUMBER_CONTROL'],
                 "allowEditing": false,
-                "dataField":    'serEditButton',
+                "dataField": 'serEditButton',
                 "cellTemplate": "editButtonViewTemplate"
             }
         ];

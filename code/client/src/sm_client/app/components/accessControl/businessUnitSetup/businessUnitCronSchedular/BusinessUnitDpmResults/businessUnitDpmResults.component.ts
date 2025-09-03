@@ -26,7 +26,7 @@ const AGENT_STATUS_OPTIONS = {
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class BusinessUnitDpmResultsComponent extends BaseComponentController implements OnInit, OnDestroy {
 
@@ -77,12 +77,11 @@ export class BusinessUnitDpmResultsComponent extends BaseComponentController imp
     getResults(): void {
         let params: AgentsInfoRequestDTO = {
             "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
-            "serviceType":  SERVICE_TYPE,
-            "agentType":    AGENT_TYPE,
+            "serviceType": SERVICE_TYPE,
+            "agentType": AGENT_TYPE
         };
 
-        this.businessUnitDpmResultsService.getAgentDetail(params)
-            .subscribe(data => {
+        this.businessUnitDpmResultsService.getAgentDetail(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else if (data.agentInfoList && data.agentInfoList.length) {
@@ -114,12 +113,12 @@ export class BusinessUnitDpmResultsComponent extends BaseComponentController imp
     changeAgentStatus(): void {
         const agent = this.domain.agentData;
         let params: ChangeAgentStatusRequestDTO = {
-            "agentStatusPk":    agent.agentStatusPk,
+            "agentStatusPk": agent.agentStatusPk,
             "scheduleInterval": agent.agentOptions['TDPMOptions.Data'].ScheduleInterval,
-            "scheduleType":     agent.agentOptions['TDPMOptions.Data'].ScheduleType,
-            "businessUnit":     this.userData.businessUnit,
-            "mrpType":          agent.mrpType,
-            "status":           agent.agentStatus,
+            "scheduleType": agent.agentOptions['TDPMOptions.Data'].ScheduleType,
+            "businessUnit": this.userData.businessUnit,
+            "mrpType": agent.mrpType,
+            "status": agent.agentStatus
         };
         if (agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED) {
             this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.ACTIVE;
@@ -128,8 +127,7 @@ export class BusinessUnitDpmResultsComponent extends BaseComponentController imp
             this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.STOPPED;
             params.status = AGENT_STATUS_OPTIONS.STOPPED;
         }
-        this.businessUnitDpmResultsService.changeAgentStatus(params)
-            .subscribe(data => {
+        this.businessUnitDpmResultsService.changeAgentStatus(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -141,8 +139,8 @@ export class BusinessUnitDpmResultsComponent extends BaseComponentController imp
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -150,8 +148,8 @@ export class BusinessUnitDpmResultsComponent extends BaseComponentController imp
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

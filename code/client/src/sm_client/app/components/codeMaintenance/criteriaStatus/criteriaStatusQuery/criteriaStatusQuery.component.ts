@@ -23,15 +23,15 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         DxCheckBoxModule,        FormsModule
     ],  })
 export class CriteriaStatusQuery extends CriteriaStatusCommonController implements OnInit, OnDestroy {
-    criteriaStatusQueryService: CriteriaStatusQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CriteriaStatusDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    criteriaStatusQueryService: CriteriaStatusQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CriteriaStatusDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     constructor(criteriaStatusQueryService: CriteriaStatusQueryService, angularDataService: AngularDataService, 
-        criteriaStatusDomain: CriteriaStatusDomain, messageDialogBoxService: MessageDialogBoxService, 
+        criteriaStatusDomain: CriteriaStatusDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("criteriaStatusQuery", angularDataService, navigationService, criteriaStatusDomain, tipSharedService);
 
@@ -51,7 +51,7 @@ export class CriteriaStatusQuery extends CriteriaStatusCommonController implemen
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.userData = {
-            "active":        true,
+            "active": true,
             "usingChildren": false
         };
     }
@@ -80,12 +80,11 @@ export class CriteriaStatusQuery extends CriteriaStatusCommonController implemen
         let criteriaStatus = new GOperationStatus(this.domain.userData);
         let params: CriteriaStatusListRequestDTO = {
             "criteriaStatus": criteriaStatus,
-            "rStatus":        this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":   this.userData.businessUnit,
-            "queryLbu":       this.domain.userData.usingChildren
+            "rStatus":        this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.criteriaStatusQueryService.getCriteriaStatusList( params )
-            .subscribe( data => {
+        this.criteriaStatusQueryService.getCriteriaStatusList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'criteriaStatusList: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

@@ -12,7 +12,7 @@ import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class GlobalProductParametersPasswordRequirementsComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy {
 	domain: GlobalProductParametersDomain;

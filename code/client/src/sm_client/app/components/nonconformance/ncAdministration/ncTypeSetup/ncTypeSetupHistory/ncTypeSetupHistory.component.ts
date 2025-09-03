@@ -21,17 +21,17 @@ import { GenericHistory } from 'src/sm_client/app/components/tipTypeParameterCom
         CommonModule,
         FormsModule,
         GenericHistory
-    ],    
+    ]    
   })
 export class NcTypeSetupHistory extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    domain: NcTypeSetupDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    moduleType: string;
-    commentMtsnFieldName: string;
-    gridColumns: TipGridColumn[];
-    gridScrollingMode: string;
-    ncTypeHistoryListGridContainer: string;
-    ncTypeHistoryListGenericName: string;
+    domain: NcTypeSetupDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    moduleType: string,
+    commentMtsnFieldName: string,
+    gridColumns: TipGridColumn[],
+    gridScrollingMode: string,
+    ncTypeHistoryListGridContainer: string,
+    ncTypeHistoryListGenericName: string,
     ncTypeHistoryList: NcTypeHist[];
     @ViewChild(GenericHistory) genericHistoryComponent: GenericHistory;
 
@@ -77,7 +77,7 @@ export class NcTypeSetupHistory extends NcTypeSetupCommonController implements O
     loadNcTypeHistory() {
         let params = {
             "businessUnit": this.domain.ncType.businessUnit,
-            "typeCode":     this.domain.ncType.typeCode
+            "typeCode": this.domain.ncType.typeCode
         };
         this.ncTypeSetupHistoryService.ncTypeHistoryList(params).subscribe(data =>{
             if (data.message) {

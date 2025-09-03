@@ -8,11 +8,11 @@ import { SnParamsTraceableConfigDetails } from './snParamsTraceableConfigDetails
 
   name: "app.snparams.snparamstraceableconfig.details",
   url: "/snparamstraceableconfig",
-  component: SnParamsTraceableConfigDetails,
+  component: SnParamsTraceableConfigDetails
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { SnParamsTraceableConfigDetails } from './snParamsTraceableConfigDetails
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/snparamstraceableconfig'])
+// this.router.navigate(['/snparamstraceableconfig']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('snParamsTraceableConfigDetails')])
+// this.router.navigate([this.navigationService.getRouteForState('snParamsTraceableConfigDetails')]);

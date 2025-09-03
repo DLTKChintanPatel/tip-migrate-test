@@ -5,10 +5,10 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { CriteriaStatusListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/criteriaStatusListRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CriteriaStatusQueryService {
-    angularDataService: AngularDataService
+    angularDataService: AngularDataService,
 
     constructor ( angularDataService: AngularDataService ) {
         this.angularDataService = angularDataService;

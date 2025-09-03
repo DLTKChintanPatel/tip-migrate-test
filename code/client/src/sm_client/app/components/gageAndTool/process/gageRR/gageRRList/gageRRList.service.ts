@@ -4,7 +4,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class GageRRListService {
@@ -17,65 +17,65 @@ export class GageRRListService {
         let self = this;
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'gageRRListGrid1',
+				"id": 'gageRRListGrid1',
                 "alignment": 'center',
                 "dataField": 'customerName',
-                "caption":   lang['CUSTOMER']
+                "caption": lang['CUSTOMER']
             },
             {
-				"id":	'gageRRListGrid2',
+				"id": 'gageRRListGrid2',
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang['PART_NUMBER'],
+                "caption": lang['PART_NUMBER']
             },
             {
-				"id":	'gageRRListGrid3',
+				"id": 'gageRRListGrid3',
                 "alignment": 'center',
                 "dataField": 'characteristics',
-                "caption":   lang['CHARACTERISTICS']
+                "caption": lang['CHARACTERISTICS']
             },
             {
-				"id":	'gageRRListGrid4',
+				"id": 'gageRRListGrid4',
                 "alignment": 'center',
                 "dataField": 'nominal',
-                "caption":   lang['NOMINAL']
+                "caption": lang['NOMINAL']
             },
             {
-				"id":	'gageRRListGrid5',
+				"id": 'gageRRListGrid5',
                 "alignment": 'center',
                 "dataField": 'toolNum',
-                "caption":   lang['ASSET_NUMBER']
+                "caption": lang['ASSET_NUMBER']
             },
             {
-				"id":	'gageRRListGrid6',
+				"id": 'gageRRListGrid6',
                 "alignment": 'center',
                 "dataField": 'toolFamily',
-                "caption":   lang['TOOL_FAMILY']
+                "caption": lang['TOOL_FAMILY']
             },
             {
-				"id":	'gageRRListGrid7',
+				"id": 'gageRRListGrid7',
                 "alignment": 'center',
                 "dataField": 'tolerancePlus',
-                "caption":   lang['TOL_PLUS']
+                "caption": lang['TOL_PLUS']
             },
             {
-				"id":	'gageRRListGrid8',
+				"id": 'gageRRListGrid8',
                 "alignment": 'center',
                 "dataField": 'toleranceMinus',
-                "caption":   lang['TOL_MINUS']
+                "caption": lang['TOL_MINUS']
             },
             {
-				"id":	'gageRRListGrid9',
-                "alignment":          'center',
-                "dataField":          'dateModified',
-                "caption":            lang['DATE'],
+				"id": 'gageRRListGrid9',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang['DATE'],
                 "calculateCellValue": data => self.angularDataService.dateToFrmtDateDetailed(data.dateModified)
             },
             {
-				"id":	'gageRRListGrid10',
+				"id": 'gageRRListGrid10',
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang['PERFORMED_BY']
+                "caption": lang['PERFORMED_BY']
             }
         ];
         return columns;

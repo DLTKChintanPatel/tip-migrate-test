@@ -14,7 +14,7 @@ import { BinLocation } from './binLocation.component'
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -25,7 +25,7 @@ import { BinLocation } from './binLocation.component'
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/binlocation'])
+// this.router.navigate(['/binlocation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('binLocation')])
+// this.router.navigate([this.navigationService.getRouteForState('binLocation')]);

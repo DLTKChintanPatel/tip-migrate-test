@@ -29,10 +29,10 @@ export class ProcedureCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ProcedureCodeFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<GtCommCodeReponseDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -46,16 +46,16 @@ export class ProcedureCodeFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'procedureCodeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,22 +65,22 @@ export class ProcedureCodeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'commRefNum',
-                "caption":   'Procedure Code'
+                "caption": 'Procedure Code'
             },
             {
                 "alignment": 'center',
                 "dataField": 'commDesc',
-                "caption":   'Description'
+                "caption": 'Description'
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToCalibration',
-                "caption":   'Applies To Calibration'
+                "caption": 'Applies To Calibration'
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToPm',
-                "caption":   'Applies To Premetives'
+                "caption": 'Applies To Premetives'
             }
         ];
 
@@ -93,9 +93,9 @@ export class ProcedureCodeFindFormComponent implements OnInit {
      
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "status":       'A',
-            "commRefNum":   this.findFormData.commRefNum,
-            "commDesc":     this.findFormData.commDesc,
+            "status": 'A',
+            "commRefNum": this.findFormData.commRefNum,
+            "commDesc": this.findFormData.commDesc
         };
         this.angularDataService.listProcedureCode(params).subscribe(data =>{
             if (data.message) {
@@ -109,7 +109,7 @@ export class ProcedureCodeFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

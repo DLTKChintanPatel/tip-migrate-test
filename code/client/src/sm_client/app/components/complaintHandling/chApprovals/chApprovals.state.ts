@@ -10,12 +10,12 @@ import { ChApprovalsComponent } from "./chApprovals.component";
     url: '/chapprovals',
     component: ChApprovalsComponent,
     params: {
-        "canAutoProcess": null,
+        "canAutoProcess": null
     }
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -26,7 +26,7 @@ import { ChApprovalsComponent } from "./chApprovals.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chapprovals'])
+// this.router.navigate(['/chapprovals']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chApprovals')])
+// this.router.navigate([this.navigationService.getRouteForState('chApprovals')]);

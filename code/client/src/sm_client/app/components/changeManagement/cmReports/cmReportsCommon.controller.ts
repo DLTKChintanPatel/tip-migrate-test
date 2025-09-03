@@ -11,7 +11,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { CmReportsService } from "./cmReports.service";
 
 export class CmReportsCommonController extends BaseComponentController {
-    domain: CmReportsDomain;
+    domain: CmReportsDomain,
     supplierRestricted: boolean;
     constructor(name: string, private cmReportsService: CmReportsService, navigationService: NavigationService, cmReportsDomain: CmReportsDomain, tipSharedService: TipSharedService) {
         super(name, tipSharedService.angularDataService, navigationService, cmReportsDomain, tipSharedService);

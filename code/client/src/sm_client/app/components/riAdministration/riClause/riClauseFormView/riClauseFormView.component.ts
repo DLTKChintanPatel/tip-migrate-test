@@ -34,18 +34,18 @@ import { FormsModule } from '@angular/forms';
   ]
 })
 export class RiClauseFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    riClauseFormViewService: RiClauseFormViewService;
-    angularDataService: AngularDataService;
-    domain: RiClauseDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newRiClauseRecord: any;
-    record: any;
-    vari: any[];
+    riClauseFormViewService: RiClauseFormViewService,
+    angularDataService: AngularDataService,
+    domain: RiClauseDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newRiClauseRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
-    clauseEdited: boolean;
-    memoLoading: boolean;
+    clauseEdited: boolean,
+    memoLoading: boolean,
     clauseText: string;
     clauseAttachSettings?: TipAttachmentSettings;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -79,8 +79,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
             this.saveData();
         })
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.clauseAttachmentBar])
-                .then(() => {
+            TipAttachmentBarComponent.cancelAttachmentBars([this.clauseAttachmentBar]).then(() => {
                     this.recordChanged(this.domain.currentSelectedRecord);
                 });
         })
@@ -128,15 +127,14 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
 
     getClauseMemoText() {
         let clauseCommentsRequestDto : MemoRequestDTO = {
-            "moduleType":   "RI",
-            "rStatus":      "A",
-            "mtsn":         this.record.clauseMtsn,
+            "moduleType": "RI",
+            "rStatus": "A",
+            "mtsn": this.record.clauseMtsn,
             "businessUnit": this.record.businessUnit
         };
 
         if (clauseCommentsRequestDto.mtsn != null && clauseCommentsRequestDto.mtsn != 0) {
-            this.riClauseFormViewService.getMemoText( clauseCommentsRequestDto )
-                .subscribe(data => {
+            this.riClauseFormViewService.getMemoText( clauseCommentsRequestDto ).subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), new Enums().MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -168,15 +166,15 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
 
     getAttachmentSettings() {
         this.clauseAttachSettings = {
-            "isViewOnly":          this.isFieldReadOnly(),
-            "moduleType":          "RI",
+            "isViewOnly": this.isFieldReadOnly(),
+            "moduleType": "RI",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
             "businessUnit":        lodash.get(this.record, 'businessUnit', ''),
             "attachmentGrp":       lodash.get(this.record, 'attachmentGrp', 0),
-            "viewingDoc":          false,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.clauseAttachSettings);
     }
@@ -196,8 +194,7 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
     }
 
     saveData() {
-        TipAttachmentBarComponent.saveAttachmentBars([this.clauseAttachmentBar])
-            .then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([this.clauseAttachmentBar]).then(() => {
                 this.saveRecord();
             });
     }
@@ -207,18 +204,17 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
             return;
         }
         let params : ClauseCodeUpdateRequestDTO = {
-            "clauseCode":       this.record,
-            "isNew":            this.domain.newRecord,
-            "textUpdated":      this.clauseEdited,
-            "memoText":         this.clauseText,
-            "businessUnit":     this.userData.businessUnit,
+            "clauseCode": this.record,
+            "isNew": this.domain.newRecord,
+            "textUpdated": this.clauseEdited,
+            "memoText": this.clauseText,
+            "businessUnit": this.userData.businessUnit
         };
-        this.riClauseFormViewService.saveOrUpdateClauseCode(params)
-            .subscribe(data => {
+        this.riClauseFormViewService.saveOrUpdateClauseCode(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CLAUSE);
-                    this.messageDialogBoxService.show(this.warningMessage,  new Enums().MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage,  new Enums().MESSAGE_DIALOG_BOX.OK);
                 } else if (data.clauseCode) {
                     this.updateDmWhereUsedList();
                     let clauseCodeRecord = data.clauseCode;
@@ -242,8 +238,8 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -251,8 +247,8 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -274,8 +270,8 @@ export class RiClauseFormView extends BaseComponentController implements OnInit,
     }
 
     isDescFieldDisabled() {
-        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent()
-            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit)
+        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent();)
+            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit);
     }
 
     updateDmWhereUsedList(): void {

@@ -53,76 +53,76 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
 })
 export class SourceInspectionComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
 
-    poDetailGridContainer : string;
-    inspectionQty: number;
-    poDetailGridConfig: TipGridConfig<PoClauseDetailDTO>;
-    poDetailGridData : PoClauseDetailDTO[];
-    defaultContacts : SupplierContactDTO[];
-    poNumber : string;
-    poLineNumber : number;
-    siPoPartNumber : string;
-    internalContact : string;
-    disPartTraceBySerialNumber : boolean;
-    siScheduleDate : Date;
-    minusQty : boolean;
-    zeroQty: boolean;
-    InspQtyError : boolean;
-    shipmentQty: number;
-    availableQty: number;
-    inspQty : number;
-    siPoPartRevision : string;
-    releaseNum: number;
-    createHide : boolean;
-    deleteHide : boolean;
-    saveHide : boolean;
-    cancelHide : boolean;
-    userData: any;
-    poResolve : any;
-    poReject : any;
-    internalUser: boolean;
+    poDetailGridContainer !: string;
+    inspectionQty: number,
+    poDetailGridConfig: TipGridConfig<PoClauseDetailDTO>,
+    poDetailGridData !: PoClauseDetailDTO[];
+    defaultContacts !: SupplierContactDTO[];
+    poNumber !: string;
+    poLineNumber !: number;
+    siPoPartNumber !: string;
+    internalContact !: string;
+    disPartTraceBySerialNumber !: boolean;
+    siScheduleDate !: Date;
+    minusQty !: boolean;
+    zeroQty: boolean,
+    InspQtyError !: boolean;
+    shipmentQty: number,
+    availableQty: number,
+    inspQty !: number;
+    siPoPartRevision !: string;
+    releaseNum: number,
+    createHide !: boolean;
+    deleteHide !: boolean;
+    saveHide !: boolean;
+    cancelHide !: boolean;
+    userData: any,
+    poResolve !: any;
+    poReject !: any;
+    internalUser: boolean,
     siUserAuth: any = {};
-    poDetailAttachSettings: TipAttachmentSettings;
-    poLineAttachSettings: TipAttachmentSettings;
-    siConfigData: RiSetup;
-    supplierLength: number;
-    supplier: string;
-    disableSupplierField: boolean;
-    siteCode: string;
-    poNumberValidate: string;
-    siPoLock: boolean;
-    reqPoLineSI: boolean;
-    siPoLineLock: boolean;
-    appliesToSiPoNumber: boolean;
-    siPomfgPartNumber: string;
-    disManDropDown: boolean;
-    invalidSiteCode: boolean;
-    poLineReq: string;
+    poDetailAttachSettings: TipAttachmentSettings,
+    poLineAttachSettings: TipAttachmentSettings,
+    siConfigData: RiSetup,
+    supplierLength: number,
+    supplier: string,
+    disableSupplierField: boolean,
+    siteCode: string,
+    poNumberValidate: string,
+    siPoLock: boolean,
+    reqPoLineSI: boolean,
+    siPoLineLock: boolean,
+    appliesToSiPoNumber: boolean,
+    siPomfgPartNumber: string,
+    disManDropDown: boolean,
+    invalidSiteCode: boolean,
+    poLineReq: string,
     siPoRecord: any; // RiPoLineItem
-    invalidPO: boolean;
-    invalidPOLine: boolean;
-    invalidInput: boolean;
+    invalidPO: boolean,
+    invalidPOLine: boolean,
+    invalidInput: boolean,
     siPartRecord: GItemMaster = {};
-    shipmentList: RiPoLineShipment[];
-    createdQty: number;
-    siPartTraceBySerialNumber: string;
-    vendorDetail: any;
-    newWhoResp: string;
-    infoMessage: string;
-    invalidSupplier: boolean;
-    siteCodeList: string[];
-    manufactureReq: boolean;
-    requiredInspQty: boolean;
-    siResultData: SiIdentificationResponseDTO;
-    fromState: string;
-    API_BASE_URL: string;
-    businessUnit: string;
-    poDetailObj: PoClauseDetailDTO;
-    poDetailNotes: string;
-    poLineNotes: string;
-    poHeaderNotes: string;
-    canCreate: boolean;
+    shipmentList: RiPoLineShipment[],
+    createdQty: number,
+    siPartTraceBySerialNumber: string,
+    vendorDetail: any,
+    newWhoResp: string,
+    infoMessage: string,
+    invalidSupplier: boolean,
+    siteCodeList: string[],
+    manufactureReq: boolean,
+    requiredInspQty: boolean,
+    siResultData: SiIdentificationResponseDTO,
+    fromState: string,
+    API_BASE_URL: string,
+    businessUnit: string,
+    poDetailObj: PoClauseDetailDTO,
+    poDetailNotes: string,
+    poLineNotes: string,
+    poHeaderNotes: string,
+    canCreate: boolean,
     poValidate: any; // usage only in html
-    appliesToSiNumber: any // usage only in html
+    appliesToSiNumber: any // usage only in html,
     invalidContacts: any; // usage olny in html
     suppliers: string[];
 
@@ -213,27 +213,27 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         });
 
         this.poDetailAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "RI",
+            "isViewOnly": true,
+            "moduleType": "RI",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.poLineAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "RI",
+            "isViewOnly": true,
+            "moduleType": "RI",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.poDetailAttachSettings);
@@ -244,8 +244,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         let params: SiCreateBeginRequestDTO = {
             "businessUnit": this.userData.businessUnit
         };
-        this.sourceInspectionService.getSIConfig(params)
-            .subscribe(data => {
+        this.sourceInspectionService.getSIConfig(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -259,12 +258,11 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
 
     getPwadmin() {
         let params: pwAdminRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
 
-        this.sourceInspectionService.getSiPwAdmin(params)
-            .subscribe(data => {
+        this.sourceInspectionService.getSiPwAdmin(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -359,8 +357,8 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         this.invalidSiteCode = false;
         if ( this.supplier ) {
             let params = {
-                "supplier":     this.supplier,
-                "siteCode":     isNullOrEmpty(this.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.siteCode,
+                "supplier": this.supplier,
+                "siteCode": isNullOrEmpty(this.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.siteCode,
                 "businessUnit": this.userData.businessUnit
             };
             this.sourceInspectionService.getSupplierDefaultContacts(params).subscribe(data => {
@@ -389,13 +387,12 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         this.siConfigData = this.domain.getSiConfig();
         this.poLineReq = this.siConfigData.reqPoLineNumSi;
         let requestData = {
-            "poNumber":       lodash.toUpper(this.poNumber),
-            "poLineNumber":   this.poLineNumber,
-            "releaseNum":     this.releaseNum,
+            "poNumber": lodash.toUpper(this.poNumber),
+            "poLineNumber": this.poLineNumber,
+            "releaseNum": this.releaseNum,
             "reqPoLineNumSi": this.poLineReq
         };
-        this.siPoRecord = firstValueFrom(this.sourceInspectionService.getSIRecordData(requestData))
-            .then(data => {
+        this.siPoRecord = firstValueFrom(this.sourceInspectionService.getSIRecordData(requestData)).then(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 this.disableSupplierField = false;
                 if (data.message) {
@@ -445,11 +442,11 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     setSerialization() {
         if (this.siPartRecord.traceBySerialNumber == "T") {
             switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
-                case "M":
+                case "M":;
                     this.siPartTraceBySerialNumber = this.siPartRecord.traceBySerialNumber;
                     this.disPartTraceBySerialNumber = false;
                     break;
-                case "P":
+                case "P":;
                     this.siPartTraceBySerialNumber = "T";
                     this.disPartTraceBySerialNumber = true;
                     break;
@@ -462,8 +459,8 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
             return;
         }
         let params = {
-            "poNumber":     this.poNumber,
-            "businessUnit": this.userData.businessUnit,
+            "poNumber": this.poNumber,
+            "businessUnit": this.userData.businessUnit
         };
         this.sourceInspectionService.getPoNumberList( params ).subscribe( data =>{
             if ( !data.message && data.poLineItemList && data.poLineItemList.length > 0) {
@@ -558,22 +555,21 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
 
     siDbCreate() {
         let params = {
-            "supplier":     this.supplier,
-            "siteCode":     this.siteCode,
-            "poNumber":     lodash.toUpper(this.poNumber),
-            "lineNumber":   this.poLineNumber,
-            "partNumber":   this.siPoPartNumber,
-            "dueDate":      this.siScheduleDate,
+            "supplier": this.supplier,
+            "siteCode": this.siteCode,
+            "poNumber": lodash.toUpper(this.poNumber),
+            "lineNumber": this.poLineNumber,
+            "partNumber": this.siPoPartNumber,
+            "dueDate": this.siScheduleDate,
             "partRevision": this.siPoPartRevision,
-            "lotQty":       this.inspQty,
+            "lotQty": this.inspQty,
             "manufacturer": this.siPomfgPartNumber,
             "isSerialized": this.siPartTraceBySerialNumber,
-            "whoResp":      this.internalContact,
-            "releaseNum":   this.releaseNum,
+            "whoResp": this.internalContact,
+            "releaseNum": this.releaseNum,
             "overrideWarn": false
         };
-         firstValueFrom(this.sourceInspectionService.setSICreateData(params))
-            .then(data => {
+         firstValueFrom(this.sourceInspectionService.setSICreateData(params)).then(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 let promise;
                 if (data.message) {
@@ -650,12 +646,12 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
                 if (this.poNumber && this.poLineNumber && (this.releaseNum || this.releaseNum == 0) && (this.poNumberValidate == "V" || this.poNumberValidate == "N")) {
                     let params: PartNumberRequestDTO = {
                         "businessUnit": this.userData.businessUnit,
-                        "poNumber":     this.poNumber.toUpperCase(),
-                        "poLine":       this.poLineNumber,
-                        "releaseNum":   this.releaseNum
+                        "poNumber": this.poNumber.toUpperCase(),
+                        "poLine": this.poLineNumber,
+                        "releaseNum": this.releaseNum
                     };
                     this.sourceInspectionService.validatePO(params).subscribe(data => {
-                        let message = data.message;
+                        let message = data.message,
                         if (message) {
                             this.invalidPO = true;
                             reject(this.warningMessage);
@@ -731,10 +727,10 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         if (this.supplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.supplier
+                "supplier": this.supplier
             };
             this.sourceInspectionService.validateSupplier(params).subscribe(data => {
-                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
                 if (!this.siteCode && this.siteCodeList && this.siteCodeList.length > 0) {
                     this.siteCode = this.siteCodeList[0];
                 }
@@ -751,15 +747,15 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     identificationOnCreate() {
         let siRecord = this.domain.getSIRecord();
         let reqParams = {
-            "risn":         siRecord.risn,
-            "supplier":     siRecord.supplier,
-            "siteCode":     siRecord.siteCode,
-            "lotQty":       siRecord.lotQty,
-            "poNumber":     lodash.toUpper(siRecord.poNumber),
-            "poLine":       siRecord.lineNumber,
-            "partNumber":   siRecord.partNumber,
+            "risn": siRecord.risn,
+            "supplier": siRecord.supplier,
+            "siteCode": siRecord.siteCode,
+            "lotQty": siRecord.lotQty,
+            "poNumber": lodash.toUpper(siRecord.poNumber),
+            "poLine": siRecord.lineNumber,
+            "partNumber": siRecord.partNumber,
             "manufacturer": siRecord.manufacturer,
-            "inspStatus":   siRecord.inspStatus,
+            "inspStatus": siRecord.inspStatus,
             "businessUnit": this.userData.businessUnit
         };
         let defer = this.getSiIdentification(reqParams, true);
@@ -775,7 +771,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
                     var params = { "auditDTO": siRecord, "fromState": this.fromState };
                     this.setHeaderInfo(siRecord);
                     // TODO: Fix hlog usage - $log.info('navigateToAuditIdentification', params);
-                    this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceidentification')]), { queryParams: params });
+                    this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceidentification')], { queryParams: params });
                 }
             }
         });
@@ -791,9 +787,9 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     updatePartTraceBySerialNum() {
         if (this.siPartTraceBySerialNumber == "F" && this.siPartRecord.traceBySerialNumber == "T") {
             switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
-                case "M":
+                case "M":;
                     this.infoMessage = this.vari[0].NON_SERIALIZED_WARN_MSG;
-                    this.tipSharedService.messageDialogBoxService.show(this.infoMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.tipSharedService.messageDialogBoxService.show(this.infoMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     break;
             }
         }
@@ -950,21 +946,21 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
 
     getSiIdentificationData(params, lockRecord) {
         let request = {
-            "risn":                     params.risn,
-            "supplier":                 params.supplier,
-            "siteCode":                 params.siteCode,
-            "businessUnit":             this.userData.businessUnit,
-            "masterBusinessUnit":       this.userData.masterBusinessUnit,
-            "lotQty":                   params.lotQty,
-            "whoModified":              this.userData.loginId,
-            "poNumber":                 params.poNumber,
-            "poLine":                   params.lineNumber,
-            "partNumber":               params.partNumber,
-            "manufacturer":             params.manufacturer,
-            "inspStatus":               params.inspStatus,
+            "risn": params.risn,
+            "supplier": params.supplier,
+            "siteCode": params.siteCode,
+            "businessUnit": this.userData.businessUnit,
+            "masterBusinessUnit": this.userData.masterBusinessUnit,
+            "lotQty": params.lotQty,
+            "whoModified": this.userData.loginId,
+            "poNumber": params.poNumber,
+            "poLine": params.lineNumber,
+            "partNumber": params.partNumber,
+            "manufacturer": params.manufacturer,
+            "inspStatus": params.inspStatus,
             "allowRiUseCriteriaStatus": this.userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus,
-            "securityGroups":           this.userData.securityGroups,
-            "lockRecord":               lockRecord
+            "securityGroups": this.userData.securityGroups,
+            "lockRecord": lockRecord
         };
 
         return firstValueFrom(this.sourceInspectionService.getSiIdentiData(request));
@@ -1041,8 +1037,8 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         if (!isNullOrEmpty(value) && type != null) {
             let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": value,
-                "businessUnit":   this.userData.businessUnit,
-                "drilldownType":  type
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
             };
 
             this.infoDrillDown.loadComponent().then(element => {
@@ -1098,10 +1094,10 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
         if (insp != null) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "risn":         this.risn,
-                "poNumber":     insp.poNumber,
-                "releaseNum":   insp.releaseNum,
-                "poLine":       insp.lineNumber
+                "risn": this.risn,
+                "poNumber": insp.poNumber,
+                "releaseNum": insp.releaseNum,
+                "poLine": insp.lineNumber
             };
             this.sourceInspectionService.getPoClauseDetailData(params).subscribe(data => {
                 if (data.message) {

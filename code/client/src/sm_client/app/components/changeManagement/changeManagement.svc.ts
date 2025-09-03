@@ -35,22 +35,22 @@ export class ChangeManagementService {
             {
                 "alignment": 'center',
                 "dataField": 'type',
-                "caption":   lang["CM_TYPE"]
+                "caption": lang["CM_TYPE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang["TYPE_DESC"]
+                "caption": lang["TYPE_DESC"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'cmStyleLabel',
-                "caption":   lang["CM_STYLE"]
+                "caption": lang["CM_STYLE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             }
         ];
         return columns;
@@ -149,44 +149,44 @@ s
             {
                 "alignment": 'center',
                 "dataField": 'approvalGroup',
-                "dataType":  'string',
-                "caption":   lang["APPROVAL_GROUP"],
+                "dataType": 'string',
+                "caption": lang["APPROVAL_GROUP"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "dataType":  'string',
-                "caption":   lang["LOGIN_ID"],
+                "dataType": 'string',
+                "caption": lang["LOGIN_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstName',
-                "dataType":  'string',
-                "caption":   lang["FIRST_NAME"],
+                "dataType": 'string',
+                "caption": lang["FIRST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastName',
-                "dataType":  'string',
-                "caption":   lang["LAST_NAME"],
+                "dataType": 'string',
+                "caption": lang["LAST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "dataType":  'string',
-                "caption":   lang["BUSINESS_UNIT"],
+                "dataType": 'string',
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'string',
-                "caption":   lang["DATE_MODIFIED"],
+                "dataType": 'string',
+                "caption": lang["DATE_MODIFIED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "dataType":  'string',
-                "caption":   lang["WHO_MODIFIED"],
+                "dataType": 'string',
+                "caption": lang["WHO_MODIFIED"]
             }
 
         ];

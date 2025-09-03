@@ -26,7 +26,7 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         ChangeDisposition
-    ],
+    ]
 })
 class ChangeDispositionModule { }
 

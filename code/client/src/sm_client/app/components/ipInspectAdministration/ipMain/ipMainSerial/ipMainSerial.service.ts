@@ -25,7 +25,7 @@ export class IpMainSerialService {
             {
                 "alignment": "center",
                 "dataField": 'serialNum',
-                "caption":   lang.SERIAL_NUMBER
+                "caption": lang.SERIAL_NUMBER
             }
         ];
         return column;
@@ -36,12 +36,12 @@ export class IpMainSerialService {
             {
                 "alignment": "center",
                 "dataField": 'serialNum',
-                "caption":   lang.SERIAL_NUMBER
+                "caption": lang.SERIAL_NUMBER
             },
             {
                 "alignment": "center",
                 "dataField": 'mrpStatus',
-                "caption":   lang.DISPOSITION_STATUS
+                "caption": lang.DISPOSITION_STATUS
             }
         ];
         return column;

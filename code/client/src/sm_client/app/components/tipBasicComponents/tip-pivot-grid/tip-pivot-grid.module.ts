@@ -17,6 +17,6 @@ import { DxButtonModule, DxChartModule, DxPivotGridFieldChooserModule, DxPivotGr
     ],
     exports: [
         TipPivotGridComponent
-    ],
+    ]
 })
 export class TipPivotGridModule { }

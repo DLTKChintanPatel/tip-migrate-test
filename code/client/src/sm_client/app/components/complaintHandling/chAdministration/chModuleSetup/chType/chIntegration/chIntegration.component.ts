@@ -20,7 +20,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     imports: [
         CommonModule,
         DxCheckBoxModule,        FormsModule
-    ],    
+    ]    
 })
 export class ChIntegrationComponent extends ChTypeCommonController implements OnInit, OnDestroy {
     messageDialogBoxService: MessageDialogBoxService;
@@ -40,7 +40,7 @@ export class ChIntegrationComponent extends ChTypeCommonController implements On
         if (listNullOrEmpty(this.domain.ncTypes)) {
             let params: NcTypeRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "modLinkFrom":  "CH"
+                "modLinkFrom": "CH"
             };
             this.chIntegrationService.getNcTypeList(params).subscribe(data=> {
                 if (data.message) {

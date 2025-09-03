@@ -12,7 +12,7 @@ import {ChVoidComplaintList} from './chVoidComplaintList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {ChVoidComplaintList} from './chVoidComplaintList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chvoidcomplaintlist'])
+// this.router.navigate(['/chvoidcomplaintlist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chVoidComplaintList')])
+// this.router.navigate([this.navigationService.getRouteForState('chVoidComplaintList')]);

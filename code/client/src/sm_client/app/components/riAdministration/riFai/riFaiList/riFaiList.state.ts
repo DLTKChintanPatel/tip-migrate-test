@@ -8,11 +8,11 @@ import { RiFaiList } from "./riFaiList.component";
 
     name: "app.rifai.rifailist",
     url: "/rifailist",
-    component: RiFaiList,
+    component: RiFaiList
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { RiFaiList } from "./riFaiList.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rifailist'])
+// this.router.navigate(['/rifailist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riFaiList')])
+// this.router.navigate([this.navigationService.getRouteForState('riFaiList')]);

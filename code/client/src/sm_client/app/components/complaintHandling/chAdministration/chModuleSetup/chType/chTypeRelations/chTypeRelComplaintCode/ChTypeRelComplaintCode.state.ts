@@ -8,11 +8,11 @@ import { ChTypeRelComplaintCodeComponent } from './ChTypeRelComplaintCode.compon
 
   name: "app.chtype.chtyperelations.chtyperelcomplaintcode",
   url: "/chtyperelcomplaintcode",
-  component: ChTypeRelComplaintCodeComponent,
+  component: ChTypeRelComplaintCodeComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ChTypeRelComplaintCodeComponent } from './ChTypeRelComplaintCode.compon
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chtyperelcomplaintcode'])
+// this.router.navigate(['/chtyperelcomplaintcode']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chTypeRelComplaintCode')])
+// this.router.navigate([this.navigationService.getRouteForState('chTypeRelComplaintCode')]);

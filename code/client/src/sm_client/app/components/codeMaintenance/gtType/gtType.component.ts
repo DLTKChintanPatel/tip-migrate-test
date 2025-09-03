@@ -30,8 +30,8 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         TipAttachmentBarComponent
     ],  })
 export class GtType extends GtTypeCommonController implements OnInit, OnDestroy {
-    gtTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    gtTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    gtTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    gtTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
     useHistory: boolean;
 
     constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, gtTypeService: GtTypeService, private router: Router) {
@@ -83,8 +83,8 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
 
     getToolFamilyList() {
         let params: GtToolFamilyRequestDTO = {
-            businessUnit:   this.userData.businessUnit,
-            rstatus:        "A",
+            businessUnit: this.userData.businessUnit,
+            rstatus: "A"
         };
         this.gtTypeService.getToolFamilyList(params).subscribe( data => {
             // TODO: Fix hlog usage - $log.info("getToolFamilyList result: ", data);
@@ -99,7 +99,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
 
     createLocalizationService(): LocalizationService {
         let options: LocalizationServiceType = {
-            labelEditEnabled:     this.isUiLabelEditEnabled(),
+            labelEditEnabled: this.isUiLabelEditEnabled(),
             exceptionOccurred:    (message: string) => this.showWarningMessage(message),
             selectingNewLanguage: () => {
                 return this.isSelectingNewLanguageAllowed();
@@ -233,7 +233,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
     createNewGTType(): void {
         this.domain.setDefaults(this.userData);
         this.dataModified();
-        this.router.navigate([this.navigationService.getRouteForState('app.gttype.gttypeactivation')]), { queryParams: { "focus": "gtTypeCode" }, { "reload": 'app.gttype.gttypeactivation' } });
+        this.router.navigate([this.navigationService.getRouteForState('app.gttype.gttypeactivation')]), { queryParams: { "focus": "gtTypeCode" }, { reload: 'app.gttype.gttypeactivation' } });
     }
 
     isDeleteDisable(){
@@ -336,7 +336,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponent.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.gtType.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.gtType.gtype, null,
                 null, "Type Comments", null);

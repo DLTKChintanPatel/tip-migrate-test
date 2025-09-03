@@ -57,13 +57,13 @@ export class GtCertificationLetter extends BaseComponentController implements On
 
     triggerReport() {
         let params: GetCalRecordRequestDTO = {
-            "gtsn":         this.record.gtsn,
-            "businessUnit": this.userData.businessUnit,
+            "gtsn": this.record.gtsn,
+            "businessUnit": this.userData.businessUnit
         };
         this.gtCertificationLetterService.getCalRecord(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
-                this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.gtCalRecord && data.gtCalRecord.calComplete && data.gtCalRecord.calComplete === "T") {
                     showModal('#downloadCommentsModel');
@@ -93,7 +93,7 @@ export class GtCertificationLetter extends BaseComponentController implements On
 
     getDownloadOptions() {
         var options = [
-            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'PDF', 'text'!: this.vari[0].PDF_FILE };
             { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
         ];
         return options;

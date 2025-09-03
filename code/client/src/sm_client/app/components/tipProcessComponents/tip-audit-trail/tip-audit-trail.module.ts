@@ -19,6 +19,6 @@ import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/t
     ],
     exports: [
         TipAuditTrailComponent
-    ],
+    ]
 })
 export class TipAuditTrailModule {}

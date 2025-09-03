@@ -13,7 +13,7 @@ import { CmTypeRelationsComponent } from './cmTypeRelations.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { CmTypeRelationsComponent } from './cmTypeRelations.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/cmtyperelations'])
+// this.router.navigate(['/cmtyperelations']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmTypeRelations')])
+// this.router.navigate([this.navigationService.getRouteForState('cmTypeRelations')]);

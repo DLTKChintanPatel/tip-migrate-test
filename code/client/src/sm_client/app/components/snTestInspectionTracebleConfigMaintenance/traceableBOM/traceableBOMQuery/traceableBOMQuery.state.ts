@@ -9,11 +9,11 @@ import { TraceableBOMQueryComponent } from "./traceableBOMQuery.component";
 
   name: "app.traceablebom.traceablebomquery",
   url: "/traceablebomquery",
-  component: TraceableBOMQueryComponent,
+  component: TraceableBOMQueryComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { TraceableBOMQueryComponent } from "./traceableBOMQuery.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/traceablebomquery'])
+// this.router.navigate(['/traceablebomquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('traceableBOMQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('traceableBOMQuery')]);

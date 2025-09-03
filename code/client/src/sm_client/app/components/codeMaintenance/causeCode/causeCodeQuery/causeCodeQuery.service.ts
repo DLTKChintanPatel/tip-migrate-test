@@ -5,10 +5,10 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { CauseCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/causeCodeListRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CauseCodeQueryService {
-    angularDataService: AngularDataService
+    angularDataService: AngularDataService,
 
     constructor ( angularDataService: AngularDataService ) {
         this.angularDataService = angularDataService;

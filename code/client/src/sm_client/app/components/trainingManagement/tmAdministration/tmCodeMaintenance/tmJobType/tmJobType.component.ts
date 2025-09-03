@@ -22,14 +22,14 @@ import { NavigationService } from '../../../../../services/navigation.service';
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
   export class TmJobType extends TmJobTypeCommonController implements OnInit, OnDestroy {
-    tmJobTypeService: TmJobTypeService;
-    vari: any[];
-    domain: TmJobTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    tmJobTypeService: TmJobTypeService,
+    vari: any[],
+    domain: TmJobTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     readOnly: boolean;
     constructor(tmJobTypeService: TmJobTypeService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -92,14 +92,13 @@ import { NavigationService } from '../../../../../services/navigation.service';
         let record = lodash.cloneDeep(this.domain.currentSelectedRecord);
         record.dateRevised = dateToFrmtDateDetailed(record.dateRevised);
         let params = {
-            "isNew":         false,
+            "isNew": false,
             "jobTypeRecord": record,
-            "businessUnit":  this.userData.businessUnit,
-            "reactivating":  isReactivating
+            "businessUnit": this.userData.businessUnit,
+            "reactivating": isReactivating
         };
         params.jobTypeRecord.RStatus = (isReactivating) ? "A" : "I";
-        this.tmJobTypeService.saveUpdateTmJobCode( params )
-            .subscribe( data => {
+        this.tmJobTypeService.saveUpdateTmJobCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'tmJobCode: ', data );
                 if ( data.message ) {
                     let message = data.message;
@@ -136,8 +135,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
     reactivateSegment() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].JOB_CODE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSegment(true);
                 }

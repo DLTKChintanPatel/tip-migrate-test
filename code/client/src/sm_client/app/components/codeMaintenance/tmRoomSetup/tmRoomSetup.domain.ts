@@ -12,22 +12,22 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type TmRoomSetupDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class TmRoomSetupDomain extends EventQueueService<TmRoomSetupDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TmRoomSetup, TmRoomSetupDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (TmRoomSetup) [];
-    recordEdited: boolean;
-    currentSelectedRecord: TmRoomSetup;
-    originalGridData: (TmRoomSetup) [];
-    newRecord: boolean;
-    queryData: QueryType; 
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (TmRoomSetup) [],
+    recordEdited: boolean,
+    currentSelectedRecord: TmRoomSetup,
+    originalGridData: (TmRoomSetup) [],
+    newRecord: boolean,
+    queryData: QueryType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -159,7 +159,7 @@ export class TmRoomSetupDomain extends EventQueueService<TmRoomSetupDomainEventT
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

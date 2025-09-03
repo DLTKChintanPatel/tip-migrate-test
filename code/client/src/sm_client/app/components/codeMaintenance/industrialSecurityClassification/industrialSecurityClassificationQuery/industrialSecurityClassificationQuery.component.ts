@@ -20,9 +20,9 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class IndustrialSecurityClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: IndustrialSecurityClassificationDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: IndustrialSecurityClassificationDomain,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(private industrialSecurityClassificationQueryService: IndustrialSecurityClassificationQueryService, angularDataService: AngularDataService, 
@@ -43,11 +43,11 @@ export class IndustrialSecurityClassificationQuery extends BaseComponentControll
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "industrialSecClass":     this.domain.userData.industrialSecClass,
+            "industrialSecClass": this.domain.userData.industrialSecClass,
             "industrialSecClassDesc": this.domain.userData.industrialSecClassDesc,
-            "status":                 this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":           this.userData.businessUnit,
-            "queryLbu":               this.domain.userData.usingChildren
+            "status":                 this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.industrialSecurityClassificationQueryService.listIndustrialSecurityClassification(params)
             .subscribe( data => {

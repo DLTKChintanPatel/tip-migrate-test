@@ -24,11 +24,11 @@ import { SubscriptionIdentifierQueryService } from './subscriptionIdentifierQuer
     ]
 })
 export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
-    subscriptionIdentifierQueryService: SubscriptionIdentifierQueryService;
-    dataSerice: AngularDataService;
-    domain: SubscriptionIdentifierDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    subscriptionIdentifierQueryService: SubscriptionIdentifierQueryService,
+    dataSerice: AngularDataService,
+    domain: SubscriptionIdentifierDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     subscriptionIdentifierMRUValues: any;
 
     constructor(subscriptionIdentifierQueryService: SubscriptionIdentifierQueryService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -54,7 +54,7 @@ export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonCon
         this.domain.userData = {
             includeChild: false,
             subscriptionIdent: null,
-            subscriptionDesc: null,
+            subscriptionDesc: null
         }
     }
 
@@ -63,9 +63,9 @@ export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonCon
         let params = {
             subscriptionIdent: this.domain.userData.subscriptionIdent,
             subscriptionDesc: this.domain.userData.subscriptionDesc,
-            rStatus: this.domain.active == true ? "A" : "I",
+            rStatus: this.domain.active == true ? "A" !: "I";
             businessUnit: this.userData.businessUnit,
-            includeChild: this.domain.userData.includeChild,
+            includeChild: this.domain.userData.includeChild
         };
         this.subscriptionIdentifierQueryService.getSubscriptionIdentifierList(params)
             .subscribe(data => {
@@ -78,7 +78,7 @@ export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonCon
                     this.domain.originalGridData = modifiedData;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = null;
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.subscriptionidentifier.subscriptionidentifierlist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.subscriptionidentifier.subscriptionidentifierlist')]);
                 }
             });
     }

@@ -33,15 +33,15 @@ export class ConsumableInventoryFindFormComponent implements OnInit {
 	@Input() qtyOnHand?: boolean;
     @Output() onOkClicked= new EventEmitter<GtInventory[]>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
 
-    qtyOnHandGreaterThanZero: boolean;
+    qtyOnHandGreaterThanZero: boolean,
     consumableInventoryMRUList: string[];
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}
@@ -60,10 +60,10 @@ export class ConsumableInventoryFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'consumableInventoryFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -72,39 +72,39 @@ export class ConsumableInventoryFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'itemNumber',
-                "caption":   this.lang.CONSUMABLE_ITEM
+                "caption": this.lang.CONSUMABLE_ITEM
             },
             {
                 "alignment": 'center',
                 "dataField": 'itemDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'location',
-                "caption":   this.lang.STOCK_ROOM_LOCATION
+                "caption": this.lang.STOCK_ROOM_LOCATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'reorder',
-                "caption":   this.lang.REORDER_POINT
+                "caption": this.lang.REORDER_POINT
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyOnHand',
-                "caption":   this.lang.QUANTITY_ON_HAND
+                "caption": this.lang.QUANTITY_ON_HAND
             },
             {
                 "alignment": 'center',
                 "dataField": 'unitOfMeasure',
-                "caption":   this.lang.UNIT_OF_MEASURE
+                "caption": this.lang.UNIT_OF_MEASURE
             },
             {
                 "alignment": 'center',
-                "dataType":  'date',
+                "dataType": 'date',
                 "dataField": 'lastActivity',
-                "format":    'MM/dd/yyyy',
-                "caption":   this.lang.DATE_LAST_ACTIVE
+                "format": 'MM/dd/yyyy',
+                "caption": this.lang.DATE_LAST_ACTIVE
             }
         ];
 
@@ -117,9 +117,9 @@ export class ConsumableInventoryFindFormComponent implements OnInit {
         }
         let params : GtInventoryListRequestDTO = {
             ...this.findFormData,
-            "rStatus":                  "A",
+            "rStatus": "A",
             "qtyOnHandGreaterThanZero": this.qtyOnHandGreaterThanZero,
-            "businessUnit":             this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
         this.angularDataService.getConsumableInventoryList(params).subscribe(data => {
@@ -134,7 +134,7 @@ export class ConsumableInventoryFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

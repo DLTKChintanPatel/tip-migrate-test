@@ -34,16 +34,16 @@ import { TmPersonnelMasterQueryListRequestDTO } from 'src/sm_client/app/common/d
     imports: [
         CommonModule,
         TipAttachmentBarComponent,        RouterModule,        DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class TmClassSchedulingComponent extends TmClassSchedulingCommonController  implements OnInit, OnDestroy {
-    tmTrainingClassAuditContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    tmTrainingClassAuditGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    tmTrainingClassAuditGridConfig: TipGridConfig<TmTrainingClassHist>;
-    tmTrainingClassHistList: TmTrainingClassHist[];
-    instructorHistCommentsAttachSettings: TipAttachmentSettings;
-    classPurposeHistAttachments: TipAttachmentSettings;
-    tmTrainingClassHistInstructorMemo: string;
+    tmTrainingClassAuditContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    tmTrainingClassAuditGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    tmTrainingClassAuditGridConfig: TipGridConfig<TmTrainingClassHist>,
+    tmTrainingClassHistList: TmTrainingClassHist[],
+    instructorHistCommentsAttachSettings: TipAttachmentSettings,
+    classPurposeHistAttachments: TipAttachmentSettings,
+    tmTrainingClassHistInstructorMemo: string,
     tmTrainingClassHistPurposeMemo: string;
 
 	@ViewChild(GridComponent) auditDataGrid: GridComponent;
@@ -67,8 +67,8 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         }
 
         let params: TmPersonnelMasterQueryListRequestDTO = {
-            "loginId":        this.userData.loginId,
-            "businessUnit":   this.userData.businessUnit
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
         this.angularDataService.getPersonnelMasterList(params).subscribe(data => {
             if (data.body && !data.body.message && data.body.tmPersonnelDTO && data.body.tmPersonnelDTO.length > 0) {
@@ -97,7 +97,7 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
 
     getSetupParams(): void {
         let params: TmParametersRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         this.tmClassSchedulingService.getTmParameters(params).subscribe(data =>{
@@ -189,10 +189,10 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
 
     deleteSegment(): void {
         let params: SaveClassSchedulingRequestDTO = {
-            "isNew":              false,
+            "isNew": false,
             "tmClassScheduleDTO": this.domain.currentSelectedRecord as TmClassScheduleDTO,
-            "businessUnit":       this.userData.businessUnit,
-            "isClassUpdated":     true
+            "businessUnit": this.userData.businessUnit,
+            "isClassUpdated": true
         };
         params.tmClassScheduleDTO.RStatus = "I";
         this.convertDateBackToDbCompatible(params.tmClassScheduleDTO);
@@ -229,10 +229,10 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
 
     reactivateSegment(): void {
         let params: SaveClassSchedulingRequestDTO = {
-            "isNew":              false,
+            "isNew": false,
             "tmClassScheduleDTO": this.domain.currentSelectedRecord as TmClassScheduleDTO,
-            "businessUnit":       this.userData.businessUnit,
-            "isClassUpdated":     true
+            "businessUnit": this.userData.businessUnit,
+            "isClassUpdated": true
         };
         params.tmClassScheduleDTO.RStatus = "A";
         this.convertDateBackToDbCompatible(params.tmClassScheduleDTO);
@@ -310,36 +310,36 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         this.tmTrainingClassHistInstructorMemo = "";
         this.tmTrainingClassHistPurposeMemo = "";
         this.instructorHistCommentsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "TM",
+            "isViewOnly": true,
+            "moduleType": "TM",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.instructorHistCommentsAttachSettings);
 
         this.classPurposeHistAttachments = {
-            "isViewOnly":          true,
-            "moduleType":          "TM",
+            "isViewOnly": true,
+            "moduleType": "TM",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.classPurposeHistAttachments);
 
         let params: TmClassHistRequestDTO = {
             "trainngClassSn": this.domain.currentSelectedRecord.trainingClassSn,
-            "businessUnit":   this.domain.currentSelectedRecord.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
         this.tmClassSchedulingService.getTmTrainingClassHist(params).subscribe(data =>{
             if (data.message) {
@@ -387,9 +387,9 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         this.instructorHistCommentsAttachSettings.attachmentGrp = record.attachmentGrp2;
         if (record.tiMtsn && record.tiMtsn != 0) {
             let  params: MemoRequestDTO = {
-                "moduleType":   "TM",
-                "rStatus":      "A",
-                "mtsn":         record.tiMtsn,
+                "moduleType": "TM",
+                "rStatus": "A",
+                "mtsn": record.tiMtsn,
                 "businessUnit": this.userData.businessUnit
             };
 
@@ -405,9 +405,9 @@ export class TmClassSchedulingComponent extends TmClassSchedulingCommonControlle
         }
         if (record.tcMtsn && record.tcMtsn != 0) {
             let params: MemoRequestDTO = {
-                "moduleType":   "TM",
-                "rStatus":      "A",
-                "mtsn":         record.tcMtsn,
+                "moduleType": "TM",
+                "rStatus": "A",
+                "mtsn": record.tcMtsn,
                 "businessUnit": this.userData.businessUnit
             };
 

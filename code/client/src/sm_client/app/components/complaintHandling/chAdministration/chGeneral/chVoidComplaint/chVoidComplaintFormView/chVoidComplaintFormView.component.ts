@@ -30,19 +30,19 @@ import { CommonModule } from '@angular/common';
     FormsModule,
     CommonModule,
     TipAttachmentBarComponent
-  ],
+  ]
     
 })
 export class ChVoidComplaintFormView extends BaseComponentController {
-    chVoidComplaintFormViewService: ChVoidComplaintFormViewService;
-    angularDataService: AngularDataService;
-    domain: ChVoidComplaintDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newChVoidComplaintRecord: any;
-    record: any;
-    vari: any[];
-    readOnly: boolean;
+    chVoidComplaintFormViewService: ChVoidComplaintFormViewService,
+    angularDataService: AngularDataService,
+    domain: ChVoidComplaintDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newChVoidComplaintRecord: any,
+    record: any,
+    vari: any[],
+    readOnly: boolean,
     partNumberMRUValues: string[];
     commentsAttachSettings?: TipAttachmentSettings;
     chDateAware?: string;
@@ -83,10 +83,10 @@ export class ChVoidComplaintFormView extends BaseComponentController {
 
     voidComplaint() {
         let params : VoidChIdentificationStatusRequestDTO = {
-            chsn:          this.domain.currentSelectedRecord.chsn,
-            commentText:   this.domain.currentSelectedRecord.voidComment,
+            chsn: this.domain.currentSelectedRecord.chsn,
+            commentText: this.domain.currentSelectedRecord.voidComment,
             attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp,
-            businessUnit:  this.userData.businessUnit
+            businessUnit: this.userData.businessUnit
         };
         this.chVoidComplaintFormViewService.chVoidChIdentificationStatus(params).subscribe(data => {
             if (data.message) {
@@ -124,15 +124,15 @@ export class ChVoidComplaintFormView extends BaseComponentController {
 
     getVoidAttachmentSetting() {
         this.commentsAttachSettings = {
-            isViewOnly:          false,
-            moduleType:          "CH",
+            isViewOnly: false,
+            moduleType: "CH",
             canInsertAttachment: false,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  false,
-            businessUnit:        "",
-            attachmentGrp:       0,
-            viewingDoc:          false
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: "",
+            attachmentGrp: 0,
+            viewingDoc: false
         };
         this.setupAttachBars(this.commentsAttachSettings);
     }
@@ -144,8 +144,8 @@ export class ChVoidComplaintFormView extends BaseComponentController {
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -153,8 +153,8 @@ export class ChVoidComplaintFormView extends BaseComponentController {
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

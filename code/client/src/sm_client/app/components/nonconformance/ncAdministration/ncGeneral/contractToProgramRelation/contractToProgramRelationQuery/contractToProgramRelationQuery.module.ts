@@ -31,7 +31,7 @@ import { FormsModule } from '@angular/forms';
   }
 ]),
         ContractToProgramRelationQuery
-    ],
+    ]
 })
 class ContractToProgramRelationQueryModule { }
 

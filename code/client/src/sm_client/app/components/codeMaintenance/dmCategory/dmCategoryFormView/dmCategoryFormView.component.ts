@@ -42,27 +42,27 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
   ]
 })
 export class DmCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dmCategoryFormViewService: DmCategoryFormViewService;
-    angularDataService: AngularDataService;
-    domain: DmCategoryDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    dmCategoryApprovalGridConfig: TipGridConfig<DmCatToAprovals>;
-    dmCategoryApprovalGridHelper: GridHelper;
-    selectedRelation: DmCatToAprovals;
-    selectedRelationCopy: DmCatToAprovals;
-    currentDmCategoryApprovalGridData: DmCatToAprovals[];
-    dmCategoryApprovalGridData: DmCatToAprovals[];
-    relationNewRecord: boolean;
+    dmCategoryFormViewService: DmCategoryFormViewService,
+    angularDataService: AngularDataService,
+    domain: DmCategoryDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    dmCategoryApprovalGridConfig: TipGridConfig<DmCatToAprovals>,
+    dmCategoryApprovalGridHelper: GridHelper,
+    selectedRelation: DmCatToAprovals,
+    selectedRelationCopy: DmCatToAprovals,
+    currentDmCategoryApprovalGridData: DmCatToAprovals[],
+    dmCategoryApprovalGridData: DmCatToAprovals[],
+    relationNewRecord: boolean,
     selectedRelationIndex: number;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    dmCategoryApprovalGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    dmCategoryApprovalGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
     dmCategoryApprovalGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    record: DmCategory;
-    readOnly: boolean;
+    record: DmCategory,
+    readOnly: boolean,
     gridDataSource: TipGridDataSource<DmCatToAprovals>;
 
     constructor(dmCategoryFormViewService: DmCategoryFormViewService, angularDataService: AngularDataService,
@@ -88,8 +88,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.RECORD_CHANGED, () => {
-            this.fetchDmCategoryDataFromDb(this.domain.currentSelectedRecord)
-                .then(() => {
+            this.fetchDmCategoryDataFromDb(this.domain.currentSelectedRecord).then(() => {
                     this.setGridDataSource();
                     this.refreshDmCategoryGrid();
                 });
@@ -124,7 +123,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
             this.getCurrentRecordIndex.bind(this),
             this.setCurrentGridResults.bind(this),
             this.setCurrentSelectedRecord.bind(this),
-            this.setCurrentRecordIndex.bind(this)
+            this.setCurrentRecordIndex.bind(this);
         );
     }
 
@@ -161,8 +160,8 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.onContentReady = (e) => {
             let keys = e.component.getSelectedRowKeys();
@@ -245,13 +244,13 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         this.domain.relationDataEdited = true;
         this.relationNewRecord = true;
         let params: DmCatToAprovals = {
-            "dmCategory":        this.record.dmCategory,
-            "businessUnit":      this.userData.businessUnit,
+            "dmCategory": this.record.dmCategory,
+            "businessUnit": this.userData.businessUnit,
             "dmCatToAprovalsPk": 0,
-            "approvalGroup":     null,
-            "asmntOrder":        null,
-            "approvals":         'T',
-            "notification":      'T'
+            "approvalGroup": null,
+            "asmntOrder": null,
+            "approvals": 'T',
+            "notification": 'T'
         };
         this.currentDmCategoryApprovalGridData.push(params);
         this.dmCategoryApprovalGridData.push(params);
@@ -262,8 +261,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     }
 
     deleteRelationConfirm() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
-            .then(res => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
                 }
@@ -272,7 +270,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
 
     deleteRelation() {
         let params: DmCatToApprovalsRequestDTO = {
-            ...this.selectedRelation,
+            ...this.selectedRelation
         };
         this.dmCategoryFormViewService.deleteDMCatToApprovalRecord(params).subscribe(data => {
             if (data.message && data.messageType != 'INFO') {
@@ -326,7 +324,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     prepareSaveRequestParams(recordToSave: DmCatToAprovals) {
         let params: DMCatToApprovalsUpdateRequestDTO = {
             dmCatToAprovals: null,
-            isNew: this.relationNewRecord,
+            isNew: this.relationNewRecord
         }
         let exists = false;
         if (recordToSave.approvalGroup) {
@@ -348,7 +346,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         }
         return {
             exists: exists,
-            params: params,
+            params: params
         }
     }
 
@@ -357,7 +355,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         let params: DMCatToApprovalsUpdateRequestDTO = requestParams.params;
         let exists = requestParams.exists;
         if (!exists) {
-            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
+            params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
             params.queryLbu = this.domain.userData.usingChildren;
             this.dmCategoryFormViewService.updateDMCatToApproval(params).subscribe(data => {
                 if (data.message) {
@@ -379,11 +377,10 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
             return Promise.resolve(false);
         } else {
             let params: DMCategoryRequestDTO = {
-                "dmCategory":   approvalGroupData.dmCategory,
-                "businessUnit": this.userData.businessUnit,
+                "dmCategory": approvalGroupData.dmCategory,
+                "businessUnit": this.userData.businessUnit
             };
-            return firstValueFrom(this.dmCategoryFormViewService.getDMCatToApprovalList(params))
-                .then(data => {
+            return firstValueFrom(this.dmCategoryFormViewService.getDMCatToApprovalList(params)).then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             return false;
@@ -431,7 +428,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     }
 
     disabledDeleteRelation() {
-        return this.domain.relationDataEdited  || this.domain.isViewOnly()
+        return this.domain.relationDataEdited  || this.domain.isViewOnly();
             || !this.currentDmCategoryApprovalGridData || this.currentDmCategoryApprovalGridData.length == 0 
             || !this.selectedRelation 
             || !this.isRelationGridEditable();
@@ -542,13 +539,12 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     saveData() {
         if (!this.validationCheck()) {
             let params: DMCategoryUpdateRequestDTO = {
-                "dmCategory":       this.record,
-                "rStatus":          this.record.rstatus,
-                "businessUnit":     this.userData.businessUnit,
-                "isNew":            this.domain.newRecord,
+                "dmCategory": this.record,
+                "rStatus": this.record.rstatus,
+                "businessUnit": this.userData.businessUnit,
+                "isNew": this.domain.newRecord
             };
-            this.dmCategoryFormViewService.saveDmCategoryData(params)
-                .subscribe(data => {
+            this.dmCategoryFormViewService.saveDmCategoryData(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('saveUpdateDmCategory: ', data);
                     if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -570,8 +566,8 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.relationDataEdited || this.domain.isRecordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -579,8 +575,8 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -594,7 +590,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     }
 
     isRelationGridEditable() {
-        return !this.readOnly && !this.domain.isRecordEdited() && !this.domain.isNewRecord()
+        return !this.readOnly && !this.domain.isRecordEdited() && !this.domain.isNewRecord();
             && (this.domain.getCurrentSelectedRecord() && this.domain.getCurrentSelectedRecord().businessUnit === this.userData.businessUnit);
     }
 }

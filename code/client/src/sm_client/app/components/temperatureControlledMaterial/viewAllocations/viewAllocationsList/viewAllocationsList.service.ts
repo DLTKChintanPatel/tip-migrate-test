@@ -12,7 +12,7 @@ import { ViewAllocationQueryResponseDTO } from 'src/sm_client/app/common/dataser
 import { ModuleSetupRequestDTO } from 'src/sm_client/app/common/dataservice/dto/moduleSetupRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class ViewAllocationsListService {
@@ -22,379 +22,379 @@ export class ViewAllocationsListService {
     getListGridColumns(lang: Map<string, string>) : Array<TipGridColumn> {
       let columns: Array<TipGridColumn> = [
           {
-				"id":	'viewAllocationsListGrid1',
+				"id": 'viewAllocationsListGrid1',
               "alignment": 'center',
               "dataField": 'lotCode',
-              "caption":   lang["LOT_CODE"]
+              "caption": lang["LOT_CODE"]
           },
           {
-				"id":	'viewAllocationsListGrid2',
+				"id": 'viewAllocationsListGrid2',
               "alignment": 'center',
               "dataField": 'container',
-              "caption":   lang["CONTAINER"]
+              "caption": lang["CONTAINER"]
           },
           {
-				"id":	'viewAllocationsListGrid3',
+				"id": 'viewAllocationsListGrid3',
               "alignment": 'center',
               "dataField": 'inventoryStatus',
-              "caption":   lang["INVENTORY_STATUS"]
+              "caption": lang["INVENTORY_STATUS"]
           },
           {
-				"id":	'viewAllocationsListGrid4',
+				"id": 'viewAllocationsListGrid4',
               "alignment": 'center',
               "dataField": 'toolNum',
-              "caption":   lang["STORAGE_LOCATION"]
+              "caption": lang["STORAGE_LOCATION"]
           },
           {
-				"id":	'viewAllocationsListGrid5',
+				"id": 'viewAllocationsListGrid5',
               "alignment": 'center',
               "dataField": 'poNumber',
-              "caption":   lang["PO_NUMBER"]
+              "caption": lang["PO_NUMBER"]
           },
           {
-				"id":	'viewAllocationsListGrid6',
+				"id": 'viewAllocationsListGrid6',
               "alignment": 'center',
               "dataField": 'poReleaseNum',
-              "caption":   lang["PO_RELEASE_NUMBER"]
+              "caption": lang["PO_RELEASE_NUMBER"]
           },
           {
-				"id":	'viewAllocationsListGrid7',
+				"id": 'viewAllocationsListGrid7',
               "alignment": 'center',
               "dataField": 'poLine',
-              "caption":   lang["PO_LINE_NUMBER"]
+              "caption": lang["PO_LINE_NUMBER"]
           },
           {
-				"id":	'viewAllocationsListGrid8',
+				"id": 'viewAllocationsListGrid8',
               "alignment": 'center',
               "dataField": 'supplier',
-              "caption":   lang["SUPPLIER"]
+              "caption": lang["SUPPLIER"]
           },
           {
-				"id":	'viewAllocationsListGrid9',
+				"id": 'viewAllocationsListGrid9',
               "alignment": 'center',
               "dataField": 'vname',
-              "caption":   lang["SUPPLIER_NAME"]
+              "caption": lang["SUPPLIER_NAME"]
           },
           {
-				"id":	'viewAllocationsListGrid10',
+				"id": 'viewAllocationsListGrid10',
               "alignment": 'center',
               "dataField": 'siteCode',
-              "caption":   lang["SITE_CODE"]
+              "caption": lang["SITE_CODE"]
           },
           {
-				"id":	'viewAllocationsListGrid11',
+				"id": 'viewAllocationsListGrid11',
               "alignment": 'center',
               "dataField": 'dateOfInventory',
-              "dataType":  'datetime',
-              "caption":   lang["DATE_OF_INVENTORY"]
+              "dataType": 'datetime',
+              "caption": lang["DATE_OF_INVENTORY"]
           },
           {
-				"id":	'viewAllocationsListGrid12',
+				"id": 'viewAllocationsListGrid12',
               "alignment": 'center',
               "dataField": 'receivedBy',
-              "caption":   lang["RECEIVED_BY"]
+              "caption": lang["RECEIVED_BY"]
           },
           {
-				"id":	'viewAllocationsListGrid13',
+				"id": 'viewAllocationsListGrid13',
               "alignment": 'center',
               "dataField": 'partNumber',
-              "caption":   lang["PART_NUMBER"]
+              "caption": lang["PART_NUMBER"]
           },
           {
-				"id":	'viewAllocationsListGrid14',
+				"id": 'viewAllocationsListGrid14',
               "alignment": 'center',
               "dataField": 'partDesc',
-              "caption":   lang["DESCRIPTION"]
+              "caption": lang["DESCRIPTION"]
           },
           {
-				"id":	'viewAllocationsListGrid15',
+				"id": 'viewAllocationsListGrid15',
               "alignment": 'center',
               "dataField": 'partPlanner',
-              "caption":   lang["PLANNER"]
+              "caption": lang["PLANNER"]
           },
           {
-				"id":	'viewAllocationsListGrid16',
+				"id": 'viewAllocationsListGrid16',
               "alignment": 'center',
               "dataField": 'partBuyer',
-              "caption":   lang["BUYER"]
+              "caption": lang["BUYER"]
           },
           {
-				"id":	'viewAllocationsListGrid17',
+				"id": 'viewAllocationsListGrid17',
               "alignment": 'center',
               "dataField": 'mslLevel',
-              "caption":   lang["MOISTURE_SENSITIVITY_LEVEL"]
+              "caption": lang["MOISTURE_SENSITIVITY_LEVEL"]
           },
           {
-				"id":	'viewAllocationsListGrid18',
+				"id": 'viewAllocationsListGrid18',
               "alignment": 'center',
               "dataField": 'cureType',
-              "caption":   lang["CURE_TYPE"]
+              "caption": lang["CURE_TYPE"]
           },
           {
-				"id":	'viewAllocationsListGrid19',
+				"id": 'viewAllocationsListGrid19',
               "alignment": 'center',
               "dataField": 'msdsNumber',
-              "caption":   lang["MSDS_NUMBER"]
+              "caption": lang["MSDS_NUMBER"]
           },
           {
-				"id":	'viewAllocationsListGrid20',
+				"id": 'viewAllocationsListGrid20',
               "alignment": 'center',
               "dataField": 'shelfLife',
-              "caption":   lang["SHELF_LIFE_DAYS"]
+              "caption": lang["SHELF_LIFE_DAYS"]
           },
           {
-				"id":	'viewAllocationsListGrid21',
+				"id": 'viewAllocationsListGrid21',
               "alignment": 'center',
               "dataField": 'roomLifeMinutes',
-              "caption":   lang["MECHANICAL_LIFE_MINUTES"]
+              "caption": lang["MECHANICAL_LIFE_MINUTES"]
           },
           {
-				"id":	'viewAllocationsListGrid22',
+				"id": 'viewAllocationsListGrid22',
               "alignment": 'center',
               "dataField": 'shelfLifeExpirationDate',
-              "dataType":  'date',
-              "caption":   lang["SHELF_LIFE_EXPIRATION_DATE"]
+              "dataType": 'date',
+              "caption": lang["SHELF_LIFE_EXPIRATION_DATE"]
           },
           {
-				"id":	'viewAllocationsListGrid23',
+				"id": 'viewAllocationsListGrid23',
               "alignment": 'center',
               "dataField": 'requalificationPerformed',
-              "dataType":  'number',
-              "caption":   lang["REQUALIFICATIONS_PERFORMED"]
+              "dataType": 'number',
+              "caption": lang["REQUALIFICATIONS_PERFORMED"]
           },
           {
-				"id":	'viewAllocationsListGrid24',
+				"id": 'viewAllocationsListGrid24',
               "alignment": 'center',
               "dataField": 'requalificationsAllowed',
-              "dataType":  'boolean',
-              "caption":   lang["REQUALIFICATIONS_ALLOWED"]
+              "dataType": 'boolean',
+              "caption": lang["REQUALIFICATIONS_ALLOWED"]
           },
           {
-				"id":	'viewAllocationsListGrid25',
+				"id": 'viewAllocationsListGrid25',
               "alignment": 'center',
               "dataField": 'remainingRoomMinutes',
-              "caption":   lang["REMAINING_MECHANICAL_LIFE_MINUTES"]
+              "caption": lang["REMAINING_MECHANICAL_LIFE_MINUTES"]
           },
           {
-				"id":	'viewAllocationsListGrid26',
+				"id": 'viewAllocationsListGrid26',
               "alignment": 'center',
               "dataField": 'receiverNumber',
-              "caption":   lang["RECEIVER_NUMBER"]
+              "caption": lang["RECEIVER_NUMBER"]
           },
           {
-				"id":	'viewAllocationsListGrid27',
+				"id": 'viewAllocationsListGrid27',
               "alignment": 'center',
               "dataField": 'dateReceiverCompleted',
-              "dataType":  'date',
-              "caption":   lang["DATE_RECEIVER_COMPLETED"]
+              "dataType": 'date',
+              "caption": lang["DATE_RECEIVER_COMPLETED"]
           },
           {
-				"id":	'viewAllocationsListGrid28',
+				"id": 'viewAllocationsListGrid28',
               "alignment": 'center',
               "dataField": 'inspectedBy',
-              "caption":   lang["INSPECTED_BY"]
+              "caption": lang["INSPECTED_BY"]
           },
           {
-				"id":	'viewAllocationsListGrid29',
+				"id": 'viewAllocationsListGrid29',
               "alignment": 'center',
               "dataField": 'receiverDisposition',
-              "caption":   lang["RECEIVER_DISPOSITION"]
+              "caption": lang["RECEIVER_DISPOSITION"]
           },
           {
-				"id":	'viewAllocationsListGrid30',
+				"id": 'viewAllocationsListGrid30',
               "alignment": 'center',
               "dataField": 'certificateNumber',
-              "caption":   lang["CERTIFICATE_NUMBER"]
+              "caption": lang["CERTIFICATE_NUMBER"]
           },
           {
-				"id":	'viewAllocationsListGrid31',
+				"id": 'viewAllocationsListGrid31',
               "alignment": 'center',
               "dataField": 'preReleaseNumber',
-              "caption":   lang["PRE_RELEASE_NUMBER"]
+              "caption": lang["PRE_RELEASE_NUMBER"]
           },
           {
-				"id":	'viewAllocationsListGrid32',
+				"id": 'viewAllocationsListGrid32',
               "alignment": 'center',
               "dataField": 'workOrder',
-              "caption":   lang["WORK_ORDER"]
+              "caption": lang["WORK_ORDER"]
           },
           {
-				"id":	'viewAllocationsListGrid33',
+				"id": 'viewAllocationsListGrid33',
               "alignment": 'center',
               "dataField": 'operationCode',
-              "caption":   lang["OPERATION_CODE"]
+              "caption": lang["OPERATION_CODE"]
           },
           {
-				"id":	'viewAllocationsListGrid34',
+				"id": 'viewAllocationsListGrid34',
               "alignment": 'center',
               "dataField": 'stepOrder',
-              "caption":   lang["STEP_ORDER"]
+              "caption": lang["STEP_ORDER"]
           },
           {
-				"id":	'viewAllocationsListGrid35',
+				"id": 'viewAllocationsListGrid35',
               "alignment": 'center',
               "dataField": 'stepOrderSub',
-              "caption":   lang["SUB_STEP_ORDER"]
+              "caption": lang["SUB_STEP_ORDER"]
           },
           {
-				"id":	'viewAllocationsListGrid36',
+				"id": 'viewAllocationsListGrid36',
               "alignment": 'center',
               "dataField": 'cureLoginId',
-              "caption":   lang["CURE_LOGIN_ID"]
+              "caption": lang["CURE_LOGIN_ID"]
           },
           {
-				"id":	'viewAllocationsListGrid37',
+				"id": 'viewAllocationsListGrid37',
               "alignment": 'center',
               "dataField": 'dateCured',
-              "caption":   lang["DATE_CURED"],
-              "dataType":  'datetime'
+              "caption": lang["DATE_CURED"],
+              "dataType": 'datetime'
           },
           {
-				"id":	'viewAllocationsListGrid38',
+				"id": 'viewAllocationsListGrid38',
               "alignment": 'center',
               "dataField": 'ovenAutoclave',
-              "caption":   lang["OVEN_AUTOCLAVE"]
+              "caption": lang["OVEN_AUTOCLAVE"]
           },
           {
-				"id":	'viewAllocationsListGrid39',
+				"id": 'viewAllocationsListGrid39',
               "alignment": 'center',
               "dataField": 'shelfLifeWipExpirationDate',
-              "dataType":  'datetime',
-              "caption":   lang["SHELF_LIFE_WIP_EXPIRATION_DATE"]
+              "dataType": 'datetime',
+              "caption": lang["SHELF_LIFE_WIP_EXPIRATION_DATE"]
           },
           {
-				"id":	'viewAllocationsListGrid40',
-              "alignment":          'center',
-              "dataField":          'suppressMatAllocToHost',
-              "caption":            lang["SUPPRESS_MATERIAL_ALLOCATION_TO_HOST"],
-              "dataType":           'boolean',
+				"id": 'viewAllocationsListGrid40',
+              "alignment": 'center',
+              "dataField": 'suppressMatAllocToHost',
+              "caption": lang["SUPPRESS_MATERIAL_ALLOCATION_TO_HOST"],
+              "dataType": 'boolean',
               "calculateCellValue": function ( data ) {
                   let cellvalue = ( data.suppressMatAllocToHost == 'T' || data.suppressMatAllocToHost == true ) ? true : false;
                   return cellvalue;
-              },
+              }
           },
           {
               "alignment": 'center',
               "dataField": 'roomTemperatureExpirationDate',
-              "dataType":  'datetime',
-              "caption":   lang["MECHANICAL_LIFE_EXPIRATION_DATE"]
+              "dataType": 'datetime',
+              "caption": lang["MECHANICAL_LIFE_EXPIRATION_DATE"]
           },
           {
               "alignment": 'center',
               "dataField": 'coolerExpirationDate',
-              "dataType":  'date',
-              "caption":   lang["COOLER_EXPIRATION_DATE"]
+              "dataType": 'date',
+              "caption": lang["COOLER_EXPIRATION_DATE"]
           },
           {
               "alignment": 'center',
               "dataField": 'remainingCoolerMinutes',
-              "caption":   lang["REMAINING_COOLER_MINUTES"]
+              "caption": lang["REMAINING_COOLER_MINUTES"]
           },
           {
               "alignment": 'center',
               "dataField": 'matHandlingExpLifeDate',
-              "dataType":  'datetime',
-              "format":    "MM/dd/yyyy hh:mm:ss a",
-              "caption":   lang["STAGING_LIFE_EXPIRATION_DATE"]
+              "dataType": 'datetime',
+              "format": "MM/dd/yyyy hh:mm:ss a",
+              "caption": lang["STAGING_LIFE_EXPIRATION_DATE"]
           },
           {
               "alignment": 'center',
               "dataField": 'remStagingLifeMinCure',
-              "caption":   lang["REMAINING_STAGING_LIFE_MINUTES_AT_CURE"]
+              "caption": lang["REMAINING_STAGING_LIFE_MINUTES_AT_CURE"]
           },
           {
               "alignment": 'center',
               "dataField": 'dateRevised',
-              "dataType":  'datetime',
-              "caption":   lang["DATE_OF_TRANSACTION"]
+              "dataType": 'datetime',
+              "caption": lang["DATE_OF_TRANSACTION"]
           },
           {
               "alignment": 'center',
               "dataField": 'transactionSn',
-              "dataType":  'number',
-              "caption":   lang["TRANSACTION_SN"]
+              "dataType": 'number',
+              "caption": lang["TRANSACTION_SN"]
           },
           {
               "alignment": 'center',
               "dataField": 'remRoomMinAtCure',
               "dataType": 'number',
-              "caption":   lang["REMAINING_MECHANICAL_LIFE_MINUTES_AT_CURE"]
+              "caption": lang["REMAINING_MECHANICAL_LIFE_MINUTES_AT_CURE"]
           },
           {
               "alignment": 'center',
               "dataField": 'parentInventoryItemNumber',
-              "caption":   lang["PARENT_INVENTORY_ITEM_NUMBER"]
+              "caption": lang["PARENT_INVENTORY_ITEM_NUMBER"]
           },
           {
               "alignment": 'center',
               "dataField": 'snIssuedQuantity',
-              "dataType":  'number',
-              "caption":   lang["ISSUED_QUANTITY"]
+              "dataType": 'number',
+              "caption": lang["ISSUED_QUANTITY"]
           },
           {
               "alignment": 'center',
               "dataField": 'location',
-              "caption":   lang["LOCATION"]
+              "caption": lang["LOCATION"]
           },
           {
               "alignment": 'center',
               "dataField": 'initialContainerQty',
-              "dataType":  'number',
-              "caption":   lang["INITIAL_CONTAINER_QTY"]
+              "dataType": 'number',
+              "caption": lang["INITIAL_CONTAINER_QTY"]
           },
           {
             "alignment": 'center',
             "dataField": 'invAbbrev',
-            "caption":   lang["INV_ABBREV"]
+            "caption": lang["INV_ABBREV"]
           },
           {
             "alignment": 'center',
             "dataField": 'warehouse',
-            "caption":   lang["WAREHOUSE"]
+            "caption": lang["WAREHOUSE"]
           },
           {
             "alignment": 'center',
             "dataField": 'customerCode',
-            "caption":   lang["CUSTOMER_CODE"]
+            "caption": lang["CUSTOMER_CODE"]
           },
           {
             "alignment": 'center',
             "dataField": 'transactionType',
-            "caption":   lang["TRANSACTION_TYPE"]
+            "caption": lang["TRANSACTION_TYPE"]
           },
           {
             "alignment": 'center',
             "dataField": 'reasonCode',
-            "caption":   lang["REASON_CODE"]
+            "caption": lang["REASON_CODE"]
           },
   {
             "alignment": 'center',
-            "dataField": 'remainingHandlingLifeMinutes', 
-            "dataType":  'number',
-            "caption":   lang["REMAINING_HANDLING_LIFE_MINUTES"]
+            "dataField": 'remainingHandlingLifeMinutes',
+            "dataType": 'number',
+            "caption": lang["REMAINING_HANDLING_LIFE_MINUTES"]
           },
           {
             "alignment": 'center',
-            "dataField": 'handlingLifeExpirationDate', 
-            "dataType":  'datetime',
-            "caption":   lang["HANDLING_LIFE_EXPIRATION_DATE"]
+            "dataField": 'handlingLifeExpirationDate',
+            "dataType": 'datetime',
+            "caption": lang["HANDLING_LIFE_EXPIRATION_DATE"]
           },
           {
             "alignment": 'center',
-            "dataField": 'handlingLifeMinutes', 
-            "dataType":  'number',
-            "caption":   lang["HANDLING_LIFE_MINUTES"]
+            "dataField": 'handlingLifeMinutes',
+            "dataType": 'number',
+            "caption": lang["HANDLING_LIFE_MINUTES"]
           },
           {
             "alignment": 'center',
-            "dataField": 'remHandlingLifeMinCure', 
-            "dataType":  'number',
-            "caption":   lang["REMAINING_HANDLING_LIFE_MINUTES_AT_CURE"]
+            "dataField": 'remHandlingLifeMinCure',
+            "dataType": 'number',
+            "caption": lang["REMAINING_HANDLING_LIFE_MINUTES_AT_CURE"]
           },
           {
             "alignment": 'center',
             "dataField": 'locationCode',
-            "caption":   lang["LOCATION_CODE"]
+            "caption": lang["LOCATION_CODE"]
           }];
       return columns;
   }
@@ -402,23 +402,23 @@ export class ViewAllocationsListService {
   getMaterialExpirViewOverrideGridColumns(lang: Map<string, string>) : Array<TipGridColumn> {
     let columns: Array<TipGridColumn> = [
         {
-				"id":	'viewAllocationsListGrid41',
+				"id": 'viewAllocationsListGrid41',
             "alignment": 'center',
             "dataField": 'whoApproved',
-            "caption":   lang["WHO_APPROVED"]
+            "caption": lang["WHO_APPROVED"]
         },
         {
-				"id":	'viewAllocationsListGrid42',
+				"id": 'viewAllocationsListGrid42',
             "alignment": 'center',
             "dataField": 'dateApproved',
-            "dataType":  'datetime',
-            "caption":   lang["DATE"]
+            "dataType": 'datetime',
+            "caption": lang["DATE"]
         },
         {
-				"id":	'viewAllocationsListGrid43',
-            "alignment":    'center',
-            "dataField":    'comments',
-            "caption":      lang["COMMENTS"],
+				"id": 'viewAllocationsListGrid43',
+            "alignment": 'center',
+            "dataField": 'comments',
+            "caption": lang["COMMENTS"],
             "cellTemplate": (container, options) => {
                 $('<div>').html(options.data.comments).appendTo(container);
             }
@@ -429,88 +429,88 @@ export class ViewAllocationsListService {
 getViewAllocationsrMassUpdateListColumns(lang: Map<string, string>) : Array<TipGridColumn> {
     let columns : Array<TipGridColumn>  =  [
         {
-				"id":	'viewAllocationsListGrid44',
+				"id": 'viewAllocationsListGrid44',
             "alignment": 'center',
             "dataField": 'workOrder',
-            "caption":   lang["WORK_ORDER"]
+            "caption": lang["WORK_ORDER"]
         },
         {
-				"id":	'viewAllocationsListGrid45',
+				"id": 'viewAllocationsListGrid45',
             "alignment": 'center',
             "dataField": 'shelfLifeExpirationDate',
-            "dataType":  'date',
-            "caption":   lang["SHELF_LIFE_EXPIRATION_DATE"]
+            "dataType": 'date',
+            "caption": lang["SHELF_LIFE_EXPIRATION_DATE"]
         },
         {
-				"id":	'viewAllocationsListGrid46',
+				"id": 'viewAllocationsListGrid46',
             "alignment": 'center',
             "dataField": 'shelfLifeWipExpirationDate',
-            "dataType":  'datetime',
-            "caption":   lang["SHELF_LIFE_WIP_EXPIRATION_DATE"]
+            "dataType": 'datetime',
+            "caption": lang["SHELF_LIFE_WIP_EXPIRATION_DATE"]
         },
         {
-				"id":	'viewAllocationsListGrid47',
+				"id": 'viewAllocationsListGrid47',
             "alignment": 'center',
             "dataField": 'roomTemperatureExpirationDate',
-            "dataType":  'datetime',
-            "caption":   lang["MECHANICAL_LIFE_EXPIRATION_DATE"]
+            "dataType": 'datetime',
+            "caption": lang["MECHANICAL_LIFE_EXPIRATION_DATE"]
         },
         {
-				"id":	'viewAllocationsListGrid48',
+				"id": 'viewAllocationsListGrid48',
             "alignment": 'center',
             "dataField": 'remainingRoomMinutes',
-            "caption":   lang["REMAINING_MECHANICAL_LIFE_MINUTES"]
+            "caption": lang["REMAINING_MECHANICAL_LIFE_MINUTES"]
         },
         {
-				"id":	'viewAllocationsListGrid49',
+				"id": 'viewAllocationsListGrid49',
             "alignment": 'center',
             "dataField": 'inventoryItemNumber',
-            "caption":   lang["INVENTORY_ITEM_NUMBER"]
+            "caption": lang["INVENTORY_ITEM_NUMBER"]
         },
         {
-				"id":	'viewAllocationsListGrid50',
+				"id": 'viewAllocationsListGrid50',
             "alignment": 'center',
             "dataField": 'remainingCoolerMinutes',
-            "caption":   lang["REMAINING_COOLER_MINUTES"]
+            "caption": lang["REMAINING_COOLER_MINUTES"]
         },
         {
-				"id":	'viewAllocationsListGrid51',
+				"id": 'viewAllocationsListGrid51',
             "alignment": 'center',
             "dataField": 'partNumber',
-            "caption":   lang["PART_NUMBER"]
+            "caption": lang["PART_NUMBER"]
         },
         {
-				"id":	'viewAllocationsListGrid52',
+				"id": 'viewAllocationsListGrid52',
             "alignment": 'center',
             "dataField": 'partDesc',
-            "caption":   lang["PART_DESCRIPTION"]
+            "caption": lang["PART_DESCRIPTION"]
         },
         {
-				"id":	'viewAllocationsListGrid53',
+				"id": 'viewAllocationsListGrid53',
             "alignment": 'center',
             "dataField": 'coolerExpirationDate',
-            "dataType":  'datetime',
-            "caption":   lang["COOLER_EXPIRATION_DATE"]
+            "dataType": 'datetime',
+            "caption": lang["COOLER_EXPIRATION_DATE"]
         },
         {
-				"id":	'viewAllocationsListGrid54',
+				"id": 'viewAllocationsListGrid54',
             "alignment": 'center',
             "dataField": 'matHandlingExpLifeDate',
-            "dataType":  'datetime',
-            "caption":   lang["MATERIAL_HANDLING_LIFE_EXPIRATION_DATE"]
+            "dataType": 'datetime',
+            "caption": lang["MATERIAL_HANDLING_LIFE_EXPIRATION_DATE"]
         },
         {
-            "id":	'viewAllocationsListGrid55',
+            "id": 'viewAllocationsListGrid55',
             "alignment": 'center',
             "dataField": 'handlingLifeExpirationDate',
-            "dataType":  'datetime',
-            "caption":   lang["HANDLING_LIFE_EXPIRATION_DATE"]
+            "dataType": 'datetime',
+            "caption": lang["HANDLING_LIFE_EXPIRATION_DATE"]
         },
         {
-            "id":	'viewAllocationsListGrid56',
+            "id": 'viewAllocationsListGrid56',
             "alignment": 'center',
             "dataField": 'remainingHandlingLifeMinutes',
-            "caption":   lang["REMAINING_HANDLING_LIFE_MINUTES"]
+            "caption": lang["REMAINING_HANDLING_LIFE_MINUTES"]
         }];
     return columns;
 }

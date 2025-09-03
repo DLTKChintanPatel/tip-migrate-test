@@ -14,25 +14,25 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type DmVoidDocumentDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class DmVoidDocumentDomain extends EventQueueService<DmVoidDocumentDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<DmDocument, DmVoidDocumentDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (DmDocument) [];
-    recordEdited: boolean;
-    currentSelectedRecord: DmDocument;
-    originalGridData: (DmDocument) [];
-    newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    dmTypeCodeList: DmType[];
+    currentRecordIndex: number,
+    currentGridResults: (DmDocument) [],
+    recordEdited: boolean,
+    currentSelectedRecord: DmDocument,
+    originalGridData: (DmDocument) [],
+    newRecord: boolean,
+    queryData: queryDataType; //Add properties, or create a separate type for queryData;
+    userData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    dmTypeCodeList: DmType[],
     dmTypeList: string[];
     
     toggleBtns: string[];
@@ -55,19 +55,19 @@ export class DmVoidDocumentDomain extends EventQueueService<DmVoidDocumentDomain
     setCustomTabSettings() {
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      "query",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": "query",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      "list",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": "list",
+                "title": "LIST"
             },
             {
-                "name":     "form",
-                "url":      "form",
-                "title":    "VOID_DOCUMENT"
+                "name": "form",
+                "url": "form",
+                "title": "VOID_DOCUMENT"
             }
         ]
     }
@@ -194,13 +194,13 @@ export class DmVoidDocumentDomain extends EventQueueService<DmVoidDocumentDomain
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
-            selectedStatus: [ "WE", "WA", "WR" ],
+            usingChildren !: false;
+            selectedStatus: [ "WE", "WA", "WR" ]
         };
         this.userData = {
             active: true,
-            usingChildren : false,
-            selectedStatus: [ "WE", "WA", "WR" ],
+            usingChildren !: false;
+            selectedStatus: [ "WE", "WA", "WR" ]
         };
 
         this.toggleBtn = this.toggleBtns[0];

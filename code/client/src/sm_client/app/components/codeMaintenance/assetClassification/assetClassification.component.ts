@@ -22,9 +22,9 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   ]
   })
 export class AssetClassification extends BaseComponentController implements OnInit, OnDestroy{
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AssetClassificationDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AssetClassificationDomain,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -51,8 +51,7 @@ export class AssetClassification extends BaseComponentController implements OnIn
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_CLASSIFICATION);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -65,11 +64,11 @@ export class AssetClassification extends BaseComponentController implements OnIn
     
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":         false,
-            "toolClass":     this.domain.currentSelectedRecord.toolClass,
+            "isNew": false,
+            "toolClass": this.domain.currentSelectedRecord.toolClass,
             "toolClassDesc": this.domain.currentSelectedRecord.toolClassDesc,
-            "businessUnit":  this.userData.businessUnit,
-            "status":        isReactivating ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "status": isReactivating ? "A" : "I"
         };
         this.assetClassificationService.deleteAssetClassification(params)
             .subscribe(data => {

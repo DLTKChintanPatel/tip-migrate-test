@@ -39,8 +39,8 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]
 })
 export class GtPMSchedule extends BaseComponentController implements OnInit, OnDestroy{
-    record: QueryValues;
-    workCenterMRUValues: string[];
+    record: QueryValues,
+    workCenterMRUValues: string[],
     reportType: ReportType = {};
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
@@ -163,31 +163,31 @@ export class GtPMSchedule extends BaseComponentController implements OnInit, OnD
             this.gtPMScheduleService.addMRUEntry('workCenterMRU', this.record.workCenter);
         }
         let params: GtPmScheduleDTO = {
-            "dateCreatedFrom":  dateToFrmtDate(this.record.dateCreatedFrom),
-            "dateCreatedTo":    dateToFrmtDate(this.record.dateCreatedTo),
-            "toolNum":          this.record.toolNum ? this.record.toolNum : "",
-            "toolNumDesc":      this.record.toolNumDesc ? this.record.toolNumDesc : "",
-            "category":         this.record.category ? this.record.category : "",
-            "location":         this.record.location ? this.record.location : "",
-            "gtStatusCode":     this.record.gtStatusCode ? this.record.gtStatusCode : "",
-            "commRefNum":       this.record.commRefNum ? this.record.commRefNum : "",
-            "workCenter":       this.record.workCenter ? this.record.workCenter : "",
-            "locationCode":     this.record.locationCode ? this.record.locationCode : "",
-            "gtype":            this.record.gtype ? this.record.gtype : "",
-            "stockRoom":        this.record.stockRoom ? this.record.stockRoom : "",
-            "useToolFilter":    this.record.useToolFilter,
-            "filterArticle":    this.record.filterArticle,
-            "filterWeekly":     this.record.filterWeekly,
-            "filterMonthly":    this.record.filterMonthly,
-            "filterQuarterly":  this.record.filterQuarterly,
+            "dateCreatedFrom": dateToFrmtDate(this.record.dateCreatedFrom),
+            "dateCreatedTo": dateToFrmtDate(this.record.dateCreatedTo),
+            "toolNum": this.record.toolNum ? this.record.toolNum : "",
+            "toolNumDesc": this.record.toolNumDesc ? this.record.toolNumDesc : "",
+            "category": this.record.category ? this.record.category : "",
+            "location": this.record.location ? this.record.location : "",
+            "gtStatusCode": this.record.gtStatusCode ? this.record.gtStatusCode : "",
+            "commRefNum": this.record.commRefNum ? this.record.commRefNum : "",
+            "workCenter": this.record.workCenter ? this.record.workCenter : "",
+            "locationCode": this.record.locationCode ? this.record.locationCode : "",
+            "gtype": this.record.gtype ? this.record.gtype : "",
+            "stockRoom": this.record.stockRoom ? this.record.stockRoom : "",
+            "useToolFilter": this.record.useToolFilter,
+            "filterArticle": this.record.filterArticle,
+            "filterWeekly": this.record.filterWeekly,
+            "filterMonthly": this.record.filterMonthly,
+            "filterQuarterly": this.record.filterQuarterly,
             "filterSemiAnnual": this.record.filterSemiAnnual,
-            "filterAnnual":     this.record.filterAnnual,
-            "filterUses":       this.record.filterUses,
-            "filterInterval":   this.record.filterInterval,
-            "reportSelection":  this.record.reportSelection,
-            "reportOption":     this.record.reportOption,
-            "orderBy":          this.record.orderBy,
-            "businessUnit":     this.userData.businessUnit,
+            "filterAnnual": this.record.filterAnnual,
+            "filterUses": this.record.filterUses,
+            "filterInterval": this.record.filterInterval,
+            "reportSelection": this.record.reportSelection,
+            "reportOption": this.record.reportOption,
+            "orderBy": this.record.orderBy,
+            "businessUnit": this.userData.businessUnit,
             "isReportTypePDF":  this.reportType.value == "EXCEL" ? false : true
         };
 
@@ -281,7 +281,7 @@ export class GtPMSchedule extends BaseComponentController implements OnInit, OnD
 
     openAssetNumberFindForm() {
         this.assetNumberFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -306,7 +306,7 @@ export class GtPMSchedule extends BaseComponentController implements OnInit, OnD
 
     getDownloadOptions() {
         var options = [
-            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'PDF', 'text'!: this.vari[0].PDF_FILE };
             { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
         ];
         return options;

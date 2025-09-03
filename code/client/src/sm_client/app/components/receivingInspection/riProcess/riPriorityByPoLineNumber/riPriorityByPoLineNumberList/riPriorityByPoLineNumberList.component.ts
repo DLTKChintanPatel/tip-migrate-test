@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class RiPriorityByPoLineNumberList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    riPriorityByPoLineNumberListService: RiPriorityByPoLineNumberListService;
-    domain: RiPriorityByPoLineNumberDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    riPriorityByPoLineNumberListService: RiPriorityByPoLineNumberListService,
+    domain: RiPriorityByPoLineNumberDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<RiPriorityWithNamesDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(riPriorityByPoLineNumberListService: RiPriorityByPoLineNumberListService, angularDataService: AngularDataService,
-        riPriorityByPoLineNumberDomain: RiPriorityByPoLineNumberDomain, 
+        riPriorityByPoLineNumberDomain: RiPriorityByPoLineNumberDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("riPriorityByPoLineNumberList", angularDataService, navigationService, riPriorityByPoLineNumberDomain, tipSharedService);
 

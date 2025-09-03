@@ -12,7 +12,7 @@ import {AmEscalationList} from './amEscalationList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {AmEscalationList} from './amEscalationList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/amescalationlist'])
+// this.router.navigate(['/amescalationlist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('amEscalationList')])
+// this.router.navigate([this.navigationService.getRouteForState('amEscalationList')]);

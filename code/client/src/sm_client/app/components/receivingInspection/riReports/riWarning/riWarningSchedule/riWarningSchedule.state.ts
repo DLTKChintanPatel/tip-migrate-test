@@ -8,9 +8,9 @@ import { RiWarningSchedule } from "./riWarningSchedule.component";
 
     name: 'app.riwarning.riwarningschedule',
     url: '/riwarningschedule',
-    component: RiWarningSchedule,
+    component: RiWarningSchedule
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)

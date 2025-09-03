@@ -24,6 +24,6 @@ import { DmTypeUiConfigDmParentDocumentModule } from './dmTypeUiConfigDmParentDo
         RouterModule,
         DmTypeUiConfigDmParentDocumentModule,
         DmTypeUiConfig
-    ],
+    ]
 })
 export class DmTypeUiConfigModule {}

@@ -34,13 +34,13 @@ import { Router } from '@angular/router';
         TipDateFieldComponent,
         NonconformanceFindFormComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
-    ],
+    ]
     
   })
 export class NcEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: NcEscalationDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: NcEscalationDomain,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(NonconformanceFindFormComponent) nonconformanceFindFormComponent: NonconformanceFindFormComponent;
@@ -71,8 +71,7 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
             let request = {
                 "businessUnit": this.userData.businessUnit
             };
-            this.ncEscalationQueryService.getNcTypeListForCodeMaintenance(request)
-                .subscribe(data => {
+            this.ncEscalationQueryService.getNcTypeListForCodeMaintenance(request).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message) {
                         this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -94,15 +93,14 @@ export class NcEscalationQuery extends BaseComponentController implements OnInit
             this.angularDataService.addMRUEntry('ncNumberMRU', this.domain.userData.ncnumber);
         }
         let params = {
-            "ncType":              this.domain.userData.ncType ? this.domain.userData.ncType : null,
-            "ncnumber":            this.domain.userData.ncnumber ? this.domain.userData.ncnumber : null,
-            "nextEscDate":         this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
-            "businessUnit":        this.userData.businessUnit,
-            "selectedNcStatus":    this.domain.userData.selectedStatus,
-            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap,
+            "ncType": this.domain.userData.ncType ? this.domain.userData.ncType : null,
+            "ncnumber": this.domain.userData.ncnumber ? this.domain.userData.ncnumber : null,
+            "nextEscDate": this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
+            "businessUnit": this.userData.businessUnit,
+            "selectedNcStatus": this.domain.userData.selectedStatus,
+            "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
-        this.ncEscalationQueryService.getNcListForEsca(params)
-            .subscribe( data => {
+        this.ncEscalationQueryService.getNcListForEsca(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'ncEscalationList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

@@ -12,7 +12,7 @@ import {CaEscalationList} from './caEscalationList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {CaEscalationList} from './caEscalationList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/caescalationlist'])
+// this.router.navigate(['/caescalationlist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('caEscalationList')])
+// this.router.navigate([this.navigationService.getRouteForState('caEscalationList')]);

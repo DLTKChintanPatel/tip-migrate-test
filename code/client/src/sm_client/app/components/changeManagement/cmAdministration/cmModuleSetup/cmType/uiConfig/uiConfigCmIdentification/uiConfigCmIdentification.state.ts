@@ -8,12 +8,12 @@ import { CmIdentificationComponent } from "src/sm_client/app/components/changeMa
 
   name: "app.cmtype.cmtypeuiconfig.cmidentification",
   url: "/cmidentification",
-  component: CmIdentificationComponent,
+  component: CmIdentificationComponent
 };
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { CmIdentificationComponent } from "src/sm_client/app/components/changeMa
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/cmidentification'])
+// this.router.navigate(['/cmidentification']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmTypeUiConfigCmIdentification')])
+// this.router.navigate([this.navigationService.getRouteForState('cmTypeUiConfigCmIdentification')]);

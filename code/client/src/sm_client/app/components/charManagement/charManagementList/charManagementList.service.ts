@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class CharManagementListService {
@@ -14,117 +14,117 @@ export class CharManagementListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'charManagementListGrid1',
+				"id": 'charManagementListGrid1',
             "alignment": 'center',
             "dataField": 'drawingNo',
-            "caption":   lang["DRAWING_NO"]
+            "caption": lang["DRAWING_NO"]
         },
         {
-				"id":	'charManagementListGrid2',
+				"id": 'charManagementListGrid2',
             "alignment": 'center',
             "dataField": 'drawingRev',
-            "caption":   lang["DRAWING_REV"]
+            "caption": lang["DRAWING_REV"]
 
         },
         {
-				"id":	'charManagementListGrid3',
+				"id": 'charManagementListGrid3',
             "alignment": 'center',
             "dataField": 'partNumber',
-            "caption":   lang["PART_NUMBER"]
+            "caption": lang["PART_NUMBER"]
 
         },
         {
-				"id":	'charManagementListGrid4',
+				"id": 'charManagementListGrid4',
             "alignment": 'center',
             "dataField": 'partRevision',
-            "caption":   lang["PART_REVISION"]
+            "caption": lang["PART_REVISION"]
 
         },
         {
-				"id":	'charManagementListGrid5',
+				"id": 'charManagementListGrid5',
             "alignment": 'center',
             "dataField": 'supplier',
-            "caption":   lang["SUPPLIER"]
+            "caption": lang["SUPPLIER"]
 
         },
         {
-				"id":	'charManagementListGrid6',
+				"id": 'charManagementListGrid6',
             "alignment": 'center',
             "dataField": 'siteCode',
-            "caption":   lang["SITE_CODE"]
+            "caption": lang["SITE_CODE"]
         },
         {
-				"id":	'charManagementListGrid7',
+				"id": 'charManagementListGrid7',
             "alignment": 'center',
             "dataField": 'customerNumber',
-            "caption":   lang["CUSTOMER"]
+            "caption": lang["CUSTOMER"]
         },
         {
-				"id":	'charManagementListGrid8',
+				"id": 'charManagementListGrid8',
             "alignment": 'center',
             "dataField": 'manufacturer',
-            "caption":   lang["MANUFACTURER"]
+            "caption": lang["MANUFACTURER"]
         },
         {
-				"id":	'charManagementListGrid9',
+				"id": 'charManagementListGrid9',
             "alignment": 'center',
             "dataField": 'poNumber',
-            "caption":   lang["PO_NUMBER"]
+            "caption": lang["PO_NUMBER"]
         },
         {
-				"id":	'charManagementListGrid10',
+				"id": 'charManagementListGrid10',
             "alignment": 'center',
             "dataField": 'poLine',
-            "caption":   lang["PO_LINE"]
+            "caption": lang["PO_LINE"]
         },
         {
-				"id":	'charManagementListGrid11',
+				"id": 'charManagementListGrid11',
             "alignment": 'center',
             "dataField": 'operationCode',
-            "caption":   lang["OPERATION_CODE"]
+            "caption": lang["OPERATION_CODE"]
         },
         {
-				"id":	'charManagementListGrid12',
+				"id": 'charManagementListGrid12',
             "alignment": 'center',
             "dataField": 'stepOrder',
-            "caption":   lang["STEP_ORDER"]
+            "caption": lang["STEP_ORDER"]
 
         },
         {
-				"id":	'charManagementListGrid13',
+				"id": 'charManagementListGrid13',
             "alignment": 'center',
             "dataField": 'processCode',
-            "caption":   lang["PROCESS_CODE"]
+            "caption": lang["PROCESS_CODE"]
         },
         {
-				"id":	'charManagementListGrid14',
+				"id": 'charManagementListGrid14',
             "alignment": 'center',
             "dataField": 'critStatus',
-            "caption":   lang["CRITERIA_STATUS"]
+            "caption": lang["CRITERIA_STATUS"]
         },
         {
-				"id":	'charManagementListGrid15',
+				"id": 'charManagementListGrid15',
             "alignment": 'center',
             "dataField": 'critDesc',
-            "caption":   lang["DESCRIPTION"]
+            "caption": lang["DESCRIPTION"]
         },
         {
-				"id":	'charManagementListGrid16',
+				"id": 'charManagementListGrid16',
             "alignment": 'center',
             "dataField": 'uomType',
-            "caption":   lang["UOM_TYPE"]
+            "caption": lang["UOM_TYPE"]
         },
         {
-				"id":	'charManagementListGrid17',
+				"id": 'charManagementListGrid17',
             "alignment": 'center',
             "dataField": 'units2',
-            "caption":   lang["UOM"]
+            "caption": lang["UOM"]
         },
         {
-				"id":	'charManagementListGrid18',
-            "alignment":          'center',
-            "dataField":          'isComplete',
-            "caption":            lang["STATUS"],
+				"id": 'charManagementListGrid18',
+            "alignment": 'center',
+            "dataField": 'isComplete',
+            "caption": lang["STATUS"],
             "calculateCellValue": function (data) {
                 let cellvalue;
                 if (data.isComplete === 'T') {
@@ -135,12 +135,12 @@ export class CharManagementListService {
                     cellvalue = 'NEW';
                 }
                 return cellvalue;
-            },
+            }
         },
         {
             "alignment": 'center',
             "dataField": 'stepOrderSub',
-            "caption":   lang["SUB_STEP_ORDER"]
+            "caption": lang["SUB_STEP_ORDER"]
         }]
         return columns;
     }

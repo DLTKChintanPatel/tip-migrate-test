@@ -24,11 +24,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class AssetLimitation extends BaseComponentController implements OnInit, OnDestroy{
-    assetLimitationService: AssetLimitationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AssetLimitationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    assetLimitationService: AssetLimitationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AssetLimitationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -58,8 +58,7 @@ export class AssetLimitation extends BaseComponentController implements OnInit, 
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_LIMITATION);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -72,11 +71,11 @@ export class AssetLimitation extends BaseComponentController implements OnInit, 
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":              false,
-            "businessUnit":       this.userData.businessUnit,
+            "isNew": false,
+            "businessUnit": this.userData.businessUnit,
             "toolLimitationCode": this.domain.currentSelectedRecord.toolLimitationCode,
             "toolLimitationDesc": this.domain.currentSelectedRecord.toolLimitationDesc,
-            "rstatus":             isReactivating ? "A" : "I"
+            "rstatus": isReactivating ? "A" : "I"
         };
 
         this.assetLimitationService.deleteAssetLimitation(params).subscribe(data => {

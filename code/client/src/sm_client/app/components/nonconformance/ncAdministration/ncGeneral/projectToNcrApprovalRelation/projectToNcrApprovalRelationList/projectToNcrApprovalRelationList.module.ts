@@ -16,7 +16,7 @@ import { ProjectToNcrApprovalRelationList } from "./projectToNcrApprovalRelation
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         ProjectToNcrApprovalRelationList
-    ],
+    ]
 })
 class ProjectToNcrApprovalRelationListModule { }
 

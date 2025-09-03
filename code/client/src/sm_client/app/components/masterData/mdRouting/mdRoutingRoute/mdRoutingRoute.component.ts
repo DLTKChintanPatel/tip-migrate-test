@@ -29,15 +29,15 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         MassUpdateWorkOrderComponent
     ],})
 export class MdRoutingRouteComponent extends MdRoutingCommonController implements OnInit, OnDestroy{
-    domain: MdRoutingDomain;
-    mdRoutingRouteService: MdRoutingRouteService;
-    angularDataService: AngularDataService;
-    routeCode: any;
-    historyRecord: any;
-    focusId: string;
+    domain: MdRoutingDomain,
+    mdRoutingRouteService: MdRoutingRouteService,
+    angularDataService: AngularDataService,
+    routeCode: any,
+    historyRecord: any,
+    focusId: string,
     oldRouteCode: any;
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent: MassUpdateWorkOrderComponent;
-    isBUOracleERPIntegrated: boolean;
+    isBUOracleERPIntegrated: boolean,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(mdRoutingRouteService : MdRoutingRouteService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router){
@@ -49,7 +49,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         this.mdRoutingRouteService = mdRoutingRouteService;
         this.vari = this.angularDataService.returnLanguage();
         this.getBUIntegratedInterfaceInfo("ORACLE").then(data => {
-            this.isBUOracleERPIntegrated = data;
+            this.isBUOracleERPIntegrated = data
         }); 
         if ( this.domain.routingData ) {
             this.routeCode = this.domain.routingData.routeCode;
@@ -184,15 +184,14 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
 
     saveRecord () {
         let params = {
-            "businessUnit":   this.userData.businessUnit,
-            "isNew":          this.domain.newRecord,
-            "routeCode":      this.routeCode,
-            "operationSteps": this.domain.routingData.operationSteps,
+            "businessUnit": this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "routeCode": this.routeCode,
+            "operationSteps": this.domain.routingData.operationSteps
         };
         this.oldRouteCode = lodash.cloneDeep(this.domain.routingData.routeCode); // for mass update
         let routingPrevSn = this.routeCode.grouteCodePk;
-        this.angularDataService.saveUpdateRouting( params ).pipe(map(response => response.body ))
-            .subscribe( data => {
+        this.angularDataService.saveUpdateRouting( params ).pipe(map(response => response.body )).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_ROUTING" ) {
@@ -234,10 +233,9 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
 
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "routeCode":    this.historyRecord,
+            "routeCode": this.historyRecord
         };
-        this.angularDataService.reactivateRouting( params ).pipe(map(response => response.body ))
-            .subscribe( data => {
+        this.angularDataService.reactivateRouting( params ).pipe(map(response => response.body )).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -262,8 +260,8 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -274,8 +272,8 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
                     this.unsubscribeRecord(this.domain.routingData.routeCode.grouteCodePk,this.notificationService , this.domain);
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 if (this.domain?.routingData?.routeCode?.grouteCodePk > 0) {
                     if (this.domain.lockedSn > 0) {

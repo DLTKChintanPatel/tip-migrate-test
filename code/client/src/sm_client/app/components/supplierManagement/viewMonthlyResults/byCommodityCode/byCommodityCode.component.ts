@@ -23,20 +23,20 @@ import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supp
         GridComponent,        FormsModule
     ],})
 export class ByCommodityCode extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
-    byCommodityCodeService: ByCommodityCodeService;
-    angularDataService: AngularDataService;
-    domain: ViewMonthlyResultsDomain;
-    navigationService: NavigationService;
-    vari: any[];
-    viewMonthlyResultsService: ViewMonthlyResultsService;
-    gridContainer: string;
+    byCommodityCodeService: ByCommodityCodeService,
+    angularDataService: AngularDataService,
+    domain: ViewMonthlyResultsDomain,
+    navigationService: NavigationService,
+    vari: any[],
+    viewMonthlyResultsService: ViewMonthlyResultsService,
+    gridContainer: string,
     viewMonthCommodityGenericName: string;
 
-    displayMonth: number;
-    displayYear: number;
+    displayMonth: number,
+    displayYear: number,
     displayCommodityCode: string;
 
-    gridConfig: TipGridConfig<SupplierRating>;
+    gridConfig: TipGridConfig<SupplierRating>,
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -90,7 +90,7 @@ export class ByCommodityCode extends ViewMonthlyResultsCommonController implemen
         gridConfig['onContentReady'] = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e); 
-            e.component.selectRowsByIndexes([0])
+            e.component.selectRowsByIndexes([0]);
         }
         gridConfig['onSelectionChanged'] = (e) => {    
             // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);

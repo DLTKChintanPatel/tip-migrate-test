@@ -24,7 +24,7 @@ import { FormsModule } from '@angular/forms';
   }
 ]),
         IpTypeParamsDefault
-    ],
+    ]
 })
 class IpTypeParamsDefaultModule { }
 

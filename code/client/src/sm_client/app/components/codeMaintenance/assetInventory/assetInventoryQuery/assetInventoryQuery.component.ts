@@ -37,12 +37,12 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class AssetInventoryQuery extends BaseComponentController implements OnInit, OnDestroy {
-    assetinventoryQueryService: AssetInventoryQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AssetInventoryDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    assetinventoryQueryService: AssetInventoryQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AssetInventoryDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     supplierMRUValues: string[];
 
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
@@ -105,20 +105,19 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
         let dateOfInventory = dateToFrmtDate(this.domain.userData.dateOfInventory);
         let dateOfInventoryTo = dateToFrmtDate(this.domain.userData.dateOfInventoryTo);
         let params : AssetInventoryRequestDTO = {
-            "itemNumber":        this.domain.userData.itemNumber,
-            "outEmployee":       this.domain.userData.outEmployee,
-            "supplier":          this.domain.userData.supplier,
-            "siteCode":          this.domain.userData.siteCode,
+            "itemNumber": this.domain.userData.itemNumber,
+            "outEmployee": this.domain.userData.outEmployee,
+            "supplier": this.domain.userData.supplier,
+            "siteCode": this.domain.userData.siteCode,
             "stockRoomLocation": this.domain.userData.stockRoomLocation,
-            "dateOfInventory":   dateOfInventory,
+            "dateOfInventory": dateOfInventory,
             "dateOfInventoryTo": dateOfInventoryTo,
-            "businessUnit":      this.userData.businessUnit,
-            "toolOptions":       this.domain.userData.toolOptions,
-            "stockRoom":         this.userData.gtData.stockRoom,
-            "gtype":             this.userData.gtData.gtype,
+            "businessUnit": this.userData.businessUnit,
+            "toolOptions": this.domain.userData.toolOptions,
+            "stockRoom": this.userData.gtData.stockRoom,
+            "gtype": this.userData.gtData.gtype
         };
-        this.assetinventoryQueryService.getAssetInventoryList( params )
-            .subscribe( data => {
+        this.assetinventoryQueryService.getAssetInventoryList( params ).subscribe( data => {
                 console.log( 'getAssetInventoryList: ', data );
                 let message = data.message;
                 if (message && data.messageType != "INFO") {
@@ -135,7 +134,7 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
                     }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
-                    this.router.navigate([this.navigationService.getRouteForState('app.assetinventory.assetinventorylist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.assetinventory.assetinventorylist')]);
                 }
             } );
     }
@@ -151,11 +150,11 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
 
     openAssetNumberFind() {
         let gtData = {
-            "readOnly":      true,
-            "gtype":         this.userData.gtData.gtype,
-            "stockRoom":     this.userData.gtData.stockRoom,
+            "readOnly": true,
+            "gtype": this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
             "stockRoomList": this.userData.gtData.stockRoomList,
-            "calStandard":   true
+            "calStandard": true
         };
         this.assetNumberFindFormComponent.showFindForm(false, gtData);
     }
@@ -193,10 +192,10 @@ export class AssetInventoryQuery extends BaseComponentController implements OnIn
         if (this.domain.userData.supplier) {
             let params : SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.domain.userData.supplier
+                "supplier": this.domain.userData.supplier
             };
             this.assetinventoryQueryService.getSupplierName(params).subscribe(data=>{
-                this.domain.userData.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.domain.userData.siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
                 this.domain.userData.siteCode = siteCode;
                 this.domain.userData.siteCodeList.sort();
             });

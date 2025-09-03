@@ -30,7 +30,7 @@ import { TipDownloadFileModule } from 'src/sm_client/app/components/tipBasicComp
         FaiInspectModule,
         TipDownloadFileModule,
         FaiComponent
-    ],
+    ]
 })
 
 class FaiModule {};

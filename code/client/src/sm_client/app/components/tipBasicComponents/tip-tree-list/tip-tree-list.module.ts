@@ -13,6 +13,6 @@ import { TipListCommonConfigModule } from "../tip-list-common-config/tip-list-co
     ],
     exports: [
         TipTreeListComponent
-    ],
+    ]
 })
 export class TipTreeListModule { }

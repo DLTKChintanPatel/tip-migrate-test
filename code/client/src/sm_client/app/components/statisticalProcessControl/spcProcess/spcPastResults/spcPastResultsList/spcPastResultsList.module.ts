@@ -26,7 +26,7 @@ import { FindFormModule } from 'src/sm_client/app/components/common/findFormAngu
   }
 ]),
         SpcPastResultsListComponent
-    ],
+    ]
 })
 
 class SpcPastResultsListModule { }

@@ -26,16 +26,16 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
-    riskAssessmentLevelListService: RiskAssessmentLevelListService;
-    dataSerice: AngularDataService;
-    domain: RiskAssessmentLevelDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    riskAssessmentLevelListService: RiskAssessmentLevelListService,
+    dataSerice: AngularDataService,
+    domain: RiskAssessmentLevelDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    riskAssessmentLevelGridHelper: GridHelper;
-    riskAssessmentLevelGridConfig: TipGridConfig<GRiskAssessmentLevel>
-    riskAssessmentLevelGridDataSource: TipGridDataSource<GRiskAssessmentLevel>;
-    mdRiskAssessmentLevelListGenericName: string;
+    riskAssessmentLevelGridHelper: GridHelper,
+    riskAssessmentLevelGridConfig: TipGridConfig<GRiskAssessmentLevel>,
+    riskAssessmentLevelGridDataSource: TipGridDataSource<GRiskAssessmentLevel>,
+    mdRiskAssessmentLevelListGenericName: string,
     mdRiskAssessmentLevelListGridContainer: string;
 
     constructor(riskAssessmentLevelListService: RiskAssessmentLevelListService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -59,7 +59,7 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentRiskAssessmentLevelGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
         this.loadData();
     }
@@ -102,10 +102,10 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
             superOnContentReady(e);
             this.riskAssessmentLevelGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.riskAssessmentLevelGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
             this.riskAssessmentLevelGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
@@ -118,7 +118,7 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
             // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.mdriskassessmentlevel.mdriskassessmentlevelformview')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.mdriskassessmentlevel.mdriskassessmentlevelformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.gridDataResults.indexOf(e.data);

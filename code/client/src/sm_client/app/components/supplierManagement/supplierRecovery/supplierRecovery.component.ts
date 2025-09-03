@@ -46,38 +46,38 @@ import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasic
         SupplierFindFormComponent
     ],})
 export class SupplierRecoveryComponent extends BaseComponentController implements OnInit, OnDestroy {
-    domain: SupplierRecoveryDomain;
-    supplierMasterDomain: SupplierMasterDomainNew;
-    supplierRecoveryService: SupplierRecoveryService;
-    messageDialogBoxService: MessageDialogBoxService;
-    tipSharedService: TipSharedService;
-    supplier: string;
-    canumber: string;
-    refNumber: string;
-    docTypes: string;
-    sqmData: any[];
-    lineRemarks: string;
-    availableDocTypes: any[];
-    gridListContainer: string;
-    gridListGenericName: string;
-    supplierMRUValues: any;
-    caNumberMRUValues: any;
-    angularDataService: AngularDataService;
-    gridListConfig: TipGridConfig<any>;
-    gridcanedit: boolean;
-    delimiter: any;
-    specificRemarksAttachSettings: any;
-    userCanEdit: boolean;
-    isFromSupplierMaster: boolean;
-    firstLoad: boolean;
-    originalGridData: any[];
+    domain: SupplierRecoveryDomain,
+    supplierMasterDomain: SupplierMasterDomainNew,
+    supplierRecoveryService: SupplierRecoveryService,
+    messageDialogBoxService: MessageDialogBoxService,
+    tipSharedService: TipSharedService,
+    supplier: string,
+    canumber: string,
+    refNumber: string,
+    docTypes: string,
+    sqmData: any[],
+    lineRemarks: string,
+    availableDocTypes: any[],
+    gridListContainer: string,
+    gridListGenericName: string,
+    supplierMRUValues: any,
+    caNumberMRUValues: any,
+    angularDataService: AngularDataService,
+    gridListConfig: TipGridConfig<any>,
+    gridcanedit: boolean,
+    delimiter: any,
+    specificRemarksAttachSettings: any,
+    userCanEdit: boolean,
+    isFromSupplierMaster: boolean,
+    firstLoad: boolean,
+    originalGridData: any[],
     gridSettings: {};
-    mapSourceGridData: any[];
-    currentRecordIndex: number;
-    currentSelectedRecord: any;
+    mapSourceGridData: any[],
+    currentRecordIndex: number,
+    currentSelectedRecord: any,
     mapSource: DataSource<any, any>;
-    navigationService: NavigationService;
-    gridListHelper: GridHelper;
+    navigationService: NavigationService,
+    gridListHelper: GridHelper,
     menuAccessKey: string;
     @ViewChild('gridDataComponent') gridDataComponent: GridComponent;
     @ViewChild(CorrectiveActionFindFormComponent) correctiveActionFindFormComponent: CorrectiveActionFindFormComponent;
@@ -194,16 +194,16 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
 
     initAttachmentBar() {
         this.specificRemarksAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "CA",
+            "isViewOnly": true,
+            "moduleType": "CA",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "isNotLegacy":         true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "isNotLegacy": true
         };
 
         super.setupAttachBars(this.specificRemarksAttachSettings);
@@ -224,7 +224,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
+            "store": this.originalGridData.slice(),
             "paginate": false
         });
         this.mapSourceGridData = (this.mapSource.store() as any)._array.slice();
@@ -377,8 +377,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
             params.docTypeList = [ this.docTypes ];
         }
 
-        this.supplierRecoveryService.getSQMData(params)
-            .subscribe(data => {
+        this.supplierRecoveryService.getSQMData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     this.router.navigate(['/error'], { queryParams: { "data": data.message } });
@@ -426,8 +425,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
     }
 
     loadData(params) {
-        this.supplierRecoveryService.getSQMData(params)
-            .subscribe(data => {
+        this.supplierRecoveryService.getSQMData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (isNullOrEmpty(this.supplierMasterDomain.getCurrentSiteCode())) {
                     this.warningMessage =this.vari[0]["PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING"];
@@ -525,8 +523,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
 
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
         this.infoDrillDownComponent
-            .loadComponent()
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showInfoDrilldown(caption, {
                     drilldownType,
                     drilldownValue: drilldownValue,

@@ -13,7 +13,7 @@ import { CorrectiveActionModuleComponent  } from './correctiveActionModule.compo
     ],
     exports: [
         CorrectiveActionModuleComponent
-    ],
+    ]
 })
 
 export class CorrectiveActionModuleModule {}

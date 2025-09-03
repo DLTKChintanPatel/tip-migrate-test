@@ -36,10 +36,10 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
   ]
   })
 export class FmeEscalationQuery extends BaseComponentController {
-    fmeEscalationQueryService: FmeEscalationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: FmeEscalationDomain;
+    fmeEscalationQueryService: FmeEscalationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: FmeEscalationDomain,
     messageDialogBoxService: MessageDialogBoxService;
     fmeTypeList?: FmeType[];
 
@@ -92,15 +92,14 @@ export class FmeEscalationQuery extends BaseComponentController {
         if (this.domain.userData.selectedStatus) {
             this.domain.queriedData = lodash.cloneDeep(this.domain.userData);
             let params = {
-                "selectedFMEType":     this.domain.userData.fmeType,
-                "fmeNumber":           this.domain.userData.fmeNumber,
-                "nextEscDate":         this.domain.userData.nextEscDate?  dateToFrmtDate(this.domain.userData.nextEscDate) : null,
-                "businessUnit":        this.userData.businessUnit,
-                "selectedFMEStatus":   this.domain.userData.selectedStatus,
+                "selectedFMEType": this.domain.userData.fmeType,
+                "fmeNumber": this.domain.userData.fmeNumber,
+                "nextEscDate": this.domain.userData.nextEscDate?  dateToFrmtDate(this.domain.userData.nextEscDate) : null,
+                "businessUnit": this.userData.businessUnit,
+                "selectedFMEStatus": this.domain.userData.selectedStatus,
                 "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
             };
-            this.fmeEscalationQueryService.getFmeListForEscFme(params)
-                .subscribe(data => {
+            this.fmeEscalationQueryService.getFmeListForEscFme(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('FMEList: ', data);
                     if (data.message) {
                         let warningMessage = this.getVariMessage(data.message);

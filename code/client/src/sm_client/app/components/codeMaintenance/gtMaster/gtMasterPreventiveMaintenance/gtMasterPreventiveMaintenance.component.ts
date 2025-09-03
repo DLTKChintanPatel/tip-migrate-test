@@ -48,20 +48,20 @@ interface ExtendedGtPreventMaintenance extends GtPreventMaintenance {
     ]
 })
 export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    tabViewOnly: boolean;
-    preventiveMaintenanceDataEdited: boolean;
-    preventiveMaintenanceGridContainer: string;
-    preventiveMaintenanceGridGenericName: string;
-    gridPreventiveMaintenanceConfig: TipGridConfig<ExtendedGtPreventMaintenance>;
-    gridCanEdit: boolean;
-    preventiveMaintenanceListGridData: ExtendedGtPreventMaintenance[];
-    currentRecordIndex: number;
-    currentSelectedRecord: ExtendedGtPreventMaintenance;
-    currentSelectedRecordCopy: ExtendedGtPreventMaintenance;
-    intervalTypeList: GtIntervalResponseDTO[];
-    preventiveMaintenanceNewRecord: boolean;
-    gridDataCopyBeforeInserting: ExtendedGtPreventMaintenance[];
-    goingToStateWithoutSaving: string;
+    tabViewOnly: boolean,
+    preventiveMaintenanceDataEdited: boolean,
+    preventiveMaintenanceGridContainer: string,
+    preventiveMaintenanceGridGenericName: string,
+    gridPreventiveMaintenanceConfig: TipGridConfig<ExtendedGtPreventMaintenance>,
+    gridCanEdit: boolean,
+    preventiveMaintenanceListGridData: ExtendedGtPreventMaintenance[],
+    currentRecordIndex: number,
+    currentSelectedRecord: ExtendedGtPreventMaintenance,
+    currentSelectedRecordCopy: ExtendedGtPreventMaintenance,
+    intervalTypeList: GtIntervalResponseDTO[],
+    preventiveMaintenanceNewRecord: boolean,
+    gridDataCopyBeforeInserting: ExtendedGtPreventMaintenance[],
+    goingToStateWithoutSaving: string,
     preventiveMaintenanceListGridHelp: GridHelper;
 
     @ViewChild(GridComponent) preventiveMaintenanceGridCompopnent: GridComponent;
@@ -138,12 +138,11 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
 
     getMasterPreventiveMaintenance() {
         let params: GtPreventMaintenanceRequestDTO = {
-            "toolNum":      this.domain.currentSelectedRecord.toolNum,
+            "toolNum": this.domain.currentSelectedRecord.toolNum,
             "businessUnit": this.userData.businessUnit
         };
         let tempCurrentRecordIndex = this.currentRecordIndex ? this.currentRecordIndex : 0;
-        this.getgtMasterPreventiveMaintenance(params)
-            .then(data=>{
+        this.getgtMasterPreventiveMaintenance(params).then(data=>{
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -424,11 +423,10 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
 
     getIntervalTypes() {
         let params: GtIntervalRequestDTO = {
-            "rstatus":       "A",
+            "rstatus": "A",
             "businessUnit": this.userData.businessUnit
         };
-        this.gtMasterPreventiveMaintenanceService.listIntervalType( params )
-            .subscribe( data => {
+        this.gtMasterPreventiveMaintenanceService.listIntervalType( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'listIntervalType: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -447,10 +445,10 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         this.preventiveMaintenanceNewRecord = true;
         this.dataModified();
         let params = {
-            "isNew":        true,
+            "isNew": true,
             "businessUnit": this.userData.businessUnit,
-            "pmStatus":     "N",
-            "pmType":       null
+            "pmStatus": "N",
+            "pmType": null
         };
 
         if (this.preventiveMaintenanceListGridData.length > 0) {
@@ -508,11 +506,11 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
 
     deletePreventiveMaintenance() {
         let params: GtPreventMaintenanceRequestDTO = {
-            "toolNum":      this.domain.currentSelectedRecord.toolNum,
+            "toolNum": this.domain.currentSelectedRecord.toolNum,
             "businessUnit": this.currentSelectedRecord.businessUnit,
-            "pmType":       this.currentSelectedRecord.pmType,
-            "gtPmSn":       this.currentSelectedRecord.gtPmSn,
-            "isDeleted":    true,
+            "pmType": this.currentSelectedRecord.pmType,
+            "gtPmSn": this.currentSelectedRecord.gtPmSn,
+            "isDeleted": true
         };
         this.gtMasterPreventiveMaintenanceService.updateGtEscalationVoidDocument(params).subscribe(data => {
             if (data.message) {
@@ -532,9 +530,9 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
 
     savePreventiveMaintenance() {
         let params: any = {
-            "toolNum":      this.domain.currentSelectedRecord.toolNum,
+            "toolNum": this.domain.currentSelectedRecord.toolNum,
             "businessUnit": this.currentSelectedRecord.businessUnit,
-            "isNew":        this.currentSelectedRecord.isNew ? this.currentSelectedRecord.isNew : false
+            "isNew": this.currentSelectedRecord.isNew ? this.currentSelectedRecord.isNew : false
         };
         if (!this.preventiveMaintenanceNewRecord && this.preventiveMaintenanceListGridData.length > 0) {
             this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.preventiveMaintenanceListGridData);
@@ -617,7 +615,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
     openSupplierFindForm () {
         if (this.gridCanEdit) {
             this.supplierFindForm.loadComponent().then(component => {
-                component.showFindForm()
+                component.showFindForm();
             });
         }
     }
@@ -631,7 +629,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
 
     showMaintenanceDetails() {
         this.maintenanceDetails.loadComponent().then(component => {
-            component.showMaintenanceDetails(this.currentSelectedRecord, true)
+            component.showMaintenanceDetails(this.currentSelectedRecord, true);
         });
 
     }
@@ -639,7 +637,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
     openProcedureCodeFindForm() {
         if (this.gridCanEdit) {
             this.procedureCodeFindForm.loadComponent().then(component => {
-                component.showFindForm()
+                component.showFindForm();
             });
         }
     }
@@ -668,7 +666,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         let doLogout = true;
         if (this.domain.currentSelectedRecord) {
             switch (eventType) {
-                case "stateChange":
+                case "stateChange":;
                     if (transitionInfo) {
                         if (this.preventiveMaintenanceDataEdited && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
@@ -682,14 +680,14 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
                     this.domain.wasRecordLockedbyOther = this.domain.lockedByOther;
                     this.checkNotGoingToLockedState(transitionInfo);
                     break;
-                case "tip:download":
+                case "tip!: download":;
                     doLogout = false;
                     break;
                 case "unloadHandler": {
                     super.cleanup("unloadHandler");
                     break;
                 }
-                case "tip:logout":
+                case "tip!: logout":;
                     // TODO: Fix hlog usage - $log.info("unloadHandler");
                     super.cleanup();
                     if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {

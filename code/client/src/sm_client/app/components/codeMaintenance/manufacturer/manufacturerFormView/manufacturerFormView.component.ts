@@ -27,13 +27,13 @@ import { CountryCodeFindFormComponent } from 'src/sm_client/app/components/commo
 })
 
 export class ManufacturerFormView extends ManufacturerCommonController implements OnInit, OnDestroy {
-    manufacturerFormViewService: ManufacturerFormViewService;
-    angularDataService: AngularDataService;
-    domain: ManufacturerDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    record: any;
+    manufacturerFormViewService: ManufacturerFormViewService,
+    angularDataService: AngularDataService,
+    domain: ManufacturerDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    record: any,
     focusId: string;
     warningMessOkClickAction = null;
     @ViewChild(CountryCodeFindFormComponent) countryCodeFindFormComponent: CountryCodeFindFormComponent;
@@ -128,8 +128,8 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
                 ...this.record,
                 "RStatus": this.domain.newRecord ? 'A' : this.record.RStatus
             },
-            "isNew":        this.domain.newRecord,
-            "businessUnit": this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit
         };
         lodash.eq
         this.manufacturerFormViewService.saveOrUpdateRecord(params).subscribe(data => {
@@ -182,8 +182,8 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -191,8 +191,8 @@ export class ManufacturerFormView extends ManufacturerCommonController implement
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

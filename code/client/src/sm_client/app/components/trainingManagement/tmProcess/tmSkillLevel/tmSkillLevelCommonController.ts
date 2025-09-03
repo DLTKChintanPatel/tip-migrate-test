@@ -21,11 +21,11 @@ export interface DeleteOrReactivateEventPayload {
 }
 
 export class TmSkillLevelCommonController extends BaseComponentController {
-    domain: TmSkillLevelDomain;
-    angularDataService: AngularDataService;
-    tmSkillLevelService: TmSkillLevelService;
-    messageDialogBoxService: MessageDialogBoxService;
-    userAcceptedAllWarnings: boolean;
+    domain: TmSkillLevelDomain,
+    angularDataService: AngularDataService,
+    tmSkillLevelService: TmSkillLevelService,
+    messageDialogBoxService: MessageDialogBoxService,
+    userAcceptedAllWarnings: boolean,
     warningMessage: string;
 
     constructor(name: string, tmSkillLevelDomain: TmSkillLevelDomain, tipSharedServie: TipSharedService, tmSkillLevelService: TmSkillLevelService, private router: Router) {
@@ -47,7 +47,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
 
     getSetupParams(): void {
         let params: TmParametersRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         this.tmSkillLevelService.getTmParameters(params).subscribe(data =>{
@@ -76,17 +76,17 @@ export class TmSkillLevelCommonController extends BaseComponentController {
                 this.domain.currentSelectedRecord.commentText = removeHeadAndBodyTagsFromHTML(this.domain.currentSelectedRecord.commentText);
                 this.domain.currentSelectedRecord.trainingText = removeHeadAndBodyTagsFromHTML(this.domain.currentSelectedRecord.trainingText);
                 let  params: TmSkillLevelSaveUpdateDeleteRequestDTO = {
-                    "gInspSkillLevel":             this.domain.currentSelectedRecord,
-                    "businessUnit":                this.domain.currentSelectedRecord.businessUnit,
-                    "isCreating":                  ( this.domain.currentSelectedRecord.ginspSkillLevelPk != 0 && this.domain.currentSelectedRecord.ginspSkillLevelPk > 0 ) ? false : true,
-                    "isUpdating":                  !isDeleting && this.domain.currentSelectedRecord.ginspSkillLevelPk > 0 ? true : false,
-                    "isDeleting":                  isDeleting ? true : false,
-                    "isReactivating":              isReactivating ? true : false,
-                    "isAppicableProcModified":     this.domain.isGridDataModifiedApplicableGrid,
-                    "isPreqReqSkillModified":      this.domain.isGridDataModifiedPreReqGrid,
-                    "isCourseIdModified":          this.domain.isGridDataModifiedCourseTempGrid,
-                    "tmSkillToProcList":           this.domain.applicableProcList,
-                    "tmSkillToPrereqSkillList":    this.domain.preqSkillsReqList,
+                    "gInspSkillLevel": this.domain.currentSelectedRecord,
+                    "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                    "isCreating":                  ( this.domain.currentSelectedRecord.ginspSkillLevelPk != 0 && this.domain.currentSelectedRecord.ginspSkillLevelPk > 0 ) ? false !: true;
+                    "isUpdating": !isDeleting && this.domain.currentSelectedRecord.ginspSkillLevelPk > 0 ? true : false,
+                    "isDeleting": isDeleting ? true : false,
+                    "isReactivating": isReactivating ? true : false,
+                    "isAppicableProcModified": this.domain.isGridDataModifiedApplicableGrid,
+                    "isPreqReqSkillModified": this.domain.isGridDataModifiedPreReqGrid,
+                    "isCourseIdModified": this.domain.isGridDataModifiedCourseTempGrid,
+                    "tmSkillToProcList": this.domain.applicableProcList,
+                    "tmSkillToPrereqSkillList": this.domain.preqSkillsReqList,
                     "tmSkillToCourseTemplateList": this.domain.courseTempList
                 };
                 params.userAcceptedWarnings = this.userAcceptedAllWarnings ? true : false;
@@ -144,7 +144,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
     validateGridData(): boolean {
         let valid = true;
         if (!this.domain.applicableProcList.every(item => item.appProcedure && item.appProcedure != undefined && item.appProcedure != "")
-            || !this.domain.preqSkillsReqList.every(item => item.prereqSkill && item.prereqSkill != undefined && item.prereqSkill != "")
+            || !this.domain.preqSkillsReqList.every(item => item.prereqSkill && item.prereqSkill != undefined && item.prereqSkill != "");
             || !this.domain.courseTempList.every(item => item.courseId && item.courseId != undefined && item.courseId != "") ) {
             valid = false;
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_VALID_NON_NULL_VALUES_IN_GRID"), MESSAGE_DIALOG_BOX.OK);
@@ -207,8 +207,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
             let fieldName: string = savedDataWarningMsgs.pop();
             let  errorMsg: string = this.getVariMessage("YES_NO_VARIABLE");
             errorMsg = errorMsg.replace("%1%", this.getElementByBindValueForValidationOnly(fieldName));
-            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         this.showNextWarningMessage(savedDataWarningMsgs);
                     }

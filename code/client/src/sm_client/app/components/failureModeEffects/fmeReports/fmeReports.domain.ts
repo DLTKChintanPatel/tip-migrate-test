@@ -4,12 +4,12 @@ import { Injectable } from '@angular/core';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class FmeReportsDomain implements DomainInterface {
-    businessUnit: string;
-    supplierRestrictionObj: any;
-    activeFmeTypes: string[];
+    businessUnit: string,
+    supplierRestrictionObj: any,
+    activeFmeTypes: string[],
     allFmeTypes: string[];
 
     constructor () {

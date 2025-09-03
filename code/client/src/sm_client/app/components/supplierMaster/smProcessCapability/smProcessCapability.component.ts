@@ -39,29 +39,29 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     imports: [
         CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class SmProcessCapabilityComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smProcessCapabilityGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    smProcessCapabilityGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smProcessCapabilityGridConfig: TipGridConfig<ProcessCapabilityDTO>;
-    smProcessCapabilityGridHelper: GridHelper;
-    smProcessCapabilityGridData: ProcessCapabilityDTO[];
-    smProcessCapabilityGridDataCopy: ProcessCapabilityDTO[];
-    processCodesSelectGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    processCodesSelectGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    processCodesSelectGridConfig: TipGridConfig<GProcessCodes>;
-    processCodesSelectGridHelper: GridHelper;
-    processCodesSelectGridData: GProcessCodes[];
-    commentAttachSettings: TipAttachmentSettings;
-    capabilityCodes: SrPCodeStatus[];
-    targetRow: ProcessCapabilityDTO;
-    selectedRowIndex: number;
-    newProcessCode: string;
-    commentsText: string;
-    stateName: string;
-    gridCanEdit: boolean;
-    userCanEdit: boolean;
+    smProcessCapabilityGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    smProcessCapabilityGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    smProcessCapabilityGridConfig: TipGridConfig<ProcessCapabilityDTO>,
+    smProcessCapabilityGridHelper: GridHelper,
+    smProcessCapabilityGridData: ProcessCapabilityDTO[],
+    smProcessCapabilityGridDataCopy: ProcessCapabilityDTO[],
+    processCodesSelectGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    processCodesSelectGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    processCodesSelectGridConfig: TipGridConfig<GProcessCodes>,
+    processCodesSelectGridHelper: GridHelper,
+    processCodesSelectGridData: GProcessCodes[],
+    commentAttachSettings: TipAttachmentSettings,
+    capabilityCodes: SrPCodeStatus[],
+    targetRow: ProcessCapabilityDTO,
+    selectedRowIndex: number,
+    newProcessCode: string,
+    commentsText: string,
+    stateName: string,
+    gridCanEdit: boolean,
+    userCanEdit: boolean,
     isSmProcessViewOnly: boolean;
 
     @ViewChild("commentAttachment") commentAttachment: TipAttachmentBarComponent;
@@ -185,15 +185,15 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
 
     initAttachmentBars(): void {
         this.commentAttachSettings = {
-            "isViewOnly":          this.isSmProcessViewOnly,
-            "moduleType":          "SR",
+            "isViewOnly": this.isSmProcessViewOnly,
+            "moduleType": "SR",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         super.setupAttachBars(this.commentAttachSettings);
     }
@@ -205,11 +205,11 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
 
     loadProcessCapabilities(): void {
         let params: BaseSupplierRequestDTO = {
-            "supplierNumber":           this.domain.currentSupplierNumber,
-            "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-            "businessUnit":             this.domain.supplierBusinessUnit,
-            "loginId":                  this.userData.loginId,
-            "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
+            "supplierNumber": this.domain.currentSupplierNumber,
+            "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() !: this.userData.businessUnitObj.defaultSiteCode;
+            "businessUnit": this.domain.supplierBusinessUnit,
+            "loginId": this.userData.loginId,
+            "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true !: false;
         };
        
         this.smProcessCapabilityService.loadProcessCapabilities(params).subscribe(data => {
@@ -229,7 +229,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
 
     async loadCapabilityList(): Promise<void> {
         let params: CodeRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.domain.supplierBusinessUnit
         };
 
@@ -247,8 +247,8 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         let gridConfig: TipGridConfig<ProcessCapabilityDTO> = GridComponent.getGridDefaultConfig();
         gridConfig.columns = this.smProcessCapabilityService.getListGridColumns(this.vari[0], this.capabilityCodes);
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": this.isGridEditable.bind(this)
+            "mode": 'cell',
+            "allowUpdating": this.isGridEditable.bind(this);
         };
         gridConfig.onEditorPreparing = (e: EditorPreparingEvent<ProcessCapabilityDTO, ProcessCapabilityDTO>) => {
             // TODO: Fix hlog usage - $log.info('onEditorPreparing', e);
@@ -344,14 +344,14 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
 
     updateMemoText(rowData: ProcessCapabilityDTO): void {
         let commentTextReqDto: MemoRequestDTO = {
-            "moduleType":   "G",
-            "rStatus":      "A",
-            "mtsn":         rowData.processMtsn,
+            "moduleType": "G",
+            "rStatus": "A",
+            "mtsn": rowData.processMtsn,
             "businessUnit": rowData.businessUnit
         };
         if (commentTextReqDto.mtsn != null && commentTextReqDto.mtsn != 0) {
             this.smProcessCapabilityService.getMemoText(commentTextReqDto).subscribe(data => {
-                    this.commentsText = data.text;
+                    this.commentsText = data.text
                 });
         } else {
             this.commentsText = '';
@@ -407,10 +407,10 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         // TODO: Fix hlog usage - $log.info('saveTaskPlans');
         this.fillMemoText();
         let request: ProcessCapabilityUpdateRequestDTO = {
-            "loginId":             this.userData.loginId,
-            "businessUnit":        this.userData.businessUnit,
-            "supplierNumber":      this.domain.currentSupplier.supplier,
-            "siteCode":            this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "supplierNumber": this.domain.currentSupplier.supplier,
+            "siteCode":            this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() !: this.userData.businessUnitObj.defaultSiteCode;
             "processCapabilities": this.smProcessCapabilityGridData
         };
         const data = await firstValueFrom(this.smProcessCapabilityService.saveProcessCapability(request, hideLoadPanel));
@@ -500,8 +500,8 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
 
     insertSingleProcessCode(): void {
         let processCapabilityObject: GProcessCodes = {
-            "processCode":      this.newProcessCode.toUpperCase(),
-            "businessUnit":     this.userData.businessUnit
+            "processCode": this.newProcessCode.toUpperCase(),
+            "businessUnit": this.userData.businessUnit
         };
         let rowData: GProcessCodes[] = [];
         rowData.push(processCapabilityObject);
@@ -523,28 +523,28 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         let hasDuplicate: boolean = false;
         for (let row of selectedRows) {
             let processCapabilityObject: ProcessCapabilityDTO = {
-                "srPCodesPk":          0,
-                "processCode":         row.processCode,
-                "supplierNumber":      this.domain.currentSupplier.supplier,
-                "siteCode":            this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-                "addDate":             null,
-                "status":              null,
-                "statusDescription":   null,
-                "loginId":             this.userData.loginId,
-                "rstatus":             "A",
-                "businessUnit":        this.userData.businessUnit,
-                "processMtsn":         0,
-                "attachmentGrp":       0,
-                "origBusinessUnit":    row.businessUnit,
-                "processDescription":  row.processDesc,
-                "commentsText":        null,
-                "commentsRevised":     false,
+                "srPCodesPk": 0,
+                "processCode": row.processCode,
+                "supplierNumber": this.domain.currentSupplier.supplier,
+                "siteCode":            this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() !: this.userData.businessUnitObj.defaultSiteCode;
+                "addDate": null,
+                "status": null,
+                "statusDescription": null,
+                "loginId": this.userData.loginId,
+                "rstatus": "A",
+                "businessUnit": this.userData.businessUnit,
+                "processMtsn": 0,
+                "attachmentGrp": 0,
+                "origBusinessUnit": row.businessUnit,
+                "processDescription": row.processDesc,
+                "commentsText": null,
+                "commentsRevised": false,
                 "isAttachmentRevised": false,
-                "processSpec":         row.processSpec,
-                "processSRev":         row.processSRev,
-                "processCategory":     row.processCategory,
-                "processIntS":         row.processIntS,
-                "processIntSRev":      row.processIntSRev
+                "processSpec": row.processSpec,
+                "processSRev": row.processSRev,
+                "processCategory": row.processCategory,
+                "processIntS": row.processIntS,
+                "processIntSRev": row.processIntSRev
             };
             let isDuplicate: boolean = existingProcessCodes.indexOf(processCapabilityObject.processCode) != -1;
             if (!isDuplicate) {
@@ -563,10 +563,10 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
         // TODO: Fix hlog usage - $log.info('saveTaskPlans');
         this.fillMemoText();
         let request: ProcessCapabilityUpdateRequestDTO = {
-            "loginId":             this.userData.loginId,
-            "businessUnit":        this.userData.businessUnit,
-            "supplierNumber":      this.domain.currentSupplier.supplier,
-            "siteCode":            this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "supplierNumber": this.domain.currentSupplier.supplier,
+            "siteCode":            this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() !: this.userData.businessUnitObj.defaultSiteCode;
             "processCapabilities": this.smProcessCapabilityGridData
         };
         this.smProcessCapabilityService.saveProcessCapability(request, hideLoadPanel).subscribe(data => {
@@ -605,9 +605,9 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
                 this.commentAttachment.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevRow ? prevRow.attachmentGrp : 0,
                     attachmentGrp: savedRow.attachmentGrp,
-                    moduleType:    this.commentAttachment.settings.moduleType,
-                    businessUnit:  this.commentAttachment.settings.businessUnit,
-                    ...additionalDmWhereUsedData,
+                    moduleType: this.commentAttachment.settings.moduleType,
+                    businessUnit: this.commentAttachment.settings.businessUnit,
+                    ...additionalDmWhereUsedData
                 });
             }
         }
@@ -617,7 +617,7 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.dataEdited) && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -634,8 +634,8 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

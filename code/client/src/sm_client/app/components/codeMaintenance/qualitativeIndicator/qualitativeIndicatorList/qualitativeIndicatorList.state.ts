@@ -12,7 +12,7 @@ import {QualitativeIndicatorList} from './qualitativeIndicatorList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {QualitativeIndicatorList} from './qualitativeIndicatorList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/qualitativeindicatorlist'])
+// this.router.navigate(['/qualitativeindicatorlist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('qualitativeIndicatorList')])
+// this.router.navigate([this.navigationService.getRouteForState('qualitativeIndicatorList')]);

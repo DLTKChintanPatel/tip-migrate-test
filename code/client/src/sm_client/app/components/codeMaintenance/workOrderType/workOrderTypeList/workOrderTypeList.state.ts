@@ -12,7 +12,7 @@ import {WorkOrderTypeList} from "./workOrderTypeList.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {WorkOrderTypeList} from "./workOrderTypeList.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/workordertypelist'])
+// this.router.navigate(['/workordertypelist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('workOrderTypeList')])
+// this.router.navigate([this.navigationService.getRouteForState('workOrderTypeList')]);

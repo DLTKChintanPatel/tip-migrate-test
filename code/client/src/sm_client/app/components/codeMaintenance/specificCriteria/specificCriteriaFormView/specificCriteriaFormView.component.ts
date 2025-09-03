@@ -73,20 +73,20 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   ]
 })
 export class SpecificCriteriaFormView extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService;
-    specificCriteriaFormViewService: SpecificCriteriaFormViewService;
-    messageDialogBoxService: MessageDialogBoxService;
-    domain: SpecificCriteriaDomain;
-    navigationService: NavigationService;
+    angularDataService: AngularDataService,
+    specificCriteriaFormViewService: SpecificCriteriaFormViewService,
+    messageDialogBoxService: MessageDialogBoxService,
+    domain: SpecificCriteriaDomain,
+    navigationService: NavigationService,
     vari: anyarray;
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     assetFamilyFindForm = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    critRecord: any;
-    numOfCurrentCustomRows: number;
-    methodDesc: string;
-    classificationCodeDesc: string;
-    skillLevelDesc: string;
+    critRecord: any,
+    numOfCurrentCustomRows: number,
+    methodDesc: string,
+    classificationCodeDesc: string,
+    skillLevelDesc: string,
     inspectionLevelDesc: string;
 	@ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
         this.assetNumberFindForm.componentSetter(e);
@@ -107,50 +107,50 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     @ViewChild('specificCriteriaHistoryGrid') auditDataGrid: GridComponent;
     @ViewChild('requiredToolGrid') requiredToolDataGrid: GridComponent;
     @ViewChild('customDataCalcGrid') customDataGrid: GridComponent;
-    instructionAttachSettings: TipAttachmentSettings;
-    visibleAttachmentSettings: TipAttachmentSettings;
-    dmTemplateAttachSettings: TipAttachmentSettings;
-    auditTextAttachSettings: TipAttachmentSettings;
-    gdtPrimaryList: stringarray;
-    frequencyTypeList: stringarray;
-    qtyTypeList: stringarray;
+    instructionAttachSettings: TipAttachmentSettings,
+    visibleAttachmentSettings: TipAttachmentSettings,
+    dmTemplateAttachSettings: TipAttachmentSettings,
+    auditTextAttachSettings: TipAttachmentSettings,
+    gdtPrimaryList: stringarray,
+    frequencyTypeList: stringarray,
+    qtyTypeList: stringarray,
     accountabilityValues: { label: string; value: string; }array;
-    specificCriteriaHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    specificCriteriaHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    requiredToolsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    requiredToolsGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    customDataCalcGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    customDataCalcGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    specificCriteriaHistoryListGridHelper: GridHelper;
-    requiredToolsGridConfig: TipGridConfig<IpCritRequiredTools>;
-    classCodeList: GClassCodearray;
-    skillLevelList: GInspSkillLevelarray;
-    defectLocationList: GDefectLocationarray;
-    methodList: GSamplePlansarray;
-    levelList: GSampleLevelsarray;
+    specificCriteriaHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    specificCriteriaHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    requiredToolsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    requiredToolsGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    customDataCalcGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    customDataCalcGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    specificCriteriaHistoryListGridHelper: GridHelper,
+    requiredToolsGridConfig: TipGridConfig<IpCritRequiredTools>,
+    classCodeList: GClassCodearray,
+    skillLevelList: GInspSkillLevelarray,
+    defectLocationList: GDefectLocationarray,
+    methodList: GSamplePlansarray,
+    levelList: GSampleLevelsarray,
     aqlArrayList: {aql: numberarray, order: number}array;
-    auditMemoText: string;
-    specificCriteriaHistoryList: IpCriteriaHistarray;
-    specificCriteriaHistoryListGridConfig: TipGridConfig<IpCriteriaHist>;
-    requiredToolsGridHelper: GridHelper;
-    customDataCaptureView: CustomElementDTO;
-    customDataCalcGridData: anyarray;
-    currentCustomGrid: anyarray;
+    auditMemoText: string,
+    specificCriteriaHistoryList: IpCriteriaHistarray,
+    specificCriteriaHistoryListGridConfig: TipGridConfig<IpCriteriaHist>,
+    requiredToolsGridHelper: GridHelper,
+    customDataCaptureView: CustomElementDTO,
+    customDataCalcGridData: anyarray,
+    currentCustomGrid: anyarray,
     retrievalMethods: { method: string; }array;
-    customDataCalcGridHelper: GridHelper;
-    customDataCalcGridConfig: TipGridConfig<any>;
-    editCustomDataRow: boolean;
-    assetRecordType: string;
-    selectedRequiredTool: IpCritRequiredTools;
-    searchOnAssetType: string;
-    isToleranceControlCustom: boolean;
-    dateExpiresDisable: boolean;
-    quantityDisable: boolean;
-    quantityTypeDisable: boolean;
-    frequencyDisable: boolean;
-    frequencyTypeDisable: boolean;
-    measurementReqDisable: boolean;
-    toleranceControlDisable: boolean;
+    customDataCalcGridHelper: GridHelper,
+    customDataCalcGridConfig: TipGridConfig<any>,
+    editCustomDataRow: boolean,
+    assetRecordType: string,
+    selectedRequiredTool: IpCritRequiredTools,
+    searchOnAssetType: string,
+    isToleranceControlCustom: boolean,
+    dateExpiresDisable: boolean,
+    quantityDisable: boolean,
+    quantityTypeDisable: boolean,
+    frequencyDisable: boolean,
+    frequencyTypeDisable: boolean,
+    measurementReqDisable: boolean,
+    toleranceControlDisable: boolean,
     classCodeElementArrayList: {value?: string, label?: string}array;
     skillLevelElementArrayList: { value?: string; label?: string; }array;
     defectLocationElementArrayList: { value?: string; label?: string; }array;
@@ -158,21 +158,21 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     levelElementArrayList: { value?: string; label?: string; }array;
     aqlDisable: boolean;
    
-    percentQtyDisable: boolean;
-    isToolNumberDisable: boolean;
+    percentQtyDisable: boolean,
+    isToolNumberDisable: boolean,
     toolNumberBtnDisable: {add?: boolean, delete?: boolean, save?: boolean, cancel?: boolean};
-    specMinDisable: boolean;
-    bilateralToleranceDisable: boolean;
-    positiveToleranceDisable: boolean;
-    negativeToleranceDisable: boolean;
-    targetDisable: boolean;
-    positionDimEnabled: boolean;
-    specMaxDisable: boolean;
-    stepVal: number;
-    reToolsEditRowIndex: number;
-    requiredToolsEdit: boolean;
-    externalScope: CharManagementFormView;
-    expanded: boolean;
+    specMinDisable: boolean,
+    bilateralToleranceDisable: boolean,
+    positiveToleranceDisable: boolean,
+    negativeToleranceDisable: boolean,
+    targetDisable: boolean,
+    positionDimEnabled: boolean,
+    specMaxDisable: boolean,
+    stepVal: number,
+    reToolsEditRowIndex: number,
+    requiredToolsEdit: boolean,
+    externalScope: CharManagementFormView,
+    expanded: boolean,
     isRequired: boolean;
     @Output() onContentReady = new EventEmitter();
     
@@ -231,8 +231,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, DOMAIN_EVENT_TYPES.CANCEL_CHANGES, () => {
-            TipAttachmentBarComponent.cancelAttachmentBars([this.instructionAttachmentBar, this.dmTemplateAttachmentBar])
-                .then(() => {
+            TipAttachmentBarComponent.cancelAttachmentBars([this.instructionAttachmentBar, this.dmTemplateAttachmentBar]).then(() => {
                     this.changeRecordTo(this.domain.getCurrentSelectedRecord());
                     this.setMemoAndAttachment();
                 });
@@ -312,7 +311,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
 
     setMemoAndAttachment() : void {
         const isAttachmentReadOnly = 
-            this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) 
+            this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord);
             || this.domain.record.businessUnit != this.userData.businessUnit;
             
         this.instructionAttachSettings.attachmentGrp = lodash.get(this.domain.record, 'attachmentGrp', 0);
@@ -327,52 +326,52 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     getAttachmentSettings() {
         this.visibleAttachmentSettings = {
             isViewOnly:             this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || this.domain.record.businessUnit != this.userData.businessUnit,
-            moduleType:             "IP",
-            canInsertAttachment:    false,
-            maxAttachmentSize:      0,
-            allowProprietary:       false,
-            canShowProprietary:     false,
+            moduleType: "IP",
+            canInsertAttachment: false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
             businessUnit:           lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:          lodash.get(this.domain.record, 'attachmentGrpViewable', 0),
-            viewingDoc:             false,
+            viewingDoc: false,
             maxNumberOfAttachments: 1,
             allowedFileTypes:       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ],
-            insertFileOnly:         true,
+            insertFileOnly: true
         };
         this.instructionAttachSettings = {
             isViewOnly:          this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || this.domain.record.businessUnit != this.userData.businessUnit,
-            moduleType:          "IP",
+            moduleType: "IP",
             canInsertAttachment: false,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
             businessUnit:        lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.domain.record, 'attachmentGrp', 0),
-            viewingDoc:          false
+            viewingDoc: false
         };
         this.dmTemplateAttachSettings = {
             isViewOnly:          this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || this.domain.record.businessUnit != this.userData.businessUnit,
-            moduleType:          "IP",
+            moduleType: "IP",
             canInsertAttachment: true,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  false,
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
             businessUnit:        lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.domain.record, 'attachmentGrpTemplate', 0),
-            viewingDoc:          false,
-            useDmTemplate:       true,
-            excludeDocRev:       true
+            viewingDoc: false,
+            useDmTemplate: true,
+            excludeDocRev: true
         };
         this.auditTextAttachSettings = {
-            isViewOnly:          true,
-            moduleType:          "IP",
+            isViewOnly: true,
+            moduleType: "IP",
             canInsertAttachment: false,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  false,
-            businessUnit:        '',
-            attachmentGrp:       0,
-            viewingDoc:          false
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: '',
+            attachmentGrp: 0,
+            viewingDoc: false
         };
         this.setupAttachBars(this.instructionAttachSettings);
         this.setupAttachBars(this.dmTemplateAttachSettings);
@@ -642,24 +641,24 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
 
                 // if (!tarr.map(item => item.inspectionLevel).includes(this.domain.record.inspectionLevel)) {
                 switch (level) {
-                    case 'Minor':
+                    case 'Minor':;
                         this.domain.record.inspectionLevel = this.domain.ipSetup.initMinorSampLvl1916;
                         break;
-                    case 'Major':
+                    case 'Major':;
                         this.domain.record.inspectionLevel = this.domain.ipSetup.initMajorSampLvl1916;
                         break;
-                    case 'Critical':
+                    case 'Critical':;
                         tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
                         this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName");
                         this.domain.record.inspectionLevel = "1916-VII";
                         break;
-                    default:
+                    default:;
                         break;
                 }
                 break;
             }
-            case "Z14":
-            default:
+            case "Z14":;
+            default:;
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
                 tarr = this.levelList.filter( item => item.planCode == pcode || (!this.isPlanCodeSpecial() && !item.planCode) );
                 this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
@@ -742,10 +741,10 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
 
     loadInstructionMemoText (useHistory?: boolean) {
         let memoTextReqDto: MemoRequestDTO = {
-            "moduleType":   "IP",
-            "rStatus":      "A",
-			"useHistory":   useHistory ? "T" : "F",
-            "mtsn":         this.domain.record.instMtsn,
+            "moduleType": "IP",
+            "rStatus": "A",
+			"useHistory": useHistory ? "T" : "F",
+            "mtsn": this.domain.record.instMtsn,
             "businessUnit": this.domain.record.businessUnit
         };
         if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
@@ -769,7 +768,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         if ( this.domain.record && this.domain.record.planCode && this.domain.record.businessUnit ) {
             let params: GetAQLListRequestDTO = {
                 "businessUnit": this.domain.record.businessUnit,
-                "planCode":     this.domain.record.planCode
+                "planCode": this.domain.record.planCode
             };
             this.specificCriteriaFormViewService.getAqlSampleList( params ).subscribe( data =>{
                 if ( (data as any).message ) {
@@ -786,7 +785,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                     this.aqlArrayList = array;
                     for (let item of initAqlArrayList) {
                         this.aqlArrayList.push({
-                            aql:   item,
+                            aql: item,
                             order: index++
                         });
                     }
@@ -803,7 +802,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 if (includeBlank  && fieldName !== 'inspectionLevel') {
                     resultElementArrayList.push({ value: '', label: '' });
                 }
-                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push( {
                         value: objectArrayToBeConverted[i][fieldName],
                         label: objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
@@ -815,7 +814,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 if (includeBlank) {
                     resultElementArrayList.push({value: ""});
                 }
-                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push({value: objectArrayToBeConverted[i][fieldName]});
                 }
                 resultElementArrayList.sort();
@@ -985,7 +984,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     calculateToleranceFieldValues(isLoadingInitialData: boolean = false) {
         if (this.domain.record) {
             switch ( this.domain.record.toleranceType ) {
-                case "B":
+                case "B":;
                     this.domain.record.target = this.domain.record.target ?? 0;
                     this.domain.record.bilateralTolerance = this.domain.record.bilateralTolerance ?? 0;
                     if (isNaN(this.domain.record.bilateralTolerance)) {
@@ -998,7 +997,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                     this.domain.record.bilateralTolerance = this.convertToDecimalPlaces(this.domain.record.bilateralTolerance);
                     this.domain.record.target = this.convertToDecimalPlaces(this.domain.record.target);
                     break;
-                case "U":
+                case "U":;
                     this.domain.record.target = this.domain.record.target ?? 0;
                     this.domain.record.bilateralTolerance = this.domain.record.bilateralTolerance ?? 0;
                     if (isNaN(this.domain.record.bilateralTolerance)) {
@@ -1012,20 +1011,20 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                     this.domain.record.positiveTolerance = this.convertToDecimalPlaces(this.domain.record.positiveTolerance);
                     this.domain.record.target = this.convertToDecimalPlaces(this.domain.record.target);
                     break;
-                case "X":
+                case "X":;
                     this.domain.record.specMax = this.convertToDecimalPlaces(this.domain.record.specMax);
                     break;
-                case "N":
+                case "N":;
                     this.domain.record.specMin = this.convertToDecimalPlaces(this.domain.record.specMin);
                     break;
-                case "M":
+                case "M":;
                     this.domain.record.specMin = this.convertToDecimalPlaces(this.domain.record.specMin);
                     this.domain.record.specMax = this.convertToDecimalPlaces(this.domain.record.specMax);
                     break;
-                case "T":
+                case "T":;
                     this.domain.record.target = this.convertToDecimalPlaces(this.domain.record.target);
                     break;
-                default:
+                default:;
                     if (isNaN(this.domain.record.bilateralTolerance)) {
                         break;
                     }
@@ -1085,26 +1084,26 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
 
     isPlanCodeSpecial () {
         switch (this.domain.record.planCode) {
-            case "F":
+            case "F":;
                 return true;
-            case "%":
+            case "%":;
                 return true;
-            case "AUTO":
+            case "AUTO":;
                 return true;
-            case "Z14":
+            case "Z14":;
                 return true;
-            case "1916":
+            case "1916":;
                 return true;
-            default:
+            default:;
                 return false;
         }
     }
 
     loadAuditInstructionMemoText (rowData: IpCriteriaHist) {
         let memoTextReqDto: MemoRequestDTO = {
-            "moduleType":   "IP",
-            "useHistory":    "T",
-            "mtsn":         rowData.instMtsn,
+            "moduleType": "IP",
+            "useHistory": "T",
+            "mtsn": rowData.instMtsn,
             "businessUnit": rowData.businessUnit
         };
         this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
@@ -1112,7 +1111,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
             this.specificCriteriaFormViewService.getMemoHistText( memoTextReqDto )
                 .subscribe( data => {
-                    this.auditMemoText = data.text;
+                    this.auditMemoText = data.text
             } );
         } else {
             this.auditMemoText = "";
@@ -1122,7 +1121,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     openIpCriteriaHistory() {
         if (this.domain.record && this.domain.record.critSn > 0) {
             let params: IpCriteriaBaseRequestDTO = {
-                "critSn":       this.domain.record.critSn,
+                "critSn": this.domain.record.critSn,
                 "businessUnit": this.domain.record.businessUnit
             };
             this.specificCriteriaFormViewService.getIpCriteriaHistory(params).subscribe(data =>{
@@ -1212,7 +1211,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         this.toolNumberBtnDisable.cancel = false;
         this.selectedRequiredTool = {
             assetName: "",
-            assetType: "",
+            assetType: ""
         };
         // let datagrid = this.requiredToolDataGrid.getGridInstance();
         // datagrid.addRow();
@@ -1285,9 +1284,9 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     loadCustomElements() {
         this.editCustomDataRow = false;
         let params: CustomElementGetRequestDTO = {
-            "moduleFk":   this.domain.record.ipCriteriaPk,
-            "moduleRev":  this.domain.record.critRev,
-            "moduleName": "IPS",
+            "moduleFk": this.domain.record.ipCriteriaPk,
+            "moduleRev": this.domain.record.critRev,
+            "moduleName": "IPS"
         };
         this.customDataCaptureView = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
@@ -1331,24 +1330,24 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
 
     createNewCustomElement() {
         this.domain.segmentRecord = {
-            guiElementsPk:      0,
-            businessUnit:       this.userData.businessUnit,
-            screenName:         "PIS",
-            elementType:        "customDataCalculation",
-            label:              this.domain.record.critCode + " - " + this.domain.record.critSn,
-            mruCapable:         'F',
+            guiElementsPk: 0,
+            businessUnit: this.userData.businessUnit,
+            screenName: "PIS",
+            elementType: "customDataCalculation",
+            label: this.domain.record.critCode + " - " + this.domain.record.critSn,
+            mruCapable: 'F',
             appliesToOperation: 'F',
-            appliesToAM:        'F',
-            appliesToDM:        'F',
-            appliesToGT:        'F',
-            appliesToSN:        'F',
-            appliesToCA:        'F',
-            appliesToNC:        'F',
-            appliesToCH:        'F',
-            appliesToRI:        'F',
-            appliesToIP:        'T',
-            appliesToSR:        "F",
-            dataCaptureLevel:   'O'
+            appliesToAM: 'F',
+            appliesToDM: 'F',
+            appliesToGT: 'F',
+            appliesToSN: 'F',
+            appliesToCA: 'F',
+            appliesToNC: 'F',
+            appliesToCH: 'F',
+            appliesToRI: 'F',
+            appliesToIP: 'T',
+            appliesToSR: "F",
+            dataCaptureLevel: 'O'
         };
     }
 
@@ -1367,12 +1366,12 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             mode: "none"
         };
         gridConfig.headerFilter =  {
-            visible:     false,
+            visible: false,
             allowSearch: false
         };
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": true,
+            "allowUpdating": true
         };
         gridConfig.onEditorPreparing = (e) => {
             if (e.row && e.row.data) {
@@ -1406,7 +1405,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             this.editCustomDataRow = true;
         };
         gridConfig.stateStoring = this.customDataCalcGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.customDataCalcGridHelper.getToolBarConfig(gridConfig.columns)
+        gridConfig.toolbar = this.customDataCalcGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -1454,8 +1453,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         let self = this;
         if (rowKeys.length > 0) {
             let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         rowKeys.forEach(row => {
                             // TODO: Fix hlog usage - $log.info('clickDelete row', row);
@@ -1485,7 +1483,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             let customAttributes: any = {};
             if (this.customDataCalcGridData && this.customDataCalcGridData.length > 0) {
                 let index = 0;
-                for (; index < this.customDataCalcGridData.length ;) {
+                for (, index < this.customDataCalcGridData.length ;) {
                     let row = this.customDataCalcGridData[index];
                     if (row.retrievalMethod == "Formula" && row.formula == "") {
                         let warningMessage = this.vari[0].A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
@@ -1530,9 +1528,9 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
             let url = this.vari[0].GET_REQUEST_URL_PREFIX;
             let params: any = {
-                "deviceId":      this.domain.record.machineDataDeviceId ? this.domain.record.machineDataDeviceId : "",
-                "testName":      this.domain.record.machineDataTestName ? this.domain.record.machineDataTestName : "",
-                "orderNumber":   "",
+                "deviceId": this.domain.record.machineDataDeviceId ? this.domain.record.machineDataDeviceId : "",
+                "testName": this.domain.record.machineDataTestName ? this.domain.record.machineDataTestName : "",
+                "orderNumber": "",
                 "operationCode": ""
             };
             this.specificCriteriaFormViewService.getInspectMachineFuncResponse(url, params).then(data=>{
@@ -1569,8 +1567,8 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     recordChanged(record: IpCriteria) {
         this.domain.record = record ?? {};
         this.readOnly = 
-            this.domain.isViewOnly() 
-            || (objectIsEmpty(record) && !this.domain.isNewRecord())
+            this.domain.isViewOnly();
+            || (objectIsEmpty(record) && !this.domain.isNewRecord());
             || (!this.domain.newRecord && !objectIsEmpty(record) && record.rStatus == 'I')
             || this.domain.record.businessUnit !== this.userData.businessUnit;
         if (this.domain.isNewRecord() && this.workInstructionDomain && this.workInstructionDomain.workInstructions) {
@@ -1587,8 +1585,8 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.isRecordEdited() && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -1596,8 +1594,8 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -1661,7 +1659,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
      updateDmWhereUsedList(): void {
         let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
         dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp
         });
         this.instructionAttachmentBar.settings.attachmentGrp = this.domain.record.attachmentGrp;
         this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.domain.record.critCode, "Criteria Instructions", null);

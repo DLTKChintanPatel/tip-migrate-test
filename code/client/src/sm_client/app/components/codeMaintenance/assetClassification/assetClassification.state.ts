@@ -13,7 +13,7 @@ import {AssetClassification} from './assetClassification.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import {AssetClassification} from './assetClassification.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/assetclassification'])
+// this.router.navigate(['/assetclassification']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('assetClassification')])
+// this.router.navigate([this.navigationService.getRouteForState('assetClassification')]);

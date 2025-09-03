@@ -29,20 +29,20 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/comm
         CommonModule,
         FormsModule,
         GenericHistory
-    ],    
+    ]    
 })
 export class CaActionHistoryComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any;
-	caRecord: ExtendedCaRecord;
-	caRecordRec: ExtendedCaRecord;
-	caActionHistoryGridContainer: string;
-	caActionHistoryGenericName: string;
-	caActionHistoryData: CaAging[];
-	caActionHistoryGridConfig: TipGridConfig<CaAging>;
-	selectedActionHistory: CaAging;
-	latestActionHistoryRecord: CaAging;
+	stateParams: any,
+	caRecord: ExtendedCaRecord,
+	caRecordRec: ExtendedCaRecord,
+	caActionHistoryGridContainer: string,
+	caActionHistoryGenericName: string,
+	caActionHistoryData: CaAging[],
+	caActionHistoryGridConfig: TipGridConfig<CaAging>,
+	selectedActionHistory: CaAging,
+	latestActionHistoryRecord: CaAging,
 	canEditActionHistory: boolean = false;
 	screenIsViewOnly: boolean = true;
 
@@ -178,7 +178,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 			if (!keys.length) {
 				e.component.selectRowsByIndexes([0]);
 				let selKey = e.component.getSelectedRowKeys()[0];
-				this.setSelectedRow(selKey)
+				this.setSelectedRow(selKey);
 			}
 		};
 		gridConfig.onRowClick = (e) => {
@@ -267,7 +267,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 		let params = {
 			"caAging": this.selectedActionHistory,
 			"businessUnit": this.userData.businessUnit,
-			"actionHistoryComments": this.genericHistoryComponent.getComments(),
+			"actionHistoryComments": this.genericHistoryComponent.getComments()
 		};
 		this.caActionHistoryService.updateActionHistory(params).subscribe(data => {
 			if (data?.message) {
@@ -284,7 +284,7 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 	cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
 		// TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
 		switch (eventType) {
-			case "stateChange":
+			case "stateChange":;
 				if (this.domain.getIsCaUpdating()) {
 					this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
 					break;
@@ -297,10 +297,10 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 					this.domain.setCaReturnState(null);
 				}
 				break;
-			case "unloadHandler":
+			case "unloadHandler":;
 				super.cleanup("unloadHandler");
 				break;
-			case "tip:logout":
+			case "tip!: logout":;
 				super.cleanup();
 				if (this.domain.selectedListRow && this.domain.selectedListRow.casn > 0) {
 					super.unlockCa(this.domain.selectedListRow.casn, true);

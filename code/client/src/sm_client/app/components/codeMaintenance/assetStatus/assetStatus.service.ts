@@ -6,7 +6,7 @@ import {map} from "rxjs/operators";
 import {AssetStatusRequestDTO} from "src/sm_client/app/common/dataservice/dto/assetStatusRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class AssetStatusService {
@@ -17,7 +17,7 @@ export class AssetStatusService {
   }
 
   deleteOrReactivateAssetStatus(params: AssetStatusRequestDTO) {
-    return this.angularDataService.deleteAssetStatus(params)
+    return this.angularDataService.deleteAssetStatus(params);
         .pipe(map(response => response.body));
   }
 }

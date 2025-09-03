@@ -24,11 +24,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class ComplaintCode extends ComplaintCodeCommonController implements OnInit, OnDestroy {
-    complaintCodeService: ComplaintCodeService;
-    angularDataService: AngularDataService;
-    domain: ComplaintCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    complaintCodeService: ComplaintCodeService,
+    angularDataService: AngularDataService,
+    domain: ComplaintCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     constructor(complaintCodeService: ComplaintCodeService, angularDataService: AngularDataService,  complaintCodeDomain: ComplaintCodeDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
@@ -84,8 +84,7 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
                 }
@@ -94,14 +93,13 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
 
     saveData(record) {
         let params: ComplaintCodeUpdateRequestDTO = {
-            "isNew":           this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "complaintRecord": record,
-            "businessUnit":    this.userData.businessUnit,
-            "isReactivating":  false
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": false
         };
 
-        this.complaintCodeService.saveUpdateComplaintCode( params )
-            .subscribe( data => {
+        this.complaintCodeService.saveUpdateComplaintCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -129,15 +127,14 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
 
     deleteSegment() {
         let params: ComplaintCodeUpdateRequestDTO = {
-            "isNew":           false,
+            "isNew": false,
             "complaintRecord": this.domain.currentSelectedRecord,
-            "businessUnit":    this.userData.businessUnit,
-            "isReactivating":  false
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": false
         };
         params.complaintRecord.RStatus = "I";
 
-        this.complaintCodeService.saveUpdateComplaintCode( params )
-            .subscribe( data => {
+        this.complaintCodeService.saveUpdateComplaintCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -152,19 +149,17 @@ export class ComplaintCode extends ComplaintCodeCommonController implements OnIn
     reactivateSegment() {
         let warningMessage = this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE");
         warningMessage = warningMessage.replace("%1%", this.getVariMessage("COMPLAINT_CODE"));
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params: ComplaintCodeUpdateRequestDTO = {
-                        "isNew":           false,
+                        "isNew": false,
                         "complaintRecord": this.domain.currentSelectedRecord,
-                        "businessUnit":    this.userData.businessUnit,
-                        "isReactivating":  true
+                        "businessUnit": this.userData.businessUnit,
+                        "isReactivating": true
                     };
                     params.complaintRecord.RStatus = "A";
 
-                    this.complaintCodeService.saveUpdateComplaintCode( params )
-                        .subscribe( data => {
+                    this.complaintCodeService.saveUpdateComplaintCode( params ).subscribe( data => {
                             // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                             if ( data.message ) {
                                 params.complaintRecord.RStatus = "I";

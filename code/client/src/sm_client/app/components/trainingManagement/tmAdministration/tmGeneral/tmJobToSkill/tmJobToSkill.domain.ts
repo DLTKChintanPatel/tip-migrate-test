@@ -13,28 +13,28 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type TmJobToSkillDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TmJobCode, TmJobToSkillDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (TmJobCode) [];
-    recordEdited: boolean;
-    currentSelectedRecord: TmJobCode;
-    originalGridData: (TmJobCode) [];
-    newRecord: boolean;
-    queryData: TmJobToSkillQuery; //Add properties, or create a separate type for queryData
-    userData: TmJobToSkillQuery;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    originalRelationData: any[];
-    usingChildren: boolean;
-    currentSelectedRelation: any;
-    screenReadOnly: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (TmJobCode) [],
+    recordEdited: boolean,
+    currentSelectedRecord: TmJobCode,
+    originalGridData: (TmJobCode) [],
+    newRecord: boolean,
+    queryData: TmJobToSkillQuery; //Add properties, or create a separate type for queryData;
+    userData: TmJobToSkillQuery,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    originalRelationData: any[],
+    usingChildren: boolean,
+    currentSelectedRelation: any,
+    screenReadOnly: boolean,
     currentTmJobToSkillRelationGridResults: TmJobCodeToSkillLevelRelationDetailsDTO[];
 
     constructor () {
@@ -65,19 +65,19 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
         formViewUrl = formViewUrl ? formViewUrl : "formview";
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": baseUrl + "query",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": baseUrl + "list",
+                "title": "LIST"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + formViewUrl,
-                "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
+                "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url": baseUrl + formViewUrl,
+                "title": formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]
     }
@@ -190,13 +190,13 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             jobCode: null,
             jobCodeDesc: null
         };
         this.userData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             jobCode: null,
             jobCodeDesc: null
         };

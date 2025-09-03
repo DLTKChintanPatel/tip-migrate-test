@@ -35,32 +35,32 @@ import { DxChartModule } from 'devextreme-angular/ui/chart';
     ]
 })
 export class SourceIdentificationComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
-    fromState: string;
-    internalUser: boolean;
-    siIdentificationData: any;
-    siConfigData: any;
-    siResultsData: any;
-    recordIsViewOnly: boolean;
-    invalidInput: boolean;
-    sourceIdentificationGridContainer: string;
-    siRecord: RiRecordExt;
-    selectedRowData: any;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    criticalView: TipQaUiElement[];
-    sortableOptionsQuantityView: TipUiSortableOptions;
-    quantityView: TipQaUiElement[];
-    dataResponseDue: boolean;
+    fromState: string,
+    internalUser: boolean,
+    siIdentificationData: any,
+    siConfigData: any,
+    siResultsData: any,
+    recordIsViewOnly: boolean,
+    invalidInput: boolean,
+    sourceIdentificationGridContainer: string,
+    siRecord: RiRecordExt,
+    selectedRowData: any,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    criticalView: TipQaUiElement[],
+    sortableOptionsQuantityView: TipUiSortableOptions,
+    quantityView: TipQaUiElement[],
+    dataResponseDue: boolean,
     serialsList: string[] = [];
-    siResultData: SiInitiateResponseDTO;
-    serialPattern: string;
-    startSerialNum: string;
-    endSerialNum: string;
-    invalidSerialRange: boolean;
-    invalidSerialRangeMessage: string;
-    infoMessage: string;
-    canInitiateRecord: boolean;
-    errorMessage: string;
-    stateName: string;
+    siResultData: SiInitiateResponseDTO,
+    serialPattern: string,
+    startSerialNum: string,
+    endSerialNum: string,
+    invalidSerialRange: boolean,
+    invalidSerialRangeMessage: string,
+    infoMessage: string,
+    canInitiateRecord: boolean,
+    errorMessage: string,
+    stateName: string,
     numberOfSn: any;
 
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
@@ -142,245 +142,245 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
     defaultUiFields () {
         this.criticalView = [
             {
-                "id":             "supplier",
-                "elementType":    "input",
+                "id": "supplier",
+                "elementType": "input",
                 "displayLabelID": "SUPPLIER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.siRecord,
-                "bindValue":      "supplier",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.siRecord,
+                "bindValue": "supplier"
             },
             {
-                "id":             "siteCode",
-                "elementType":    "input",
+                "id": "siteCode",
+                "elementType": "input",
                 "displayLabelID": "SITE_CODE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":    this.siRecord,
-                "bindValue":      "siteCode",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.siRecord,
+                "bindValue": "siteCode"
             },
             {
-                "id":             "partNumber",
-                "elementType":    "input",
+                "id": "partNumber",
+                "elementType": "input",
                 "displayLabelID": "PART_NUMBER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.siRecord,
-                "bindValue":      "partNumber",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.siRecord,
+                "bindValue": "partNumber"
             },
             {
-                "id":                      "startedBy",
-                "elementType":             "input",
-                "displayLabelID":          "STARTED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":             this.siRecord,
-                "bindValue":               "startedBy",
-                "isDrilldown":             true,
+                "id": "startedBy",
+                "elementType": "input",
+                "displayLabelID": "STARTED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.siRecord,
+                "bindValue": "startedBy",
+                "isDrilldown": true,
                 "drilldownClickEvent": this.drilldownStartedBy.bind(this),
                 "dataSourceName": "drilldownStartedBy"
             },
             {
-                "id":             "dateInsp",
-                "elementType":    "date",
+                "id": "dateInsp",
+                "elementType": "date",
                 "displayLabelID": "DATE_INSPECTION_STARTED",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.siRecord,
-                "bindValue":      "dateInsp",
+                "bindValue": "dateInsp"
             },
             {
-                "id":             "partDesc",
-                "elementType":    "input",
+                "id": "partDesc",
+                "elementType": "input",
                 "displayLabelID": "DESCRIPTION",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":      this.selectedRowData,
-                "bindValue":      "partDesc",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.selectedRowData,
+                "bindValue": "partDesc"
             },
             {
-                "id":                      "whoResp",
-                "elementType":             "input",
-                "displayLabelID":          "ASSIGNED_TO",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.siRecord,
-                "bindValue":               "whoResp",
-                "isDrilldown":             true,
+                "id": "whoResp",
+                "elementType": "input",
+                "displayLabelID": "ASSIGNED_TO",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.siRecord,
+                "bindValue": "whoResp",
+                "isDrilldown": true,
                 "drilldownClickEvent": this.drilldownAssignedTo.bind(this),
                 "dataSourceName": "drilldownAssignedTo"
             },
             {
-                "id":             "lotQty",
-                "elementType":    "input",
+                "id": "lotQty",
+                "elementType": "input",
                 "displayLabelID": "INSPECTION_QTY",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.siRecord,
-                "bindValue":      "lotQty",
+                "bindValue": "lotQty"
             },
             {
-                "id":             "partRevision",
-                "elementType":    "input",
+                "id": "partRevision",
+                "elementType": "input",
                 "displayLabelID": "PART_REVISION",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.siRecord,
-                "bindValue":      "partRevision",
+                "bindValue": "partRevision"
             },
             {
-                "id":                      "inspBy",
-                "elementType":             "input",
-                "displayLabelID":          "INSPECTED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":          this.siRecord,
-                "bindValue":               "inspBy",
-                "isDrilldown":             true,
+                "id": "inspBy",
+                "elementType": "input",
+                "displayLabelID": "INSPECTED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.siRecord,
+                "bindValue": "inspBy",
+                "isDrilldown": true,
                 "drilldownClickEvent": this.drilldownInspectedBy.bind(this),
                 "dataSourceName": "drilldownInspectedBy"
             },
             {
-                "id":             "dateCompleted",
-                "elementType":    "date",
+                "id": "dateCompleted",
+                "elementType": "date",
                 "displayLabelID": "DATE_COMPLETED",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.siRecord,
-                "bindValue":      "dateCompleted",
+                "bindValue": "dateCompleted"
             },
             {
-                "id":             "manufacturer",
-                "elementType":    "input",
+                "id": "manufacturer",
+                "elementType": "input",
                 "displayLabelID": "MANUFACTURER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.siRecord,
-                "bindValue":      "manufacturer",
+                "bindValue": "manufacturer"
             },
             {
-                "id":             "dateSourceInspDue",
-                "elementType":    "date",
+                "id": "dateSourceInspDue",
+                "elementType": "date",
                 "displayLabelID": "DATE_SOURCE_INSPECTION_DUE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.siRecord,
-                "bindValue":      "dateSourceInspDue",
+                "bindValue": "dateSourceInspDue"
             },
             {
-                "id":             "reinspect",
-                "elementType":    "checkbox",
+                "id": "reinspect",
+                "elementType": "checkbox",
                 "displayLabelID": "REINSPECTION",
-                "isVisible":      true,
-                "isReadOnly":     false,
+                "isVisible": true,
+                "isReadOnly": false,
                 "dataSource": this.siRecord,
-                "bindValue":      "reinspect",
+                "bindValue": "reinspect"
             }
     ];
         this.quantityView = [
             {
-                "id":             "poNumber",
-                "elementType":    "input",
+                "id": "poNumber",
+                "elementType": "input",
                 "displayLabelID": "PO_NUMBER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.siRecord,
-                "bindValue":      "poNumber",
+                "bindValue": "poNumber"
             },
             {
-                "id":             "releaseNum",
-                "elementType":    "input",
+                "id": "releaseNum",
+                "elementType": "input",
                 "displayLabelID": "RELEASE_NUM",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.siRecord,
-                "bindValue":      "releaseNum",
+                "bindValue": "releaseNum"
             },
 
             {
-                "id":             "lineNumber",
-                "elementType":    "input",
+                "id": "lineNumber",
+                "elementType": "input",
                 "displayLabelID": "PO_LINE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.siRecord,
-                "bindValue":      "lineNumber",
+                "bindValue": "lineNumber"
             },
             {
-                "id":             "partCriticalityCode",
-                "elementType":    "input",
+                "id": "partCriticalityCode",
+                "elementType": "input",
                 "displayLabelID": "PART_CRITICALITY_CODE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.siRecord,
-                "bindValue":      "partCriticalityCode",
+                "bindValue": "partCriticalityCode"
             },
             {
-                "id":             "commRefNum",
-                "elementType":    "input",
+                "id": "commRefNum",
+                "elementType": "input",
                 "displayLabelID": "COMMODITY_CODE",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":    this.siRecord,
-                "bindValue":      "commRefNum",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.siRecord,
+                "bindValue": "commRefNum"
             },
             {
-                "id":             "srcDateInserted",
-                "elementType":    "date",
+                "id": "srcDateInserted",
+                "elementType": "date",
                 "displayLabelID": "DATE_SOURCE_INSERTED",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.siRecord,
-                "bindValue":      "srcDateInserted",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.siRecord,
+                "bindValue": "srcDateInserted"
             },
             {
-                "id":             "dueDate",
-                "elementType":    "date",
+                "id": "dueDate",
+                "elementType": "date",
                 "displayLabelID": "DATE_RESPONSE_DUE",
-                "isVisible":      true,
-                "isReadOnly":     this.dataResponseDue,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":    this.siRecord,
-                "bindValue":      "dueDate",
+                "isVisible": true,
+                "isReadOnly": this.dataResponseDue,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.siRecord,
+                "bindValue": "dueDate"
             }
     ];
     }
@@ -391,7 +391,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
         this.setCanInitiateRecord();
     }
 
-    /** bindDataToScreen binds the SI information to the UI: Fields, grids and the SI Objective attachment bar. */
+    /** bindDataToScreen binds the SI information to the UI!: Fields, grids and the SI Objective attachment bar. */;
     bindDataToScreen () {
         this.siRecord = this.siIdentificationData.riRecord ? this.siIdentificationData.riRecord : this.siRecord;
         this.selectedRowData = this.siIdentificationData;
@@ -411,7 +411,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
     initiateCrit () {
         let params = {
             "riRecord": this.siIdentificationData.riRecord,
-            "serials":  this.serialsList
+            "serials": this.serialsList
         };
 
         this.sourceIdentificationService.getInitiatedCritData( params )
@@ -491,8 +491,8 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
     unlockInspection ( isCleanup: boolean ) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "whoModified":  this.userData.loginId,
-            "risn":         this.siIdentificationData.risn
+            "whoModified": this.userData.loginId,
+            "risn": this.siIdentificationData.risn
         };
         // TODO: Fix hlog usage - $log.info( 'params: ' + params );
         this.sourceIdentificationService.unlockSourceInspection( params, isCleanup ).subscribe();
@@ -501,8 +501,8 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
     lockInspection () {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "whoModified":  this.userData.loginId,
-            "risn":         this.siIdentificationData.risn
+            "whoModified": this.userData.loginId,
+            "risn": this.siIdentificationData.risn
         };
 
         if ( this.siIdentificationData.risn > 0 ) {
@@ -523,19 +523,19 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
         getSerialsFromFile().then((serials: string[]) => {
             if (serials.length) {
                 let params = {
-                    "serialNumbers":         serials,
+                    "serialNumbers": serials,
                     "preexistSerialNumbers": this.serialsList,
-                    "quantity":              this.domain.currentSelectedRI.lotQty,
-                    "serialPattern":         this.serialPattern,
-                    "moduleType":            'RI',
-                    "partNumber":            this.domain.currentSelectedRI.partNumber,
-                    "checkDupPnSn":          this.domain.riSetup.checkDupPnSn,
-                    "businessUnit":          this.domain.currentSelectedRI.businessUnit
+                    "quantity": this.domain.currentSelectedRI.lotQty,
+                    "serialPattern": this.serialPattern,
+                    "moduleType": 'RI',
+                    "partNumber": this.domain.currentSelectedRI.partNumber,
+                    "checkDupPnSn": this.domain.riSetup.checkDupPnSn,
+                    "businessUnit": this.domain.currentSelectedRI.businessUnit
                 };
                 this.sourceIdentificationService.validateSerialNumbers(params).subscribe(data => {
                     if (data.message) {
                         switch (data.messageCode) {
-                            case 4:
+                            case 4:;
                                 this.invalidSerialRange = false;
                                 if (this.domain.riSetup.checkDupPnSn == "M") {
                                     this.invalidInput = false;
@@ -548,7 +548,7 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
                                     // angular.element('#warningMessRiSerial').modal('show');
                                 }
                                 break;
-                            default:
+                            default:;
                                 this.invalidSerialRange = true;
                                 this.invalidSerialRangeMessage = this.getVariMessage(data.message);
                                 if (data.message == 'SERIAL_IS_TOO_LONG') {
@@ -574,17 +574,17 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
 
     generateSerialNums () {
         let params = {
-            "serialPattern":  this.serialPattern,
+            "serialPattern": this.serialPattern,
             "startingSerial": this.startSerialNum,
-            "endingSerial":   this.endSerialNum,
-            "quantity":       this.siRecord.lotQty - this.serialsList.length,
-            "moduleType":     "SI",
-            "checkDupPnSn":   this.siConfigData.checkDupPnSn,
-            "businessUnit":   this.siRecord.businessUnit
+            "endingSerial": this.endSerialNum,
+            "quantity": this.siRecord.lotQty - this.serialsList.length,
+            "moduleType": "SI",
+            "checkDupPnSn": this.siConfigData.checkDupPnSn,
+            "businessUnit": this.siRecord.businessUnit
         };
 
         this.sourceIdentificationService.getSerialNumberRange( params ).subscribe( data =>{
-            this.invalidSerialRange = false;
+            this.invalidSerialRange = false,
             this.invalidSerialRangeMessage = '';
 
             if ( data.message ) {
@@ -595,13 +595,13 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
                         this.invalidSerialRangeMessage = msg.replace( "%1%", data.messageText );
                         break;
                     }
-                    case 2:
+                    case 2:;
                         this.invalidSerialRangeMessage = this.vari[0].SN_START_MATCH_PATTERN;
                         break;
-                    case 3:
+                    case 3:;
                         this.invalidSerialRangeMessage = this.vari[0].SN_END_MATCH_PATTERN;
                         break;
-                    case 4:
+                    case 4:;
                         this.invalidSerialRange = false;
                         if ( this.siConfigData.checkDupPnSn == "M" ) {
                             this.invalidInput = false;
@@ -620,13 +620,13 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                         break;
-                    case 5:
+                    case 5:;
                         this.invalidSerialRangeMessage = data.message + " " + data.messageText;
                         break;
-                    case 6:
+                    case 6:;
                         this.invalidSerialRangeMessage = this.vari[0][data.message] + " " + data.messageText;
                         break;
-                    default:
+                    default:;
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);
                 }
             } else {
@@ -690,8 +690,8 @@ export class SourceIdentificationComponent extends SourceInspectionCommonControl
             let userData = this.angularDataService.getUser().getUserData();
             let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": value,
-                "businessUnit":   userData.businessUnit,
-                "drilldownType":  type
+                "businessUnit": userData.businessUnit,
+                "drilldownType": type
             };
 
             this.infoDrillDown.loadComponent().then(element => {

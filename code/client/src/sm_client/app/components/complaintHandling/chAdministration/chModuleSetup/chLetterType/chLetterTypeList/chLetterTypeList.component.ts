@@ -24,24 +24,24 @@ import * as lodash from 'lodash';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 
 export class ChLetterTypeList extends ChLetterTypeCommonController implements OnInit, OnDestroy, AfterViewInit{
-    chLetterTypeListService: ChLetterTypeListService;
-    angularDataService: AngularDataService;
-    domain: ChLetterTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    chLetterTypeListService: ChLetterTypeListService,
+    angularDataService: AngularDataService,
+    domain: ChLetterTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
     chLetterTypeRowData: any;
 
-    gridData: any[];
-    gridContainer: string;
-    gridGenericName: string;
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<any>;
+    gridData: any[],
+    gridContainer: string,
+    gridGenericName: string,
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<any>,
     gridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -103,7 +103,7 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
     loadData() {
         let params : BaseRequestDTO = {
             businessUnit: this.userData.businessUnit,
-            queryLbu:     this.showChildBUCheckBox()
+            queryLbu:     this.showChildBUCheckBox();
         };
         this.chLetterTypeListService.getChLetterTypeList(params).subscribe(data => {
             if (data.message) {
@@ -154,10 +154,10 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
             if (this.domain.originalGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 });
                 if (this.domain.currentSelectedRecord) {
                     this.domain.modifiedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);

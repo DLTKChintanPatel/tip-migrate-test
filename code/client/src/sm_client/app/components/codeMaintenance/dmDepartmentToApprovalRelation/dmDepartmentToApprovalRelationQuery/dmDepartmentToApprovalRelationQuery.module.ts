@@ -31,6 +31,6 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from '../../genericCodeMai
   }
 ]),
         DmDepartmentToApprovalRelationQuery
-    ],
+    ]
 })
 export class DmDepartmentToApprovalRelationQueryModule {}

@@ -5,12 +5,12 @@ import { DomainInterface } from "../../../interfaces/domain.interface";
 export type AuditScheduleReportDomainEventTypes = "";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class AuditScheduleReportDomain extends EventQueueService<AuditScheduleReportDomainEventTypes, any> implements DomainInterface{
-    businessUnit: string;
-    viewOnly: boolean;
+    businessUnit: string,
+    viewOnly: boolean,
     supplierRestrictionObj: SupplierRestrictionType;
     
     constructor() {

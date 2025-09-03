@@ -13,9 +13,9 @@ import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseReq
 import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 
 export class NcReportsCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    ncReportsService: any;
-    domain: NcReportsDomain;
+    messageDialogBoxService: MessageDialogBoxService,
+    ncReportsService: any,
+    domain: NcReportsDomain,
     supplierRestricted: any;
 
     constructor(name: string,ncReportsService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, ncReportsDomain: NcReportsDomain, tipSharedService: TipSharedService) {
@@ -29,7 +29,7 @@ export class NcReportsCommonController extends BaseComponentController {
 
     getDownloadOptions() {
         var options = [
-            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'PDF', 'text'!: this.vari[0].PDF_FILE };
             { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
         ];
         return options;

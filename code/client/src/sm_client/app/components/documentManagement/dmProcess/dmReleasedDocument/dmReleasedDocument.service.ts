@@ -6,126 +6,126 @@ import { DocumentFamilyViewRequestDTO } from 'src/sm_client/app/common/dataservi
 import { TipTreeListColumn } from 'src/sm_client/app/components/tipBasicComponents/tip-tree-list/tip-tree-list.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class DmReleasedDocumentService {
     constructor(private angularDataService: AngularDataService) {
     }
 
     getDmType(params: DmTypeRequestDTO) {
-        return this.angularDataService.getDmType(params)
+        return this.angularDataService.getDmType(params);
             .pipe(map(response => response.body));
     }
     
     getDMFamilyViewerList(params: DocumentFamilyViewRequestDTO) {
-        return this.angularDataService.getDMFamilyViewerList(params)
+        return this.angularDataService.getDMFamilyViewerList(params);
             .pipe(map(response => response.body));
     }
 
     getDMFamilyViewerListAll(params: DocumentFamilyViewRequestDTO) {
-        return this.angularDataService.getDMFamilyViewerListAll(params)
+        return this.angularDataService.getDMFamilyViewerListAll(params);
             .pipe(map(response => response.body));
     }
 
     getIndentureGridColumns(lang: Map<string, string>): TipTreeListColumn[] {
         let columns: TipTreeListColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'parentId',
-                "caption":      lang["DOWNLOAD"],
+                "alignment": 'center',
+                "dataField": 'parentId',
+                "caption": lang["DOWNLOAD"],
                 "cellTemplate": "downloadCellTemplate"
             },
             {
                 "dataField": "dmsn",
-                "dataType":  'number',
-                "caption":   lang["DM_NUMBER"],
-                "alignment": "center",
+                "dataType": 'number',
+                "caption": lang["DM_NUMBER"],
+                "alignment": "center"
             },
             {
                 "dataField": "documentIdentifier",
-                "dataType":  'string',
-                "caption":   lang["IDENTIFIER"],
-                "alignment": "center",
+                "dataType": 'string',
+                "caption": lang["IDENTIFIER"],
+                "alignment": "center"
             },
             {
-                "dataField":    "docRev",
-                "dataType":     'string',
-                "caption":      lang["DM_REVISION"],
-                "alignment":    "center"
+                "dataField": "docRev",
+                "dataType": 'string',
+                "caption": lang["DM_REVISION"],
+                "alignment": "center"
             },
             {
                 "dataField": "filename",
-                "dataType":  'string',
-                "caption":   lang["DOCUMENT"],
-                "alignment": "center",
+                "dataType": 'string',
+                "caption": lang["DOCUMENT"],
+                "alignment": "center"
             },
             {
                 "alignment": "center",
-                "dataType":  'date',
+                "dataType": 'date',
                 "dataField": 'dateReleased',
-                "caption":   lang["DATE_RELEASED"]
+                "caption": lang["DATE_RELEASED"]
             },
             {
-                "dataField":          "docSuperseded",
-                "caption":            lang["DOC_SUPERESED"],
-                "alignment":          "center",
-                "dataType":           'boolean',
+                "dataField": "docSuperseded",
+                "caption": lang["DOC_SUPERESED"],
+                "alignment": "center",
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.docSuperseded == 'T' || data.docSuperseded == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "dataField":          "revSupersedesPreRev",
-                "caption":            lang["SUPERSEDES_PREVIOUS"],
-                "alignment":          "center",
-                "dataType":           'boolean',
+                "dataField": "revSupersedesPreRev",
+                "caption": lang["SUPERSEDES_PREVIOUS"],
+                "alignment": "center",
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.revSupersedesPreRev == 'T' || data.revSupersedesPreRev == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "dataField": "factoryCode",
-                "dataType":  'string',
-                "caption":   lang["FACTORY_CODE"],
-                "alignment": "center",
+                "dataType": 'string',
+                "caption": lang["FACTORY_CODE"],
+                "alignment": "center"
             },
             {
                 "alignment": "center",
                 "dataField": 'location',
-                "dataType":  'string',
-                "caption":   lang["LOCATION_CODE"]
+                "dataType": 'string',
+                "caption": lang["LOCATION_CODE"]
             },
             {
                 "dataField": "dmReferenceDoc",
-                "dataType":  'string',
-                "caption":   lang["REFERENCE_DOCUMENT"],
-                "alignment": "center",
+                "dataType": 'string',
+                "caption": lang["REFERENCE_DOCUMENT"],
+                "alignment": "center"
             },
             {
                 "dataField": "documentRevision",
-                "dataType":  'string',
-                "caption":   lang["DOCUMENT_REVISION"],
-                "alignment": "center",
+                "dataType": 'string',
+                "caption": lang["DOCUMENT_REVISION"],
+                "alignment": "center"
             },
             {
                 "alignment": "center",
-                "dataType":  'number',
+                "dataType": 'number',
                 "dataField": 'dmrsn',
-                "caption":   lang["DMRSN"]
+                "caption": lang["DMRSN"]
             },
             {
                 "alignment": "center",
-                "dataType":  'number',
+                "dataType": 'number',
                 "dataField": 'ncsn',
-                "caption":   lang["NCSN"]
+                "caption": lang["NCSN"]
             },
             {
                 "dataField": "documentStoredAs",
-                "dataType":  'string',
-                "caption":   lang["DOCUMENT_RELEASED"],
-                "alignment": "center",
+                "dataType": 'string',
+                "caption": lang["DOCUMENT_RELEASED"],
+                "alignment": "center"
             }
         ];
         return columns;

@@ -31,11 +31,11 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
   ]
   })
 export class ProcessToCommonRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    processToCommonRelationQueryService: AmProcessToCommonRelationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AmProcessToCommonRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    processToCommonRelationQueryService: AmProcessToCommonRelationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AmProcessToCommonRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -62,16 +62,15 @@ export class ProcessToCommonRelationQuery extends BaseComponentController implem
 
     queryData(){
         let params : GetAmProccessCodeListRequestDTO = {
-            "description":            this.domain.userData.description,
-            "processCode":            this.domain.userData.processCode,
-            "businessUnit":           this.userData.businessUnit,
-            "parentBusinessUnit":     this.userData.masterBusinessUnit,
+            "description": this.domain.userData.description,
+            "processCode": this.domain.userData.processCode,
+            "businessUnit": this.userData.businessUnit,
+            "parentBusinessUnit": this.userData.masterBusinessUnit,
             "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-            "usingChildren":          this.domain.userData.usingChildren
+            "usingChildren": this.domain.userData.usingChildren
         };
 
-        this.processToCommonRelationQueryService.getProcessListForCommToCommonRel(params)
-            .subscribe(data =>{
+        this.processToCommonRelationQueryService.getProcessListForCommToCommonRel(params).subscribe(data =>{
             if ( data.message ) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

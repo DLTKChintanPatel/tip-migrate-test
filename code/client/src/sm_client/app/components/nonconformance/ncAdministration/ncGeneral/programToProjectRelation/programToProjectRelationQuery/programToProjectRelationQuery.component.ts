@@ -28,11 +28,11 @@ import { FormsModule } from '@angular/forms';
     ]
 })
 export class ProgramToProjectRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    programToProjectRelationQueryService: ProgramToProjectRelationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ProgramToProjectRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    programToProjectRelationQueryService: ProgramToProjectRelationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ProgramToProjectRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     
     @ViewChild(ProgramFindFormComponent) programFindFormComponent : ProgramFindFormComponent;
@@ -65,14 +65,13 @@ export class ProgramToProjectRelationQuery extends BaseComponentController imple
 
     queryProgram() {
         let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "programCode":       this.domain.userData.programCode ? this.domain.userData.programCode.toUpperCase() : "",
-            "programDesc":       "",
+            "businessUnit": this.userData.businessUnit,
+            "programCode": this.domain.userData.programCode ? this.domain.userData.programCode.toUpperCase() : "",
+            "programDesc": "",
             "useProgramMrbAppr": null,
-            "queryLbu":          this.domain.userData.usingChildren
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.programToProjectRelationQueryService.getNCProgramList(params)
-            .subscribe(data => {
+        this.programToProjectRelationQueryService.getNCProgramList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('ProgramList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;

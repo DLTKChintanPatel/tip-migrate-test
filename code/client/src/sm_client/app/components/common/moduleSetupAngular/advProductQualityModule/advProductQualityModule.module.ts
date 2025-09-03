@@ -13,7 +13,7 @@ import { AdvProductQualityModuleComponent  } from './advProductQualityModule.com
     ],
     exports: [
         AdvProductQualityModuleComponent
-    ],
+    ]
 })
 class AdvProductQualityModuleModule { }
 export {AdvProductQualityModuleModule }

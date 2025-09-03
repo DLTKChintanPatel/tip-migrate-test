@@ -62,7 +62,7 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
   }
 ]),
         NcReportsAging
-    ],
+    ]
 })
 class NcReportsAgingModule { }
 

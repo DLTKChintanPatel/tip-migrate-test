@@ -21,14 +21,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class SampleMethodFormView extends BaseComponentController implements OnInit, OnDestroy {
-    sampleMethodFormViewService: SampleMethodFormViewService;
-    angularDataService: AngularDataService;
-    domain: SampleMethodDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newSampleMethodRecord: GSamplePlansDTO;
-    record: GSamplePlansDTO;
-    vari: any[];
+    sampleMethodFormViewService: SampleMethodFormViewService,
+    angularDataService: AngularDataService,
+    domain: SampleMethodDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newSampleMethodRecord: GSamplePlansDTO,
+    record: GSamplePlansDTO,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -72,9 +72,9 @@ export class SampleMethodFormView extends BaseComponentController implements OnI
         let params : SampleMethodUpdateRequestDTO = {
             sampleMethod: {
                 ...this.record,
-                samplForRiTrace: this.record.samplForRiTrace == null ? 'F' : this.record.samplForRiTrace,
-                samplForIpTrace: this.record.samplForIpTrace == null ? 'F' : this.record.samplForIpTrace,
-                businessUnit: this.userData.businessUnit,
+                samplForRiTrace: this.record.samplForRiTrace == null ? 'F' !: this.record.samplForRiTrace;
+                samplForIpTrace: this.record.samplForIpTrace == null ? 'F' !: this.record.samplForIpTrace;
+                businessUnit: this.userData.businessUnit
             },
             isNew: this.domain.newRecord,
             businessUnit: this.userData.businessUnit
@@ -102,8 +102,8 @@ export class SampleMethodFormView extends BaseComponentController implements OnI
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -111,8 +111,8 @@ export class SampleMethodFormView extends BaseComponentController implements OnI
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -121,8 +121,8 @@ export class SampleMethodFormView extends BaseComponentController implements OnI
 
     recordChanged(record: any) {
         this.record = record;
-        this.readOnly = this.domain.isViewOnly()
-                        || (objectIsEmpty(record) && !this.domain.isNewRecord())
+        this.readOnly = this.domain.isViewOnly();
+                        || (objectIsEmpty(record) && !this.domain.isNewRecord());
                         || (this.userData.businessUnit != this.domain.currentSelectedRecord.businessUnit);
     }
 }

@@ -8,11 +8,11 @@ import { RskNotificationTemplateComponent } from "./rskNotificationTemplate.comp
 
     name: "app.rskNotificationTemplate",
     url: "/rskNotificationTemplate",
-    component: RskNotificationTemplateComponent,
+    component: RskNotificationTemplateComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { RskNotificationTemplateComponent } from "./rskNotificationTemplate.comp
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rskNotificationTemplate'])
+// this.router.navigate(['/rskNotificationTemplate']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskNotificationTemplate')])
+// this.router.navigate([this.navigationService.getRouteForState('rskNotificationTemplate')]);

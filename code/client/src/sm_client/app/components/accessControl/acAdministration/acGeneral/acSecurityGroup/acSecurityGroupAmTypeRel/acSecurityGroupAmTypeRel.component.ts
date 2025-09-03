@@ -25,30 +25,30 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         CommonModule,
         FormsModule,
         GridComponent
-    ],    
+    ]    
 })
 export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy{
-    domain: AcSecurityGroupDomain;
-    acSecurityGroupAmTypeRelService: AcSecurityGroupAmTypeRelService;
-    angularDataService: AngularDataService;
-    secGrpToAmTypeRelationGridData: any[];
-    gridDataCopyBeforeInserting: any[];
-    oldRecord: any;
-    gridListContainer: string;
-    activeAuditTypeList: any[];
-    activeInactiveAuditTypeList: any[];
-    gridListConfig: TipGridConfig<any>;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectFindForm: boolean;
-    newRec: number;
-    continueModel: any[];
-    acSecurityGroupComponent: AcSecurityGroupComponent;
+    domain: AcSecurityGroupDomain,
+    acSecurityGroupAmTypeRelService: AcSecurityGroupAmTypeRelService,
+    angularDataService: AngularDataService,
+    secGrpToAmTypeRelationGridData: any[],
+    gridDataCopyBeforeInserting: any[],
+    oldRecord: any,
+    gridListContainer: string,
+    activeAuditTypeList: any[],
+    activeInactiveAuditTypeList: any[],
+    gridListConfig: TipGridConfig<any>,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectFindForm: boolean,
+    newRec: number,
+    continueModel: any[],
+    acSecurityGroupComponent: AcSecurityGroupComponent,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToAmTypeGridComponent') secGrpToAmTypeGridComponent:GridComponent;
-    selectedRelationIndex: number;
-    selectedRelation: any;
+    selectedRelationIndex: number,
+    selectedRelation: any,
     selectedRelationCopy: any;
 
     constructor(acSecurityGroupAmTypeRelService : AcSecurityGroupAmTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
@@ -116,11 +116,10 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
 
     loadSecGrpToAmTypeRelationGridData() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup
         };
-        this.angularDataService.getSecGrpToAmTypeRelList(params).pipe(map(response => response.body ))
-            .subscribe(data => {
+        this.angularDataService.getSecGrpToAmTypeRelList(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToAmTypeRelationGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
@@ -143,15 +142,15 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            "securityGroup":  this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":   this.userData.businessUnit,
-            "denyCreate":     "T",
-            "denyViewEdit":   "F",
-            "allowCreate":    "F",
-            "allowEdit":      "F",
-            "allowView":      "F",
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "denyCreate": "T",
+            "denyViewEdit": "F",
+            "allowCreate": "F",
+            "allowEdit": "F",
+            "allowView": "F",
             "gsecToAmTypePk": 0,
-            "auditTypeCode":  ""
+            "auditTypeCode": ""
         };
         this.secGrpToAmTypeRelationGridData.push(params);
         this.selectedRelationIndex = this.secGrpToAmTypeRelationGridData.length - 1;
@@ -163,8 +162,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
 
     deleteSecurityGroupRelation() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
                 }
@@ -178,9 +176,9 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
     deleteRelation() {
         let params: SecGrpToAmTypeRelSaveRequestDTO = {
             "secGrpToAmTypeRelList": [],
-            "securityGroup":         this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":          this.userData.businessUnit,
-            "isDeleting":            true
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting": true
         };
         params.secGrpToAmTypeRelList.push(this.selectedRelation);
         this.angularDataService.updateSecGrpToAmTypeRel(params).pipe(map(response => response.body )).subscribe(data => {
@@ -248,8 +246,8 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !self.domain.viewOnly,
+            "mode": 'cell',
+            "allowUpdating": !self.domain.viewOnly
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -393,7 +391,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'auditTypeCode',
+                        "valueExpr": 'auditTypeCode',
                         "displayExpr": 'auditTypeCode'
                     };
                 }
@@ -424,8 +422,8 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
 
         let params: SecGrpToAmTypeRelSaveRequestDTO = {
             "secGrpToAmTypeRelList": [],
-            "securityGroup":         "",
-            "businessUnit":          this.userData.businessUnit
+            "securityGroup": "",
+            "businessUnit": this.userData.businessUnit
         };
         var exists;
         for (var i = 0; i < data.length; i++) {
@@ -493,18 +491,17 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
 
     getAmTypeList() {
         let params = {
-            "typeIdentifier": "AmType",   //Must be same as class name in java domain
-            "businessUnit":   this.userData.businessUnit
+            "typeIdentifier": "AmType",   //Must be same as class name in java domain,
+            "businessUnit": this.userData.businessUnit
         };
-        return firstValueFrom(this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body )))
-            .then( result => {
+        return firstValueFrom(this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body ))).then( result => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', result );
                 if ( result.message ) {
                     let warningMessage = result.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.activeAuditTypeList = result.objectList.map(item => {
-                        return { "auditTypeCode": item.auditTypeCode, "typeDesc": item.typeDesc };
+                        return { "auditTypeCode": item.auditTypeCode, "typeDesc": item.typeDesc }
                     });
                     this.activeAuditTypeList.sort((a, b) => (a.auditTypeCode > b.auditTypeCode) ? 1 : -1);
                     this.updateActiveInactiveAuditTypeList();
@@ -525,11 +522,11 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
 
     updateActiveInactiveAuditTypeList() {
         let list = this.activeAuditTypeList.map(item => {
-            return { "auditTypeCode": item.auditTypeCode, "typeDesc": item.typeDesc };
+            return { "auditTypeCode": item.auditTypeCode, "typeDesc": item.typeDesc }
         });
         list = list.concat(this.secGrpToAmTypeRelationGridData.map(item => {
-            return { "auditTypeCode": item.auditTypeCode, "typeDesc": item.amTypeDesc };
-        }));
+            return { "auditTypeCode": item.auditTypeCode, "typeDesc": item.amTypeDesc }
+        });
         this.activeInactiveAuditTypeList = list.filter((item, index) => {
             return list.map(item => item.auditTypeCode).indexOf(item.auditTypeCode) == index;
         });
@@ -539,7 +536,7 @@ export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController i
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;

@@ -12,20 +12,20 @@ const NUMBER_OF_LINES = 3;
     providedIn: 'root'
   })
 export class TipHelpModalService {
-    angularDataService: AngularDataService;
-    name: string;
-    map: any;
-    id: any;
-    userData: any;
-    vari: any;
-    fileData: any;
-    fileHelpPage: any;
-    currentElement: any;
-    modalRef: BsModalRef;
-    hasVideo: boolean;
-    restoreTabIndex: Function;
-    modalVisible: boolean;
-    helpEventListener: any;
+    angularDataService: AngularDataService,
+    name: string,
+    map: any,
+    id: any,
+    userData: any,
+    vari: any,
+    fileData: any,
+    fileHelpPage: any,
+    currentElement: any,
+    modalRef: BsModalRef,
+    hasVideo: boolean,
+    restoreTabIndex: Function,
+    modalVisible: boolean,
+    helpEventListener: any,
     helpEventListenerKeyup: any;
 
     constructor(angularDataService: AngularDataService, 
@@ -118,9 +118,9 @@ export class TipHelpModalService {
         this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
 
         const currentInitialState = {
-            modalName : this.name,
+            modalName !: this.name;
             fileHelpPage: this.fileHelpPage,
-            nameForFocus : this.id,
+            nameForFocus !: this.id;
             userData: this.userData,
             vari: this.vari,
             fileData: this.fileData
@@ -134,8 +134,7 @@ export class TipHelpModalService {
         });
 
         this.modalRef.onHidden
-          .pipe(first())
-          .subscribe(() => {
+          .pipe(first()).subscribe(() => {
             this.modalVisible = false;
             this.resetFocus();
             if (this.restoreTabIndex) {
@@ -226,7 +225,7 @@ export class TipHelpModalService {
                 counter += (dataOfFile.match(/<ol/g) || []).length;
                 counter += (dataOfFile.match(/<blockquote/g) || []).length;
 
-                for (let i = dataOfFile.length - 1; i > 0; --i) {   //This algorithm will take out all the extra "lines" from dataOfFile.
+                for (let i = dataOfFile.length - 1, i > 0; --i) {   //This algorithm will take out all the extra "lines" from dataOfFile.
                     if (counter > NUMBER_OF_LINES) {                    //This, intern will make the modal content only print out the number of lines that is specified.
                         if (dataOfFile.length > 2) {    //The html tags that have one char (and '<').
                             if (dataOfFile.substring(i - 1, i + 1) == "<p") {

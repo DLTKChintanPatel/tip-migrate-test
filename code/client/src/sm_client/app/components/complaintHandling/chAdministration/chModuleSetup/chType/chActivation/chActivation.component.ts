@@ -40,16 +40,16 @@ interface ReassigneeFindFormSettings  {
         FormsModule,
         GridComponent,
         NotificationTemplateFindFormComponent
-    ],    
+    ]    
 })
 
 export class ChActivationComponent extends ChTypeCommonController implements OnInit, OnDestroy{
 
-    messageDialogBoxService: MessageDialogBoxService;
-    loginIdFindFormFor: string;
-    loginIdForCC: string;
-    isTypeStyleStandard: boolean;
-    moduleType: string;
+    messageDialogBoxService: MessageDialogBoxService,
+    loginIdFindFormFor: string,
+    loginIdForCC: string,
+    isTypeStyleStandard: boolean,
+    moduleType: string,
     reassigneeFindFormSettings: ReassigneeFindFormSettings;
 
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
@@ -95,7 +95,7 @@ export class ChActivationComponent extends ChTypeCommonController implements OnI
     validateLoginId(field: string): void {
         if (this.domain.currentSelectedRecord[field]) {
             let params: ChBaseDTO = {
-                "loginId": this.domain.currentSelectedRecord[field],
+                "loginId": this.domain.currentSelectedRecord[field]
             };
             this.chActivationService.validateAssignToData(params, true).subscribe(result => {
                 if (result.message) {
@@ -113,7 +113,7 @@ export class ChActivationComponent extends ChTypeCommonController implements OnI
             forceCloseOperationWhenNoData: false,
             parentScope: this,
             approvalOnly: false,
-            showCCLoginFld: true,
+            showCCLoginFld: true
         }
         this.reassigneeFindFormComponent.loadComponent().then(component => {
             component.showPersonApprovalFindForm(false);

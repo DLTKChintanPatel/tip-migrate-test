@@ -40,7 +40,7 @@ import { CourseTemplateFindFormModule } from 'src/sm_client/app/components/commo
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TmSkillLevelTraining
-    ],
+    ]
 })
 class TmSkillLevelTrainingModule { }
 

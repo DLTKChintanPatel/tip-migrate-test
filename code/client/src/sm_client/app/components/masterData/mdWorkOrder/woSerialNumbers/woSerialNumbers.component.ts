@@ -23,12 +23,12 @@ import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
     ],})
 export class WOSerialNumbersComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    woSerialNumbersGridContainer: string;
-    woSerialNumbersGridCanEdit: boolean;
-    woSerialNumbersGridConfig: TipGridConfig<SnTransCurr>;
-    woSerialNumbersGridData: SnTransCurr[];
-    gridCanEdit: boolean;
-    woSerialNumbersGridHelper: GridHelper;
+    woSerialNumbersGridContainer: string,
+    woSerialNumbersGridCanEdit: boolean,
+    woSerialNumbersGridConfig: TipGridConfig<SnTransCurr>,
+    woSerialNumbersGridData: SnTransCurr[],
+    gridCanEdit: boolean,
+    woSerialNumbersGridHelper: GridHelper,
     woSerialNumbersGridGenericName: string;
 
     @ViewChild(GridComponent) woSerialNumbersGridComponent: GridComponent;
@@ -123,12 +123,11 @@ export class WOSerialNumbersComponent extends MdWorkOrderCommonController implem
     getWoSerialNumbers(): void {
         if (this.domain.selectedListRow) {
             let request: WoSerialNumbersRequestDTO = {
-                "workOrder":    this.domain.selectedListRow.workOrder,
+                "workOrder": this.domain.selectedListRow.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.woSerialNumbersService.getWoSerialNumbers(request)
-                .subscribe(data => {
+            this.woSerialNumbersService.getWoSerialNumbers(request).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
                         this.router.navigate(['error'], { queryParams: { "data": data.message } });

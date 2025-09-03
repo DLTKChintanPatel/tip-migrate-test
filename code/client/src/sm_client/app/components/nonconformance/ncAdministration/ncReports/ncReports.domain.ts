@@ -6,15 +6,15 @@ import { DownloadAttachmentHttpParams, TipDownloadFileComponent } from 'src/sm_c
 
 export type NcReportsDomainEventTypes = DomainEventTypes;
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class NcReportsDomain  {
-    activeNcTypes: string[];
-    allNcTypes: string[];
-    tmPwadmin: any;
+    activeNcTypes: string[],
+    allNcTypes: string[],
+    tmPwadmin: any,
     reportType: ReportType = {};
-    downloadParams: DownloadAttachmentHttpParams;
-    tipDownloadFileComponent: TipDownloadFileComponent; 
+    downloadParams: DownloadAttachmentHttpParams,
+    tipDownloadFileComponent: TipDownloadFileComponent,
     supplierRestricted: any;
     constructor () {
       // Country code is bu Independent, if your module is not bu independent set false here;

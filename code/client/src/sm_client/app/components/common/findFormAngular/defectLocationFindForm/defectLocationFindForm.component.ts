@@ -32,11 +32,11 @@ export class DefectLocationFindFormComponent implements OnInit {
     @Input() moduleType: string;
     @Output() onOkClicked= new EventEmitter<DefectLocationFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: DefectLocationFindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    defectLocationMRUValues: string[];
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: DefectLocationFindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    defectLocationMRUValues: string[],
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<GDefectLocation> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -51,16 +51,16 @@ export class DefectLocationFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'defectLocationFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.defectLocationGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -70,17 +70,17 @@ export class DefectLocationFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'defectLocation',
-                "caption":   this.lang.DEFECT_LOCATION,
+                "caption": this.lang.DEFECT_LOCATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'defectLocDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -91,10 +91,10 @@ export class DefectLocationFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
 
         let params = {
-            "moduleType":     this.moduleType,
+            "moduleType": this.moduleType,
             "defectLocation": this.findFormData.defectLocation,
-            "defectLocDesc":  this.findFormData.description,
-            "businessUnit":   this.userData.businessUnit
+            "defectLocDesc": this.findFormData.description,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.angularDataService.findDefectLocationList(params).subscribe(data => {
@@ -109,7 +109,7 @@ export class DefectLocationFindFormComponent implements OnInit {
     }
 
     defectLocationGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

@@ -31,7 +31,7 @@ import { CommodityToCommonCriteriaModule } from './commodityToCommonRelationForm
         GenericCodeMaintenanceTabsModule,
         FormsModule,
         CommodityToCommonRelation
-    ],
+    ]
 })
 class CommodityToCommonRelationModule { }
 

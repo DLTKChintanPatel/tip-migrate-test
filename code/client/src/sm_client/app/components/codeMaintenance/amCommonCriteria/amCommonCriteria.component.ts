@@ -26,11 +26,11 @@ import { FormsModule } from '@angular/forms';
   ]
   })
 export class AmCommonCriteria extends AmCommonCriteriaCommonController implements OnInit, OnDestroy{
-    amCommonCriteriaService: AmCommonCriteriaService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AmCommonCriteriaDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    amCommonCriteriaService: AmCommonCriteriaService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AmCommonCriteriaDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     constructor(amCommonCriteriaService: AmCommonCriteriaService, angularDataService: AngularDataService,
@@ -58,8 +58,7 @@ export class AmCommonCriteria extends AmCommonCriteriaCommonController implement
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].COMMON_CRITERIA_CODE);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -71,10 +70,10 @@ export class AmCommonCriteria extends AmCommonCriteriaCommonController implement
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
             let params: AuditCommonCriteriaUpdateRequestDTO = {
                 "auditCommonCriteria": this.domain.currentSelectedRecord,
-                "businessUnit":        this.userData.businessUnit,
-                "memoText":            this.domain.memoText,
-                "memoTextEdited":      this.domain.memoTextEdited,
-                "isDeleting":          isReactivating == true ? false : true,
+                "businessUnit": this.userData.businessUnit,
+                "memoText": this.domain.memoText,
+                "memoTextEdited": this.domain.memoTextEdited,
+                "isDeleting":          isReactivating == true ? false !: true;
                 "histReactivate":      isReactivating == true ? 'T' : this.domain.histReactivate
             };
             this.amCommonCriteriaService.deleteAmCommonCriteria( params ).subscribe( data => {

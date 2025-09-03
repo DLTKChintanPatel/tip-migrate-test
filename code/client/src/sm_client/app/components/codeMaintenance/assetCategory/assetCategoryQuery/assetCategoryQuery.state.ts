@@ -12,7 +12,7 @@ import {AssetCategoryQuery} from './assetCategoryQuery.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {AssetCategoryQuery} from './assetCategoryQuery.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/assetcategoryquery'])
+// this.router.navigate(['/assetcategoryquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('assetCategoryQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('assetCategoryQuery')]);

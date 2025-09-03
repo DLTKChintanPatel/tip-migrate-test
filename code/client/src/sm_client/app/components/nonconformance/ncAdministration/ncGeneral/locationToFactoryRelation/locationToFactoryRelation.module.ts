@@ -28,6 +28,6 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         LocationToFactoryRelationComponent
-    ],
+    ]
 })
 export class LocationToFactoryRelationModule {}

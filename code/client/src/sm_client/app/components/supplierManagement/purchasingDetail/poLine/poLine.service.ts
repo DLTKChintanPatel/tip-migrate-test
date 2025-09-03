@@ -4,7 +4,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { PurchasingDetailService } from '../purchasingDetail.service';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class PoLineService {
@@ -17,50 +17,50 @@ export class PoLineService {
     getClausesGridColumns(lang, isShipmentReadOnly, purchasingDetailService: PurchasingDetailService) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'poLineGrid1',
-                "alignment":    'center',
-                "dataField":    'releaseNumber',
+				"id": 'poLineGrid1',
+                "alignment": 'center',
+                "dataField": 'releaseNumber',
                 "allowEditing": false,
-                "caption":      lang.RELEASE_NUM,
+                "caption": lang.RELEASE_NUM
             },
             {
-				"id":	'poLineGrid2',
-                "alignment":    'center',
-                "dataField":    'poLine',
+				"id": 'poLineGrid2',
+                "alignment": 'center',
+                "dataField": 'poLine',
                 "allowEditing": false,
-                "caption":      lang.PO_LINE_NUMBER,
+                "caption": lang.PO_LINE_NUMBER
             },
             {
-				"id":	'poLineGrid3',
-                "alignment":    'center',
-                "dataField":    'shipmentNumber',
+				"id": 'poLineGrid3',
+                "alignment": 'center',
+                "dataField": 'shipmentNumber',
                 "allowEditing": !isShipmentReadOnly,
-                "caption":      lang.SHIPMENT_NUMBER,
+                "caption": lang.SHIPMENT_NUMBER
             },
             {
-				"id":	'poLineGrid4',
+				"id": 'poLineGrid4',
                 "alignment": 'center',
                 "dataField": 'clauseCode',
-                "caption":   lang.CLAUSE_ID,
+                "caption": lang.CLAUSE_ID,
                 "cellTemplate": "clauseIdViewTemplate",
-                "editCellTemplate": "clauseIdEditTemplate",
+                "editCellTemplate": "clauseIdEditTemplate"
             },
             {
                 "alignment": 'center',
                 "dataField": 'clauseDesc',
-                "caption":   lang.DESCRIPTION,
+                "caption": lang.DESCRIPTION
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
                 "allowEditing": false,
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "caption": lang.ORIGINATING_BUSINESS_UNIT
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
                 "allowEditing": false,
-                "caption":      lang.BUSINESS_UNIT,
+                "caption": lang.BUSINESS_UNIT
             }
         ];
 

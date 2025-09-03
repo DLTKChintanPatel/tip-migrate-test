@@ -10,7 +10,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CaLoginIdRelationService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
@@ -41,34 +41,34 @@ export class CaLoginIdRelationService implements RelationTabServiceInterface {
     getListGridColumns (lang) {
         let columns: TipGridColumn[] = [
             {
-                "id":        'caloginid',
+                "id": 'caloginid',
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   lang.LOGIN_ID,
+                "caption": lang.LOGIN_ID,
                 "editCellTemplate": 'loginIdEditTemplate',
-                "cellTemplate": "loginIdViewTemplate",
+                "cellTemplate": "loginIdViewTemplate"
             },
             {
-                "id":           'cafirstName',
-                "alignment":    'center',
-                "dataField":    'firstName',
-                "caption":      lang.FIRST_NAME,
+                "id": 'cafirstName',
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption": lang.FIRST_NAME,
                 "allowEditing": false
             },
             {
-                "id":           'calastName',
-                "alignment":    'center',
-                "dataField":    'lastName',
-                "caption":      lang.LAST_NAME,
+                "id": 'calastName',
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption": lang.LAST_NAME,
                 "allowEditing": false
             },
             {
-                "id":                 'causeAsPrimary',
-                "alignment":          'center',
-                "dataField":          'useAsPrimary',
-                "caption":            lang.PRIMARY_CA_EMAIL_RECIPIENT,
-                "allowEditing":       true,
-                "dataType":           'boolean',
+                "id": 'causeAsPrimary',
+                "alignment": 'center',
+                "dataField": 'useAsPrimary',
+                "caption": lang.PRIMARY_CA_EMAIL_RECIPIENT,
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.useAsPrimary == 'T' || data.useAsPrimary == true) ? true : false;
                     return cellvalue;
@@ -79,12 +79,12 @@ export class CaLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
-                "id":                 'causeAsEscalation',
-                "alignment":          'center',
-                "dataField":          'useAsEscalation',
-                "caption":            lang.USE_FOR_CA_ESCALATION,
-                "allowEditing":       true,
-                "dataType":           'boolean',
+                "id": 'causeAsEscalation',
+                "alignment": 'center',
+                "dataField": 'useAsEscalation',
+                "caption": lang.USE_FOR_CA_ESCALATION,
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.useAsEscalation == 'T' || data.useAsEscalation == true) ? true : false;
                     return cellvalue;
@@ -95,12 +95,12 @@ export class CaLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
-                "id":                 'caappliesToApprovals',
-                "alignment":          'center',
-                "dataField":          'appliesToApprovals',
-                "caption":            lang.APPLIES_TO_APPROVALS,
-                "allowEditing":       true,
-                "dataType":           'boolean',
+                "id": 'caappliesToApprovals',
+                "alignment": 'center',
+                "dataField": 'appliesToApprovals',
+                "caption": lang.APPLIES_TO_APPROVALS,
+                "allowEditing": true,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToApprovals == 'T' || data.appliesToApprovals == true) ? true : false;
                     return cellvalue;
@@ -111,24 +111,24 @@ export class CaLoginIdRelationService implements RelationTabServiceInterface {
                 }
             },
             {
-                "id":                 'cawhoModified',
-                "alignment":          'center',
-                "dataField":          'whoModified',
-                "caption":            lang.REVISED_BY,
-                "allowEditing":       false,
-                "cssClass":           'readonly',
+                "id": 'cawhoModified',
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass": 'readonly',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.whoModified) ? data.whoModified : null;
                     return cellvalue;
                 }
             },
             {
-                "id":                 'cadateModified',
-                "alignment":          'center',
-                "dataField":          'dateModified',
-                "caption":            lang.DATE_REVISED,
-                "allowEditing":       false,
-                "cssClass":           'readonly',
+                "id": 'cadateModified',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang.DATE_REVISED,
+                "allowEditing": false,
+                "cssClass": 'readonly',
                 "calculateCellValue":  (data) => {
                     let cellvalue = (data.dateModified) ? this.angularDataService.dateToFrmtDateDetailed(data.dateModified) : null;
                     return cellvalue;
@@ -136,12 +136,12 @@ export class CaLoginIdRelationService implements RelationTabServiceInterface {
                 "dataType": 'date'
             },
             {
-                "id":           'cabusinessUnit',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang.BUSINESS_UNIT,
+                "id": 'cabusinessUnit',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang.BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }];
         return columns;
     }

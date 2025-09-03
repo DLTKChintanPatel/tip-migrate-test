@@ -23,14 +23,14 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
 export class ApqProcessReportType extends ApqProcessReportTypeCommonController implements OnInit, OnDestroy{
-    apqProcessReportTypeService: ApqProcessReportTypeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ApqProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    apqProcessReportTypeService: ApqProcessReportTypeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ApqProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     constructor(apqProcessReportTypeService: ApqProcessReportTypeService, angularDataService: AngularDataService,
@@ -107,21 +107,20 @@ export class ApqProcessReportType extends ApqProcessReportTypeCommonController i
         let params: ApqProcessReportUpdateSaveRequestDTO = {
             "apqProcessReportRecord": {
                 ...this.domain.record,
-                ...this.prepareAllCheckboxParams(this.getCheckboxNameList())
+                ...this.prepareAllCheckboxParams(this.getCheckboxNameList());
             },
-            "businessUnit":           this.domain.record.businessUnit,
-            "isNew":                  this.domain.newRecord
+            "businessUnit": this.domain.record.businessUnit,
+            "isNew": this.domain.newRecord
         };
 
-        this.apqProcessReportTypeService.updateSaveApqProcessReportRecord( params )
-            .subscribe( data => {
+        this.apqProcessReportTypeService.updateSaveApqProcessReportRecord( params ).subscribe( data => {
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let apqProcessReportRecord = data.apqProcessReportRecord;
                     this.updateApqProcessReportTypeGridData(apqProcessReportRecord);
                     this.domain.saveCancel();
-                    this.setRecord(apqProcessReportRecord)
+                    this.setRecord(apqProcessReportRecord);
                 }
             } );
     }
@@ -150,8 +149,7 @@ export class ApqProcessReportType extends ApqProcessReportTypeCommonController i
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_TYPE_WITH_RELATIONS_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
                 }
@@ -160,12 +158,11 @@ export class ApqProcessReportType extends ApqProcessReportTypeCommonController i
 
     deleteSegment() {
         let params: ApqProcessReportDeleteRequestDTO = {
-            "apqRptType":   this.domain.currentSelectedRecord.apqRptType,
+            "apqRptType": this.domain.currentSelectedRecord.apqRptType,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.apqProcessReportTypeService.deleteApqProcessReportRecord( params )
-            .subscribe( data => {
+        this.apqProcessReportTypeService.deleteApqProcessReportRecord( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.getVariMessage(data.message);

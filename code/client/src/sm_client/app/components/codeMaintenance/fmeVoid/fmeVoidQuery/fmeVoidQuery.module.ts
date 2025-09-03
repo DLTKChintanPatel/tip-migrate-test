@@ -24,7 +24,7 @@ import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/t
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         FmeVoidQuery
-    ],
+    ]
 })
 class FmeVoidQueryModule { }
 

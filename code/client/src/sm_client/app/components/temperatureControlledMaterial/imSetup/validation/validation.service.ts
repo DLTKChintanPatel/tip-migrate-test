@@ -3,7 +3,7 @@ import {Injectable} from '@angular/core';
 import {TipGridColumn} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ValidationService {
@@ -13,7 +13,7 @@ export class ValidationService {
     getExcludedLocationGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'validationGrid1',
+				"id": 'validationGrid1',
                 "alignment": 'center',
                 "dataField": 'locateCode',
                 "caption": lang['LOCATIONS'],

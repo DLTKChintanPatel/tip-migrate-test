@@ -5,7 +5,7 @@ import {AssetStatusRequestDTO} from "src/sm_client/app/common/dataservice/dto/as
 import {map} from "rxjs/operators";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class AssetStatusFormViewService {
@@ -16,7 +16,7 @@ export class AssetStatusFormViewService {
     }
 
     saveUpdateAssetStatus(params: AssetStatusRequestDTO) {
-        return this.angularDataService.saveUpdateAssetStatus(params)
+        return this.angularDataService.saveUpdateAssetStatus(params);
             .pipe(map(response => response.body));
     }
 }

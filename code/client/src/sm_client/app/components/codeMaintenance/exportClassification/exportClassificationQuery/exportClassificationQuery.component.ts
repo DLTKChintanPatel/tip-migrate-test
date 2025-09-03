@@ -23,11 +23,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class ExportClassificationQuery extends ExportClassificationCommonController implements OnInit, OnDestroy{
-    exportClassificationQueryService: ExportClassificationQueryService;
-    angularDataService: AngularDataService;
-    domain: ExportClassificationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    exportClassificationQueryService: ExportClassificationQueryService,
+    angularDataService: AngularDataService,
+    domain: ExportClassificationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     constructor(exportClassificationQueryService: ExportClassificationQueryService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -64,11 +64,11 @@ export class ExportClassificationQuery extends ExportClassificationCommonControl
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params : AcExportClassificationRequestDTO = {
-            "exportClassification":     this.domain.userData.exportClassification,
+            "exportClassification": this.domain.userData.exportClassification,
             "exportClassificationDesc": this.domain.userData.exportClassificationDesc,
-            "rStatus":                  this.domain.active == true ? "A" : "I",
-            "businessUnit":             this.userData.businessUnit,
-            "includeChild":             this.domain.includeChild
+            "rStatus":                  this.domain.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "includeChild": this.domain.includeChild
         };
         this.exportClassificationQueryService.getExportClassificationList(params)
             .subscribe(data => {

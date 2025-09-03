@@ -54,10 +54,10 @@ export class AuditFindFormComponent implements OnInit {
     @Input() moduleType: string;
     @Output() onOkClicked= new EventEmitter<AuditFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<AuditFindFormDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -85,16 +85,16 @@ export class AuditFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'auditFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickAuditOkFunction.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -104,55 +104,55 @@ export class AuditFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'amsn',
-                caption:   this.lang.SEQUENCE_NUMBER
+                caption: this.lang.SEQUENCE_NUMBER
             },
             {
                 alignment: 'center',
                 dataField: 'supplier',
-                caption:   this.lang.SUPPLIER
+                caption: this.lang.SUPPLIER
             },
             {
                 alignment: 'center',
                 dataField: 'factoryCode',
-                caption:   this.lang.FACTORY_CODE
+                caption: this.lang.FACTORY_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'location',
-                caption:   this.lang.LOCATION_CODE
+                caption: this.lang.LOCATION_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'dateStarted',
-                dataType:  'date',
-                caption:   this.lang.DATE_STARTED
+                dataType: 'date',
+                caption: this.lang.DATE_STARTED
             },
             {
                 alignment: 'center',
                 dataField: 'dateCompleted',
-                dataType:  'date',
-                caption:   this.lang.DATE_COMPLETED
+                dataType: 'date',
+                caption: this.lang.DATE_COMPLETED
             },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                dataType:  'date',
-                caption:   this.lang.DATE_MODIFIED
+                dataType: 'date',
+                caption: this.lang.DATE_MODIFIED
             },
             {
                 alignment: 'center',
                 dataField: 'customerNumber',
-                caption:   this.lang.CUSTOMER
+                caption: this.lang.CUSTOMER
             },
             {
                 alignment: 'center',
                 dataField: 'programCode',
-                caption:   this.lang.PROGRAM_CODE
+                caption: this.lang.PROGRAM_CODE
             },
             {
                 alignment: 'center',
                 dataField: 'project',
-                caption:   this.lang.PROJECT
+                caption: this.lang.PROJECT
             }
         ];
 
@@ -198,23 +198,23 @@ export class AuditFindFormComponent implements OnInit {
         }
 
         let params : AuditFindFormRequestDTO = {
-            amsn:              this.findFormData.sequenceNumber,
-            supplier:          this.findFormData.supplier,
-            factoryCode:       this.findFormData.factoryCode,
-            location:          this.findFormData.locationCode,
-            dateStartedFrom:   dateStartedFrom ? dateStartedFrom.toLocaleDateString() : undefined,
-            dateStartedTo:     dateStartedTo ? dateStartedTo.toLocaleDateString() : undefined,
+            amsn: this.findFormData.sequenceNumber,
+            supplier: this.findFormData.supplier,
+            factoryCode: this.findFormData.factoryCode,
+            location: this.findFormData.locationCode,
+            dateStartedFrom: dateStartedFrom ? dateStartedFrom.toLocaleDateString() : undefined,
+            dateStartedTo: dateStartedTo ? dateStartedTo.toLocaleDateString() : undefined,
             dateCompletedFrom: dateCompletedFrom ? dateCompletedFrom.toLocaleDateString() : undefined,
-            dateCompletedTo:   dateCompletedTo ? dateCompletedTo.toLocaleDateString() : undefined,
-            dateModifiedFrom:  dateModifiedFrom ? dateModifiedFrom.toLocaleDateString() : undefined,
-            dateModifiedTo:    dateModifiedTo ? dateModifiedTo.toLocaleDateString() : undefined,
-            customerNumber:    this.findFormData.customer,
-            programCode:       this.findFormData.programCode,
-            project:           this.findFormData.project,
-            partNumber:        this.findFormData.partNumber,
-            commRefNumb:       this.findFormData.commodityCode,
-            partGroup:         this.findFormData.partGrp,
-            businessUnit:      this.userData.businessUnit
+            dateCompletedTo: dateCompletedTo ? dateCompletedTo.toLocaleDateString() : undefined,
+            dateModifiedFrom: dateModifiedFrom ? dateModifiedFrom.toLocaleDateString() : undefined,
+            dateModifiedTo: dateModifiedTo ? dateModifiedTo.toLocaleDateString() : undefined,
+            customerNumber: this.findFormData.customer,
+            programCode: this.findFormData.programCode,
+            project: this.findFormData.project,
+            partNumber: this.findFormData.partNumber,
+            commRefNumb: this.findFormData.commodityCode,
+            partGroup: this.findFormData.partGrp,
+            businessUnit: this.userData.businessUnit
         };
 
         this.angularDataService.getAuditListFindForm(params).subscribe(data => {
@@ -229,7 +229,7 @@ export class AuditFindFormComponent implements OnInit {
     }
 
     clickAuditOkFunction() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

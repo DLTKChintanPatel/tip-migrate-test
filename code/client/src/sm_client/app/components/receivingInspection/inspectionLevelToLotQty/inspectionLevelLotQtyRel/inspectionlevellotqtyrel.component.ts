@@ -28,25 +28,25 @@ import { GetInspToLotQtyListRequestDTO } from "src/sm_client/app/common/dataserv
 })
 
 export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonController implements OnInit, OnDestroy, AfterViewInit{
-    inspectionLevelLotQtyRelService: InspectionlevellotqtyrelService;
-    angularDataService: AngularDataService;
-    domain: InspectionLevelToLotQtyDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    originalGridData: GSampleLettersDTO[];
-    gridCanUpdate: boolean;
-    inspectionLevelLotQtyRelListGridConfig: TipGridConfig<GSampleLettersDTO>;
-    inspectionLevelLotQtyRelListGridContainer: string;
-    inspectionLevelLotQtyRelListGenericName: string;
-    isScreenReadOnly: boolean;
+    inspectionLevelLotQtyRelService: InspectionlevellotqtyrelService,
+    angularDataService: AngularDataService,
+    domain: InspectionLevelToLotQtyDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    originalGridData: GSampleLettersDTO[],
+    gridCanUpdate: boolean,
+    inspectionLevelLotQtyRelListGridConfig: TipGridConfig<GSampleLettersDTO>,
+    inspectionLevelLotQtyRelListGridContainer: string,
+    inspectionLevelLotQtyRelListGenericName: string,
+    isScreenReadOnly: boolean,
     currentSelectedRecord: GSampleLettersDTO;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    currentSelectedRecordOriginalData: GSampleLettersDTO;
-    gridHelper: GridHelper;
-    useHistory: boolean;
-    inspectionLevelRowData: any;
-    isFilteredOrSorted: any;
+    currentSelectedRecordOriginalData: GSampleLettersDTO,
+    gridHelper: GridHelper,
+    useHistory: boolean,
+    inspectionLevelRowData: any,
+    isFilteredOrSorted: any,
     mapSource: any;
 
     constructor(inspectionLevelLotQtyRelService: InspectionlevellotqtyrelService, angularDataService: AngularDataService, inspectionLevelToLotQtyDomain: InspectionLevelToLotQtyDomain,
@@ -91,7 +91,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
         if (this.domain.currentSelectedRecord && !this.isEmptyObject(this.domain.currentSelectedRecord)) {
             let params: GetInspToLotQtyListRequestDTO = {
                 "inspectionLevel": this.domain.currentSelectedRecord.inspectionLevel,
-                "businessUnit":    this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
 
             return this.inspectionLevelLotQtyRelService.getInspToLotQtyList(params).subscribe(data => {
@@ -112,7 +112,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
 
     refreshMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
+            "store": this.originalGridData.slice(),
             "paginate": false
         });
     }
@@ -127,8 +127,8 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
             "enabled": true
         };
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": this.gridCanUpdate,
+            "mode": 'cell',
+            "allowUpdating": this.gridCanUpdate
         };
         gridConfig.scrolling = {
             "mode": 'infinite'
@@ -160,11 +160,11 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.inspectionLevelLotQtyRelGridData = self.mapSource.store()_array;
+                self.domain.inspectionLevelLotQtyRelGridData = self.mapSource.store()._array;
 
                 if (filter || sortOptions || self.isFilteredOrSorted) {
                     self.isFilteredOrSorted = filter || sortOptions;
-                    self.mapSource.load()
+                    self.mapSource.load();
                         .done(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.inspectionLevelLotQtyRelGridData = items;
@@ -258,12 +258,12 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
 
     createNew() {
         let newRecord = {
-            "codeLetter":       '',
-            "lotSize":          0,
-            "rStatus":          'A',
-            "businessUnit":     this.userData.businessUnit,
-            "tipDefault":       'F',
-            "inspectionLevel":  this.domain.currentSelectedRecord.inspectionLevel,
+            "codeLetter": '',
+            "lotSize": 0,
+            "rStatus": 'A',
+            "businessUnit": this.userData.businessUnit,
+            "tipDefault": 'F',
+            "inspectionLevel": this.domain.currentSelectedRecord.inspectionLevel,
             "gSampleLettersPk": 0
         };
         this.domain.inspectionLevelLotQtyRelGridData.push(newRecord);
@@ -295,11 +295,11 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
 
     saveInspectionLevelToLotQtyRel() {
         let params: InspToLotQtySaveOrUpdateRequestDTO = {
-            "sampleLetter":    this.currentSelectedRecord,
+            "sampleLetter": this.currentSelectedRecord,
             "inspectionLevel": this.domain.currentSelectedRecord.inspectionLevel,
-            "isNew":           this.domain.newRecord,
-            "useHistory":      this.useHistory ? this.useHistory : false,
-            "businessUnit":    this.userData.businessUnit
+            "isNew": this.domain.newRecord,
+            "useHistory": this.useHistory ? this.useHistory : false,
+            "businessUnit": this.userData.businessUnit
         };
         if (this.duplicateRecordExist()) {
             this.warningMessage = this.getVariMessage("DUPLICATE_LOT_EXIST");
@@ -338,8 +338,7 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
 
     openDeleteConfirmationModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (this.domain.newRecord) {
                         this.domain.inspectionLevelLotQtyRelGridData.splice(this.domain.inspectionLevelLotQtyRelGridData.indexOf(this.currentSelectedRecord), 1);
@@ -360,11 +359,11 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
         let sampleLetter = lodash.cloneDeep(this.currentSelectedRecord);
         sampleLetter.rStatus = 'I';
         let params = {
-            "sampleLetter":    sampleLetter,
+            "sampleLetter": sampleLetter,
             "inspectionLevel": this.domain.currentSelectedRecord.inspectionLevel,
-            "isNew":           false,
-            "useHistory":      false,
-            "businessUnit":    this.userData.businessUnit,
+            "isNew": false,
+            "useHistory": false,
+            "businessUnit": this.userData.businessUnit
         };
         this.inspectionLevelLotQtyRelService.inspToLotQtySaveOrUpdate(params).subscribe(data =>{
             if (data.message) {
@@ -400,8 +399,8 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -409,8 +408,8 @@ export class Inspectionlevellotqtyrel extends InspectionLevelToLotQtyCommonContr
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -34,16 +34,16 @@ const AGENT_STATUS_OPTIONS = {
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController implements OnInit, AfterViewInit, OnDestroy {
 
-    agentLogList: AgentLogDTO[];
-    gridAgentLogContainer: string;
-    gridAgentLogGenericName: string;
-    customStore: CustomStore;
-    agentLogGridHelper: GridHelper;
-    gridAgentLogConfig: TipGridConfig<AgentLogDTO>;
+    agentLogList: AgentLogDTO[],
+    gridAgentLogContainer: string,
+    gridAgentLogGenericName: string,
+    customStore: CustomStore,
+    agentLogGridHelper: GridHelper,
+    gridAgentLogConfig: TipGridConfig<AgentLogDTO>,
     isExporting: boolean = false;
 
     @ViewChild(GridComponent) agentLogGridComponent: GridComponent;
@@ -85,7 +85,7 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
 
     configAgentGrid() : void {
         this.customStore = new CustomStore({
-            "key":  "logId",
+            "key": "logId",
             "load": (loadOptions) => {
                 let params: AgentsInfoRequestDTO = {};
                 if (loadOptions.skip) {
@@ -96,7 +96,7 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
                 }
                 if (objectIsEmpty(this.userData)) {
                     return Promise.resolve({
-                        "data":       [],
+                        "data": [],
                         "totalCount": 0
                     });
                 }
@@ -105,28 +105,27 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
                     params = {
                         ...params,
                         "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
-                        "serviceType":  SERVICE_TYPE,
-                        "processType":  SERVICE_TYPE,
-                        "agentType":    AGENT_TYPE
+                        "serviceType": SERVICE_TYPE,
+                        "processType": SERVICE_TYPE,
+                        "agentType": AGENT_TYPE
                     };
-                    return firstValueFrom(this.agentLogService.getAgentLog(params))
-                        .then((data) => {
+                    return firstValueFrom(this.agentLogService.getAgentLog(params)).then((data) => {
                             if (data.message) {
                                 this.showWarningMessage(data.message);
                                 return Promise.resolve({
-                                    "data":       [],
+                                    "data": [],
                                     "totalCount": 0
                                 });
                             }                
                             return Promise.resolve( {
-                                "data":       data.agentLogList,
+                                "data": data.agentLogList,
                                 "totalCount": data.totalCount
                             })
                         })
                         .catch(err => {
                             console.log(err);
                             return Promise.resolve({
-                                "data":       [],
+                                "data": [],
                                 "totalCount": 0
                             });
                         });
@@ -149,14 +148,14 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
         gridConfig.scrolling.mode = 'standard';
         gridConfig.height = 500;
         gridConfig.paging = {
-            "enabled":  true,
+            "enabled": true,
             "pageSize": 100
         };
         gridConfig.pager = {
             "visible": true,
             "showPageSizeSelector": true,
             "allowedPageSizes":     [ 100, 300, 500, 1000, 3000 ],
-            "showInfo":             true
+            "showInfo": true
         }; 
         gridConfig.onExporting = (e) => GridHelper.handleExporting(e, (value) => this.isExporting = value);
         let superOnContentReady = gridConfig.onContentReady;
@@ -171,16 +170,15 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
         const agent = this.domain.agentData;
 
         let params: ChangeAgentStatusRequestDTO = {
-            "agentStatusPk":    agent.agentStatusPk,
+            "agentStatusPk": agent.agentStatusPk,
             "scheduleInterval": agent.agentOptions['TAutoSampOptions.Data'].ScheduleInterval,
-            "scheduleType":     agent.agentOptions['TAutoSampOptions.Data'].ScheduleType,
+            "scheduleType": agent.agentOptions['TAutoSampOptions.Data'].ScheduleType,
             "businessUnit":     this.businessSetupDomain.currentBuRecord.businessUnit, // this.businessSetupDomain.currentBuRecord.businessUnit,
-            "mrpType":          agent.mrpType,
+            "mrpType": agent.mrpType,
             "status":           agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED
         };
 
-    this.agentLogService.changeAgentStatus(params)
-            .subscribe(data => {
+    this.agentLogService.changeAgentStatus(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -192,13 +190,12 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
     triggerRunOnce(): void {
         if (this.domain.agentData && this.domain.agentData.agentType) {
             let params: AgentProcessRequestDTO = {
-                "mrpType":       this.domain.agentData.mrpType,
-                "agentType":     this.domain.agentData.agentType,
-                "businessUnit":  this.domain.agentData.businessUnit,
-                "interfaceType": this.domain.agentData.interfaceType,
+                "mrpType": this.domain.agentData.mrpType,
+                "agentType": this.domain.agentData.agentType,
+                "businessUnit": this.domain.agentData.businessUnit,
+                "interfaceType": this.domain.agentData.interfaceType
             };
-            this.agentLogService.runOnceAgentBackgroundProcessHostToStg(params)
-                .subscribe(data => {
+            this.agentLogService.runOnceAgentBackgroundProcessHostToStg(params).subscribe(data => {
                     this.showWarningMessage(data.message);
                     if (data.messageType == 'INFO') {
                         this.domain.agentData.agentStatus = 'RunOnce';
@@ -217,10 +214,9 @@ export class AgentLogComponent extends BusinessUnitAutoSamplingCommonController 
     refreshDataFields(): void {
         let params: UpdateAgentStatusViewRequestDTO = {
             "agentStatusPk": this.domain.agentData.agentStatusPk,
-            "businessUnit":  this.businessSetupDomain.currentBuRecord.businessUnit
+            "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit
         };
-        this.agentLogService.getAgentInfo(params)
-            .subscribe(data => {
+        this.agentLogService.getAgentInfo(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else if (data.agentInfoList && data.agentInfoList.length) {

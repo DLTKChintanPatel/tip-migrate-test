@@ -25,12 +25,12 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 })
 
 export class Manufacturer extends ManufacturerCommonController implements OnInit, OnDestroy {
-    manufacturerService: ManufacturerService;
-    angularDataService: AngularDataService;
-    domain: ManufacturerDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    manufacturerService: ManufacturerService,
+    angularDataService: AngularDataService,
+    domain: ManufacturerDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     confirmDelete: any;
     constructor(manufacturerService: ManufacturerService, angularDataService: AngularDataService,
         manufacturerDomain: ManufacturerDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -124,8 +124,7 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
     openDeleteConfirmModal() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.confirmDelete = this.deleteSelectedRecord;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord(false);
                 }
@@ -136,8 +135,7 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
         message = message.replace("%1%", this.vari[0].MANUFACTURER);
         this.warningMessage = message;
         this.confirmDelete = this.reactivateSelectedRecord;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.reactivateSelectedRecord();
                 }
@@ -150,11 +148,11 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
     deleteSelectedRecord(reactivate) {
         let params = {
             manufacturer: {
-                ...this.domain.currentSelectedRecord,
+                ...this.domain.currentSelectedRecord;
                 RStatus: reactivate ? 'A' : 'I'
             },
             businessUnit: this.userData.businessUnit,
-            isNew:        false
+            isNew: false
         };
 
         this.manufacturerService.saveOrUpdateRecord(params).subscribe(data => {
@@ -225,8 +223,8 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
     cleanup(eventType, transitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -234,13 +232,13 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
                     return false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 return false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

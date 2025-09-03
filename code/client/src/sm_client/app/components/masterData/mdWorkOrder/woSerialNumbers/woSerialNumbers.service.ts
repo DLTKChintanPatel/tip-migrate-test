@@ -22,84 +22,84 @@ export class WOSerialNumbersService {
             {
                 "alignment": 'center',
                 "dataField": 'serialnum',
-                "caption":   lang.SERIAL_NUMBER
+                "caption": lang.SERIAL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
+                "caption": lang.PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   lang.PART_REVISION
+                "caption": lang.PART_REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'operator',
-                "caption":   lang.OPERATOR
+                "caption": lang.OPERATOR
             },
             {
                 "alignment": 'center',
                 "dataField": 'opdatetime',
-                "dataType":  "datetime",
-                "caption":   lang.DATE_OF_OPERATION
+                "dataType": "datetime",
+                "caption": lang.DATE_OF_OPERATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   lang.STEP_ORDER
+                "caption": lang.STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastOperation',
-                "caption":   lang.LAST_OPERATION
+                "caption": lang.LAST_OPERATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'passFail',
-                "caption":   lang.PASS_FAIL
+                "caption": lang.PASS_FAIL
             },
             {
                 "alignment": 'center',
                 "dataField": 'nextOperation',
-                "caption":   lang.NEXT_OPERATION
+                "caption": lang.NEXT_OPERATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncnumber',
-                "caption":   lang.NC_SEQUENCE_NUMBER
+                "caption": lang.NC_SEQUENCE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'workCenter',
-                "caption":   lang.WORK_CENTER
+                "caption": lang.WORK_CENTER
             },
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang.REVISION
+                "caption": lang.REVISION
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang.REVISION_BY
+                "caption": lang.REVISION_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  "datetime",
-                "caption":   lang.DATE_REVISED
+                "dataType": "datetime",
+                "caption": lang.DATE_REVISED
             },
             {
                 "alignment": 'center',
                 "dataField": 'storedUid',
-                "caption":   lang.STORED_UID
+                "caption": lang.STORED_UID
             },
             {
                 "alignment": 'center',
                 "dataField": 'concatenatedUid',
-                "caption":   lang.CONCATENATED_UID
+                "caption": lang.CONCATENATED_UID
             }
             //need to update rest of columns
         ];

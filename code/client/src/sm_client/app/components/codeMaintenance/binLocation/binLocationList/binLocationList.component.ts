@@ -30,14 +30,14 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 })
 
 export class BinLocationList extends BinLocationCommonController implements OnInit, OnDestroy {
-    binLocationListService: BinLocationListService;
-    binLocationGridContainer: string;
-    binLocationListGridGenericName: string;
+    binLocationListService: BinLocationListService,
+    binLocationGridContainer: string,
+    binLocationListGridGenericName: string,
     binLocationListGridData: GBinLocationCodes[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    binLocationGridConfig: TipGridConfig<any>;
-    binLocationGridHelper: GridHelper;
-    domain: BinLocationDomain;
+    binLocationGridConfig: TipGridConfig<any>,
+    binLocationGridHelper: GridHelper,
+    domain: BinLocationDomain,
     binLocationGridDataSource: any;
 
     constructor(binLocationListService: BinLocationListService, angularDataService: AngularDataService, binLocationDomain: BinLocationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -77,7 +77,7 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setOriginalGridDataResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.loadData();
     }
@@ -122,7 +122,7 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
                 forceSelection: true
             });
             this.binLocationGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
             this.binLocationGridDataSource.storeState(e.component, this.domain.setbinLocationGridState.bind(this.domain));
@@ -131,7 +131,7 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.binlocation.binlocationformview')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.binlocation.binlocationformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();
@@ -141,8 +141,8 @@ export class BinLocationList extends BinLocationCommonController implements OnIn
             }
         };
 
-        gridConfig.stateStoring = this.binLocationGridHelper.initGridStateStoring()
-        gridConfig.toolbar = this.binLocationGridHelper.getToolBarConfig(gridConfig.columns)
+        gridConfig.stateStoring = this.binLocationGridHelper.initGridStateStoring();
+        gridConfig.toolbar = this.binLocationGridHelper.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }

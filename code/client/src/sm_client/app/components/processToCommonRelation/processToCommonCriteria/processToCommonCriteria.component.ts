@@ -32,25 +32,25 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         GridComponent,        FormsModule
     ],})
 export class ProcessToCommonCriteria extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    processToCommonCriteriaService: ProcessToCommonCriteriaService;
-    angularDataService: AngularDataService;
-    domain: ProcessToCommonRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    newProcessToCommonRelationRecord: any;
+    processToCommonCriteriaService: ProcessToCommonCriteriaService,
+    angularDataService: AngularDataService,
+    domain: ProcessToCommonRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    newProcessToCommonRelationRecord: any,
     vari: any[];
 
     ipProcessToCommonRelationGridContainer: GRID_CONTAINERS_GENERIC_NAMES = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_TO_COMMON_CRITERIA_GRID_CONTAINER;
     ipProcessToCommonRelationGridGenericName:  GRID_CONTAINERS_GENERIC_NAMES = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_TO_COMMON_RELATION_GRID_GENERIC_NAME;
-    ipProcessToCommonRelationGridConfig: TipGridConfig<IpProcessToCommonCriteriaResponseDTO>;
-    ipProcessToCommonRelationGridListHelper: GridHelper;
+    ipProcessToCommonRelationGridConfig: TipGridConfig<IpProcessToCommonCriteriaResponseDTO>,
+    ipProcessToCommonRelationGridListHelper: GridHelper,
     ipProcessToCommonCritGridData: IpProcessToCommonCriteriaResponseDTO[] = [];
     processToCommonCriteriaOriginalGridData: IpProcessToCommonCriteriaResponseDTO[] = [];
 
-    selectedRelation: IpProcessToCommonCriteriaResponseDTO;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    selectedRelationOriginalData: IpProcessToCommonCriteriaResponseDTO;
+    selectedRelation: IpProcessToCommonCriteriaResponseDTO,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    selectedRelationOriginalData: IpProcessToCommonCriteriaResponseDTO,
     currentCriteriaRowIndex: number;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -100,9 +100,9 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
     loadProcessCommonCriteriaList (): void {
         if ( this.domain.currentSelectedRecord ) {
             let params: IpProcessToCommonCriteriaRequestDTO = {
-                "processCode":          this.domain.currentSelectedRecord.processCode.toUpperCase(),
-                "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":             this.domain.userData.usingChildren
+                "processCode": this.domain.currentSelectedRecord.processCode.toUpperCase(),
+                "businessUnit":         this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+                "queryLbu": this.domain.userData.usingChildren
             };
             this.processToCommonCriteriaService.getIpProcessToCommonCriteriaList( params ).subscribe( data =>{
                 if ( data.message ) {
@@ -121,16 +121,16 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_VALID_CRITERIA"), MESSAGE_DIALOG_BOX.OK);
         } else {
             let params: IpProcessToCommonCriteriaRequestDTO = {
-                "processCode":       this.domain.currentSelectedRecord.processCode.toUpperCase(),
-                "criteriaCode":      row.criteriaCode.toUpperCase(),
-                "critCodeOrder":     row.critCodeOrder ? row.critCodeOrder : null,
-                "operationCode":     row.operationCode ? row.operationCode.toUpperCase() : null,
+                "processCode": this.domain.currentSelectedRecord.processCode.toUpperCase(),
+                "criteriaCode": row.criteriaCode.toUpperCase(),
+                "critCodeOrder": row.critCodeOrder ? row.critCodeOrder : null,
+                "operationCode": row.operationCode ? row.operationCode.toUpperCase() : null,
                 "businessUnit":      this.userData.businessUnit == this.userData.masterBusinessUnit ? 
-                    this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-                "loginId":           this.userData.loginId,
-                "isNew":             this.isCreatingNewRelation,
+                    this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+                "loginId": this.userData.loginId,
+                "isNew": this.isCreatingNewRelation,
                 "ipProcessToCritPk": row.ipProcessToCritPk ? row.ipProcessToCritPk : 0,
-                "warehouse":         row.warehouse ? row.warehouse : null,
+                "warehouse": row.warehouse ? row.warehouse : null
             };
             this.processToCommonCriteriaService.saveOrUpdateIpProcessToCommonCriteria( params ).subscribe( data =>{
                 // TODO: Fix hlog usage - $log.info( 'inserting row: ', data );
@@ -161,11 +161,11 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
     deleteRow (  ): void {
         let row: IpProcessToCommonCriteriaResponseDTO = this.selectedRelation;
         let params: IpProcessToCommonCriteriaRequestDTO = {
-            "processCode":  this.domain.currentSelectedRecord.processCode.toUpperCase(),
+            "processCode": this.domain.currentSelectedRecord.processCode.toUpperCase(),
             "criteriaCode": row.criteriaCode,
             "businessUnit": row.businessUnit,
-            "warehouse":    row.warehouse,
-            "loginId":      this.userData.loginId
+            "warehouse": row.warehouse,
+            "loginId": this.userData.loginId
         };
         this.processToCommonCriteriaService.deleteIpProcessToCommonCriteria( params ).subscribe( data =>{
             if ( data.message ) {
@@ -177,8 +177,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
     }
 
     openDeleteRelationConfirmation(): void {
-        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(this.getVariMessage("DELETE_RECORD_CONFIRM"), MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRow();
                 }
@@ -207,8 +206,8 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !this.domain.isViewOnly(),
+            "mode": 'cell',
+            "allowUpdating": !this.domain.isViewOnly()
         };
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -335,7 +334,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
 
     checkDuplicatedCritCodeExist( critCode: string, warehouse: string): boolean {
         let recordExist: boolean = false;
-        for (let i = 0; i <this.ipProcessToCommonCritGridData.length; i++) {
+        for (let i = 0; i < this.ipProcessToCommonCritGridData.length; i++) {
             if(this.ipProcessToCommonCritGridData[i].criteriaCode === critCode && this.ipProcessToCommonCritGridData[i].warehouse === warehouse) {
                 return true;
             }
@@ -345,7 +344,7 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
     } 
 
     commonCriteriaFindFormGridClickOK ( selectedCriterias: IpCommCrit[] ): void {
-        console.log(selectedCriterias.length)
+        console.log(selectedCriterias.length);
         if (lodash.size(selectedCriterias) > 0) {
            
             if (!this.selectMultipleRelation) {
@@ -362,10 +361,10 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         };
         for (let i = 0; i < selectedCriterias.length; i++) {
             let processToCrit : IpProcessToCommonCriteriaRequestDTO = {
-                "processCode":  this.domain.currentSelectedRecord.processCode.toUpperCase(),
+                "processCode": this.domain.currentSelectedRecord.processCode.toUpperCase(),
                 "criteriaCode": selectedCriterias[i].critCode,
                 "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId
+                "loginId": this.userData.loginId
             };
             params.processToCritList.push(processToCrit);
             params.businessUnit = this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit 
@@ -394,10 +393,10 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation: IpProcessToCommonCriteriaResponseDTO = {
-            "criteriaCode":     "",
-            "description":      "",
+            "criteriaCode": "",
+            "description": "",
             "originatingBusinessUnit": this.userData.businessUnit,
-            "businessUnit":     this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.ipProcessToCommonCritGridData.push(newRelation);
         this.selectedRelation = newRelation;
@@ -454,15 +453,15 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
     }
 
     showFindForms(): boolean {
-        return !lodash.isEmpty(this.domain) && !this.domain.isViewOnly() 
+        return !lodash.isEmpty(this.domain) && !this.domain.isViewOnly();
             && !lodash.isEmpty(this.selectedRelation) && this.selectedRelation.businessUnit == this.userData.businessUnit;
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -470,8 +469,8 @@ export class ProcessToCommonCriteria extends BaseComponentController implements 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -25,10 +25,10 @@ import {AcExportClassificationSaveRequestDTO} from "src/sm_client/app/common/dat
 })
 
 export class ExportClassification extends ExportClassificationCommonController implements OnInit, OnDestroy{
-    exportClassificationService: ExportClassificationService;
-    angularDataService: AngularDataService;
-    domain: ExportClassificationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    exportClassificationService: ExportClassificationService,
+    angularDataService: AngularDataService,
+    domain: ExportClassificationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     vari: any[];
     constructor(exportClassificationService: ExportClassificationService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -66,8 +66,8 @@ export class ExportClassification extends ExportClassificationCommonController i
                 ...record,
                 RStatus: this.domain.newRecord ? 'A' : record.RStatus
             },
-            "isNew":                      this.domain.newRecord,
-            "isReactivating":             false
+            "isNew": this.domain.newRecord,
+            "isReactivating": false
         };
 
         this.exportClassificationService.saveUpdateDeleteOrReactivateExportClassificationRecord(params)
@@ -119,8 +119,7 @@ export class ExportClassification extends ExportClassificationCommonController i
 
     openDeleteConfirmModal() {
         this.warningMessage = this.getVariMessage("DELETE_RECORD_CONFIRM");
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
@@ -130,15 +129,14 @@ export class ExportClassification extends ExportClassificationCommonController i
     reactivateSelectedRecord() {
         let warningMessage = this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE");
         warningMessage = warningMessage.replace("%1%", this.getVariMessage('EXPORT_CLASSIFICATION'));
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params : AcExportClassificationSaveRequestDTO = {
                         "exportClassificationRecord": {
                             ...this.domain.currentSelectedRecord,
                             "RStatus": 'A'
                         },
-                        "isNew":          false,
+                        "isNew": false,
                         "isReactivating": true
                     };
 

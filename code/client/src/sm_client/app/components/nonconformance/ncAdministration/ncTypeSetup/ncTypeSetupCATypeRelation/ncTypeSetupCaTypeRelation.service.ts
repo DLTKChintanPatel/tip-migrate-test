@@ -6,24 +6,24 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relationTabInterfaces/relationTabService.interface';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class NcTypeSetupCaTypeRelationService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
     }
 
     getRelationRecordList(params) {
-        return this.angularDataService.getNcTypeCaRelation(params)
+        return this.angularDataService.getNcTypeCaRelation(params);
             .pipe(map(response => response.body));
     }
 
     updateSaveRelationRecord(params) {
-        return this.angularDataService.updateNcTypeCaRelation(params)
+        return this.angularDataService.updateNcTypeCaRelation(params);
             .pipe(map(response => response.body));
     }
 
     deleteRelationRecord(params) {
-        return this.angularDataService.updateNcTypeCaRelation(params)
+        return this.angularDataService.updateNcTypeCaRelation(params);
             .pipe(map(response => response.body));
     }
 
@@ -31,10 +31,10 @@ export class NcTypeSetupCaTypeRelationService implements RelationTabServiceInter
         let lang = self.vari[0];
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'ncTypeSetupCaTypeRelationGrid1',
+				"id": 'ncTypeSetupCaTypeRelationGrid1',
                 "alignment": 'center',
                 "dataField": 'type',
-                "caption":   lang.CA_TYPE,
+                "caption": lang.CA_TYPE,
                 "allowEditing": true,
                 "lookup": {
                     "dataSource": (options) => {
@@ -43,28 +43,28 @@ export class NcTypeSetupCaTypeRelationService implements RelationTabServiceInter
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'type',
+                    "valueExpr": 'type',
                     "displayExpr": 'type'
                 }
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang.DESCRIPTION,
-                "allowEditing": false,
+                "caption": lang.DESCRIPTION,
+                "allowEditing": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT,
-                "allowEditing": false,
+                "caption": lang.BUSINESS_UNIT,
+                "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang.ORIGINATING_BUSINESS_UNIT,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

@@ -12,7 +12,7 @@ import { CmTypeEscalationComponent } from "./cmTypeEscalation.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { CmTypeEscalationComponent } from "./cmTypeEscalation.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/cmtypeescalation'])
+// this.router.navigate(['/cmtypeescalation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('cmTypeEscalation')])
+// this.router.navigate([this.navigationService.getRouteForState('cmTypeEscalation')]);

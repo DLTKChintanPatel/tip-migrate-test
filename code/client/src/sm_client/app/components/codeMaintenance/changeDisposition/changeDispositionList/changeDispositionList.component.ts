@@ -20,15 +20,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class ChangeDispositionList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    changeDispositionListService: ChangeDispositionListService;
-    domain: ChangeDispositionDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    changeDispositionListService: ChangeDispositionListService,
+    domain: ChangeDispositionDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<CmChangeDisposition> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(changeDispositionListService: ChangeDispositionListService, angularDataService: AngularDataService,
-        changeDispositionDomain: ChangeDispositionDomain, 
+        changeDispositionDomain: ChangeDispositionDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("changeDispositionList", angularDataService, navigationService, changeDispositionDomain, tipSharedService);
 

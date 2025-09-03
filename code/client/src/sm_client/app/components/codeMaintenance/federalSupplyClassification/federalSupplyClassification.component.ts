@@ -24,10 +24,10 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
 })
 export class FederalSupplyClassification extends BaseComponentController implements OnInit, OnDestroy{
-    federalSupplyClassificationService: FederalSupplyClassificationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: FederalSupplyClassificationDomain;
+    federalSupplyClassificationService: FederalSupplyClassificationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: FederalSupplyClassificationDomain,
     messageDialogBoxService: MessageDialogBoxService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -56,8 +56,7 @@ export class FederalSupplyClassification extends BaseComponentController impleme
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].FEDERAL_SUPPLY_CLASSIFICATION);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -70,11 +69,11 @@ export class FederalSupplyClassification extends BaseComponentController impleme
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":              this.domain.newRecord,
-            "fedSupplyClass":     this.domain.currentSelectedRecord.fedSupplyClass,
+            "isNew": this.domain.newRecord,
+            "fedSupplyClass": this.domain.currentSelectedRecord.fedSupplyClass,
             "fedSupplyClassDesc": this.domain.currentSelectedRecord.fedSupplyClassDesc,
-            "businessUnit":       this.userData.businessUnit,
-            "rstatus":             isReactivating ? "A" : "I"
+            "businessUnit": this.userData.businessUnit,
+            "rstatus": isReactivating ? "A" : "I"
         };
 
         this.federalSupplyClassificationService.saveUpdateFederalSupplyClassification(params).subscribe(data => {

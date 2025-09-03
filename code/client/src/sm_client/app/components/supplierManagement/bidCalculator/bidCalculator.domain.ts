@@ -6,11 +6,11 @@ import { DomainInterface } from "../../../interfaces/domain.interface";
 export type BidCalculatorDomainEventTypes = DomainEventTypes | 'LANGUAGE_READY' | 'UPDATE_LANG';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class BidCalculatorDomain extends EventQueueService<BidCalculatorDomainEventTypes, any> implements DomainInterface{
-    businessUnit: string;
-    readOnly: boolean;
+    businessUnit: string,
+    readOnly: boolean,
     recordEdited: boolean;
 
     constructor () {

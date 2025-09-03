@@ -42,7 +42,7 @@ export class ComplaintHandlingService {
     getChTypeList ( ) {
         let userData = this.angularDataService.getUser().getUserData();
         let request: ChTypeRequestDTO = {
-            "businessUnit": userData.businessUnit,
+            "businessUnit": userData.businessUnit
         }
         return this.angularDataService.getChTypeList( request ).pipe(map(response => response.body));
     }
@@ -160,17 +160,17 @@ export class ComplaintHandlingService {
             {
                 "alignment": 'center',
                 "dataField": 'chType',
-                "caption":   lang["CH_TYPE"]
+                "caption": lang["CH_TYPE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang["CH_TYPE_DESCRIPTION"]
+                "caption": lang["CH_TYPE_DESCRIPTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             }
         ];
         return columns;
@@ -179,93 +179,93 @@ export class ComplaintHandlingService {
     getChSubscriptionGridColumns ( lang: Map<string, string>, subscriptionIdentifiers: GSubscriptionIdent[]): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment":        'center',
-                "dataField":        'loginId',
-                "caption":          lang["LOGIN_ID"],
-                "cellTemplate":     "chSubscriptionLoginIdViewTemplate",
+                "alignment": 'center',
+                "dataField": 'loginId',
+                "caption": lang["LOGIN_ID"],
+                "cellTemplate": "chSubscriptionLoginIdViewTemplate",
                 "editCellTemplate": 'chSubscriptionLoginIdEditTemplate',
                 "width": "213px"
             },
             {
                 "alignment": 'center',
                 "dataField": 'subscriptionIdent',
-                "caption":   lang["SUBSCRIPTION_IDENTIFIE"],
+                "caption": lang["SUBSCRIPTION_IDENTIFIE"],
                 "lookup":    {
-                    "dataSource":  subscriptionIdentifiers,
-                    "valueExpr":   "subscriptionIdent",
+                    "dataSource": subscriptionIdentifiers,
+                    "valueExpr": "subscriptionIdent",
                     "displayExpr": "subscriptionIdent"
-                },  
+                }  
             },
             {
-                "alignment":    'center',
-                "dataField":    'firstName',
-                "caption":      lang["FIRST_NAME"],
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption": lang["FIRST_NAME"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'lastName',
-                "caption":      lang["LAST_NAME"],
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption": lang["LAST_NAME"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'deptNum',
-                "caption":      lang["DEPARTMENT_NUMBER"],
+                "alignment": 'center',
+                "dataField": 'deptNum',
+                "caption": lang["DEPARTMENT_NUMBER"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'deptName',
-                "caption":      lang["DEPARTMENT_NAME"],
+                "alignment": 'center',
+                "dataField": 'deptName',
+                "caption": lang["DEPARTMENT_NAME"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'phone',
-                "caption":      lang["PHONE"],
+                "alignment": 'center',
+                "dataField": 'phone',
+                "caption": lang["PHONE"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'phoneExtension',
-                "caption":      lang["PHONE_EXTENSION"],
+                "alignment": 'center',
+                "dataField": 'phoneExtension',
+                "caption": lang["PHONE_EXTENSION"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'email',
-                "caption":      lang["EMAIL"],
+                "alignment": 'center',
+                "dataField": 'email',
+                "caption": lang["EMAIL"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'personnelTitle',
-                "caption":      lang["TITLE_OCCUPATION"],
+                "alignment": 'center',
+                "dataField": 'personnelTitle',
+                "caption": lang["TITLE_OCCUPATION"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":     'center',
-                "dataField":     'dateModified',
-                "caption":       lang["DATE_REVISED"],
-                "allowEditing":  false,
-                "cssClass":      'readonly',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang["DATE_REVISED"],
+                "allowEditing": false,
+                "cssClass": 'readonly',
                 "customizeText": e => e.value ? dateToFrmtDate(e.value) : ''
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang["REVISED_BY"],
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang["REVISED_BY"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;
@@ -276,22 +276,22 @@ export class ComplaintHandlingService {
             {
                 "alignment": 'center',
                 "dataField": 'serialNum',
-                "caption":   lang["SERIAL_NUMBER"]
+                "caption": lang["SERIAL_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'heatCode',
-                "caption":   lang["HEAT_CODE"]
+                "caption": lang["HEAT_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',
-                "caption":   lang["DATE_CODE"]
+                "caption": lang["DATE_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "caption":   lang["LOT_CODE"]
+                "caption": lang["LOT_CODE"]
             }
         ];
         return columns;

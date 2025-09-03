@@ -28,7 +28,7 @@ import { GtTypeUiConfigGtMasterPropertyRecordModule } from './gtTypeUiConfigGtMa
         GtTypeUiConfigGtMasterToolStatusModule,
         GtTypeUiConfigGtMasterPropertyRecordModule,
         GtTypeUiConfigComponent
-    ],
+    ]
 })
 class GtTypeUiConfigModule { }
 

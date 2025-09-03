@@ -27,16 +27,16 @@ import { FormsModule } from '@angular/forms';
     ]
   })
 export class NcTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
-    ncTaskPlanTemplateQueryService: NcTaskPlanTemplateQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: NcTaskPlanTemplateDomain;
+    ncTaskPlanTemplateQueryService: NcTaskPlanTemplateQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: NcTaskPlanTemplateDomain,
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(ncTaskPlanTemplateQueryService: NcTaskPlanTemplateQueryService, angularDataService: AngularDataService, 
-        ncTaskPlanTemplateDomain: NcTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService, 
+        ncTaskPlanTemplateDomain: NcTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService ) {
         super("ncTaskPlanTemplateQuery", angularDataService, navigationService, ncTaskPlanTemplateDomain, tipSharedService);
         this.ncTaskPlanTemplateQueryService = ncTaskPlanTemplateQueryService;
@@ -59,10 +59,9 @@ export class NcTaskPlanTemplateQuery extends BaseComponentController implements 
             "businessUnit": this.userData.businessUnit,
             "templateName": this.domain.userData.templateName,
             "templateDesc": this.domain.userData.templateDesc,
-            "queryLbu":     this.domain.userData.usingChildren,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.ncTaskPlanTemplateQueryService.getTemplateNameList(params)
-            .subscribe(data => {
+        this.ncTaskPlanTemplateQueryService.getTemplateNameList(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

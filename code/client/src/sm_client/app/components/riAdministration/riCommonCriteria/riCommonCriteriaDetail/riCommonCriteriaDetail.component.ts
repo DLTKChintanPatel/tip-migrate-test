@@ -50,17 +50,17 @@ type CustomDataType = {
 	retrievalMethod?: string,
 	valueDesc?: string,
 	formula?: string,
-	testName?: string,
+	testName?: string
 }
 
 type GeneratedElementType = {
     label?: string,
-    value?: string,
+    value?: string
 }
 
 type AqlType = {
     order?: number,
-    aql?: string,
+    aql?: string
 }
 @Component({
 	selector: 'ri-common-criteria-detail',
@@ -76,76 +76,76 @@ type AqlType = {
         TipAttributeDirectivesModule
     ]})
 export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit, CommonCriteriaValidationInterface<ExtendedRiCommCrit> {
-	gdtPrimaryList: string[];
-	searchOnAssetType: string;
-	requiredToolsEdit: boolean;
-	requiredToolChanged: boolean;
+	gdtPrimaryList: string[],
+	searchOnAssetType: string,
+	requiredToolsEdit: boolean,
+	requiredToolChanged: boolean,
 	customEditField: { assetName?: string; };
-	isDataModified: boolean;
-	riCommonCriteriaHistoryListGridContainer: string;
-	riCommonCriteriaHistoryListGenericName: string;
-	requiredToolsGridContainer: string;
-	requiredToolsGenericName: string;
-	isToleranceTypeCustom: boolean;
-	dataLoading: boolean;
-	oldMethod: string;
-	oldClassification: string;
-	critDate: Date | string;
-	instructionMemoText: string;
-	isScreenReadOnly: boolean;
-	measurementReqDisable: boolean;
-	toleranceControlDisable: boolean;
-	skillLevelElementArrayList: GeneratedElementType[];
-	skillLevelList: GInspSkillLevel[];
-	classCodeElementArrayList: GeneratedElementType[];
-	classCodeList: GClassCode[];
-	defectLocationList: GDefectLocation[];
-	defectLocationElementArrayList: GeneratedElementType[];
-	methodList: GSamplePlans[];
-	methodElementArrayList: GeneratedElementType[];
+	isDataModified: boolean,
+	riCommonCriteriaHistoryListGridContainer: string,
+	riCommonCriteriaHistoryListGenericName: string,
+	requiredToolsGridContainer: string,
+	requiredToolsGenericName: string,
+	isToleranceTypeCustom: boolean,
+	dataLoading: boolean,
+	oldMethod: string,
+	oldClassification: string,
+	critDate: Date | string,
+	instructionMemoText: string,
+	isScreenReadOnly: boolean,
+	measurementReqDisable: boolean,
+	toleranceControlDisable: boolean,
+	skillLevelElementArrayList: GeneratedElementType[],
+	skillLevelList: GInspSkillLevel[],
+	classCodeElementArrayList: GeneratedElementType[],
+	classCodeList: GClassCode[],
+	defectLocationList: GDefectLocation[],
+	defectLocationElementArrayList: GeneratedElementType[],
+	methodList: GSamplePlans[],
+	methodElementArrayList: GeneratedElementType[],
 	levelList: GSampleLevels[];
 	levelElementArrayList;
-	okExecute: string;
-	aqlDisable: boolean;
-	inspectionLevelDisable: boolean;
-	percentQtyDisable: boolean;
-	aql: number;
-	aqlArrayList: AqlType[];
-	dateExpires: any;
-	specMinDisable: boolean;
-	specMaxDisable: boolean;
-	bilateralToleranceDisable: boolean;
-	positiveToleranceDisable: boolean;
-	negativeToleranceDisable: boolean;
-	targetDisable: boolean;
-	auditMemoText: string;
-	methodDesc: string;
-	classificationCodeDesc: string;
-	skillLevelDesc: string;
-	inspectionLevelDesc: string;
-	assetRecordType: string;
-	searchOnAssetNumber: boolean;
-	searchOnAssetFamily: boolean;
-	reToolsEditRowIndex: any;
+	okExecute: string,
+	aqlDisable: boolean,
+	inspectionLevelDisable: boolean,
+	percentQtyDisable: boolean,
+	aql: number,
+	aqlArrayList: AqlType[],
+	dateExpires: any,
+	specMinDisable: boolean,
+	specMaxDisable: boolean,
+	bilateralToleranceDisable: boolean,
+	positiveToleranceDisable: boolean,
+	negativeToleranceDisable: boolean,
+	targetDisable: boolean,
+	auditMemoText: string,
+	methodDesc: string,
+	classificationCodeDesc: string,
+	skillLevelDesc: string,
+	inspectionLevelDesc: string,
+	assetRecordType: string,
+	searchOnAssetNumber: boolean,
+	searchOnAssetFamily: boolean,
+	reToolsEditRowIndex: any,
 	retrievalMethods: { method: string; }[];
-	customDataCalcGridData: any;
-	customDataCalcGridContainer: string;
-	editCustomDataRow: boolean;
-	numOfCurrentCustomRows: number;
-	currentCustomGrid: any;
-	customDataCalcGridInstance: any;
-	newCustomRowData: CustomDataType;
-	customDataCaptureView: any;
-	htmlEditor: dxHtmlEditor;
-	expanded: boolean;
+	customDataCalcGridData: any,
+	customDataCalcGridContainer: string,
+	editCustomDataRow: boolean,
+	numOfCurrentCustomRows: number,
+	currentCustomGrid: any,
+	customDataCalcGridInstance: any,
+	newCustomRowData: CustomDataType,
+	customDataCaptureView: any,
+	htmlEditor: dxHtmlEditor,
+	expanded: boolean,
 	toolNumberBtnDisable: { add: boolean; delete: boolean; save: boolean; cancel: boolean; };
-	riCommonCriteriaHistoryList: RiCommCritHist[];
-	riCommonCriteriaHistoryListGridConfig: TipGridConfig<RiCommCritHist>;
-	requiredToolsGridConfig: TipGridConfig<RiCritRequiredTools>;
-	dmTemplateAttachmentSettings: TipAttachmentSettings;
-	visibleAttachmentSettings: TipAttachmentSettings;
-	instructionAttachSettings: TipAttachmentSettings;
-	auditTextAttachSettings: TipAttachmentSettings;
+	riCommonCriteriaHistoryList: RiCommCritHist[],
+	riCommonCriteriaHistoryListGridConfig: TipGridConfig<RiCommCritHist>,
+	requiredToolsGridConfig: TipGridConfig<RiCritRequiredTools>,
+	dmTemplateAttachmentSettings: TipAttachmentSettings,
+	visibleAttachmentSettings: TipAttachmentSettings,
+	instructionAttachSettings: TipAttachmentSettings,
+	auditTextAttachSettings: TipAttachmentSettings,
 	accountabilityValues: { label: string; value: string; }[];
 
 	riCommonCritHistGridHelper: GridHelper;
@@ -194,9 +194,9 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         this.requiredToolChanged = false;
         this.customEditField = {};
         this.toolNumberBtnDisable = {
-            "add":    true,
+            "add": true,
             "delete": true,
-            "save":   true,
+            "save": true,
             "cancel": true
         };
 		this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
@@ -245,58 +245,58 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 
     initAttachmentBars(): void {
         this.dmTemplateAttachmentSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "RI",
+            "isViewOnly": false,
+            "moduleType": "RI",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "useDmTemplate":       true,
-            "excludeDocRev":       true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "useDmTemplate": true,
+            "excludeDocRev": true
         };
 
         this.visibleAttachmentSettings = {
-            "isViewOnly":             false,
-            "moduleType":             "RI",
-            "canInsertAttachment":    false,
-            "maxAttachmentSize":      0,
-            "allowProprietary":       false,
-            "canShowProprietary":     false,
-            "businessUnit":           "",
-            "attachmentGrp":          0,
-            "viewingDoc":             false,
+            "isViewOnly": false,
+            "moduleType": "RI",
+            "canInsertAttachment": false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
             "maxNumberOfAttachments": 1,
             "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG", "bmp" ],
-            "insertFileOnly":         true
+            "insertFileOnly": true
         };
 
         this.instructionAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "RI",
+            "isViewOnly": false,
+            "moduleType": "RI",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "excludeDocRev":       true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "excludeDocRev": true
         };
 
         this.auditTextAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "RI",
+            "isViewOnly": true,
+            "moduleType": "RI",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "excludeDocRev":       true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "excludeDocRev": true
         };
 
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
@@ -455,17 +455,17 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 
     isPlanCodeSpecial(): boolean {
         switch (this.domain.selectedListRow.planCode) {
-            case "F":
+            case "F":;
                 return true;
-            case "%":
+            case "%":;
                 return true;
-            case "AUTO":
+            case "AUTO":;
                 return true;
-            case "Z14":
+            case "Z14":;
                 return true;
-            case "1916":
+            case "1916":;
                 return true;
-            default:
+            default:;
                 return false;
         }
     }
@@ -546,18 +546,18 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 
                 if (!tarr.map(item => item.inspectionLevel).includes(this.domain.selectedListRow.inspectionLevel)) {
                     switch (level) {
-                        case 'Minor':
+                        case 'Minor':;
                             this.domain.selectedListRow.inspectionLevel = this.domain.riSetup.initMinorSampLvl1916;
                             break;
-                        case 'Major':
+                        case 'Major':;
                             this.domain.selectedListRow.inspectionLevel = this.domain.riSetup.initMajorSampLvl1916;
                             break;
-                        case 'Critical':
+                        case 'Critical':;
                             tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
                             this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName");
                             this.domain.selectedListRow.inspectionLevel = "1916-VII";
                             break;
-                        default:
+                        default:;
                             break;
                     }
                 } else if (level == 'Critical') {
@@ -567,8 +567,8 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                 }
                 break;
             }
-            case "Z14":
-            default:
+            case "Z14":;
+            default:;
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
                 tarr = this.levelList.filter( item => item.planCode == pcode || (!this.isPlanCodeSpecial() && !item.planCode) );
                 this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
@@ -603,12 +603,12 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                 let cls = this.domain.selectedListRow.classification;
                 let level = this.getFieldValue("classCriticalityCode", cls, "classification", this.classCodeList);
                 switch (level) {
-                    case 'Minor':
-                    case 'Major':
-                    case 'Critical':
+                    case 'Minor':;
+                    case 'Major':;
+                    case 'Critical':;
                         this.aqlDisable = true;
                         break;
-                    default:
+                    default:;
                         this.aqlDisable = false;
                         break;
                 }
@@ -655,16 +655,15 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     loadInstructionMemoText(): Promise<void> {
 		return new Promise<void>((resolve) => {
 			let memoTextReqDto: MemoRequestDTO = {
-				"moduleType":   "RI",
-				"rStatus":      "A",
-				"mtsn":         this.domain.selectedListRow.instMtsn,
+				"moduleType": "RI",
+				"rStatus": "A",
+				"mtsn": this.domain.selectedListRow.instMtsn,
 				"businessUnit": this.domain.selectedListRow.businessUnit,
-                "useHistory":   this.domain.isReactivatingRecord ? "T" : "F"
+                "useHistory": this.domain.isReactivatingRecord ? "T" : "F"
 			};
 	
 			if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-				return this.riCommonCriteriaDetailService.getMemoText(memoTextReqDto)
-					.subscribe(data => {
+				return this.riCommonCriteriaDetailService.getMemoText(memoTextReqDto).subscribe(data => {
 						if (data && data.memoHtml !== null && data.memoHtml !== "") {
 							this.instructionMemoText = data.memoHtml;
 							this.dataLoading = true;
@@ -687,7 +686,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 			if ( this.domain.selectedListRow && this.domain.selectedListRow.planCode && this.domain.selectedListRow.businessUnit ) {
 				let params = {
 					"businessUnit": this.domain.selectedListRow.businessUnit,
-					"planCode":     this.domain.selectedListRow.planCode
+					"planCode": this.domain.selectedListRow.planCode
 				};
 				this.riCommonCriteriaDetailService.getAqlSampleList( params ).subscribe( data =>{
 					if ( data.message ) {
@@ -705,7 +704,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 						this.aqlArrayList = [];
 						for (let item of initAqlArrayList) {
 							this.aqlArrayList.push({
-								"aql":   item,
+								"aql": item,
 								"order": index++
 							});
 						}
@@ -723,7 +722,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                 if (includeBlank) {
                     resultElementArrayList.push({ "value": '', "label": '' });
                 }
-                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push( {
                         "value": objectArrayToBeConverted[i][fieldName],
                         "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
@@ -735,7 +734,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
                 if (includeBlank) {
                     resultElementArrayList.push( "" );
                 }
-                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
                 }
                 resultElementArrayList.sort();
@@ -1056,7 +1055,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     openRiCommonCriteriaHistory(): void {
         if (this.domain.selectedListRow && this.domain.selectedListRow.riCommCritPk > 0) {
             let params: CriteriaBaseRequestDTO = {
-                "critCode":     this.domain.selectedListRow.critCode,
+                "critCode": this.domain.selectedListRow.critCode,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
             this.riCommonCriteriaDetailService.getRiCommCritHistory(params).subscribe(data =>{
@@ -1088,17 +1087,16 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 
     loadAuditInstructionMemoText (rowData): void {
         let memoTextReqDto = {
-            "moduleType":   "RI",
-            "rStatus":      "A",
-            "mtsn":         rowData.instMtsn,
+            "moduleType": "RI",
+            "rStatus": "A",
+            "mtsn": rowData.instMtsn,
             "businessUnit": rowData.businessUnit
         };
         this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
         this.auditTextAttachSettings.businessUnit = rowData.businessUnit;
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            this.riCommonCriteriaDetailService.getMemoHistText( memoTextReqDto )
-                .subscribe( data => {
-                    this.auditMemoText = data.text;
+            this.riCommonCriteriaDetailService.getMemoHistText( memoTextReqDto ).subscribe( data => {
+                    this.auditMemoText = data.text
                 } );
         } else {
             this.auditMemoText = "";
@@ -1137,7 +1135,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         let gridConfig = GridComponent.getGridDefaultConfig(this.requiredToolsGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.riCommonCriteriaDetailService.getrequiredToolsGridColumns( this.vari[0] );
         gridConfig['editing'] = {
-            "newRowPosition": 'last',
+            "newRowPosition": 'last'
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
@@ -1251,7 +1249,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     }
 
     getCustomDataCalcGridConfig(): TipGridConfig<any> {
-        let gridConfig =  GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer)
+        let gridConfig =  GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer);
         gridConfig.columns = this.riCommonCriteriaDetailService.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {}, this.retrievalMethods);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -1265,13 +1263,13 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             "mode": "none"
         };
         gridConfig.headerFilter =  {
-            "visible":     false,
+            "visible": false,
             "allowSearch": false
         };
         gridConfig['selection'] = { "mode": 'single' };
 		gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.onContentReady = ( e ) => {
             this.customDataCalcGridInstance = e.component;
@@ -1344,8 +1342,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         let rowKeys = this.customDataCalcGridInstance.getSelectedRowKeys();
         if (rowKeys.length > 0) {
             let warningMessage = this.getVariMessage(this.vari[0].DELETE_RECORD_CONFIRM);
-            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         rowKeys.forEach( (row) => {
                             // TODO: Fix hlog usage - $log.info('clickDelete row', row);
@@ -1371,9 +1368,9 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     loadCustomElements(): void {
         this.editCustomDataRow = false;
         let params: CustomElementGetRequestDTO = {
-            "moduleFk":   this.domain.selectedListRow.riCommCritPk,
-            "moduleRev":  this.domain.selectedListRow.critRev,
-            "moduleName": "RIC",
+            "moduleFk": this.domain.selectedListRow.riCommCritPk,
+            "moduleRev": this.domain.selectedListRow.critRev,
+            "moduleName": "RIC"
         };
         this.customDataCaptureView = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
@@ -1418,27 +1415,27 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 
     createNewCustomElement(): void {
         this.domain.segmentRecord = {
-            "guiElementsPk":      0,
-            "businessUnit":       this.userData.businessUnit,
-            "moduleName":         "RIC",
-            "loginId":            this.userData.loginId,
-            "elementType":        "customDataCalculation",
-            "label":              'RI - ' + this.domain.selectedListRow.critCode,
-            "isVisible":          true,
-            "canDelete":          true,
-            "mruCapable":         'F',
+            "guiElementsPk": 0,
+            "businessUnit": this.userData.businessUnit,
+            "moduleName": "RIC",
+            "loginId": this.userData.loginId,
+            "elementType": "customDataCalculation",
+            "label": 'RI - ' + this.domain.selectedListRow.critCode,
+            "isVisible": true,
+            "canDelete": true,
+            "mruCapable": 'F',
             "appliesToOperation": 'F',
-            "appliesToAM":        'F',
-            "appliesToDM":        'F',
-            "appliesToGT":        'F',
-            "appliesToSN":        'F',
-            "appliesToCA":        'F',
-            "appliesToNC":        'F',
-            "appliesToCH":        'F',
-            "appliesToRI":        'T',
-            "appliesToIP":        'F',
-            "appliesToSR":        'F',
-            "dataCaptureLevel":   'O'
+            "appliesToAM": 'F',
+            "appliesToDM": 'F',
+            "appliesToGT": 'F',
+            "appliesToSN": 'F',
+            "appliesToCA": 'F',
+            "appliesToNC": 'F',
+            "appliesToCH": 'F',
+            "appliesToRI": 'T',
+            "appliesToIP": 'F',
+            "appliesToSR": 'F',
+            "dataCaptureLevel": 'O'
         };
     }
 
@@ -1449,7 +1446,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             let customAttributes: any = {};
             if (this.customDataCalcGridData && this.customDataCalcGridData.length > 0) {
                 let index = 0;
-                for (; index < this.customDataCalcGridData.length ;) {
+                for (, index < this.customDataCalcGridData.length ;) {
                     let row = this.customDataCalcGridData[index];
                     if (row.retrievalMethod == "Formula" && row.formula == "") {
                         let warningMessage = this.vari[0].A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
@@ -1486,10 +1483,10 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 	showInfoDrilldownFrom(fieldData, caption, type): void {
         if (!isNullOrEmpty(fieldData) && type != null) {
             let params = {
-                "drilldownSn":    fieldData,
+                "drilldownSn": fieldData,
                 "drilldownValue": "COM",
-                "businessUnit":   this.userData.businessUnit,
-                "drilldownType":  type
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
             };
             this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(caption, params);
@@ -1596,9 +1593,9 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
             let url = this.vari[0].GET_REQUEST_URL_PREFIX;
             let params = {
-                "deviceId":      this.domain.selectedListRow.machineDataDeviceId ? this.domain.selectedListRow.machineDataDeviceId : "",
-                "testName":      this.domain.selectedListRow.machineDataTestName ? this.domain.selectedListRow.machineDataTestName : "",
-                "orderNumber":   "",
+                "deviceId": this.domain.selectedListRow.machineDataDeviceId ? this.domain.selectedListRow.machineDataDeviceId : "",
+                "testName": this.domain.selectedListRow.machineDataTestName ? this.domain.selectedListRow.machineDataTestName : "",
+                "orderNumber": "",
                 "operationCode": ""
             };
             this.riCommonCriteriaDetailService.getInspectMachineFuncResponse(url, params).then(data=>{
@@ -1615,22 +1612,22 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 
     validateNumberValue(field: string): void {
         switch (field) {
-            case "specMin":
+            case "specMin":;
                 this.domain.selectedListRow.specMin = Number(this.getValidFloatingNumber(this.domain.selectedListRow.specMin.toString()));
                 break;
-            case "specMax":
+            case "specMax":;
                 this.domain.selectedListRow.specMax = Number(this.getValidFloatingNumber(this.domain.selectedListRow.specMax.toString()));
                 break;
-            case "target":
+            case "target":;
                 this.domain.selectedListRow.target = Number(this.getValidFloatingNumber(this.domain.selectedListRow.target.toString()));
                 break;
-            case "positiveTolerance":
+            case "positiveTolerance":;
                 this.domain.selectedListRow.positiveTolerance = Number(this.getValidFloatingNumber(this.domain.selectedListRow.positiveTolerance.toString()));
                 break;
-            case "negativeTolerance":
+            case "negativeTolerance":;
                 this.domain.selectedListRow.negativeTolerance = Number(this.getValidFloatingNumber(this.domain.selectedListRow.negativeTolerance.toString()));
                 break;
-            case "bilateralTolerance":
+            case "bilateralTolerance":;
                 this.domain.selectedListRow.bilateralTolerance = Number(this.getValidFloatingNumber(this.domain.selectedListRow.bilateralTolerance.toString()));
                 break;
         }

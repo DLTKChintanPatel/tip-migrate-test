@@ -31,15 +31,15 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
     @Input() lang: any;
     @Output() cancelfunction= new EventEmitter<any>();
     @Output() okfunction= new EventEmitter<any>();
-    assocaitedSubTierSuppliersGridConfig: TipGridConfig<any>;
-    associatedSubTierSuppliersGridContainer: string;
-    associatedSubTierSuppliersGridGenericName: string;
-    isCreatingNewRecord: boolean;
-    allValidSupplier: any[];
-    screenName: string;
-    selectedSubTierRecordIndex: number;
-    selectedSubTierRecord:any;
-    id: number;
+    assocaitedSubTierSuppliersGridConfig: TipGridConfig<any>,
+    associatedSubTierSuppliersGridContainer: string,
+    associatedSubTierSuppliersGridGenericName: string,
+    isCreatingNewRecord: boolean,
+    allValidSupplier: any[],
+    screenName: string,
+    selectedSubTierRecordIndex: number,
+    selectedSubTierRecord: any,
+    id: number,
     isFirstTime: boolean;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>()
@@ -123,7 +123,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
             "mode": 'single'
         };
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": true
         };
         let superOnContentReady = gridConfig['onContentReady'];
@@ -180,16 +180,16 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
     addNewRecord() {
         this.isCreatingNewRecord = true;
         let newSubTierRecord = {
-            "isNew":               true,
+            "isNew": true,
             "associatedToReceipt": true,
-            "supplierName":        null,
-            "tier":                null,
-            "supplierNumber":      null,
-            "supplierStatus":      null,
-            "mrpstatus":           null,
-            "businessUnit":        this.userData.businessUnit,
-            "siteCode":            this.domain.currentSelectedRI.siteCode,
-            "newSubTierId":        this.id++
+            "supplierName": null,
+            "tier": null,
+            "supplierNumber": null,
+            "supplierStatus": null,
+            "mrpstatus": null,
+            "businessUnit": this.userData.businessUnit,
+            "siteCode": this.domain.currentSelectedRI.siteCode,
+            "newSubTierId": this.id++
         };
 
         this.domain.riAssociatedSubTierSuppliersGridData.push(newSubTierRecord);
@@ -237,12 +237,12 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
     }
 
     validateNewRiSubTiers(riSubTierList) {
-        let subTierList = riSubTierList.filter(item => (item.isNew && item.associatedToReceipt))
+        let subTierList = riSubTierList.filter(item => (item.isNew && item.associatedToReceipt));
             .map(item => item.supplierNumber);
         if (subTierList.length > 0) {
             let params: any = {
                 "supplierNumList": [ ... new Set(subTierList) ],
-                "businessUnit":    this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             return firstValueFrom( this.angularDataService.validateGVendor(params).pipe(map(response => response.body))).then(data => {
                 if (data.suppliers != null && data.suppliers.length > 0) {
@@ -304,8 +304,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
 
         return new Promise((resolve, reject) => {
             if (valid === false) {
-                this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_SUPPLIER_NUMBER_OR_SUPPLIER_NANE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK)
-                    .then(() => {
+                this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_SUPPLIER_NUMBER_OR_SUPPLIER_NANE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         resolve(false);
                     });
             } else {
@@ -318,7 +317,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
         return this.checkSupplierNumberOrName(riSubTierList).then(res => {
             if (res === true) {
                 return this.validateNewRiSubTiers(riSubTierList).then(result =>{
-                    return result;
+                    return result
                 });
             } else {
                 return false;

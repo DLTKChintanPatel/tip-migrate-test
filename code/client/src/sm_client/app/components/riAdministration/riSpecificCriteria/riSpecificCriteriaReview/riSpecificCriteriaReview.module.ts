@@ -25,7 +25,7 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
   }
 ]),
         RiSpecificCriteriaReview
-    ],
+    ]
 })
 class RiSpecificCriteriaReviewModule { }
 

@@ -28,7 +28,7 @@ import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/t
   }
 ]),
         GtProcessIdent
-    ],
+    ]
 })
 class GtProcessIdentModule { }
 

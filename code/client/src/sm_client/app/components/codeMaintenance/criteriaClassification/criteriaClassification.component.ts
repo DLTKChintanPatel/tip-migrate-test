@@ -26,12 +26,12 @@ import * as lodash from 'lodash'
 
   export class CriteriaClassification extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
 
-    domain: CriteriaClassificationDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    userData: any;
+    domain: CriteriaClassificationDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    userData: any,
     criteriaClassificationService: CriteriaClassificationService;
 
     constructor(criteriaClassificationService: CriteriaClassificationService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -62,8 +62,7 @@ import * as lodash from 'lodash'
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord('I');
                 }
@@ -73,8 +72,7 @@ import * as lodash from 'lodash'
     openReactiveConfirmModal() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].CRITERIA_CLASSIFICATION);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord('A');
                 }
@@ -83,9 +81,9 @@ import * as lodash from 'lodash'
 
     deleteOrReactivateSelectedRecord(rStatus) {
         let params = {
-            "classCode":      this.domain.currentSelectedRecord,
-            "businessUnit":   this.userData.businessUnit,
-            "isNew":          false,
+            "classCode": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
+            "isNew": false,
             "isReactivating": rStatus == "A" ? true : false
         };
 

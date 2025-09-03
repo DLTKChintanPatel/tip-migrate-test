@@ -25,6 +25,6 @@ import { TmPersonnelClassComponent }  from './tmPersonnelClass.component';
         TmPersonnelClassListModule,
         TmPersonnelClassFormViewModule,
         TmPersonnelClassComponent
-    ],
+    ]
 })
 export class TmPersonnelClassModule { }

@@ -20,11 +20,11 @@ import { QueryBuilderModule } from 'src/sm_client/app/components/tipBasicCompone
         RouterModule.forChild([
   {
    path: '',
-    loadComponent: () => import('./tmPersonnelToSkillRelationList.component').then(m => m.Component),
+    loadComponent: () => import('./tmPersonnelToSkillRelationList.component').then(m => m.Component)
   }
 ]),
         TmPersonnelToSkillRelationListComponent
-    ],
+    ]
 })
 class TmPersonnelToSkillRelationListModule {};
 export { TmPersonnelToSkillRelationListModule };

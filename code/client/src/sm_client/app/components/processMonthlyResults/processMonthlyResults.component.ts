@@ -29,7 +29,7 @@ import { RouterModule } from '@angular/router';
   ]
 })
 export class ProcessMonthlyResults extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy{
-    processMonthlyResultsService: ProcessMonthlyResultsService;
+    processMonthlyResultsService: ProcessMonthlyResultsService,
     domain: ProcessMonthlyResultsDomain;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();

@@ -36,6 +36,6 @@ import { ChTypeRelSourceCodeModule } from './chTypeRelSourceCode/ChTypeRelSource
         ChTypeRelApprovalGroupModule,
         ChTypeRelProcessReportTypeModule,
         ChTypeRelationsComponent
-    ],
+    ]
 })
 export class ChTypeRelationsModule {  }

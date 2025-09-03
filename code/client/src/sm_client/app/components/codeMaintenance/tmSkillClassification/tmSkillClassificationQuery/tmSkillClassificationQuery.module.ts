@@ -25,7 +25,7 @@ import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TmSkillClassificationQuery
-    ],
+    ]
 })
 class TmSkillClassificationQueryModule { }
 

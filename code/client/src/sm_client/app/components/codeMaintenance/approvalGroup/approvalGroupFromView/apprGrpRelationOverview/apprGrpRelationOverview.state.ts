@@ -8,11 +8,11 @@ import { ApprGrpRelationOverviewComponent } from './apprGrpRelationOverview.comp
 
   name: "app.approvalgroup.approvalgroupformview.apprgrprelationoverview",
   url: "/apprgrprelationoverview",
-  component: ApprGrpRelationOverviewComponent,
+  component: ApprGrpRelationOverviewComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ApprGrpRelationOverviewComponent } from './apprGrpRelationOverview.comp
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/apprgrprelationoverview'])
+// this.router.navigate(['/apprgrprelationoverview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('apprGrpRelationOverview')])
+// this.router.navigate([this.navigationService.getRouteForState('apprGrpRelationOverview')]);

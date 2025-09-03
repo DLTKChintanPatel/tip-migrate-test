@@ -31,7 +31,7 @@ import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/gene
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         CapabilityCode
-    ],
+    ]
 })
 class CapabilityCodeModule { }
 

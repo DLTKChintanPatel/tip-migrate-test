@@ -36,13 +36,13 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class FmeEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    fmeEscalationFormViewService: FmeEscalationFormViewService;
-    angularDataService: AngularDataService;
-    domain: FmeEscalationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    newFmeEscalationRecord: any;
-    record: FmeRecord;
-    vari: any[];
+    fmeEscalationFormViewService: FmeEscalationFormViewService,
+    angularDataService: AngularDataService,
+    domain: FmeEscalationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    newFmeEscalationRecord: any,
+    record: FmeRecord,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -76,12 +76,12 @@ export class FmeEscalationFormView extends BaseComponentController implements On
                     if (success) {
                         this.record.nextEscDate =  dateToFrmtDate(this.record.nextEscDate);
                         let params = {
-                            "fmeRecord":      this.record,
-                            "fmeType":        this.domain.queriedData.fmeType ? this.domain.queriedData.fmeType : null,
-                            "fmeNumber":      this.domain.queriedData.fmeNumber ? this.domain.queriedData.fmeNumber : null,
-                            "nextEscDate":    this.domain.queriedData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
-                            "businessUnit":   this.userData.businessUnit,
-                            "selectedStatus": this.domain.queriedData.selectedStatus,
+                            "fmeRecord": this.record,
+                            "fmeType": this.domain.queriedData.fmeType ? this.domain.queriedData.fmeType : null,
+                            "fmeNumber": this.domain.queriedData.fmeNumber ? this.domain.queriedData.fmeNumber : null,
+                            "nextEscDate": this.domain.queriedData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
+                            "businessUnit": this.userData.businessUnit,
+                            "selectedStatus": this.domain.queriedData.selectedStatus
                         };
                         this.fmeEscalationFormViewService.saveFmeEscalationData(params).subscribe(data => {
                             // TODO: Fix hlog usage - $log.info('saveFmeEscalationData: ', data);
@@ -133,7 +133,7 @@ export class FmeEscalationFormView extends BaseComponentController implements On
         return new Promise((resolve, reject) => {
             if (this.domain.isRecordEdited() && this.record.lastEscLoginid) {
                 let params = {
-                    "loginId":      this.record.lastEscLoginid,
+                    "loginId": this.record.lastEscLoginid,
                     "businessUnit": this.userData.businessUnit
                 };
                 this.fmeEscalationFormViewService.validateAssignToData( params ).subscribe( data =>{
@@ -182,8 +182,8 @@ export class FmeEscalationFormView extends BaseComponentController implements On
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -191,8 +191,8 @@ export class FmeEscalationFormView extends BaseComponentController implements On
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

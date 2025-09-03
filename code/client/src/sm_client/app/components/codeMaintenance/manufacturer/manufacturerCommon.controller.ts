@@ -8,7 +8,7 @@ import { ManufacturerDomain } from './manufacturer.domain';
 import BaseComponentController from '../../baseComponent.controller';
 
 export class ManufacturerCommonController extends BaseComponentController {
-    manufacturerDomain: ManufacturerDomain;
+    manufacturerDomain: ManufacturerDomain,
     issuingAgencyCodeOptions: string[];
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, manufacturerDomain: ManufacturerDomain, tipSharedService: TipSharedService, private router: Router) {
             super(name, angularDataService, navigationService, manufacturerDomain, tipSharedService);

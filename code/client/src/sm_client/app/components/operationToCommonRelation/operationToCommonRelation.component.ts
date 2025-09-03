@@ -18,15 +18,15 @@ import { NavigationService } from '../../services/navigation.service';
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class OperationToCommonRelation extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit{
 
-    angularDataService: AngularDataService;
-    operationToCommonRelationService: OperationToCommonRelationService;
-    domain: OperationToCommonRelationDomain;
-    navigationService: NavigationService;
-    operationToCommmonRelationService: OperationToCommonRelationService;
+    angularDataService: AngularDataService,
+    operationToCommonRelationService: OperationToCommonRelationService,
+    domain: OperationToCommonRelationDomain,
+    navigationService: NavigationService,
+    operationToCommmonRelationService: OperationToCommonRelationService,
     tipSharedService: TipSharedService;
 
     constructor ( operationToCommonRelationService:OperationToCommonRelationService, operationToCommonRelationDomain: OperationToCommonRelationDomain, tipSharedService: TipSharedService ) {
@@ -49,7 +49,7 @@ export class OperationToCommonRelation extends BaseComponentController implement
     }
 
     ngOnDestroy(): void {
-        super.onDestroy()
+        super.onDestroy();
     }
 
     ngAfterViewInit(): void {

@@ -8,7 +8,7 @@ import { SaveOrUpdateSrLetterDistributionRequestDTO } from "src/sm_client/app/co
 import { SrCategoryListRequestDTO } from "src/sm_client/app/common/dataservice/dto/srCategoryListRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class LetterDistributionService {
     constructor(private angularDataService: AngularDataService) {

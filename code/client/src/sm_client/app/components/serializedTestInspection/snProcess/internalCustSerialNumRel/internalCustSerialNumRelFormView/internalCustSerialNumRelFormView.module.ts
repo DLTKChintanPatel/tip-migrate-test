@@ -33,7 +33,7 @@ import {ContractFindFormModule} from "src/sm_client/app/components/common/findFo
         LocationFindFormModule,
         ProjectFindFormModule,
         ContractFindFormModule,
-        InternalCustSerialNumRelFormView],
+        InternalCustSerialNumRelFormView]
 })
 class InternalCustSerialNumRelFormViewModule { }
 

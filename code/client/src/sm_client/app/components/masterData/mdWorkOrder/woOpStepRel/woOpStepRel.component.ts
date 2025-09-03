@@ -53,31 +53,31 @@ export type WoOpStepRelAuditParam = {
 export class WOOpStepRelComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     
     isScreenReadOnly: boolean;;
-    viewOnly: boolean;
-    stepOrderAttachSettings: TipAttachmentSettings;
-    auditTrailRouteRev: number;
-    maxRouteRev: number;
-    woOpStepRelGridCanEdit: boolean;
-    gridCanEdit: boolean;
-    workOrderStepGridContainer: string;
-    workOrderStepGridGenericName: string;
-    operationCodes: GOperation[];
-    gridListConfig: TipGridConfig<WoOpStepResultTextDTO>;
-    allowEditRouteFromHost: boolean;
-    opStepListGridData: WoOpStepResultTextDTO[];
-    opStepListGridDataCopy: WoOpStepResultTextDTO[];
-    opRecordedEdited: boolean;
-    opNewRecord: boolean;
-    newRec: number;
-    continueModel: Function;
-    updatedOpSteps: WoOpStepResultTextDTO[];
-    selectedStepIndex: number;
-    operationNotes: string;
+    viewOnly: boolean,
+    stepOrderAttachSettings: TipAttachmentSettings,
+    auditTrailRouteRev: number,
+    maxRouteRev: number,
+    woOpStepRelGridCanEdit: boolean,
+    gridCanEdit: boolean,
+    workOrderStepGridContainer: string,
+    workOrderStepGridGenericName: string,
+    operationCodes: GOperation[],
+    gridListConfig: TipGridConfig<WoOpStepResultTextDTO>,
+    allowEditRouteFromHost: boolean,
+    opStepListGridData: WoOpStepResultTextDTO[],
+    opStepListGridDataCopy: WoOpStepResultTextDTO[],
+    opRecordedEdited: boolean,
+    opNewRecord: boolean,
+    newRec: number,
+    continueModel: Function,
+    updatedOpSteps: WoOpStepResultTextDTO[],
+    selectedStepIndex: number,
+    operationNotes: string,
     selectedStep: WoOpStepResultTextDTO = {};
-    workOrderStepGridHelper: GridHelper;
+    workOrderStepGridHelper: GridHelper,
     selectedStepCopy: WoOpStepResultTextDTO = {};
-    gridKey: WoOpStepResultTextDTO;
-    index: number;
+    gridKey: WoOpStepResultTextDTO,
+    index: number,
     lookUpParams: any = {};
     isApplied: boolean;
     // We use a negative placeholderGroupId to uniquely track the order of newly added steps, ensuring they don't conflict with the group ids of already saved steps.
@@ -156,15 +156,15 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         }
 
         this.stepOrderAttachSettings = {
-            "isViewOnly":          this.domain.screenIsViewOnly || this.viewOnly,
-            "moduleType":          "G",
+            "isViewOnly": this.domain.screenIsViewOnly || this.viewOnly,
+            "moduleType": "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.stepOrderAttachSettings);
@@ -232,26 +232,26 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         this.opRecordedEdited = true;
         this.opNewRecord = true;
         let params: WoOpStepResultTextDTO = {
-            "stepOrderSub":           1,
-            "altOperation":           "N",
-            "launchExternalType":     "N",
-            "opControlInspection":    'F',
+            "stepOrderSub": 1,
+            "altOperation": "N",
+            "launchExternalType": "N",
+            "opControlInspection": 'F',
             "opControlManufacturing": 'F',
-            "opControlOsp":           'F',
-            "fromHost":               'F',
-            "workOrder":              this.domain.selectedListRow.workOrder,
-            "reworkStep":             'F',
-            "businessUnit":           this.userData.businessUnit,
-            "hostItemid":             0,
-            "RStatus":                'A',
+            "opControlOsp": 'F',
+            "fromHost": 'F',
+            "workOrder": this.domain.selectedListRow.workOrder,
+            "reworkStep": 'F',
+            "businessUnit": this.userData.businessUnit,
+            "hostItemid": 0,
+            "RStatus": 'A',
             "stepOrderAttachmentGrp": 0,
-            "stepOrderMtsn":          0,
-            "text":                   "",
-            "textEdited":             false,
-            "planApprovalStatus":     "APPROVED",
-            "mfgPercentageCmplt":     0,
-            "stepQty":                this.domain.selectedListRow.orderQty,
-            "groupId":                this.placeholderGroupId--
+            "stepOrderMtsn": 0,
+            "text": "",
+            "textEdited": false,
+            "planApprovalStatus": "APPROVED",
+            "mfgPercentageCmplt": 0,
+            "stepQty": this.domain.selectedListRow.orderQty,
+            "groupId": this.placeholderGroupId--
         };
         this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
         if (this.selectedStepIndex > this.opStepListGridData.length) {
@@ -332,9 +332,9 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                         // then we can just merge these two operations to a single row like an update works. - ticket-2135279
                         let mergedStep: WoOpStepResultTextDTO = {
                             ...selectedStep,
-                            gworkOrderOperStepsPk:  this.updatedOpSteps[i].gworkOrderOperStepsPk,
-                            stepSn:                 this.updatedOpSteps[i].stepSn,
-                            groupId:                this.updatedOpSteps[i].groupId,
+                            gworkOrderOperStepsPk: this.updatedOpSteps[i].gworkOrderOperStepsPk,
+                            stepSn: this.updatedOpSteps[i].stepSn,
+                            groupId: this.updatedOpSteps[i].groupId
                         }
 
                         this.updatedOpSteps[i] = mergedStep;
@@ -402,18 +402,18 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
     deleteStepRelation(): void {
         let request: NonconformanceGetRequestDTO = {
-            "loginId":        this.userData.loginId,
-            "businessUnit":   this.userData.businessUnit,
-            "workOrder":      this.selectedStep.workOrder,
-            "operationCode":  this.selectedStep.operationCode,
-            "stepOrder":      this.selectedStep.stepOrder,
-            "stepOrderSub":   this.selectedStep.stepOrderSub
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "workOrder": this.selectedStep.workOrder,
+            "operationCode": this.selectedStep.operationCode,
+            "stepOrder": this.selectedStep.stepOrder,
+            "stepOrderSub": this.selectedStep.stepOrderSub
         };
         this.nonconformanceService.getNcRecordList(request)
             .subscribe(data => {
-                let doesNcExist = false;
+                let doesNcExist = false,
                 if(!data.message) {
-                    for(var i = 0;i < data.ncList.length; i++) {
+                    for (var i = 0; i < data.ncList.length; i++) {
                         if(data.ncList[i].ncStatus != 'VD') {
                             doesNcExist = true;
                         }
@@ -465,15 +465,14 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 }
             });
             let params: SaveWorkOrderDataRequestDTO = {
-                "businessUnit":         this.userData.businessUnit,
-                "isNew":                false,
-                "workOrderRecord":      this.convertDatesForServer(this.domain.selectedListRow),
+                "businessUnit": this.userData.businessUnit,
+                "isNew": false,
+                "workOrderRecord": this.convertDatesForServer(this.domain.selectedListRow),
                 "woOperationStepsList": this.updatedOpSteps,
                 //skip adding a template
-                "skipSpecificRouting":  true,
+                "skipSpecificRouting": true
             };
-            this.woOpStepRelService.saveOrUpdateWorkOrderData(params)
-                .subscribe(data => {
+            this.woOpStepRelService.saveOrUpdateWorkOrderData(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('operationList: ', data);
                     if (data.message) {
                         let warningMessage = data.message;
@@ -551,8 +550,8 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling.mode = "standard";
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": this.domain.active && !this.domain.screenIsViewOnly && this.canEditSteps() && !this.viewOnly,
+            "mode": 'cell',
+            "allowUpdating": this.domain.active && !this.domain.screenIsViewOnly && this.canEditSteps() && !this.viewOnly
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -584,7 +583,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         gridConfig.onRowPrepared = (e) => {
             // TODO: Fix hlog usage - $log.info('onRowPrepared', e);
             if (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost) {
-                e.rowElement.classList.add('disabled-row')
+                e.rowElement.classList.add('disabled-row');
             }
         };
 
@@ -804,22 +803,22 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             return;
         }
         switch(options.column.name) {
-            case "deptCode":
+            case "deptCode":;
                 this.departmentFind(index);
                 break;
-            case "processCode":
+            case "processCode":;
                 this.openProcessCodeFindForm(index);
                 break;
-            case "toolNum":
+            case "toolNum":;
                 this.openAssetNumberFindFormModal(index);
                 break;
-            case "skillLevel":
+            case "skillLevel":;
                 this.openSkillLevelFindFormModal(index);
                 break;
-            case "workCenter":
+            case "workCenter":;
                 this.workCenterFind(index);
                 break;
-            case "operationCode":
+            case "operationCode":;
                 this.openOperationFindForm(index);
                 break;
         }
@@ -871,13 +870,12 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     getRouteCodeData(isFromNavigation: boolean): void {
         if (this.domain.selectedListRow && this.auditTrailRouteRev <= this.domain.selectedListRow.routeRev && this.auditTrailRouteRev != null) {
             let params: WoOpStepRelRequestDTO = {
-                "workOrder":    this.domain.selectedListRow.workOrder,
-                "routeRev":     this.auditTrailRouteRev,
+                "workOrder": this.domain.selectedListRow.workOrder,
+                "routeRev": this.auditTrailRouteRev,
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.woOpStepRelService.getWoOpStepRel(params)
-                .subscribe(data => {
+            this.woOpStepRelService.getWoOpStepRel(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('operationList: ', data);
                     if (data.message) {
                         let warningMessage = data.message;
@@ -914,7 +912,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
     getOperationCodes(): Promise<void> {
         let params: BaseRequestDTO = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
 
         return firstValueFrom(this.woOpStepRelService.getAllRoutingOpCodes(params)).then(data => {
@@ -935,7 +933,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         if (data) {
             this.stepOrderAttachSettings.isViewOnly = this.domain.screenIsViewOnly
                 || (data.fromHost == 'T' && !this.allowEditRouteFromHost)
-                || !this.canEditSteps()
+                || !this.canEditSteps();
                 || this.viewOnly
                 || (this.auditTrailRouteRev != this.domain.selectedListRow.routeRev);
             this.stepOrderAttachSettings.attachmentGrp = data.stepOrderAttachmentGrp;
@@ -1045,7 +1043,7 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
         return  this.viewOnly || this.domain.active == false || this.domain.screenIsViewOnly == true
             || (this.domain.workInstructions.selectedOperationStep 
                 && (this.domain.workInstructions.selectedOperationStep.operationStatus == 'C' ))
-            || !this.canEditSteps()
+            || !this.canEditSteps();
             || (this.selectedStep && this.selectedStep.fromHost == 'T' && !this.allowEditRouteFromHost)
             || (this.auditTrailRouteRev != this.domain.selectedListRow.routeRev);
      }
@@ -1059,9 +1057,9 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                 this.stepOrderAttachComponent.settings.dmWhereUsedDTOList.push({
                     prevAttachGrp: prevOpStep ? prevOpStep.stepOrderAttachmentGrp : 0,
                     attachmentGrp: savedOpStep.stepOrderAttachmentGrp,
-                    moduleType:    this.stepOrderAttachComponent.settings.moduleType,
-                    businessUnit:  this.stepOrderAttachComponent.settings.businessUnit,
-                    operationCode: savedOpStep.operationCode,
+                    moduleType: this.stepOrderAttachComponent.settings.moduleType,
+                    businessUnit: this.stepOrderAttachComponent.settings.businessUnit,
+                    operationCode: savedOpStep.operationCode
                 });
             }
         };
@@ -1071,8 +1069,8 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.opRecordedEdited || !this.isApplied) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -1080,8 +1078,8 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -1098,16 +1096,16 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
 
     getWoOpRelDataForSpecificRouteRevision(nav: string): void {
         switch (nav) {
-            case 'first':
+            case 'first':;
                 this.auditTrailRouteRev = 1;
                 break;
-            case 'prev':
+            case 'prev':;
                 this.auditTrailRouteRev--;
                 break;
-            case 'next':
+            case 'next':;
                 this.auditTrailRouteRev++;
                 break;
-            case 'last':
+            case 'last':;
                 this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
                 break;
         }
@@ -1144,9 +1142,9 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             }
         });
         let params: WoOpStepRelAuditParam = {
-            "workOrder":    this.domain.selectedListRow.workOrder,
+            "workOrder": this.domain.selectedListRow.workOrder,
             "businessUnit": this.userData.businessUnit,
-            "stepOrderParam":   stepParams
+            "stepOrderParam": stepParams
         }
         this.domain.auditTrailComponent.loadComponent().then(element => {
             element.showAuditTrail("WO_OP", JSON.stringify(params), this.domain.selectedListRow.businessUnit);

@@ -26,25 +26,25 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
 	RelationTabInterface<CaTypeCorrectCdRelDTO, CaTypeDomain, CaTypeRelCorrectiveActionService> {
 
-	domain: CaTypeDomain;
-	relationService: CaTypeRelCorrectiveActionService;
-	selectedRelationIndex: number;
-	selectedRelation: CaTypeCorrectCdRelDTO;
-	selectedRelationOriginalData: CaTypeCorrectCdRelDTO;
-	relationIsScreenReadOnly: boolean;
-	isCreatingNewRelation: boolean;
-	disableDeleteButton: boolean;
-	selectMultipleRelation: boolean;
-	gridData: CaTypeCorrectCdRelDTO[];
-	gridHelper: GridHelper;
-	gridConfig: TipGridConfig<CaTypeCorrectCdRelDTO>;
-	gridContainer: string;
-	gridContainerGenericName: string;
+	domain: CaTypeDomain,
+	relationService: CaTypeRelCorrectiveActionService,
+	selectedRelationIndex: number,
+	selectedRelation: CaTypeCorrectCdRelDTO,
+	selectedRelationOriginalData: CaTypeCorrectCdRelDTO,
+	relationIsScreenReadOnly: boolean,
+	isCreatingNewRelation: boolean,
+	disableDeleteButton: boolean,
+	selectMultipleRelation: boolean,
+	gridData: CaTypeCorrectCdRelDTO[],
+	gridHelper: GridHelper,
+	gridConfig: TipGridConfig<CaTypeCorrectCdRelDTO>,
+	gridContainer: string,
+	gridContainerGenericName: string,
 	parentScope: CaTypeRelCorrectiveAction;
 
 	@ViewChild("caTypeRelCorrectCodeGrid") dataGrid: GridComponent;
@@ -125,7 +125,7 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
 
 	getGridConfig() {
 		let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-		let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeCorrectCdRelDTO,
+		let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeCorrectCdRelDTO;
 			CaTypeDomain, CaTypeRelCorrectiveActionService>(this, gridColumns, this.domain);
 
 		gridConfig.onCellClick = (e) => {
@@ -277,8 +277,7 @@ export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements
 	}
 
 	openDeleteRelationConfirmation() {
-		this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-		.then(response => {
+		this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 			if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 				this.deleteRelation();
 			}

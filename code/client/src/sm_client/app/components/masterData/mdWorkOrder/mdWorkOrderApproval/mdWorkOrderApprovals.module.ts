@@ -21,7 +21,7 @@ import { MdWorkOrderApprovalsComponent } from "./mdWorkOrderApprovals.component"
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         MdWorkOrderApprovalsComponent
-    ],
+    ]
 })
 class MdWorkOrderApprovalsModule {};
 

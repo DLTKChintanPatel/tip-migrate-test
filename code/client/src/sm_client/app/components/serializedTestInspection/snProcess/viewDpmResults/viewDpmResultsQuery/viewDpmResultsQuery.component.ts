@@ -40,13 +40,13 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class ViewDpmResultsQuery extends BaseComponentController implements OnInit, OnDestroy {
-    viewDpmResultsQueryService: ViewDpmResultsQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ViewDpmResultsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    partNumberMRUValues: string[];
+    viewDpmResultsQueryService: ViewDpmResultsQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ViewDpmResultsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    partNumberMRUValues: string[],
     lookupParams: any;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -120,19 +120,19 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
             this.angularDataService.addMRUEntry('partNumberMRU', this.domain.userData.partNumber);
         }
         let params: ViewDPMResultsQueryRequestDTO = {
-            "businessUnit":       this.userData.businessUnit,
-            "partNumber":         this.domain.userData.partNumber,
-            "partGrp":            this.domain.userData.partGrp,
-            "operationCode":      this.domain.userData.operationCode,
-            "opportunities":      this.domain.userData.opportunities,
-            "defects":            this.domain.userData.defects,
-            "onePointDpm":        this.domain.userData.onePointDpm,
-            "threePointDpm":      this.domain.userData.threePointDpm,
-            "appliesToAll":       this.domain.userData.appliesToAll == true ? "T" : "F",
-            "appliesToIp":        this.domain.userData.appliesToIp == true ? "T" : "F",
-            "appliesToSn":        this.domain.userData.appliesToSn == true ? "T" : "F",
+            "businessUnit": this.userData.businessUnit,
+            "partNumber": this.domain.userData.partNumber,
+            "partGrp": this.domain.userData.partGrp,
+            "operationCode": this.domain.userData.operationCode,
+            "opportunities": this.domain.userData.opportunities,
+            "defects": this.domain.userData.defects,
+            "onePointDpm": this.domain.userData.onePointDpm,
+            "threePointDpm": this.domain.userData.threePointDpm,
+            "appliesToAll":       this.domain.userData.appliesToAll == true ? "T" !: "F";
+            "appliesToIp":        this.domain.userData.appliesToIp == true ? "T" !: "F";
+            "appliesToSn":        this.domain.userData.appliesToSn == true ? "T" !: "F";
             "dateCalculatedFrom": this.domain.userData.dateCalculatedFrom ? dateToFrmtDate(this.domain.userData.dateCalculatedFrom) : this.domain.userData.dateCalculatedFrom,
-            "dateCalculatedTo":   this.domain.userData.dateCalculatedTo ? dateToFrmtDate(this.domain.userData.dateCalculatedTo) : this.domain.userData.dateCalculatedTo,
+            "dateCalculatedTo": this.domain.userData.dateCalculatedTo ? dateToFrmtDate(this.domain.userData.dateCalculatedTo) : this.domain.userData.dateCalculatedTo
         };
         this.viewDpmResultsQueryService.getViewDpmResultsQueryResult(params).subscribe(data =>{
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
@@ -141,7 +141,7 @@ export class ViewDpmResultsQuery extends BaseComponentController implements OnIn
             } else {
                 this.domain.clear();
                 this.domain.originalGridData = data.viewDpmResultsList || [];
-                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST)
+                this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
             }
         });
     }

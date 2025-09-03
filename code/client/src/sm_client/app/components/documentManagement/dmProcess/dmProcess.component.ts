@@ -115,35 +115,35 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     focusId: string = "";
     dmProcessValid: any = {};
-    dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    dmTypeListGridConfig: TipGridConfig<DmType>;
-    dmTypeListGridData: DmType[] = [];
-    inputElem: HTMLElement  = null;
-    isObsoleteFlag: boolean;
-    dmDocumentToKeywordList: DmDocumentToKeyword[];
-    documentObsoleteCommentModel: string;
-    createDm: any;
-    useSession: boolean;
-    attachedDocuments: AttachmentUploadDTO[];
-    documentNames: string[];
-    fileRefList: FileList;
-    disableSubmitBtn: boolean;
-    dmAttachGridContainer: string;
-    dmAttachGridData: AttachmentUploadDTO[];
-    dmAttachGridConfig: TipGridConfig<AttachmentUploadDTO>;
-    createUpdated: boolean;
-    loginIdFindFormField: string;
+    dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    dmTypeListGridConfig: TipGridConfig<DmType>,
+    dmTypeListGridData: DmType[] = [],
+    inputElem: HTMLElement  = null,
+    isObsoleteFlag: boolean,
+    dmDocumentToKeywordList: DmDocumentToKeyword[],
+    documentObsoleteCommentModel: string,
+    createDm: any,
+    useSession: boolean,
+    attachedDocuments: AttachmentUploadDTO[],
+    documentNames: string[],
+    fileRefList: FileList,
+    disableSubmitBtn: boolean,
+    dmAttachGridContainer: string,
+    dmAttachGridData: AttachmentUploadDTO[],
+    dmAttachGridConfig: TipGridConfig<AttachmentUploadDTO>,
+    createUpdated: boolean,
+    loginIdFindFormField: string,
     reassign: {"loginId"?: string, "emailId"?: string};
-    goToApprovals: boolean;
-    documentReverseCommentModel: string;
-    errorMessageShow: boolean;
-    documentReassignCommentModel: string;
-    promptForCommentsReassign: boolean;
-    thisContext: any;
-    documentReversalCommentModel: string;
-    documentReversalAskComments: boolean;
-    errorShowForEmail: boolean;
-    errorShow: boolean;
+    goToApprovals: boolean,
+    documentReverseCommentModel: string,
+    errorMessageShow: boolean,
+    documentReassignCommentModel: string,
+    promptForCommentsReassign: boolean,
+    thisContext: any,
+    documentReversalCommentModel: string,
+    documentReversalAskComments: boolean,
+    errorShowForEmail: boolean,
+    errorShow: boolean,
     reassignFindFormField: string;
 
     constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, public dmProcessService: DmProcessService, notificationService: NotificationService, private router: Router) {
@@ -200,12 +200,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     getPwadmin(): void {
         let params: pwAdminRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
 
-        this.dmProcessService.getDmPwAdmin(params)
-            .subscribe(data => {
+        this.dmProcessService.getDmPwAdmin(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -225,7 +224,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.dmTypeListGridData = [];
         let params: DmTypeListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "allowQueryLbu":"F",
+            "allowQueryLbu": "F"
         };
 
         this.dmProcessService.getDmTypeDocumentList(params).subscribe(data =>{
@@ -269,17 +268,17 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             {
                 "alignment": 'center',
                 "dataField": 'dmTypeCode',
-                "caption":   lang['FIND_FORM_DM_TYPE_CODE']
+                "caption": lang['FIND_FORM_DM_TYPE_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             }
     ];
         return columns;
@@ -474,8 +473,8 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     toggleCreate(): void {
         this.createDm = {
-            "dmTypeCode":       "",
-            "docRev":           "",
+            "dmTypeCode": "",
+            "docRev": "",
             "documentRevision": "",
             "type":             {}
         };
@@ -548,10 +547,10 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             let fileObj: File = this.fileRefList.item(i);
             this.documentNames.push(fileObj.name);
             this.attachedDocuments.push({
-                "file":             fileObj,
-                "filename":         fileObj.name,
+                "file": fileObj,
+                "filename": fileObj.name,
                 "documentStoredAs": "P",
-                "businessUnit":     this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit
             });
         }
     }
@@ -606,8 +605,8 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     validateDocument(): void {
         let params: DmValidateFilesRequestDTO = {
             "attachedDocuments": this.documentNames,
-            "typeCode":          this.createDm.dmTypeCode,
-            "businessUnit":      this.userData.businessUnit
+            "typeCode": this.createDm.dmTypeCode,
+            "businessUnit": this.userData.businessUnit
         };
         this.dmProcessService.validateDocumentAttachment(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("validateDocumentAttachment result: ", data);
@@ -648,13 +647,13 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     getDocLinkFromValue(dmRecord: any): string|null {
         switch (dmRecord.type.autoLinkDoc) {
-            case "A":
+            case "A":;
                 return "AM";
-            case "R":
+            case "R":;
                 return "RI";
-            case "P":
+            case "P":;
                 return "PO";
-            default:
+            default:;
                 return null;
         }
     }
@@ -668,7 +667,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             if (isValidAuthor) {
                 this.validateOwner().then(isValidOwner => {
                     if (isValidOwner) {
-                        for (var i = 0;i < this.attachedDocuments.length;i++) {
+                        for (var i = 0; i < this.attachedDocuments.length; i++) {
                             this.attachedDocuments[i].docAuthor = lodash.cloneDeep(this.createDm.docAuthor);
                             this.attachedDocuments[i].owner = lodash.cloneDeep(this.createDm.owner);
                             this.attachedDocuments[i].autoFillTitle = lodash.cloneDeep(this.createDm.autoFillTitle);
@@ -692,7 +691,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 return false;
             }
             let params: NcBaseDTO = {
-                "loginId": this.createDm.docAuthor,
+                "loginId": this.createDm.docAuthor
             };
             let data = await firstValueFrom(this.dmProcessService.validateLoginId(params, true));
             if (data?.message) {
@@ -715,7 +714,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 return false;
             }
             let params: NcBaseDTO = {
-                "loginId": this.createDm.owner,
+                "loginId": this.createDm.owner
             };
             let data = await firstValueFrom(this.angularDataService.validateAssignToData(params, true));
             if (data?.message) {
@@ -739,12 +738,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     linkDmAttachmentsToRI(attachedDocuments: DmDocument[], index: number): void {
         if (index < attachedDocuments.length) {
             let params: DmAttachmentToRiLinkRequestDTO = {
-                'risn':         this.createDm.risn,
-                'businessUnit': this.userData.businessUnit,
-                "dmDocument":   attachedDocuments[index]
+                'risn'!: this.createDm.risn;
+                'businessUnit'!: this.userData.businessUnit;
+                "dmDocument": attachedDocuments[index]
             };
-            this.dmProcessService.linkDmAttachmentToRi(params)
-                .subscribe(() => {
+            this.dmProcessService.linkDmAttachmentToRi(params).subscribe(() => {
                     index++;
                     this.linkDmAttachmentsToRI(attachedDocuments, index);
                 });
@@ -773,7 +771,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     removeContentsFromRecord(uploadedAttachmentList: AttachmentUploadDTO[]): {"attachmentListWithoutContent": DmCreateAttachmentWithoutContentDTO[], "uploadedAttachmentList": AttachmentUploadDTO[]} {
         let attachmentListWithoutContent: DmCreateAttachmentWithoutContentDTO[] = [];
         uploadedAttachmentList.forEach(attachment => {
-            let attachmentWithoutContent: DmCreateAttachmentWithoutContentDTO = {};
+            let attachmentWithoutContent: DmCreateAttachmentWithoutContentDTO = {},
             copyProperties(attachment, attachmentWithoutContent, ["file"]);
             delete attachment.file;
             attachmentListWithoutContent.push(attachmentWithoutContent);
@@ -791,11 +789,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
                     let params: DmCreateRequestDTO = {
                         "uploadedAttachmentList": contentRemovedRecords.attachmentListWithoutContent,
-                        "dmType":                 this.createDm.dmTypeCode,
-                        "docRev":                 this.createDm.docRev,
-                        "documentRevision":       this.createDm.documentRevision,
-                        "businessUnit":           this.userData.businessUnit,
-                        "dmDocument":             this.createDm,
+                        "dmType": this.createDm.dmTypeCode,
+                        "docRev": this.createDm.docRev,
+                        "documentRevision": this.createDm.documentRevision,
+                        "businessUnit": this.userData.businessUnit,
+                        "dmDocument": this.createDm
                     };
                     this.dmProcessService.saveMultipleDmDocuments(params).subscribe(data => {
                         if (data.message) {
@@ -920,53 +918,53 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             {
                 "alignment": 'center',
                 "dataField": 'filename',
-                "caption":   lang["FILE_NAME"]
+                "caption": lang["FILE_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'docAuthor',
-                "caption":   lang["AUTHOR"]
+                "caption": lang["AUTHOR"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'owner',
-                "caption":   lang["OWNER"]
+                "caption": lang["OWNER"]
             },
             {
-                "alignment":          'center',
-                "dataField":          'autoFillTitle',
-                "caption":            lang["AUTO_FILL_TITLE"],
+                "alignment": 'center',
+                "dataField": 'autoFillTitle',
+                "caption": lang["AUTO_FILL_TITLE"],
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.autoFillTitle == 'T' || data.autoFillTitle == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'autoSaveDoc',
-                "caption":            lang["AUTO_SAVE_EVALUATION_TAB"],
+                "alignment": 'center',
+                "dataField": 'autoSaveDoc',
+                "caption": lang["AUTO_SAVE_EVALUATION_TAB"],
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.autoSaveDoc == 'T' || data.autoSaveDoc == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'autoProcessFromWe',
-                "caption":            lang["AUTO_PROCESS_FROM_WE"],
+                "alignment": 'center',
+                "dataField": 'autoProcessFromWe',
+                "caption": lang["AUTO_PROCESS_FROM_WE"],
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.autoProcessFromWe == 'T' || data.autoProcessFromWe == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'autoReleaseDoc',
-                "caption":            lang["AUTO_RELEASE"],
+                "alignment": 'center',
+                "dataField": 'autoReleaseDoc',
+                "caption": lang["AUTO_RELEASE"],
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.autoReleaseDoc == 'T' || data.autoReleaseDoc == true) ? true : false;
                     return cellvalue;
-                },
+                }
             }
     ];
         return columns;
@@ -1008,17 +1006,17 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             this.dmProcessValid.childCheckConfirmed = true;
         }
         let params: DmDocumentRequestDTO = {
-            "businessUnit":             this.userData.businessUnit,
-            "dmsn":                     this.domain.dmData.dmRecord.dmsn,
-            "dmStatus":                 this.domain.dmData.dmRecord.dmStatus,
-            "byPassSecondary":          this.dmProcessValid.byPassSecondary,
-            "byPassParent":             this.dmProcessValid.byPassParent,
-            "byPassUpdateChild":        this.dmProcessValid.byPassUpdateChild,
-            "useSystemCalculatedDate":  this.dmProcessValid.useSystemCalculatedDate,
-            "childCheckConfirmed":      this.dmProcessValid.childCheckConfirmed,
-            "assignTo":                 loginId,
-            "suppliers":                this.domain.dmData.suppliers,
-            "customers":                this.domain.dmData.customers,
+            "businessUnit": this.userData.businessUnit,
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
+            "dmStatus": this.domain.dmData.dmRecord.dmStatus,
+            "byPassSecondary": this.dmProcessValid.byPassSecondary,
+            "byPassParent": this.dmProcessValid.byPassParent,
+            "byPassUpdateChild": this.dmProcessValid.byPassUpdateChild,
+            "useSystemCalculatedDate": this.dmProcessValid.useSystemCalculatedDate,
+            "childCheckConfirmed": this.dmProcessValid.childCheckConfirmed,
+            "assignTo": loginId,
+            "suppliers": this.domain.dmData.suppliers,
+            "customers": this.domain.dmData.customers,
             "childWarningAcknowledged": this.dmProcessValid.childWarningAcknowledged
         };
         this.dmProcessService.documentProcessToNextStatus(params).subscribe(data => {
@@ -1067,7 +1065,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                                         childPromise = this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
                                     }
                                     childPromise.then(res => {
-                                        this.dmProcessValid.childWarningAcknowledged = res == MESSAGE_DIALOG_BOX.YES;
+                                        this.dmProcessValid.childWarningAcknowledged = res == MESSAGE_DIALOG_BOX.YES,
                                         this.processDm();
                                     });
                                 });
@@ -1078,7 +1076,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                                     parentPromise = this.showMessageBox("DATE_PERIODIC_DOCUMENT_REVIEW_WARN", MESSAGE_DIALOG_BOX.YESNO);
                                 }
                                 parentPromise.then(res => {
-                                    this.dmProcessValid.useSystemCalculatedDate = res == MESSAGE_DIALOG_BOX.YES ? "T" : "F";
+                                    this.dmProcessValid.useSystemCalculatedDate = res == MESSAGE_DIALOG_BOX.YES ? "T" !: "F";
                                     let childPromise: Promise<string> = Promise.resolve(MESSAGE_DIALOG_BOX.YES);
                                     let childDmSnList: number[] = data.dmSnListToAcknowledge.filter(dmsn => dmsn != params.dmsn);
                                     if (lodash.size(childDmSnList)) {
@@ -1088,7 +1086,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                                         childPromise = this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO);
                                     }
                                     childPromise.then(res => {
-                                        this.dmProcessValid.childWarningAcknowledged = res == MESSAGE_DIALOG_BOX.YES;
+                                        this.dmProcessValid.childWarningAcknowledged = res == MESSAGE_DIALOG_BOX.YES,
                                         this.processDm();
                                     });
                                 });
@@ -1103,7 +1101,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     let warningMessage = this.vari[0].CHILD_DOCS_NOT_READY_FOR_RELEASE;
                     //fill in child docs
                     let childDocsFailureList = [];
-                    for (var i = 0;i < data.childDocsFailures.length;i++) {
+                    for (var i = 0; i < data.childDocsFailures.length; i++) {
                         childDocsFailureList.push(data.childDocsFailures[i].childDmsn);
                     }
                     warningMessage = warningMessage.replace("%1%", childDocsFailureList);
@@ -1160,7 +1158,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     if (data.childDocsFailures != null && data.childDocsFailures.length > 0) {
                         let childDocsFailureList = [];
                         // eslint-disable-next-line no-redeclare
-                        for (var i = 0;i < data.childDocsFailures.length; i++) {
+                        for (var i = 0; i < data.childDocsFailures.length; i++) {
                             childDocsFailureList.push("\n" + data.childDocsFailures[i].childDmsn + " - " + this.getVariMessage(data.childDocsFailures[i].childErrMsg));
                         }
                         let warningMessage = this.vari[0].FAILED_TO_PROCESS_CHILD_DOCS;
@@ -1186,8 +1184,8 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                         if (this.domain.dmData.childDocs && this.domain.dmData.childDocs.length > 0) {
                             let childDocSns = this.domain.dmData.childDocs.map(childDoc => childDoc.childDmsn);
                             let params: DmLoadProcessedChildDocumentsRequestDTO = {
-                                'childDocSns':  childDocSns,
-                                "businessUnit": this.userData.businessUnit,
+                                'childDocSns'!: childDocSns;
+                                "businessUnit": this.userData.businessUnit
                             };
                             this.dmProcessService.documentLoadProcessedChildDocuments(params).subscribe((data) => {
                                 if (data.message) {
@@ -1261,7 +1259,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     disable = true;
                 }
                 if (this.domain.dmData.approvals) {
-                    for (var i = 0;i < this.domain.dmData.approvals.length;i++) {
+                    for (var i = 0; i < this.domain.dmData.approvals.length; i++) {
                         if ((this.domain.dmData.approvals[i].approvalStatus == null || this.domain.dmData.approvals[i].approvalStatus == "") && this.domain.dmData.approvals[i].docRev == this.domain.dmData.dmRecord.docRev) {
                             disable = true;
                         }
@@ -1282,7 +1280,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     shouldDisableUpdateBtnForCurrentTab() {
-        return !(this.stateCurrentNameIncludes("dmevaluation") || this.stateCurrentNameIncludes("dmapprovals") || this.stateCurrentNameIncludes("dmrelease"))
+        return !(this.stateCurrentNameIncludes("dmevaluation") || this.stateCurrentNameIncludes("dmapprovals") || this.stateCurrentNameIncludes("dmrelease"));
     }
 
     updateDisable(): boolean {
@@ -1393,8 +1391,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     showModal("#reverseCommentsModal");
                 } else {
                     let warningMessage = this.vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT_DOCUMENT;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                        .then(response => {
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.reverseDm(false, false, false);
                             } else {
@@ -1433,12 +1430,12 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         let reverseComments = this.documentReverseCommentModel;
 
         let params: DmDocumentReverseRequestDTO = {
-            "businessUnit":   this.userData.businessUnit,
-            "dmsn":           this.domain.dmData.dmRecord.dmsn,
-            "comments":       reverseComments,
-            "dependancyVal":  dependancyVal,
+            "businessUnit": this.userData.businessUnit,
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
+            "comments": reverseComments,
+            "dependancyVal": dependancyVal,
             "updateChildren": updateChildren,
-            "parentVal":      parentVal
+            "parentVal": parentVal
         };
         if (this.pwAdmin.alwRvrsRvsOther == "T" && this.domain.dmData.dmType.alwRvrsFromObs === "T" && this.domain.dmData.dmRecord.dmStatus === "OBS") {
             if (this.domain.dmData.dmType.resetObsStatusToWe == 'T' || !this.domain.dmData.dmRecord.dateReleased) {
@@ -1561,8 +1558,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             supplierRestObj: supplierRestObj,
             context: this.thisContext
         }
-        this.domain.reassignFindForm.loadComponent()
-            .then(element => {
+        this.domain.reassignFindForm.loadComponent().then(element => {
                 element.showPersonApprovalFindForm(false, supplierRestObj);
             })
     }
@@ -1606,11 +1602,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     reassignDm(): void {
         let validationParams = {
-            "businessUnit":               this.userData.businessUnit,
-            "loginId":                    this.reassign.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.reassign.loginId,
             "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
-            "dmsn":                       this.domain.dmData.dmRecord.dmsn,
-            "ccLoginId":                  this.reassign.emailId
+            "dmsn": this.domain.dmData.dmRecord.dmsn,
+            "ccLoginId": this.reassign.emailId
         };
         this.dmProcessService.validateDmDocumentReassignmentUser(validationParams).subscribe( data => {
             if ( data?.message ) {
@@ -1624,10 +1620,10 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             } else {
                 let params = {
                     "businessUnit": this.userData.businessUnit,
-                    "dmsn":         this.domain.dmData.dmRecord.dmsn,
+                    "dmsn": this.domain.dmData.dmRecord.dmsn,
                     "newDmWhoResp": this.reassign.loginId,
-                    "emailResp":    this.reassign.emailId,
-                    "comments":     this.documentReassignCommentModel
+                    "emailResp": this.reassign.emailId,
+                    "comments": this.documentReassignCommentModel
                 };
 
                 this.dmProcessService.reassignDmDocument(params).subscribe(data => {
@@ -1699,10 +1695,10 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     copyToClipboard(): void {
         const dmRecord: ExtendedDmData = this.domain.dmData;
         const params: ClipboardLinkParamsType = {
-            "state"        : "app.documentmanagement.dmprocess.dmevaluation.dmparentdocument",
-            "snKey"        : "dmsn",
-            "snValue"      : Number(dmRecord.dmRecord.dmsn).toString(),
-            "businessUnit" : dmRecord.dmRecord.businessUnit
+            "state"        !: "app.documentmanagement.dmprocess.dmevaluation.dmparentdocument";
+            "snKey"        !: "dmsn";
+            "snValue"      !: Number(dmRecord.dmRecord.dmsn).toString();
+            "businessUnit" !: dmRecord.dmRecord.businessUnit;
         };
         copyLinkToClipboard(params);
     }
@@ -1713,7 +1709,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     validateAssignee(isFromEmail: boolean) {
         let params: NcBaseDTO = {
-            "loginId": isFromEmail ? this.reassign.emailId :  this.reassign.loginId,
+            "loginId": isFromEmail ? this.reassign.emailId :  this.reassign.loginId
         };
 
         if (!this.isSingleCase(params.loginId)) {
@@ -1762,11 +1758,10 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     showDmSubscription() {
-        this.dmSubscriptionComponent.loadComponent()
-            .then(element => {
+        this.dmSubscriptionComponent.loadComponent().then(element => {
                 element.openDmSubscriptionPrompt(
                     this.domain.dmData.dmRecord,
-                    this.domain.getPwadmin()
+                    this.domain.getPwadmin();
                 );
             });
     }
@@ -1776,7 +1771,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 	}
 
     navigateNcRecord(data): void {
-        this.selectNcGridRow(data)
+        this.selectNcGridRow(data);
     }
 
     selectNcGridRow(data): void {

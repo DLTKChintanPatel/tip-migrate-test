@@ -74,39 +74,39 @@ export class NcCauseCorrectiveActionService {
             {
                 "alignment": 'center',
                 "dataField": 'approvalGroup',
-                "caption":   lang["APPROVAL_GROUP"]
+                "caption": lang["APPROVAL_GROUP"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   lang["LOGIN_ID"]
+                "caption": lang["LOGIN_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstName',
-                "caption":   lang["FIRST_NAME"]
+                "caption": lang["FIRST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastName',
-                "caption":   lang["LAST_NAME"]
+                "caption": lang["LAST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'datetime',
-                "format":    'MM/dd/yyyy hh:mm:ss a',
-                "caption":   lang["DATE_MODIFIED"]
+                "dataType": 'datetime',
+                "format": 'MM/dd/yyyy hh:mm:ss a',
+                "caption": lang["DATE_MODIFIED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang["WHO_MODIFIED"]
+                "caption": lang["WHO_MODIFIED"]
             }
 
         ];

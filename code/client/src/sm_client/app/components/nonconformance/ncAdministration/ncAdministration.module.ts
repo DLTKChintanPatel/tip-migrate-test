@@ -4,7 +4,7 @@ import { CommonModule } from "@angular/common";
 @NgModule({
     imports: [
         CommonModule],
-    declarations: [],
+    declarations: []
 })
 
 export class NcAdministrationModule {};

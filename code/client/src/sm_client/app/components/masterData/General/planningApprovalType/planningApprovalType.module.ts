@@ -20,6 +20,6 @@ import { PlanningApprovalTypeListModule } from './planningApprovalTypeList/plann
         PlanningApprovalTypeQueryModule, PlanningApprovalTypeListModule,
         PlanningApprovalTypeFormViewModule,
         PlanningApprovalTypeComponent
-    ],
+    ]
 })
 export class PlanningApprovalTypeModule { }

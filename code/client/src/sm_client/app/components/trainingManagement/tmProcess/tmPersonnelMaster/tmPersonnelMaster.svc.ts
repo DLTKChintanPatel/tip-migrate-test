@@ -10,7 +10,7 @@ import { CodeMaintenanceDepartmentListRequestDTO } from 'src/sm_client/app/commo
 import { TmParametersRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tmParametersRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class TmPersonnelMasterService {
     angularDataService: AngularDataService;
@@ -24,120 +24,120 @@ export class TmPersonnelMasterService {
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang['REVISION']
+                "caption": lang['REVISION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
-                "format":    "MM/dd/yyyy hh:mm:ss a",
-                "caption":   lang['DATE_REVISED']
+                "dataType": 'date',
+                "format": "MM/dd/yyyy hh:mm:ss a",
+                "caption": lang['DATE_REVISED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'personnelId',
-                "caption":   lang['PERSONNEL_ID'],
+                "caption": lang['PERSONNEL_ID']
 
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstname',
-                "caption":   lang['FIRST_NAME']
+                "caption": lang['FIRST_NAME']
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstInitial',
-                "caption":   lang['FIRST_INITIAL']
+                "caption": lang['FIRST_INITIAL']
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastname',
-                "caption":   lang['LAST_NAME']
+                "caption": lang['LAST_NAME']
             },
             {
                 "alignment": 'center',
                 "dataField": 'phone',
-                "caption":   lang['PHONE_NUMBER']
+                "caption": lang['PHONE_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'phoneExtension',
-                "caption":   lang['PHONE_EXTENSION']
+                "caption": lang['PHONE_EXTENSION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'email',
-                "caption":   lang['EMAIL']
+                "caption": lang['EMAIL']
             },
             {
                 "alignment": 'center',
                 "dataField": 'inspStampId',
-                "caption":   lang['INSPECTION_STAMP']
+                "caption": lang['INSPECTION_STAMP']
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateHired',
-                "caption":   lang['DATE_HIRED']
+                "caption": lang['DATE_HIRED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateAssigned',
-                "caption":   lang['DATE_ASSIGNED']
+                "caption": lang['DATE_ASSIGNED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'assessedBy',
-                "caption":   lang['ASSESSED_BY']
+                "caption": lang['ASSESSED_BY']
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateAssessed',
-                "caption":   lang['DATE_ASSESSED']
+                "caption": lang['DATE_ASSESSED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'nextAssessmentDate',
-                "caption":   lang['DATE_NEXT_ASSESSMENT']
+                "caption": lang['DATE_NEXT_ASSESSMENT']
             },
             {
                 "alignment": 'center',
                 "dataField": 'personnelClass',
-                "caption":   lang['PERSONNEL_CLASS']
+                "caption": lang['PERSONNEL_CLASS']
             },
             {
                 "alignment": 'center',
                 "dataField": 'personnelType',
-                "caption":   lang['PERSONNEL_TYPE']
+                "caption": lang['PERSONNEL_TYPE']
             },
             {
-                "alignment":          'center',
-                "dataField":          'devPlanCreated',
-                "caption":            lang['DE_PLAN_CREATED'],
-                "dataType":           "boolean",
+                "alignment": 'center',
+                "dataField": 'devPlanCreated',
+                "caption": lang['DE_PLAN_CREATED'],
+                "dataType": "boolean",
                 "calculateCellValue": (data) => {
                     let cellvalue = ( data.devPlanCreated == 'T' || data.devPlanCreated == true ) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'validDl',
-                "caption":            lang['VALID_DRIVERS_LICENSE'],
-                "dataType":           "boolean",
+                "alignment": 'center',
+                "dataField": 'validDl',
+                "caption": lang['VALID_DRIVERS_LICENSE'],
+                "dataType": "boolean",
                 "calculateCellValue": (data) => {
                     let cellvalue = ( data.validDl == 'T' || data.validDl == true ) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'pisn',
-                "caption":   lang['PERSONNEL_NUMBER']
+                "caption": lang['PERSONNEL_NUMBER']
             }];
         return columns;
     }
@@ -147,69 +147,69 @@ export class TmPersonnelMasterService {
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang['REVISION']
+                "caption": lang['REVISION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
-                "format":    "MM/dd/yyyy hh:mm:ss a",
-                "caption":   lang['DATE_REVISED']
+                "dataType": 'date',
+                "format": "MM/dd/yyyy hh:mm:ss a",
+                "caption": lang['DATE_REVISED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'deptNum',
-                "caption":   lang['DEPARTMENT_NUMBER'],
+                "caption": lang['DEPARTMENT_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'supervisor',
-                "caption":   lang['SUPERVISOR']
+                "caption": lang['SUPERVISOR']
             },
             {
                 "alignment": 'center',
                 "dataField": 'locationCode',
-                "caption":   lang['LOCATION_CODE']
+                "caption": lang['LOCATION_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'workShift',
-                "caption":   lang['WORK_SHIFT']
+                "caption": lang['WORK_SHIFT']
             },
             {
-                "alignment":          'center',
-                "dataField":          'allowBuAccess',
-                "caption":            lang['ALLOW_BUSINESS_UNIT_ACCESS'],
-                "dataType":           "boolean",
+                "alignment": 'center',
+                "dataField": 'allowBuAccess',
+                "caption": lang['ALLOW_BUSINESS_UNIT_ACCESS'],
+                "dataType": "boolean",
                 "calculateCellValue": (data) => {
                     let cellvalue = ( data.allowBuAccess == 'T' || data.allowBuAccess == true ) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'pisn',
-                "caption":   lang['PERSONNEL_NUMBER']
+                "caption": lang['PERSONNEL_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'instructor',
-                "caption":   lang['INSTRUCTOR']
+                "caption": lang['INSTRUCTOR']
             },
             {
                 "alignment": 'center',
                 "dataField": 'instructorType',
-                "caption":   lang['INSTRUCTOR_TYPE']
+                "caption": lang['INSTRUCTOR_TYPE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplier',
-                "caption":   lang['SUPPLIER']
+                "caption": lang['SUPPLIER']
             }];
         return columns;
     }

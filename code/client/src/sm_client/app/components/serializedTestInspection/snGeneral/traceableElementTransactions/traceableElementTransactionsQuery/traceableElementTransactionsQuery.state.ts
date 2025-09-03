@@ -12,7 +12,7 @@ import {TraceableElementTransactionsQuery} from './traceableElementTransactionsQ
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {TraceableElementTransactionsQuery} from './traceableElementTransactionsQ
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/traceableelementtransactionsquery'])
+// this.router.navigate(['/traceableelementtransactionsquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('traceableElementTransactionsQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('traceableElementTransactionsQuery')]);

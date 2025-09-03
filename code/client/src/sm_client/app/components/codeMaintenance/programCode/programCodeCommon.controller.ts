@@ -10,7 +10,7 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
 import {ProgramCodeDomain} from "./programCode.domain";
 
 export class ProgramCodeCommonController extends BaseComponentController {
-    navigationService: NavigationService;
+    navigationService: NavigationService,
     domain: ProgramCodeDomain;
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, programCodeDomain, tipSharedService);

@@ -27,17 +27,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class RecordLockList extends RecordLockCommonController implements OnInit, OnDestroy, AfterViewInit {
-    recordLockListService: RecordLockListService;
-    angularDataService: AngularDataService;
-    domain: RecordLockDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    recordLockListGridContainer: string;
-    recordLockListGridGenericName: string;
-    currentRecordLockGridResults: any[];
-    recordLockGridConfig: TipGridConfig<any>;
-    recordLockGridDataSource: TipGridDataSource<any>;
+    recordLockListService: RecordLockListService,
+    angularDataService: AngularDataService,
+    domain: RecordLockDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    recordLockListGridContainer: string,
+    recordLockListGridGenericName: string,
+    currentRecordLockGridResults: any[],
+    recordLockGridConfig: TipGridConfig<any>,
+    recordLockGridDataSource: TipGridDataSource<any>,
     recordLockGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(recordLockListService: RecordLockListService, angularDataService: AngularDataService, recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -126,10 +126,10 @@ export class RecordLockList extends RecordLockCommonController implements OnInit
             if (this.domain.originalGridData.length > 0) {
                 this.recordLockGridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.changeSelectedRow.bind(this)
+                    changeRecordSelection: this.changeSelectedRow.bind(this);
                 });
                 this.recordLockGridDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.changeSelectedRow.bind(this)
+                    changeRecordSelection: this.changeSelectedRow.bind(this);
                 });
             }
             e.component.endUpdate();
@@ -142,7 +142,7 @@ export class RecordLockList extends RecordLockCommonController implements OnInit
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.recordlock.recordlockformview')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.recordlock.recordlockformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
@@ -156,8 +156,7 @@ export class RecordLockList extends RecordLockCommonController implements OnInit
 
     openUnlockAllWarningModal() {
         let warningMessage = this.vari[0]['UNLOCK_ALL_RECORD_LOCK_WARNING'];
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.unlockAll();
                 }

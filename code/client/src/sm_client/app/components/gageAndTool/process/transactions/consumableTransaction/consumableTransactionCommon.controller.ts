@@ -9,7 +9,7 @@ import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/
 
 export class ConsumableTransactionCommonController extends BaseComponentController {
 
-    sortOptions: any;
+    sortOptions: any,
     filter: any;
 
     constructor(public name: string, public domain: ConsumableTransactionDomain, public tipSharedService: TipSharedService,
@@ -20,7 +20,7 @@ export class ConsumableTransactionCommonController extends BaseComponentControll
     getCurrentLoggedInUserData() {
         if (this.objectIsEmpty(this.domain.currentUserData)) {
             let params: FindFormLoginIdRequestDTO = {
-                "loginId":      this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
             this.consumableTransactionService.getLoginIdList(params).subscribe(data => {
@@ -39,11 +39,11 @@ export class ConsumableTransactionCommonController extends BaseComponentControll
 
     createMapSource() {
         this.domain.mapSource = new DataSource({
-            "store":    this.domain.originalGridData.slice(),
+            "store": this.domain.originalGridData.slice(),
             "paginate": false
         });
         
-        this.domain.gridDataResults = this.domain.mapSource.store()_array.slice();
+        this.domain.gridDataResults = this.domain.mapSource.store()._array.slice();
         this.sortOptions = null;
         this.filter = null;
     }
@@ -253,7 +253,7 @@ export class ConsumableTransactionCommonController extends BaseComponentControll
 
     getIndexFromList(list, record) {
         return list.findIndex(x => {
-            return record.itemNumber == x.itemNumber && record.businessUnit == x.businessUnit;
+            return record.itemNumber == x.itemNumber && record.businessUnit == x.businessUnit
         });
     }
 }

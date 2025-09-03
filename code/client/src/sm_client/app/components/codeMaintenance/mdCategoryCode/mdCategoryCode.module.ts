@@ -22,7 +22,7 @@ import { MDCategoryCode }  from './mdCategoryCode.component';
         MDCategoryCodeQueryModule, MDCategoryCodeListModule,
         MDCategoryCodeFormViewModule,
         MDCategoryCode
-    ],
+    ]
 })
 class MDCategoryCodeModule { }
 

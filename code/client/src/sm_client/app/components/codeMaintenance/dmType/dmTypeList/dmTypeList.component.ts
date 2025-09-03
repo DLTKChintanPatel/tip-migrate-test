@@ -30,15 +30,15 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
 })
 export class DmTypeList extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any;
-	dmTypeListGridContainer: string;
-	dmTypeListGenericName: string;
-	dmTypeListGridConfig: TipGridConfig<ExtendedDmType>;
+	stateParams: any,
+	dmTypeListGridContainer: string,
+	dmTypeListGenericName: string,
+	dmTypeListGridConfig: TipGridConfig<ExtendedDmType>,
 	dmTypeListGridData: ExtendedDmType[];
 	@ViewChild("dmTypeListGrid") dataGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
-    gridHelper: GridHelper;
-    gridDataSource: TipGridDataSource<ExtendedDmType>;
+    gridHelper: GridHelper,
+    gridDataSource: TipGridDataSource<ExtendedDmType>,
 	screenIsViewOnly: boolean;
 	
     constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, private dmTypeListService: DmTypeListService, dmTypeService: DmTypeService, private router: Router) {
@@ -80,8 +80,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
 			let params = {
 				"businessUnit": this.userData.businessUnit
 			};
-			this.dmTypeListService.getDMTypeList(params)
-                .subscribe( data => {
+			this.dmTypeListService.getDMTypeList(params).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if ( data.message ) {
 						this.router.navigate(['error'], { queryParams: { "data": data.message }  });
@@ -129,10 +128,10 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
 			if (this.domain.originalGridData.length > 0) {
 				this.gridDataSource.initializeSelectionOnContentReady(e.component, {
 					forceSelection: true,
-					changeRecordSelection: this.changeSelectedRow.bind(this),
+					changeRecordSelection: this.changeSelectedRow.bind(this)
 				})
 				this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-					changeRecordSelection: this.changeSelectedRow.bind(this),
+					changeRecordSelection: this.changeSelectedRow.bind(this)
 				});
 			}
 			e.component.endUpdate();
@@ -149,7 +148,7 @@ export class DmTypeList extends DmTypeCommonController implements OnInit, OnDest
                 this.manageScreenAccess();
                 this.formatDate();
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.dmtype.dmtypeactivation')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.dmtype.dmtypeactivation')]);
                 }
             }
         };

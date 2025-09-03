@@ -10,21 +10,21 @@ export type NcProcessReportTypeDomainEventTypes =
     'RECORD_CHANGED' ;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class NcProcessReportTypeDomain extends EventQueueService<NcProcessReportTypeDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number;
-    currentGridResults: (NcProcessReport) [];
-    recordEdited: boolean;
-    currentSelectedRecord: NcProcessReport;
-    originalGridData: (NcProcessReport) [];
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    viewOnly: boolean;
-    record: any;
+    currentRecordIndex: number,
+    currentGridResults: (NcProcessReport) [],
+    recordEdited: boolean,
+    currentSelectedRecord: NcProcessReport,
+    originalGridData: (NcProcessReport) [],
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    viewOnly: boolean,
+    record: any,
     isFieldReadOnly: boolean;
 
     constructor () {
@@ -117,49 +117,49 @@ export class NcProcessReportTypeDomain extends EventQueueService<NcProcessReport
 
     getNewRecord(userData: any) {
         return {
-            "businessUnit":           userData.businessUnit,
-            "addPageHeader":          "F",
-            "addPageFooter":          "F",
-            "allowReportNew":         "T",
-            "allowReportSpr":         "T",
-            "allowReportWpd":         "T",
-            "allowReportWca":         "T",
-            "allowReportWd":          "T",
-            "allowReportWa":          "T",
-            "allowReportWcl":         "T",
-            "allowReportCls":         "T",
-            "allowReportVd":          "T",
-            "defaultPopupCheckbox":   "F",
+            "businessUnit": userData.businessUnit,
+            "addPageHeader": "F",
+            "addPageFooter": "F",
+            "allowReportNew": "T",
+            "allowReportSpr": "T",
+            "allowReportWpd": "T",
+            "allowReportWca": "T",
+            "allowReportWd": "T",
+            "allowReportWa": "T",
+            "allowReportWcl": "T",
+            "allowReportCls": "T",
+            "allowReportVd": "T",
+            "defaultPopupCheckbox": "F",
             "excludeProcessingDates": "F",
-            "groupReportBy":          "S",
-            "ncRptIntExt":            "I",
-            "ncEnableSupEmailDest":   "F",
-            "printTaskPlanEnd":       "F",
-            "reportIdType":           "F",
-            "showActionHist":         "F",
-            "showApprovals":          "F",
-            "showAttention":          "F",
-            "showAuthor":             "F",
-            "showAuthTile":           "F",
-            "showBlankWcl":           "F",
-            "showBlankWa":            "F",
-            "showBlankWd":            "F",
-            "showBlankWca":           "F",
-            "showCloseMtsn":          "F",
-            "showCauseCa":            "F",
-            "showClosure":            "F",
-            "showCreatePre":          "F",
-            "showDisposition":        "F",
-            "showIdentification":     "F",
-            "showIntroMtsn":          "F",
-            "showInvestigationText":  "F",
-            "showPartCost":           "F",
-            "showReportTitle":        "F",
-            "suppressSubassy":        "F",
-            "pageHeaderMtsn":         0,
-            "pageFooterMtsn":         0,
-            "introMtsn":              0,
-            "closeMtsn":              0,
+            "groupReportBy": "S",
+            "ncRptIntExt": "I",
+            "ncEnableSupEmailDest": "F",
+            "printTaskPlanEnd": "F",
+            "reportIdType": "F",
+            "showActionHist": "F",
+            "showApprovals": "F",
+            "showAttention": "F",
+            "showAuthor": "F",
+            "showAuthTile": "F",
+            "showBlankWcl": "F",
+            "showBlankWa": "F",
+            "showBlankWd": "F",
+            "showBlankWca": "F",
+            "showCloseMtsn": "F",
+            "showCauseCa": "F",
+            "showClosure": "F",
+            "showCreatePre": "F",
+            "showDisposition": "F",
+            "showIdentification": "F",
+            "showIntroMtsn": "F",
+            "showInvestigationText": "F",
+            "showPartCost": "F",
+            "showReportTitle": "F",
+            "suppressSubassy": "F",
+            "pageHeaderMtsn": 0,
+            "pageFooterMtsn": 0,
+            "introMtsn": 0,
+            "closeMtsn": 0,
             "dfltCustomerReportable": "F"
         };
     }

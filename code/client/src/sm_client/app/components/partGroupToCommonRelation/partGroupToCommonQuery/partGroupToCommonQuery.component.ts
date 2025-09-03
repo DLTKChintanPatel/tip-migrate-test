@@ -32,11 +32,11 @@ import { Router } from '@angular/router';
     ]    
   })
 export class PartGroupToCommonQuery extends BaseComponentController implements OnInit, OnDestroy {
-    partGroupToCommonQueryService : PartGroupToCommonQueryService;
-    angularDataService : AngularDataService;
-    vari : any[];
-    domain : PartGroupToCommonRelationDomain;
-    messageDialogBoxService : MessageDialogBoxService;
+    partGroupToCommonQueryService !: PartGroupToCommonQueryService;
+    angularDataService !: AngularDataService;
+    vari !: any[];
+    domain !: PartGroupToCommonRelationDomain;
+    messageDialogBoxService !: MessageDialogBoxService;
     navigationService : NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -60,9 +60,9 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
     performQuery () {
 
         let params : GetPartGroupForAMRequestDTO = {
-            "description":   this.domain.userData.partGroupDesc,
-            "partGroup":     this.domain.userData.partGroup ? this.domain.userData.partGroup.toUpperCase() : this.domain.userData.partGroup,
-            "queryLbu":      this.domain.userData.usingChildren
+            "description": this.domain.userData.partGroupDesc,
+            "partGroup": this.domain.userData.partGroup ? this.domain.userData.partGroup.toUpperCase() : this.domain.userData.partGroup,
+            "queryLbu": this.domain.userData.usingChildren
         };
       
         this.partGroupToCommonQueryService.findPartGroupList( params ).subscribe( data =>{
@@ -76,7 +76,7 @@ export class PartGroupToCommonQuery extends BaseComponentController implements O
                 this.domain.currentRecordIndex = 0;
                 //how to naviagte to list here 
                 this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
-               // this.router.navigate([this.navigationService.getRouteForState('app.partgrouptocommonrelation.partgrouptocommonlist')]));
+               // this.router.navigate([this.navigationService.getRouteForState('app.partgrouptocommonrelation.partgrouptocommonlist')]);
             }
         } );
     }

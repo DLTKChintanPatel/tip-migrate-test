@@ -36,23 +36,23 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class IpSkipLotFormView extends IpSkipLotCommonController implements OnInit, OnDestroy, AfterViewInit {
-    ipSkipLotFormViewService: IpSkipLotFormViewService;
-    domain: IpSkipLotDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    ipSkipLotAuditTrailListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    ipSkipLotAuditTrailListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    record: IpSkipLot;
-    partNumberMRUValues: any;
-    ipSkipLotAuditTrailListGridData: any[];
-    ipSkipLotFormViewGridHelper: GridHelper;
+    ipSkipLotFormViewService: IpSkipLotFormViewService,
+    domain: IpSkipLotDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    ipSkipLotAuditTrailListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    ipSkipLotAuditTrailListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    record: IpSkipLot,
+    partNumberMRUValues: any,
+    ipSkipLotAuditTrailListGridData: any[],
+    ipSkipLotFormViewGridHelper: GridHelper,
     ipSkipLotAuditTrailListGridConfig: TipGridConfig<IpSkipLotAudit>;
     partNumberFindFormComponent= new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     operationFindFormComponent= new LazyLoadedChildHelper<OperationFindFormComponent>();
     partGroupFindFormComponent= new LazyLoadedChildHelper<PartGroupFindFormComponent>();
-    auditTrailGridDataSource: TipGridDataSource<any>;
+    auditTrailGridDataSource: TipGridDataSource<any>,
     operationFindFormParams: {};
     
     @ViewChild(GridComponent) ipSkipLotGridComponent: GridComponent;
@@ -124,15 +124,15 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
 
     createNewIpSkipLotRecord() {
         this.record = {
-            "qualLotsReq":  1,
-            "rStatus":      "A",
+            "qualLotsReq": 1,
+            "rStatus": "A",
             "businessUnit": this.userData.businessUnit
         };
 
         let nullableFields = [ "partNumber", "operationCode", "partRevision", "partGroup", "lotsSkipped", "qualLotsCompl", "currentSkipped", "lastInspection", "overrideDays", "lastSkipDate", "revision", "dateModified", "whoModified" ];
 
         nullableFields.forEach(fieldName => {
-            this.record[fieldName] = null;
+            this.record[fieldName] = null
         });
     }
 
@@ -170,13 +170,12 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
         }
 
         let params: IpSkipLotSaveUpdateRequestResponseDTO = {
-            "newRecord":       this.domain.newRecord,
+            "newRecord": this.domain.newRecord,
             "ipSkipLotRecord": record ? record : {},
-            "businessUnit":    this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
-        this.ipSkipLotService.saveOrUpdateIpSkipLot(params)
-            .subscribe(data => {
+        this.ipSkipLotService.saveOrUpdateIpSkipLot(params).subscribe(data => {
             if (data.message) {
                 let message = data.message;
                 if (message == 'CAN_NOT_CREATE_SKIP_LOT_RECORD_IN_LBU_USING_PART_GROUP_FROM_MBU' || message == 'DUPLICATE_PART_GROUP') {
@@ -228,8 +227,8 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
 
     openOperationFindForm() {
         this.operationFindFormParams = {
-            "appliesTo":                [],
-            "unsetAll":                 true
+            "appliesTo": [],
+            "unsetAll": true
         };
         if(this.domain.newRecord) {
             this.operationFindFormComponent.loadComponent().then(component => {
@@ -273,8 +272,7 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
     }
 
     focusInputFieldAfterShowingWarning(message, focusId) {
-        this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK)
-            .then(resp => {
+        this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK).then(resp => {
             if (focusId) {
                 $('#' + focusId).focus();
             }
@@ -286,12 +284,11 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
         showModal('#ipSkipLotAuditTrailModal');
 
         let params: IpSkipLotAuditTrailRequestDTO = {
-            "ipSkipLotPk":  this.domain.currentSelectedRecord.ipSkipLotPk,
+            "ipSkipLotPk": this.domain.currentSelectedRecord.ipSkipLotPk,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.ipSkipLotFormViewService.getIpSkipLotAuditTrail(params)
-            .subscribe(data => {
+        this.ipSkipLotFormViewService.getIpSkipLotAuditTrail(params).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -341,10 +338,9 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
         if (this.domain.ipGlobalSetup.ignorePartRev !== "T" && !isNullOrEmpty(this.record.partNumber)) {
             let params: ItemMasterRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "partNumber":   this.record.partNumber.toUpperCase()
+                "partNumber":   this.record.partNumber.toUpperCase();
             };
-            this.ipSkipLotFormViewService.getItemMaster(params)
-            .subscribe(data => {
+            this.ipSkipLotFormViewService.getItemMaster(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('partValidateAndData: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
@@ -377,8 +373,8 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
@@ -386,8 +382,8 @@ export class IpSkipLotFormView extends IpSkipLotCommonController implements OnIn
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

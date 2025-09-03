@@ -5,7 +5,7 @@ import { TmParametersListRequestDTO } from "src/sm_client/app/common/dataservice
 import { TmSetupUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/tmSetupUpdateRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class TmSetupService {

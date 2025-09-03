@@ -20,7 +20,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         FormsModule,
         GridModule,
         SerialNumAssignmentsTransactions
-    ],
+    ]
 })
 class SerialNumAssignmentsTransactionsModule { }
 

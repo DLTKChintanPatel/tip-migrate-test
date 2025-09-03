@@ -27,8 +27,8 @@ import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/fi
 
 export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, OnDestroy {
 
-    taskCodeQueryService:  TaskCodeQueryService;
-    domain: TaskCodeDomain;
+    taskCodeQueryService: TaskCodeQueryService,
+    domain: TaskCodeDomain,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
 
@@ -65,15 +65,14 @@ export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, O
     queryData() {
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params = {
-            "taskCode":     this.domain.userData.taskCode,
-            "taskDesc":     this.domain.userData.taskDesc,
-            "skillLevel":   this.domain.userData.skillLevel,
-            "rStatus":      this.domain.active == true ? "A" : "I",
+            "taskCode": this.domain.userData.taskCode,
+            "taskDesc": this.domain.userData.taskDesc,
+            "skillLevel": this.domain.userData.skillLevel,
+            "rStatus":      this.domain.active == true ? "A" !: "I";
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.taskCodeQueryService.getTaskCodeList( params )
-            .subscribe( data => {
+        this.taskCodeQueryService.getTaskCodeList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'getTaskCodeList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});

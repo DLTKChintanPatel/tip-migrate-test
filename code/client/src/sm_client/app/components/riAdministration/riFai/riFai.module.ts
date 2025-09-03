@@ -41,7 +41,7 @@ import { RiFaiQueryModule } from "./riFaiQuery/riFaiQuery.module";
   }
 ]),
         RiFai
-    ],
+    ]
 })
   class RiFaiModule { }
 

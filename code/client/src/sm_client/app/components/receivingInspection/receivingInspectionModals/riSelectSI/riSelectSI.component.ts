@@ -25,12 +25,12 @@ export class RiSelectSI extends  ReceivingInspectionCommonController implements 
     @Input() lang: any;
     @Output() okfunction= new EventEmitter<any>();
     @Output() cancelfunction= new EventEmitter<any>();
-    riSelectSIListGridContainer: string;
-    riSelectSIListGenericName: string;
-    riSelectSIListGridConfig: TipGridConfig<any>;
-    selectedRow: any;
-    riSelectSIListGridData: any[];
-    selectedRelationIndex: number;
+    riSelectSIListGridContainer: string,
+    riSelectSIListGenericName: string,
+    riSelectSIListGridConfig: TipGridConfig<any>,
+    selectedRow: any,
+    riSelectSIListGridData: any[],
+    selectedRelationIndex: number,
     selectedReceiverNum: any;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('riselectsimodal', { static: false }) riselectsimodal: ElementRef;
@@ -55,9 +55,9 @@ export class RiSelectSI extends  ReceivingInspectionCommonController implements 
         const self = this;
         const params = {
             "businessUnit": this.userData.businessUnit,
-            "poNumber":     this.domain.currentSelectedRI.poNumber,
-            "lineNumber":   this.domain.currentSelectedRI.lineNumber,
-            "releaseNum":   this.domain.currentSelectedRI.releaseNum,
+            "poNumber": this.domain.currentSelectedRI.poNumber,
+            "lineNumber": this.domain.currentSelectedRI.lineNumber,
+            "releaseNum": this.domain.currentSelectedRI.releaseNum,
             // "partNumber":   this.domain.currentSelectedRI.partNumber
         };
 
@@ -67,8 +67,7 @@ export class RiSelectSI extends  ReceivingInspectionCommonController implements 
 
         this.selectedRow = null;
 
-        this.riSelectSIService.getSiRecordsByPOWithRemainingQty(params)
-            .subscribe(data => {
+        this.riSelectSIService.getSiRecordsByPOWithRemainingQty(params).subscribe(data => {
                 if (data.message || !data.siRecordList || data.siRecordList.length === 0) {
                     //self.parentscope.riSelectSIClickCancel();
                     this.cancelfunction.emit();

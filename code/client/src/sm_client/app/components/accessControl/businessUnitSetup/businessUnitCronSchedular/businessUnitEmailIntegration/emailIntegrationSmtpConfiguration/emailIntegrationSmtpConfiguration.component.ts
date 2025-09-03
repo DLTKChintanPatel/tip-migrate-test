@@ -26,20 +26,20 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmailIntegrationCommonController
  implements OnInit, OnDestroy {
 
-    recordEdited: boolean;
-    TEmailOptions: TEmailOptions;
-    queryData: AgentInfoDTO;
-    agentInfoListEmail: AgentInfoDTO;
-    OriginalTEmailOptions: TEmailOptions;
-    agentServerList: string[];
-    adminLoginId: string;
-    agentServer: string;
-    screenIsViewOnly: boolean;
+    recordEdited: boolean,
+    TEmailOptions: TEmailOptions,
+    queryData: AgentInfoDTO,
+    agentInfoListEmail: AgentInfoDTO,
+    OriginalTEmailOptions: TEmailOptions,
+    agentServerList: string[],
+    adminLoginId: string,
+    agentServer: string,
+    screenIsViewOnly: boolean,
     enableEmailAgent: boolean;
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
@@ -106,8 +106,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
                 "updateOptions":  false,
                 "agentServer":    this.agentInfoListEmail.agentServer
             };
-            this.emailIntegrationSmtpConfigurationService.saveAgentsInfo(params)
-                .subscribe(data => {
+            this.emailIntegrationSmtpConfigurationService.saveAgentsInfo(params).subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
@@ -149,7 +148,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
             "interfaceType": "CRONS"
         };
         this.emailIntegrationSmtpConfigurationService.getAgentDetail(params).subscribe(data => {
-            let p = 1;
+            let p = 1,
             if (data.agentInfoList && data.agentInfoList.length > 0) {
                 this.agentInfoListEmail = lodash.cloneDeep(data.agentInfoList[0]);
                 this.userData = lodash.cloneDeep(data.agentInfoList[0]);
@@ -179,7 +178,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
     async validateLoginId() {
         if (this.TEmailOptions.AdminLoginId) {
             let params: NcBaseDTO = {
-                "loginId": this.TEmailOptions.AdminLoginId,
+                "loginId": this.TEmailOptions.AdminLoginId
             };
             let data = await firstValueFrom(this.emailIntegrationSmtpConfigurationService.validateAssignToData(params, true));
             if (data) {
@@ -203,10 +202,9 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
             "smtpUsername": this.TEmailOptions.SMTPUserName,
             "smtpPassword": this.TEmailOptions.SMTPPwd,
             "smtpUserAuth": this.TFtoBoolean(this.TEmailOptions.SMTPUserAuth),
-            "smtpUseTls":   this.TFtoBoolean(this.TEmailOptions.SMTPUseTLS),
+            "smtpUseTls":   this.TFtoBoolean(this.TEmailOptions.SMTPUseTLS)
         };
-        this.emailIntegrationSmtpConfigurationService.testSMTPConnection(params)
-            .subscribe(data => {
+        this.emailIntegrationSmtpConfigurationService.testSMTPConnection(params).subscribe(data => {
                 this.showWarningMessage(data.message);
             });
     }
@@ -221,7 +219,7 @@ export class EmailIntegrationSmtpConfigurationComponent extends BusinessUnitEmai
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
             case "stateChange":
-                super.cleanup()
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;

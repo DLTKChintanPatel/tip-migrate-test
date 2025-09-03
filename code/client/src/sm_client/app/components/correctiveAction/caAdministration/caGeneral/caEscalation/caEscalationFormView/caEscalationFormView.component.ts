@@ -42,29 +42,29 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     GridComponent,
     LoginIdFindFormComponent,
     TipInfoDrilldownComponent
-  ],
+  ]
     
 })
 export class CaEscalationFormView extends BaseComponentController implements AfterViewInit {
-    domain: CaEscalationDomain;
-    navigationService: NavigationService;
-    record: Correct;
-    vari: any[];
+    domain: CaEscalationDomain,
+    navigationService: NavigationService,
+    record: Correct,
+    vari: any[],
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    openFromGrid: boolean;
-    caTaskPlanGridData: CaTaskPlanDTO[];
-    orignalCaTaskPlanGridData: CaTaskPlanDTO[];
-    currentSelectedRecord: CaTaskPlanDTO;
-    currentSelectedRecordIndex: number;
+    openFromGrid: boolean,
+    caTaskPlanGridData: CaTaskPlanDTO[],
+    orignalCaTaskPlanGridData: CaTaskPlanDTO[],
+    currentSelectedRecord: CaTaskPlanDTO,
+    currentSelectedRecordIndex: number,
     taskPlanGridConfig: TipGridConfig<CaTaskPlanDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
-    taskPlanGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    taskPlanGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    taskPlanGridHelper: GridHelper;
+    taskPlanGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    taskPlanGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    taskPlanGridHelper: GridHelper,
     taskPlanIndex: number;
 
     constructor(private caEscalationFormViewService: CaEscalationFormViewService,
@@ -97,10 +97,10 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
         gridConfig.columns = this.caEscalationFormViewService.getListGridColumns( this.vari[0], this.readOnly );
         gridConfig.editing = {
             "mode": 'cell',
-            allowUpdating: !this.readOnly,
+            allowUpdating: !this.readOnly
         };
         gridConfig.scrolling = {
-            "mode": 'standard',
+            "mode": 'standard'
         };
         gridConfig.height = 400;
         gridConfig.paging = {
@@ -151,7 +151,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
             }
         };
         gridConfig.stateStoring = this.taskPlanGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.taskPlanGridHelper.getToolBarConfig(gridConfig.columns)
+        gridConfig.toolbar = this.taskPlanGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -167,11 +167,10 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
     loadTaskPlanGridData () {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "casn":         this.record.casn,
-            "letter":       null //Don't send anything if tasks are consolidated into one letter
+            "casn": this.record.casn,
+            "letter": null //Don't send anything if tasks are consolidated into one letter
         };
-        this.caEscalationFormViewService.getCaTaskPlans( params )
-            .subscribe( data => {
+        this.caEscalationFormViewService.getCaTaskPlans( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message && data.messageType === 'ERROR' ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -191,11 +190,10 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
         return new Promise<boolean>((resolve) => {
             if ((this.domain.isRecordEdited() || fromGrid) && loginId) {
                 let params = {
-                    "loginId":      loginId,
+                    "loginId": loginId,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.caEscalationFormViewService.validateAssignToData( params )
-                    .subscribe( data =>{
+                this.caEscalationFormViewService.validateAssignToData( params ).subscribe( data =>{
                         if ( data.message ) {
                             if ( data.message.includes( "INVALID" ) ) {
                                 let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
@@ -216,22 +214,20 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
     }
 
     saveData() {
-        this.validateEscalationId(this.record.lastEscLoginid)
-            .then((isResolved: boolean) => {
+        this.validateEscalationId(this.record.lastEscLoginid).then((isResolved: boolean) => {
                 if (isResolved) {
                     let recordServ = lodash.cloneDeep(this.record);
                     this.prepareDateFieldsForServer(recordServ);
                     let params = {
-                        "correct":          recordServ,
-                        "caType":           this.domain.userData.caType ? this.domain.userData.caType : null,
-                        "canumber":         this.domain.userData.canumber ? this.domain.userData.canumber : null,
-                        "nextEscDate":      this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
-                        "businessUnit":     this.userData.businessUnit,
+                        "correct": recordServ,
+                        "caType": this.domain.userData.caType ? this.domain.userData.caType : null,
+                        "canumber": this.domain.userData.canumber ? this.domain.userData.canumber : null,
+                        "nextEscDate": this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
+                        "businessUnit": this.userData.businessUnit,
                         "selectedNcStatus": this.domain.userData.selectedStatus,
-                        "caTaskPlans":      this.caTaskPlanGridData
+                        "caTaskPlans": this.caTaskPlanGridData
                     };
-                    this.caEscalationFormViewService.saveCaEscalationData(params)
-                        .subscribe(data => {
+                    this.caEscalationFormViewService.saveCaEscalationData(params).subscribe(data => {
                             // TODO: Fix hlog usage - $log.info('saveUpdateCaEscalation: ', data);
                             if (data.message) {
                                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -263,8 +259,8 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -272,8 +268,8 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -318,8 +314,7 @@ export class CaEscalationFormView extends BaseComponentController implements Aft
 
     onLoginIdValueChanged(e: ValueChangedEvent) {
 		this.currentSelectedRecord.lastEscLoginid = e.value.toLowerCase();
-        this.validateEscalationId(this.currentSelectedRecord.lastEscLoginid, true)
-            .then((isResolved: boolean) => {
+        this.validateEscalationId(this.currentSelectedRecord.lastEscLoginid, true).then((isResolved: boolean) => {
                 this.dataGrid.getGridInstance().selectRows( [this.currentSelectedRecord], false );
                 if (isResolved) {
                     this.codeMaintenanceFormViewComponent.valueChanged();

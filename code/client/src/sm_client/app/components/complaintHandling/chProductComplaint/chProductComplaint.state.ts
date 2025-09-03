@@ -10,12 +10,12 @@ import { ChProductComplaintComponent } from "./chProductComplaint.component";
   url: "/chproductcomplaint",
   component: ChProductComplaintComponent,
   params: {
-    "autoDisplayPopup83": false,
+    "autoDisplayPopup83": false
   }
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -26,7 +26,7 @@ import { ChProductComplaintComponent } from "./chProductComplaint.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chproductcomplaint'])
+// this.router.navigate(['/chproductcomplaint']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chProductComplaint')])
+// this.router.navigate([this.navigationService.getRouteForState('chProductComplaint')]);

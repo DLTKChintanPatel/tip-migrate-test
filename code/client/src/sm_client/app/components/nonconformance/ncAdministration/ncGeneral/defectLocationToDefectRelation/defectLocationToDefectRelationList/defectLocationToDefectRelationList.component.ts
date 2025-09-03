@@ -19,14 +19,14 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	selector: 'defect-location-to-defect-relation-list',
 	templateUrl: './defectLocationToDefectRelationList.html',
     standalone: true,
-    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent],
+    imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
     
   })
 export class DefectLocationToDefectRelationList extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    defectLocationToDefectRelationListService: DefectLocationToDefectRelationListService;
-    domain: DefectLocationToDefectRelationDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    defectLocationToDefectRelationListService: DefectLocationToDefectRelationListService,
+    domain: DefectLocationToDefectRelationDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<NcGeneralDefectLocationDataDTO> = {};
     messageDialogBoxService: MessageDialogBoxService;
 
@@ -34,7 +34,7 @@ export class DefectLocationToDefectRelationList extends DefectLocationToDefectRe
 
     constructor(defectLocationToDefectRelationListService: DefectLocationToDefectRelationListService, angularDataService: AngularDataService,
         defectLocationToDefectRelationDomain: DefectLocationToDefectRelationDomain, navigationService: NavigationService,
-        tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, 
+        tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService,
         defectLocationToDefectRelationService: DefectLocationToDefectRelationService) {
         super("defectLocationToDefectRelationList", defectLocationToDefectRelationService, angularDataService, messageDialogBoxService, 
             navigationService, defectLocationToDefectRelationDomain, tipSharedService);

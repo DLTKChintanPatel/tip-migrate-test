@@ -22,10 +22,10 @@ const FILE_URL_PREFIX = "file:///"
   ]
 })
 export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
-  url: string;
-  enums: Enums
+  url: string,
+  enums: Enums,
   allPromisesUsedForSave: Promise<any>[] = [];
-  modalRef: BsModalRef<unknown>;
+  modalRef: BsModalRef<unknown>,
   restoreTabIndex: Function;
 
   @Input() vari: any[];
@@ -70,8 +70,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
       animated: false
     });
     this.modalRef.onHidden
-      .pipe(first())
-      .subscribe(() => {
+      .pipe(first()).subscribe(() => {
         if (this.restoreTabIndex) {
           this.restoreTabIndex();
         }
@@ -106,25 +105,23 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
       "attachment": "",
       "proprietary": "F"
     };
-    this.tipAttachmentBarService.doProprietaryCheck(this.settings, this.vari)
-      .then((proprietary: string) => {
+    this.tipAttachmentBarService.doProprietaryCheck(this.settings, this.vari).then((proprietary: string) => {
         params.proprietary = proprietary;
         this.linkUrl(params);
       });
   }
 
   linkUrl(params: AttachmentUpdateRequestDTO): void {
-    const promise = this.tipAttachmentBarService.linkUrl(params)
-      .then(response => {
-        params.atSn = response.atSn;
+    const promise = this.tipAttachmentBarService.linkUrl(params).then(response => {
+        params.atSn = response.atSn,
         params.atRev = response.atRev;
         params.attachmentGrp = response.attachmentGrp;
         const attachment = this.tipAttachmentBarService.convertUploadRequestToExtendedAttachment(params);
         this.saveAttachment.emit(attachment);
       })
       .catch(err => {
-        let message = err.message ? err.message : err;
-        this.messageDialogService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, this.vari[0].ERROR + ":")
+        let message = err.message ? err.message !: err;
+        this.messageDialogService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK, this.vari[0].ERROR + ":");
         console.log(err);
       })
     this.allPromisesUsedForSave.push(promise);
@@ -132,7 +129,7 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
 
   async complete(): Promise<void> {
     try {
-      await Promise.all(this.allPromisesUsedForSave)
+      await Promise.all(this.allPromisesUsedForSave);
     } catch (ex) {
       console.log(ex);
     }

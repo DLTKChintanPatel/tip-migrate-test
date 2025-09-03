@@ -6,7 +6,7 @@ import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseReq
 import { NcTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class NcReportsParetoService {

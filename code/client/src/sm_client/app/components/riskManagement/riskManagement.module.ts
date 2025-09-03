@@ -48,7 +48,7 @@ import { RskNotificationTemplateModule } from './rskAdministration/rskModuleSetu
         RskActionHistoryModule,
         RskUsubscriptionModule,
         RskNotificationTemplateModule,
-        RiskManagementComponent],
+        RiskManagementComponent]
 })
 export class RiskManagementModule { }
 

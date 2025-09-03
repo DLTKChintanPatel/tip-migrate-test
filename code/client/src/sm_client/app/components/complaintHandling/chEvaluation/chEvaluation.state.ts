@@ -10,12 +10,12 @@ import { ChEvaluationComponent } from "./chEvaluation.component";
   url: "/chevaluation",
   component: ChEvaluationComponent,
   params: {
-    "autoDisplayPopup83": false,
+    "autoDisplayPopup83": false
   }
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -26,7 +26,7 @@ import { ChEvaluationComponent } from "./chEvaluation.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chevaluation'])
+// this.router.navigate(['/chevaluation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chEvaluation')])
+// this.router.navigate([this.navigationService.getRouteForState('chEvaluation')]);

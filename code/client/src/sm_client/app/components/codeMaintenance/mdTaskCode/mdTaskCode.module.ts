@@ -31,7 +31,7 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         GenericCodeMaintenanceTabsModule,
         TipAttachmentBarModule,
         MdTaskCode
-    ],
+    ]
 })
 class MdTaskCodeModule { }
 

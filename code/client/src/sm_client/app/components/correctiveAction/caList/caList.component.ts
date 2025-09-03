@@ -50,39 +50,39 @@ export interface CaProcessQueryParams extends QueryRequestDTO {
     TipConditionFormatComponent,
     MassReassCommForNcCaComponent
   ],
-    selector: 'ca-list',
+    selector: 'ca-list'
     
 })
 export class CaListComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
     // Angular 20 Route Parameter Input Binding - automatically injected from route
     @Input() status?: string;
     
-    passedQuery: any;
-    caListGridContainer: string;
-    caListConfigGenericName: string;
-    firstLoad: boolean;
-    caListGridData: CAListResultDTO[];
-    mapSource: DataSource;
-    filter: any;
-    sortOptions: any;
-    autoload: boolean;
+    passedQuery: any,
+    caListGridContainer: string,
+    caListConfigGenericName: string,
+    firstLoad: boolean,
+    caListGridData: CAListResultDTO[],
+    mapSource: DataSource,
+    filter: any,
+    sortOptions: any,
+    autoload: boolean,
     addCol: { showLine?: any };
-    queryArg: any;
-    caListGridConfig: TipGridConfig<CAListResultDTO>;
-    caListGridHelper: GridHelper;
-    lastRowCLickedId: number;
+    queryArg: any,
+    caListGridConfig: TipGridConfig<CAListResultDTO>,
+    caListGridHelper: GridHelper,
+    lastRowCLickedId: number,
     clickTimer: any;
     @ViewChild(GridComponent) caListGrid: GridComponent;
-    internalUser: boolean;
+    internalUser: boolean,
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper;
+    pivotGridHelper: TipPivotGridHelper,
     pivotDataSource: PivotGridDataSource;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    loadPivotGrid: boolean;
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
-    caRowData: any;
-    caPwadmin: CaPwadmin;
+    loadPivotGrid: boolean,
+    pivotGridContainer: string,
+    pivotGridGenericName: string,
+    caRowData: any,
+    caPwadmin: CaPwadmin,
     paramsForRecLock: MassRecordLockRequestDTO;
 
     massReassCommForNcCa = new LazyLoadedChildHelper<MassReassCommForNcCaComponent>();
@@ -241,9 +241,9 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row',
-            'allowUpdating': false,
+            'allowUpdating'!: false;
             // 'allowDeleting': false,
-            // 'allowAdding': false,
+            // 'allowAdding': false
         };
         gridConfig.selection = {
             "mode": 'multiple'
@@ -321,12 +321,11 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                 if (self.mapSource) {
                     self.mapSource.filter(self.filter ? self.filter : null);
                     self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                    self.domain.setCurrentGridResults(self.mapSource.store() ? (this.mapSource.store() as any)_array.slice() : []);
+                    self.domain.setCurrentGridResults(self.mapSource.store() ? (this.mapSource.store() as any)._array.slice() : []);
 
                     let self_ = this;
                     if (self.filter || self.sortOptions) {
-                        self_.mapSource.load()
-                            .then(function (items) {
+                        self_.mapSource.load().then(function (items) {
                                 // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                 self_.domain.setCurrentGridResults(items);
                                 if (!self_.domain.selectedListRow || self_.domain.currentGridResults.indexOf(self_.domain.selectedListRow) < 0) {
@@ -351,11 +350,10 @@ export class CaListComponent extends CorrectiveActionCommonController implements
                         self.mapSource.filter(self.filter ? self.filter : null);
                         self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
 
-                        self.domain.setCurrentGridResults(self.mapSource.store() ? (this.mapSource.store() as any)_array.slice() : []);
+                        self.domain.setCurrentGridResults(self.mapSource.store() ? (this.mapSource.store() as any)._array.slice() : []);
                         let self_ = this;
                         if (newFilter || newSortOptions) {
-                            self_.mapSource.load()
-                                .then(function (items) {
+                            self_.mapSource.load().then(function (items) {
                                     // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                     self.domain.setCurrentGridResults(items);
                                     // if ( !self_.firstLoad ) {
@@ -457,8 +455,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         this.domain.query = params;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         // TODO: Fix hlog usage - $log.info(`queryCAList start: ${new Date().getTime() - this.domain.startMs}`);
-        this.tipSharedService.angularDataService.queryCAList(params)
-            .subscribe(data => {
+        this.tipSharedService.angularDataService.queryCAList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info(`queryCAList received: ${new Date().getTime() - this.domain.startMs}`);
                 // TODO: Fix hlog usage - $log.info('loadCAList Received: ', data);
                 if (data.body.message && data.body.messageType != "INFO") {

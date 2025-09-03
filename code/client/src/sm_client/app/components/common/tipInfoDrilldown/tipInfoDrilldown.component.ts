@@ -26,11 +26,11 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
 	@Input() ignoreDrag: boolean = false;
 	@Input() ignoreResize: boolean = false;
 	@ViewChild('infoDrilldownModal', { static: false }) infoDrilldownModal: ElementRef;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    userData: any;
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    userData: any,
     infoDrilldownData: (KeyValueDTO)[] = [];
-    formCaption: string;
+    formCaption: string,
     warningMessage: string;
 
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
@@ -49,7 +49,7 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
 		}
         $(this.infoDrilldownModal.nativeElement).on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
-                'max-height': '100%'
+                'max-height'!: '100%';
             });
         });
 	}
@@ -100,8 +100,8 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
         if (!isNullOrEmpty(value) && type != null) {
             let params: InfoDrilldownRequestDTO = {
                 "drilldownValue": value,
-                "businessUnit":   this.userData.businessUnit,
-                "drilldownType":  type as INFO_DRILLDOWN_TYPE
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type as INFO_DRILLDOWN_TYPE
             };
             if (type == INFO_DRILLDOWN_TYPE.SPCCRITERIA) {
                 params.drilldownSn = parseInt(value);

@@ -29,6 +29,6 @@ import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicCompone
         CmListComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class CmListModule {}

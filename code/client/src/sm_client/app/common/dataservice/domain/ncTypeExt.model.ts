@@ -36,8 +36,8 @@ export interface NcTypeExt {
     dispositionDesc?: string;
     editOwnerWoReverse?: string;
     validateResponsibleUser?: string;
-    forceCustNcNum: string;
-    forceSalesOrderNum: string;
-    forceSalesOrderLineNum: string;
+    forceCustNcNum: string,
+    forceSalesOrderNum: string,
+    forceSalesOrderLineNum: string,
     forceEndItemSn: string;
 }

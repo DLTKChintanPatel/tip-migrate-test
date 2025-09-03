@@ -5,7 +5,7 @@ import { GtFedSupplyCodeRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class FederalSupplyCodeQueryService {
   angularDataService: AngularDataService;
@@ -15,7 +15,7 @@ export class FederalSupplyCodeQueryService {
   }
 
   listFederalSupplyCode( params: GtFedSupplyCodeRequestDTO ) {
-    return this.angularDataService.listFederalSupplyCode(params)
+    return this.angularDataService.listFederalSupplyCode(params);
       .pipe(map(response => response.body));
   }
 }

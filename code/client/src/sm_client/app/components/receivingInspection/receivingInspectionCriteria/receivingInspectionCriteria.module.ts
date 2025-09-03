@@ -45,7 +45,7 @@ import { CritAssetUsageEntryModule } from "src/sm_client/app/components/common/f
         CritAssetUsageEntryModule,
         ReceivingInspectionCriteria
     ],
-    providers: [ReceivingInspectionCriteriaService],
+    providers: [ReceivingInspectionCriteriaService]
 })
 class ReceivingInspectionCriteriaModule { }
 

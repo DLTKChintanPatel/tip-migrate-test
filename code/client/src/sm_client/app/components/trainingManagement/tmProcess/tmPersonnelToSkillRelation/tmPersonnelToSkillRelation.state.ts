@@ -13,7 +13,7 @@ import { TmPersonnelToSkillRelationComponent } from "./tmPersonnelToSkillRelatio
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { TmPersonnelToSkillRelationComponent } from "./tmPersonnelToSkillRelatio
 //   canActivate: [AuthGuard]
 // }
 //
-// Navigation usage: // this.router.navigate(['/tmpersonneltoskillrelation'])
+// Navigation usage: // this.router.navigate(['/tmpersonneltoskillrelation']);
 // 
 // Legacy compatibility via, NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('tmPersonnelToSkillRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('tmPersonnelToSkillRelation')]);

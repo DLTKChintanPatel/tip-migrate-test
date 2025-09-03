@@ -12,22 +12,22 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ProcedureCodeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ProcedureCodeDomain extends EventQueueService<ProcedureCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtCommCodeReponseDTO, ProcedureCodeDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GtCommCodeReponseDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GtCommCodeReponseDTO;
-    originalGridData: (GtCommCodeReponseDTO) [];
-    newRecord: boolean;
-    queryData: ProcedurecodeQuery; //Add properties, or create a separate type for queryData
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (GtCommCodeReponseDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GtCommCodeReponseDTO,
+    originalGridData: (GtCommCodeReponseDTO) [],
+    newRecord: boolean,
+    queryData: ProcedurecodeQuery; //Add properties, or create a separate type for queryData;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -162,7 +162,7 @@ export class ProcedureCodeDomain extends EventQueueService<ProcedureCodeDomainEv
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

@@ -22,10 +22,10 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
     @ViewChild('textAreaElement', { static: false }) textAreaElement: ElementRef;
 
     previousParentWidth : number = 0;
-    inputMaxWidth: number;
-    inputMinWidth: number;
-    testSubject: any;
-    input: any;
+    inputMaxWidth: number,
+    inputMinWidth: number,
+    testSubject: any,
+    input: any,
     observer: ResizeObserver;
 
     constructor() {
@@ -77,16 +77,16 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
             this.inputMaxWidth = this.getInputMaxWidth();
             this.inputMinWidth = this.getInputMinWidth();
             this.testSubject = $('<tester/>').css({
-                "position":      'absolute',
-                "display":       'none',
-                "top":           -9999,
-                "left":          -9999,
-                "width":         'auto',
-                "fontSize":      this.input.css('fontSize'),
-                "fontFamily":    this.input.css('fontFamily'),
-                "fontWeight":    this.input.css('fontWeight'),
+                "position": 'absolute',
+                "display": 'none',
+                "top": -9999,
+                "left": -9999,
+                "width": 'auto',
+                "fontSize": this.input.css('fontSize'),
+                "fontFamily": this.input.css('fontFamily'),
+                "fontWeight": this.input.css('fontWeight'),
                 "letterSpacing": this.input.css('letterSpacing'),
-                "whiteSpace":    'nowrap'
+                "whiteSpace": 'nowrap'
             });
             this.testSubject.insertAfter(this.input);
             this.input.trigger('focus');
@@ -146,10 +146,10 @@ export class AutoGrowableTextBoxComponent implements AfterViewInit, OnDestroy {
             this.textValue = val;
         }
         // Enter new content into testSubject
-        let escaped = val.replace(/&/g, '&amp;')
-            .replace(/\s/g, '&nbsp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;');
+        let escaped = val.replace(/&/g, '&amp,')
+            .replace(/\s/g, '&nbsp,')
+            .replace(/</g, '&lt,')
+            .replace(/>/g, '&gt,');
         this.testSubject.html(escaped);
         // Calculate new width + whether to change
         const existingPadding = input.innerWidth() - input.width();

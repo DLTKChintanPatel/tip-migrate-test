@@ -22,12 +22,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class ProductSubgroupFormView extends ProductSubgroupCommonController implements OnInit, OnDestroy{
-    productSubgroupFormViewService: ProductSubgroupFormViewService;
-    angularDataService: AngularDataService;
-    domain: ProductSubgroupDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    productSubgroupFormViewService: ProductSubgroupFormViewService,
+    angularDataService: AngularDataService,
+    domain: ProductSubgroupDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     record: any;
     constructor(productSubgroupFormViewService: ProductSubgroupFormViewService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -74,8 +74,8 @@ export class ProductSubgroupFormView extends ProductSubgroupCommonController imp
         this.subscribeToEventQueueService(this.domain, 'CREATE_DATA', () => {
             this.record = [];
             this.record = {
-                "rstatus":      "A",
-                "businessUnit": this.userData.businessUnit,
+                "rstatus": "A",
+                "businessUnit": this.userData.businessUnit
             };
         })
 
@@ -91,8 +91,8 @@ export class ProductSubgroupFormView extends ProductSubgroupCommonController imp
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
@@ -100,8 +100,8 @@ export class ProductSubgroupFormView extends ProductSubgroupCommonController imp
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

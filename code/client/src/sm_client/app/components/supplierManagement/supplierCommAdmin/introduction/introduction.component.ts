@@ -18,7 +18,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDateFieldModule,        DxHtmlEditorModule,        FormsModule
     ],})
 export class Introduction extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: SupplierCommAdminDomain;
+    domain: SupplierCommAdminDomain,
     todaysDate: Date;
 
     @ViewChild("introductionTextEditor") introductionTextEditor: DxHtmlEditorComponent;

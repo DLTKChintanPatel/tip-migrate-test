@@ -8,7 +8,7 @@ import { SpecificCriteriaFormView } from 'src/sm_client/app/components/codeMaint
 
   name: "app.workinstruction.workinstructionspecificcriteria.workinstructionspeccritformview",
   url: "/workinstructionspeccritformview",
-  component: SpecificCriteriaFormView,
+  component: SpecificCriteriaFormView
 };*/
 
 // Angular Router equivalent configured in routing modules

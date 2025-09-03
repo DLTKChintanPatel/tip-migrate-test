@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {updateGSerialAssignRequestDTO} from "src/sm_client/app/common/dataservice/dto/updateGSerialAssignRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class TcManageIndentureConfigService {
@@ -16,7 +16,7 @@ export class TcManageIndentureConfigService {
     }
 
     updateGSerialAssign(params: updateGSerialAssignRequestDTO) {
-        return this.angularDataService.updateGSerialAssign(params)
+        return this.angularDataService.updateGSerialAssign(params);
             .pipe(map(response => response.body));
     }
 }

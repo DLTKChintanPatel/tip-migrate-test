@@ -22,14 +22,14 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
         FormsModule,
         TipAttachmentBarComponent,
         DownloadModuleTypeSettingsComponent
-    ],    
+    ]    
 })
 
 export class TmSetupComponent extends TmSetupCommonController implements OnInit, OnDestroy{
-    tmSetupService: TmSetupService;
-    domain: TmSetupDomain;
-    warningYesNoMessage: any;
-    softWarningMessageClickYes: Function;
+    tmSetupService: TmSetupService,
+    domain: TmSetupDomain,
+    warningYesNoMessage: any,
+    softWarningMessageClickYes: Function,
     softWarningMessageClickNo: Function;
     
     @ViewChild(DownloadModuleTypeSettingsComponent), downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
@@ -158,8 +158,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 // Do nothing
             };
             
-            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.softWarningMessageClickYes();
                     } else {
@@ -204,8 +203,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 // Do nothing
             };
             
-            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.softWarningMessageClickYes();
                     } else {
@@ -249,8 +247,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 // Do nothing
             };
             
-            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.softWarningMessageClickYes();
                     } else {
@@ -293,8 +290,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 // Do nothing
             };
             
-            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.softWarningMessageClickYes();
                     } else {
@@ -340,8 +336,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.tmSetupService.getTmParametersList( params )
-                .subscribe( data => {
+            this.tmSetupService.getTmParametersList( params ).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'getTmParametersList: ', data );
                     if ( data.message ) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -355,27 +350,27 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
 
     createNewRecord() {
         this.domain.currentSelectedRecord = {
-            "tmsetupSn":              0,
-            "businessUnit":           this.userData.businessUnit,
-            "requireTestScore":       "N",
-            "requireDateTested":      "N",
-            "requireTestResult":      "N",
-            "escSentTo":              "B",
-            "attachmentGrp":          0,
-            "deptValidate":           "O",
-            "workCenterValidate":     "O",
-            "jobCodeValidate":        "O",
-            "locationValidate":       "O",
-            "supervisorValidate":     "O",
-            "personnelTypeValidate":  "O",
+            "tmsetupSn": 0,
+            "businessUnit": this.userData.businessUnit,
+            "requireTestScore": "N",
+            "requireDateTested": "N",
+            "requireTestResult": "N",
+            "escSentTo": "B",
+            "attachmentGrp": 0,
+            "deptValidate": "O",
+            "workCenterValidate": "O",
+            "jobCodeValidate": "O",
+            "locationValidate": "O",
+            "supervisorValidate": "O",
+            "personnelTypeValidate": "O",
             "personnelClassValidate": "O",
-            "trainingTypeValidate":   "O",
-            "workShiftValidate":      "O",
+            "trainingTypeValidate": "O",
+            "workShiftValidate": "O",
             "trainingMethodValidate": "O",
-            "roomSetupValidate":      "O",
-            "surveyFreqValidate":     "O",
-            "absenceNotificationTo":  "B",
-            "skillClassValidate":     "O",
+            "roomSetupValidate": "O",
+            "surveyFreqValidate": "O",
+            "absenceNotificationTo": "B",
+            "skillClassValidate": "O"
         };
         this.dataChanged();
         this.navToValidationTab();
@@ -419,7 +414,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
                 this.domain.currentSelectedRecord.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.currentSelectedRecord.commentsText);
                 let params = {
                     "tmSetupRecord": this.domain.currentSelectedRecord,
-                    "businessUnit":  this.domain.currentSelectedRecord.businessUnit
+                    "businessUnit": this.domain.currentSelectedRecord.businessUnit
                 };
                 this.tmSetupService.updateTmSetup(params).subscribe(data =>{
                     if (data.message) {
@@ -496,7 +491,7 @@ export class TmSetupComponent extends TmSetupCommonController implements OnInit,
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponent.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null ,null, "Parameters Comments", null);
         });

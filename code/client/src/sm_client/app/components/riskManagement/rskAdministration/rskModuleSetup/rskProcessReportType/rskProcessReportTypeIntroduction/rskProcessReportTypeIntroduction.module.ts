@@ -25,7 +25,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         TipZoomMemoFormModule,
         DxHtmlEditorModule,
         RskProcessReportTypeIntroduction
-    ],
+    ]
 })
 class RskProcessReportTypeIntroductionModule { }
 

@@ -19,14 +19,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class PotentialAreasOfImpactFormView extends BaseComponentController implements OnInit, OnDestroy {
-    potentialAreasOfImpactFormViewService: PotentialAreasOfImpactFormViewService;
-    angularDataService: AngularDataService;
-    domain: PotentialAreasOfImpactDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newPotentialAreasOfImpactRecord: any;
-    record: any;
-    vari: any[];
+    potentialAreasOfImpactFormViewService: PotentialAreasOfImpactFormViewService,
+    angularDataService: AngularDataService,
+    domain: PotentialAreasOfImpactDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newPotentialAreasOfImpactRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -67,17 +67,16 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
             return;
         }
         let params : PotentialAreasOfImpactSaveUpdateRequestDTO = {
-            "rskPotAreaOfImpact":   this.record,
-            "reactivate":           false,
-            "businessUnit":         this.userData.businessUnit,
+            "rskPotAreaOfImpact": this.record,
+            "reactivate": false,
+            "businessUnit": this.userData.businessUnit
         };
-        this.potentialAreasOfImpactFormViewService.saveRskPotentialAreasOfImpactRecord(params)
-            .subscribe(data => {
+        this.potentialAreasOfImpactFormViewService.saveRskPotentialAreasOfImpactRecord(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].POTENTIAL_AREAS_OF_IMPACT);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                        this.doFocus("potAreaOfImpact")
+                        this.doFocus("potAreaOfImpact");
                     })
                 } else if (data.rskPotAreaOfImpact) {
                     let rskPotAreaOfImpactRecord = data.rskPotAreaOfImpact;
@@ -101,8 +100,8 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -110,8 +109,8 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -124,7 +123,7 @@ export class PotentialAreasOfImpactFormView extends BaseComponentController impl
     }
 
     isPotImpactFieldDisabled() {
-        return this.domain.isViewOnly() || (!objectIsEmpty(this.domain?.currentSelectedRecord) && !this.domain.isNewRecord() 
+        return this.domain.isViewOnly() || (!objectIsEmpty(this.domain?.currentSelectedRecord) && !this.domain.isNewRecord();)
                     && (this.domain?.currentSelectedRecord?.rstatus == 'I' || this.domain?.currentSelectedRecord?.businessUnit != this.userData.businessUnit ));
     }
 }

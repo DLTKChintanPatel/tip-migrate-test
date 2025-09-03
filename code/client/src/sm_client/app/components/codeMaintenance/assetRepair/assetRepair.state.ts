@@ -14,7 +14,7 @@ export const assetRepairState: Ng2StateDeclaration = { // declares that 'contact
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -25,7 +25,7 @@ export const assetRepairState: Ng2StateDeclaration = { // declares that 'contact
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/assetrepair'])
+// this.router.navigate(['/assetrepair']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('assetRepair')])
+// this.router.navigate([this.navigationService.getRouteForState('assetRepair')]);

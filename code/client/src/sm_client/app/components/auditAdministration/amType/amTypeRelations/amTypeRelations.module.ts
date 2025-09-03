@@ -21,7 +21,7 @@ import { PassOrFailCodeRelationModule } from './passOrFailCodeRelation/passOrFai
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         AmTypeRelations
-    ],
+    ]
 })
 class AmTypeRelationsModule { }
 

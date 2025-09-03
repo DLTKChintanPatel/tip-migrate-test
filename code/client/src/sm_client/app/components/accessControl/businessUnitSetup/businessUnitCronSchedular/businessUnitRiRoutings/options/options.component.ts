@@ -20,13 +20,13 @@ import { OptionsService } from "./options.service";
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class OptionsComponent extends BusinessUnitRiRoutingsCommonController implements OnInit, OnDestroy {
 
-    interfaceAgentOptionsData: TRIRoutingsOptions;
-    queryData: ExtTRIRoutingsOptions;
-    TRIRoutingsOptions: TRIRoutingsOptions;
+    interfaceAgentOptionsData: TRIRoutingsOptions,
+    queryData: ExtTRIRoutingsOptions,
+    TRIRoutingsOptions: TRIRoutingsOptions,
     interfaceDBType: string[];
 
     constructor(private optionsService: OptionsService, businessUnitRiRoutingsService: BusinessUnitRiRoutingsService,
@@ -38,15 +38,15 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
         super.onInit();
         this.onConstructor();
         this.subscribeToEventQueueService(this.domain, 'CANCEL_RI_ROUTINGS_CHANGES', () => {
-            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
-            this.userData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
+            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {});)
+            this.userData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {});)
         });
         this.subscribeToEventQueueService(this.domain, 'SAVE_RI_ROUTINGS_CHANGES', () => {
             this.saveScheduleData();
         });
         this.subscribeToEventQueueService(this.domain, 'INITIALIZE_RI_ROUTINGS_CRON', () => {
-            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
-            this.userData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
+            this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {});)
+            this.userData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {});)
         });
 
     }
@@ -70,8 +70,8 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
     }
 
     activate() {
-        this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
-        this.userData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
+        this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {});)
+        this.userData = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {});)
     }
 
     addInterfaceProfile() {
@@ -81,8 +81,8 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
 
     testConnection() {
         const params = {
-            "dbConnUrl":      this.userData.DbConnUrl,
-            "schemaName":     this.userData.SchemaName,
+            "dbConnUrl": this.userData.DbConnUrl,
+            "schemaName": this.userData.SchemaName,
             "schemaPassword": this.userData.SchemaPassword
         };
 
@@ -105,7 +105,7 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
 
     saveScheduleData() {
         let agentOptionsJson = {};
-        this.TRIRoutingsOptions = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {}));
+        this.TRIRoutingsOptions = lodash.cloneDeep(lodash.get(this.domain.agentData, 'agentOptions.tRiRoutingsOptions', {});)
         this.TRIRoutingsOptions.InterfaceDbType = this.userData.InterfaceDbType;
         this.TRIRoutingsOptions.DbConnUrl = this.userData.DbConnUrl;
         this.TRIRoutingsOptions.SchemaName = this.userData.SchemaName;
@@ -117,22 +117,21 @@ export class OptionsComponent extends BusinessUnitRiRoutingsCommonController imp
         let agentOptionsString = JSON.stringify(agentOptionsJson);
 
         let params: UpdateAgentStatusViewRequestDTO = {
-            "agentStatusPk":  this.domain.agentData.agentStatusPk,
-            "businessUnit":   this.userData.businessUnit,
-            "agentOptions":   agentOptionsString,
+            "agentStatusPk": this.domain.agentData.agentStatusPk,
+            "businessUnit": this.userData.businessUnit,
+            "agentOptions": agentOptionsString,
             "updateSchedule": true,
-            "updateOptions":  false
+            "updateOptions": false
         };
 
-        this.optionsService.saveAgentsInfo(params)
-            .subscribe(data => {
+        this.optionsService.saveAgentsInfo(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     // this.recordEdited = false;
-                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(data.agentInfo, 'agentOptions.tRiRoutingsOptions', {}));
-                    this.userData = lodash.cloneDeep(lodash.get(data.agentInfo, 'agentOptions.tRiRoutingsOptions', {}));
+                    this.interfaceAgentOptionsData = lodash.cloneDeep(lodash.get(data.agentInfo, 'agentOptions.tRiRoutingsOptions', {});)
+                    this.userData = lodash.cloneDeep(lodash.get(data.agentInfo, 'agentOptions.tRiRoutingsOptions', {});)
                     hideModal("#interfaceProfileModal")
                 }
             });

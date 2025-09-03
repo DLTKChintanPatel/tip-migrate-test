@@ -23,12 +23,12 @@ import { CommonModule } from '@angular/common';
         CommonModule,
         TipAttachmentBarComponent,
         DownloadModuleTypeSettingsComponent,
-    ],
+    ]
     
 })
 export class GlobalProductParametersComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy {
-    globalProductParametersService: GlobalProductParametersService;
-    domain: GlobalProductParametersDomain;
+    globalProductParametersService: GlobalProductParametersService,
+    domain: GlobalProductParametersDomain,
     tipSharedService: TipSharedService;
     
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
@@ -65,12 +65,11 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             let params : GSetupDTO = {
                 ...this.domain.currentSelectedRecord,
-                "loginId":      this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.globalProductParametersService.updateGSetup( params )
-                .subscribe( result => {
+            this.globalProductParametersService.updateGSetup( params ).subscribe( result => {
                     if ( result.message ) {
                         this.showWarningMessage(result.message);
                     } else {

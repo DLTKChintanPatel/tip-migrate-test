@@ -25,10 +25,10 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class InspectionLevel extends BaseComponentController implements OnInit, OnDestroy{
-    inspectionLevelService: InspectionLevelService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: InspectionLevelDomain;
+    inspectionLevelService: InspectionLevelService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: InspectionLevelDomain,
     messageDialogBoxService: MessageDialogBoxService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -58,8 +58,7 @@ export class InspectionLevel extends BaseComponentController implements OnInit, 
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].INSPECTION_LEVEL);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -79,11 +78,11 @@ export class InspectionLevel extends BaseComponentController implements OnInit, 
         }
         let params : InspectionLevelUpdateRequestDTO = {
             inspectionLevel: {
-                ...this.domain.currentSelectedRecord,
+                ...this.domain.currentSelectedRecord
             },
             businessUnit: this.userData.businessUnit,
-            isNew:        false,
-            isDeleting:   true
+            isNew: false,
+            isDeleting: true
         };
 
         this.inspectionLevelService.saveOrUpdateRecord(params).subscribe(data => {

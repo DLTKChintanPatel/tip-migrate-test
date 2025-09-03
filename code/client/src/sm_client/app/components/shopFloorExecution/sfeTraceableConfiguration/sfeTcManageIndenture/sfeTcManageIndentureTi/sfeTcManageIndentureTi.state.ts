@@ -10,11 +10,11 @@ import {
 
   name: 'app.shopfloorexecution.sfetraceableconfiguration.sfetcmanageindenture.sfetcmanageindentureti',
   url:  '/sfetcmanageindentureti',
-  component: TcManageIndentureTiComponent,
+  component: TcManageIndentureTiComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -25,7 +25,7 @@ import {
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/sfetcmanageindentureti'])
+// this.router.navigate(['/sfetcmanageindentureti']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeTcManageIndentureTi')])
+// this.router.navigate([this.navigationService.getRouteForState('sfeTcManageIndentureTi')]);

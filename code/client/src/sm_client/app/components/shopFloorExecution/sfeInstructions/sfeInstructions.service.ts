@@ -75,18 +75,18 @@ export class SfeInstructionsService {
             {
                 "alignment": 'center',
                 "dataField": 'whoApproved',
-                "caption":   lang["LOGINID"],
+                "caption": lang["LOGINID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateApproved',
-                "dataType":  'datetime',
-                "caption":   lang["DATE"],
+                "dataType": 'datetime',
+                "caption": lang["DATE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'comments',
-                "caption":   lang["COMMENTS"],
+                "caption": lang["COMMENTS"]
             }];
         return columns;
     }
@@ -95,20 +95,20 @@ export class SfeInstructionsService {
     getSpcDataEntryGridColumns(lang: Map<string, string>, element: any): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'piece',
+                "alignment": 'center',
+                "dataField": 'piece',
                 "allowEditing": false,
-                "visible":      true,
-                "caption":      lang["PIECE"],
-                "cssClass":     'readonly'
+                "visible": true,
+                "caption": lang["PIECE"],
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'variable',
-                "dataType":     'number',
+                "alignment": 'center',
+                "dataField": 'variable',
+                "dataType": 'number',
                 "allowEditing": true,
-                "visible":      true,
-                "caption":      lang["VARIABLE"],
+                "visible": true,
+                "caption": lang["VARIABLE"],
                 "cellTemplate": (container, options) => {
                     let cellElement = $(container);
                     cellElement.addClass(this.getSpcDataEntryCellClass(options.data.variable, element.minimum, element.maximum));
@@ -116,21 +116,21 @@ export class SfeInstructionsService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
+                "alignment": 'center',
+                "dataField": 'whoModified',
                 "allowEditing": false,
-                "visible":      true,
-                "caption":      lang["REVISED_BY"],
-                "cssClass":     'readonly'
+                "visible": true,
+                "caption": lang["REVISED_BY"],
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
+                "alignment": 'center',
+                "dataField": 'dateModified',
                 "allowEditing": false,
-                "visible":      true,
-                "dataType":     'date',
-                "caption":      lang["DATE_REVISED"],
-                "cssClass":     'readonly'
+                "visible": true,
+                "dataType": 'date',
+                "caption": lang["DATE_REVISED"],
+                "cssClass": 'readonly'
             }];
         return columns;
     }
@@ -140,30 +140,30 @@ export class SfeInstructionsService {
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang["OPERATION_CODE"],
+                "caption": lang["OPERATION_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "dataType":  'number',
-                "caption":   lang["STEP_ORDER"],
+                "dataType": 'number',
+                "caption": lang["STEP_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'subStepOrder',
-                "dataType":  'number',
-                "caption":   lang["SUB_DASH_STEP_ORDER"],
+                "dataType": 'number',
+                "caption": lang["SUB_DASH_STEP_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'segmentName',
-                "caption":   lang["SEGMENT_NAME"],
+                "caption": lang["SEGMENT_NAME"]
             },
             {
-                "alignment":    'center',
-                "dataField":    'duration',
-                "dataType":     'number',
-                "caption":      lang["DURATION_IN_MINUTES"],
+                "alignment": 'center',
+                "dataField": 'duration',
+                "dataType": 'number',
+                "caption": lang["DURATION_IN_MINUTES"],
                 "cellTemplate": (container, options) => {
                     let cellElement = $(container);
                     cellElement.addClass(this.getTimeLapseCellBackgroundColor(options.data.duration,
@@ -174,20 +174,20 @@ export class SfeInstructionsService {
             {
                 "alignment": 'center',
                 "dataField": 'warnMinutes',
-                "dataType":  'number',
-                "caption":   lang["WARN_MINUTES"],
+                "dataType": 'number',
+                "caption": lang["WARN_MINUTES"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'minDuration',
-                "dataType":  'number',
-                "caption":   lang["MIN_DURATION"],
+                "dataType": 'number',
+                "caption": lang["MIN_DURATION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'maxDuration',
-                "dataType":  'number',
-                "caption":   lang["MAX_DURATION"],
+                "dataType": 'number',
+                "caption": lang["MAX_DURATION"]
             }
         ];
 
@@ -237,30 +237,30 @@ export class SfeInstructionsService {
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang["OPERATION_CODE"],
+                "caption": lang["OPERATION_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "dataType":  'number',
-                "caption":   lang["STEP_ORDER"],
+                "dataType": 'number',
+                "caption": lang["STEP_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'subStepOrder',
-                "dataType":  'number',
-                "caption":   lang["SUB_DASH_STEP_ORDER"],
+                "dataType": 'number',
+                "caption": lang["SUB_DASH_STEP_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'segmentName',
-                "caption":   lang["SEGMENT_NAME"],
+                "caption": lang["SEGMENT_NAME"]
             },
             {
-                "alignment":    'center',
-                "dataField":    'elapsedTime',
-                "dataType":     'number',
-                "caption":      lang["ELAPSED_TIME"],
+                "alignment": 'center',
+                "dataField": 'elapsedTime',
+                "dataType": 'number',
+                "caption": lang["ELAPSED_TIME"],
                 "cellTemplate": (container, options) => {
                     let cellElement = $(container);
                     cellElement.addClass(this.getTimeLapseCellBackgroundColor(options.data.elapsedTime,
@@ -271,20 +271,20 @@ export class SfeInstructionsService {
             {
                 "alignment": 'center',
                 "dataField": 'warnMinutes',
-                "dataType":  'number',
-                "caption":   lang["WARN_MINUTES"],
+                "dataType": 'number',
+                "caption": lang["WARN_MINUTES"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'minDuration',
-                "dataType":  'number',
-                "caption":   lang["MIN_DURATION"],
+                "dataType": 'number',
+                "caption": lang["MIN_DURATION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'maxDuration',
-                "dataType":  'number',
-                "caption":   lang["MAX_DURATION"],
+                "dataType": 'number',
+                "caption": lang["MAX_DURATION"]
             }
         ];
 
@@ -296,30 +296,30 @@ export class SfeInstructionsService {
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang["OPERATION_CODE"],
+                "caption": lang["OPERATION_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'segmentName',
-                "caption":   lang["SEGMENT_NAME"],
+                "caption": lang["SEGMENT_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "dataType":  'number',
-                "caption":   lang["STEP_ORDER"],
+                "dataType": 'number',
+                "caption": lang["STEP_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'subStepOrder',
-                "dataType":  'number',
-                "caption":   lang["SUB_STEP_ORDER"],
+                "dataType": 'number',
+                "caption": lang["SUB_STEP_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'completionDate',
-                "dataType":  'datetime',
-                "caption":   lang["COMPLETION_DATE_TIME"],
+                "dataType": 'datetime',
+                "caption": lang["COMPLETION_DATE_TIME"]
             }
         ];
 

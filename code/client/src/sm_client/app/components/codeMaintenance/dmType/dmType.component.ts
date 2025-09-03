@@ -35,8 +35,8 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
         TipAttachmentBarComponent
     ],  })
 export class DmType extends DmTypeCommonController implements OnInit, OnDestroy {
-    dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    dmTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    dmTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
     useHistory: string = "";
     newDMType: boolean = false;
 
@@ -91,7 +91,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
 
     createLocalizationService() {
         let options: LocalizationServiceType = {
-            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "labelEditEnabled": this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message) => this.showWarningMessage(message),
             "selectingNewLanguage": () => {
                 return this.isSelectingNewLanguageAllowed();
@@ -212,7 +212,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
                 return false;
             }
             let params: NcBaseDTO = {
-                "loginId": this.domain.dmType.autoAssignDocOwner,
+                "loginId": this.domain.dmType.autoAssignDocOwner
             };
             let data = await firstValueFrom(this.angularDataService.validateAssignToData(params, true));
             if (data?.message) {
@@ -268,7 +268,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     createNewDMType(): void {
         this.domain.setDefaults(this.userData);
         this.dataModified();
-        this.router.navigate([this.navigationService.getRouteForState('app.dmtype.dmtypeactivation')]), { queryParams: { "focus": "dmTypeCode" }, { "reload": 'app.dmtype.dmtypeactivation' } });
+        this.router.navigate([this.navigationService.getRouteForState('app.dmtype.dmtypeactivation')]), { queryParams: { "focus": "dmTypeCode" }, { reload: 'app.dmtype.dmtypeactivation' } });
     }
 
     isDeleteDisabled(){
@@ -330,8 +330,8 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     setHistoryToData(): void {
         this.useHistory = "T";
         let params: DmTypeHistoryRequestDTO = {
-            "businessUnit":      this.domain.dmType.businessUnit,
-            "dmType":            this.domain.dmType.dmTypeCode,
+            "businessUnit": this.domain.dmType.businessUnit,
+            "dmType": this.domain.dmType.dmTypeCode,
             "getDmTypeFromHist": true
         };
         this.dmTypeService.getDmTypeHistoryList(params).subscribe(data => {
@@ -347,11 +347,11 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
                     this.domain.dmType.dmTypeExt = tempDmTypeExt as DmTypeExt;
                 } else {
                     this.domain.dmType.dmTypeExt = {
-                        "useEmailForDm":        this.userData.businessUnitObj.useEmailForDm,
-                        "notiTempltWarnUser":   'Default DM Escalation Template',
+                        "useEmailForDm": this.userData.businessUnitObj.useEmailForDm,
+                        "notiTempltWarnUser": 'Default DM Escalation Template',
                         "notiTempltEscalation": 'Default DM Escalation Template',
                         "notiTempltReassigned": 'Default DM Notification Template',
-                        "requireCompleteCm":    'F'
+                        "requireCompleteCm": 'F'
                     };
                 }
 
@@ -363,8 +363,8 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
     saveNoHist(): void {
         this.useHistory = "F";
         let params: DmTypeHistoryRequestDTO = {
-            "businessUnit":      this.domain.dmType.businessUnit,
-            "dmType":            this.domain.dmType.dmTypeCode,
+            "businessUnit": this.domain.dmType.businessUnit,
+            "dmType": this.domain.dmType.dmTypeCode,
             "getDmTypeFromHist": true
         };
         this.dmTypeService.getDmTypeHistoryList(params).subscribe(data => {
@@ -421,7 +421,7 @@ export class DmType extends DmTypeCommonController implements OnInit, OnDestroy 
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponent.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.attachmentGrp = this.domain.dmType.attachmentGrp;
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.domain.dmType.dmTypeCode, null,
                 null, "Type Comments", null);

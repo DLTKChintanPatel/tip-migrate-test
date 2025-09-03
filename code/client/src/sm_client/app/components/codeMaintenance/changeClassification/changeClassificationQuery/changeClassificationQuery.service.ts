@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {ChangeClassificationListRequestDTO} from "src/sm_client/app/common/dataservice/dto/changeClassificationListRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class ChangeClassificationQueryService {

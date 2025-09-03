@@ -22,14 +22,14 @@ import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/compo
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, GridComponent]
 })
 export class SpecificCriteriaUsage extends SpecificCriteriaCommonController implements OnInit, OnDestroy {
-    specificCriteriaUsageService: SpecificCriteriaUsageService;
-    domain: SpecificCriteriaDomain;
+    specificCriteriaUsageService: SpecificCriteriaUsageService,
+    domain: SpecificCriteriaDomain,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    specificCriteriaUsageListGridConfig: TipGridConfig<any>;
-    specificCriteriaUsageGridHelper: GridHelper;
-    specificCriteriaUsageGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    specificCriteriaUsageGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    specificCriteriaUsageListGridConfig: TipGridConfig<any>,
+    specificCriteriaUsageGridHelper: GridHelper,
+    specificCriteriaUsageGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    specificCriteriaUsageGenericName: GRID_CONTAINERS_GENERIC_NAMES,
     specificCriteriaUsage: CriteriaUsageDTOarray;
 
     constructor(specificCriteriaUsageService: SpecificCriteriaUsageService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService) {
@@ -65,8 +65,8 @@ export class SpecificCriteriaUsage extends SpecificCriteriaCommonController impl
         if (critRecordCopy && critRecordCopy.critSn > 0) {
             let params: CriteriaUsageListRequestDTO = {
                 "businessUnit": critRecordCopy.businessUnit,
-                "critSn":       critRecordCopy.critSn,
-                "critCode":     critRecordCopy.critCode
+                "critSn": critRecordCopy.critSn,
+                "critCode": critRecordCopy.critCode
             };
             this.specificCriteriaUsageService.getIpCriteriaUsageList(params).subscribe(data =>{
                 if (data.message) {
@@ -83,8 +83,8 @@ export class SpecificCriteriaUsage extends SpecificCriteriaCommonController impl
         let gridConfig = GridComponent.getGridDefaultConfig(this.specificCriteriaUsageGridContainer);
         gridConfig.columns = this.specificCriteriaUsageService.getSpecificCriteriaUsageGridColumns( this.vari[0] );
         gridConfig.editing = {
-            mode:           'cell',
-            allowUpdating:  false
+            mode: 'cell',
+            allowUpdating: false
         };
         gridConfig.stateStoring = this.specificCriteriaUsageGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.specificCriteriaUsageGridHelper.getToolBarConfig(gridConfig.columns)

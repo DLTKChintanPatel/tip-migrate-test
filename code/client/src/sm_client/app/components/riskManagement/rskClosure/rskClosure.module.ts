@@ -37,6 +37,6 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
 ]),
         RskClosureComponent
     ],
-    exports: [],
+    exports: []
 })
 export class RskClosureModule {}

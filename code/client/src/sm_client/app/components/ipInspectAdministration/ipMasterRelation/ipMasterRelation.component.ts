@@ -34,15 +34,15 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
     OperationFindFormComponent,
     LanguageOptionsComponent,
     TipInfoDrilldownComponent
-  ],
+  ]
     
   })
 export class IpMasterRelation extends IpMasterRelationCommonController implements OnInit, OnDestroy{
-    ipMasterRelationService: IpMasterRelationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: IpMasterRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    ipMasterRelationService: IpMasterRelationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: IpMasterRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     statusFieldName: string;
@@ -79,8 +79,7 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].IP_MASTER_RELATION);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(false,true);
                 }
@@ -99,7 +98,7 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
 
     openOperationFindForm() {
         this.domain.lookupParams = {
-            "unsetAll":  true,
+            "unsetAll": true,
             "appliesTo": [ "APPLIES_TO_IP" ]
         };
         this.domain.operationFindFormComponent.loadComponent().then(component => {
@@ -123,8 +122,8 @@ export class IpMasterRelation extends IpMasterRelationCommonController implement
         if (!isNullOrEmpty(fieldData) && type != null) {
             let params : InfoDrilldownRequestDTO = {
                 "drilldownValue": fieldData,
-                "businessUnit":   this.userData.businessUnit,
-                "drilldownType":  type
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
             };
             this.infoDrilldown.showInfoDrilldown(caption, params);
         }

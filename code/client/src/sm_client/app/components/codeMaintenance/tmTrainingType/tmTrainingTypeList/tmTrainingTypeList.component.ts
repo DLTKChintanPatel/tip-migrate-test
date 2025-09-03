@@ -23,15 +23,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class TmTrainingTypeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    tmTrainingTypeListService: TmTrainingTypeListService;
-    domain: TmTrainingTypeDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    tmTrainingTypeListService: TmTrainingTypeListService,
+    domain: TmTrainingTypeDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<TmTrainingType> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(tmTrainingTypeListService: TmTrainingTypeListService, angularDataService: AngularDataService,
-        tmTrainingTypeDomain: TmTrainingTypeDomain, 
+        tmTrainingTypeDomain: TmTrainingTypeDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("tmTrainingTypeList", angularDataService, navigationService, tmTrainingTypeDomain, tipSharedService);
 

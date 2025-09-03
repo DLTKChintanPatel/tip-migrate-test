@@ -8,7 +8,7 @@ export class CmProcessReport {
     showActionHist?: string;
     dfltLinesHeader?: number;
     dfltLinesBody?: number;
-    dfltLinesFooter?: number
+    dfltLinesFooter?!: number;
     attention?: string;
     showAttention?: string;
     reportTitle?: string;

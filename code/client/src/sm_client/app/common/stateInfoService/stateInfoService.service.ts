@@ -15,7 +15,7 @@ export type StateInfo = {
 }
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class StateInfoService {
@@ -42,7 +42,7 @@ export class StateInfoService {
             stateTransitionInfoOnSuccess = {
                 currentState: event.url,
                 previousState: this.stateInfo ? this.stateInfo.currentState : '',
-                currentStateParams: {} // Angular Router params are handled differently
+                currentStateParams!: {} // Angular Router params are handled differently;
             }
             this.setTransitionInfo(stateTransitionInfoOnSuccess);
             this.angularDataService.updateLoggedInUsers();

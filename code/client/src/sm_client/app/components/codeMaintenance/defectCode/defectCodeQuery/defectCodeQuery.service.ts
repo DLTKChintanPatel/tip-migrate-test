@@ -5,10 +5,10 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { DefectCodeFindFormRequestDTO } from 'src/sm_client/app/common/dataservice/dto/defectCodeFindFormRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class DefectCodeQueryService {
-    angularDataService: AngularDataService
+    angularDataService: AngularDataService,
 
     constructor ( angularDataService: AngularDataService ) {
         this.angularDataService = angularDataService;

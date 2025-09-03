@@ -10,8 +10,8 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { frmtDateToDate } from "src/sm_client/app/utils/dateUtils";
 
 export class DmTypeCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    domain: DmTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService,
+    domain: DmTypeDomain,
     dmTypeService: DmTypeService;
 
     constructor(public name: string, domain: DmTypeDomain, public tipSharedService: TipSharedService, dmTypeService: DmTypeService, private router: Router) {
@@ -50,7 +50,7 @@ export class DmTypeCommonController extends BaseComponentController {
                     } else {
                         this.domain.dmType = null;
                     }
-                    this.router.navigate(['app.dmtype.dmtypelist'], { queryParams: {}, "reload": 'app.dmtype.dmtypelist' });
+                    this.router.navigate(['app.dmtype.dmtypelist'], { queryParams: {}, reload: 'app.dmtype.dmtypelist' });
                 }
             }
         });
@@ -70,7 +70,7 @@ export class DmTypeCommonController extends BaseComponentController {
             return;
         }
         let params = {
-            "moduleType":   'DM',
+            "moduleType": 'DM',
             "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.dmTypeService.getNotificationTemplates(params)).then(data => {

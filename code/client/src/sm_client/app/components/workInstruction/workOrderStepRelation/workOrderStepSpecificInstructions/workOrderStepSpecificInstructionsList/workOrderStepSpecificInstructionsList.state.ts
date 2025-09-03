@@ -8,7 +8,7 @@ import { WorkInstructionSpecificInstructionsListComponent } from '../../../workI
 
   name: "app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist",
   url: "/workorderstepspecificinstructionslist",
-  component: WorkInstructionSpecificInstructionsListComponent,
+  component: WorkInstructionSpecificInstructionsListComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

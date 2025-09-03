@@ -53,7 +53,7 @@ export const routes: Routes = [
         path: 'device-approval',
         loadComponent: () => import('./deviceApproval/deviceApproval.component').then(m => m.DeviceApprovalComponent)
       }
-    ],
+    ]
   }
 ];
 

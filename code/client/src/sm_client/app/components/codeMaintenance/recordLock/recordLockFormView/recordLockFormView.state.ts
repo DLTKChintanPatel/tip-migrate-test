@@ -12,7 +12,7 @@ import { RecordLockFormView } from './recordLockFormView.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { RecordLockFormView } from './recordLockFormView.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/recordlockformview'])
+// this.router.navigate(['/recordlockformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('recordLockFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('recordLockFormView')]);

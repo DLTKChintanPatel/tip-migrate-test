@@ -6,7 +6,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { AssociatedInventoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/associatedInventoryRequestDTO.model";
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class RIInventoryMasterService {
     constructor(public angularDataService: AngularDataService) {}
@@ -18,67 +18,67 @@ export class RIInventoryMasterService {
     getRiInventoryGridColumns(lang: Map<string, string> ) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'RIInventoryMasterGrid1',
+				"id": 'RIInventoryMasterGrid1',
                 alignment: 'center',
                 dataField: 'inventoryItemNumber',
                 caption: lang['INVENTORY_ITEM_NUMBER']
             },
             {
-				"id":	'RIInventoryMasterGrid2',
+				"id": 'RIInventoryMasterGrid2',
                 alignment: 'center',
                 dataField: 'partNumber',
                 caption: lang['PART_NUMBER']
             },
             {
-				"id":	'RIInventoryMasterGrid3',
+				"id": 'RIInventoryMasterGrid3',
                 alignment: 'center',
                 dataField: 'lotCode',
                 caption: lang['LOT_CODE']
             },
             {
-				"id":	'RIInventoryMasterGrid4',
+				"id": 'RIInventoryMasterGrid4',
                 alignment: 'center',
                 dataField: 'container',
                 caption: lang['CONTAINER']
             },
             {
-				"id":	'RIInventoryMasterGrid5',
+				"id": 'RIInventoryMasterGrid5',
                 alignment: 'center',
                 dataField: 'dateOfInventory',
                 caption: lang['DATE_OF_INVENTORY']
             },
             {
-				"id":	'RIInventoryMasterGrid6',
+				"id": 'RIInventoryMasterGrid6',
                 alignment: 'center',
                 dataField: 'receivedBy',
                 caption: lang['RECEIVED_BY']
             },
             {
-				"id":	'RIInventoryMasterGrid7',
+				"id": 'RIInventoryMasterGrid7',
                 alignment: 'center',
                 dataField: 'supplier',
                 caption: lang['SUPPLIER']
             },
             {
-				"id":	'RIInventoryMasterGrid8',
+				"id": 'RIInventoryMasterGrid8',
                 alignment: 'center',
                 dataField: 'siteCode',
                 caption: lang['SITE_CODE']
             },
             {
-				"id":	'RIInventoryMasterGrid9',
+				"id": 'RIInventoryMasterGrid9',
                 alignment: 'center',
                 dataField: 'poNumber',
                 caption: lang['PO_NUMBER']
             },
             {
-				"id":	'RIInventoryMasterGrid10',
+				"id": 'RIInventoryMasterGrid10',
                 alignment: 'center',
                 dataField: 'poLine',
                 caption: lang['PO_LINE_NUMBER']
             },
             {
-				"id":	'RIInventoryMasterGrid11',
+				"id": 'RIInventoryMasterGrid11',
                 alignment: 'center',
                 dataField: 'shelfLifeExpirationDate',
                 caption: lang['SHELF_LIFE_EXPIRATION_DATE']

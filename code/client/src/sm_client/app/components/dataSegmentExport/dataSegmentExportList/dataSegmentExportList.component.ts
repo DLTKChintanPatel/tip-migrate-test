@@ -23,10 +23,10 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 })
 
 export class DataSegmentExportListComponent extends DataSegmentExportCommonController implements OnInit, OnDestroy, AfterViewInit {
-    dataSegmentExportListGridHelper: GridHelper;
-    gridListConfig: TipGridConfig<DataSegmentExportDTO>;
-    dataSegmentExportGridListContainer: string;
-    dataSegmentExportListGridGenericName: string;
+    dataSegmentExportListGridHelper: GridHelper,
+    gridListConfig: TipGridConfig<DataSegmentExportDTO>,
+    dataSegmentExportGridListContainer: string,
+    dataSegmentExportListGridGenericName: string,
     startingIdentifier: number;
     @ViewChild(GridComponent) dataSegmentExportListGrid: GridComponent;
 
@@ -38,10 +38,10 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
         this.dataSegmentExportGridListContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DATA_SGEMENT_EXPORT_GRID_CONTAINER;
         this.dataSegmentExportListGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_EXPORT_GRID_GENERIC_NAME;
         this.domain.queryArg = {
-            "queryType":        'SFE_DS_EXP',
-            "accessName":       '',
-            "useDefault":       true,
-            "autoLoad":         false,
+            "queryType": 'SFE_DS_EXP',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": false,
             "disableQuickFind": true
         };
     }
@@ -171,7 +171,7 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
                 repeatedRow.identifier = this.startingIdentifier;
                 this.startingIdentifier += 1;
                 populateMethod(repeatedRow, row);
-                this.domain.dataSegmentExportListGridData.splice(this.domain.dataSegmentExportListGridData.indexOf(segmentRecord)
+                this.domain.dataSegmentExportListGridData.splice(this.domain.dataSegmentExportListGridData.indexOf(segmentRecord);)
                     , 0, repeatedRow);
             } else {
                 populateMethod(segmentRecord, row);
@@ -251,13 +251,13 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
 
     convertSpecificDataFieldsToGridField(dataField: string) {
         switch (dataField) {
-            case 'datetimeDate':
+            case 'datetimeDate':;
                 dataField = 'datetimewithstampDate';
                 break;
-            case 'textareaTxt':
+            case 'textareaTxt':;
                 dataField = 'inputTxt';
                 break;
-            case 'attachmentbarWithTextareaTxt':
+            case 'attachmentbarWithTextareaTxt':;
                 dataField = 'inputTxt';
                 break;
         }

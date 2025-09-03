@@ -30,6 +30,6 @@ import { ProjectFindFormModule } from 'src/sm_client/app/components/common/findF
   }
 ]),
         RiPriorityByProjectQuery
-    ],
+    ]
 })
 export class RiPriorityByProjectQueryModule {}

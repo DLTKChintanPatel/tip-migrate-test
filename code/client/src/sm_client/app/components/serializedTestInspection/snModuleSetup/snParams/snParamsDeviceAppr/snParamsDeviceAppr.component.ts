@@ -20,11 +20,11 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     ]
 })
 export class SnParamsDeviceAppr extends SnParamsCommonController implements OnInit, OnDestroy {
-    screenIsViewOnly: boolean;
-    isScreenReadOnlyGrid: boolean;
-    gridCanEdit: boolean;
-    templateFindFormDataField: string;
-    alreadySelectedTemplateDescription: string;
+    screenIsViewOnly: boolean,
+    isScreenReadOnlyGrid: boolean,
+    gridCanEdit: boolean,
+    templateFindFormDataField: string,
+    alreadySelectedTemplateDescription: string,
     nmpOptions: { id: string; name: string; }[];
     skillLevelFindForm = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
     @ViewChild(SkillLevelFindFormComponent) set skillLevelFindFormInit(element: SkillLevelFindFormComponent) {
@@ -39,13 +39,13 @@ export class SnParamsDeviceAppr extends SnParamsCommonController implements OnIn
     ngOnInit(): void {
         super.onInit();
         this.nmpOptions = [ {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0].NMP_NO_MESSAGE
         }, {
-            "id":   'M',
+            "id": 'M',
             "name": this.vari[0].NMP_MESSAGE
         }, {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
     }

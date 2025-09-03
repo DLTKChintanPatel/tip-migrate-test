@@ -16,7 +16,7 @@ import { FormsModule } from '@angular/forms';
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // No component found
   
-  ],
+  ]
 })
 class RiSetupUiConfigNonTraceableResultModule { }
 

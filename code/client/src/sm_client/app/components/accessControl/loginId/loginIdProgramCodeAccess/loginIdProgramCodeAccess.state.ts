@@ -9,11 +9,11 @@ import { LoginIdProgramCodeAccessComponent } from "./loginIdProgramCodeAccess.co
 
   name: "app.accesscontrol.loginid.loginidprogramcodeaccess",
   url: "/loginidprogramcodeaccess",
-  component: LoginIdProgramCodeAccessComponent,
+  component: LoginIdProgramCodeAccessComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { LoginIdProgramCodeAccessComponent } from "./loginIdProgramCodeAccess.co
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/loginidprogramcodeaccess'])
+// this.router.navigate(['/loginidprogramcodeaccess']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('loginIdProgramCodeAccess')])
+// this.router.navigate([this.navigationService.getRouteForState('loginIdProgramCodeAccess')]);

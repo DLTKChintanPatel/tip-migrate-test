@@ -14,6 +14,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         SpecInstWithDataSegmentsComponent
     ],
-    exports: [SpecInstWithDataSegmentsComponent],
+    exports: [SpecInstWithDataSegmentsComponent]
 })
 export class SpecInstWithDataSegmentsModule {};

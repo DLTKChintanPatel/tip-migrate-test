@@ -32,15 +32,15 @@ import { CommonModule } from '@angular/common';
     CommonModule,
     ReassigneeFindFormComponent,
     LoginIdFindFormComponent
-  ],
+  ]
     
   })
 export class MassDocReassignment extends BaseComponentController implements OnInit, OnDestroy{
-    massDocReassignmentService: MassDocReassignmentService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: MassDocReassignmentDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    massDocReassignmentService: MassDocReassignmentService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: MassDocReassignmentDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     @ViewChild(ReassigneeFindFormComponent) approvalGroupFindForm: ReassigneeFindFormComponent;
@@ -72,8 +72,7 @@ export class MassDocReassignment extends BaseComponentController implements OnIn
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].MASS_DOC_REASSIGNMENT);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -175,7 +174,7 @@ export class MassDocReassignment extends BaseComponentController implements OnIn
     }
 
     allowNext() {
-        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults()
+        return this.domain && !this.domain.isRecordEdited() && this.domain.getCurrentGridResults();
             && this.domain.getCurrentRecordIndex() < this.domain.getCurrentGridResults().length - 1;
     }
 

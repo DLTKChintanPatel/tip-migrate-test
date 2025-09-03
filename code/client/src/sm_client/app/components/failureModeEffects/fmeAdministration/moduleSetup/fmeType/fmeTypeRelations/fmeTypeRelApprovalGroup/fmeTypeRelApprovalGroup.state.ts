@@ -8,11 +8,11 @@ import { FmeTypeRelApprovalGroupComponent } from './fmeTypeRelApprovalGroup.comp
 
   name: "app.fmetype.fmetyperelations.fmetyperelapprovalgroup",
   url: "/fmetyperelapprovalgroup",
-  component: FmeTypeRelApprovalGroupComponent,
+  component: FmeTypeRelApprovalGroupComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { FmeTypeRelApprovalGroupComponent } from './fmeTypeRelApprovalGroup.comp
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/fmetyperelapprovalgroup'])
+// this.router.navigate(['/fmetyperelapprovalgroup']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('fmeTypeRelApprovalGroup')])
+// this.router.navigate([this.navigationService.getRouteForState('fmeTypeRelApprovalGroup')]);

@@ -53,43 +53,43 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ],})
 
 export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gdtPrimaryList: string[];
-    getValue: any;
-    critRecord: GtCalCriteriaSpecificCalibrationRequestDTOExt;
-    numberRowsPerPiece: boolean;
-    toolNumberBtnDisable: stringToBoolean;
-    searchOnAssetType: string;
-    searchOnAssetNumber: boolean;
-    searchOnAssetFamily: boolean;
-    requiredToolsEdit: boolean;
-    customEditField: GtCritRequiredTools;
-    requiredToolsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    requiredToolsGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    requiredToolsGridConfig: TipGridConfig<any>;
-    specificCalibrationHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    specificCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    angularDataService: AngularDataService;
-    isDataModified: boolean;
-    qtyTypeList: string[];
-    assetRecordType: string;
+    gdtPrimaryList: string[],
+    getValue: any,
+    critRecord: GtCalCriteriaSpecificCalibrationRequestDTOExt,
+    numberRowsPerPiece: boolean,
+    toolNumberBtnDisable: stringToBoolean,
+    searchOnAssetType: string,
+    searchOnAssetNumber: boolean,
+    searchOnAssetFamily: boolean,
+    requiredToolsEdit: boolean,
+    customEditField: GtCritRequiredTools,
+    requiredToolsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    requiredToolsGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    requiredToolsGridConfig: TipGridConfig<any>,
+    specificCalibrationHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    specificCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    angularDataService: AngularDataService,
+    isDataModified: boolean,
+    qtyTypeList: string[],
+    assetRecordType: string,
     reToolsEditRowIndex: number;
     @ViewChild('requiredToolsGrid') dataGrid: GridComponent;
     @ViewChild('specificCalibrationHistoryGrid') historyGrid: GridComponent;
-    dataLoading: boolean;
-    dmTemplateAttachmentSettings: TipAttachmentSettings;
-    visibleAttachmentSettings: TipAttachmentSettings;
-    instructionAttachSettings: TipAttachmentSettings;
-    auditTextAttachSettings: TipAttachmentSettings;
-    preloadQtyType: boolean;
-    toleranceControlDisable: boolean;
-    measurementReqDisable: boolean;
-    measurementShowDisable: boolean;
-    critDate: Date;
-    isToolNumberDisable: boolean;
-    isScreenReadOnly: boolean;
-    specificCalibrationHistoryListGridConfig: TipGridConfig<any>;
-    specificCalibrationHistoryList: GtCalCriteriahstResponseDTO[];
-    classCodeList: GClassCode[];
+    dataLoading: boolean,
+    dmTemplateAttachmentSettings: TipAttachmentSettings,
+    visibleAttachmentSettings: TipAttachmentSettings,
+    instructionAttachSettings: TipAttachmentSettings,
+    auditTextAttachSettings: TipAttachmentSettings,
+    preloadQtyType: boolean,
+    toleranceControlDisable: boolean,
+    measurementReqDisable: boolean,
+    measurementShowDisable: boolean,
+    critDate: Date,
+    isToolNumberDisable: boolean,
+    isScreenReadOnly: boolean,
+    specificCalibrationHistoryListGridConfig: TipGridConfig<any>,
+    specificCalibrationHistoryList: GtCalCriteriahstResponseDTO[],
+    classCodeList: GClassCode[],
     historyGridHelper: GridHelper;
     @ViewChild('memoTextContainer') memoTextContainerComponent: DxHtmlEditorComponent;
     @ViewChild('instructionsMemoContainer') instructionsMemoContainerComponent: DxHtmlEditorComponent;
@@ -98,28 +98,28 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     @ViewChild('dmTemplateToolbar') dmTemplateAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('instructionsAttachmentToolbar') instructionsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('auditTextAttachmentToolbar') auditTextAttachmentComponent: TipAttachmentBarComponent;
-    specMinDisable: boolean;
-    specMaxDisable: boolean;
-    bilateralToleranceDisable: boolean;
-    positiveToleranceDisable: boolean;
-    negativeToleranceDisable: boolean;
-    targetDisable: boolean;
-    auditMemoText: string;
-    methodDesc: string;
-    classificationCodeDesc: string;
-    skillLevelDesc: string;
-    inspectionLevelDesc: string;
-    okExecute: string;
-    expanded: boolean;
+    specMinDisable: boolean,
+    specMaxDisable: boolean,
+    bilateralToleranceDisable: boolean,
+    positiveToleranceDisable: boolean,
+    negativeToleranceDisable: boolean,
+    targetDisable: boolean,
+    auditMemoText: string,
+    methodDesc: string,
+    classificationCodeDesc: string,
+    skillLevelDesc: string,
+    inspectionLevelDesc: string,
+    okExecute: string,
+    expanded: boolean,
     htmlEditor: dxHtmlEditor;
     partNumberFindFormComponent = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     assetFamilyFindFormComponent = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
-    skillLevelList: GInspSkillLevel[];
-    defectLocationList: GDefectLocation[];
-    methodList: GSamplePlans[];
-    levelList: GSampleLevels[];
-    classCodeElementArrayList: string[];
-    skillLevelElementArrayList: string[];
+    skillLevelList: GInspSkillLevel[],
+    defectLocationList: GDefectLocation[],
+    methodList: GSamplePlans[],
+    levelList: GSampleLevels[],
+    classCodeElementArrayList: string[],
+    skillLevelElementArrayList: string[],
     isRequired: boolean;
 
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(component: PartNumberFindFormComponent) {
@@ -148,9 +148,9 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         };
 
         this.toolNumberBtnDisable = {
-            "add":    true,
+            "add": true,
             "delete": true,
-            "save":   true,
+            "save": true,
             "cancel": true
         };
 
@@ -243,9 +243,9 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
 
     getRequiredToolsGridList(critRecord: GtCalCriteriaExt): void {
         let params: GtCriteriaReqToolListRequestDTO = {
-            "critSn":       critRecord.critSn,
-            "critCode":     critRecord.critCode,
-            "critRev":      critRecord.critRev,
+            "critSn": critRecord.critSn,
+            "critCode": critRecord.critCode,
+            "critRev": critRecord.critRev,
             "businessUnit": critRecord.businessUnit
         };
         this.specificCalibrationDetailService.getRequiredToolsGridList(params).subscribe(res => {
@@ -279,11 +279,11 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
             if (this.searchOnAssetType == "assetNumber") {
                 this.domain.assetNumberFindFormOpenedFrom = "detail";
                 let gtData: any = {
-                    "gtype":         this.userData.gtData.gtype,
-                    "stockRoom":     this.userData.gtData.stockRoom,
+                    "gtype": this.userData.gtData.gtype,
+                    "stockRoom": this.userData.gtData.stockRoom,
                     "stockRoomList": this.userData.gtData.stockRoomList,
-                    "readOnly":      true,
-                    "screenName":    "specificCalibrationDetail"
+                    "readOnly": true,
+                    "screenName": "specificCalibrationDetail"
                 };
                 this.domain.assetNumberFindFormComponent.loadComponent().then(component => {
                     component.showFindForm(false, gtData, null);
@@ -355,8 +355,8 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         gridConfig.height = 300;
 
         gridConfig['paging'] = {
-            'enabled': true,
-            'pageSize': 10,
+            'enabled'!: true;
+            'pageSize'!: 10;
         }
 
         return gridConfig;
@@ -425,58 +425,58 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
 
     initAttachmentBars (): void {
         this.dmTemplateAttachmentSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "GT",
+            "isViewOnly": false,
+            "moduleType": "GT",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "useDmTemplate":       true,
-            "excludeDocRev":       true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "useDmTemplate": true,
+            "excludeDocRev": true
         };
 
         this.visibleAttachmentSettings = {
-            "isViewOnly":             false,
-            "moduleType":             "GT",
-            "canInsertAttachment":    false,
-            "maxAttachmentSize":      0,
-            "allowProprietary":       false,
-            "canShowProprietary":     false,
-            "businessUnit":           "",
-            "attachmentGrp":          0,
-            "viewingDoc":             false,
+            "isViewOnly": false,
+            "moduleType": "GT",
+            "canInsertAttachment": false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
             "maxNumberOfAttachments": 1,
             "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff" ],
-            "insertFileOnly":         true
+            "insertFileOnly": true
         };
 
         this.instructionAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "GT",
+            "isViewOnly": false,
+            "moduleType": "GT",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "excludeDocRev":       true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "excludeDocRev": true
         };
 
         this.auditTextAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "GT",
+            "isViewOnly": true,
+            "moduleType": "GT",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "excludeDocRev":       true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "excludeDocRev": true
         };
 
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
@@ -656,9 +656,9 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     loadInstructionMemoText (): Promise<void> {
         return new Promise<void>((resolve) => {
             let memoTextReqDto = {
-                "moduleType":   "GT",
-                "rStatus":      "A",
-                "mtsn":         this.critRecord.instMtsn,
+                "moduleType": "GT",
+                "rStatus": "A",
+                "mtsn": this.critRecord.instMtsn,
                 "businessUnit": this.critRecord.businessUnit
             };
 
@@ -685,7 +685,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         if ( objectArrayToBeConverted ) {
             resultElementArrayList.length = 0;
             resultElementArrayList.push( "" );
-            for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+            for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                 resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
             }
             resultElementArrayList.sort();
@@ -948,7 +948,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
     openSpecificCalibrationHistory (): void {
         if ( this.critRecord && this.critRecord.critCode ) {
             let params: GtCalCriteriahstRequestDTO = {
-                "critCode":     this.critRecord.critCode,
+                "critCode": this.critRecord.critCode,
                 "businessUnit": this.critRecord.businessUnit
             };
             this.specificCalibrationDetailService.getSpecificCalibrationHist( params ).subscribe( data =>{
@@ -984,8 +984,8 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         };
         gridConfig.height = 300;
         gridConfig['paging'] = {
-            'enabled': true,
-            'pageSize': 10,
+            'enabled'!: true;
+            'pageSize'!: 10;
         }
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -1024,16 +1024,16 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
 
     loadAuditInstructionMemoText (rowData): Subscription {
         let memoTextReqDto: MemoRequestDTO = {
-            "moduleType":   "GT",
-            "rStatus":      "A",
-            "mtsn":         rowData.instMtsn,
+            "moduleType": "GT",
+            "rStatus": "A",
+            "mtsn": rowData.instMtsn,
             "businessUnit": rowData.businessUnit
         };
         this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
             return this.specificCalibrationDetailService.getMemoHistText( memoTextReqDto )
                 .subscribe( data => {
-                    this.auditMemoText = data.text;
+                    this.auditMemoText = data.text
                 } );
         } else {
             this.auditMemoText = "";
@@ -1045,7 +1045,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         editorConfig.height = 200;
         editorConfig.readOnly = true;
         editorConfig.bindingOptions = {
-            "value":    'auditMemoText',
+            "value": 'auditMemoText',
             "readOnly": true,
             "disabled": false
         };
@@ -1068,7 +1068,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if ((this.isDataModified || this.domain.requiredToolChanged) && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -1080,13 +1080,13 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
                 }
 
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
@@ -1096,10 +1096,10 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
 
     warnClickOK (): void {
         switch ( this.okExecute ) {
-            case "methodReset":
+            case "methodReset":;
                 this.resetMethod();
                 break;
-            default:
+            default:;
                 break;
         }
         this.okExecute = null;
@@ -1136,7 +1136,7 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
         };
         editorConfig.readOnly = this.isScreenReadOnly;
         editorConfig.bindingOptions = {
-            "value":    'critRecord.instText',
+            "value": 'critRecord.instText',
             "readOnly": this.isScreenReadOnly,
             "disabled": false
         };

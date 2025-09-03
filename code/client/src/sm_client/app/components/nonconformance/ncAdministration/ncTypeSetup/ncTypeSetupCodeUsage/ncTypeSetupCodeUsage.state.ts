@@ -13,7 +13,7 @@ import { NcTypeSetupCodeUsage } from './ncTypeSetupCodeUsage.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { NcTypeSetupCodeUsage } from './ncTypeSetupCodeUsage.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/nctypesetup/nctypesetupcodeusage'])
+// this.router.navigate(['/nctypesetup/nctypesetupcodeusage']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupCodeUsage')])
+// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupCodeUsage')]);

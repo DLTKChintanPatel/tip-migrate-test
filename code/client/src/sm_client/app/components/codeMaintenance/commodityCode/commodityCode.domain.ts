@@ -12,24 +12,24 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type CommodityCodeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CommodityCodeDomain extends EventQueueService<CommodityCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GCommCode, CommodityCodeDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GCommCode) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GCommCode;
-    originalGridData: (GCommCode) [];
-    newRecord: boolean;
-    queryData: QueryType;
-    userData: QueryType; 
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GCommCode) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GCommCode,
+    originalGridData: (GCommCode) [],
+    newRecord: boolean,
+    queryData: QueryType,
+    userData: QueryType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     commRefNum: string;
 
     constructor () {
@@ -46,14 +46,14 @@ export class CommodityCodeDomain extends EventQueueService<CommodityCodeDomainEv
 
     getAdditionalTabInfo() {
         return [{
-           "name":   "CommodityCodeLoginIdRelation",
-           "url":    "app.codemaintenance.commoditycode.commoditycodeloginidrelation",
-           "title":  "LOGIN_ID_RELATION"
+           "name": "CommodityCodeLoginIdRelation",
+           "url": "app.codemaintenance.commoditycode.commoditycodeloginidrelation",
+           "title": "LOGIN_ID_RELATION"
        },
        {
-        "name":   "CommodityCodeClauseCodeRelation",
-        "url":    "app.codemaintenance.commoditycode.commoditycodeclausecoderelation",
-        "title":  "CLAUSE_ID_RELATION"
+        "name": "CommodityCodeClauseCodeRelation",
+        "url": "app.codemaintenance.commoditycode.commoditycodeclausecoderelation",
+        "title": "CLAUSE_ID_RELATION"
        }
     ]
    }
@@ -146,7 +146,7 @@ export class CommodityCodeDomain extends EventQueueService<CommodityCodeDomainEv
         return {
             "whoModified": userData.loginId,
             "businessUnit": userData.businessUnit,
-            "opportunityCount": 1,
+            "opportunityCount": 1
         };
     }
 
@@ -185,11 +185,11 @@ export class CommodityCodeDomain extends EventQueueService<CommodityCodeDomainEv
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

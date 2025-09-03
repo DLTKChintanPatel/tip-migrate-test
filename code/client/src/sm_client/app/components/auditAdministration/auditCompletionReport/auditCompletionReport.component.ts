@@ -45,18 +45,18 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class AuditCompletionReport extends AuditCompletionReportCommonController implements OnInit, OnDestroy{
-    auditCompletionReportService: AuditCompletionReportService;
-    angularDataService: AngularDataService;
-    domain: AuditCompletionReportDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    auditCompletionReportService: AuditCompletionReportService,
+    angularDataService: AngularDataService,
+    domain: AuditCompletionReportDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
-    record: RecordType;
-    fromWhich: string;
-    siteCodeList: any[];
-    auditTypes: any[];
-    supplierMRUValues: string[];
+    record: RecordType,
+    fromWhich: string,
+    siteCodeList: any[],
+    auditTypes: any[],
+    supplierMRUValues: string[],
     partNumberMRUValues: string[];
 
     @ViewChild(SupplierFindFormComponent) supplierFindForm: SupplierFindFormComponent;
@@ -108,8 +108,7 @@ export class AuditCompletionReport extends AuditCompletionReportCommonController
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.auditCompletionReportService.AmTypeToCommCritAuditList( params )
-            .subscribe( data => {
+        this.auditCompletionReportService.AmTypeToCommCritAuditList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;
@@ -148,7 +147,7 @@ export class AuditCompletionReport extends AuditCompletionReportCommonController
     validateSupplierAndGetSiteCodes() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "supplier":     this.record.supplier
+            "supplier": this.record.supplier
         };
         this.auditCompletionReportService.getSupplierName(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("getSupplierName result: ", data);
@@ -187,24 +186,24 @@ export class AuditCompletionReport extends AuditCompletionReportCommonController
         }
 
         let params = {
-            "auditType":           type,
-            "amSn":                this.record.amsn != null && this.record.amsn != undefined ? this.record.amsn : "",
-            "supplier":            this.record.supplier ? this.record.supplier : "",
-            "siteCode":            this.record.siteCode ? this.record.siteCode : "",
-            "location":            this.record.location ? this.record.location : "",
-            "project":             this.record.project ? this.record.project : "",
-            "factoryCode":         this.record.factoryCode ? this.record.factoryCode : "",
-            "assignedTo":          this.record.assignedTo ? this.record.assignedTo : "",
-            "toBeAudited":         this.record.toBeAudited ? this.record.toBeAudited : "",
-            "partNumber":          this.record.partNumber ? this.record.partNumber : "",
-            "processCode":         this.record.processCode ? this.record.processCode : "",
-            "programCode":         this.record.programCode ? this.record.programCode : "",
-            "toDate":              this.record.dateCreatedTo ? dateToFrmtDate(this.record.dateCreatedTo) : null,
-            "fromDate":            this.record.dateCreatedFrom ? dateToFrmtDate(this.record.dateCreatedFrom) : null,
-            "reportOption":        this.record.reportOption,
-            "showInactive":        this.record.showInactive,
-            "businessUnit":        this.userData.businessUnit,
-            "groupBy":             this.record.groupBy,
+            "auditType": type,
+            "amSn":                this.record.amsn != null && this.record.amsn != undefined ? this.record.amsn !: "";
+            "supplier": this.record.supplier ? this.record.supplier : "",
+            "siteCode": this.record.siteCode ? this.record.siteCode : "",
+            "location": this.record.location ? this.record.location : "",
+            "project": this.record.project ? this.record.project : "",
+            "factoryCode": this.record.factoryCode ? this.record.factoryCode : "",
+            "assignedTo": this.record.assignedTo ? this.record.assignedTo : "",
+            "toBeAudited": this.record.toBeAudited ? this.record.toBeAudited : "",
+            "partNumber": this.record.partNumber ? this.record.partNumber : "",
+            "processCode": this.record.processCode ? this.record.processCode : "",
+            "programCode": this.record.programCode ? this.record.programCode : "",
+            "toDate": this.record.dateCreatedTo ? dateToFrmtDate(this.record.dateCreatedTo) : null,
+            "fromDate": this.record.dateCreatedFrom ? dateToFrmtDate(this.record.dateCreatedFrom) : null,
+            "reportOption": this.record.reportOption,
+            "showInactive": this.record.showInactive,
+            "businessUnit": this.userData.businessUnit,
+            "groupBy": this.record.groupBy,
             "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
         };
 

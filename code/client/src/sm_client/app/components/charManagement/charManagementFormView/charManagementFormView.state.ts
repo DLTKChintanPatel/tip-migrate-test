@@ -12,7 +12,7 @@ import {CharManagementFormView} from './charManagementFormView.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {CharManagementFormView} from './charManagementFormView.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/charmanagementformview'])
+// this.router.navigate(['/charmanagementformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('charManagementFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('charManagementFormView')]);

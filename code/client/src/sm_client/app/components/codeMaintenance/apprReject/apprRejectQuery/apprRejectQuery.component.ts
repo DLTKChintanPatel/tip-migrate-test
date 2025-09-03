@@ -24,8 +24,8 @@ import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUti
 
 export class ApprRejectQuery extends ApprRejectCommonController implements OnInit, OnDestroy {
 
-    apprRejectQueryService:  ApprRejectQueryService;
-    domain: ApprRejectDomain;
+    apprRejectQueryService: ApprRejectQueryService,
+    domain: ApprRejectDomain,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(apprRejectQueryService:  ApprRejectQueryService, angularDataService: AngularDataService, apprRejectDomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
@@ -63,19 +63,18 @@ export class ApprRejectQuery extends ApprRejectCommonController implements OnIni
         let params = {
             "apprRejectQuery": {
                 "apprRejectReason": this.domain.userData.apprRejectReason,
-                "apprRejectDesc":   this.domain.userData.apprRejectDesc,
-                "appliesToCa":      this.domain.userData.appliesToCa,
-                "appliesToCh":      this.domain.userData.appliesToCh,
-                "appliesToDm":      this.domain.userData.appliesToDm,
-                "appliesToNc":      this.domain.userData.appliesToNc 
+                "apprRejectDesc": this.domain.userData.apprRejectDesc,
+                "appliesToCa": this.domain.userData.appliesToCa,
+                "appliesToCh": this.domain.userData.appliesToCh,
+                "appliesToDm": this.domain.userData.appliesToDm,
+                "appliesToNc": this.domain.userData.appliesToNc 
             },
-            "rStatus":      this.domain.active == true ? "A" : "I",
+            "rStatus":      this.domain.active == true ? "A" !: "I";
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.convertBooleanQueryDataToString(params.apprRejectQuery, this.domain.booleanFields);
-        this.apprRejectQueryService.getApprRejectList( params )
-            .subscribe( data => {
+        this.apprRejectQueryService.getApprRejectList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'apprRejectList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

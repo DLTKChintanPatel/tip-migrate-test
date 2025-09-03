@@ -10,12 +10,12 @@ import { ChClosureComponent } from "./chClosure.component";
   url: "/chclosure",
   component: ChClosureComponent,
   params: {
-    "autoDisplayPopup83": false,
+    "autoDisplayPopup83": false
   }
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -26,7 +26,7 @@ import { ChClosureComponent } from "./chClosure.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chclosure'])
+// this.router.navigate(['/chclosure']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chClosure')])
+// this.router.navigate([this.navigationService.getRouteForState('chClosure')]);

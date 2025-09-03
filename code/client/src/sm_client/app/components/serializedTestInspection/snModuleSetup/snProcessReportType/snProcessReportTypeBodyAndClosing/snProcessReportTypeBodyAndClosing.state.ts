@@ -12,7 +12,7 @@ import {SnProcessReportTypeBodyAndClosing} from "./snProcessReportTypeBodyAndClo
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {SnProcessReportTypeBodyAndClosing} from "./snProcessReportTypeBodyAndClo
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/snprocreporttypebody'])
+// this.router.navigate(['/snprocreporttypebody']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('snProcessReportTypeBodyAndClosing')])
+// this.router.navigate([this.navigationService.getRouteForState('snProcessReportTypeBodyAndClosing')]);

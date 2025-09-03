@@ -23,15 +23,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class StockroomList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    stockroomListService: StockroomListService;
-    domain: StockroomDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    stockroomListService: StockroomListService,
+    domain: StockroomDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GtStockRoomResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(stockroomListService: StockroomListService, angularDataService: AngularDataService,
-        stockroomDomain: StockroomDomain, 
+        stockroomDomain: StockroomDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("stockroomList", angularDataService, navigationService, stockroomDomain, tipSharedService);
 

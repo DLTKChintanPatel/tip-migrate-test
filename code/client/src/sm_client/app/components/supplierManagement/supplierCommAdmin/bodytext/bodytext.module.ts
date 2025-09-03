@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
         RouterModule,
         DxHtmlEditorModule,
         Bodytext
-    ],
+    ]
 })
 class BodytextModule {
 }

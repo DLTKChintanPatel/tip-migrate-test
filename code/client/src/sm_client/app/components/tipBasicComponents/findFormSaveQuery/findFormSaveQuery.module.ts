@@ -13,7 +13,7 @@ import { FindFormSaveQueryComponent  } from './findFormSaveQuery.component';
     ],
     exports: [
         FindFormSaveQueryComponent
-    ],
+    ]
 })
 class FindFormSaveQueryModule { }
 

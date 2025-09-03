@@ -11,7 +11,7 @@ import { CaTypeModule } from './caModuleSetup/caType/caType.module';
         CaLetterModule,
         CaTypeModule
     ],
-    declarations: [],
+    declarations: []
 })
 
 export class CaAdministrationModule {};

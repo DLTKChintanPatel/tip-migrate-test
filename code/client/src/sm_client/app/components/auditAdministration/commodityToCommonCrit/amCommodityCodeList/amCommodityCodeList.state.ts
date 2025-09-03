@@ -13,7 +13,7 @@ import { AmCommodityCodeList } from "./amCommodityCodeList.component";
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { AmCommodityCodeList } from "./amCommodityCodeList.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/amcommoditycodelist'])
+// this.router.navigate(['/amcommoditycodelist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('commodityCodeList')])
+// this.router.navigate([this.navigationService.getRouteForState('commodityCodeList')]);

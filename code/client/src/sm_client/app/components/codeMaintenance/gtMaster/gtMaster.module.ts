@@ -53,7 +53,7 @@ import { TipEmailReportModule } from 'src/sm_client/app/components/tipBasicCompo
         TipAttachmentBarModule,
         TipEmailReportModule,
         GtMasterComponent
-    ],
+    ]
 })
 
 class GtMasterModule {};

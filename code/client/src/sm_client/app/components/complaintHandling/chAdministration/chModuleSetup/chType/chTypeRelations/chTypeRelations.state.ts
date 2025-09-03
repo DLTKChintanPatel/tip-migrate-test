@@ -13,7 +13,7 @@ import { ChTypeRelationsComponent } from "./chTypeRelations.component";
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { ChTypeRelationsComponent } from "./chTypeRelations.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chtyperelations'])
+// this.router.navigate(['/chtyperelations']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chTypeRelations')])
+// this.router.navigate([this.navigationService.getRouteForState('chTypeRelations')]);

@@ -20,7 +20,7 @@ import { QueryBuilderModule } from 'src/sm_client/app/components/tipBasicCompone
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TmPersonnelMasterListComponent
-    ],
+    ]
 })
 class TmPersonnelMasterListModule { }
 

@@ -27,11 +27,11 @@ import { FormsModule } from '@angular/forms';
     ]
   })
 export class CommodityCode extends BaseComponentController implements OnInit, OnDestroy{
-    commodityCodeService: CommodityCodeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CommodityCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    commodityCodeService: CommodityCodeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CommodityCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -61,8 +61,7 @@ export class CommodityCode extends BaseComponentController implements OnInit, On
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].COMMODITY_CODE);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -75,15 +74,14 @@ export class CommodityCode extends BaseComponentController implements OnInit, On
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : CommCodeUpdateRequestDTO = {
-            "isNew":          false,
-            "commRecord":     this.domain.currentSelectedRecord,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": false,
+            "commRecord": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
         params.commRecord.RStatus = isReactivating == true ? "A" : "I";
 
-        this.commodityCodeService.saveUpdateCommodityCode( params )
-            .subscribe( data => {
+        this.commodityCodeService.saveUpdateCommodityCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateCommodityCode: ', data );
                 if ( data.message ) {
                     let warningMessageParent = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

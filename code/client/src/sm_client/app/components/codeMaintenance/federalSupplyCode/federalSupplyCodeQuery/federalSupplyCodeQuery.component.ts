@@ -20,9 +20,9 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class FederalSupplyCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: FederalSupplyCodeDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: FederalSupplyCodeDomain,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(private federalSupplyCodeQueryService: FederalSupplyCodeQueryService, angularDataService: AngularDataService, 
@@ -43,14 +43,13 @@ export class FederalSupplyCodeQuery extends BaseComponentController implements O
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "fedSupplyCode":     this.domain.userData.fedSupplyCode,
+            "fedSupplyCode": this.domain.userData.fedSupplyCode,
             "fedSupplyCodeDesc": this.domain.userData.fedSupplyCodeDesc,
-            "status":            this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":      this.userData.businessUnit,
-            "queryLbu":          this.domain.userData.usingChildren
+            "status":            this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.federalSupplyCodeQueryService.listFederalSupplyCode(params)
-            .subscribe( data => {
+        this.federalSupplyCodeQueryService.listFederalSupplyCode(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'federalSupplyCodeList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

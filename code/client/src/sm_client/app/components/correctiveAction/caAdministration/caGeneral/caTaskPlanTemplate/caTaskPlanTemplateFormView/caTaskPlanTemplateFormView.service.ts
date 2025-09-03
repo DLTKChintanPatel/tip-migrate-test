@@ -14,7 +14,7 @@ import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model'
 import { DmWhereUsedRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dmWhereUsedRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CaTaskPlanTemplateFormViewService {
     angularDataService: AngularDataService;
@@ -59,68 +59,68 @@ export class CaTaskPlanTemplateFormViewService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'caTaskPlanTemplateFormViewGrid1',
-                "alignment":     'center',
-                "dataField":     'correctCode',
-                "caption":       lang['CORRECTIVE_ACTION_CODE'],
+				"id": 'caTaskPlanTemplateFormViewGrid1',
+                "alignment": 'center',
+                "dataField": 'correctCode',
+                "caption": lang['CORRECTIVE_ACTION_CODE'],
                 "cellTemplate": "correctiveActionViewTemplate",
-                "editCellTemplate": "correctiveActionEditTemplate",
+                "editCellTemplate": "correctiveActionEditTemplate"
             },
             {
-				"id":	'caTaskPlanTemplateFormViewGrid2',
-                "alignment":    'center',
-                "dataField":    'correctLongDesc',
-                "caption":      lang['DESCRIPTION'],
+				"id": 'caTaskPlanTemplateFormViewGrid2',
+                "alignment": 'center',
+                "dataField": 'correctLongDesc',
+                "caption": lang['DESCRIPTION'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caTaskPlanTemplateFormViewGrid3',
-                "alignment":    'center',
-                "dataField":    'taskSequence',
-                "dataType":     'number',
-                "caption":      lang['TASK_SEQUENCE'],
+				"id": 'caTaskPlanTemplateFormViewGrid3',
+                "alignment": 'center',
+                "dataField": 'taskSequence',
+                "dataType": 'number',
+                "caption": lang['TASK_SEQUENCE'],
                 "allowEditing": true
             },
             {
-				"id":	'caTaskPlanTemplateFormViewGrid4',
+				"id": 'caTaskPlanTemplateFormViewGrid4',
                 "alignment": 'center',
                 "dataField": 'assignTo',
-                "caption":   lang['ASSIGNED_TO'],
+                "caption": lang['ASSIGNED_TO'],
                 "cellTemplate": "assignToViewTemplate",
-                "editCellTemplate": "assignToEditTemplate",
+                "editCellTemplate": "assignToEditTemplate"
             },
             {
-				"id":	'caTaskPlanTemplateFormViewGrid5',
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang['REVISED_BY'],
+				"id": 'caTaskPlanTemplateFormViewGrid5',
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang['REVISED_BY'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caTaskPlanTemplateFormViewGrid6',
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "caption":      lang['DATE_REVISED'],
+				"id": 'caTaskPlanTemplateFormViewGrid6',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang['DATE_REVISED'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caTaskPlanTemplateFormViewGrid7',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT'],
+				"id": 'caTaskPlanTemplateFormViewGrid7',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'caTaskPlanTemplateFormViewGrid8',
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":       lang['ORIGINATING_BUSINESS_UNIT'],
+				"id": 'caTaskPlanTemplateFormViewGrid8',
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang['ORIGINATING_BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

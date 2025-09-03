@@ -10,7 +10,7 @@ const AP = new WeakMap();
 export type RecordLockDomainEventTypes = 'RECORD_LOCK_RECORD_CHANGED' | 'CANCEL_RECORD_LOCK_CHANGES' | 'DELETE_DATA' | 'SAVE_RECORD_LOCK_CHANGES';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class RecordLockDomain extends EventQueueService<RecordLockDomainEventTypes, any> implements DomainInterface {
@@ -23,7 +23,7 @@ export class RecordLockDomain extends EventQueueService<RecordLockDomainEventTyp
         lockValue: string,
         lockBy: string,
         moduleCode: string,
-        lockedForOffline: string,
+        lockedForOffline: string
     };
     userData: {
         recordLocked: boolean,
@@ -34,18 +34,18 @@ export class RecordLockDomain extends EventQueueService<RecordLockDomainEventTyp
         lockValue: string,
         lockBy: string,
         moduleCode: string,
-        lockedForOffline: string,
+        lockedForOffline: string
     };
-    recordEdited: boolean;
-    saveDataDisable: boolean;
-    originalGridData: (GLockFile)[];
-    currentRecordLockGridResults: (GLockFile)[];
-    moduleList: string[];
-    businessUnit: string;
-    currentSelectedRecord: GLockFile;
-    currentRecordIndex: number;
-    gridSettings: any;
-    dataGrid: GridComponent;
+    recordEdited: boolean,
+    saveDataDisable: boolean,
+    originalGridData: (GLockFile)[],
+    currentRecordLockGridResults: (GLockFile)[],
+    moduleList: string[],
+    businessUnit: string,
+    currentSelectedRecord: GLockFile,
+    currentRecordIndex: number,
+    gridSettings: any,
+    dataGrid: GridComponent,
     readOnly: boolean;
 
     constructor () {
@@ -72,7 +72,7 @@ export class RecordLockDomain extends EventQueueService<RecordLockDomainEventTyp
             lockValue: null,
             lockBy: null,
             moduleCode: null,
-            lockedForOffline: null,
+            lockedForOffline: null
         };
         this.userData = {
             recordLocked: true,
@@ -83,7 +83,7 @@ export class RecordLockDomain extends EventQueueService<RecordLockDomainEventTyp
             lockValue: null,
             lockBy: null,
             moduleCode: null,
-            lockedForOffline: null,
+            lockedForOffline: null
         };
         this.recordEdited = false;
         this.currentSelectedRecord = {

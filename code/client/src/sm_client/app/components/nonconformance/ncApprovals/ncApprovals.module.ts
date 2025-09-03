@@ -34,6 +34,6 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         NcApprovalsComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class NcApprovalsModule {}

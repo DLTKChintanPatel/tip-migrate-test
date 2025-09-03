@@ -22,7 +22,7 @@ import { TcmHostInventoryModule } from './tcmHostInventory/tcmHostInventory.modu
     InventoryMasterModule,
     MaterialAllocationModule,
     TcmHostInventoryModule
-  ],
+  ]
   
 })
 export class TemperatureControllerMaterialModule { }

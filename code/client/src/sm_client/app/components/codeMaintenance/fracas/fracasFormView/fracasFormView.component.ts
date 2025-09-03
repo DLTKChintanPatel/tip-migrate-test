@@ -22,12 +22,12 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class FracasFormView extends FracasCommonController implements OnInit, OnDestroy {
-    fracasFormViewService: FracasFormViewService;
-    angularDataService: AngularDataService;
-    domain: FracasDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    fracasFormViewService: FracasFormViewService,
+    angularDataService: AngularDataService,
+    domain: FracasDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     record: any;
     constructor(fracasFormViewService: FracasFormViewService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
@@ -70,8 +70,8 @@ export class FracasFormView extends FracasCommonController implements OnInit, On
         this.subscribeToEventQueueService(this.domain, "CREATE_DATA", () => {
             this.record = [];
             this.record = {
-                "rstatus":      "A",
-                "businessUnit": this.userData.businessUnit,
+                "rstatus": "A",
+                "businessUnit": this.userData.businessUnit
             };
         });
 
@@ -88,8 +88,8 @@ export class FracasFormView extends FracasCommonController implements OnInit, On
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -97,8 +97,8 @@ export class FracasFormView extends FracasCommonController implements OnInit, On
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -24,6 +24,6 @@ import { GenericHistoryModule } from '../../tipTypeParameterComponents/genericHi
         NcActionHistoryComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class NcActionHistoryModule {}

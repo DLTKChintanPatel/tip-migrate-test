@@ -38,12 +38,12 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
   ]
   })
 export class DmEscalationQuery extends BaseComponentController {
-    dmEscalationQueryService: DmEscalationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: DmEscalationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    dmEscalationQueryService: DmEscalationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: DmEscalationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     dmNumberMRUValues: string[];
     
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -89,16 +89,15 @@ export class DmEscalationQuery extends BaseComponentController {
                 this.dmEscalationQueryService.addMRUEntry('dmNumberMRU', this.domain.userData.dmsn, this.angularDataService);
             }
             let params = {
-                "dmTypeCode":          this.domain.userData.dmTypeCode ? this.domain.userData.dmTypeCode : null,
-                "dmsn":                this.domain.userData.dmsn ? this.domain.userData.dmsn : null,
-                "nextEscDateFrom":     nextEscDateFrom,
-                "nextEscDateTo":       nextEscDateTo,
-                "businessUnit":        this.userData.businessUnit,
-                "dmStatusList":        this.domain.userData.selectedStatus,
+                "dmTypeCode": this.domain.userData.dmTypeCode ? this.domain.userData.dmTypeCode : null,
+                "dmsn": this.domain.userData.dmsn ? this.domain.userData.dmsn : null,
+                "nextEscDateFrom": nextEscDateFrom,
+                "nextEscDateTo": nextEscDateTo,
+                "businessUnit": this.userData.businessUnit,
+                "dmStatusList": this.domain.userData.selectedStatus,
                 "supplierSiteCodeMap": this.userData.supplierSiteCodeMap
             };
-            this.dmEscalationQueryService.getDmEscalationList(params)
-                .subscribe(data => {
+            this.dmEscalationQueryService.getDmEscalationList(params).subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                     } else {

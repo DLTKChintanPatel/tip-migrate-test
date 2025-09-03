@@ -21,16 +21,16 @@ import { NavigationService } from '../../../../../services/navigation.service';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class SpcPastResultsListComponent extends BaseComponentController implements OnInit, OnDestroy {
-    spcPastResultsListService: SpcPastResultsListService;
-    spcPastResultsGridContainer: string;
-    spcPastResultsGridGenericName: string;
-    domain: SpcPastResultsDomain;
+    spcPastResultsListService: SpcPastResultsListService,
+    spcPastResultsGridContainer: string,
+    spcPastResultsGridGenericName: string,
+    domain: SpcPastResultsDomain,
     spcPastResultsGridConfig: TipGridConfig<any>;
     @ViewChild('spcPastResultsGridComponent') spcPastResultsGridComponent: GridComponent;
-    spcPastResultsGridHelper : GridHelper;
+    spcPastResultsGridHelper !: GridHelper;
     spcPastResultsRowData: any;
 
     constructor(spcPastResultsListService : SpcPastResultsListService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, private router: Router){
@@ -126,8 +126,8 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
                         this.domain.sessionAvailable = true;
                     }
                     let key = {
-                        'sessionSn':    e.component.getSelectedRowsData()[0].sessionSn,
-                        'businessUnit': e.component.getSelectedRowsData()[0].businessUnit
+                        'sessionSn'!: e.component.getSelectedRowsData()[0].sessionSn;
+                        'businessUnit'!: e.component.getSelectedRowsData()[0].businessUnit;
                     };
                     dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
                 } else if (lastSelectedRow) {
@@ -137,10 +137,10 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.gridDataResults = self.domain.mapSource.store()_array;
+                self.domain.gridDataResults = self.domain.mapSource.store()._array;
 
                 if (filter || sortOptions) {
-                    self.domain.mapSource.load()
+                    self.domain.mapSource.load();
                         .done(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.gridDataResults = items;
@@ -173,8 +173,8 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
     changeSelectedRow() {
         let dataGrid = this.spcPastResultsGridComponent.getGridInstance();
         let key = {
-            'sessionSn':    this.domain.currentSelectedRecord.sessionSn,
-            'businessUnit': this.domain.currentSelectedRecord.businessUnit
+            'sessionSn'!: this.domain.currentSelectedRecord.sessionSn;
+            'businessUnit'!: this.domain.currentSelectedRecord.businessUnit;
         };
         dataGrid.selectRows([key], false);
         dataGrid.option('focusedRowIndex', dataGrid.getRowIndexByKey(key));
@@ -182,23 +182,23 @@ export class SpcPastResultsListComponent extends BaseComponentController impleme
 
     navigateToLinkedDocument(spcSubgroupDTO: SpcSubgroupDTO) {
         switch(spcSubgroupDTO.modLinkFrom) {
-            case "IP":
+            case "IP":;
                 this.router.navigate([this.navigationService.getRouteForState('app.ipinspect.ipinspectident')]), { queryParams: { 
-                        "ipsn": spcSubgroupDTO.modLinkSn, 
+                        "ipsn": spcSubgroupDTO.modLinkSn,
                         "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
-                        "sessionSn": spcSubgroupDTO.sessionSn,
+                        "sessionSn": spcSubgroupDTO.sessionSn
                     }
                  });
                 break;
-            case "RI":
+            case "RI":;
                 this.router.navigate([this.navigationService.getRouteForState('app.receivinginspection.receivinginspectionidentification')]), { queryParams: { 
-                        "risn": spcSubgroupDTO.modLinkSn, 
+                        "risn": spcSubgroupDTO.modLinkSn,
                         "stateToReturn": "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
-                        "sessionSn": spcSubgroupDTO.sessionSn,
+                        "sessionSn": spcSubgroupDTO.sessionSn
                     }
                  });
                 break;
-            default:
+            default:;
                 console.warn(`no action for modLinkFrom = ${spcSubgroupDTO.modLinkFrom}`)
                 return;
         }

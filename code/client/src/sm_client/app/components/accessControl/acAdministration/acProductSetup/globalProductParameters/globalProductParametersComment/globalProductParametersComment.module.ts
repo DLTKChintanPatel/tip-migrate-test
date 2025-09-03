@@ -24,7 +24,7 @@ import {DxHtmlEditorModule} from "devextreme-angular";
 ]),
         DxHtmlEditorModule,
         GlobalProductParametersCommentComponent
-    ],
+    ]
 })
 class GlobalProductParametersCommentModule {
 }

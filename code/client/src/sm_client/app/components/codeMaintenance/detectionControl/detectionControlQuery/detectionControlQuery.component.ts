@@ -20,11 +20,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class DetectionControlQuery extends BaseComponentController {
-    detectionControlQueryService: DetectionControlQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: DetectionControlDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    detectionControlQueryService: DetectionControlQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: DetectionControlDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(detectionControlQueryService: DetectionControlQueryService, angularDataService: AngularDataService, 
@@ -44,8 +44,7 @@ export class DetectionControlQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.detectionControlQueryService.getDetectionControlList(params)
-            .subscribe(data => {
+        this.detectionControlQueryService.getDetectionControlList(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

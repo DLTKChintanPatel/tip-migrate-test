@@ -8,8 +8,8 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 
 export class ApqVoidCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    apqVoidService: any;
+    messageDialogBoxService: MessageDialogBoxService,
+    apqVoidService: any,
     domain: ApqVoidDomain;
  
     constructor(name: string, apqVoidService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, apqVoidDomain: ApqVoidDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -37,7 +37,7 @@ export class ApqVoidCommonController extends BaseComponentController {
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.apqvoid.' + pageName;
         if (reloadPage) {
-            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { "reload": pagePath } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { reload: pagePath } }).then(() => window.location.reload());
         } else {
             this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
         }

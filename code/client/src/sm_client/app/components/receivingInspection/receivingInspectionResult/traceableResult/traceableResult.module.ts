@@ -73,7 +73,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 ]),
         TraceableResult
     ],
-    providers: [TraceableResultService],
+    providers: [TraceableResultService]
 })
 class TraceableResultModule { }
 

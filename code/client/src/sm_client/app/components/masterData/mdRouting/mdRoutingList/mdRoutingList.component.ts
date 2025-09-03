@@ -25,18 +25,18 @@ import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
         GridComponent,        FormsModule
     ],})
 export class MdRoutingListComponent extends MdRoutingCommonController implements OnInit, OnDestroy{
-    domain: MdRoutingDomain;
-    angularDataService: AngularDataService;
-    mdRoutingListService: MdRoutingListService;
-    routingListGridData: any[];
-    gridListContainer: string;
-    routingListGenericName: string;
-    gridListConfig: TipGridConfig<any>;
-    mdRoutingComponent: MdRoutingComponent;
-    doubleClicked: boolean;
-    firstLoad: boolean;
-    sortOptions: any;
-    filter: any;
+    domain: MdRoutingDomain,
+    angularDataService: AngularDataService,
+    mdRoutingListService: MdRoutingListService,
+    routingListGridData: any[],
+    gridListContainer: string,
+    routingListGenericName: string,
+    gridListConfig: TipGridConfig<any>,
+    mdRoutingComponent: MdRoutingComponent,
+    doubleClicked: boolean,
+    firstLoad: boolean,
+    sortOptions: any,
+    filter: any,
     gridListHelper: GridHelper;
     @ViewChild('gridListComponent') gridListComponent: GridComponent;
 
@@ -100,7 +100,7 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
 
     createMapSource() {
         this.domain.mapSource = new DataSource({
-            "store":    this.domain.routingList.slice(),
+            "store": this.domain.routingList.slice(),
             "paginate": false
         });
         this.domain.gridDataResults = this.domain.mapSource.store()._array.slice();
@@ -228,69 +228,69 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
             {
                 "alignment": 'center',
                 "dataField": 'routeCode',
-                "caption":   lang["ROUTE_CODE"]
+                "caption": lang["ROUTE_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeDesc',
-                "caption":   lang["DESCRIPTION"]
+                "caption": lang["DESCRIPTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeRev',
-                "caption":   lang["ROUTING_REVISION"]
+                "caption": lang["ROUTING_REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeNumber',
-                "caption":   lang["ROUTING_NUMBER"]
+                "caption": lang["ROUTING_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'mrpRouteRev',
-                "caption":   lang["MRP_REVISION"]
+                "caption": lang["MRP_REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeType',
-                "caption":   lang["ROUTING_TYPE"]
+                "caption": lang["ROUTING_TYPE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'alternate',
-                "caption":   lang["ALTERNATE"]
+                "caption": lang["ALTERNATE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostOrganization',
-                "caption":   lang['HOST_ORG']
+                "caption": lang['HOST_ORG']
             },
             {
                 "alignment": 'center',
                 "dataField": 'routingSequenceId',
-                "caption":   lang["ROUTE_SEQ_ID"]
+                "caption": lang["ROUTE_SEQ_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'origRouteCode',
-                "caption":   lang["ORIGINAL_ROUTE_CODE"]
+                "caption": lang["ORIGINAL_ROUTE_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'supersedePrev',
-                "caption":   lang["SUPERSEDE_PREVIOUS_REVISIONS"]
+                "caption": lang["SUPERSEDE_PREVIOUS_REVISIONS"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang["REVISED_BY"]
+                "caption": lang["REVISED_BY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
-                "format":    'MM/dd/yyyy hh:mm',
-                "caption":   lang["DATE_REVISED"]
+                "dataType": 'date',
+                "format": 'MM/dd/yyyy hh:mm',
+                "caption": lang["DATE_REVISED"]
             },
             // {
             //     "alignment": 'center',
@@ -305,24 +305,24 @@ export class MdRoutingListComponent extends MdRoutingCommonController implements
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'planNumber',
-                "caption":   lang["PLAN_NUMBER"]
+                "caption": lang["PLAN_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'planRevision',
-                "caption":   lang["PLAN_REVISION"]
+                "caption": lang["PLAN_REVISION"]
             }
         ];
         if (!isBUOracleERPIntegrated) {
             columns.push({
                 "alignment": 'center',
                 "dataField": 'routeReleased',
-                "caption":   lang["ROUTING_RELEASED"]
+                "caption": lang["ROUTING_RELEASED"]
             });
         }
         return columns;

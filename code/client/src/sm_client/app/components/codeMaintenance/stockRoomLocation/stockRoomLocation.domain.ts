@@ -12,23 +12,23 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type StockRoomLocationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class StockRoomLocationDomain extends EventQueueService<StockRoomLocationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtLocationResponseDTO, StockRoomLocationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GtLocationResponseDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GtLocationResponseDTO;
-    originalGridData: (GtLocationResponseDTO) [];
-    newRecord: boolean;
-    queryData: queryDataType;
-    userData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (GtLocationResponseDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GtLocationResponseDTO,
+    originalGridData: (GtLocationResponseDTO) [],
+    newRecord: boolean,
+    queryData: queryDataType,
+    userData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -123,7 +123,7 @@ export class StockRoomLocationDomain extends EventQueueService<StockRoomLocation
     getNewRecord(userData: any) {
         return {
             businessUnit: userData.businessUnit,
-            active: true,
+            active: true
         };
     }
 
@@ -162,11 +162,11 @@ export class StockRoomLocationDomain extends EventQueueService<StockRoomLocation
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

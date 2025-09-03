@@ -19,7 +19,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class ChReports extends ChReportsCommonController implements OnInit, OnDestroy {
 

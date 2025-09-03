@@ -31,10 +31,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         RouterModule.forChild([
   {
    path: '',
-    loadComponent: () => import('./tmScheduling.component').then(m => m.Component),
+    loadComponent: () => import('./tmScheduling.component').then(m => m.Component)
   }
 ]),
         TmSchedulingComponent
-    ],
+    ]
 })
 export class TmSchedulingModule {}

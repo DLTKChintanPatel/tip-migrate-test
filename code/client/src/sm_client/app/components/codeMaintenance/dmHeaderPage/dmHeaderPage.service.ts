@@ -6,7 +6,7 @@ import { DmProcessReportRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { DmProcessReport } from 'src/sm_client/app/common/dataservice/domain/dmProcessReport.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class DmHeaderPageService {

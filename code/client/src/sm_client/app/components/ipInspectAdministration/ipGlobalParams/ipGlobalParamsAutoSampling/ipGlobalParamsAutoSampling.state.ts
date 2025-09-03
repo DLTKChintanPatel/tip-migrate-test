@@ -8,11 +8,11 @@ import { IpGlobalParamsAutoSampling } from "./ipGlobalParamsAutoSampling.compone
 
     name: "app.ipglobalparams.ipglobalparamsautosampling",
     url: "/ipglobalparamsautosampling",
-    component: IpGlobalParamsAutoSampling,
+    component: IpGlobalParamsAutoSampling
   };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { IpGlobalParamsAutoSampling } from "./ipGlobalParamsAutoSampling.compone
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ipglobalparamsautosampling'])
+// this.router.navigate(['/ipglobalparamsautosampling']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ipGlobalParamsAutoSampling')])
+// this.router.navigate([this.navigationService.getRouteForState('ipGlobalParamsAutoSampling')]);

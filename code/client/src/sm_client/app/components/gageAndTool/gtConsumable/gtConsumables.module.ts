@@ -10,7 +10,7 @@ import { ViewConsumableTransactionsModule } from './viewConsumableTransactions/v
     CommonModule,
     ConsumableItemModule,
     ConsumableInventoryModule,
-    ViewConsumableTransactionsModule],
+    ViewConsumableTransactionsModule]
   
 })
 class GtConsumablesModule { }

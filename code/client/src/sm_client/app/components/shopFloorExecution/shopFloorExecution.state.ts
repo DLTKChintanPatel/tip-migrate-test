@@ -13,7 +13,7 @@ import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/shopfloorexecution'])
+// this.router.navigate(['/shopfloorexecution']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('shopFloorExecution')])
+// this.router.navigate([this.navigationService.getRouteForState('shopFloorExecution')]);

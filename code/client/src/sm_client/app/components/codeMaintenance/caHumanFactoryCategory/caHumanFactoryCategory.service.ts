@@ -5,7 +5,7 @@ import { CAHumanFactoryCategorySaveUpdateRequestDTO } from 'src/sm_client/app/co
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class CaHumanFactoryCategoryService {
@@ -15,7 +15,7 @@ export class CaHumanFactoryCategoryService {
     this.angularDataService = angularDataService;
   }
   saveCaHumanFactoryCategoryData(params: CAHumanFactoryCategorySaveUpdateRequestDTO) {
-    return this.angularDataService.saveCaHumanFactoryCategoryData(params)
+    return this.angularDataService.saveCaHumanFactoryCategoryData(params);
       .pipe(map(response => response.body));
   }
 

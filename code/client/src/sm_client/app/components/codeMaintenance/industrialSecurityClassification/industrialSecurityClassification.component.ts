@@ -22,9 +22,9 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class IndustrialSecurityClassification extends BaseComponentController implements OnInit, OnDestroy{
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: IndustrialSecurityClassificationDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: IndustrialSecurityClassificationDomain,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -51,8 +51,7 @@ export class IndustrialSecurityClassification extends BaseComponentController im
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -65,11 +64,11 @@ export class IndustrialSecurityClassification extends BaseComponentController im
     
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":                  false,
-            "businessUnit":           this.userData.businessUnit,
-            "industrialSecClass":     this.domain.currentSelectedRecord.industrialSecClass,
+            "isNew": false,
+            "businessUnit": this.userData.businessUnit,
+            "industrialSecClass": this.domain.currentSelectedRecord.industrialSecClass,
             "industrialSecClassDesc": this.domain.currentSelectedRecord.industrialSecClassDesc,
-            "status":                 isReactivating ? "A" : "I",
+            "status": isReactivating ? "A" : "I"
         };
         this.industrialSecurityClassificationService.deleteIndustrialSecurityClassification(params)
             .subscribe(data => {

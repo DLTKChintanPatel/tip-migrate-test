@@ -26,11 +26,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {
-    partCriticalityCodeQueryService: PartCriticalityCodeQueryService;
-    angularDataService: AngularDataService;
-    domain: PartCriticalityCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    partCriticalityCodeQueryService: PartCriticalityCodeQueryService,
+    angularDataService: AngularDataService,
+    domain: PartCriticalityCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     constructor(partCriticalityCodeQueryService: PartCriticalityCodeQueryService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("partCriticalityCodeQuery", angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService);
@@ -59,10 +59,10 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
     
     clearQuery() {
         this.domain.query = {
-            "active":        true,
+            "active": true,
             "usingChildren": false,
             "partCriticalityCode": null,
-            "partCriticalityDesc": null,
+            "partCriticalityDesc": null
         };
     }
 
@@ -70,12 +70,11 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
         let params : PartCriticalityCodeListRequestDTO = {
             partCriticalityCode: this.domain.query.partCriticalityCode,
             partCriticalityDesc: this.domain.query.partCriticalityDesc,
-            RStatus:             this.domain.query.active == true ? "A" : "I",
-            businessUnit:        this.userData.businessUnit,
-            queryLbu:            this.domain.query.usingChildren
+            RStatus:             this.domain.query.active == true ? "A" !: "I";
+            businessUnit: this.userData.businessUnit,
+            queryLbu: this.domain.query.usingChildren
         };
-        this.partCriticalityCodeQueryService.listPartCriticalities( params )
-            .subscribe(data => {
+        this.partCriticalityCodeQueryService.listPartCriticalities( params ).subscribe(data => {
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -88,7 +87,7 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
                     this.domain.createMapSource();
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.partcriticalitycode.partcriticalitycodelist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.partcriticalitycode.partcriticalitycodelist')]);
                 }
             });
     }

@@ -21,7 +21,7 @@ import { FindFormTextAttachmentModule } from '../genericFindForm/findFormTextAtt
     ],
     exports: [
         StandardDispositionFindFormComponent
-    ],
+    ]
 })
 class StandardDispositionFindFormModule { }
 

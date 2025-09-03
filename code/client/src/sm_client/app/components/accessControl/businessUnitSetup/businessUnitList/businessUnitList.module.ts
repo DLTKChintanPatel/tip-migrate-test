@@ -26,7 +26,7 @@ import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSet
   }
 ]),
         BusinessUnitListComponent
-    ],
+    ]
 })
 
 export class BusinessUnitListModule {};

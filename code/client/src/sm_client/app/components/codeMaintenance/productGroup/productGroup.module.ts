@@ -19,7 +19,7 @@ import { ProductGroupQueryModule } from '../productGroup/productGroupQuery/produ
         ProductGroupListModule,
         ProductGroupQueryModule,
         ProductGroup
-    ],
+    ]
 })
 class ProductGroupModule { }
 

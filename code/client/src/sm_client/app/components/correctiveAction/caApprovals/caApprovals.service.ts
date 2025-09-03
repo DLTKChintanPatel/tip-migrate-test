@@ -64,35 +64,35 @@ export class CaApprovalsService {
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "dataType":  'string',
-                "caption":   lang["REVISION"],
+                "dataType": 'string',
+                "caption": lang["REVISION"],
                 "sortOrder": "desc"
             },
             {
-                "alignment":    'center',
-                "dataField":    'presp',
-                "dataType":     'string',
-                "caption":      lang["RESPONSIBLE_APPRO"],
+                "alignment": 'center',
+                "dataField": 'presp',
+                "dataType": 'string',
+                "caption": lang["RESPONSIBLE_APPRO"],
                 "cellTemplate": "prespDrillDown"
             },
             {
                 "alignment": 'center',
                 "dataField": 'datetimeAppr',
-                "dataType":  'date',
-                "caption":   lang["DATE_TIME_APPRO"]
+                "dataType": 'date',
+                "caption": lang["DATE_TIME_APPRO"]
             },
             {
-                "alignment":    'center',
-                "dataField":    'approvedby',
-                "dataType":     'string',
-                "caption":      lang["APPROVED_BY"],
+                "alignment": 'center',
+                "dataField": 'approvedby',
+                "dataType": 'string',
+                "caption": lang["APPROVED_BY"],
                 "cellTemplate": "approvedbyDrillDown"
             },
             {
                 "alignment": 'center',
                 "dataField": 'approvalStatus',
-                "dataType":  'string',
-                "caption":   lang["APPROVAL_STATUS"],
+                "dataType": 'string',
+                "caption": lang["APPROVAL_STATUS"],
                 // "dataType":  'boolean',
                 // calculateCellValue: function (data) {
                 //     let cellvalue = (data.approvalStatus == 'N/A') ? true : false;
@@ -107,16 +107,16 @@ export class CaApprovalsService {
             {
                 "alignment": 'center',
                 "dataField": 'apprRejectReason',
-                "dataType":  'string',
-                "caption":   lang["APPROVAL_REJECTION_REASON"]
+                "dataType": 'string',
+                "caption": lang["APPROVAL_REJECTION_REASON"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'asmntOrder',
-                "dataType":  'number',
-                "caption":   lang["TASK_SEQUENCE"],
+                "dataType": 'number',
+                "caption": lang["TASK_SEQUENCE"],
                 "sortOrder": 'asc',
-                "visible":   false
+                "visible": false
             }];
         return columns;
     }
@@ -126,38 +126,38 @@ export class CaApprovalsService {
             {
                 "alignment": 'center',
                 "dataField": 'approvalGroup',
-                "caption":   lang["APPROVAL_GROUP"]
+                "caption": lang["APPROVAL_GROUP"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   lang["LOGIN_ID"]
+                "caption": lang["LOGIN_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstName',
-                "caption":   lang["FIRST_NAME"]
+                "caption": lang["FIRST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastName',
-                "caption":   lang["LAST_NAME"]
+                "caption": lang["LAST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
-                "caption":   lang["DATE_MODIFIED"]
+                "dataType": 'date',
+                "caption": lang["DATE_MODIFIED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang["WHO_MODIFIED"]
+                "caption": lang["WHO_MODIFIED"]
             }
 
         ];

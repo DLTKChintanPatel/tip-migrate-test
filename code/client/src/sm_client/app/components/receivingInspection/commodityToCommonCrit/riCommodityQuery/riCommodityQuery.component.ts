@@ -32,11 +32,11 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class RiCommodityQuery extends BaseComponentController implements OnInit, OnDestroy {
-    riCommodityQueryService: RiCommodityQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CommodityToCommonCritDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    riCommodityQueryService: RiCommodityQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CommodityToCommonCritDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     
     commodityFindFormComponent = new LazyLoadedChildHelper<CommodityFindFormComponent>();
@@ -72,13 +72,12 @@ export class RiCommodityQuery extends BaseComponentController implements OnInit,
             this.angularDataService.addMRUEntry('commodityCodeMRU', this.domain.userData.commodityCode);
         }
         let params : ListCommCodeRequestDTO = {
-            "commDesc":     this.domain.userData.description,
-            "commRefNum":   this.domain.userData.commodityCode ? this.domain.userData.commodityCode.toUpperCase() : this.domain.userData.commodityCode,
+            "commDesc": this.domain.userData.description,
+            "commRefNum": this.domain.userData.commodityCode ? this.domain.userData.commodityCode.toUpperCase() : this.domain.userData.commodityCode,
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.riCommodityQueryService.listCommodityCodes(params)
-        .subscribe(data => {
+        this.riCommodityQueryService.listCommodityCodes(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info('tmJobToSkillList: ', data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
@@ -94,8 +93,7 @@ export class RiCommodityQuery extends BaseComponentController implements OnInit,
     }
 
     openCommodityFindForm () {
-        this.commodityFindFormComponent.loadComponent()
-        .then(component => {
+        this.commodityFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }

@@ -41,10 +41,10 @@ export class AmTypePopUpComponent extends AmTypeCommonController implements OnIn
     clickPreviewPopUp(isRequired?: String) {
         this.tipPopupComponent.loadComponent().then((element) => {
             let params: any = {
-                popupId:            TIP_POPUP_IDS.AM_MARINE_LOCATION_POPUP,
-                screenIsViewOnly:   true,
-                isPreview:          true,
-                isRequired:         (isRequired === 'T') ? true : false,
+                popupId: TIP_POPUP_IDS.AM_MARINE_LOCATION_POPUP,
+                screenIsViewOnly: true,
+                isPreview: true,
+                isRequired:         (isRequired === 'T') ? true !: false;
                 additionalParams:   {"modalWidth" : "1500px"}
             }  
             element.openTipPopup(params);

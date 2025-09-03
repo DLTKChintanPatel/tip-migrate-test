@@ -22,7 +22,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         RouterModule,
         DxHtmlEditorModule,
         Closing
-    ],
+    ]
 })
 class ClosingModule {
 }

@@ -16,11 +16,11 @@ import { TcDetail } from "../../../traceableConfiguration/tcDetail/tcDetail.comp
     "snPwadmin":  null,
     "ulsn":       null,
     "accessType": null
-   },
+   }
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -31,7 +31,7 @@ import { TcDetail } from "../../../traceableConfiguration/tcDetail/tcDetail.comp
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/sfetcdetail'])
+// this.router.navigate(['/sfetcdetail']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeTcDetail')])
+// this.router.navigate([this.navigationService.getRouteForState('sfeTcDetail')]);

@@ -32,12 +32,12 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 })
 
 export class AmTypeListComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    amTypeListGridHelper: GridHelper;
-    gridListConfig: TipGridConfig<AmType>; 
-    amTypeListGridContainer: string;
-    amTypeListGenericName: string;
-    amTypeHistoryGridContainer: string;
-    amTypeHistoryGenericName: string;
+    amTypeListGridHelper: GridHelper,
+    gridListConfig: TipGridConfig<AmType>,
+    amTypeListGridContainer: string,
+    amTypeListGenericName: string,
+    amTypeHistoryGridContainer: string,
+    amTypeHistoryGenericName: string,
     amTypeRowData: AmType;
     @ViewChild(GridComponent) amTypeListGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
@@ -52,7 +52,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
         this.amTypeHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.AM_TYPE_HISTORY_GRID_GENERIC_NAME;
 
         this.domain.mapSource = new DataSource({
-            "store":    this.domain.amTypeGridData,
+            "store": this.domain.amTypeGridData,
             "paginate": false
         });
         this.domain.createMapSource();
@@ -66,7 +66,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
         this.subscribeToEventQueueService(this.domain, "AM_SHOW_HISTORY_CHANGED", () => {
             this.loadData();
             this.domain.mapSource = new DataSource({
-                "store":    this.domain.amTypeGridData,
+                "store": this.domain.amTypeGridData,
                 "paginate": false
             });
         });
@@ -83,7 +83,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
         this.loadAuditTypeListGridData().then(() => {
             this.loadData();
             this.domain.mapSource = new DataSource({
-                "store":    this.domain.amTypeGridData,
+                "store": this.domain.amTypeGridData,
                 "paginate": false
             });
         });
@@ -133,11 +133,10 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
                 this.domain.mapSource.filter(filter ? filter : null);
                 this.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.amTypeGridResults = (this.domain.mapSource.store() as any)_array.slice();
+                this.domain.amTypeGridResults = (this.domain.mapSource.store() as any)._array.slice();
 
                 if (filter || sortOptions) {
-                    this.domain.mapSource.load()
-                        .then((items) => {
+                    this.domain.mapSource.load().then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.amTypeGridResults = items;
                             let newCurrentRecordIndex = items.indexOf(this.domain.currentSelectedRecord);
@@ -161,7 +160,7 @@ export class AmTypeListComponent extends AmTypeCommonController implements OnIni
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.amtype.amtypeactivation')]))
+                    this.router.navigate([this.navigationService.getRouteForState('app.amtype.amtypeactivation')]);
                 } else {
                     this.domain.currentRecordIndex = this.domain.amTypeGridResults.indexOf(e.data);
                     this.setRecord(e.data);

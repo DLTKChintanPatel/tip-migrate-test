@@ -20,7 +20,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // Modal component - no routing needed,
         RecordLockFormView
-    ],
+    ]
 })
 
 export class RecordLockFormViewModule { };

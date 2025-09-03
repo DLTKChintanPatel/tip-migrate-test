@@ -30,11 +30,11 @@ import { SampleAdjustRequestDTO } from 'src/sm_client/app/common/dataservice/dto
     ]
 })
 export class SampleAdjustQuery extends BaseComponentController {
-    sampleAdjustQueryService: SampleAdjustQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: SampleAdjustDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    sampleAdjustQueryService: SampleAdjustQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: SampleAdjustDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(sampleAdjustQueryService: SampleAdjustQueryService, angularDataService: AngularDataService,
@@ -59,8 +59,7 @@ export class SampleAdjustQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.sampleAdjustQueryService.queryAdjustmentLevel(params)
-            .subscribe(data => {
+        this.sampleAdjustQueryService.queryAdjustmentLevel(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

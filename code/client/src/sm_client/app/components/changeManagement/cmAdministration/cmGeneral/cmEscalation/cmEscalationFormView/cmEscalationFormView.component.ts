@@ -31,15 +31,15 @@ import { CommonModule } from '@angular/common';
     CommonModule,
     LoginIdFindFormComponent,
     TipInfoDrilldownComponent
-  ],
+  ]
     
 })
 export class CmEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    domain: CmEscalationDomain;
-    navigationService: NavigationService;
-    record: CmRecord;
-    vari: any[];
+    angularDataService: AngularDataService,
+    domain: CmEscalationDomain,
+    navigationService: NavigationService,
+    record: CmRecord,
+    vari: any[],
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
@@ -67,11 +67,10 @@ export class CmEscalationFormView extends BaseComponentController implements OnI
         return new Promise<boolean>((resolve) => {
             if (this.domain.isRecordEdited() && this.record.lastEscLoginid) {
                 let params = {
-                    "loginId":      this.record.lastEscLoginid,
+                    "loginId": this.record.lastEscLoginid,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.cmEscalationFormViewService.validateAssignToData( params )
-                    .subscribe( data =>{
+                this.cmEscalationFormViewService.validateAssignToData( params ).subscribe( data =>{
                         if ( data.message ) {
                             if ( data.message.includes( "INVALID" ) ) {
                                 let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
@@ -89,21 +88,19 @@ export class CmEscalationFormView extends BaseComponentController implements OnI
     }
 
     saveData() {
-        this.validateEscalationId()
-            .then((isResolved: boolean) => {
+        this.validateEscalationId().then((isResolved: boolean) => {
                 if (isResolved) {
                     this.record.nextEscDate =  dateToFrmtDate(this.record.nextEscDate);
                     let params = {
-                        "cmRecord":      this.record,
-                        "cmType":        this.domain.userData.cmType ? this.domain.userData.cmType : null,
-                        "cmNumber":      this.domain.userData.cmNumber ? this.domain.userData.cmNumber : null,
-                        "nextEscDate":    this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
-                        "businessUnit":   this.userData.businessUnit,
-                        "selectedStatus": this.domain.userData.selectedStatus,
+                        "cmRecord": this.record,
+                        "cmType": this.domain.userData.cmType ? this.domain.userData.cmType : null,
+                        "cmNumber": this.domain.userData.cmNumber ? this.domain.userData.cmNumber : null,
+                        "nextEscDate": this.domain.userData.nextEscDate ? dateToFrmtDate(this.domain.userData.nextEscDate) : null,
+                        "businessUnit": this.userData.businessUnit,
+                        "selectedStatus": this.domain.userData.selectedStatus
                     };
 
-                    this.cmEscalationFormViewService.saveCmEscalationData(params)
-                        .subscribe(data => {
+                    this.cmEscalationFormViewService.saveCmEscalationData(params).subscribe(data => {
                             // TODO: Fix hlog usage - $log.info('saveUpdateCmEscalation: ', data);
                             if (data.message) {
                                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -131,8 +128,8 @@ export class CmEscalationFormView extends BaseComponentController implements OnI
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -140,8 +137,8 @@ export class CmEscalationFormView extends BaseComponentController implements OnI
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

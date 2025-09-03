@@ -29,10 +29,10 @@ export class MachineCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -46,16 +46,16 @@ export class MachineCodeFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'machineCodeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -64,17 +64,17 @@ export class MachineCodeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'machine',
-                "caption":   this.lang.MACHINE
+                "caption": this.lang.MACHINE
             },
             {
                 "alignment": 'center',
                 "dataField": 'machineDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -85,10 +85,10 @@ export class MachineCodeFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
 
         let params : SpcMachineListRequestDTO = {
-            "machine":       this.findFormData.machine,
-            "machineDesc":   this.findFormData.machineDesc,
-            "RStatus":       'A',
-            "businessUnit":  this.userData.businessUnit,
+            "machine": this.findFormData.machine,
+            "machineDesc": this.findFormData.machineDesc,
+            "RStatus": 'A',
+            "businessUnit": this.userData.businessUnit,
             "allowQueryLbu": "F"
         };
 
@@ -104,7 +104,7 @@ export class MachineCodeFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

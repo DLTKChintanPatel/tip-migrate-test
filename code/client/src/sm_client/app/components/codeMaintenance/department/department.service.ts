@@ -6,7 +6,7 @@ import {map} from "rxjs/operators";
 import {SaveCodeMaintenanceDepartmentListRequestDTO} from "src/sm_client/app/common/dataservice/dto/saveCodeMaintenanceDepartmentListRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class DepartmentService {

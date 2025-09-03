@@ -28,11 +28,11 @@ import { FactoryCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservic
 })
 
 export class FactoryCode extends FactoryCodeCommonController implements OnInit, OnDestroy {
-    factoryCodeService: FactoryCodeService;
-    angularDataService: AngularDataService;
-    domain: FactoryCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    factoryCodeService: FactoryCodeService,
+    angularDataService: AngularDataService,
+    domain: FactoryCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     // MIGRATION: StateParams replaced with Angular Router params
     stateParams: any;
@@ -94,23 +94,21 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) this.deleteSegment();
             });
     }
 
     deleteSegment() {
         let params: FactoryCodeUpdateRequestDTO = {
-            isNew:          false,
-            factoryRecord:  this.domain.currentSelectedRecord,
-            businessUnit:   this.userData.businessUnit,
+            isNew: false,
+            factoryRecord: this.domain.currentSelectedRecord,
+            businessUnit: this.userData.businessUnit,
             isReactivating: false
         };
         params.factoryRecord.RStatus = "I";
 
-        this.factoryCodeService.saveUpdateFactoryCode( params )
-            .subscribe( data => {
+        this.factoryCodeService.saveUpdateFactoryCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateFactoryCode: ', data );
                 if ( data?.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
@@ -126,26 +124,24 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
     reactivateSegment() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].FACTORY_CODE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params: FactoryCodeUpdateRequestDTO = {
-                        isNew:          false,
-                        factoryRecord:  this.domain.currentSelectedRecord,
-                        businessUnit:   this.userData.businessUnit,
+                        isNew: false,
+                        factoryRecord: this.domain.currentSelectedRecord,
+                        businessUnit: this.userData.businessUnit,
                         isReactivating: true
                     };
                     params.factoryRecord.RStatus = "A";
 
-                    this.factoryCodeService.saveUpdateFactoryCode( params )
-                        .subscribe( data => {
+                    this.factoryCodeService.saveUpdateFactoryCode( params ).subscribe( data => {
                             // TODO: Fix hlog usage - $log.info( 'saveUpdateFactoryCode: ', data );
                             if ( data?.message ) {
                                 params.factoryRecord.RStatus = "I";
                                 //DUPLICATE_RECORD_IN_OTHER_BU
                                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                                 this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].FACTORY_CODE);
-                                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK)
+                                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.removeFromGrid();
                             }

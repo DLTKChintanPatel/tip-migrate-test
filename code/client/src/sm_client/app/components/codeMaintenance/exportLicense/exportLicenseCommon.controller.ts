@@ -19,10 +19,10 @@ import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasic
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 export class ExportLicenseCommonController extends BaseComponentController {
-    exportLicenseService: any;
-    messageDialogBoxService: MessageDialogBoxService;
-    domain: ExportLicenseDomain;
-    dateTypes: string[];
+    exportLicenseService: any,
+    messageDialogBoxService: MessageDialogBoxService,
+    domain: ExportLicenseDomain,
+    dateTypes: string[],
     prevAttachGrp: number;
 
     constructor(name: string, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService, exportLicenseService: any) {
@@ -50,7 +50,7 @@ export class ExportLicenseCommonController extends BaseComponentController {
     }
 
     getDomainRelationRecordIndexByGivenField(fieldName: string, fieldValue: string | number, recordType: "C" | "L" | "U" | "P") {
-        for (let i = 0;i < this.domain.exportLicenseRelations.length;i++) {
+        for (let i = 0; i < this.domain.exportLicenseRelations.length; i++) {
             if (fieldValue == this.domain.exportLicenseRelations[i][fieldName] && this.domain.exportLicenseRelations[i].recordType == recordType) {
                 return i;
             }
@@ -73,12 +73,11 @@ export class ExportLicenseCommonController extends BaseComponentController {
     async loadExportLicenseData() {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.elsn > 0) {
             let params = {
-                "elsn":         this.domain.currentSelectedRecord.elsn,
+                "elsn":         this.domain.currentSelectedRecord.elsn;
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
-            return firstValueFrom(this.exportLicenseService.getExportLicenseData(params))
-                    .then(resp => {
-                        let data = resp as ExportLicenseGetResponseDTO;
+            return firstValueFrom(this.exportLicenseService.getExportLicenseData(params)).then(resp => {
+                        let data = resp as ExportLicenseGetResponseDTO,
                         // TODO: Fix hlog usage - $log.info('getExportLicenseData: ', data);
                         if (data.message) {
                             let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -97,17 +96,16 @@ export class ExportLicenseCommonController extends BaseComponentController {
         let recordCopy: AcExportLicense = lodash.cloneDeep(this.domain.record);
             this.convertDataForServer(recordCopy);
             let params: ExportLicenseUpdateRequestDTO = {
-                "exportLicenseRecord":    recordCopy,
+                "exportLicenseRecord": recordCopy,
                 "exportLicenseRelations": this.domain.exportLicenseRelations,
-                "loginId":                this.userData.loginId,
-                "isNew":                  recordCopy.acExportLicensePk == 0 ? true : false,
-                "isDeleting":             false,
-                "isReactivate":           false,
-                "isCommentUpdating":      this.domain.memoTextEdited,
-                "commentText":            this.domain.memoText,
+                "loginId": this.userData.loginId,
+                "isNew":                  recordCopy.acExportLicensePk == 0 ? true !: false;
+                "isDeleting": false,
+                "isReactivate": false,
+                "isCommentUpdating": this.domain.memoTextEdited,
+                "commentText": this.domain.memoText
             };
-            this.exportLicenseService.saveUpdateExportLicenseData(params)
-                .subscribe(data => {
+            this.exportLicenseService.saveUpdateExportLicenseData(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('saveUpdateExportLicense: ', data);
                     let messages = ['RECORD_NOT_FOUND', 'EL_LOGIN_IDS_IS_INVALID', 'EL_PART_NUMBERS_IS_INVALID', 'EL_COUNTRY_CODES_IS_INVALID', 
                                     'INVALID_EXPORT_CLASSIFICATION_US', 'INVALID_EXPORT_CLASSIFICATION_UK'];
@@ -195,8 +193,8 @@ export class ExportLicenseCommonController extends BaseComponentController {
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && !(transitionInfo.leavingState.includes("exportlicensequery") || transitionInfo.leavingState.includes("exportlicenselist"))
                         && transitionInfo.goingToState != transitionInfo.leavingState) {
@@ -205,8 +203,8 @@ export class ExportLicenseCommonController extends BaseComponentController {
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

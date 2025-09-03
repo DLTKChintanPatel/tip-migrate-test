@@ -28,16 +28,16 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
     ]
 })
 export class DefectLocationList extends DefectLocationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    defectLocationListService: DefectLocationListService;
-    gridListContainer: string;
-    gridListGenericName: string;
-    defectLocationGridData: any[];
-    defectLocationGridDataSource: TipGridDataSource<any>;
-    domain: DefectLocationDomain;
-    gridListConfig: TipGridConfig<any>;
-    defectLocationGridHelper: GridHelper;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
+    defectLocationListService: DefectLocationListService,
+    gridListContainer: string,
+    gridListGenericName: string,
+    defectLocationGridData: any[],
+    defectLocationGridDataSource: TipGridDataSource<any>,
+    domain: DefectLocationDomain,
+    gridListConfig: TipGridConfig<any>,
+    defectLocationGridHelper: GridHelper,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -76,7 +76,7 @@ export class DefectLocationList extends DefectLocationCommonController implement
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setGridDataResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         )
         this.loadData();
     }
@@ -114,10 +114,10 @@ export class DefectLocationList extends DefectLocationCommonController implement
         };
         gridConfig.scrolling = {
             "mode": 'virtual',
-            "showScrollbar":   "always",
-            "useNative":       false,
+            "showScrollbar": "always",
+            "useNative": false,
             "scrollByContent": true,
-            "scrollByThumb":   true
+            "scrollByThumb": true
         };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
@@ -127,13 +127,13 @@ export class DefectLocationList extends DefectLocationCommonController implement
             superOnContentReady(e);
             this.defectLocationGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.defectLocationGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.defectLocationGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain))
+            this.defectLocationGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));
         };
 
         gridConfig.stateStoring = this.defectLocationGridHelper.initGridStateStoring(this.domain.getGridSetting());

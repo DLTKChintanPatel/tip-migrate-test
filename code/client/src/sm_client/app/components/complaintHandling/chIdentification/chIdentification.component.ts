@@ -79,67 +79,67 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     chsn: number;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
-    goToApprovals: boolean;
-    chPwAdmin: ChPwadmin;
-    stateName: string;
-    traceBySerialGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    traceBySerialGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    traceBySerialGridData: TraceSerialGridRecod[];
-    traceBySerialGridConfig: TipGridConfig<TraceSerialGridRecod>;
-    traceBySerialGridSelectedData: string[];
-    traceBySerialGridSelectedDataByTransSn: string[];
-    traceBySerialGridHelper: GridHelper;
-    continueWithoutSaving: boolean;
-    isSerialRemoved: boolean;
-    isTraceBySerialDisabled: boolean;
-    isTraceByLotDateHeatDisabled: boolean;
-    isTraceByNoneDisabled: boolean;
-    savedDataWarningMsgs: string[];
-    userAcceptedAllWarnings: boolean;
-    repaintGrid : boolean;
-    dataLoading : boolean;
-    canEditWithoutReverse : boolean;
-    canEditThisStatus : boolean;
-    serialsAlreadyAssigned : boolean;
-    hasDependency: boolean;
-    workOrder: string;
-    paDateCheckedStatus: string;
-    isPaCommentsUpdating: boolean;
-    paUpdatedComments: string[];
-    isTraceByNone: boolean;
-    isTraceBySerial : boolean | string;
-    isTraceByLotDateHeat: boolean | string;
-    serialMasterList: ChSerialMaster[];
-    chTypeObject: ChType;
-    sortableOptionsCriticalView : TipUiSortableOptions;
-    sortableOptionsQuantityView : TipUiSortableOptions;
-    sortableOptionsCustomerIdentificationView : TipUiSortableOptions;
-    sortableOptionsReportedByView : TipUiSortableOptions;
+    stateParams: any,
+    goToApprovals: boolean,
+    chPwAdmin: ChPwadmin,
+    stateName: string,
+    traceBySerialGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    traceBySerialGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    traceBySerialGridData: TraceSerialGridRecod[],
+    traceBySerialGridConfig: TipGridConfig<TraceSerialGridRecod>,
+    traceBySerialGridSelectedData: string[],
+    traceBySerialGridSelectedDataByTransSn: string[],
+    traceBySerialGridHelper: GridHelper,
+    continueWithoutSaving: boolean,
+    isSerialRemoved: boolean,
+    isTraceBySerialDisabled: boolean,
+    isTraceByLotDateHeatDisabled: boolean,
+    isTraceByNoneDisabled: boolean,
+    savedDataWarningMsgs: string[],
+    userAcceptedAllWarnings: boolean,
+    repaintGrid !: boolean;
+    dataLoading !: boolean;
+    canEditWithoutReverse !: boolean;
+    canEditThisStatus !: boolean;
+    serialsAlreadyAssigned !: boolean;
+    hasDependency: boolean,
+    workOrder: string,
+    paDateCheckedStatus: string,
+    isPaCommentsUpdating: boolean,
+    paUpdatedComments: string[],
+    isTraceByNone: boolean,
+    isTraceBySerial !: boolean | string;
+    isTraceByLotDateHeat: boolean | string,
+    serialMasterList: ChSerialMaster[],
+    chTypeObject: ChType,
+    sortableOptionsCriticalView !: TipUiSortableOptions;
+    sortableOptionsQuantityView !: TipUiSortableOptions;
+    sortableOptionsCustomerIdentificationView !: TipUiSortableOptions;
+    sortableOptionsReportedByView !: TipUiSortableOptions;
     criticalView: TipQaUiElement[] = [];
     quantityView: TipQaUiElement[] = [];
     customerIdentificationView: TipQaUiElement[] = [];
     reportedByView: TipQaUiElement[] = [];
-    chRecordOrig: ChIdentification;
-    validData: boolean;
-    isChUpdating: boolean;
-    isStatusViewOnly: boolean;
-    disOkRemoveSerialBtn: boolean;
-    chPn: string;
-    chSerialProductList: ChSerialProductDTO[];
-    disSerial: boolean;
-    serialPattern: string;
-    startSerialNum: string;
-    endSerialNum: string;
-    invalidSerialRange: boolean;
-    invalidSerialRangeMessage: string;
-    numberOfSn: number;
-    warningMessForSerial: string;
-    workOrderSerials: TraceSerialGridRecod[];
+    chRecordOrig: ChIdentification,
+    validData: boolean,
+    isChUpdating: boolean,
+    isStatusViewOnly: boolean,
+    disOkRemoveSerialBtn: boolean,
+    chPn: string,
+    chSerialProductList: ChSerialProductDTO[],
+    disSerial: boolean,
+    serialPattern: string,
+    startSerialNum: string,
+    endSerialNum: string,
+    invalidSerialRange: boolean,
+    invalidSerialRangeMessage: string,
+    numberOfSn: number,
+    warningMessForSerial: string,
+    workOrderSerials: TraceSerialGridRecod[],
     selectedRowIndex: number;
 
     @ViewChild('traceBySerialGrid') traceBySerialDataGrid: GridComponent;
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormComponentInit(element: DataSegmentFindFormComponent) {
@@ -340,11 +340,11 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             //     $("#sfeComplaintHandling").addClass("active");
             // }, 20);
             let request: ChRecordGetRequestDTO = {
-                "loginId":        this.userData.loginId,
-                "businessUnit":   this.userData.businessUnit,
-                "chsn":           this.chsn,
-                "isChViewOnly":   true,
-                "securityGroups": this.userData.securityGroups,
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
+                "chsn": this.chsn,
+                "isChViewOnly": true,
+                "securityGroups": this.userData.securityGroups
             };
             this.chIdentificationService.getChRecord(request)
                 .subscribe(data => {
@@ -439,19 +439,19 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
         if (!this.userData.isWebAdmin || !this.domain.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
             this.sortableOptionsCHDrawer = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsCriticalView = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsQuantityView = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsCustomerIdentificationView = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsReportedByView = {
-                "disabled": true,
+                "disabled": true
             };
         }
     }
@@ -658,10 +658,10 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     getChRecordInfo(data: ChCreateAndUpdateRequestDTO): Promise<void> {
         let reqParams: ChRecordGetRequestDTO = {
-            "chnumber":       data && data.chRecord ? data.chRecord.chnumber : this.chRecord.chnumber,
-            "loginId":        this.userData.loginId,
-            "businessUnit":   this.userData.businessUnit,
-            "chsn":           data && data.chRecord ? data.chRecord.chsn : this.chRecord.chsn,
+            "chnumber": data && data.chRecord ? data.chRecord.chnumber : this.chRecord.chnumber,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "chsn": data && data.chRecord ? data.chRecord.chsn : this.chRecord.chsn,
             "securityGroups": this.userData.securityGroups
         };
 
@@ -715,15 +715,15 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.chRecord = this.chData.chRecord = lodash.cloneDeep(this.chRecordOrig);
         this.resetEditFlags();
         this.updateViews();
-        // this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.chlist')]));
+        // this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.chlist')]);
         super.navigateToPage('chlist');
     }
 
     getDefaultContacts(): void {
         if (this.chRecord && this.chRecord.chSupplier) {
             let params: SupplierDefaultContactRequestDTO = {
-                "supplier":     this.chRecord.chSupplier,
-                "siteCode":     lodash.isEmpty(this.chRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
+                "supplier": this.chRecord.chSupplier,
+                "siteCode": lodash.isEmpty(this.chRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
                 "businessUnit": this.chRecord.businessUnit
             };
 
@@ -971,8 +971,8 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     getSerialCreate(shouldOpenSerialModal: boolean = true): void {
         let params: ChSerialProductDTO = {
-            "chsn":         this.chRecord.chsn,
-            "businessUnit": this.chRecord.businessUnit,
+            "chsn": this.chRecord.chsn,
+            "businessUnit": this.chRecord.businessUnit
         };
 
         this.chIdentificationService.getChSerialProduct(params).subscribe(data => {
@@ -1055,12 +1055,12 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         getSerialsFromFile().then((serials: string[]) => {
             if (serials.length) {
                 let params = {
-                    "serialNumbers":         serials,
+                    "serialNumbers": serials,
                     "preexistSerialNumbers": this.traceBySerialGridData.map(item => item.serialNumber),
-                    "serialPattern":         this.serialPattern,
-                    "quantity":              this.chRecord.chLotQty,
-                    "moduleType":            'CH',
-                    "businessUnit":          this.userData.businessUnit
+                    "serialPattern": this.serialPattern,
+                    "quantity": this.chRecord.chLotQty,
+                    "moduleType": 'CH',
+                    "businessUnit": this.userData.businessUnit
                 };
                 this.chIdentificationService.validateSerialNumbers(params).subscribe(data => {
                     if (data.message) {
@@ -1073,7 +1073,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                             this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.errorPattern);
                         }
                     } else {
-                        let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNumber}));
+                        let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNumber});)
                         this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                         for (let serial of data.serialNumbers) {
                             this.traceBySerialGridData.push({
@@ -1096,14 +1096,14 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         let serialsList: TraceSerialGridRecod[] = this.traceBySerialGridData;
         this.numberOfSn = serialsList.length;
         let params: SerialNumberRangeRequestDTO = {
-            "serialPattern":  this.serialPattern,
+            "serialPattern": this.serialPattern,
             "startingSerial": this.startSerialNum,
-            "endingSerial":   this.endSerialNum,
-            "quantity":       this.chRecord.chLotQty && this.chRecord.chLotQty > 0 ? this.chRecord.chLotQty - serialsList.length : 0
+            "endingSerial": this.endSerialNum,
+            "quantity": this.chRecord.chLotQty && this.chRecord.chLotQty > 0 ? this.chRecord.chLotQty - serialsList.length : 0
         };
 
         this.chIdentificationService.getSerialNumberRange(params).subscribe(data => {
-            this.invalidSerialRange = false;
+            this.invalidSerialRange = false,
             this.invalidSerialRangeMessage = '';
 
             if (data.message) {
@@ -1114,24 +1114,24 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         this.invalidSerialRangeMessage = msg.replace("%1%", data.messageText);
                         break;
                     }
-                    case 2:
+                    case 2:;
                         this.invalidSerialRangeMessage = this.vari[0].SN_START_MATCH_PATTERN;
                         break;
-                    case 3:
+                    case 3:;
                         this.invalidSerialRangeMessage = this.vari[0].SN_END_MATCH_PATTERN;
                         break;
-                    case 5:
+                    case 5:;
                         this.invalidSerialRangeMessage = data.message + " " + data.messageText;
                         break;
-                    case 6:
+                    case 6:;
                         this.invalidSerialRangeMessage = this.vari[0][data.message] + " " + data.messageText;
                         break;
-                    default:
+                    default:;
                         this.invalidSerialRangeMessage = this.getVariMessage(data.message);
                 }
             } else {
                 if (!this.chRecord.chLotQty || data.serialNumbers.length + this.numberOfSn <= this.chRecord.chLotQty) {
-                    let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNumber}));
+                    let originalSerialGridData: TraceableElementDTO[] = this.traceBySerialGridData.map(item => ({serialNumber: item.serialNumber});)
                     this.suppressDuplicateSerials(data.serialNumbers, originalSerialGridData);
                     let serialNum = '';
                     for (let i = 0; i < data.serialNumbers.length; i++) {
@@ -1157,7 +1157,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     removeSerialNum(): void {
         if (this.traceBySerialGridSelectedData) {
             if (this.chSerialProductList && this.chSerialProductList.length > 0 && this.traceBySerialGridSelectedDataByTransSn && this.traceBySerialGridSelectedDataByTransSn.length > 0) {
-                for ( let k = 0; k < this.chSerialProductList.length; k++ ) {
+                for (let k = 0; k < this.chSerialProductList.length; k++) {
                     if ( this.traceBySerialGridSelectedDataByTransSn.includes(this.chSerialProductList[k].sn)) {
                         this.messageDialogBoxService.show(this.getVariMessage("TRACEABILITY_ALLOCATED_TO_SERIAL_CH"), MESSAGE_DIALOG_BOX.OK);
                         return;
@@ -1169,7 +1169,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             for (let i = 0; i < currentSerialList.length; i++) {
                 if (this.traceBySerialGridSelectedData.includes(currentSerialList[i].serialNumber)) {
                     let index = this.traceBySerialGridData.findIndex(row => {
-                        return row.serialNumber == currentSerialList[i].serialNumber;
+                        return row.serialNumber == currentSerialList[i].serialNumber
                     });
                     if (index >= 0) {
                         this.traceBySerialGridData.splice(index, 1);
@@ -1242,10 +1242,10 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         let loadCustomElementPromise = this.loadCustomElements();
         Promise.all([ loadCustomElementPromise ]).then(() => {
             let params: LoadLayoutRequestDTO = {
-                "loginId":      this.userData.loginId,
-                "screenName":   this.name,
-                "typeCode":     this.chTypeObject.chType,
-                "typeRev":      this.chTypeObject.typeRev,
+                "loginId": this.userData.loginId,
+                "screenName": this.name,
+                "typeCode": this.chTypeObject.chType,
+                "typeRev": this.chTypeObject.typeRev,
                 "businessUnit": this.chTypeObject.businessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -1328,13 +1328,13 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                 this.canEditThisStatus = (this.chRecord.chStatus == "NEW" || this.chRecord.chStatus == "WC");
                 if (!this.canEditThisStatus) {
                     switch (this.chRecord.chStatus) {
-                        case "VD":
+                        case "VD":;
                             this.canEditWithoutReverse = false;
                             break;
-                        case "CLS":
+                        case "CLS":;
                             this.canEditWithoutReverse =  false;
                             break;
-                        default:
+                        default:;
                             this.canEditWithoutReverse = (this.chPwAdmin.alwEditWoRev == 'T') ? true : false;
                     }
                 }
@@ -1499,736 +1499,736 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         ];
 
         this.criticalView = [ {
-            "id":                      "chSummary",
-            "elementType":             "textareaForTextSummary",
-            "displayLabelID":          "CH_SUMMARY",
-            "isVisible":               true,
-            "isReadOnly":              false,
-            "isRequired":              true,
-            "drawRedBorder":           false,
-            "dataSource":              this.chRecord,
-            "dataSourceName":          "chRecord",
-            "maxlength":               255,
-            "bindValue":               "chSummary",
-            "ngChangeEvent":           this.dataModified.bind(this),
-            "zoomMemoEvent":           this.zoomMemoEvent.bind(this),
-            "isLockIconVisible":       false,
-            "isRequiredIconVisible":   true,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
+            "id": "chSummary",
+            "elementType": "textareaForTextSummary",
+            "displayLabelID": "CH_SUMMARY",
+            "isVisible": true,
+            "isReadOnly": false,
+            "isRequired": true,
+            "drawRedBorder": false,
+            "dataSource": this.chRecord,
+            "dataSourceName": "chRecord",
+            "maxlength": 255,
+            "bindValue": "chSummary",
+            "ngChangeEvent": this.dataModified.bind(this),
+            "zoomMemoEvent": this.zoomMemoEvent.bind(this),
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": true,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
             "isValidationIconVisible": false,
-            "isSummaryElement":        true,
-            "helpdoc_key":             "SUMMARY"
+            "isSummaryElement": true,
+            "helpdoc_key": "SUMMARY"
         },
         {
-            "id":                      "chAuthor",
-            "elementType":             "mixedcaseinput",
-            "displayLabelID":          "AUTHOR",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              true, // never editable
-            "dataSource":              this.chRecord,
-            "dataSourceName":          "chRecord",
-            "bindValue":               "chAuthor",
-            "isDrilldown":             true,
-            "drilldownClickEvent":     this.drilldownAuthor.bind(this),
-            "isLockIconVisible":       false,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
+            "id": "chAuthor",
+            "elementType": "mixedcaseinput",
+            "displayLabelID": "AUTHOR",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": true, // never editable,
+            "dataSource": this.chRecord,
+            "dataSourceName": "chRecord",
+            "bindValue": "chAuthor",
+            "isDrilldown": true,
+            "drilldownClickEvent": this.drilldownAuthor.bind(this),
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
             "isValidationIconVisible": false,
-            "helpdoc_key":             "AUTHOR"
+            "helpdoc_key": "AUTHOR"
         },
         {
-            "id":                      "chDateCreat",
-            "elementType":             "date",
-            "displayLabelID":          "DATE_CREATED",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              true,
-            "dataSource":              this.chRecord,
-            "dataSourceName":          "chRecord",
-            "bindValue":               "chDateCreat",
-            "isLockIconVisible":       false,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
+            "id": "chDateCreat",
+            "elementType": "date",
+            "displayLabelID": "DATE_CREATED",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": true,
+            "dataSource": this.chRecord,
+            "dataSourceName": "chRecord",
+            "bindValue": "chDateCreat",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
             "isValidationIconVisible": false,
-            "helpdoc_key":             "DATE_CREATED"
+            "helpdoc_key": "DATE_CREATED"
         },
         {
-            "id":                      "chDateAware",
-            "elementType":             "date",
-            "displayLabelID":          "DATE_AWARE",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSource":              this.chRecord,
-            "dataSourceName":          "chRecord",
-            "bindValue":               "chDateAware",
-            "ngChangeEvent":           this.dataModified.bind(this),
-            "isLockIconVisible":       false,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
+            "id": "chDateAware",
+            "elementType": "date",
+            "displayLabelID": "DATE_AWARE",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSource": this.chRecord,
+            "dataSourceName": "chRecord",
+            "bindValue": "chDateAware",
+            "ngChangeEvent": this.dataModified.bind(this),
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
             "isValidationIconVisible": false,
-            "helpdoc_key":             "DATE_AWARE"
+            "helpdoc_key": "DATE_AWARE"
         },
         {
-            "id":                      "processDateWcl",
-            "elementType":             "date",
-            "displayLabelID":          "DATE_CLOSED",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              true,
-            "dataSource":              this.chRecord,
-            "dataSourceName":          "chRecord",
-            "bindValue":               "processDateWcl",
-            "isLockIconVisible":       false,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
+            "id": "processDateWcl",
+            "elementType": "date",
+            "displayLabelID": "DATE_CLOSED",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": true,
+            "dataSource": this.chRecord,
+            "dataSourceName": "chRecord",
+            "bindValue": "processDateWcl",
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
             "isValidationIconVisible": false,
-            "helpdoc_key":             "DATE_CLOSED"
+            "helpdoc_key": "DATE_CLOSED"
         },
         {
-            "id":                      "product",
-            "elementType":             "checkbox",
-            "displayLabelID":          "PRODUCT",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSource":              this.chRecord,
-            "dataSourceName":          "chRecord",
-            "bindValue":               "product",
-            "ngChangeEvent":           this.dataModified.bind(this),
-            "isLockIconVisible":       false,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
+            "id": "product",
+            "elementType": "checkbox",
+            "displayLabelID": "PRODUCT",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSource": this.chRecord,
+            "dataSourceName": "chRecord",
+            "bindValue": "product",
+            "ngChangeEvent": this.dataModified.bind(this),
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
             "isValidationIconVisible": false,
-            "helpdoc_key":             "PRODUCT_CB"
+            "helpdoc_key": "PRODUCT_CB"
         },
         {
-            "id":                      "systemic",
-            "elementType":             "checkbox",
-            "displayLabelID":          "SYSTEMIC",
-            "isVisible":               true,
-            "drawRedBorder":           false,
-            "isReadOnly":              false,
-            "dataSource":              this.chRecord,
-            "dataSourceName":          "chRecord",
-            "bindValue":               "systemic",
-            "ngChangeEvent":           this.dataModified.bind(this),
-            "isLockIconVisible":       false,
-            "isRequiredIconVisible":   false,
-            "isLookupIconVisible":     false,
-            "isNullIconVisible":       false,
+            "id": "systemic",
+            "elementType": "checkbox",
+            "displayLabelID": "SYSTEMIC",
+            "isVisible": true,
+            "drawRedBorder": false,
+            "isReadOnly": false,
+            "dataSource": this.chRecord,
+            "dataSourceName": "chRecord",
+            "bindValue": "systemic",
+            "ngChangeEvent": this.dataModified.bind(this),
+            "isLockIconVisible": false,
+            "isRequiredIconVisible": false,
+            "isLookupIconVisible": false,
+            "isNullIconVisible": false,
             "isValidationIconVisible": false,
-            "helpdoc_key":             "SYSTEMIC"
+            "helpdoc_key": "SYSTEMIC"
         }
         ];
 
         this.quantityView = [
             {
-                "id":                      "chQtyCh",
-                "elementType":             "number",
-                "displayLabelID":          "COMPLAINT_QTY",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "chQtyCh",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "chQtyCh",
+                "elementType": "number",
+                "displayLabelID": "COMPLAINT_QTY",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "chQtyCh",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "numMinValue":             0,
-                "integerLen":              10,
-                "floatLen":                4,
-                "ngBlurEvent":             this.positiveValue.bind(this),
-                "helpdoc_key":             "COMPLAINT_QTY"
+                "numMinValue": 0,
+                "integerLen": 10,
+                "floatLen": 4,
+                "ngBlurEvent": this.positiveValue.bind(this),
+                "helpdoc_key": "COMPLAINT_QTY"
             }
         ];
 
         this.reportedByView = [
             {
-                "id":                      "reportedByName",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "NAME",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "reportedByName",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "reportedByName",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "NAME",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "reportedByName",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               80,
-                "helpdoc_key":             "NAME"
+                "maxlength": 80,
+                "helpdoc_key": "NAME"
             },
             {
-                "id":                      "reportedByOccup",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "TITLE_OCCUPATION",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "reportedByOccup",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "reportedByOccup",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "TITLE_OCCUPATION",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "reportedByOccup",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               30,
-                "helpdoc_key":             "TITLE_OCCUPATION"
+                "maxlength": 30,
+                "helpdoc_key": "TITLE_OCCUPATION"
             },
             {
-                "id":                      "reportedByAddr1",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "ADDRESS_1",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "reportedByAddr1",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "reportedByAddr1",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "ADDRESS_1",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "reportedByAddr1",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":                35,
-                "helpdoc_key":             "ADDRESS"
+                "maxlength": 35,
+                "helpdoc_key": "ADDRESS"
             },
             {
-                "id":                      "reportedByAddr2",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "ADDRESS_2",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "reportedByAddr2",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "reportedByAddr2",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "ADDRESS_2",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "reportedByAddr2",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               35,
-                "helpdoc_key":             "ADDRESS"
+                "maxlength": 35,
+                "helpdoc_key": "ADDRESS"
             },
             {
-                "id":                      "reportedByAddr3",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "ADDRESS_3",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "reportedByAddr3",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "reportedByAddr3",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "ADDRESS_3",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "reportedByAddr3",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               35,
-                "helpdoc_key":             "ADDRESS"
+                "maxlength": 35,
+                "helpdoc_key": "ADDRESS"
             },
             {
-                "id":                      "reportedByPhone",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "PHONE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "reportedByPhone",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "reportedByPhone",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "PHONE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "reportedByPhone",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               25,
-                "helpdoc_key":             "PHONE"
+                "maxlength": 25,
+                "helpdoc_key": "PHONE"
             },
             {
-                "id":                      "reportedByFax",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "FAX",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "reportedByFax",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "reportedByFax",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "FAX",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "reportedByFax",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               25,
-                "helpdoc_key":             "FAX"
+                "maxlength": 25,
+                "helpdoc_key": "FAX"
             },
             {
-                "id":                      "reportedByEmail",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "EMAIL",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "reportedByEmail",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "reportedByEmail",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "EMAIL",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "reportedByEmail",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               100,
-                "helpdoc_key":             "EMAIL_ADDRESS"
+                "maxlength": 100,
+                "helpdoc_key": "EMAIL_ADDRESS"
             },
             {
-                "id":                      "reportedByCity",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "CITY",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "reportedByCity",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "reportedByCity",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "CITY",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "reportedByCity",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               25,
-                "helpdoc_key":             "CITY"
+                "maxlength": 25,
+                "helpdoc_key": "CITY"
             },
             {
-                "id":                      "reportedByState",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "STATE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "reportedByState",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "reportedByState",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "STATE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "reportedByState",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               2,
-                "helpdoc_key":             "STATE"
+                "maxlength": 2,
+                "helpdoc_key": "STATE"
             },
             {
-                "id":                      "reportedByZip",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "ZIP_CODE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "reportedByZip",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "reportedByZip",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "ZIP_CODE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "reportedByZip",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               20,
-                "helpdoc_key":             "ZIP"
+                "maxlength": 20,
+                "helpdoc_key": "ZIP"
             },
             {
-                "id":                      "sourceCode",
-                "elementType":             "dropdown",
-                "displayLabelID":          "SOURCE_CODE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "sourceCode",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "dropdownselection":       "sourceCodeList",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "sourceCode",
+                "elementType": "dropdown",
+                "displayLabelID": "SOURCE_CODE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "sourceCode",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "dropdownselection": "sourceCodeList",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "SOURCE_CODE"
+                "helpdoc_key": "SOURCE_CODE"
             },
             {
-                "id":                      "fracasIdentifier",
-                "elementType":             "dropdown",
-                "displayLabelID":          "FRACAS_IDENTIFIER",
-                "isVisible":               this.chPwAdmin.allowFracasReporting == 'T',
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "fracasIdentifier",
-                "dropdownselection":       "fracasIdentifierList",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "fracasIdentifier",
+                "elementType": "dropdown",
+                "displayLabelID": "FRACAS_IDENTIFIER",
+                "isVisible":               this.chPwAdmin.allowFracasReporting == 'T';
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "fracasIdentifier",
+                "dropdownselection": "fracasIdentifierList",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "FRACAS_IDENTIFIER"
+                "helpdoc_key": "FRACAS_IDENTIFIER"
             }
         ];
 
         this.customerIdentificationView = [
             {
-                "id":                      "customerNumber",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "CUSTOMER",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "customerNumber",
-                "ngClickEvent":            this.openCustomerFindForm.bind(this),
-                "ngChangeEvent":           this.loadCustomerDetails.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "customerNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "CUSTOMER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "customerNumber",
+                "ngClickEvent": this.openCustomerFindForm.bind(this),
+                "ngChangeEvent": this.loadCustomerDetails.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "CUSTOMER_NUM"
+                "helpdoc_key": "CUSTOMER_NUM"
             },
             {
-                "id":                      "customerType",
-                "elementType":             "codeWithDescription",
-                "displayLabelID":          "CUSTOMER_TYPE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "dropdownselection":       "customerTypeList",
-                "bindValue":               "customerType",
-                "codePropertyName":        "customerType",
+                "id": "customerType",
+                "elementType": "codeWithDescription",
+                "displayLabelID": "CUSTOMER_TYPE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "dropdownselection": "customerTypeList",
+                "bindValue": "customerType",
+                "codePropertyName": "customerType",
                 "descriptionPropertyName": "customerTypeDesc",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "drawRedBorder":           false,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "drawRedBorder": false,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "CUSTOMER_TYPE"
+                "helpdoc_key": "CUSTOMER_TYPE"
             },
             {
-                "id":                      "customerName",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "CUSTOMER_NAME",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "customerName",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "customerName",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "CUSTOMER_NAME",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "customerName",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               80,
-                "helpdoc_key":             "CUSTOMER_NAME"
+                "maxlength": 80,
+                "helpdoc_key": "CUSTOMER_NAME"
             },
             {
-                "id":                      "customerPhone",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "PHONE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "customerPhone",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "customerPhone",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "PHONE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "customerPhone",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               25,
-                "helpdoc_key":             "PHONE"
+                "maxlength": 25,
+                "helpdoc_key": "PHONE"
             },
             {
-                "id":                      "customerAddr1",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "ADDRESS_1",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "customerAddr1",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "customerAddr1",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "ADDRESS_1",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "customerAddr1",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               240,
-                "helpdoc_key":             "ADDRESS"
+                "maxlength": 240,
+                "helpdoc_key": "ADDRESS"
             },
             {
-                "id":                      "customerAddr2",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "ADDRESS_2",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "customerAddr2",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "customerAddr2",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "ADDRESS_2",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "customerAddr2",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               240,
-                "helpdoc_key":             "ADDRESS"
+                "maxlength": 240,
+                "helpdoc_key": "ADDRESS"
             },
             {
-                "id":                      "customerAddr3",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "ADDRESS_3",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "customerAddr3",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "customerAddr3",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "ADDRESS_3",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "customerAddr3",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               240,
-                "helpdoc_key":             "ADDRESS"
+                "maxlength": 240,
+                "helpdoc_key": "ADDRESS"
             },
             {
-                "id":                      "customerAddr4",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "ADDRESS_4",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "customerAddr4",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "customerAddr4",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "ADDRESS_4",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "customerAddr4",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               240,
-                "helpdoc_key":             "ADDRESS"
+                "maxlength": 240,
+                "helpdoc_key": "ADDRESS"
             },
             {
-                "id":                      "customerCity",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "CITY",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "customerCity",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "customerCity",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "CITY",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "customerCity",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               60,
-                "helpdoc_key":             "CITY"
+                "maxlength": 60,
+                "helpdoc_key": "CITY"
             },
             {
-                "id":                      "customerFax",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "FAX",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "customerFax",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "customerFax",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "FAX",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "customerFax",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               25,
-                "helpdoc_key":             "FAX"
+                "maxlength": 25,
+                "helpdoc_key": "FAX"
             },
             {
-                "id":                      "customerCountry",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "COUNTRY",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "customerCountry",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "customerCountry",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "COUNTRY",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "customerCountry",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               60,
-                "helpdoc_key":             "COUNTRY"
+                "maxlength": 60,
+                "helpdoc_key": "COUNTRY"
             },
             {
-                "id":                      "customerEmail",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "EMAIL",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "customerEmail",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "customerEmail",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "EMAIL",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "customerEmail",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               240,
-                "helpdoc_key":             "EMAIL_ADDRESS"
+                "maxlength": 240,
+                "helpdoc_key": "EMAIL_ADDRESS"
             },
             {
-                "id":                      "institution",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "INSTITUTION",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "institution",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "institution",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "INSTITUTION",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "institution",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "maxlength":               40,
-                "helpdoc_key":             "INSTITUTION"
+                "maxlength": 40,
+                "helpdoc_key": "INSTITUTION"
             },
             {
-                "id":                      "customerContact",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "CONTACT",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "customerContact",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "customerContact",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "CONTACT",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "customerContact",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               90,
-                "helpdoc_key":             "CONTACT"
+                "maxlength": 90,
+                "helpdoc_key": "CONTACT"
             },
             {
-                "id":                      "customerState",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "STATE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "customerState",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "customerState",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "STATE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "customerState",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               60,
-                "helpdoc_key":             "STATE"
+                "maxlength": 60,
+                "helpdoc_key": "STATE"
             },
             {
-                "id":                      "customerZip",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "ZIP_CODE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "customerZip",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "customerZip",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "ZIP_CODE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "customerZip",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               60,
-                "helpdoc_key":             "ZIP"
+                "maxlength": 60,
+                "helpdoc_key": "ZIP"
             },
             {
-                "id":                      "customerHostAddressId",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "HOST_ADDRESS_ID",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.chRecord,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "customerHostAddressId",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "customerHostAddressId",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "HOST_ADDRESS_ID",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.chRecord,
+                "dataSourceName": "chRecord",
+                "bindValue": "customerHostAddressId",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "maxlength":               20,
-                "helpdoc_key":             "HOST_ADDRESS_ID"
+                "maxlength": 20,
+                "helpdoc_key": "HOST_ADDRESS_ID"
             }
         ];
         if (!this.userData.isWebAdmin || !this.domain.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
@@ -2258,7 +2258,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.bindDataToScreen();
     }
 
-    /** bindDataToScreen binds the CH information to the UI: Fields, grids and the CH Objective attachment bar. */
+    /** bindDataToScreen binds the CH information to the UI!: Fields, grids and the CH Objective attachment bar. */;
     bindDataToScreen(): void {
         this.chRecord = this.chData.chRecord ? this.chData.chRecord : this.chRecord;
         this.populateCodes();
@@ -2316,7 +2316,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             this.chRecord.customerTypeList = this.chData.customerTypes;
         } else {
             let params: BaseRequestDTO = {
-                "rStatus":      "A",
+                "rStatus": "A",
                 "businessUnit": this.userData.businessUnit
             };
             this.chIdentificationService.getCustomerTypeList(params).subscribe(data => {
@@ -2343,7 +2343,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             });
         } else {
             let params: BaseRequestDTO = {
-                "rStatus":      "A",
+                "rStatus": "A",
                 "businessUnit": this.userData.businessUnit
             };
             this.chIdentificationService.getFracasIdentifierList(params).subscribe(data => {
@@ -2366,7 +2366,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
             });
         } else {
             let params: SourceCodeListRequestDTO = {
-                "rStatus":      "A",
+                "rStatus": "A",
                 "businessUnit": this.userData.businessUnit,
                 "chType": this.chTypeObject.useSourceToTypeRel === 'T' ? this.chTypeObject.chType : null
             };
@@ -2411,10 +2411,10 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         let uiLayoutString = stringifyWithCircularReference(uiLayout);
 
         let params: SaveLayoutRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     chType,
-            "typeRev":      typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": chType,
+            "typeRev": typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -2537,7 +2537,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         for (let i = 0; i < gridData.length; i++) {
             let element: ChSerialMaster = {
                 "businessUnit": this.userData.businessUnit,
-                "sn":           gridData[i].serialNumber ? gridData[i].serialNumber : null
+                "sn": gridData[i].serialNumber ? gridData[i].serialNumber : null
             };
             this.serialMasterList.push(element);
         }
@@ -2562,7 +2562,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         var doLogout = true;
         if (this.chRecord) {
             switch (eventType) {
-                case "stateChange":
+                case "stateChange":;
                     if (transitionInfo) {
                         //Need to show warning when user wants to navigate to different screen without creating a CH
                         if (!transitionInfo.goingToState.includes('chidentification') && !this.domain.isFromChUIConfig && (this.domain.isChUpdating || (this.domain.isChCreating && (this.chRecord.chsn === null || this.chRecord.chsn === undefined))) && !this.continueWithoutSaving) {
@@ -2593,14 +2593,14 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
                         this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     }
                     break;
-                case "tip:download":
+                case "tip!: download":;
                     doLogout = false;
                     break;
                 case "unloadHandler": {
                     super.cleanup("unloadHandler");
                     break;
                 }
-                case "tip:logout":
+                case "tip!: logout":;
                     // TODO: Fix hlog usage - $log.info("unloadHandler");
                     super.cleanup();
                     if (this.chRecord && this.chRecord.chsn > 0) {
@@ -2631,7 +2631,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     drilldownAuthor(): void {
         this.showInfoDrillDown(this.vari[0].AUTHOR, {
-            drilldownType:  INFO_DRILLDOWN_TYPE.ASSIGNTO,
+            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
             drilldownValue: this.chRecord.chAuthor,
             businessUnit: this.chRecord.businessUnit
         });
@@ -2777,15 +2777,15 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         this.isTraceBySerial = true;
         for (let i = 0; i < serialNumbers.length; i++) {
             let element = {
-                "businessUnit":      this.userData.businessUnit,
-                "transactSn":        0,
-                "serialNumber":      serialNumbers[i],
-                "dateCode":          null,
-                "heatCode":          null,
-                "lotCode":           null,
-                "quantity":          1,
+                "businessUnit": this.userData.businessUnit,
+                "transactSn": 0,
+                "serialNumber": serialNumbers[i],
+                "dateCode": null,
+                "heatCode": null,
+                "lotCode": null,
+                "quantity": 1,
                 "modLinkTransactSn": null,
-                "modLinkFrom":       null
+                "modLinkFrom": null
             };
             this.serialMasterList.push(element);
         }
@@ -2807,7 +2807,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
         if (this.chRecord.customerNumber) {
             let params1: CustomerRequestDTO = {
                 "customerNumber": this.chRecord.customerNumber,
-                "businessUnit":   this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             this.chIdentificationService.getCustomerData(params1).subscribe(data1 => {
                 if (data1.message) {

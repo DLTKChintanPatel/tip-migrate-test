@@ -24,21 +24,21 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     imports: [QueryBuilderComponent, GridComponent]
 })
 export class FmeListComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    passedQuery: any;
-    fmeListGridContainer: string;
-    fmeListGenericName: string;
-    fmeListgridCanEdit: boolean;
-    firstLoad: boolean;
-    fmeListGridData: FmeListResultDTO[];
-    fmeMapSource: DataSource;
-    filter: any;
-    sortOptions: any;
-    autoload: boolean;
+    passedQuery: any,
+    fmeListGridContainer: string,
+    fmeListGenericName: string,
+    fmeListgridCanEdit: boolean,
+    firstLoad: boolean,
+    fmeListGridData: FmeListResultDTO[],
+    fmeMapSource: DataSource,
+    filter: any,
+    sortOptions: any,
+    autoload: boolean,
     addCol:  {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig;
-    fmeListGridConfig: TipGridConfig<FmeListResultDTO>;
-    clickTimer: any;
-    lastRowCLickedId: number;
+    queryArg: QueryBuilderConfig,
+    fmeListGridConfig: TipGridConfig<FmeListResultDTO>,
+    clickTimer: any,
+    lastRowCLickedId: number,
     fmeListGridHelper: GridHelper;
     @ViewChild(GridComponent) fmeListGridComponent: GridComponent;
 
@@ -73,11 +73,11 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         this.addCol = {};
         this.addCol.showLine = { "val": this.domain.showDetailed === true, "display": "SHOW_LINE_DET" };
         this.queryArg = {
-            "queryType":    'FME',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     this.autoload,
-            "addCol":       this.addCol
+            "queryType": 'FME',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": this.autoload,
+            "addCol": this.addCol
         };
 
         if (this.passedQuery) {
@@ -86,7 +86,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
         } else if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
             this.fmeListGridData = lodash.cloneDeep(this.domain.originalFmeGridData);
             this.fmeMapSource = new DataSource( {
-                "store":    this.fmeListGridData.slice(),
+                "store": this.fmeListGridData.slice(),
                 "paginate": false,
                 "pageSize": 8
             } );
@@ -172,10 +172,9 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
                     if (this.fmeMapSource) {
                         this.fmeMapSource.filter(this.filter ? this.filter : null);
                         this.fmeMapSource.sort(this.sortOptions ? this.sortOptions : null);
-                        this.domain.currentGridResults = this.fmeMapSource.store() ? (this.fmeMapSource.store() as any)_array.slice() : [];
+                        this.domain.currentGridResults = this.fmeMapSource.store() ? (this.fmeMapSource.store() as any)._array.slice() : [];
                         if (newFilter || newSortOptions) {
-                            this.fmeMapSource.load()
-                                .then((items) => {
+                            this.fmeMapSource.load().then((items) => {
                                     // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                     this.domain.currentGridResults = items;
                                     if (this.domain.selectedFmeListRow) {
@@ -249,15 +248,14 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
     }
 
     queryData(queryParams: QueryParamsType) {
-        this.loadFmeList(queryParams.params)
+        this.loadFmeList(queryParams.params);
     }
 
     loadFmeList (params: QueryBuilderQueryType) {
         this.domain.currentFmeRecordIndex = 0;
         this.domain.query = params;
         params.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
-        this.fmeListService.queryFmeList( params )
-            .subscribe( data => {
+        this.fmeListService.queryFmeList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'loadFmeList Received: ', data );
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     this.showWarningMessage(data.message);
@@ -268,7 +266,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
                     this.firstLoad = true;
                     this.domain.originalFmeGridData = this.fmeListGridData;
                     this.fmeMapSource = new DataSource( {
-                        "store":    this.fmeListGridData,
+                        "store": this.fmeListGridData,
                         "paginate": false,
                         "pageSize": 8
                     } );
@@ -348,13 +346,13 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
 
     setBackgroundColorForScheduleStatus(scheduleStatus: string) {
         switch (scheduleStatus) {
-            case 'Green':
+            case 'Green':;
                 return 'tip-green-background fme-schedule-status';
-            case 'Yellow':
+            case 'Yellow':;
                 return 'tip-yellow-background fme-schedule-status';
-            case 'Red':
+            case 'Red':;
                 return 'tip-red-background-dropdown fme-schedule-status';
-            default:
+            default:;
                 return 'fme-schedule-status';
         }
     }

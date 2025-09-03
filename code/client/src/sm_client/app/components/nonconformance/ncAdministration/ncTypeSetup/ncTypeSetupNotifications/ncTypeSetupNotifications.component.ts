@@ -17,7 +17,7 @@ import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
 export class NcTypeSetupNotifications extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     constructor(ncTypeSetupNotificationsService: NcTypeSetupNotificationsService, 

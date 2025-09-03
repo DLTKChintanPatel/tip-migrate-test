@@ -11,6 +11,6 @@ import { DmSubscriptionComponent  } from './dm-subscription.component';
         TipProcessSubscriptionModule,
         DmSubscriptionComponent
     ],
-    exports: [DmSubscriptionComponent],
+    exports: [DmSubscriptionComponent]
 })
 export class DmSubscriptionModule {}

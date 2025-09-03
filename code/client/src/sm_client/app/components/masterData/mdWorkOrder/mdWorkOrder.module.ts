@@ -42,7 +42,7 @@ import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         MdWorkOrderComponent
-    ],
+    ]
 })
 class MdWorkOrderModule {};
 

@@ -29,10 +29,10 @@ export class PersonnelTitleFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
-    findForm: PersonnelTitleFindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findForm: PersonnelTitleFindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -46,16 +46,16 @@ export class PersonnelTitleFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'personnelTitleFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.personnelTitleGridClickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,17 +65,17 @@ export class PersonnelTitleFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'personnelTitle',
-                "caption":   this.lang.TITLE_OCCUPATION,
+                "caption": this.lang.TITLE_OCCUPATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'personnelTitleDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -85,8 +85,8 @@ export class PersonnelTitleFindFormComponent implements OnInit {
     findPersonnelTitleList() {
         this.gridInfo.gridData = [];
         let params = {
-            "businessUnit":       this.userData.businessUnit,
-            "personnelTitle":     this.findForm.personnelTitle,
+            "businessUnit": this.userData.businessUnit,
+            "personnelTitle": this.findForm.personnelTitle,
             "personnelTitleDesc": this.findForm.personnelTitleDesc
         };
 
@@ -103,7 +103,7 @@ export class PersonnelTitleFindFormComponent implements OnInit {
     }
 
     personnelTitleGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

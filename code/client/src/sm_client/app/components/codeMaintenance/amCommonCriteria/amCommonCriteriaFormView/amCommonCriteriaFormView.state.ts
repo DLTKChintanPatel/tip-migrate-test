@@ -12,7 +12,7 @@ import {AmCommonCriteriaFormView} from './amCommonCriteriaFormView.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {AmCommonCriteriaFormView} from './amCommonCriteriaFormView.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/amcommoncriteriadetail'])
+// this.router.navigate(['/amcommoncriteriadetail']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('amCommonCriteriaFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('amCommonCriteriaFormView')]);

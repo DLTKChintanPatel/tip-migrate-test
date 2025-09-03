@@ -8,11 +8,11 @@ import { RskLoginIdRelationComponent } from './rskLoginIdRelation.component';
 
   name: "app.approvalgroup.approvalgroupformview.rskloginidrelation",
   url: "/rskloginidrelation",
-  component: RskLoginIdRelationComponent,
+  component: RskLoginIdRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { RskLoginIdRelationComponent } from './rskLoginIdRelation.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rskloginidrelation'])
+// this.router.navigate(['/rskloginidrelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskLoginIdRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('rskLoginIdRelation')]);

@@ -5,7 +5,7 @@ import { InspectionLevelListRequestDTO } from 'src/sm_client/app/common/dataserv
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class InspectionLevelListService {
@@ -15,23 +15,23 @@ export class InspectionLevelListService {
     }
 
     getInspectionLevelListForCodeMaintenance(params: InspectionLevelListRequestDTO) {
-        return this.angularDataService.getInspectionLevelListForCodeMaintenance(params)
+        return this.angularDataService.getInspectionLevelListForCodeMaintenance(params);
             .pipe(map(response => response.body));
     }
 
     getInspectionLevelListCurrentGridColumns(lang) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'inspectionLevelListGrid1',
+				"id": 'inspectionLevelListGrid1',
                 "alignment": 'center',
                 "dataField": 'inspectionLevel',
-                "caption":   lang.INSPECTION_LEVEL
+                "caption": lang.INSPECTION_LEVEL
             },
             {
-				"id":	'inspectionLevelListGrid2',
+				"id": 'inspectionLevelListGrid2',
                 "alignment": 'center',
                 "dataField": 'inspLevelName',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             }
         ];
         return columns;

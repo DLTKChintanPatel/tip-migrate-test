@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class IpMasterRelationListService {
@@ -28,16 +28,16 @@ export class IpMasterRelationListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'ipMasterRelationListGrid1',
+				"id": 'ipMasterRelationListGrid1',
             "alignment": 'center',
             "dataField": 'partNumber',
-            "caption":   lang["PART_NUMBER"]
+            "caption": lang["PART_NUMBER"]
         },
         {
-				"id":	'ipMasterRelationListGrid2',
+				"id": 'ipMasterRelationListGrid2',
             "alignment": 'center',
             "dataField": 'operationCode',
-            "caption":   lang["OPERATION_CODE"]
+            "caption": lang["OPERATION_CODE"]
         }
         ]
         return columns;

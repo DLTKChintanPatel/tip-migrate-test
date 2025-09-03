@@ -29,19 +29,19 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         DxHtmlEditorModule,
         TipAttachmentBarComponent,
         TipDateFieldModule
-    ],    
+    ]    
 })
 
 export class MotdDetail extends MotdCommonController implements OnInit, OnDestroy, AfterViewInit{
-    motdDetailService: MotdDetailService;
-    modulesToCheckModSpecificMotd: string[];
+    motdDetailService: MotdDetailService,
+    modulesToCheckModSpecificMotd: string[],
     appliesToModuleProperties: {[key: string]: { propertyName: string; enabled: boolean; }; };
     gtDataSource: { assetTypeStockRoomList: any[]; selectedAssetTypeStockRoomRel: any[]; appliesToGt: boolean; };
-    messageDialogBoxService: MessageDialogBoxService;
-    record: ExtendedGMotd;
-    recordIsReadOnly: boolean;
-    motdPopUpLoaded: boolean;
-    motdAttachmentSettings: TipAttachmentSettings;
+    messageDialogBoxService: MessageDialogBoxService,
+    record: ExtendedGMotd,
+    recordIsReadOnly: boolean,
+    motdPopUpLoaded: boolean,
+    motdAttachmentSettings: TipAttachmentSettings,
     selectionView: SelectionViewType[];
     motdPopUpComponent = new LazyLoadedChildHelper<MotdPopUp>();
     
@@ -94,27 +94,27 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
 
     initDefaultGtDataSource() {
         this.gtDataSource = {
-            "assetTypeStockRoomList":        this.domain.assetTypeStockRoomList || [],
+            "assetTypeStockRoomList": this.domain.assetTypeStockRoomList || [],
             "selectedAssetTypeStockRoomRel": [],
-            "appliesToGt":                   false
+            "appliesToGt": false
         };
     }
 
     defaultUiFields() {
         this.selectionView = [
             {
-                "id":                "assetTypeStockRoomComb",
-                "elementType":       "dropdownMultiButtons",
-                "displayLabelID":    "APPLIES_TO_STOCK_ROOM_ASSET_TYPE_COMBBINATIONS_COLON",
-                "showLabel":         true,
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "dataSource":        this.gtDataSource,
+                "id": "assetTypeStockRoomComb",
+                "elementType": "dropdownMultiButtons",
+                "displayLabelID": "APPLIES_TO_STOCK_ROOM_ASSET_TYPE_COMBBINATIONS_COLON",
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.gtDataSource,
                 "dropdownSelection": "assetTypeStockRoomList",
-                "bindValue":         "selectedAssetTypeStockRoomRel",
-                "allOpenEvent":      this.allOpenAssetTypeStockRoom.bind(this),
-                "clearEvent":        this.clearAssetTypeStockRoom.bind(this),
-                "appliesToModule":   "appliesToGt"
+                "bindValue": "selectedAssetTypeStockRoomRel",
+                "allOpenEvent": this.allOpenAssetTypeStockRoom.bind(this),
+                "clearEvent": this.clearAssetTypeStockRoom.bind(this),
+                "appliesToModule": "appliesToGt"
             }
     ];
     }
@@ -157,76 +157,76 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         return {
             "AC": {
                 "propertyName": "appliesToAc",
-                "enabled":      true,
+                "enabled": true
             },
             "AM": {
                 "propertyName": "appliesToAm",
-                "enabled":      true,
+                "enabled": true
             },
             "CA": {
                 "propertyName": "appliesToCa",
-                "enabled":      true,
+                "enabled": true
             },
             "CH": {
                 "propertyName": "appliesToCh",
-                "enabled":      true,
+                "enabled": true
             },
             "DM": {
                 "propertyName": "appliesToDm",
-                "enabled":      true,
+                "enabled": true
             },
             "GT": {
                 "propertyName": "appliesToGt",
-                "enabled":      true,
+                "enabled": true
             },
             "IP": {
                 "propertyName": "appliesToIp",
-                "enabled":      true,
+                "enabled": true
             },
             "NC": {
                 "propertyName": "appliesToNc",
-                "enabled":      true,
+                "enabled": true
             },
             "RI": {
                 "propertyName": "appliesToRi",
-                "enabled":      true,
+                "enabled": true
             },
             "SN": {
                 "propertyName": "appliesToSn",
-                "enabled":      true,
+                "enabled": true
             },
             "SPC": {
                 "propertyName": "appliesToSpc",
-                "enabled":      true,
+                "enabled": true
             },
             "SR": {
                 "propertyName": "appliesToSr",
-                "enabled":      true,
+                "enabled": true
             },
             "TM": {
                 "propertyName": "appliesToTm",
-                "enabled":      true,
+                "enabled": true
             },
             "SFE": {
                 "propertyName": "appliesToSfe",
-                "enabled":      true,
+                "enabled": true
             },
             "APQ": {
                 "propertyName": "gMotdExt.appliesToApq",
-                "enabled":      true,
+                "enabled": true
             },
             "RSK": {
                 "propertyName": "gMotdExt.appliesToRsk",
-                "enabled":      true,
+                "enabled": true
             },
             "FME": {
                 "propertyName": "gMotdExt.appliesToFme",
-                "enabled":      true,
+                "enabled": true
             },
             "CM": {
                 "propertyName": "gMotdExt.appliesToCm",
-                "enabled":      true,
-            },
+                "enabled": true
+            }
         };
     }
 
@@ -248,8 +248,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
                     });
                 promises.push(promise);
             });
-        Promise.all(promises)
-            .then(() => this.changeRecordTo(this.domain.selectedRow));
+        Promise.all(promises).then(() => this.changeRecordTo(this.domain.selectedRow));
     }
 
     changeRecordTo(record: ExtendedGMotd) {
@@ -288,7 +287,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         }
         let acGtsnList = appliesToGtStockRooms.split(',');
         acGtsnList.forEach(acGtsn => {
-            let acGtsnTemp = acGtsn as unknown as number;
+            let acGtsnTemp = acGtsn as unknown as number,
             let rowIndex = this.domain.gtAccessList.findIndex(item => item.acGtsn == acGtsnTemp);
             if (rowIndex > -1) {
                 let assetTypeStockRoomDesc = this.domain.getStockRoomDetailDescription(this.domain.gtAccessList[rowIndex]);
@@ -321,15 +320,15 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
 
     initializeAttachmentBar() {
         this.motdAttachmentSettings = {
-            "isViewOnly":          this.record.isScreenReadOnly || this.recordIsReadOnly,
-            "moduleType":          "G",
+            "isViewOnly": this.record.isScreenReadOnly || this.recordIsReadOnly,
+            "moduleType": "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       this.record.attachmentGrp,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": this.record.attachmentGrp,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.motdAttachmentSettings);
     }
@@ -349,26 +348,26 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         let params = {
             "motd": {
                 ...this.record,
-                "readEveryLogin":  this.record.readEveryLogin == true ? 'T' : 'F',
-                "expireDate":      this.record.expireDate,
-                "appliesToAc":     this.record.appliesToAc == true ? 'T' : 'F',
-                "appliesToCa":     this.record.appliesToCa == true ? 'T' : 'F',
-                "appliesToGt":     this.record.appliesToGt == true ? 'T' : 'F',
-                "appliesToIp":     this.record.appliesToIp == true ? 'T' : 'F',
-                "appliesToNc":     this.record.appliesToNc == true ? 'T' : 'F',
-                "appliesToRi":     this.record.appliesToRi == true ? 'T' : 'F',
-                "appliesToSn":     this.record.appliesToSn == true ? 'T' : 'F',
-                "appliesToSpc":    this.record.appliesToSpc == true ? 'T' : 'F',
-                "appliesToSr":     this.record.appliesToSr == true ? 'T' : 'F',
-                "appliesToAm":     this.record.appliesToAm == true ? 'T' : 'F',
-                "appliesToCh":     this.record.appliesToCh == true ? 'T' : 'F',
-                "appliesToTm":     this.record.appliesToTm == true ? 'T' : 'F',
-                "appliesToDm":     this.record.appliesToDm == true ? 'T' : 'F',
-                "appliesToDmv":    this.record.appliesToDmv == true ? 'T' : 'F',
-                "appliesToSpr":    this.record.appliesToSpr == true ? 'T' : 'F',
-                "appliesToSfe":    this.record.appliesToSfe == true ? 'T' : 'F',
-                "dmvUnrestricted": this.record.dmvUnrestricted == true ? 'T' : 'F',
-                "gMotdExt":        this.getParamForExtensionToSave(this.record, this.gtDataSource)
+                "readEveryLogin":  this.record.readEveryLogin == true ? 'T' !: 'F';
+                "expireDate": this.record.expireDate,
+                "appliesToAc":     this.record.appliesToAc == true ? 'T' !: 'F';
+                "appliesToCa":     this.record.appliesToCa == true ? 'T' !: 'F';
+                "appliesToGt":     this.record.appliesToGt == true ? 'T' !: 'F';
+                "appliesToIp":     this.record.appliesToIp == true ? 'T' !: 'F';
+                "appliesToNc":     this.record.appliesToNc == true ? 'T' !: 'F';
+                "appliesToRi":     this.record.appliesToRi == true ? 'T' !: 'F';
+                "appliesToSn":     this.record.appliesToSn == true ? 'T' !: 'F';
+                "appliesToSpc":    this.record.appliesToSpc == true ? 'T' !: 'F';
+                "appliesToSr":     this.record.appliesToSr == true ? 'T' !: 'F';
+                "appliesToAm":     this.record.appliesToAm == true ? 'T' !: 'F';
+                "appliesToCh":     this.record.appliesToCh == true ? 'T' !: 'F';
+                "appliesToTm":     this.record.appliesToTm == true ? 'T' !: 'F';
+                "appliesToDm":     this.record.appliesToDm == true ? 'T' !: 'F';
+                "appliesToDmv":    this.record.appliesToDmv == true ? 'T' !: 'F';
+                "appliesToSpr":    this.record.appliesToSpr == true ? 'T' !: 'F';
+                "appliesToSfe":    this.record.appliesToSfe == true ? 'T' !: 'F';
+                "dmvUnrestricted": this.record.dmvUnrestricted == true ? 'T' !: 'F';
+                "gMotdExt":        this.getParamForExtensionToSave(this.record, this.gtDataSource);
             }
         };
         delete params.motd.expireDateValue;
@@ -416,7 +415,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
 
                 this.domain.selectedRow = motd;
                 this.updateDmWhereUsedList();
-                this.updateDmWhereAfterTitleUpdate(prevTitle, motd.motdTitle)
+                this.updateDmWhereAfterTitleUpdate(prevTitle, motd.motdTitle);
                 this.changeRecordTo(this.domain.selectedRow);
                 this.clearDomainFlags();
             }
@@ -444,7 +443,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && this.checkGoingToStateToSaveModifiedData(transitionInfo)) {
@@ -452,13 +451,13 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
                     doLogout = false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
@@ -470,8 +469,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         this.motdPopUpLoaded = true;
         let popupList = [];
         popupList.push(this.record);
-        this.motdPopUpComponent.loadComponent()
-        .then( component => {
+        this.motdPopUpComponent.loadComponent().then( component => {
             component.popMotdPopUp(popupList);
         });
     }
@@ -479,15 +477,14 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
     loadMotdMemo(motdData) {
         if (motdData) {
             let motdTextParams = {
-                "moduleType":   "G",
-                "rStatus":      "A",
-                "mtsn":         motdData,
+                "moduleType": "G",
+                "rStatus": "A",
+                "mtsn": motdData,
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.motdDetailService.getMemoText( motdTextParams )
-                .subscribe( data => {
-                    this.record.motdCommentText = data.text;
+            this.motdDetailService.getMemoText( motdTextParams ).subscribe( data => {
+                    this.record.motdCommentText = data.text
                 } );
         }
     }

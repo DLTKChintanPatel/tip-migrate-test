@@ -51,11 +51,11 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
         stockRoom?: boolean;
     } = {}
     record: QueryValues = {};
-    supplierMRUValues: string[];
-    siteCodeList: string[];
+    supplierMRUValues: string[],
+    siteCodeList: string[],
     workCenterMRUValues: string[];
 
-    locationFindFormComponent: LocationFindFormComponent;
+    locationFindFormComponent: LocationFindFormComponent,
     reportType: ReportType = {};
     @ViewChild(LocationFindFormComponent) set  locationFindFormInit(element: LocationFindFormComponent) {
         if (element && this.findFormLoaded.location) {
@@ -214,7 +214,7 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
 
     getDownloadOptions() {
         var options = [
-            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'PDF', 'text'!: this.vari[0].PDF_FILE };
             { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
         ];
         return options;
@@ -227,26 +227,26 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
 
     prepParamsForReport () {
         let params: GtToolCurrentlyInUseReportRequestDTO = {
-            "dateTakenFrom":      this.record.dateTakenFrom ? dateToFrmtDate(this.record.dateTakenFrom) : null,
-            "dateTakenTo":        this.record.dateTakenTo ? dateToFrmtDate(this.record.dateTakenTo) : null,
-            "transaction":        this.record.transaction || "",
-            "toolNum":            this.record.toolNum || "",
-            "stockRoomLocation":  this.record.stockRoomLocation || "",
-            "employee":           this.record.employee ? this.record.employee.toLowerCase() : "",
-            "dateDueFrom":        this.record.dateDueFrom ? dateToFrmtDate(this.record.dateDueFrom) : null,
-            "dateDueTo":          this.record.dateDueTo ? dateToFrmtDate(this.record.dateDueTo) : null,
-            "factoryCode":        this.record.factoryCode || "",
-            "locationCode":       this.record.locationCode || "",
-            "siteCode":           this.record.siteCode || "",
-            "supplier":           this.record.supplier || "",
-            "shipperDocFrom":     this.record.shipperDocFrom ? dateToFrmtDate(this.record.shipperDocFrom) : null,
-            "shipperDocTo":       this.record.shipperDocTo ? dateToFrmtDate(this.record.shipperDocTo) : null,
-            "shipperNumber":      this.record.shipperNumber || "",
-            "gtype":              this.record.gtype || "",
-            "stockRoom":          this.record.stockRoom || "",
-            "businessUnit":       this.userData.businessUnit,
+            "dateTakenFrom": this.record.dateTakenFrom ? dateToFrmtDate(this.record.dateTakenFrom) : null,
+            "dateTakenTo": this.record.dateTakenTo ? dateToFrmtDate(this.record.dateTakenTo) : null,
+            "transaction": this.record.transaction || "",
+            "toolNum": this.record.toolNum || "",
+            "stockRoomLocation": this.record.stockRoomLocation || "",
+            "employee": this.record.employee ? this.record.employee.toLowerCase() : "",
+            "dateDueFrom": this.record.dateDueFrom ? dateToFrmtDate(this.record.dateDueFrom) : null,
+            "dateDueTo": this.record.dateDueTo ? dateToFrmtDate(this.record.dateDueTo) : null,
+            "factoryCode": this.record.factoryCode || "",
+            "locationCode": this.record.locationCode || "",
+            "siteCode": this.record.siteCode || "",
+            "supplier": this.record.supplier || "",
+            "shipperDocFrom": this.record.shipperDocFrom ? dateToFrmtDate(this.record.shipperDocFrom) : null,
+            "shipperDocTo": this.record.shipperDocTo ? dateToFrmtDate(this.record.shipperDocTo) : null,
+            "shipperNumber": this.record.shipperNumber || "",
+            "gtype": this.record.gtype || "",
+            "stockRoom": this.record.stockRoom || "",
+            "businessUnit": this.userData.businessUnit,
             "groupByFactoryCode": this.record.groupByFactoryCode ? "T" : "F",
-            "showQuery":          this.record.showQuery ? "T" : "F",
+            "showQuery": this.record.showQuery ? "T" : "F",
             "isReportTypePDF":    this.reportType.value == "EXCEL" ? false : true
         };
 
@@ -327,7 +327,7 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
     supplierChanged() {
         this.siteCodeList = [];
         var params: SupplierSiteCodesRequestDTO = {
-            "supplier":     this.record.supplier,
+            "supplier": this.record.supplier,
             "businessUnit": this.userData.businessUnit
         };
 

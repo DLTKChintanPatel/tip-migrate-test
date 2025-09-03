@@ -43,6 +43,6 @@ import { DmTypeUiConfigModule } from './dmTypeUiConfig/dmTypeUiConfig.module';
         DmTypeActivationModule,
         DmTypeUiConfigModule,
         DmType
-    ],
+    ]
 })
 export class DmTypeModule {}

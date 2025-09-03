@@ -31,15 +31,15 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class LocationCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    locationCodeFormViewService: LocationCodeFormViewService;
-    angularDataService: AngularDataService;
-    domain: LocationCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newLocationCodeRecord: any;
-    record: GLocationCodes;
-    vari: any[];
-    readOnly: boolean;
+    locationCodeFormViewService: LocationCodeFormViewService,
+    angularDataService: AngularDataService,
+    domain: LocationCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newLocationCodeRecord: any,
+    record: GLocationCodes,
+    vari: any[],
+    readOnly: boolean,
     contactLoginFind: string;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -80,14 +80,13 @@ export class LocationCodeFormView extends BaseComponentController implements OnI
             return;
         }
             let params = {
-                "isNew":          this.domain.newRecord,
-                "locCode":        this.record,
-                "businessUnit":   this.userData.businessUnit,
+                "isNew": this.domain.newRecord,
+                "locCode": this.record,
+                "businessUnit": this.userData.businessUnit,
                 "isReactivating": false
             };
 
-            this.locationCodeFormViewService.saveUpdateLocationCode( params )
-                .subscribe( data => {
+            this.locationCodeFormViewService.saveUpdateLocationCode( params ).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'saveUpdateLocationCode: ', data );
                     if ( data.message ) {
                         //DUPLICATE_RECORD_IN_OTHER_BU
@@ -111,8 +110,8 @@ export class LocationCodeFormView extends BaseComponentController implements OnI
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -120,8 +119,8 @@ export class LocationCodeFormView extends BaseComponentController implements OnI
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

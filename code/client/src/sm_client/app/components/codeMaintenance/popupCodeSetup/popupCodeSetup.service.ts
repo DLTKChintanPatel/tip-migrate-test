@@ -9,7 +9,7 @@ import { PopupSetupResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 import { TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class PopupCodeSetupService {
@@ -30,39 +30,39 @@ export class PopupCodeSetupService {
     getPopupCodeSetupGridColumns(lang: Map<string, string>, screenIsViewOnly: boolean): Array<TipTreeListColumn> {
         let columns: Array<TipTreeListColumn> = [
             {
-                "alignment":    'left',
-                "dataField":    'codeId',
-                "caption":      lang["POPUP_CODE"],
-                "allowEditing": false,
+                "alignment": 'left',
+                "dataField": 'codeId',
+                "caption": lang["POPUP_CODE"],
+                "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'codeDesc',
-                "caption":      lang["DESCRIPTION"],
+                "alignment": 'center',
+                "dataField": 'codeDesc',
+                "caption": lang["DESCRIPTION"],
                 "allowEditing": !screenIsViewOnly
             },
             {
-                "alignment":    'center',
-                "dataField":    'default',
-                "caption":      lang["DEFAULT"],
+                "alignment": 'center',
+                "dataField": 'default',
+                "caption": lang["DEFAULT"],
                 "allowEditing": false,
                 "calculateCellValue": ((data) =>  {
                     let cellvalue = (data.isDefault == 'T') ? "Yes" : "No";
                     return cellvalue;
-                }),
+                })
             },
             {
-                "alignment":    'center',
-                "dataField":    'loginid',
-                "caption":      lang["LOGIN_ID"],
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption": lang["LOGIN_ID"],
                 "cellTemplate": "popupCodeSetupViewTemplate",
                 "editCellTemplate": "popupCodeSetupEditTemplate",
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang["BUSINESS_UNIT"],
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang["BUSINESS_UNIT"],
                 "allowEditing": false
             },
             // {

@@ -7,7 +7,7 @@ import { IpProcessToCommonCriteriaRequestDTO } from 'src/sm_client/app/common/da
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class ProcessToCommonCriteriaService {
@@ -42,31 +42,31 @@ export class ProcessToCommonCriteriaService {
             {
                 "alignment": 'center',
                 "dataField": 'criteriaCode',
-                "caption":   lang["COMMON_CRITERIA_CODE"],
+                "caption": lang["COMMON_CRITERIA_CODE"],
                 "cellTemplate": "critCodeViewTemplate",
                 "editCellTemplate": "critCodeEditTemplate",
-                "validationRules":  [
+                "validationRules": [,
                     {
-                        "type":    "required",
+                        "type": "required",
                         "message": lang["PLEASE_ENTER_VALID_CRITERIA"]
                     }]
             },
             {
                 "alignment": 'center',
                 "dataField": 'description',
-                "caption":   lang["DESCRIPTION"],
-                "cssClass":  'readonly'
+                "caption": lang["DESCRIPTION"],
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'critCodeOrder',
-                "caption":      lang["DISPLAY_ORDER"],
+                "alignment": 'center',
+                "dataField": 'critCodeOrder',
+                "caption": lang["DISPLAY_ORDER"],
                 "allowEditing": isReadOnly ? false : true
             },
             {
-                "alignment":    'center',
-                "dataField":    'warehouse',
-                "caption":      lang["WAREHOUSE"],
+                "alignment": 'center',
+                "dataField": 'warehouse',
+                "caption": lang["WAREHOUSE"],
                 "allowEditing": isReadOnly ? false : true,
                 "cellTemplate": "wareHouseViewTemplate",
                 "editCellTemplate": "wareHouseEditTemplate"
@@ -74,27 +74,27 @@ export class ProcessToCommonCriteriaService {
             {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang["REVISED_BY"],
-                "cssClass":  'readonly'
+                "caption": lang["REVISED_BY"],
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateRevised',
-                "dataType":  'date',
-                "caption":   lang["DATE_REVISED"],
-                "cssClass":  'readonly'
+                "dataType": 'date',
+                "caption": lang["DATE_REVISED"],
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'originatingBusinessUnit',
-                "caption":   lang["ORIGINATING_BUSINESS_UNIT"],
-                "cssClass":  'readonly'
+                "caption": lang["ORIGINATING_BUSINESS_UNIT"],
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"],
-                "cssClass":  'readonly'
+                "caption": lang["BUSINESS_UNIT"],
+                "cssClass": 'readonly'
             }
         ]
         return columns;

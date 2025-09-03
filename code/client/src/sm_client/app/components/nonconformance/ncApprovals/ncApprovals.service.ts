@@ -68,37 +68,37 @@ export class NcApprovalsService {
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang["REVISION"]
+                "caption": lang["REVISION"]
             },
             {
-                "alignment":    'center',
-                "dataField":    'presp',
-                "caption":      lang["RESP_FOR_APPROVAL"],
+                "alignment": 'center',
+                "dataField": 'presp',
+                "caption": lang["RESP_FOR_APPROVAL"],
                 "cellTemplate": "prespDrillDown"
             },
             {
                 "alignment": 'center',
                 "dataField": 'datetimeAppr',
-                "dataType":  'datetime',
-                "format":    'MM/dd/yyyy hh:mm:ss a',
-                "caption":   lang["TRANSACTION_COMPLETED"]
+                "dataType": 'datetime',
+                "format": 'MM/dd/yyyy hh:mm:ss a',
+                "caption": lang["TRANSACTION_COMPLETED"]
             },
             {
-                "alignment":    'center',
-                "dataField":    'approvedby',
-                "caption":      lang["TRANSACTED_BY"],
+                "alignment": 'center',
+                "dataField": 'approvedby',
+                "caption": lang["TRANSACTED_BY"],
                 "cellTemplate": "approvedbyDrillDown"
             },
             {
                 "alignment": 'center',
                 "dataField": 'approvalStatus',
-                "caption":   lang["APPROVAL_STATUS"],
+                "caption": lang["APPROVAL_STATUS"]
             },
             {
-                "alignment":          'center',
-                "dataField":          'markNoNaAppr',
-                "caption":            lang["N_A_NOT_ALLOWED"],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'markNoNaAppr',
+                "caption": lang["N_A_NOT_ALLOWED"],
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.markNoNaAppr == 'T') ? true : false;
                     return cellvalue;
@@ -113,39 +113,39 @@ export class NcApprovalsService {
             {
                 "alignment": 'center',
                 "dataField": 'approvalGroup',
-                "caption":   lang["APPROVAL_GROUP"]
+                "caption": lang["APPROVAL_GROUP"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   lang["LOGIN_ID"]
+                "caption": lang["LOGIN_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstName',
-                "caption":   lang["FIRST_NAME"]
+                "caption": lang["FIRST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastName',
-                "caption":   lang["LAST_NAME"]
+                "caption": lang["LAST_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'datetime',
-                "format":    'MM/dd/yyyy hh:mm:ss a',
-                "caption":   lang["DATE_MODIFIED"]
+                "dataType": 'datetime',
+                "format": 'MM/dd/yyyy hh:mm:ss a',
+                "caption": lang["DATE_MODIFIED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang["WHO_MODIFIED"]
+                "caption": lang["WHO_MODIFIED"]
             }
 
         ];

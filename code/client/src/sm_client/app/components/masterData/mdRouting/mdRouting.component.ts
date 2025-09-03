@@ -31,30 +31,30 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         RouterModule,        GridComponent,        FormsModule
     ],})
 export class MdRoutingComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
-    domain: MdRoutingDomain;
-    mdRoutingService: MdRoutingService;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    tipSharedService: TipSharedService;
-    selectFirstRouteHistory: boolean;
-    continueModelGen: any[];
-    isBUOracleERPIntegrated: Promise<boolean>;
-    newRouteCode: any;
-    newRouteCodeNumber: any;
-    copyRoute: any;
-    newRouteCodeDesc: any;
-    mrpRouteRev: any;
-    historyRouteCodeGridData: any[];
-    historyRouteCodeGridContainer: string;
-    historyRouteCodeGenericName: string;
-    historyRouteCodeGridConfig: TipGridConfig<any>;
-    historyOpStepsGridData: any[];
-    historyOpStepsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    historyOpStepsGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    domain: MdRoutingDomain,
+    mdRoutingService: MdRoutingService,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    tipSharedService: TipSharedService,
+    selectFirstRouteHistory: boolean,
+    continueModelGen: any[],
+    isBUOracleERPIntegrated: Promise<boolean>,
+    newRouteCode: any,
+    newRouteCodeNumber: any,
+    copyRoute: any,
+    newRouteCodeDesc: any,
+    mrpRouteRev: any,
+    historyRouteCodeGridData: any[],
+    historyRouteCodeGridContainer: string,
+    historyRouteCodeGenericName: string,
+    historyRouteCodeGridConfig: TipGridConfig<any>,
+    historyOpStepsGridData: any[],
+    historyOpStepsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    historyOpStepsGenericName: GRID_CONTAINERS_GENERIC_NAMES,
     historyOpStepsGridConfig: TipGridConfig<any>;
     @ViewChild('historyRouteCodeGridComponent')  historyRouteCodeGridComponent: GridComponent;
     @ViewChild('historyOpStepGridComponent') historyOpStepGridComponent: GridComponent;
-    historyGridRouteHelper: GridHelper;
+    historyGridRouteHelper: GridHelper,
     historyGridOpStepHelper: GridHelper;
 
     constructor(mdRoutingService : MdRoutingService, angularDataService: AngularDataService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router, private activatedRoute: ActivatedRoute){
@@ -129,19 +129,18 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     getRouteCodeData(routeData, onClick?) {
         if ( routeData ) {
             let params = {
-                "businessUnit":      routeData.businessUnit,
-                "routeCode":         routeData.routeCode,
-                "alternate":         routeData.alternate,
+                "businessUnit": routeData.businessUnit,
+                "routeCode": routeData.routeCode,
+                "alternate": routeData.alternate,
                 "routingSequenceId": routeData.routingSequenceId,
-                "routeRev":          routeData.routeRev,
-                "routeNumber":       routeData.routeNumber,
-                "planNumber":        routeData.planNumber,
-                "planRevision":      routeData.planRevision,
-                "rStatus":           this.domain.active ? "A" : "I",
-                "mrpRouteRev":       routeData.mrpRouteRev
+                "routeRev": routeData.routeRev,
+                "routeNumber": routeData.routeNumber,
+                "planNumber": routeData.planNumber,
+                "planRevision": routeData.planRevision,
+                "rStatus": this.domain.active ? "A" : "I",
+                "mrpRouteRev": routeData.mrpRouteRev
             };
-            this.angularDataService.getRoutingData(params).pipe(map(response => response.body ))
-                .subscribe(data => {
+            this.angularDataService.getRoutingData(params).pipe(map(response => response.body )).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('routingList: ', data);
                     if (data.message) {
                         this.warningMessage = data.message;
@@ -166,11 +165,10 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
 
     getSfeSetup() {
         let params: pwAdminRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
-        return this.angularDataService.getSFEPwAdmin(params).pipe(map(response => response.body ))
-            .subscribe(data => {
+        return this.angularDataService.getSFEPwAdmin(params).pipe(map(response => response.body )).subscribe(data => {
                 if (isNullOrEmptyString(data.message)) {
                     this.domain.sfeSetup = data.sfePwAdmin;
                     this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
@@ -336,18 +334,17 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         let copyOperationSteps = lodash.cloneDeep(this.domain.routingData.operationSteps);
         if (copyOperationSteps != null && copyOperationSteps.length > 0) {
             copyOperationSteps.forEach(item => {
-                item.planNumber = null;
+                item.planNumber = null,
                 item.planRevision = null;
             });
         }
         let params = {
-            "businessUnit":   this.userData.businessUnit,
-            "isNew":          true,
-            "routeCode":      this.copyRoute,
+            "businessUnit": this.userData.businessUnit,
+            "isNew": true,
+            "routeCode": this.copyRoute,
             "operationSteps": copyOperationSteps
         };
-        this.angularDataService.saveUpdateRouting( params ).pipe(map(response => response.body ))
-            .subscribe( data => {
+        this.angularDataService.saveUpdateRouting( params ).pipe(map(response => response.body )).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'routingList: ', data );
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_ROUTING" ) {
@@ -390,15 +387,15 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
         this.domain.screenIsViewOnly = false;
         this.domain.isRouteReadOnly = false;
         this.domain.routingData.routeCode = {
-            "routeRev":           1,
-            "whoModified":        this.userData.loginId,
-            "businessUnit":       this.userData.businessUnit,
-            "workOrder":          "N/A",
-            "supersedePrev":      "F",
-            "routingSequenceId":  0,
-            "routeType":          "S",
-            "routeReleased":      "T",
-            "routeNumber":        1,
+            "routeRev": 1,
+            "whoModified": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "workOrder": "N/A",
+            "supersedePrev": "F",
+            "routingSequenceId": 0,
+            "routeType": "S",
+            "routeReleased": "T",
+            "routeNumber": 1,
             "planApprovalStatus": "APPROVED"
         };
         // this.setScreenViewOnly(this.domain.routingData.routeCode);
@@ -438,17 +435,16 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
 
     deleteRouting() {
         let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "routeCode":         this.domain.selectedRouting.routeCode,
-            "routeRev":          this.domain.selectedRouting.routeRev,
-            "alternate":         this.domain.selectedRouting.alternate,
+            "businessUnit": this.userData.businessUnit,
+            "routeCode": this.domain.selectedRouting.routeCode,
+            "routeRev": this.domain.selectedRouting.routeRev,
+            "alternate": this.domain.selectedRouting.alternate,
             "routingSequenceId": this.domain.selectedRouting.routingSequenceId,
-            "planNumber":        this.domain.selectedRouting.planNumber,
-            "planRevision":      this.domain.selectedRouting.planRevision,
-            "mrpRouteRev":       this.domain.selectedRouting.mrpRouteRev
+            "planNumber": this.domain.selectedRouting.planNumber,
+            "planRevision": this.domain.selectedRouting.planRevision,
+            "mrpRouteRev": this.domain.selectedRouting.mrpRouteRev
         };
-        this.angularDataService.deleteRoutingData(params).pipe(map(response => response.body ))
-            .subscribe(data => {
+        this.angularDataService.deleteRoutingData(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -475,11 +471,10 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
     reactivateRouting() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "routeCode":    this.domain.selectedRouting,
+            "routeCode": this.domain.selectedRouting
         };
         //marker
-        this.angularDataService.reactivateRouting( params ).pipe(map(response => response.body ))
-            .subscribe( data => {
+        this.angularDataService.reactivateRouting( params ).pipe(map(response => response.body )).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -545,17 +540,16 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
 
         const routeData = this.domain.selectedRouting;
         let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "routeCode":         routeData.routeCode,
-            "alternate":         routeData.alternate,
+            "businessUnit": this.userData.businessUnit,
+            "routeCode": routeData.routeCode,
+            "alternate": routeData.alternate,
             "routingSequenceId": routeData.routingSequenceId,
-            "routingNumber":     routeData.routeNumber,
-            "planNumber":        routeData.planNumber,
-            "planRevision":      routeData.planRevision,
-            "mrpRouteRev":       routeData.mrpRouteRev
+            "routingNumber": routeData.routeNumber,
+            "planNumber": routeData.planNumber,
+            "planRevision": routeData.planRevision,
+            "mrpRouteRev": routeData.mrpRouteRev
         };
-        this.angularDataService.getRoutingAuditList(params).pipe(map(response => response.body ))
-            .subscribe(data => {
+        this.angularDataService.getRoutingAuditList(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -629,20 +623,19 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
 
     getRouteCodeAuditData(routeData) {
         let params = {
-            "businessUnit":      this.userData.businessUnit,
-            "routeCode":         routeData.routeCode,
-            "routeRev":          routeData.routeRev,
-            "alternate":         routeData.alternate,
-            "rStatus":           routeData.rstatus,
+            "businessUnit": this.userData.businessUnit,
+            "routeCode": routeData.routeCode,
+            "routeRev": routeData.routeRev,
+            "alternate": routeData.alternate,
+            "rStatus": routeData.rstatus,
             "routingSequenceId": routeData.routingSequenceId,
-            "planNumber":        routeData.planNumber,
-            "planRevision":      routeData.planRevision,
-            "routeNumber":       routeData.routeNumber,
-            "mrpRouteRev":       routeData.mrpRouteRev
+            "planNumber": routeData.planNumber,
+            "planRevision": routeData.planRevision,
+            "routeNumber": routeData.routeNumber,
+            "mrpRouteRev": routeData.mrpRouteRev
         };
         //marker 612
-        this.angularDataService.getRoutingData(params).pipe(map(response => response.body ))
-            .subscribe(data => {
+        this.angularDataService.getRoutingData(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -659,93 +652,93 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             {
                 "alignment": 'center',
                 "dataField": 'routeCode',
-                "caption":   lang["ROUTE_CODE"]
+                "caption": lang["ROUTE_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeDesc',
-                "caption":   lang["DESCRIPTION"]
+                "caption": lang["DESCRIPTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeRev',
-                "caption":   lang["ROUTING_REVISION"]
+                "caption": lang["ROUTING_REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeReleased',
-                "caption":   lang["ROUTING_RELEASED"]
+                "caption": lang["ROUTING_RELEASED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'mrpRouteRev',
-                "caption":   lang["MRP_REVISION"]
+                "caption": lang["MRP_REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeType',
-                "caption":   lang["ROUTING_TYPE"]
+                "caption": lang["ROUTING_TYPE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'alternate',
-                "caption":   lang["ALTERNATE"]
+                "caption": lang["ALTERNATE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostOrganization',
-                "caption":   lang["HOST_ORG"]
+                "caption": lang["HOST_ORG"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'routingSequenceId',
-                "caption":   lang["ROUTE_SEQ_ID"]
+                "caption": lang["ROUTE_SEQ_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'origRouteCode',
-                "caption":   lang["ORIGINAL_ROUTE_CODE"]
+                "caption": lang["ORIGINAL_ROUTE_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'supersedePrev',
-                "caption":   lang["SUPERSEDE_PREVIOUS_REVISIONS"]
+                "caption": lang["SUPERSEDE_PREVIOUS_REVISIONS"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncnumber',
-                "caption":   lang["NC_NUMBER"]
+                "caption": lang["NC_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncsn',
-                "caption":   lang["NCSN"]
+                "caption": lang["NCSN"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncLetter',
-                "caption":   lang["NC_LETTER"]
+                "caption": lang["NC_LETTER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lineNumber',
-                "caption":   lang["LINE_NUMBER"]
+                "caption": lang["LINE_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang["REVISED_BY"]
+                "caption": lang["REVISED_BY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
-                "caption":   lang["DATE_REVISED"]
+                "dataType": 'date',
+                "caption": lang["DATE_REVISED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             }
     ];
         return columns;
@@ -756,150 +749,150 @@ export class MdRoutingComponent extends MdRoutingCommonController implements OnI
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   lang["STEP_ORDER"]
+                "caption": lang["STEP_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderDesc',
-                "caption":   lang["STEP_ORDER_DESCRIPTION"]
+                "caption": lang["STEP_ORDER_DESCRIPTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   lang["SUB_STEP_ORDER"]
+                "caption": lang["SUB_STEP_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang["OPERATION_CODE"]
+                "caption": lang["OPERATION_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'launchExternalType',
-                "caption":   lang["OPERATION_METHOD"]
+                "caption": lang["OPERATION_METHOD"]
             },
             {
-                "alignment":          'center',
-                "dataField":          'opControlInspection',
-                "caption":            lang["INSPECTION"],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'opControlInspection',
+                "caption": lang["INSPECTION"],
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'opControlManufacturing',
-                "caption":            lang["MANUFACTURING"],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'opControlManufacturing',
+                "caption": lang["MANUFACTURING"],
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'opControlOsp',
-                "caption":            lang["OSP"],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'opControlOsp',
+                "caption": lang["OSP"],
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'deptCode',
-                "caption":   lang["DEPARTMENT_CODE"]
+                "caption": lang["DEPARTMENT_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'workCenter',
-                "caption":   lang["WORK_CENTER"]
+                "caption": lang["WORK_CENTER"]
             },
             {
-                "alignment":          'center',
-                "dataField":          'reworkStep',
-                "caption":            lang["REWORK_STEP"],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'reworkStep',
+                "caption": lang["REWORK_STEP"],
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'reworkType',
-                "caption":   lang["REWORK_TYPE"]
+                "caption": lang["REWORK_TYPE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationHours',
-                "caption":   lang["OPERATION_HOURS"]
+                "caption": lang["OPERATION_HOURS"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'altOperation',
-                "caption":   lang["ALTERNATE_OPERATION"]
+                "caption": lang["ALTERNATE_OPERATION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'priorityOverrideType',
-                "caption":   lang["PRIORITY_OVERRIDE_TYPE"]
+                "caption": lang["PRIORITY_OVERRIDE_TYPE"]
             },
             {
-                "alignment":    'center',
-                "dataField":    'opcodeRevision',
-                "caption":      lang["OPERATION_CODE_REVISION"],
+                "alignment": 'center',
+                "dataField": 'opcodeRevision',
+                "caption": lang["OPERATION_CODE_REVISION"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":          'center',
-                "dataField":          'fromHost',
-                "caption":            lang["FROM_HOST"],
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'fromHost',
+                "caption": lang["FROM_HOST"],
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.fromHost == 'T' || data.fromHost == true) ? true : false;
                     return cellvalue;
                 },
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'hostMrpType',
-                "caption":      lang["HOST_MRP_TYPE"],
+                "alignment": 'center',
+                "dataField": 'hostMrpType',
+                "caption": lang["HOST_MRP_TYPE"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'hostOrganization',
-                "caption":      lang["HOST_ORG"],
+                "alignment": 'center',
+                "dataField": 'hostOrganization',
+                "caption": lang["HOST_ORG"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'hostLastImportDate',
-                "dataType":     'date',
-                "caption":      lang["HOST_IMPORT_DATE"],
+                "alignment": 'center',
+                "dataField": 'hostLastImportDate',
+                "dataType": 'date',
+                "caption": lang["HOST_IMPORT_DATE"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'routeNumber',
-                "caption":      lang["ROUTING_NUMBER"],
+                "alignment": 'center',
+                "dataField": 'routeNumber',
+                "caption": lang["ROUTING_NUMBER"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
                 "alignment": 'center',
                 "dataField": 'routingSequenceId',
-                "caption":   lang["ROUTE_SEQ_ID"]
+                "caption": lang["ROUTE_SEQ_ID"]
             }
     ];
         return columns;

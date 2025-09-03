@@ -17,8 +17,8 @@ export interface FmeTypeExtendedType extends Omit<FmeType, modifiedType> {
 }
 
 export class FmeTypeCommonController extends BaseComponentController {
-    templateList: GNotificationTemplate[];
-    record: FmeTypeExtendedType;
+    templateList: GNotificationTemplate[],
+    record: FmeTypeExtendedType,
     hasSavedAttachmentBars: boolean;
 
     constructor(public name: string, public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService, private router: Router) {
@@ -34,12 +34,12 @@ export class FmeTypeCommonController extends BaseComponentController {
     }
 
     showWarningMessage(msg: string) {
-        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK)
+        return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     createLocalizationService() {
         let options: LocalizationServiceType = {
-            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "labelEditEnabled": this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message: string) => this.showWarningMessage(message),
             "selectingNewLanguage": () => {
                 return this.isSelectingNewLanguageAllowed();
@@ -129,7 +129,7 @@ export class FmeTypeCommonController extends BaseComponentController {
             this.checkTemplateExist(field);
         } else {
             let params: GetNotificationTemplateRequestDTO = {
-                "moduleType":   'FME',
+                "moduleType": 'FME',
                 "businessUnit": this.userData.businessUnit
             };
             this.fmeTypeService.getNotificationTemplates(params).subscribe(data => {
@@ -163,15 +163,14 @@ export class FmeTypeCommonController extends BaseComponentController {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
         switch (eventType) {
-            case "stateChange": 
+            case "stateChange":  ,
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
                 if (shouldPreventStateChange) {
                     if (!this.domain.saveDataWarningModalActive) {
                         this.domain.saveDataWarningModalActive = true;
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
-                            .then(() => this.domain.saveDataWarningModalActive = false);
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => this.domain.saveDataWarningModalActive = false);
                     }
                     doLogout = false; 
                 } else if (this.tipSharedService.stateInfoService.getCurrentState().includes('fmetypecomments')) {      

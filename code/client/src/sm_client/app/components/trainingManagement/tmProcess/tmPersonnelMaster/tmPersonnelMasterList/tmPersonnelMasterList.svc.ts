@@ -7,7 +7,7 @@ import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryR
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class TmPersonnelMasterListService {
     angularDataService: AngularDataService;
@@ -21,127 +21,127 @@ export class TmPersonnelMasterListService {
             {
                 "alignment": 'center',
                 "dataField": 'pisn',
-                "dataType":  'number',
-                "caption":   lang['PERSONNEL_NUMBER']
+                "dataType": 'number',
+                "caption": lang['PERSONNEL_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'personnelId',
-                "dataType":  'string',
-                "caption":   lang['PERSONNEL_ID']
+                "dataType": 'string',
+                "caption": lang['PERSONNEL_ID']
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "dataType":  'string',
-                "caption":   lang['BUSINESS_UNIT']
+                "dataType": 'string',
+                "caption": lang['BUSINESS_UNIT']
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstname',
-                "dataType":  'string',
-                "caption":   lang['FIRST_NAME']
+                "dataType": 'string',
+                "caption": lang['FIRST_NAME']
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstInitial',
-                "dataType":  'string',
-                "caption":   lang['MIDDLE_INITIAL']
+                "dataType": 'string',
+                "caption": lang['MIDDLE_INITIAL']
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastname',
-                "dataType":  'string',
-                "caption":   lang['LAST_NAME']
+                "dataType": 'string',
+                "caption": lang['LAST_NAME']
             },
             {
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "dataType":  'string',
-                "caption":   lang['LOGIN_ID']
+                "dataType": 'string',
+                "caption": lang['LOGIN_ID']
             },
             {
                 "alignment": 'center',
                 "dataField": 'phone',
-                "dataType":  'string',
-                "caption":   lang['PHONE_NUMBER']
+                "dataType": 'string',
+                "caption": lang['PHONE_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'phoneExtension',
-                "dataType":  'string',
-                "caption":   lang['PHONE_EXTENSION']
+                "dataType": 'string',
+                "caption": lang['PHONE_EXTENSION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'email',
-                "dataType":  'string',
-                "caption":   lang['EMAIL']
+                "dataType": 'string',
+                "caption": lang['EMAIL']
             },
             {
                 "alignment": 'center',
                 "dataField": 'deptNum',
-                "dataType":  'string',
-                "caption":   lang['DEPARTMENT_NUMBER']
+                "dataType": 'string',
+                "caption": lang['DEPARTMENT_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'inspStampId',
-                "dataType":  'string',
-                "caption":   lang['INSPECTION_STAMP']
+                "dataType": 'string',
+                "caption": lang['INSPECTION_STAMP']
             },
             {
                 "alignment": 'center',
                 "dataField": 'supervisor',
-                "dataType":  'string',
-                "caption":   lang['SUPERVISOR']
+                "dataType": 'string',
+                "caption": lang['SUPERVISOR']
             },
             {
                 "alignment": 'center',
                 "dataField": 'supervisorName',
-                "dataType":  'string',
-                "caption":   lang['SUPERVISOR_NAME']
+                "dataType": 'string',
+                "caption": lang['SUPERVISOR_NAME']
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateHired',
-                "dataType":  'date',
-                "caption":   lang['DATE_HIRED']
+                "dataType": 'date',
+                "caption": lang['DATE_HIRED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateAssigned',
-                "dataType":  'date',
-                "caption":   lang['DATE_ASSIGNED']
+                "dataType": 'date',
+                "caption": lang['DATE_ASSIGNED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'nextAssessmentDate',
-                "dataType":  'date',
-                "caption":   lang['DATE_NEXT_ASSESSMENT']
+                "dataType": 'date',
+                "caption": lang['DATE_NEXT_ASSESSMENT']
             },
             {
                 "alignment": 'center',
                 "dataField": 'locationCode',
-                "dataType":  'string',
-                "caption":   lang['LOCATION_CODE']
+                "dataType": 'string',
+                "caption": lang['LOCATION_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'personnelClass',
-                "dataType":  'string',
-                "caption":   lang['PERSONNEL_CLASS']
+                "dataType": 'string',
+                "caption": lang['PERSONNEL_CLASS']
             },
             {
                 "alignment": 'center',
                 "dataField": 'personnelType',
-                "dataType":  'string',
-                "caption":   lang['PERSONNEL_TYPE']
+                "dataType": 'string',
+                "caption": lang['PERSONNEL_TYPE']
             },
             {
-                "alignment":          'center',
-                "dataField":          'devPlanCreated',
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'devPlanCreated',
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.devPlanCreated == 'T' || data.devPlanCreated == true) ? true : false;
                     return cellvalue;
@@ -149,9 +149,9 @@ export class TmPersonnelMasterListService {
                 "caption": lang['DEVELOPMENT_PLAN_CREATED']
             },
             {
-                "alignment":          'center',
-                "dataField":          'validDl',
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'validDl',
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.validDl == 'T' || data.validDl == true) ? true : false;
                     return cellvalue;
@@ -161,19 +161,19 @@ export class TmPersonnelMasterListService {
             {
                 "alignment": 'center',
                 "dataField": 'workCenter',
-                "dataType":  'string',
-                "caption":   lang['WORK_CENTER']
+                "dataType": 'string',
+                "caption": lang['WORK_CENTER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'workShift',
-                "dataType":  'string',
-                "caption":   lang['WORK_SHIFT']
+                "dataType": 'string',
+                "caption": lang['WORK_SHIFT']
             },
             {
-                "alignment":          'center',
-                "dataField":          'instructor',
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'instructor',
+                "dataType": 'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.instructor == 'T' || data.instructor == true) ? true : false;
                     return cellvalue;
@@ -183,14 +183,14 @@ export class TmPersonnelMasterListService {
             {
                 "alignment": 'center',
                 "dataField": 'instructorType',
-                "dataType":  'string',
-                "caption":   lang['INSTRUCTOR_TYPE']
+                "dataType": 'string',
+                "caption": lang['INSTRUCTOR_TYPE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplier',
-                "dataType":  'string',
-                "caption":   lang['Supplier']
+                "dataType": 'string',
+                "caption": lang['Supplier']
             }];
         return columns;
     }

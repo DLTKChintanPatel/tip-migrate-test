@@ -8,12 +8,12 @@ import { NcTypeSetupDefectCodeRelation } from './ncTypeSetupDefectCodeRelation.c
 
   name: "app.nctypesetup.nctypesetupdefectcoderelation",
   url: "/nctypesetupdefectcoderelation",
-  component: NcTypeSetupDefectCodeRelation,
+  component: NcTypeSetupDefectCodeRelation
 };
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { NcTypeSetupDefectCodeRelation } from './ncTypeSetupDefectCodeRelation.c
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/nctypesetupdefectcoderelation'])
+// this.router.navigate(['/nctypesetupdefectcoderelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupDefectCodeRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupDefectCodeRelation')]);

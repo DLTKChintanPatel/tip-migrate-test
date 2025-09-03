@@ -11,7 +11,7 @@ import * as lodash from 'lodash';
 import { map } from "rxjs/operators";
 
 export class PurchasingDetailCommonController extends BaseComponentController {
-    domain: PurchasingDetailDomain;
+    domain: PurchasingDetailDomain,
     purchasingDetailService: PurchasingDetailService;
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, purchasingDetailDomain: PurchasingDetailDomain, tipSharedService: TipSharedService, purchasingDetailService: PurchasingDetailService, private router: Router) {
         super(name, angularDataService, navigationService, purchasingDetailDomain, tipSharedService);
@@ -54,11 +54,11 @@ export class PurchasingDetailCommonController extends BaseComponentController {
 
     getMenuItemAccessMap(rowData) {
         let params = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": rowData.businessUnit
         };
         return this.purchasingDetailService.getMenuItemAccessMap(params).pipe(map(data => {
-            this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit] = data.menuAccessMap; //TODO
+            this.domain.businessUnitToMenuItemAcessMap[rowData.businessUnit] = data.menuAccessMap, //TODO
             this.setUserCanEditWithCBUMenuAccess(rowData);
             this.domain.dispatchEvent('PO_RECORD_CHANGED');
         }));
@@ -80,6 +80,6 @@ export class PurchasingDetailCommonController extends BaseComponentController {
     }
 
     navigateToListTab() {
-        this.router.navigate(['app.suppliermanagement.purchasingdetail.gridview'], { queryParams: {},{ "reload": 'app.suppliermanagement.purchasingdetail.gridview' } });
+        this.router.navigate(['app.suppliermanagement.purchasingdetail.gridview'], { queryParams: {},{ reload: 'app.suppliermanagement.purchasingdetail.gridview' } });
     }
 }

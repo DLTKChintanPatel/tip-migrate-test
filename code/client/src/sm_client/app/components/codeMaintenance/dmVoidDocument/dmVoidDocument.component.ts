@@ -23,11 +23,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class DmVoidDocument extends BaseComponentController implements OnInit, OnDestroy{
-    dmVoidDocumentService: DmVoidDocumentService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: DmVoidDocumentDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    dmVoidDocumentService: DmVoidDocumentService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: DmVoidDocumentDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -57,8 +57,7 @@ export class DmVoidDocument extends BaseComponentController implements OnInit, O
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].DM_VOID_DOCUMENT);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }

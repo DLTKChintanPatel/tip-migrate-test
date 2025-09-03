@@ -12,15 +12,15 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type AssetStatusDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class AssetStatusDomain extends EventQueueService<AssetStatusDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AssetStatusResponseDTO, AssetStatusDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (AssetStatusResponseDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: AssetStatusResponseDTO;
-    originalGridData: (AssetStatusResponseDTO) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (AssetStatusResponseDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: AssetStatusResponseDTO,
+    originalGridData: (AssetStatusResponseDTO) [],
+    newRecord: boolean,
     queryData: {
         active: boolean,
         usingChildren: boolean,
@@ -31,14 +31,14 @@ export class AssetStatusDomain extends EventQueueService<AssetStatusDomainEventT
         recalcCalDueChkOutEmp: boolean,
         recalcCalDueChkOutSup: boolean,
         recalcCalDueTransOut: boolean,
-        preventToolsFromReport: boolean,
+        preventToolsFromReport: boolean
     };
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -69,7 +69,7 @@ export class AssetStatusDomain extends EventQueueService<AssetStatusDomainEventT
             recalcCalDueChkOutEmp: null,
             recalcCalDueChkOutSup: null,
             recalcCalDueTransOut: null,
-            preventToolsFromReport: null,
+            preventToolsFromReport: null
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -137,16 +137,16 @@ export class AssetStatusDomain extends EventQueueService<AssetStatusDomainEventT
 
     getNewRecord(userData: any) {
         return {
-            "revisedBy":              userData.loginId,
-            "businessUnit":           userData.businessUnit,
-            "preventModUsage":        "F",
-            "preventTransChkOut":     "F",
-            "recalcCalDueChkOutEmp":  "F",
-            "recalcCalDueChkOutSup":  "F",
-            "recalcCalDueTransOut":   "F",
+            "revisedBy": userData.loginId,
+            "businessUnit": userData.businessUnit,
+            "preventModUsage": "F",
+            "preventTransChkOut": "F",
+            "recalcCalDueChkOutEmp": "F",
+            "recalcCalDueChkOutSup": "F",
+            "recalcCalDueTransOut": "F",
             "preventToolsFromReport": "F",
-            "preventCalib":           "F",
-            "status":                 "A"
+            "preventCalib": "F",
+            "status": "A"
         };
     }
 
@@ -185,7 +185,7 @@ export class AssetStatusDomain extends EventQueueService<AssetStatusDomainEventT
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             gtStatusCode: "",
             statusDesc: "",
             preventModUsage: null,
@@ -193,7 +193,7 @@ export class AssetStatusDomain extends EventQueueService<AssetStatusDomainEventT
             recalcCalDueChkOutEmp: null,
             recalcCalDueChkOutSup: null,
             recalcCalDueTransOut: null,
-            preventToolsFromReport: null,
+            preventToolsFromReport: null
         };
     }
 

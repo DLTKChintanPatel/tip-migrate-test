@@ -26,12 +26,12 @@ import {SrVendorLetter} from "src/sm_client/app/common/dataservice/domain/srVend
         GridComponent,        FormsModule
     ],})
 export class LetterList extends SupplierCommAdminCommonController implements OnInit, OnDestroy {
-    supplierCommAdminListService: LetterListService;
-    domain: SupplierCommAdminDomain;
-    gridContainer: string;
-    gridGenericName: string;
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<SrVendorLetter>;
+    supplierCommAdminListService: LetterListService,
+    domain: SupplierCommAdminDomain,
+    gridContainer: string,
+    gridGenericName: string,
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<SrVendorLetter>,
     gridDataSource: TipGridDataSource<SrVendorLetter>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -93,10 +93,10 @@ export class LetterList extends SupplierCommAdminCommonController implements OnI
             if (this.domain.originalGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 });
             }
             e.component.endUpdate();
@@ -130,10 +130,9 @@ export class LetterList extends SupplierCommAdminCommonController implements OnI
     loadData() {
         let params: BaseRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+            "allowQueryLbu": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint
         };
-        this.domain.letterSetupData = this.supplierCommAdminListService.getLetterSetupListData(params)
-            .subscribe(data => {
+        this.domain.letterSetupData = this.supplierCommAdminListService.getLetterSetupListData(params).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -157,8 +156,7 @@ export class LetterList extends SupplierCommAdminCommonController implements OnI
                 "goalsMtsn": rowData.goalsMtsn,
                 "closeMtsn": rowData.closeMtsn
             };
-            this.supplierCommAdminListService.getLetterSetupDetails(params, true)
-                .subscribe(data => {
+            this.supplierCommAdminListService.getLetterSetupDetails(params, true).subscribe(data => {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     }

@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class CostWorkTypeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    costWorkTypeListService: CostWorkTypeListService;
-    domain: CostWorkTypeDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    costWorkTypeListService: CostWorkTypeListService,
+    domain: CostWorkTypeDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(costWorkTypeListService: CostWorkTypeListService, angularDataService: AngularDataService,
-        costWorkTypeDomain: CostWorkTypeDomain, 
+        costWorkTypeDomain: CostWorkTypeDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("costWorkTypeList", angularDataService, navigationService, costWorkTypeDomain, tipSharedService);
 

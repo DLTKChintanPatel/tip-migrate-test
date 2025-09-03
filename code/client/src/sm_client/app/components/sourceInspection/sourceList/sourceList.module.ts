@@ -32,7 +32,7 @@ import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicCompone
   }
 ]),
         SourceListComponent
-    ],
+    ]
 })
 export class SourceListModule {}
 

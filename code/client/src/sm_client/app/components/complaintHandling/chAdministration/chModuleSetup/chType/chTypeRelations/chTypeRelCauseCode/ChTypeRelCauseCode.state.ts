@@ -8,11 +8,11 @@ import { ChTypeRelCauseCodeComponent } from './ChTypeRelCauseCode.component';
 
   name: "app.chtype.chtyperelations.chtyperelcausecode",
   url: "/chtyperelcausecode",
-  component: ChTypeRelCauseCodeComponent,
+  component: ChTypeRelCauseCodeComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ChTypeRelCauseCodeComponent } from './ChTypeRelCauseCode.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chtyperelcausecode'])
+// this.router.navigate(['/chtyperelcausecode']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chTypeRelCauseCode')])
+// this.router.navigate([this.navigationService.getRouteForState('chTypeRelCauseCode')]);

@@ -16,8 +16,8 @@ import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dt
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
  
 export class ProjectToProgramRelationCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    projectToProgramRelationService: ProjectToProgramRelationService;
+    messageDialogBoxService: MessageDialogBoxService,
+    projectToProgramRelationService: ProjectToProgramRelationService,
     domain: ProjectToProgramRelationDomain;
 
     constructor(name: string, projectToProgramRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, 
@@ -42,12 +42,11 @@ export class ProjectToProgramRelationCommonController extends BaseComponentContr
             return Promise.resolve(false);
         } else {
             let params: ProjectListRequestDTO = {
-                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? projectData.businessUnit : this.userData.businessUnit,
-                "project":      projectData.project,
-                "queryLbu":     this.domain.userData.usingChildren
+                "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? projectData.businessUnit !: this.userData.businessUnit;
+                "project": projectData.project,
+                "queryLbu": this.domain.userData.usingChildren
             };
-            return firstValueFrom(this.projectToProgramRelationService.getProjectProgramData(params))
-                .then(data => {
+            return firstValueFrom(this.projectToProgramRelationService.getProjectProgramData(params)).then(data => {
                     // TODO: Fix hlog usage - $log.info('ProjectProgramData: ', data);
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);

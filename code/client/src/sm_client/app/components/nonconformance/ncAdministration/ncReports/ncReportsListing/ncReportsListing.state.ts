@@ -8,11 +8,11 @@ import {NcReportsListing} from './ncReportsListing.component';
 
   name: "app.ncreports.ncreportslisting",
   url: "/ncreportslisting",
-  component: NcReportsListing,
+  component: NcReportsListing
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {NcReportsListing} from './ncReportsListing.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ncreportslisting'])
+// this.router.navigate(['/ncreportslisting']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncReportsListing')])
+// this.router.navigate([this.navigationService.getRouteForState('ncReportsListing')]);

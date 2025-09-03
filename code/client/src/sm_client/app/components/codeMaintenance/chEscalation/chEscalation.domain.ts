@@ -13,27 +13,27 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ChEscalationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ChEscalationDomain extends EventQueueService<ChEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<ChIdentification, ChEscalationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (ChIdentification) [];
-    recordEdited: boolean;
-    currentSelectedRecord: ChIdentification;
-    originalGridData: (ChIdentification) [];
-    newRecord: boolean;
-    queryData: queryType;
-    userData: queryType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    loadChType: boolean;
-    chTypeList: ChType[];
-    showClear: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (ChIdentification) [],
+    recordEdited: boolean,
+    currentSelectedRecord: ChIdentification,
+    originalGridData: (ChIdentification) [],
+    newRecord: boolean,
+    queryData: queryType,
+    userData: queryType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    loadChType: boolean,
+    chTypeList: ChType[],
+    showClear: boolean,
     toggleBtn: string;
 
     constructor () {

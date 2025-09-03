@@ -32,7 +32,7 @@ import { RepairOrderWorkOrdersModule } from './repairOrderWorkOrders/repairOrder
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         RepairOrder
-    ],
+    ]
 })
 class RepairOrderModule { }
 

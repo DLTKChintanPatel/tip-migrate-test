@@ -5,7 +5,7 @@ import { IpSkipLotAuditTrailRequestDTO } from "src/sm_client/app/common/dataserv
 import { ItemMasterRequestDTO } from "src/sm_client/app/common/dataservice/dto/itemMasterRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class IpSkipLotFormViewService {
@@ -16,12 +16,12 @@ export class IpSkipLotFormViewService {
     }
 
     getIpSkipLotAuditTrail(params: IpSkipLotAuditTrailRequestDTO) {
-        return this.angularDataService.getIpSkipLotAuditTrail(params)
+        return this.angularDataService.getIpSkipLotAuditTrail(params);
         .pipe(map(response => response.body));
     }
 
     getItemMaster(params: ItemMasterRequestDTO) {
-        return this.angularDataService.getItemMaster(params)
+        return this.angularDataService.getItemMaster(params);
         .pipe(map(response => response.body));
     }
 }

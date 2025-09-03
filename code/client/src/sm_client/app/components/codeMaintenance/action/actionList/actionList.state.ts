@@ -12,7 +12,7 @@ import {ActionList} from './actionList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {ActionList} from './actionList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/actionlist'])
+// this.router.navigate(['/actionlist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('actionList')])
+// this.router.navigate([this.navigationService.getRouteForState('actionList')]);

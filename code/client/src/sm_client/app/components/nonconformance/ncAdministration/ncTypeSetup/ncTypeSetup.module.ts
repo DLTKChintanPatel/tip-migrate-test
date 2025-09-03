@@ -55,7 +55,7 @@ import { NcTypeSetupUiConfigModule } from "./ncTypeSetupUiConfig/ncTypeSetupUiCo
         NcTypeSetupDispCodeRelationModule,
         NcTypeSetupUiConfigModule,
         NcTypeSetup
-    ],
+    ]
 })
 class NcTypeSetupModule { }
 

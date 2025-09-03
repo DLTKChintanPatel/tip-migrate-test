@@ -26,16 +26,16 @@ import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/
     ]
 })
 export class FmeVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
-    fmeVoidQueryService: FmeVoidQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: FmeVoidDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    fmeVoidQueryService: FmeVoidQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: FmeVoidDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    query: any;
-    lookUpUIElementById: any;
+    query: any,
+    lookUpUIElementById: any,
     criticalView: TipQaUiElement[];
 
     constructor(fmeVoidQueryService: FmeVoidQueryService, angularDataService: AngularDataService, fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -87,76 +87,76 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
     defaultUiFields() {
         this.criticalView = [
             {
-                "id":             "fmeNumber",
-                "elementType":    "input",
+                "id": "fmeNumber",
+                "elementType": "input",
                 "displayLabelID": "FME_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "bindValue":      "fmeNumber",
-                "maxlength":      10,
-                "helpdoc_key":    "FME_Number"
+                "bindValue": "fmeNumber",
+                "maxlength": 10,
+                "helpdoc_key": "FME_Number"
             },
             {
-                "id":                "fmeStatus",
-                "elementType":       "dropdownMultiButtons",
-                "displayLabelID":    "FME_STATUS",
-                "showLabel":         true,
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":    this.query,
+                "id": "fmeStatus",
+                "elementType": "dropdownMultiButtons",
+                "displayLabelID": "FME_STATUS",
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.query,
                 "dropdownselection": "statusList",
-                "bindValue":         "fmeStatus",
-                "allOpenEvent":  this.allOpenFMEStatus.bind(this),
-                "maxlength":         3,
-                "clearEvent":    this.clearFMEStatus.bind(this)
+                "bindValue": "fmeStatus",
+                "allOpenEvent": this.allOpenFMEStatus.bind(this),
+                "maxlength": 3,
+                "clearEvent":    this.clearFMEStatus.bind(this);
             },
             {
-                "id":             "fmePn",
-                "elementType":    "input",
+                "id": "fmePn",
+                "elementType": "input",
                 "displayLabelID": "PART_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      50,
-                "bindValue":      "fmePn",
-                "helpdoc_key":    "PART_NUMBER"
+                "maxlength": 50,
+                "bindValue": "fmePn",
+                "helpdoc_key": "PART_NUMBER"
             },
             {
-                "id":             "fmePo",
-                "elementType":    "input",
+                "id": "fmePo",
+                "elementType": "input",
                 "displayLabelID": "PO_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      20,
-                "bindValue":      "fmePo",
-                "helpdoc_key":    "PO_NUMBER"
+                "maxlength": 20,
+                "bindValue": "fmePo",
+                "helpdoc_key": "PO_NUMBER"
             },
             {
-                "id":             "fmeLn",
-                "elementType":    "number",
+                "id": "fmeLn",
+                "elementType": "number",
                 "displayLabelID": "PO_LINE_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      10,
-                "bindValue":      "fmeLn",
-                "helpdoc_key":    "PO_LINE_NUMBER"
+                "maxlength": 10,
+                "bindValue": "fmeLn",
+                "helpdoc_key": "PO_LINE_NUMBER"
             }
         ];
     }
@@ -203,7 +203,7 @@ export class FmeVoidQuery extends BaseComponentController implements OnInit, OnD
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.fmevoid.' + pageName;
         if (reloadPage) {
-            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { "reload": pagePath } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { reload: pagePath } }).then(() => window.location.reload());
         } else {
             this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
         }

@@ -14,7 +14,7 @@ import {ProcessMonthlyResults} from "./processMonthlyResults.component";
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -25,7 +25,7 @@ import {ProcessMonthlyResults} from "./processMonthlyResults.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/processmonthlyresults'])
+// this.router.navigate(['/processmonthlyresults']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ProcessMonthlyResults')])
+// this.router.navigate([this.navigationService.getRouteForState('ProcessMonthlyResults')]);

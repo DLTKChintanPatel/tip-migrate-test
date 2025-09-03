@@ -23,16 +23,16 @@ import {isNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class SpcParametersRevisionHistory extends SpcParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
-    spcParametersRevisionHistoryService: SpcParametersRevisionHistoryService;
-    domain: SpcParametersDomain;
-    gridData: any[];
-    gridContainer: string;
-    gridGenericName: string;
-    gridConfig: TipGridConfig<SpcSetupDTO>;
-    gridDataSource: TipGridDataSource<SpcSetupDTO>;
+    spcParametersRevisionHistoryService: SpcParametersRevisionHistoryService,
+    domain: SpcParametersDomain,
+    gridData: any[],
+    gridContainer: string,
+    gridGenericName: string,
+    gridConfig: TipGridConfig<SpcSetupDTO>,
+    gridDataSource: TipGridDataSource<SpcSetupDTO>,
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -100,10 +100,10 @@ export class SpcParametersRevisionHistory extends SpcParametersCommonController 
             if (this.domain.originalGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
+                    changeRecordSelection: this.changeSelectedRow.bind(this)
                 });
             }
             this.setRecord(this.domain.currentSelectedRecord);

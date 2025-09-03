@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class IntervalTypeListService {
@@ -14,55 +14,55 @@ export class IntervalTypeListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'intervalTypeListGrid1',
+				"id": 'intervalTypeListGrid1',
             "alignment": 'center',
             "dataField": 'intervalType',
-            "caption":   lang["INTERVAL_TYPE"]
+            "caption": lang["INTERVAL_TYPE"]
         },
         {
-				"id":	'intervalTypeListGrid2',
+				"id": 'intervalTypeListGrid2',
             "alignment": 'center',
             "dataField": 'intervalDesc',
-            "caption":   lang["DESCRIPTION"]
+            "caption": lang["DESCRIPTION"]
 
         },
 
         {
-            "alignment":          'center',
-            "dataField":          'alwInterQtyCheckInUpdate',
-            "caption":            lang["ALW_CUR_INTR_CHK_SCR"],
+            "alignment": 'center',
+            "dataField": 'alwInterQtyCheckInUpdate',
+            "caption": lang["ALW_CUR_INTR_CHK_SCR"],
             "calculateCellValue": function (data) {
                 let cellvalue = (data.alwInterQtyCheckInUpdate == 'T' || data.alwInterQtyCheckInUpdate == true) ? true : false;
                 return cellvalue;
-            },
+            }
 
         },
         {
-            "alignment":          'center',
-            "dataField":          'alwInterQtyPmUpdate',
-            "caption":            lang["ALW_CUR_INTR_PM_SCR"],
+            "alignment": 'center',
+            "dataField": 'alwInterQtyPmUpdate',
+            "caption": lang["ALW_CUR_INTR_PM_SCR"],
             "calculateCellValue": function (data) {
                 let cellvalue = (data.alwInterQtyPmUpdate == 'T' || data.alwInterQtyPmUpdate == true) ? true : false;
                 return cellvalue;
-            },
+            }
         },
         {
             "alignment": 'center',
             "dataField": 'revisedBy',
-            "caption":   lang["REVISED_BY"]
+            "caption": lang["REVISED_BY"]
 
         },
         {
             "alignment": 'center',
-            "dataType":  'date',
-            "caption":   lang["DATE_REVISED"],
+            "dataType": 'date',
+            "caption": lang["DATE_REVISED"],
             "dataField": 'dateRevised',
-            "format":    'MM/dd/yyyy HH:mm:ss',
+            "format": 'MM/dd/yyyy HH:mm:ss'
         },
         {
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang["BUSINESS_UNIT"]
+            "caption": lang["BUSINESS_UNIT"]
 
         }
         ]

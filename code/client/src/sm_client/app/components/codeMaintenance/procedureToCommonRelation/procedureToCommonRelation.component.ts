@@ -22,13 +22,13 @@ import { ProcedureToCommonRelationCommonController } from './procedureToCommonRe
     ]
 })
 export class ProcedureToCommonRelation extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy{
-    procedureToCommonRelationService: ProcedureToCommonRelationService;
-    angularDataService: AngularDataService;
+    procedureToCommonRelationService: ProcedureToCommonRelationService,
+    angularDataService: AngularDataService,
     domain: ProcedureToCommonRelationDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(procedureToCommonRelationService: ProcedureToCommonRelationService, 
-        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService) { // Remove dta service
+        procedureToCommonRelationDomain!: ProcedureToCommonRelationDomain, tipSharedService: TipSharedService) { // Remove dta service;
         super("procedureToCommonRelation", procedureToCommonRelationService, procedureToCommonRelationDomain, tipSharedService);
         this.domain = procedureToCommonRelationDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;

@@ -10,5 +10,5 @@ import 'core-js/es/regexp';
 import 'core-js/web/dom-collections';
 
 (window as any).process = {
-    env: { DEBUG: undefined },
+    env: { DEBUG: undefined }
   };

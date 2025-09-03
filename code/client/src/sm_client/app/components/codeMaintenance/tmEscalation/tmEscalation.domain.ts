@@ -12,23 +12,23 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type TmEscalationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class TmEscalationDomain extends EventQueueService<TmEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GSkillsToEmp, TmEscalationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GSkillsToEmp) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GSkillsToEmp;
-    originalGridData: (GSkillsToEmp) [];
-    newRecord: boolean;
-    queryData: QueryType;
-    userData: QueryType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (GSkillsToEmp) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GSkillsToEmp,
+    originalGridData: (GSkillsToEmp) [],
+    newRecord: boolean,
+    queryData: QueryType,
+    userData: QueryType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -163,11 +163,11 @@ export class TmEscalationDomain extends EventQueueService<TmEscalationDomainEven
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

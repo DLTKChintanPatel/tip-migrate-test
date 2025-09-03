@@ -39,17 +39,17 @@ import { TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComp
 })
 
 export class FmeActionHistoryComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    fmeActionHistoryGridContainer: string;
-    fmeActionHistoryGenericName: string;
-    fmeActionHistoryData: FmeAging[];
+    fmeActionHistoryGridContainer: string,
+    fmeActionHistoryGenericName: string,
+    fmeActionHistoryData: FmeAging[],
     fmeActionHistoryGridHelper: GridHelper;
     @ViewChild(GridComponent) fmeActionHistoryGrid: GridComponent;
     @ViewChild(DxHtmlEditorComponent) commentHtmlEditor: DxHtmlEditorComponent;
-    fmeActionHistoryGridConfig: TipGridConfig<FmeAging>;
-    fmeRecord: ExtendedFmeRecord;
+    fmeActionHistoryGridConfig: TipGridConfig<FmeAging>,
+    fmeRecord: ExtendedFmeRecord,
     departmentMap: Map<string, string>;
-    currentActionHistoryComments: string;
-    commentsAttachSettings: TipAttachmentSettings;
+    currentActionHistoryComments: string,
+    commentsAttachSettings: TipAttachmentSettings,
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
@@ -96,7 +96,7 @@ export class FmeActionHistoryComponent extends FailureModeEffectsCommonControlle
                 dataGrid.deselectRows(selectedKeys);
             }
             const params: FmeActionHistoryListRequestDTO = {
-                "fmesn":        this.fmeRecord.fmesn,
+                "fmesn": this.fmeRecord.fmesn,
                 "businessUnit": this.userData.businessUnit
             };
             this.fmeActionHistoryService.getFmeActionHistoryList(params).subscribe(data => {
@@ -160,9 +160,9 @@ export class FmeActionHistoryComponent extends FailureModeEffectsCommonControlle
         this.currentActionHistoryComments = "";
         if (mtsn > 0) {
             let params: MemoRequestDTO = {
-                "mtsn":         mtsn,
-                "moduleType":   "FME",
-                "rStatus":      "A",
+                "mtsn": mtsn,
+                "moduleType": "FME",
+                "rStatus": "A",
                 "businessUnit": this.userData.businessUnit
             };
             this.fmeActionHistoryService.getMemo(params).subscribe(data => {
@@ -177,21 +177,20 @@ export class FmeActionHistoryComponent extends FailureModeEffectsCommonControlle
 
     setActionHistoryAttachmentSetting(attachmentGrp?: number): void {
         this.commentsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "FME",
+            "isViewOnly": true,
+            "moduleType": "FME",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       attachmentGrp ? attachmentGrp : 0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": attachmentGrp ? attachmentGrp : 0,
+            "viewingDoc": false
         };
     }
 
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType): void {
-        this.infoDrillDown.loadComponent()
-            .then(component => {
+        this.infoDrillDown.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
                     drilldownValue: drilldownValue,

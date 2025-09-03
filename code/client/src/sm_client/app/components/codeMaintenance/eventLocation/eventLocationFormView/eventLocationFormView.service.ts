@@ -5,7 +5,7 @@ import {EventLocationUpdateRequestDTO} from "src/sm_client/app/common/dataservic
 import {map} from "rxjs/operators";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class EventLocationFormViewService {
@@ -16,7 +16,7 @@ export class EventLocationFormViewService {
     }
 
     saveEventLocation(params: EventLocationUpdateRequestDTO) {
-        return this.angularDataService.saveOrUpdateEventLocation(params)
+        return this.angularDataService.saveOrUpdateEventLocation(params);
             .pipe(map(response => response.body));
     }
 }

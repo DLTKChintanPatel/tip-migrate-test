@@ -19,14 +19,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class CapabilityCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    capabilityCodeFormViewService: CapabilityCodeFormViewService;
-    angularDataService: AngularDataService;
-    domain: CapabilityCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newCapabilityCodeRecord: any;
-    record: any;
-    vari: any[];
+    capabilityCodeFormViewService: CapabilityCodeFormViewService,
+    angularDataService: AngularDataService,
+    domain: CapabilityCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newCapabilityCodeRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -65,7 +65,7 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
             return;
         }
         if (!this.domain.newRecord) {
-            this.updateRecord()
+            this.updateRecord();
         } else {
             this.createRecord();
         }
@@ -73,18 +73,17 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
 
     createRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":                 this.record.statusCode,
-            "description":          this.record.statusDesc,
-            "businessUnit":         this.record.businessUnit
+            "code": this.record.statusCode,
+            "description": this.record.statusDesc,
+            "businessUnit": this.record.businessUnit
         };
 
-        this.capabilityCodeFormViewService.createCapability( params )
-            .subscribe( data => {
+        this.capabilityCodeFormViewService.createCapability( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdatecapabilityCode: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CAPABILITY_CODE);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let srpCodeStatusRecord = data.srpCodeStatus;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(srpCodeStatusRecord, this.filterBy.bind(this));
@@ -96,19 +95,18 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
 
     updateRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":                 this.record.statusCode,
-            "description":          this.record.statusDesc,
+            "code": this.record.statusCode,
+            "description": this.record.statusDesc,
             "isDescriptionChanged": true,
-            "businessUnit":         this.record.businessUnit
+            "businessUnit": this.record.businessUnit
         };
 
-        this.capabilityCodeFormViewService.updateCapability( params )
-            .subscribe( data => {
+        this.capabilityCodeFormViewService.updateCapability( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdatecapabilityCode: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CAPABILITY_CODE);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let srpCodeStatusRecord = data.srpCodeStatus;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(srpCodeStatusRecord, this.filterBy.bind(this));
@@ -131,8 +129,8 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -140,8 +138,8 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -158,7 +156,7 @@ export class CapabilityCodeFormView extends BaseComponentController implements O
     }
 
     isDescFieldDisabled() {
-        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent()
-            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit)
+        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent();)
+            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit);
     }
 }

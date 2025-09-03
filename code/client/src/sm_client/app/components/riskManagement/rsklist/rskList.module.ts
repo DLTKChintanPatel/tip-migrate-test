@@ -28,6 +28,6 @@ import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicCompone
         RskListComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class RskListModule {}

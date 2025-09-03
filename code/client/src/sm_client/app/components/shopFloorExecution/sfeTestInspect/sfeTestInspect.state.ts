@@ -13,7 +13,7 @@ import { SfeTestInspectComponent } from "./sfeTestInspect.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { SfeTestInspectComponent } from "./sfeTestInspect.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/sfetestinspect'])
+// this.router.navigate(['/sfetestinspect']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeTestInspect')])
+// this.router.navigate([this.navigationService.getRouteForState('sfeTestInspect')]);

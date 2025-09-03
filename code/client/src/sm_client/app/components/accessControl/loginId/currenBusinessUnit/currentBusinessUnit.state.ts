@@ -9,11 +9,11 @@ import { CurrentBusinessUnitComponent } from "./currentBusinessUnit.component";
 
   name: "app.accesscontrol.loginid.currentbusinessunit",
   url: "/currentbusinessunit",
-  component: CurrentBusinessUnitComponent,
+  component: CurrentBusinessUnitComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { CurrentBusinessUnitComponent } from "./currentBusinessUnit.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/currentbusinessunit'])
+// this.router.navigate(['/currentbusinessunit']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('currentBusinessUnit')])
+// this.router.navigate([this.navigationService.getRouteForState('currentBusinessUnit')]);

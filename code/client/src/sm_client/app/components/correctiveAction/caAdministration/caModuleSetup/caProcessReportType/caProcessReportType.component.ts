@@ -23,17 +23,17 @@ import {CaProcessReportRequestDTO} from "src/sm_client/app/common/dataservice/dt
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
 export class CaProcessReportType extends CaProcessReportTypeCommonController implements OnInit, OnDestroy{
-    caProcessReportTypeService: CaProcessReportTypeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CaProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    caProcessReportTypeService: CaProcessReportTypeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CaProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
-    booleanFields: string[]
+    booleanFields: string[],
 
     constructor(caProcessReportTypeService: CaProcessReportTypeService, angularDataService: AngularDataService,
                 caProcessReportTypeDomain: CaProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -107,21 +107,20 @@ export class CaProcessReportType extends CaProcessReportTypeCommonController imp
         let params: CaProcessReportUpdateSaveRequestDTO = {
             "caProcessReportRecord": {
                 ...this.domain.record,
-                ...this.prepareAllCheckboxParams(this.booleanFields)
+                ...this.prepareAllCheckboxParams(this.booleanFields);
             },
-            "businessUnit":           this.domain.record.businessUnit,
-            "isNew":                  this.domain.newRecord
+            "businessUnit": this.domain.record.businessUnit,
+            "isNew": this.domain.newRecord
         };
 
-        this.caProcessReportTypeService.updateSaveCaProcessReportRecord( params )
-            .subscribe( data => {
+        this.caProcessReportTypeService.updateSaveCaProcessReportRecord( params ).subscribe( data => {
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let caProcessReportRecord = data.caProcessReportRecord;
                     this.updateCaProcessReportTypeGridData(caProcessReportRecord);
                     this.domain.saveCancel();
-                    this.setRecord(caProcessReportRecord)
+                    this.setRecord(caProcessReportRecord);
                 }
             } );
     }
@@ -150,8 +149,7 @@ export class CaProcessReportType extends CaProcessReportTypeCommonController imp
 
     triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_TYPE_WITH_RELATIONS_CONFIRM;
-        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSegment();
                 }
@@ -160,12 +158,11 @@ export class CaProcessReportType extends CaProcessReportTypeCommonController imp
 
     deleteSegment() {
         let params: CaProcessReportRequestDTO = {
-            "caRptType":   this.domain.currentSelectedRecord.caRptType,
+            "caRptType": this.domain.currentSelectedRecord.caRptType,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
-        this.caProcessReportTypeService.deleteCaProcessReportRecord( params )
-            .subscribe( data => {
+        this.caProcessReportTypeService.deleteCaProcessReportRecord( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateComplaintCode: ', data );
                 if ( data.message ) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

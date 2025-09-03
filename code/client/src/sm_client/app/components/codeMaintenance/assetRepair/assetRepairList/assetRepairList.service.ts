@@ -4,7 +4,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class AssetRepairListService {
@@ -17,120 +17,120 @@ export class AssetRepairListService {
     getListGridColumns(lang: Map<string, string>) {
       let columns : Array<TipGridColumn> = [
           {
-				"id":	'assetRepairListGrid1',
+				"id": 'assetRepairListGrid1',
               "alignment": 'center',
               "dataField": 'toolNum',
-              "caption":   lang["ASSET_NUMBER"]
+              "caption": lang["ASSET_NUMBER"]
           },
           {
-				"id":	'assetRepairListGrid2',
+				"id": 'assetRepairListGrid2',
               "alignment": 'center',
               "dataField": 'workOrder',
-              "caption":   lang["WORK_ORDER"]
+              "caption": lang["WORK_ORDER"]
 
           },
           {
-				"id":	'assetRepairListGrid3',
+				"id": 'assetRepairListGrid3',
               "alignment": 'center',
               "dataField": 'repairStartDate',
-              "caption":   lang["DATE_REPAIR_STARTED"],
-              "dataType":  'date'
+              "caption": lang["DATE_REPAIR_STARTED"],
+              "dataType": 'date'
           },
           {
-				"id":	'assetRepairListGrid4',
+				"id": 'assetRepairListGrid4',
               "alignment": 'center',
               "dataField": 'repairHrs',
-              "caption":   lang["REPAIR_HOURS"]
+              "caption": lang["REPAIR_HOURS"]
           },
           {
-				"id":	'assetRepairListGrid5',
+				"id": 'assetRepairListGrid5',
               "alignment": 'center',
               "dataField": 'repairCost',
-              "caption":   lang["REPAIR_COST"]
+              "caption": lang["REPAIR_COST"]
           },
           {
-				"id":	'assetRepairListGrid6',
+				"id": 'assetRepairListGrid6',
               "alignment": 'center',
               "dataField": 'repairCode',
-              "caption":   lang["REPAIR_CODE"]
+              "caption": lang["REPAIR_CODE"]
           },
           {
-				"id":	'assetRepairListGrid7',
+				"id": 'assetRepairListGrid7',
               "alignment": 'center',
               "dataField": 'loginid',
-              "caption":   lang["LOGIN_ID"]
+              "caption": lang["LOGIN_ID"]
           },
           {
-				"id":	'assetRepairListGrid8',
+				"id": 'assetRepairListGrid8',
               "alignment": 'center',
               "dataField": 'repairedBy',
-              "caption":   lang["REPAIRED_BY"]
+              "caption": lang["REPAIRED_BY"]
           },
           {
-				"id":	'assetRepairListGrid9',
+				"id": 'assetRepairListGrid9',
               "alignment": 'center',
               "dataField": 'ncsn',
-              "caption":   lang["NC_SEQUENCE_NUMBER"]
+              "caption": lang["NC_SEQUENCE_NUMBER"]
           },
           {
-				"id":	'assetRepairListGrid10',
+				"id": 'assetRepairListGrid10',
               "alignment": 'center',
               "dataField": 'categoryCode',
-              "caption":   lang["CATEGORY_CODE"]
+              "caption": lang["CATEGORY_CODE"]
           },
           {
-				"id":	'assetRepairListGrid11',
+				"id": 'assetRepairListGrid11',
               "alignment": 'center',
               "dataField": 'purchaseOrder',
-              "caption":   lang["PURCHASE_ORDER"]
+              "caption": lang["PURCHASE_ORDER"]
           },
           {
-				"id":	'assetRepairListGrid12',
+				"id": 'assetRepairListGrid12',
               "alignment": 'center',
               "dataField": 'replaceByToolNum',
-              "caption":   lang["REPLACED_BY_ASSET_NUMBER"]
+              "caption": lang["REPLACED_BY_ASSET_NUMBER"]
           },
           {
-				"id":	'assetRepairListGrid13',
+				"id": 'assetRepairListGrid13',
               "alignment": 'center',
               "dataField": 'gtype',
-              "caption":   lang["TOOL_TYPE"]
+              "caption": lang["TOOL_TYPE"]
           },
           {
-				"id":	'assetRepairListGrid14',
+				"id": 'assetRepairListGrid14',
               "alignment": 'center',
               "dataField": 'ncRequired',
-              "caption":   lang["NONCONFORMANCE_REQ"]
+              "caption": lang["NONCONFORMANCE_REQ"]
           },
           {
-				"id":	'assetRepairListGrid15',
+				"id": 'assetRepairListGrid15',
               "alignment": 'center',
               "dataField": 'replaceAction',
-              "caption":   lang["REPLACEMENT_ACTION"]
+              "caption": lang["REPLACEMENT_ACTION"]
           },
           {
-				"id":	'assetRepairListGrid16',
+				"id": 'assetRepairListGrid16',
               "alignment": 'center',
               "dataField": 'dateRevised',
-              "caption":   lang["DATE_REVISED"]
+              "caption": lang["DATE_REVISED"]
           },
           {
-				"id":	'assetRepairListGrid17',
+				"id": 'assetRepairListGrid17',
               "alignment": 'center',
               "dataField": 'revisedBy',
-              "caption":   lang["REVISED_BY"]
+              "caption": lang["REVISED_BY"]
           },
           {
-				"id":	'assetRepairListGrid18',
+				"id": 'assetRepairListGrid18',
               "alignment": 'center',
               "dataField": 'repairEndDate',
-              "caption":   lang["DATE_REPAIR_COMPLETED"]
+              "caption": lang["DATE_REPAIR_COMPLETED"]
           },
           {
-				"id":	'assetRepairListGrid19',
+				"id": 'assetRepairListGrid19',
               "alignment": 'center',
               "dataField": 'businessUnit',
-              "caption":   lang["BUSINESS_UNIT"]
+              "caption": lang["BUSINESS_UNIT"]
           }];
       return columns;
   }

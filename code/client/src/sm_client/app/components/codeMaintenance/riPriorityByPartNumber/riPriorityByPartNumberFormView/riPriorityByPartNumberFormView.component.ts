@@ -32,16 +32,16 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class RiPriorityByPartNumberFormView extends BaseComponentController implements OnInit, OnDestroy {
-    riPriorityByPartNumberFormViewService: RiPriorityByPartNumberFormViewService;
-    angularDataService: AngularDataService;
-    domain: RiPriorityByPartNumberDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newRiPriorityByPartNumberRecord: any;
-    record: RiPriorityWithNamesDTO;
-    vari: any[];
-    readOnly: boolean;
-    partNumberMRUValues: string[];
+    riPriorityByPartNumberFormViewService: RiPriorityByPartNumberFormViewService,
+    angularDataService: AngularDataService,
+    domain: RiPriorityByPartNumberDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newRiPriorityByPartNumberRecord: any,
+    record: RiPriorityWithNamesDTO,
+    vari: any[],
+    readOnly: boolean,
+    partNumberMRUValues: string[],
     priorityComboList: string[];
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -103,7 +103,7 @@ export class RiPriorityByPartNumberFormView extends BaseComponentController impl
         this.updateMRUs();
         let params = {
             "riPriorityRecord": this.copyAndConvertDataForServer(this.record),
-            "isNew":            this.domain.newRecord
+            "isNew": this.domain.newRecord
         };
 
         this.riPriorityByPartNumberFormViewService.saveOrUpdateRiPriority(params).subscribe(data => {
@@ -133,8 +133,8 @@ export class RiPriorityByPartNumberFormView extends BaseComponentController impl
     updateRiRecordsPrioritys() {
         let params = {
             "riPriorityRecord": this.copyAndConvertDataForServer(this.record),
-            "loginId":          this.userData.loginId,
-            "businessUnit":     this.userData.businessUnit
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.riPriorityByPartNumberFormViewService.updateRiRecordsPriority(params).subscribe(data => {
@@ -164,8 +164,8 @@ export class RiPriorityByPartNumberFormView extends BaseComponentController impl
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -173,8 +173,8 @@ export class RiPriorityByPartNumberFormView extends BaseComponentController impl
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

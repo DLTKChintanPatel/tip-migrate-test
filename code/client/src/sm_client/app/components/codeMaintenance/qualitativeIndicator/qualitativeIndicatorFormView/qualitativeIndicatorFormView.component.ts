@@ -20,14 +20,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class QualitativeIndicatorFormView extends BaseComponentController implements OnInit, OnDestroy {
-    qualitativeIndicatorFormViewService: QualitativeIndicatorFormViewService;
-    angularDataService: AngularDataService;
-    domain: QualitativeIndicatorDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newQualitativeIndicatorRecord: any;
-    record: any;
-    vari: any[];
+    qualitativeIndicatorFormViewService: QualitativeIndicatorFormViewService,
+    angularDataService: AngularDataService,
+    domain: QualitativeIndicatorDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newQualitativeIndicatorRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -66,7 +66,7 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
             return;
         }
         if (!this.domain.newRecord) {
-            this.updateRecord()
+            this.updateRecord();
         } else {
             this.createRecord();
         }
@@ -74,19 +74,18 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
 
     createRecord() {
         let params : CodeCreateRequestDTO = {
-            "code":                 this.record.qicCode,
-            "description":          this.record.qicDesc,
-            "loginId":              this.userData.loginId,
-            "businessUnit":         this.userData.businessUnit
+            "code": this.record.qicCode,
+            "description": this.record.qicDesc,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
         };
 
-        this.qualitativeIndicatorFormViewService.createQICCode( params )
-            .subscribe( data => {
+        this.qualitativeIndicatorFormViewService.createQICCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdatequalitativeIndicator: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].QUALITATIVE_CODE);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let srQICCodesRecord = data.srQICCodes;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(srQICCodesRecord, this.filterBy.bind(this));
@@ -98,20 +97,19 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
 
     updateRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":                 this.record.qicCode,
-            "description":          this.record.qicDesc,
+            "code": this.record.qicCode,
+            "description": this.record.qicDesc,
             "isDescriptionChanged": true,
-            "loginId":              this.userData.loginId,
-            "businessUnit":         this.record.businessUnit
+            "loginId": this.userData.loginId,
+            "businessUnit": this.record.businessUnit
         };
 
-        this.qualitativeIndicatorFormViewService.updateQICCode( params )
-            .subscribe( data => {
+        this.qualitativeIndicatorFormViewService.updateQICCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdatequalitativeIndicator: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].QUALITATIVE_CODE);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let srQICCodesRecord = data.srQICCodes;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(srQICCodesRecord, this.filterBy.bind(this));
@@ -134,8 +132,8 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -143,8 +141,8 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -161,7 +159,7 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
     }
 
     isDescFieldDisabled() {
-        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent()
-            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit)
+        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent();)
+            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit);
     }
 }

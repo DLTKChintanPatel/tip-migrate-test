@@ -26,15 +26,15 @@ import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.mod
 import { GCharMngmntPartNumRel } from 'src/sm_client/app/common/dataservice/domain/gCharMngmntPartNumRel.model';
 
 export class CharManagementCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    charManagementService: CharManagementService;
-    domain: CharManagementDomain;
-    gridListContainer: string;
-    completedDrawingDeleteOrReactivate: boolean;
-    inputElem: HTMLElement;
+    messageDialogBoxService: MessageDialogBoxService,
+    charManagementService: CharManagementService,
+    domain: CharManagementDomain,
+    gridListContainer: string,
+    completedDrawingDeleteOrReactivate: boolean,
+    inputElem: HTMLElement,
     fromModule: string;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
+    stateParams: any,
     activeBubbleColor: string;
 
     constructor(name: string, charManagementService: CharManagementService, navigationService : NavigationService, charManagementDomain: CharManagementDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -88,23 +88,23 @@ export class CharManagementCommonController extends BaseComponentController {
     initNewRecord(self, fileName) : void {
         let setupParams : any = this.domain.getIpRiSetup(this.fromModule);
         self.charManagementRecord = {
-            "drawingNo":        "",
-            "drawingRev":       "",
-            "firstarticle":     "F",
-            "lotByLot":         "T",
-            "engineering":      "F",
-            "periodicInsp":     "F",
+            "drawingNo": "",
+            "drawingRev": "",
+            "firstarticle": "F",
+            "lotByLot": "T",
+            "engineering": "F",
+            "periodicInsp": "F",
             "appliesToCertify": "F",
-            "sourceInsp":       "F",
-            "planCode":         setupParams.sampMthdDflt ? setupParams.sampMthdDflt : "",
-            "classification":   setupParams.dfltClassification ? setupParams.dfltClassification : "",
-            "aql":              setupParams.aqlDflt ? setupParams.aqlDflt : "",
-            "inspectionLevel":  setupParams.inspLevelDflt ? setupParams.inspLevelDflt : "",
-            "isComplete":       "F",
-            "periodType":       "N",
-            "rStatus":          "A",
-            "fileName":         fileName,
-            "businessUnit":     self.userData.businessUnit,
+            "sourceInsp": "F",
+            "planCode": setupParams.sampMthdDflt ? setupParams.sampMthdDflt : "",
+            "classification": setupParams.dfltClassification ? setupParams.dfltClassification : "",
+            "aql": setupParams.aqlDflt ? setupParams.aqlDflt : "",
+            "inspectionLevel": setupParams.inspLevelDflt ? setupParams.inspLevelDflt : "",
+            "isComplete": "F",
+            "periodType": "N",
+            "rStatus": "A",
+            "fileName": fileName,
+            "businessUnit": self.userData.businessUnit,
             "sensitivityLevel": "M"
         };
 
@@ -253,24 +253,22 @@ export class CharManagementCommonController extends BaseComponentController {
             }
             record.dateExpires = dateToFrmtDate(record.dateExpires);
             let params = {
-                "charManagement":                     record,
-                "newRecord":                          this.domain.newRecord,
-                "businessUnit":                       this.userData.businessUnit,
-                "bubbles":                            this.domain.updatedBubbleList,
+                "charManagement": record,
+                "newRecord": this.domain.newRecord,
+                "businessUnit": this.userData.businessUnit,
+                "bubbles": this.domain.updatedBubbleList,
                 "completedDrawingDeleteOrReactivate": this.completedDrawingDeleteOrReactivate,
-                "deleting":                         !this.domain.isReactivating,
+                "deleting": !this.domain.isReactivating,
                 savePartNumberRelList,
                 partNumberRelList
             };
 
-            return firstValueFrom(this.charManagementService.saveOrUpdateCharManagement(params))
-                .then(data => {
+            return firstValueFrom(this.charManagementService.saveOrUpdateCharManagement(params)).then(data => {
                     if (data.message && data.message != "PREVIOUS_PART_NUM_ASSOCIATION_WILL_BE_USED") {
                         if (data.message == "DUPLICATE_CHAR_MANAGEMENT_RECORD_EXISTS" && self.domain.bubbleList
                             && self.domain.bubbleList.length > 0) {
                             let message = self.getVariMessage("EXISTING_PRIOR_REVISION_DRAWING_EXIST_VIEW_DIFFERENCES");
-                            self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL)
-                                .then(response => {
+                            self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(response => {
                                     if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
                                         if (compareDrawings) {
                                             compareDrawings(data.bubbles, this.domain.formViewScope);
@@ -294,8 +292,8 @@ export class CharManagementCommonController extends BaseComponentController {
                             if (self.domain.newRecord) {
                                 let uploadParams = {
                                     "charManagementPk": data.charManagement.gCharManagementPk,
-                                    "fileName":         data.charManagement.fileName,
-                                    "businessUnit":     self.userData.businessUnit
+                                    "fileName": data.charManagement.fileName,
+                                    "businessUnit": self.userData.businessUnit
                                 };
                                 self.charManagementService.updateCharManagementDrawing(self.domain.fileRef, uploadParams) // using angularDataService to enable the loading screen
                                     .subscribe(response => {
@@ -344,7 +342,7 @@ export class CharManagementCommonController extends BaseComponentController {
                 : "DELETE_RECORD_CONFIRM";
             message = this.getVariMessage(message);
         } else {
-            message = (self.domain.currentSelectedRecord.isComplete === 'T') ? this.getVariMessage("REACTIVATE_ENTIRE_DRAWING_WHILE_COMPLETED_DRAWING_REACTIVATION")
+            message = (self.domain.currentSelectedRecord.isComplete === 'T') ? this.getVariMessage("REACTIVATE_ENTIRE_DRAWING_WHILE_COMPLETED_DRAWING_REACTIVATION");
                 : this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE").replace("%1%", this.getVariMessage("DRAWING_NO"));
         }
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
@@ -372,7 +370,7 @@ export class CharManagementCommonController extends BaseComponentController {
                     }
                     self.saveRecord(self.domain.currentSelectedRecord, {
                         "savePartNumberRelList": true,
-                        "partNumberRelList":     partNumberRelList,
+                        "partNumberRelList": partNumberRelList,
                         "partNumberListUpdateCallback": null
                     });
                 });
@@ -530,7 +528,7 @@ export class CharManagementCommonController extends BaseComponentController {
 
     getDefaultBubbleAdditionalProperties() {
         return {
-            "selectedPartNumberPkList":   [],
+            "selectedPartNumberPkList": [],
             "deselectedPartNumberPkList": []
         };
     }
@@ -551,8 +549,8 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     getPartRevision(inspectionType: string, partRevision: string): string {
-        return this.checkIgnorePartRev(inspectionType) || !partRevision?.trim()
-            ? this.getSubstPartRev(inspectionType)
+        return this.checkIgnorePartRev(inspectionType) || !partRevision?.trim();
+            ? this.getSubstPartRev(inspectionType);
             : partRevision;
     }
 
@@ -659,8 +657,8 @@ export class CharManagementCommonController extends BaseComponentController {
         this.domain.bubbleList.filter(bubble => bubble.rStatus == 'A' &&
                 bubble.bubbleState == 'N' &&
                 lodash
-                    .get(bubble, "bubbleAdditionalProperties.deselectedPartNumberPkList", [])
-                    .includes(partNumberRow.gCharMngmntPartNumRelPk))
+                    .get(bubble, "bubbleAdditionalProperties.deselectedPartNumberPkList", []);
+                    .includes(partNumberRow.gCharMngmntPartNumRelPk));
             .forEach(bubble => {
                 lodash.remove(lodash.get(bubble, "bubbleAdditionalProperties.deselectedPartNumberPkList", []),
                     a => a == partNumberRow.gCharMngmntPartNumRelPk);
@@ -669,8 +667,8 @@ export class CharManagementCommonController extends BaseComponentController {
         this.domain.bubbleList.filter(bubble => bubble.rStatus == 'A' &&
             bubble.bubbleState == 'A' &&
             lodash
-                .get(bubble, "bubbleAdditionalProperties.selectedPartNumberPkList", [])
-                .includes(partNumberRow.gCharMngmntPartNumRelPk))
+                .get(bubble, "bubbleAdditionalProperties.selectedPartNumberPkList", []);
+                .includes(partNumberRow.gCharMngmntPartNumRelPk));
             .forEach(bubble => {
                 lodash.remove(lodash.get(bubble, "bubbleAdditionalProperties.selectedPartNumberPkList", []),
                     a => a == partNumberRow.gCharMngmntPartNumRelPk);
@@ -682,7 +680,7 @@ export class CharManagementCommonController extends BaseComponentController {
                     formViewScope.stage.update();
                     bubble.bubbleAdditionalProperties.deselectedPartNumberPkList = lodash.filter(partNumList, (rec) => {
                         return !lodash
-                            .get(bubble, "bubbleAdditionalProperties.selectedPartNumberPkList", [])
+                            .get(bubble, "bubbleAdditionalProperties.selectedPartNumberPkList", []);
                             .includes(rec.gCharMngmntPartNumRelPk) && rec.gCharMngmntPartNumRelPk != partNumberRow.gCharMngmntPartNumRelPk;
                     }).map(element => element.gCharMngmntPartNumRelPk);
                     bubble.bubbleAdditionalProperties.selectedPartNumberPkList = [];
@@ -711,7 +709,7 @@ export class CharManagementCommonController extends BaseComponentController {
     loadActivePartNumRelList() {
         let params = {
             "gCharManagementPkList": [],
-            "businessUnit":          this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         params.gCharManagementPkList.push(this.domain.currentSelectedRecord.gCharManagementPk);
         return firstValueFrom(this.charManagementService.getCharManagementActivePartNumRelList(params)).then(data => {
@@ -725,7 +723,7 @@ export class CharManagementCommonController extends BaseComponentController {
     loadCharMngmntAllBubbles() {
         let params = {
             "gCharManagementPkList": [],
-            "businessUnit":          this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         params.gCharManagementPkList.push(this.domain.currentSelectedRecord.gCharManagementPk);
         return firstValueFrom(this.charManagementService.getCharManagementAllBubbles(params)).then(data => {
@@ -738,18 +736,17 @@ export class CharManagementCommonController extends BaseComponentController {
     }
     createCharMngmntPartNumRel(partNumber, partRevision, gCharManagementPk, businessUnit, gCharMngmntPartNumRelPk, rStatus) {
         return {
-            "partNumber":              partNumber,
-            "partRevision":            partRevision,
-            "gCharManagementPk":       gCharManagementPk,
-            "businessUnit":            businessUnit,
+            "partNumber": partNumber,
+            "partRevision": partRevision,
+            "gCharManagementPk": gCharManagementPk,
+            "businessUnit": businessUnit,
             "gCharMngmntPartNumRelPk": gCharMngmntPartNumRelPk,
-            "rStatus":                 rStatus
+            "rStatus": rStatus
         };
     }
 
     openPartNumberFindForm() {
-        this.domain.partNumberFindForm.loadComponent()
-        .then(component => {
+        this.domain.partNumberFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -766,8 +763,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     openSupplierFindForm() {
-        this.domain.supplierFindForm.loadComponent()
-        .then(component => {
+        this.domain.supplierFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -790,8 +786,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     openCustomerFindForm() {
-        this.domain.customerFindForm.loadComponent()
-        .then(component => {
+        this.domain.customerFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -805,8 +800,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     openManufacturerFindForm() {
-        this.domain.manufacturerFindForm.loadComponent()
-        .then(component => {
+        this.domain.manufacturerFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -820,8 +814,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     insertPoNumber() {
-        this.domain.poNumberFindForm.loadComponent()
-        .then(component => {
+        this.domain.poNumberFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -835,8 +828,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     openOperationFindForm() {
-        this.domain.operationFindForm.loadComponent()
-        .then(component => {
+        this.domain.operationFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -850,8 +842,7 @@ export class CharManagementCommonController extends BaseComponentController {
     }
 
     openProcessCodeFindForm() {
-        this.domain.processFindForm.loadComponent()
-        .then(component => {
+        this.domain.processFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
     }

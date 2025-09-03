@@ -6,7 +6,7 @@ import { GtCommCritRequestDTO } from 'src/sm_client/app/common/dataservice/dto/g
 import { GtCommCritResponseDTO } from 'src/sm_client/app/common/dataservice/dto/gtCommCritResponseDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CommonCalibrationQueryService {
     constructor (public angularDataService: AngularDataService) {

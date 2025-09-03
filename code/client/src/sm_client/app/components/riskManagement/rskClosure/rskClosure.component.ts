@@ -28,7 +28,7 @@ import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/ti
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 interface RskClosureApqRecord extends ExtendedRskRecord {
-    closureComment?: string,
+    closureComment?: string
 }
 
 @Component({
@@ -47,12 +47,12 @@ interface RskClosureApqRecord extends ExtendedRskRecord {
     ]
 })
 export class RskClosureComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    rskRecord: RskClosureApqRecord;
-    generalView: TipQaUiElement[];
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsGeneralView: TipUiSortableOptions;
-    closureAttachSettings: TipAttachmentSettings;
-    receiving: boolean;
+    rskRecord: RskClosureApqRecord,
+    generalView: TipQaUiElement[],
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsGeneralView: TipUiSortableOptions,
+    closureAttachSettings: TipAttachmentSettings,
+    receiving: boolean,
     updating: boolean;
     
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
@@ -241,15 +241,15 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     initAttachmentBars (): void {
         let isViewOnly: boolean = this.isClosureViewOnly();
         this.closureAttachSettings = {
-            "isViewOnly":          isViewOnly,
-            "moduleType":          "RSK",
+            "isViewOnly": isViewOnly,
+            "moduleType": "RSK",
             "canInsertAttachment": !isViewOnly,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.closureAttachSettings);
@@ -264,10 +264,10 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
         if (this.domain.getRskType()?.typeRev) {
             return this.loadCustomElements().then(() => {
                 let params: LoadLayoutRequestDTO = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     this.domain.getRskType().type,
-                    "typeRev":      this.domain.getRskType().typeRev,
+                    "loginId": this.userData.loginId,
+                    "screenName": this.name,
+                    "typeCode": this.domain.getRskType().type,
+                    "typeRev": this.domain.getRskType().typeRev,
                     "businessUnit": this.userData.businessUnit
                 };
                 return super.loadUILayout(params).then(result => {
@@ -304,10 +304,10 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
         let uiLayoutString: string = JSON.stringify(uiLayout);
 
         let params: SaveLayoutRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     this.domain.getRskType().type,
-            "typeRev":      this.domain.getRskType().typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": this.domain.getRskType().type,
+            "typeRev": this.domain.getRskType().typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -326,7 +326,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     loadMemoTextOfClosureTab(): void {
         this.rskRecord.closureComment = null;
         this.getMemoTextByMtsn(this.rskRecord.closureMtsn).then(data => {
-            this.rskRecord.closureComment = data.text;
+            this.rskRecord.closureComment = data.text
         });
     }
 
@@ -351,14 +351,14 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
         }
 
         let rskRecordParams: RskCreateOrUpdateRequestDTO = {
-            "rskRecord":               this.getReadOnlyRskRecordOnThisScreen() as RskRecord,
-            "isCreating":              this.domain.isRskCreating,
-            "isUpdating":              this.domain.isRskUpdating,
-            "isDeleting":              false,
+            "rskRecord": this.getReadOnlyRskRecordOnThisScreen() as RskRecord,
+            "isCreating": this.domain.isRskCreating,
+            "isUpdating": this.domain.isRskUpdating,
+            "isDeleting": false,
             "userAcceptedAllWarnings": userAcceptedAllWarnings,
-            "businessUnit":            this.userData.businessUnit,
-            "conditions":              this.getListQueryConditions(),
-            "closureCommentText":      this.rskRecord.closureComment
+            "businessUnit": this.userData.businessUnit,
+            "conditions": this.getListQueryConditions(),
+            "closureCommentText": this.rskRecord.closureComment
         };
         this.formatDatesToString(rskRecordParams.rskRecord);
 
@@ -377,10 +377,9 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
                     this.setDomainRskDataAndRecord(data.rskData);
                 }
                 this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
-                this.saveCustomElementsData(this.domain.getRskRecord())
-                    .then(() => {
+                this.saveCustomElementsData(this.domain.getRskRecord()).then(() => {
                         this.saveDataCompleted(data.rskData, data.rskListRow, rskRecordParams.isCreating);
-                        this.initializeRskClosureFields()
+                        this.initializeRskClosureFields();
                     });
             }
         });
@@ -419,7 +418,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
 
     getRemoveableFieldsFromAdminDrawer(): any {
         return {
-            'rskDocumentCompleted': 'generalView'
+            'rskDocumentCompleted'!: 'generalView';
         };
     }
 
@@ -427,76 +426,76 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
         this.adminDrawerView = [];
         this.generalView = [
             {
-                "id":                      "whoModified",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "REVISED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "whoModified",
-                "width":                   "col-xs-6 col-sm-3 col-md-2",
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "whoModified",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "REVISED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.rskRecord,
+                "bindValue": "whoModified",
+                "width": "col-xs-6 col-sm-3 col-md-2",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownRevisedBy.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":                      "dateModified",
-                "elementType":             "datetime",
-                "displayLabelID":          "DATE_REVISED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "dateModified",
-                "width":                   "col-xs-6 col-sm-3 col-md-2",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateModified",
+                "elementType": "datetime",
+                "displayLabelID": "DATE_REVISED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.rskRecord,
+                "bindValue": "dateModified",
+                "width": "col-xs-6 col-sm-3 col-md-2",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":                      "rskDocumentCompleted",
-                "elementType":             "checkbox",
-                "displayLabelID":          "RSK_DOCUMENT_COMPLETE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskDocumentCompleted",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "rskDocumentCompleted",
+                "elementType": "checkbox",
+                "displayLabelID": "RSK_DOCUMENT_COMPLETE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskDocumentCompleted",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isRequired":              true,
-                "helpdoc_key":             "RSKP_DOCUMENT_COMPLETE"
+                "isRequired": true,
+                "helpdoc_key": "RSKP_DOCUMENT_COMPLETE"
             },
             {
-                "id":                      "closureComment",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "CLOSURE_COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              this.isClosureViewOnly(),
-                "attachmentSettings":      this.closureAttachSettings,
-                "attachmentSaveEvent":     this.saveClosureAttachments.bind(this),
-                "dataSource":              this.rskRecord,
-                "bindValue":               "closureComment",
-                "width":                   "col-md-12",
-                "ngChangeEvent":           this.updateClosureComment.bind(this),
-                "zoomMemoEvent":            this.openZoomMemoForm.bind(this),
-                "disableResize":           this.isClosureViewOnly(),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "closureComment",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "CLOSURE_COMMENTS",
+                "isVisible": true,
+                "isReadOnly": this.isClosureViewOnly(),
+                "attachmentSettings": this.closureAttachSettings,
+                "attachmentSaveEvent": this.saveClosureAttachments.bind(this),
+                "dataSource": this.rskRecord,
+                "bindValue": "closureComment",
+                "width": "col-md-12",
+                "ngChangeEvent": this.updateClosureComment.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
+                "disableResize": this.isClosureViewOnly(),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CLOSURE_COMMENTS"
+                "helpdoc_key": "CLOSURE_COMMENTS"
             }
         ];
         if (this.isFromUIConfig && this.rskTypeDomain) {
@@ -519,13 +518,12 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     }
 
     openAddDataSegment(): void {
-        this.dataSegmentFindForm.loadComponent()
-            .then(element => super.addDataSegment(element))
+        this.dataSegmentFindForm.loadComponent().then(element => super.addDataSegment(element));
     }
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.rskRecord.rskPn,
                 null, "Closure Comments", this.rskRecord.rsksn);
         });

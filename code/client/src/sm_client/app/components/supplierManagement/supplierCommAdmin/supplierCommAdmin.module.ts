@@ -34,7 +34,7 @@ import { FormsModule } from '@angular/forms';
         BodytextModule,
         GenericCodeMaintenanceTabsModule,
         SupplierCommAdmin
-    ],
+    ]
 })
 class SupplierCommAdminModule {
 }

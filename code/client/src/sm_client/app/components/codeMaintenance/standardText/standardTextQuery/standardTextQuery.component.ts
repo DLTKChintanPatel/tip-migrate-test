@@ -28,11 +28,11 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class StandardTextQuery extends StandardTextCommonController {
-    standardTextQueryService: StandardTextQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: StandardTextDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    standardTextQueryService: StandardTextQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: StandardTextDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(standardTextQueryService: StandardTextQueryService, angularDataService: AngularDataService, 
@@ -52,8 +52,7 @@ export class StandardTextQuery extends StandardTextCommonController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.standardTextQueryService.getStandardTextList(params)
-            .subscribe(data => {
+        this.standardTextQueryService.getStandardTextList(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

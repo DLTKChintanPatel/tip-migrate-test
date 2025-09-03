@@ -15,12 +15,12 @@ import { NcTaskPlanComponent } from "../../../nonconformance/ncTaskPlan/ncTaskPl
     "lineNumber":       null,
     "recordIsViewOnly": null,
     "currentNumber":    null,
-    "currentDisp":      null,
+    "currentDisp":      null
   }
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -31,7 +31,7 @@ import { NcTaskPlanComponent } from "../../../nonconformance/ncTaskPlan/ncTaskPl
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/sfenctaskplan'])
+// this.router.navigate(['/sfenctaskplan']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeNcTaskPlan')])
+// this.router.navigate([this.navigationService.getRouteForState('sfeNcTaskPlan')]);

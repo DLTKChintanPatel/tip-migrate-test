@@ -21,11 +21,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class EventLocationQuery extends BaseComponentController {
-    eventLocationQueryService: EventLocationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: EventLocationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    eventLocationQueryService: EventLocationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: EventLocationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(eventLocationQueryService: EventLocationQueryService, angularDataService: AngularDataService, 
@@ -46,8 +46,7 @@ export class EventLocationQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.eventLocationQueryService.getEventLocationList(params)
-            .subscribe(data => {
+        this.eventLocationQueryService.getEventLocationList(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

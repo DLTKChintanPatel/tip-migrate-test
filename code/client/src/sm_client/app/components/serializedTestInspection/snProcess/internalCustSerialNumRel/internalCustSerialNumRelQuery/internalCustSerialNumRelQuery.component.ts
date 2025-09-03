@@ -41,14 +41,14 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]
 })
 export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy {
-    internalCustSerialNumRelQueryService: InternalCustSerialNumRelQueryService;
-    domain: InternalCustSerialNumRelDomain;
-    findFormLoaded: any;
+    internalCustSerialNumRelQueryService: InternalCustSerialNumRelQueryService,
+    domain: InternalCustSerialNumRelDomain,
+    findFormLoaded: any,
     fromModule: string;
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     findFormParams: any = {};
-    customerNumberMRUValues:string[];
-    workOrderMRUValues: string [];
+    customerNumberMRUValues: string[],
+    workOrderMRUValues: string [],
     partNumberMRUValues: string[];
     @ViewChild(PartNumberFindFormComponent) set PartNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.partNumberFindForm.componentSetter(element);
@@ -149,25 +149,25 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
             this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryObject.customer);
          }
         let params: InternalCustSerialNumRelQueryRequestDTO = {
-            "businessUnit":          this.userData.businessUnit,
-            "operator":              this.domain.queryObject.operator,
-            "internalSerialNumber":  this.domain.queryObject.internalSerialNumber,
-            "assignRevision":        this.domain.queryObject.assignRevision,
-            "partNumber":            this.domain.queryObject.partNumber,
+            "businessUnit": this.userData.businessUnit,
+            "operator": this.domain.queryObject.operator,
+            "internalSerialNumber": this.domain.queryObject.internalSerialNumber,
+            "assignRevision": this.domain.queryObject.assignRevision,
+            "partNumber": this.domain.queryObject.partNumber,
             "endUsePartModelNumber": this.domain.queryObject.endUsePartModelNumber,
-            "workOrder":             this.domain.queryObject.workOrder,
-            "customerSerialNumber":  this.domain.queryObject.customerSerialNumber,
-            "salesOrderNumber":      this.domain.queryObject.salesOrderNumber,
-            "assetIdentifier":       this.domain.queryObject.assetIdentifier,
-            "assetNumber":           this.domain.queryObject.assetNumber,
-            "project":               this.domain.queryObject.project,
-            "contract":              this.domain.queryObject.contract,
-            "contractLine":          this.domain.queryObject.contractLine,
-            "customer":              this.domain.queryObject.customer,
-            "lastOperation":         this.domain.queryObject.lastOperation,
-            "locationCode":          this.domain.queryObject.locationCode,
-            "dateOfOperationFrom":   this.domain.queryObject.dateOfOperationFrom ? dateToFrmtDate(this.domain.queryObject.dateOfOperationFrom) : this.domain.queryObject.dateOfOperationFrom,
-            "dateOfOperationTo":     this.domain.queryObject.dateOfOperationTo ? dateToFrmtDate(this.domain.queryObject.dateOfOperationTo) : this.domain.queryObject.dateOfOperationTo,
+            "workOrder": this.domain.queryObject.workOrder,
+            "customerSerialNumber": this.domain.queryObject.customerSerialNumber,
+            "salesOrderNumber": this.domain.queryObject.salesOrderNumber,
+            "assetIdentifier": this.domain.queryObject.assetIdentifier,
+            "assetNumber": this.domain.queryObject.assetNumber,
+            "project": this.domain.queryObject.project,
+            "contract": this.domain.queryObject.contract,
+            "contractLine": this.domain.queryObject.contractLine,
+            "customer": this.domain.queryObject.customer,
+            "lastOperation": this.domain.queryObject.lastOperation,
+            "locationCode": this.domain.queryObject.locationCode,
+            "dateOfOperationFrom": this.domain.queryObject.dateOfOperationFrom ? dateToFrmtDate(this.domain.queryObject.dateOfOperationFrom) : this.domain.queryObject.dateOfOperationFrom,
+            "dateOfOperationTo": this.domain.queryObject.dateOfOperationTo ? dateToFrmtDate(this.domain.queryObject.dateOfOperationTo) : this.domain.queryObject.dateOfOperationTo
         };
         this.internalCustSerialNumRelQueryService.getInternalCustSerialNumRelQueryResultList(params).subscribe(data =>{
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
@@ -176,7 +176,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
             } else {
                 this.domain.clear();
                 this.domain.internalCustSerialNumRelGridData = data.internalCustSnRelList || [];
-                this.router.navigate([this.navigationService.getRouteForState('app.internalcustserialnumrel.internalcustserialnumrellist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.internalcustserialnumrel.internalcustserialnumrellist')]);
             }
         });
     }
@@ -187,8 +187,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
 
     openPartNumberFindFormModal() {
         this.findFormLoaded.tipPartNumberFindForm = true;
-        this.partNumberFindForm.loadComponent()
-            .then(element => {
+        this.partNumberFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
     }
@@ -201,8 +200,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
 
     openModelNumberFindFormModal() {
         this.findFormLoaded.tipModelNumberFindForm = true;
-        this.ModelNumberFindForm.loadComponent()
-            .then(element => {
+        this.ModelNumberFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
     }
@@ -215,8 +213,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
 
     openWorkOrderFindFormModal() {
         this.findFormLoaded.tipWorkOrderFindForm = true;
-        this.WorkOrderFindForm.loadComponent()
-            .then(element => {
+        this.WorkOrderFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -231,8 +228,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
         this.findFormParams.internalCustSerialNumRelQuery = 'T';
         this.findFormParams.unsetAll = true;
         this.findFormLoaded.tipOperationFindForm = true;
-        this.operationCodeFindForm.loadComponent()
-            .then(element => {
+        this.operationCodeFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
     }
@@ -245,8 +241,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
 
     openLocationFindFormModal() {
         this.findFormLoaded.tipLocationFindForm = true;
-        this.LocationFindForm.loadComponent()
-            .then(element => {
+        this.LocationFindForm.loadComponent().then(element => {
                 element.showFindForm({ "moduleType": "SN" },false);
             });
     }
@@ -259,8 +254,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
 
     openSerialAssignFindFormModal() {
         this.findFormLoaded.tipSerialAssignFindForm = true;
-        this.SerialAssignFindForm.loadComponent()
-            .then(element => {
+        this.SerialAssignFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
     }
@@ -273,8 +267,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
 
     openProjectFindFormModal() {
         this.findFormLoaded.tipProjectFindForm = true;
-        this.ProjectFindForm.loadComponent()
-            .then(element => {
+        this.ProjectFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
     }
@@ -289,8 +282,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
 
     openContractFindFormModal() {
         this.findFormLoaded.tipContractFindForm = true;
-        this.ContractFindForm.loadComponent()
-            .then(element => {
+        this.ContractFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             });
     }
@@ -303,8 +295,7 @@ export class InternalCustSerialNumRelQuery extends InternalCustSerialNumRelCommo
 
     openCustomerFindFormModal() {
         this.findFormLoaded.tipCustomerFindForm = true;
-        this.CustomerFindForm.loadComponent()
-            .then(element => {
+        this.CustomerFindForm.loadComponent().then(element => {
                 element.showFindForm();
             });
     }

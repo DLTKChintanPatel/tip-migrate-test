@@ -21,10 +21,10 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
     @Input() lang: any;
     @Output() onOkClicked = new EventEmitter<InventoryRecordForTransactionOutResponse[]>();
     @Output() onCancelClicked = new EventEmitter<void>();
-    transactionInAndOutWarningListGridContainer: string;
-    vari: any;
-    allowContinue: boolean;
-    transactionInAndOutWarningListGridData: InventoryRecordForTransactionOutResponse[];
+    transactionInAndOutWarningListGridContainer: string,
+    vari: any,
+    allowContinue: boolean,
+    transactionInAndOutWarningListGridData: InventoryRecordForTransactionOutResponse[],
     transactionInAndOutWarningListGridConfig: TipGridConfig<InventoryRecordForTransactionOutResponse>;
 
     constructor(private tipSharedService: TipSharedService) {}
@@ -53,7 +53,7 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
         let gridConfig = GridComponent.getGridDefaultConfig(this.transactionInAndOutWarningListGridContainer);
         gridConfig.columns = this.getTransactionInAndOutWarningGridColumns(this.vari[0]);
         gridConfig.editing = {
-            "mode":          "cell",
+            "mode": "cell",
             "allowUpdating": true
         };
         gridConfig.selection = {
@@ -73,29 +73,29 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
     getTransactionInAndOutWarningGridColumns(lang) {
         let columns: TipGridColumn[] = [
             {
-                'alignment':    'center',
-                'dataField':    'inventoryItemNumber',
-                'caption':      lang.INVENTORY_ITEM_NUMBER,
-                "allowEditing": false,
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'partNumber',
-                "allowEditing": false,
-                "caption":      lang.PART_NUMBER
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'message',
-                "caption":      lang.WARN_MESSAGE,
+                'alignment'!: 'center';
+                'dataField'!: 'inventoryItemNumber';
+                'caption'!: lang.INVENTORY_ITEM_NUMBER;
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'continue',
-                "caption":      lang.CONTINUE_QUESTION_MARK,
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "allowEditing": false,
+                "caption": lang.PART_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'message',
+                "caption": lang.WARN_MESSAGE,
+                "allowEditing": false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'continue',
+                "caption": lang.CONTINUE_QUESTION_MARK,
                 "allowEditing": true,
-                "dataType":     'boolean'
+                "dataType": 'boolean'
             }
         ];
         return columns;
@@ -129,7 +129,7 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
     
     prepareRecords(invalidInventoryList: InventoryRecordForTransactionOutResponse[]): InventoryRecordForTransactionOutResponse[] {
         return invalidInventoryList?.map(data => {
-            data.inventoryItemNumber = data.inventoryRecord.inventoryItemNumber;
+            data.inventoryItemNumber = data.inventoryRecord.inventoryItemNumber,
             data.partNumber = data.inventoryRecord.partNumber;
             data.continue = false;
             data.message = getVariMessage(this.vari, data.message);

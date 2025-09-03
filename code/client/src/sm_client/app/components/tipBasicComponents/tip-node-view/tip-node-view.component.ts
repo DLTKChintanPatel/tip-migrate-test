@@ -13,8 +13,8 @@ export interface TipChartNode {
 }
 
 interface OrgChardNode {
-    nodeId: string;
-	parentNodeId: string;
+    nodeId: string,
+	parentNodeId: string,
 	description: string;
 }
 
@@ -35,7 +35,7 @@ export class TipNodeViewComponent{
 	@Output() nodeClicked = new EventEmitter<NodeClickEvent>();
 	@Output() iconClicked = new EventEmitter<IconClickEvent>();
 	@ViewChild("chartContainer") chartContainer: ElementRef;
-	chart: any;
+	chart: any,
 	nodeList: OrgChardNode[];
 
 	constructor() { }
@@ -60,26 +60,26 @@ export class TipNodeViewComponent{
 		if (!data) {
 			return; 
 		}
-		let attrs = this.chart.getChartState()
+		let attrs = this.chart.getChartState();
 		this.prepareData(data);
 		this.chart
-		.container(this.chartContainer.nativeElement)
-			.data(this.nodeList)
-			.expandLevel(100)
-			.nodeWidth((n) => 200)
-			.nodeHeight((n) => 100)
-			.svgHeight(window.innerHeight * 0.7)
+		.container(this.chartContainer.nativeElement);
+			.data(this.nodeList);
+			.expandLevel(100);
+			.nodeWidth((n) => 200);
+			.nodeHeight((n) => 100);
+			.svgHeight(window.innerHeight * 0.7);
 			.onNodeClick(d => {
 				this.nodeClicked.emit(this.findDescription(d));
 			})
 			.nodeContent(d => {
 				return `
-						<div style="color:white;background-color:#4682b4;text-align: center;font-size:14">${
+						<div style="color:white,background-color:#4682b4;text-align: center;font-size:14">${
 								d.data.description}
 						</div>
 					`;
 			})
-			.render()
+			.render();
 			.expandAll();
 		
 		$('#chart-container').find('.nc-icon').on('click', (e) => {
@@ -122,7 +122,7 @@ export class TipNodeViewComponent{
 			"parentNodeId": parentId,
 			"description": node.description
 		}
-		this.nodeList.push(chartNode)
+		this.nodeList.push(chartNode);
 		if(node.children && node.children.length > 0) {
 			for (let i = 0; i < node.children.length; i++) {
 				this.addNode(node.children[i], id+"-"+i.toString(), id);

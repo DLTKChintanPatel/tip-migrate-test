@@ -23,12 +23,12 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
     ],  })
  export class TaskCode extends TaskCodeCommonController implements OnInit, OnDestroy {
    
-    domain: TaskCodeDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    userData: any;
+    domain: TaskCodeDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    userData: any,
     taskCodeService: TaskCodeService;
    
     constructor(taskCodeService: TaskCodeService, angularDataService: AngularDataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
@@ -123,8 +123,8 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
 
     deleteOrReactivateSegment(rStatus: string) {
         let params: TaskCodeUpdateRequestDTO = {
-            "isNew":        false,
-            "taskRecord":   this.domain.currentSelectedRecord,
+            "isNew": false,
+            "taskRecord": this.domain.currentSelectedRecord,
             "businessUnit": this.userData.businessUnit
         };
         params.taskRecord.RStatus = rStatus;
@@ -132,8 +132,7 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
             params.isReactivating = true;
         }
 
-        this.taskCodeService.saveUpdateTaskCode( params )
-            .subscribe( data => {
+        this.taskCodeService.saveUpdateTaskCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateTaskCode: ', data );
                 if ( data.message ) {
 					this.messageDialogBoxService.show(data.message,this.enums.MESSAGE_DIALOG_BOX.OK ).then(()=> {});
@@ -170,8 +169,7 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
     openReactivateConfirmModal() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].TASK_CODE);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSegment("A");
                 }

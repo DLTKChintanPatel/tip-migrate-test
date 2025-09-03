@@ -38,7 +38,7 @@ import { DevExtremeModule } from 'devextreme-angular';
   }
 ]),
         MdRoutingOpStepComponent
-    ],
+    ]
 })
 
 class MdRoutingOpStepModule { }

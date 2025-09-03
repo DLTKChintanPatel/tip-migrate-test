@@ -8,11 +8,11 @@ import { ChTypeRelProcessReportTypeComponent } from './ChTypeRelProcessReportTyp
 
   name: "app.chtype.chtyperelations.chtyperelprocessreporttype",
   url: "/chtyperelprocessreporttype",
-  component: ChTypeRelProcessReportTypeComponent,
+  component: ChTypeRelProcessReportTypeComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ChTypeRelProcessReportTypeComponent } from './ChTypeRelProcessReportTyp
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chtyperelprocessreporttype'])
+// this.router.navigate(['/chtyperelprocessreporttype']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chTypeRelProcessReportType')])
+// this.router.navigate([this.navigationService.getRouteForState('chTypeRelProcessReportType')]);

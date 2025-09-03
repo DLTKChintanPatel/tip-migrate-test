@@ -23,16 +23,16 @@ import { SerialNumberModuleService } from './serialNumberModule.service';
 export class SerialNumberModuleComponent {
 
     @Input() lang: any;
-    userData: any;
-    vari: any;
-    viewOnlyUser: boolean;
-    name: string;
-    parentScope: any;
-    angularDataService: AngularDataService;
-    serialNumberModuleService: SerialNumberModuleService;
-    messageDialogBoxService: MessageDialogBoxService;
-    checkBoxesDefaultFalse: string[];
-    checkBoxesDefaultTrue: string[];
+    userData: any,
+    vari: any,
+    viewOnlyUser: boolean,
+    name: string,
+    parentScope: any,
+    angularDataService: AngularDataService,
+    serialNumberModuleService: SerialNumberModuleService,
+    messageDialogBoxService: MessageDialogBoxService,
+    checkBoxesDefaultFalse: string[],
+    checkBoxesDefaultTrue: string[],
     snPwadmin: snPwadminExtended;
 
     constructor(angulearDataService: AngularDataService,
@@ -88,10 +88,10 @@ export class SerialNumberModuleComponent {
             data = {};
         }
         this.checkBoxesDefaultFalse.forEach(checkBox => {
-            data[checkBox] = data[checkBox] == 'T' ? true : false;
+            data[checkBox] = data[checkBox] == 'T' ? true !: false;
         });
         this.checkBoxesDefaultTrue.forEach(checkBox => {
-            data[checkBox] = data[checkBox] == 'F' ? false : true;
+            data[checkBox] = data[checkBox] == 'F' ? false !: true;
         });
         return data;
     }
@@ -99,7 +99,7 @@ export class SerialNumberModuleComponent {
     processRequestForSave(data): any {
         let checkBoxes = this.checkBoxesDefaultTrue.concat(this.checkBoxesDefaultFalse);
         checkBoxes.forEach(checkBox => {
-            data[checkBox] = data[checkBox] == true ? 'T' : 'F';
+            data[checkBox] = data[checkBox] == true ? 'T' !: 'F';
         });
         return data;
     }
@@ -141,8 +141,7 @@ export class SerialNumberModuleComponent {
             params.snPwadmin.securityGroup = params.securityGroup;
         }
 
-        this.serialNumberModuleService.saveOrUpdateSerialNumberModule(params)
-        .subscribe(data => {
+        this.serialNumberModuleService.saveOrUpdateSerialNumberModule(params).subscribe(data => {
             if (data['message']) {
                 this.showWarningMessage(data['message']);
             } else {

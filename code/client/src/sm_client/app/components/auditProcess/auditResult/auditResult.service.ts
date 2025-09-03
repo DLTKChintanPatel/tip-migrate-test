@@ -159,60 +159,60 @@ export class AuditResultService {
     }
 
     getCombinedAttachmentGrp(params: AllCombineAttachmentRequestDTO) {
-        return this.angularDataService.getCombinedAttachmentGrp(params).pipe(map(response => response.body))
+        return this.angularDataService.getCombinedAttachmentGrp(params).pipe(map(response => response.body));
     }
 
     getAuditResultGridColumns(lang, thisScope, auditCriteriaAndDetails): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'amResult.critCode',
-                "caption":      lang.CRITERIA_CODE
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'amResult.critCode',
+                "caption": lang.CRITERIA_CODE
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'critDesc',
-                "caption":      lang.DESCRIPTION                
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'critDesc',
+                "caption": lang.DESCRIPTION                
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'minScore',
-                "caption":      lang.MINIMUM
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'minScore',
+                "caption": lang.MINIMUM
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'maxScore',
-                "caption":      lang.MAXIMUM
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'maxScore',
+                "caption": lang.MAXIMUM
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'weight',
-                "caption":      lang.WEIGHT
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'weight',
+                "caption": lang.WEIGHT
             },
             {
-                "allowEditing": thisScope.params?.auditApproved == 'F' ? true : false,
+                "allowEditing": thisScope.params?.auditApproved == 'F' ? true !: false;
                 "alignment": 'center',
                 "dataField": 'amResult.score',
                 "editCellTemplate": 'scoreEditTemplate',
                 "cellTemplate": 'scoreViewTemplate',
-                "caption":   lang.SCORE
+                "caption": lang.SCORE
             },
             {
-                "allowEditing":       false,
-                "cssClass":           'readonly',
-                "alignment":          'center',
-                "dataField":          'weightedScore',
-                "caption":            lang.WEIGHTED_SCORE,
+                "allowEditing": false,
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'weightedScore',
+                "caption": lang.WEIGHTED_SCORE,
                 "calculateCellValue": (row) => {
                     let maxScore = row.maxScore || row.maxScore == 0 ? row.maxScore : 1;
                     let minScore = row.minScore || row.minScore == 0 ? row.minScore : 0;
@@ -222,10 +222,10 @@ export class AuditResultService {
                 }
             },
             {
-                "allowEditing": thisScope.params?.auditApproved == 'F' ? true : false,
-                "alignment":    'center',
-                "dataField":    'amResult.pfCode',
-                "caption":      lang.PASS_OR_FAIL,
+                "allowEditing": thisScope.params?.auditApproved == 'F' ? true !: false;
+                "alignment": 'center',
+                "dataField": 'amResult.pfCode',
+                "caption": lang.PASS_OR_FAIL,
                 "cellTemplate": 'passFailViewTemplate',
                 "lookup": {
                     "dataSource": () => {
@@ -234,16 +234,16 @@ export class AuditResultService {
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'pfCode',
+                    "valueExpr": 'pfCode',
                     "displayExpr": 'pfCode'
                 }
             },
             {
-                "allowEditing": thisScope.params?.auditApproved == 'F' ? true : false,
-                "alignment":          'center',
-                "dataField":          'amResult.caRequired',
-                "caption":            lang.CA_REQUIRED,
-                "dataType":           'boolean',
+                "allowEditing": thisScope.params?.auditApproved == 'F' ? true !: false;
+                "alignment": 'center',
+                "dataField": 'amResult.caRequired',
+                "caption": lang.CA_REQUIRED,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.amResult.caRequired == 'T' || data.amResult.caRequired == true) ? true : false;
                     return cellvalue;
@@ -257,10 +257,10 @@ export class AuditResultService {
                 }
             },
             {
-                "allowEditing": thisScope.params?.auditApproved == 'F' ? true : false,
+                "allowEditing": thisScope.params?.auditApproved == 'F' ? true !: false;
                 "alignment": 'center',
                 "dataField": 'amResult.operationStatus',
-                "caption":   lang.CRITERIA_STATUS,
+                "caption": lang.CRITERIA_STATUS,
                 "lookup": {
                     "dataSource": () => {
                         let dataSourceConfiguration = {
@@ -268,109 +268,109 @@ export class AuditResultService {
                         };
                         return dataSourceConfiguration;
                     },
-                    "valueExpr":   'statusCode',
+                    "valueExpr": 'statusCode',
                     "displayExpr": 'statusCode'
                 }
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'amResult.caNumber',
-                "caption":      lang.CA_NUMBER,
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'amResult.caNumber',
+                "caption": lang.CA_NUMBER,
                 "cellTemplate": 'caNumberViewTemplate',
-                "validationRules": [
+                "validationRules": [,
                     {
-                        "type":    "required",
+                        "type": "required",
                         "message": lang.ENTER_VALID_CA_NUMBER
                     }
                 ]
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'amResult.skillLevel',
-                "caption":      lang.SKILL_LEVEL
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'amResult.skillLevel',
+                "caption": lang.SKILL_LEVEL
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'amResult.critRev',
-                "caption":      lang.CRITERIA_REV
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'amResult.critRev',
+                "caption": lang.CRITERIA_REV
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'amResult.critType',
-                "caption":      lang.CRITERIA_TYPE
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'amResult.critType',
+                "caption": lang.CRITERIA_TYPE
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'amResult.revision',
-                "caption":      lang.REVISION
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'amResult.revision',
+                "caption": lang.REVISION
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'amResult.whoModified',
-                "caption":      lang.REVISED_BY,
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'amResult.whoModified',
+                "caption": lang.REVISED_BY,
                 "cellTemplate": 'revisedByViewTemplate'
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'amResult.revisionDate',
-                "caption":      lang.DATE_REVISED,
-                "dataType":     'date'
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'amResult.revisionDate',
+                "caption": lang.DATE_REVISED,
+                "dataType": 'date'
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'amResult.businessUnit',
-                "caption":      lang.BUSINESS_UNIT
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'amResult.businessUnit',
+                "caption": lang.BUSINESS_UNIT
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'amResult.origBusinessUnit',
-                "caption":      lang.ORIGINATING_BUSINESS_UNIT
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'amResult.origBusinessUnit',
+                "caption": lang.ORIGINATING_BUSINESS_UNIT
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'amResult.processCode',
-                "caption":      lang.PROCESS_CODE
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'amResult.processCode',
+                "caption": lang.PROCESS_CODE
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'rowOrder',
-                "caption":      lang.ROW_ORDER
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'rowOrder',
+                "caption": lang.ROW_ORDER
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'amResult.partGroup',
-                "caption":      lang.PART_GROUP
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'amResult.partGroup',
+                "caption": lang.PART_GROUP
             },
             {
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "alignment":    'center',
-                "dataField":    'amResult.commCode',
-                "caption":      lang.COMMODITY_CODE,
+                "cssClass": 'readonly',
+                "alignment": 'center',
+                "dataField": 'amResult.commCode',
+                "caption": lang.COMMODITY_CODE
             }
         ];
         return columns;
@@ -381,17 +381,17 @@ export class AuditResultService {
             {
                 "alignment": 'center',
                 "dataField": 'amResult.critCode',
-                "caption":   lang.CRITERIA_CODE
+                "caption": lang.CRITERIA_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'critDesc',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'amResult.critRev',
-                "caption":   lang.CRITERIA_REVISION
+                "caption": lang.CRITERIA_REVISION
             }
         ];
         return columns;
@@ -402,22 +402,22 @@ export class AuditResultService {
             {
                 "alignment": 'center',
                 "dataField": 'type',
-                "caption":   lang.CA_TYPE
+                "caption": lang.CA_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang.CA_TYPE_DESCRIPTION
+                "caption": lang.CA_TYPE_DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeStyle',
-                "caption":   lang.TYPE_STYLE
+                "caption": lang.TYPE_STYLE
             },
             {
                 "alignment": 'center',
                 "dataField": 'caTypeClass',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption": lang.TYPE_CLASSIFICATION
             }
         ];
         return columns;
@@ -428,12 +428,12 @@ export class AuditResultService {
             {
                 "alignment": 'center',
                 "dataField": 'canumber',
-                "caption":   lang.CA_NUMBER
+                "caption": lang.CA_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'caStatus',
-                "caption":   lang.CA_STATUS
+                "caption": lang.CA_STATUS
             }
         ];
         return columns;

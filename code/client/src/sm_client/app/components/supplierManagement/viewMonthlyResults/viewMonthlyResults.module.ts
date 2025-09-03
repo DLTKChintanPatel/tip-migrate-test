@@ -28,7 +28,7 @@ import { FormsModule } from '@angular/forms';
         ByCommodityCodeModule,
         FormsModule,
         ViewMonthlyResults
-    ],
+    ]
 })
 
 export class ViewMonthlyResultsModule {};

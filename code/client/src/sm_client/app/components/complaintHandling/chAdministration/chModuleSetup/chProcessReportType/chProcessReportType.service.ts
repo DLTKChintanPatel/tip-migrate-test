@@ -5,7 +5,7 @@ import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDa
 import { ChProcessReportUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/chProcessReportUpdateSaveRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class ChProcessReportTypeService {

@@ -17,17 +17,17 @@ import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-an
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
  
 export class SpecificCriteriaCommonController extends BaseComponentController {
-    domain: SpecificCriteriaDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    dateTypes: stringarray;
-    specificCriteriaService: SpecificCriteriaService;
-    instructionAttachmentBar: TipAttachmentBarComponent;
-    dmTemplateAttachmentBar: TipAttachmentBarComponent;
-    visibleAttachmentBar: TipAttachmentBarComponent;
-    displayToleranceWarning: boolean;
-    validData: boolean;
+    domain: SpecificCriteriaDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    dateTypes: stringarray,
+    specificCriteriaService: SpecificCriteriaService,
+    instructionAttachmentBar: TipAttachmentBarComponent,
+    dmTemplateAttachmentBar: TipAttachmentBarComponent,
+    visibleAttachmentBar: TipAttachmentBarComponent,
+    displayToleranceWarning: boolean,
+    validData: boolean,
     lookupObj: { partNumber: string; operationCode: string; processCode: string; };
-    inspectionLevelDisable: boolean;
+    inspectionLevelDisable: boolean,
     readOnly: boolean;
 
     constructor(name: string, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, specificCriteriaService: any) {
@@ -37,9 +37,9 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
         this.specificCriteriaService = specificCriteriaService;
         this.dateTypes = ['dateRevised', 'dateApproved', 'dateCompleted', 'critDate', 'dateExpires'];
         this.lookupObj = {
-            partNumber:    "PART_NUMBER",
+            partNumber: "PART_NUMBER",
             operationCode: "OPERATION_CODE",
-            processCode:   "PROCESS_CODE"
+            processCode: "PROCESS_CODE"
         };
         this.domain.disableCopyHeader = true;
     }
@@ -59,9 +59,9 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
     getRequiredToolsGridList(record: IpCriteria) {
         if (!isNullOrEmpty(record.businessUnit)) {
             let params: IpCriteriaReqToolListRequestDTO = {
-                "critSn":       record.critSn,
-                "critCode":     record.critCode,
-                "critRev":      record.critRev,
+                "critSn": record.critSn,
+                "critCode": record.critCode,
+                "critRev":      record.critRev;
                 "businessUnit": record.businessUnit
             };
             this.specificCriteriaService.getIpCriteriaReqToolList(params).subscribe(data => {
@@ -204,9 +204,9 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
         if (record.toleranceType == "C") {
             if (!this.domain.customDataEdited) {
                 let params: CustomElementGetRequestDTO = {
-                    "moduleFk":   record.ipCriteriaPk,
-                    "moduleRev":  record.critRev,
-                    "moduleName": "IPS",
+                    "moduleFk": record.ipCriteriaPk,
+                    "moduleRev": record.critRev,
+                    "moduleName": "IPS"
                 };
                 if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
                     return this.specificCriteriaService.getAllCustomElements(params).subscribe(data => {
@@ -245,8 +245,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (saveToDb) {
                 let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                    .then(response => {
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.saveDataToDb();
                         }
@@ -256,8 +255,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
     }
 
     saveAttachmentAndDataToDb() {
-        TipAttachmentBarComponent.saveAttachmentBars([this.instructionAttachmentBar, this.dmTemplateAttachmentBar, this.visibleAttachmentBar])
-            .then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([this.instructionAttachmentBar, this.dmTemplateAttachmentBar, this.visibleAttachmentBar]).then(() => {
                 this.saveDataToDb();
             });
     }
@@ -282,13 +280,13 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
 
 	saveData(record: IpCriteria, isReactivating?: boolean): Promise<boolean> {
 		let params: SaveIpCriteriaRequestDTO = {
-            "critRecord":           record,
-            "businessUnit":         this.userData.businessUnit,
-            "isCreating":           this.domain.isNewRecord(),
-            "isUpdating":           record.ipCriteriaPk > 0 ? true : false,
+            "critRecord": record,
+            "businessUnit": this.userData.businessUnit,
+            "isCreating": this.domain.isNewRecord(),
+            "isUpdating": record.ipCriteriaPk > 0 ? true : false,
             "userAcceptedWarnings": this.domain.userAcceptedWarnings,
-            "customElement":        this.domain.customDataEdited ? this.domain.segmentRecord : null,
-			"isReactivating":		isReactivating
+            "customElement": this.domain.customDataEdited ? this.domain.segmentRecord : null,
+			"isReactivating": isReactivating
         };
         return firstValueFrom(this.specificCriteriaService.saveIpCriteriaRecord(params)).then(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateExportLicense: ', data);
@@ -365,7 +363,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
             let dkey = "";
 
             Object.keys( errors ).forEach( key => {
-                let valType = errors[key][0];
+                let valType = errors[key][0],
                 if ( valType == 'V' || valType == 'N') {
                     this.validData = false;
                     //
@@ -406,8 +404,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
             this.domain.focusId = key;
             let warningMessage = this.vari[0][ekey];
             warningMessage = warningMessage.replace("%1%", this.vari[0][dkey]);
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                         this.handleFocus(warningMessage);
                     } else {
@@ -429,28 +426,28 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
 
     handleFocus(warningMessage: string, yesNo: boolean=false, callbackFunc: Function = null) {
         switch ( warningMessage ) {
-            case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:
+            case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:;
                 this.doFocus('critCode');
                 break;
-            case this.vari[0].IP_CRIT_EXIST:
+            case this.vari[0].IP_CRIT_EXIST:;
                 this.doFocus('operationCode');
                 break;
             case this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE'):
                 this.doFocus('numberRowsPerPiece');
                 break;
-            case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+            case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:;
                 this.domain.userAcceptedWarnings = array;
                 break;
-            case this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:
+            case this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:;
                 this.createCritFromWizard();
                 break;
-            case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA:
+            case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA:;
                 hideModal('#copyWizardModal');
                 break;
-            default:
+            default:;
                 if (yesNo) {
                     let index = this.domain.savedDataWarningMsgs.findIndex( element => {
-                        return element[0] == this.domain.focusId;
+                        return element[0] == this.domain.focusId
                     } );
                     if ( index > -1 ) {
                         this.domain.savedDataWarningMsgs.splice( index, 1 );
@@ -464,7 +461,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
 
     createCritFromWizard() {
         let params: SaveMultipleIpSpecCritRequestDTO = {
-            "ipCritList":   this.domain.newSpecCritList,
+            "ipCritList": this.domain.newSpecCritList,
             "businessUnit": this.userData.businessUnit
         };
         this.specificCriteriaService.createMultipleIpCriteriaFromCopyWiz(params).subscribe(data => {

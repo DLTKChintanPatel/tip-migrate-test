@@ -25,30 +25,30 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 
 export class CaTypeRelReportType extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeRptTypeRel, CaTypeDomain, CaTypeRelReportTypeService> {
 
-    domain: CaTypeDomain;
-    relationService: CaTypeRelReportTypeService;
-    selectedRelationIndex: number;
-    selectedRelation: CaTypeRptTypeRel;
-    selectedRelationOriginalData: CaTypeRptTypeRel;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: CaTypeRptTypeRel[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<CaTypeRptTypeRel>;
-    gridContainer: string;
-    gridContainerGenericName: string;
+    domain: CaTypeDomain,
+    relationService: CaTypeRelReportTypeService,
+    selectedRelationIndex: number,
+    selectedRelation: CaTypeRptTypeRel,
+    selectedRelationOriginalData: CaTypeRptTypeRel,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: CaTypeRptTypeRel[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<CaTypeRptTypeRel>,
+    gridContainer: string,
+    gridContainerGenericName: string,
     parentScope: CaTypeRelReportType;
 
     @ViewChild("caTypeRelReportTypeGrid") dataGrid: GridComponent;
-    userData: any;
+    userData: any,
     reportTypeList: CaProcessReport[];
 
     constructor(relationService: CaTypeRelReportTypeService, caTypeDomain: CaTypeDomain,
@@ -145,7 +145,7 @@ export class CaTypeRelReportType extends CaTypeCommonController implements OnIni
 
     getGridConfig() {
         let gridColumns = this.relationService.getGridColumns(this);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeRptTypeRel,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeRptTypeRel;
             CaTypeDomain, CaTypeRelReportTypeService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
@@ -238,8 +238,7 @@ export class CaTypeRelReportType extends CaTypeCommonController implements OnIni
     }
 
     openDeleteRelationConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
                 }

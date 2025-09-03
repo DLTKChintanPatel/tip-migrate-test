@@ -24,7 +24,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
     ],
     exports: [
         ProjectFindFormComponent
-    ],
+    ]
 })
 class ProjectFindFormModule { }
 

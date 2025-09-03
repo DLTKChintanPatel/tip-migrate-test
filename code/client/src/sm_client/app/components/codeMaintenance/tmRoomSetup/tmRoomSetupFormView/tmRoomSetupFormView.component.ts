@@ -20,14 +20,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class TmRoomSetupFormView extends BaseComponentController implements OnInit, OnDestroy {
-    tmRoomSetupFormViewService: TmRoomSetupFormViewService;
-    angularDataService: AngularDataService;
-    domain: TmRoomSetupDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newTmRoomSetupRecord: any;
-    record: any;
-    vari: any[];
+    tmRoomSetupFormViewService: TmRoomSetupFormViewService,
+    angularDataService: AngularDataService,
+    domain: TmRoomSetupDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newTmRoomSetupRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -68,18 +68,17 @@ export class TmRoomSetupFormView extends BaseComponentController implements OnIn
         }
        
         let params = {
-            "isNew":           this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "roomSetupRecord": this.record,
-            "businessUnit":    this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
-        this.tmRoomSetupFormViewService.saveUpdateTmRoomSetup( params )
-            .subscribe( data => {
+        this.tmRoomSetupFormViewService.saveUpdateTmRoomSetup( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateTmRoomSetup: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
                     message = message.replace("%1%", this.vari[0].TRAINING_ROOM_SETUP);
-                    this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.record = data.roomSetupRecord;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
@@ -101,8 +100,8 @@ export class TmRoomSetupFormView extends BaseComponentController implements OnIn
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -110,8 +109,8 @@ export class TmRoomSetupFormView extends BaseComponentController implements OnIn
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -21,10 +21,10 @@ export class OptionsService {
     getGridAgentWipOperationColumns(lang, context) {
         let columns: TipGridColumn[] = [
             {
-                "alignment":          'center',
-                "dataField":          'RSTATUS',
-                "caption":            lang.STATUS,
-                "dataType":           "boolean",
+                "alignment": 'center',
+                "dataField": 'RSTATUS',
+                "caption": lang.STATUS,
+                "dataType": "boolean",
                 "calculateCellValue": (rowData) => {
                     return rowData.RSTATUS == 'T' ? true : false;
                 },
@@ -36,24 +36,24 @@ export class OptionsService {
             {
                 "alignment": 'center',
                 "dataField": 'InvOrg',
-                "caption":   lang.INV_ORGANIZATION
+                "caption": lang.INV_ORGANIZATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'WIPOperation',
-                "dataType":  'number',
-                "caption":   lang.WIP_OPERATION
+                "dataType": 'number',
+                "caption": lang.WIP_OPERATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'WIPTransType',
-                "caption":   lang.TRANSACTION_TYPE
+                "caption": lang.TRANSACTION_TYPE
             },
             {
-                "alignment":    'center',
-                "dataField":    'SNAssignOperation',
-                "caption":      lang.SN_ASSIGN_OPERATIONS,
-                "cellTemplate":  'SNAssignOperationViewTemplate',
+                "alignment": 'center',
+                "dataField": 'SNAssignOperation',
+                "caption": lang.SN_ASSIGN_OPERATIONS,
+                "cellTemplate": 'SNAssignOperationViewTemplate',
                 "editCellTemplate": 'SNAssignOperationEditTemplate'
                 
             }];
@@ -63,26 +63,26 @@ export class OptionsService {
     getSAPVendorGridColumns(lang, self) {
         let columns: TipGridColumn[] = [
             {
-                "alignment":       'center',
-                "dataField":       'purchasingOrganization',
-                "caption":         lang.PURCHASING_ORGANIZATION,
-                "validationRules": [
+                "alignment": 'center',
+                "dataField": 'purchasingOrganization',
+                "caption": lang.PURCHASING_ORGANIZATION,
+                "validationRules": [,
                     {
-                        "type":               'custom',
+                        "type": 'custom',
                         // "context":            self, // to do
                         "validationCallback": self.validateSAPVendorOptionPurchasingOrg
-                    } ],
+                    } ]
             },
             {
-                "alignment":       'center',
-                "dataField":       'companyCode',
-                "caption":         lang.COMPANY_CODE,
-                "validationRules": [
+                "alignment": 'center',
+                "dataField": 'companyCode',
+                "caption": lang.COMPANY_CODE,
+                "validationRules": [,
                     {
-                        "type":               'custom',
+                        "type": 'custom',
                         // "context":            self, // to do
                         "validationCallback": self.validateSAPVendorOptionCompanyCode
-                    } ],
+                    } ]
             }];
         return columns;
     }
@@ -90,17 +90,17 @@ export class OptionsService {
     getActiveDirectoryPersonnelDBMapGridColumns(lang, self, allowEdit) {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'DatabaseField',
-                "caption":      lang.DATABASE_FIELD,
+                "alignment": 'center',
+                "dataField": 'DatabaseField',
+                "caption": lang.DATABASE_FIELD,
                 "allowEditing": false
             },
             {
-                "alignment":        'center',
-                "dataField":        'ActiveDirectoryField',
-                "caption":          lang.ACTIVE_DIRECTORY_FIELD,
-                "allowEditing":     allowEdit,
-                "editCellTemplate": 'ActiveDirectoryFieldEditTemplate',
+                "alignment": 'center',
+                "dataField": 'ActiveDirectoryField',
+                "caption": lang.ACTIVE_DIRECTORY_FIELD,
+                "allowEditing": allowEdit,
+                "editCellTemplate": 'ActiveDirectoryFieldEditTemplate'
                 
             }];
         return columns;

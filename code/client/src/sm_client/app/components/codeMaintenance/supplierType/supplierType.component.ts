@@ -27,11 +27,11 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class SupplierType extends BaseComponentController implements OnInit, OnDestroy{
-    supplierTypeService: SupplierTypeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: SupplierTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    supplierTypeService: SupplierTypeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: SupplierTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -61,8 +61,7 @@ export class SupplierType extends BaseComponentController implements OnInit, OnD
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].SUPPLIER_TYPE);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -83,13 +82,12 @@ export class SupplierType extends BaseComponentController implements OnInit, OnD
 
     deleteRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":         this.domain.currentSelectedRecord.vendorType,
-            "description":  this.domain.currentSelectedRecord.vendorTypeDesc,
+            "code": this.domain.currentSelectedRecord.vendorType,
+            "description": this.domain.currentSelectedRecord.vendorTypeDesc,
             "doDeleteCode": true,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
-        this.supplierTypeService.deleteSupplierType( params )
-            .subscribe( data => {
+        this.supplierTypeService.deleteSupplierType( params ).subscribe( data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -103,13 +101,12 @@ export class SupplierType extends BaseComponentController implements OnInit, OnD
 
     reactivateRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":         this.domain.currentSelectedRecord.vendorType,
-            "description":  this.domain.currentSelectedRecord.vendorTypeDesc,
+            "code": this.domain.currentSelectedRecord.vendorType,
+            "description": this.domain.currentSelectedRecord.vendorTypeDesc,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "reactivating": true
         };
-        this.supplierTypeService.reactivateSupplierType( params )
-            .subscribe( data => {
+        this.supplierTypeService.reactivateSupplierType( params ).subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SUPPLIER_TYPE);

@@ -13,24 +13,24 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type EnvironmentDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class EnvironmentDomain extends EventQueueService<EnvironmentDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, EnvironmentDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (ChEnvironment) [];
-    recordEdited: boolean;
-    currentSelectedRecord: ChEnvironment;
-    originalGridData: (ChEnvironment) [];
-    newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    showReactivate: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (ChEnvironment) [],
+    recordEdited: boolean,
+    currentSelectedRecord: ChEnvironment,
+    originalGridData: (ChEnvironment) [],
+    newRecord: boolean,
+    queryData: queryDataType; //Add properties, or create a separate type for queryData;
+    userData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    showReactivate: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -52,11 +52,11 @@ export class EnvironmentDomain extends EventQueueService<EnvironmentDomainEventT
     clear () {
         this.queryData = {
             active: true,
-            usingChildren: false,
+            usingChildren: false
         };
         this.userData = {
             active: true,
-            usingChildren: false,
+            usingChildren: false
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -123,7 +123,7 @@ export class EnvironmentDomain extends EventQueueService<EnvironmentDomainEventT
 
     getNewRecord(userData: any) {
         return {
-            businessUnit: userData.businessUnit,
+            businessUnit: userData.businessUnit
         };
     }
 

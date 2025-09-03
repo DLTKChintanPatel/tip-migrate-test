@@ -25,7 +25,7 @@ import { MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
     ]
 })
 export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy {
-    domain: InternalCustSerialNumRelDomain;
+    domain: InternalCustSerialNumRelDomain,
     internalcustserialnumrelservice: InternalCustSerialNumRelService;
     constructor ( internalcustserialnumreldomain: InternalCustSerialNumRelDomain, internalcustserialnumrelservice: InternalCustSerialNumRelService, public tipSharedService: TipSharedService ) {
         super( 'InternalCustSerialNumRel', internalcustserialnumreldomain, tipSharedService );
@@ -49,7 +49,7 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
     getPwadmin () {
         if (!this.domain.snPwadmin || !this.domain.snPwadmin.businessUnit) {
             let params  = {
-                "loginId":      this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
             this.internalcustserialnumrelservice.getSnPwAdmin( params ).subscribe( data => {
@@ -73,11 +73,11 @@ export class InternalCustSerialNumRel extends InternalCustSerialNumRelCommonCont
                 this.domain.selectedListRow.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.commentsText);
                 let params = {
                     "gSerialAssignRecord": this.domain.selectedListRow,
-                    "businessUnit":        this.domain.selectedListRow.businessUnit,
-                    "isUpdating":          this.domain.selectedListRow.gserialAssignPk > 0 ? true : false,
-                    "isCreating":          false,
-                    "isDeleting":          false,
-                    "fromScreen":          "INTERNAL_CUST_SN_REL"
+                    "businessUnit": this.domain.selectedListRow.businessUnit,
+                    "isUpdating": this.domain.selectedListRow.gserialAssignPk > 0 ? true : false,
+                    "isCreating": false,
+                    "isDeleting": false,
+                    "fromScreen": "INTERNAL_CUST_SN_REL"
                 };
                 this.internalcustserialnumrelservice.updateInternalCustSerialNumRel( params ).subscribe( data =>{
                     // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );

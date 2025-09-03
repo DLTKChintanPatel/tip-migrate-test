@@ -31,7 +31,7 @@ import { LocationCodeBinLocationModule } from './locationCodeBinLocation/locatio
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         LocationCode
-    ],
+    ]
 })
 class LocationCodeModule { }
 

@@ -25,13 +25,13 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
     ],})
 export class WONotesComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
 
-    changed: boolean;
-    isDataLoading: boolean;
-    workOrderAttachSettings: TipAttachmentSettings;
-    tabSaved: boolean;
+    changed: boolean,
+    isDataLoading: boolean,
+    workOrderAttachSettings: TipAttachmentSettings,
+    tabSaved: boolean,
     workOrderData: WorkOrderQueryResultMod = {};
-    dataLoading: boolean;
-    workOrderNotes: string;
+    dataLoading: boolean,
+    workOrderNotes: string,
     prevAttachmentGrp: number;
 
     @ViewChild("workOrderAttachment") workOrderAttachmentComponent: TipAttachmentBarComponent;
@@ -73,15 +73,15 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
         this.isDataLoading = false;
 
         this.workOrderAttachSettings = {
-            "isViewOnly":          this.isScreenReadOnly(),
-            "moduleType":          "G",
+            "isViewOnly": this.isScreenReadOnly(),
+            "moduleType": "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.workOrderAttachSettings );
@@ -125,7 +125,7 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
     isScreenReadOnly() {
         return this.domain.screenIsViewOnly == true || !this.domain.active
             || (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit)
-            || this.checkWorkOrderCancelled(this.domain.selectedListRow)
+            || this.checkWorkOrderCancelled(this.domain.selectedListRow);
             || this.checkIfWorkOrderIsNotApproved();
     }
 
@@ -133,12 +133,11 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
         if (!isObjectNullOrEmpty(this.domain.selectedListRow)) {
             this.dataLoading = true;
             let request: WorkOrderNotesRequestDTO = {
-                "workOrder":    this.domain.selectedListRow.workOrder,
+                "workOrder": this.domain.selectedListRow.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.woNotesService.getWorkOrderNotes(request)
-                .subscribe(data => {
+            this.woNotesService.getWorkOrderNotes(request).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
                         this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -159,14 +158,13 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
         if (this.domain.recordEdited) {
             this.isDataLoading = true;
             let request: WorkOrderNotesRequestDTO = {
-                "workOrder":     this.domain.selectedListRow.workOrder,
-                "businessUnit":  this.userData.businessUnit,
-                "text":          this.workOrderNotes,
+                "workOrder": this.domain.selectedListRow.workOrder,
+                "businessUnit": this.userData.businessUnit,
+                "text": this.workOrderNotes,
                 "attachmentGrp": this.workOrderAttachSettings.attachmentGrp
             };
 
-            this.woNotesService.updateWorkOrderNotes(request)
-                .subscribe(data => {
+            this.woNotesService.updateWorkOrderNotes(request).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
                         this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -199,8 +197,8 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -208,8 +206,8 @@ export class WONotesComponent extends MdWorkOrderCommonController implements OnI
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

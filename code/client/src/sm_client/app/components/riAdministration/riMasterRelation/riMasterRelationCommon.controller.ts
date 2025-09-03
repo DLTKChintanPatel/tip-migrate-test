@@ -12,9 +12,9 @@ import { RiMasterSaveUpdateDeleteRequestDTO } from 'src/sm_client/app/common/dat
 import { RiMasterRelationService } from './riMasterRelation.service';
 
 export class RiMasterRelationCommonController extends BaseComponentController {
-    riMasterRelationService: RiMasterRelationService;
-    messageDialogBoxService: MessageDialogBoxService;
-    domain: RiMasterRelationDomain;
+    riMasterRelationService: RiMasterRelationService,
+    messageDialogBoxService: MessageDialogBoxService,
+    domain: RiMasterRelationDomain,
     dateTypes: string[];
 
     constructor(name: string, riMasterRelationDomain: RiMasterRelationDomain, tipSharedService: TipSharedService, 
@@ -80,22 +80,21 @@ export class RiMasterRelationCommonController extends BaseComponentController {
         let recordCopy: RiMasterQueryResultRecordDTO = lodash.cloneDeep(this.domain.record);
         this.convertDataForServer(recordCopy);
         let params: RiMasterSaveUpdateDeleteRequestDTO = {
-            "riMaster":                 recordCopy,
-            "businessUnit":             this.userData.businessUnit,
-            "isCreating":               this.domain.isNewRecord(),
-            "isUpdating":               recordCopy.riMasterPk > 0,
-            "isDeleting":               false,
-            "isReactivating":           false,
-            "manufacturerDisabled":     this.domain.manufacturerDisabled,
-            "partFamilyDisabled":       this.domain.partFamilyDisabled,
+            "riMaster": recordCopy,
+            "businessUnit": this.userData.businessUnit,
+            "isCreating": this.domain.isNewRecord(),
+            "isUpdating": recordCopy.riMasterPk > 0,
+            "isDeleting": false,
+            "isReactivating": false,
+            "manufacturerDisabled": this.domain.manufacturerDisabled,
+            "partFamilyDisabled": this.domain.partFamilyDisabled,
             "supplierSiteCodeDisabled": this.domain.supplierSiteCodeDisabled,
-            "partNumberDisabled":       this.domain.partNumberDisabled
+            "partNumberDisabled": this.domain.partNumberDisabled
         };
         if (params.isCreating && !this.validateData()) {
             return;
         }
-        this.riMasterRelationService.saveUpdateDeleteRiMasterRecord(params)
-            .subscribe(data => {
+        this.riMasterRelationService.saveUpdateDeleteRiMasterRecord(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateRiMasterRelation: ', data);
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -151,18 +150,18 @@ export class RiMasterRelationCommonController extends BaseComponentController {
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.isNewRecord() && transitionInfo.goingToState != this.domain.newRecordNavigationState)
-                    || (!this.domain.isNewRecord() && (this.domain.recordEdited || this.domain.relationDataEdited) 
+                    || (!this.domain.isNewRecord() && (this.domain.recordEdited || this.domain.relationDataEdited);)
                         && transitionInfo.goingToState != transitionInfo.leavingState)) {
                     this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

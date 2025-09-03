@@ -69,13 +69,13 @@ export interface gtPwadminExtended extends Omit<GtPwadmin, gtPwadminKeys> {
 })
 export class GageAndToolModuleComponent {
     @Input() lang: any;
-    userData: any;
-    vari: any;
-    viewOnlyUser: boolean;
-    name: string;
-    parentScope: any;
-    angularDataService: AngularDataService;
-    gageAndToolModuleService: GageAndToolModuleService;
+    userData: any,
+    vari: any,
+    viewOnlyUser: boolean,
+    name: string,
+    parentScope: any,
+    angularDataService: AngularDataService,
+    gageAndToolModuleService: GageAndToolModuleService,
     gageAndTool: gtPwadminExtended;
 
     constructor(angularDataService: AngularDataService,
@@ -168,8 +168,7 @@ export class GageAndToolModuleComponent {
             "gtPwadmin": requestgageAndTool,
             "acGtsn": this.parentScope.domain.gtTool.menuGtAccessRecord.acGtsn
         };
-        this.gageAndToolModuleService.saveOrUpdateGageAndToolModule(params)
-            .subscribe(data => {
+        this.gageAndToolModuleService.saveOrUpdateGageAndToolModule(params).subscribe(data => {
                 if (data) {
                     hideModal('#gageAndToolModule');
                 }

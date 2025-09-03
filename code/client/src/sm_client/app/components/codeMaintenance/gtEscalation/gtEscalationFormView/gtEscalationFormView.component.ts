@@ -48,26 +48,26 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
   ]
 })
 export class GtEscalationFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService;
-    domain: GtEscalationDomain;
-    navigationService: NavigationService;
-    record: GtMasterResponseDTO;
-    vari: any[];
+    angularDataService: AngularDataService,
+    domain: GtEscalationDomain,
+    navigationService: NavigationService,
+    record: GtMasterResponseDTO,
+    vari: any[],
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    openFromGrid: boolean;
-    gtPreventiveMaintenanceGridData: GtPreventMaintenance[];
-    currentSelectedRecord: GtPreventMaintenance;
-    currentSelectedRecordIndex: number;
+    openFromGrid: boolean,
+    gtPreventiveMaintenanceGridData: GtPreventMaintenance[],
+    currentSelectedRecord: GtPreventMaintenance,
+    currentSelectedRecordIndex: number,
     preventiveMaintenanceGridConfig: TipGridConfig<GtPreventMaintenance> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
-    preventiveMaintenanceGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    preventiveMaintenanceGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    preventiveMaintenanceGridHelper: GridHelper;
-    findFormOpenFrom: string;
+    preventiveMaintenanceGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    preventiveMaintenanceGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    preventiveMaintenanceGridHelper: GridHelper,
+    findFormOpenFrom: string,
     gridIndex: number;
 
     constructor(private gtEscalationFormViewService: GtEscalationFormViewService, angularDataService: AngularDataService,
@@ -102,10 +102,10 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
-            allowUpdating: !this.readOnly,
+            allowUpdating: !this.readOnly
         };
         gridConfig.scrolling = {
-            "mode": 'standard',
+            "mode": 'standard'
         };
         gridConfig.height = 400;
         gridConfig.paging = {
@@ -156,7 +156,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
         };
         
         gridConfig.stateStoring = this.preventiveMaintenanceGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.preventiveMaintenanceGridHelper.getToolBarConfig(gridConfig.columns)
+        gridConfig.toolbar = this.preventiveMaintenanceGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -169,11 +169,10 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
 
     loadGtPreventiveMaintenanceGridData () {
         let params: GtPreventMaintenanceRequestDTO = {
-            "toolNum":      this.record.toolNum,
+            "toolNum": this.record.toolNum,
             "businessUnit": this.userData.businessUnit
         };
-        this.gtEscalationFormViewService.getGtMasterPreventiveMaintenance( params )
-            .subscribe( data => {
+        this.gtEscalationFormViewService.getGtMasterPreventiveMaintenance( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -189,11 +188,10 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
         return new Promise<boolean>((resolve) => {
             if ((this.domain.isRecordEdited() || fromGrid) && loginId) {
                 let params: NcBaseDTO = {
-                    "loginId":      loginId,
+                    "loginId": loginId,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.gtEscalationFormViewService.validateAssignToData( params )
-                    .subscribe( data =>{
+                this.gtEscalationFormViewService.validateAssignToData( params ).subscribe( data =>{
                         if ( data.message ) {
                             if ( data.message.includes( "INVALID" ) ) {
                                 let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
@@ -216,19 +214,18 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
     saveData() {
         this.prepareDateFieldsForServer();
         let params: SaveGtEscalationDataRequestDTO = {
-            "gtype":                 this.userData.gtData.gtype,
-            "stockRoom":             this.userData.gtData.stockRoom,
-            "toolNum":               this.record.toolNum ? this.record.toolNum : null,
-            "businessUnit":          this.userData.businessUnit,
-            "escCalibLoginid":       this.record.escCalibLoginid,
-            "escCalibDate":          this.record.escCalibDate ? dateToFrmtDate( this.record.escCalibDate) : null,
-            "escTransLoginid":       this.record.escTransLoginid,
-            "escTransDate":          this.record.escTransDate ? dateToFrmtDate( this.record.escTransDate) : null,
+            "gtype": this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
+            "toolNum": this.record.toolNum ? this.record.toolNum : null,
+            "businessUnit": this.userData.businessUnit,
+            "escCalibLoginid": this.record.escCalibLoginid,
+            "escCalibDate": this.record.escCalibDate ? dateToFrmtDate( this.record.escCalibDate) : null,
+            "escTransLoginid": this.record.escTransLoginid,
+            "escTransDate": this.record.escTransDate ? dateToFrmtDate( this.record.escTransDate) : null,
             "gtPreventMaintenances": this.gtPreventiveMaintenanceGridData,
-            "escalationModified":    this.domain.isRecordEdited(),
+            "escalationModified": this.domain.isRecordEdited()
         };
-        this.gtEscalationFormViewService.saveGtEscalationData(params)
-            .subscribe(data => {
+        this.gtEscalationFormViewService.saveGtEscalationData(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateGtEscalation: ', data);
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -255,8 +252,8 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -264,8 +261,8 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -308,8 +305,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
 
     onLoginIdValueChanged(e: ValueChangedEvent) {
 		this.currentSelectedRecord.escPmLoginid = e.value.toLowerCase();
-        this.validateEscalationId(this.currentSelectedRecord.escPmLoginid, true)
-            .then((isResolved: boolean) => {
+        this.validateEscalationId(this.currentSelectedRecord.escPmLoginid, true).then((isResolved: boolean) => {
                 if (isResolved) {
                     this.codeMaintenanceFormViewComponent.valueChanged();
                 } else {

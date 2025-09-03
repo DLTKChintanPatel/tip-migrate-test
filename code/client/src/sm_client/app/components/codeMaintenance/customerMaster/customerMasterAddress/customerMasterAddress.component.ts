@@ -24,17 +24,17 @@ import { isNullOrEmptyString, isObjectNullOrEmpty } from 'src/sm_client/app/util
     ]
 })
 export class CustomerMasterAddress extends CustomerMasterCommonController implements OnInit, OnDestroy {
-    domain: CustomerMasterDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    domain: CustomerMasterDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     customerMasterAddressService: CustomerMasterAddressService;
 
-    addressDataEdited: boolean;
-    accessType: string;
-    selectedAddressIndex: number;
-    addressDataObj: GCustomerSites[];
-    selectedAddress: GCustomerSites;
-    selectedAddressCopy: GCustomerSites;
-    addressNewRecord: boolean;
+    addressDataEdited: boolean,
+    accessType: string,
+    selectedAddressIndex: number,
+    addressDataObj: GCustomerSites[],
+    selectedAddress: GCustomerSites,
+    selectedAddressCopy: GCustomerSites,
+    addressNewRecord: boolean,
     currentScreenViewOnly: boolean;
     constructor(customerMasterAddressService: CustomerMasterAddressService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
         super("customerMasterAddress", customerMasterDomain, tipSharedService);
@@ -90,9 +90,9 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
     addAddress() : void {
         this.selectedAddressCopy = lodash.cloneDeep(this.selectedAddress);
         this.selectedAddress = {
-            "customerNumber":        this.domain.currentSelectedRecord.customerNumber,
-            "RStatus":               "A",
-            "businessUnit":          this.userData.businessUnit,
+            "customerNumber": this.domain.currentSelectedRecord.customerNumber,
+            "RStatus": "A",
+            "businessUnit": this.userData.businessUnit,
             "useForComplaintReport": "F"
         };
         this.addressDataEdited = true;
@@ -108,8 +108,7 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
                 "gCustomerSites": this.selectedAddress
             };
 
-            this.customerMasterAddressService.saveUpdateCustomerAddress(params)
-                .subscribe(data => {
+            this.customerMasterAddressService.saveUpdateCustomerAddress(params).subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else {
@@ -150,9 +149,9 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
     deleteAddressData() : void {
         let params : CustomerMasterDeleteAddressRequestDTO = {
             "gcustomerSitesPk": this.selectedAddress.gcustomerSitesPk,
-            "customerNumber":   this.selectedAddress.customerNumber,
-            "rstatus":          this.selectedAddress.RStatus,
-            "businessUnit":     this.selectedAddress.businessUnit
+            "customerNumber": this.selectedAddress.customerNumber,
+            "rstatus": this.selectedAddress.RStatus,
+            "businessUnit": this.selectedAddress.businessUnit
         };
         this.customerMasterAddressService.deleteCustomerAddress(params).subscribe(data => {
             if (data.message) {
@@ -255,8 +254,8 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
     cleanup(eventType, transitionInfo?) : boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.addressDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -264,8 +263,8 @@ export class CustomerMasterAddress extends CustomerMasterCommonController implem
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

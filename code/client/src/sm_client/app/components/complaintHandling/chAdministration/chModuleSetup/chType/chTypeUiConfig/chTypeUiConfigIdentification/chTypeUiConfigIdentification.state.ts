@@ -8,11 +8,11 @@ import { ChIdentificationComponent } from "src/sm_client/app/components/complain
 
   name: "app.chtype.chtypeuiconfig.identification",
   url: "/identification",
-  component: ChIdentificationComponent,
+  component: ChIdentificationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ChIdentificationComponent } from "src/sm_client/app/components/complain
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/identification'])
+// this.router.navigate(['/identification']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chTypeUiConfigIdentification')])
+// this.router.navigate([this.navigationService.getRouteForState('chTypeUiConfigIdentification')]);

@@ -36,15 +36,15 @@ export class ProjectFindFormComponent implements AfterViewInit {
     @Output() onOkClicked= new EventEmitter<ProjectFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     auxillaryDataLoaded = false;
-    projectFindFormCustomStore: CustomStore;
+    projectFindFormCustomStore: CustomStore,
     isExporting: boolean = false;
     private readonly FIND_FORM_GRID_ROW_KEY: string = "project";
     additionalParams: any;
@@ -76,7 +76,7 @@ export class ProjectFindFormComponent implements AfterViewInit {
                     this.prepareGetGridConfigParams(gridContainer),
                     this.getGridColumns(),
                     this.multiSelect,
-                    this.clickProjectOkFunction.bind(this)
+                    this.clickProjectOkFunction.bind(this);
               );
 
           return gridConfig;
@@ -96,37 +96,37 @@ export class ProjectFindFormComponent implements AfterViewInit {
             {
                 "alignment": 'center',
                 "dataField": 'project',
-                "caption":   this.lang.PROJECT
+                "caption": this.lang.PROJECT
             },
             {
                 "alignment": 'center',
                 "dataField": 'projectDesc',
-                "caption":   this.lang.PROJECT_DESCRIPTION
+                "caption": this.lang.PROJECT_DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'contract',
-                "caption":   this.lang.CONTRACT
+                "caption": this.lang.CONTRACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'contractType',
-                "caption":   this.lang.CONTRACT_TYPE
+                "caption": this.lang.CONTRACT_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'priorityRating',
-                "caption":   this.lang.PRIORITY_RATING
+                "caption": this.lang.PRIORITY_RATING
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToFracas',
-                "caption":   this.lang.APPLIES_TO_FRACAS
+                "caption": this.lang.APPLIES_TO_FRACAS
             }
     ];
 
@@ -143,15 +143,15 @@ export class ProjectFindFormComponent implements AfterViewInit {
     getFindProjectQueryParams(): FindFormProjectListRequestDTO 
     {
           const params: FindFormProjectListRequestDTO = {
-            "project":             this.findFormData.project,
-            "description":         this.findFormData.description,
-            "businessUnit":        this.userData.businessUnit,
+            "project": this.findFormData.project,
+            "description": this.findFormData.description,
+            "businessUnit": this.userData.businessUnit,
             "appliesToFracas":     prepareCheckboxParams(this.findFormData, "fracas"),
-            "contract":            this.findFormData.contract,
-            "priorityRating":      this.findFormData.priorityRating,
-            "contractType":        this.findFormData.contractType,
-            "useProgramToProject": (this.additionalParams?.useProgramToProject == "T") ? "T" : "F",
-            "programCode":         (this.additionalParams?.programCode) ? this.additionalParams.programCode : "",
+            "contract": this.findFormData.contract,
+            "priorityRating": this.findFormData.priorityRating,
+            "contractType": this.findFormData.contractType,
+            "useProgramToProject": (this.additionalParams?.useProgramToProject == "T") ? "T" !: "F";
+            "programCode": (this.additionalParams?.programCode) ? this.additionalParams.programCode : "",
             "exportingData": this.isExporting
           };
 
@@ -189,7 +189,7 @@ export class ProjectFindFormComponent implements AfterViewInit {
       }
 
     clickProjectOkFunction() {
-          this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+          this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
           this.findFormComponent.hideFindForm();
       }
 
@@ -199,7 +199,7 @@ export class ProjectFindFormComponent implements AfterViewInit {
       }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

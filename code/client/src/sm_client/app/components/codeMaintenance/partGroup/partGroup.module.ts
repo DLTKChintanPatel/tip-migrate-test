@@ -31,7 +31,7 @@ import { FormsModule } from '@angular/forms';
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         PartGroup
-    ],
+    ]
 })
 class PartGroupModule { }
 

@@ -30,7 +30,7 @@ import { FormsModule } from '@angular/forms';
         GenericCodeMaintenanceTabsModule,
         FormsModule,
         TraceableElementTransactions
-    ],
+    ]
 })
 class TraceableElementTransactionsModule { }
 

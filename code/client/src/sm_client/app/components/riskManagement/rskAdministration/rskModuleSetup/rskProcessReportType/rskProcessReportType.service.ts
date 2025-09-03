@@ -6,7 +6,7 @@ import { RskProcessReportDeleteRequestDTO } from "src/sm_client/app/common/datas
 import { RskProcessReportUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskProcessReportUpdateSaveRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class RskProcessReportTypeService {

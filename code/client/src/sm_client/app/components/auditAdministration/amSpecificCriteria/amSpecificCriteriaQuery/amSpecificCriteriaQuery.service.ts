@@ -6,7 +6,7 @@ import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class AmSpecificCriteriaQueryService {
   angularDataService: AngularDataService;
@@ -21,7 +21,7 @@ export class AmSpecificCriteriaQueryService {
   }
 
   getSupplierName(params: SupplierNameRequestDTO) {
-    return this.angularDataService.getSupplierName(params)
+    return this.angularDataService.getSupplierName(params);
       .pipe(map(response => response.body));
   }
 }

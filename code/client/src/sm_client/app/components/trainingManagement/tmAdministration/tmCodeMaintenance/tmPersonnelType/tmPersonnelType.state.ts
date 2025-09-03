@@ -14,7 +14,7 @@ import { TmPersonnelType } from './tmPersonnelType.component'
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -25,7 +25,7 @@ import { TmPersonnelType } from './tmPersonnelType.component'
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/tmpersonneltype'])
+// this.router.navigate(['/tmpersonneltype']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('TmPersonnelType')])
+// this.router.navigate([this.navigationService.getRouteForState('TmPersonnelType')]);

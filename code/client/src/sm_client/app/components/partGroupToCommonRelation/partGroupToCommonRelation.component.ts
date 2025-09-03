@@ -25,17 +25,17 @@ import { FormsModule } from '@angular/forms';
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent,
     FormsModule
-  ],
+  ]
     
   })
 
 export class PartGroupToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
 
-    partGroupToCommonRelationService: PartGroupToCommonRelationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: PartGroupToCommonRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    partGroupToCommonRelationService: PartGroupToCommonRelationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: PartGroupToCommonRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

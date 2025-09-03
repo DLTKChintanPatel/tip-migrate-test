@@ -8,7 +8,7 @@ import { FactoryOperationRelSaveRequestDTO } from 'src/sm_client/app/common/data
 import { FactoryOperationRelDeleteRequest } from 'src/sm_client/app/common/dataservice/dto/factoryOperationRelDeleteRequest.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class FactoryToOperationRelationOperationCodeService {
@@ -22,54 +22,54 @@ export class FactoryToOperationRelationOperationCodeService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'factoryToOperationRelationOperationCodeGrid1',
-                "alignment":    'center',
-                "dataField":    'operationCode',
-                "caption":      lang['OPERATION_CODE'],
+				"id": 'factoryToOperationRelationOperationCodeGrid1',
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption": lang['OPERATION_CODE'],
                 //"validationRules": [{ type: "required" }],
-                "customizeText": (e) => e.value ? e.value.toString().toUpperCase() : null,
+                "customizeText": (e) => e.value ? e.value.toString().toUpperCase() !: null;
                 "cellTemplate": "defectCodeViewTemplate",
                 "editCellTemplate": "defectCodeEditTemplate"
             },
             {
-				"id":	'factoryToOperationRelationOperationCodeGrid2',
-                "alignment":    'center',
-                "dataField":    'operationDesc',
-                "caption":      lang['DESCRIPTION'],
+				"id": 'factoryToOperationRelationOperationCodeGrid2',
+                "alignment": 'center',
+                "dataField": 'operationDesc',
+                "caption": lang['DESCRIPTION'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'factoryToOperationRelationOperationCodeGrid3',
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang['REVISED_BY'],
+				"id": 'factoryToOperationRelationOperationCodeGrid3',
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang['REVISED_BY'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'factoryToOperationRelationOperationCodeGrid4',
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "caption":      lang['DATE_REVISED'],
+				"id": 'factoryToOperationRelationOperationCodeGrid4',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang['DATE_REVISED'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'factoryToOperationRelationOperationCodeGrid5',
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
+				"id": 'factoryToOperationRelationOperationCodeGrid5',
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang['ORIGINATING_BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'factoryToOperationRelationOperationCodeGrid6',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT'],
+				"id": 'factoryToOperationRelationOperationCodeGrid6',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }];
         return columns;
     }

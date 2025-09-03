@@ -18,15 +18,15 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class GlobalProductParametersCompanySetupComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
-	domain: GlobalProductParametersDomain;
+	domain: GlobalProductParametersDomain,
 	globalProductParametersCompanySetupService: GlobalProductParametersCompanySetupService;
 
-	gridContainer: string;
-	gridGenericName: string;
-	gridConfig: TipGridConfig<GSetupModule>;
+	gridContainer: string,
+	gridGenericName: string,
+	gridConfig: TipGridConfig<GSetupModule>,
 	gridHelper: GridHelper;
 	@ViewChild('clientModuleGrid') dataGrid: GridComponent;
 
@@ -75,7 +75,7 @@ export class GlobalProductParametersCompanySetupComponent extends GlobalProductP
 		};
 		gridConfig.editing = {
 			"mode": 'cell',
-			'allowUpdating': !this.domain.viewOnly
+			'allowUpdating'!: !this.domain.viewOnly;
 		};
 		gridConfig.height = 500;
 		let superOnContentReady = gridConfig.onContentReady;

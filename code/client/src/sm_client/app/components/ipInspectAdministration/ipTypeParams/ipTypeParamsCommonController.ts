@@ -13,10 +13,10 @@ import { LocalizationServiceType } from 'src/sm_client/app/common/localizationSe
 
 //Place any required functionality for ipTypeParams state in IpTypeParamsController, not here.
 export class IpTypeParamsCommonController extends BaseComponentController {
-    domain: IpTypeParamsDomain;
-    angularDataService: AngularDataService;
-    stateInfoService: StateInfoService;
-    messageDialogBoxService: MessageDialogBoxService;
+    domain: IpTypeParamsDomain,
+    angularDataService: AngularDataService,
+    stateInfoService: StateInfoService,
+    messageDialogBoxService: MessageDialogBoxService,
     hasSavedAttachmentBars: boolean;
 
     constructor(name: string, public ipTypeParamsService: IpTypeParamsService, ipTypeParamsDomain: IpTypeParamsDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -76,15 +76,14 @@ export class IpTypeParamsCommonController extends BaseComponentController {
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo);
                 if (shouldPreventStateChange) {
                     if (!this.domain.saveDataWarningModalActive) {
                         this.domain.saveDataWarningModalActive = true;
-                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK)
-                            .then(() => this.domain.saveDataWarningModalActive = false);
+                        this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => this.domain.saveDataWarningModalActive = false);
                     }
                     return false;
                 } else {
@@ -101,11 +100,11 @@ export class IpTypeParamsCommonController extends BaseComponentController {
                     }
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;
@@ -117,8 +116,8 @@ export class IpTypeParamsCommonController extends BaseComponentController {
         let goingToState = transitionInfo.goingToState;
         let shouldPreventStateChange = this.domain.dataChanged || this.isLanguageEdited();
         shouldPreventStateChange = shouldPreventStateChange 
-                    && (!goingToState.startsWith('app.iptypeparams.iptypeparamsuiconfig')
-                    && !goingToState.includes("iptypeparams"))
+                    && (!goingToState.startsWith('app.iptypeparams.iptypeparamsuiconfig');)
+                    && !goingToState.includes("iptypeparams"));
         return shouldPreventStateChange;
     }
 }

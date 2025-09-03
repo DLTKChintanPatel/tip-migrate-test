@@ -7,27 +7,27 @@ import { ApqTypeSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
 import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqTypeRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ApqTypeService {
-    angularDataService: AngularDataService
+    angularDataService: AngularDataService,
 
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
     }
 
     saveOrUpdateApqType(params: ApqTypeSaveOrUpdateRequestDTO) {
-        return this.angularDataService.saveOrUpdateApqType(params)
+        return this.angularDataService.saveOrUpdateApqType(params);
             .pipe(map(response => response.body));
     }
 
     getApqTypeHistList(params: ApqTypeRequestDTO) {
-        return this.angularDataService.getApqTypeHistList(params)
+        return this.angularDataService.getApqTypeHistList(params);
             .pipe(map(response => response.body));
     }
 
     deleteApqType(params: ApqTypeRequestDTO) {
-        return this.angularDataService.deleteApqType(params)
+        return this.angularDataService.deleteApqType(params);
             .pipe(map(response => response.body));
     }
 }

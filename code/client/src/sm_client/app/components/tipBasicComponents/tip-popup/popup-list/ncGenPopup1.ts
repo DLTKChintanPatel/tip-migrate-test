@@ -21,7 +21,7 @@ export const ncGenPopup1: TipPopupUiElement = {
                 "cssClass":             "col-sm-1 tip-pop-up-box-1 form-control",
                 "cssClassLabel":        "col-sm-3",
                 "cssClassParent":       "col-sm-12 form-inline",
-                "subElements":          getTabsForNcGenPopup1(self),
+                "subElements":          getTabsForNcGenPopup1(self)
             }];
     }
 }
@@ -35,7 +35,7 @@ function getTabsForNcGenPopup1(self: TipPopupComponent): TipQaUiElement[]{
             "isReadOnly":               true,
             "ngClickEvent":             self.navigateToTab.bind(self, 0),
             "tabTitle":                 "TEST_DATA",
-            "subElements":              getSubElementsForNcGenPopup1TestTab(self),
+            "subElements":              getSubElementsForNcGenPopup1TestTab(self)
         },
         {
             "id":                       "ncGenPopup1RemovalTab",
@@ -44,7 +44,7 @@ function getTabsForNcGenPopup1(self: TipPopupComponent): TipQaUiElement[]{
             "isReadOnly":               true,
             "ngClickEvent":             self.navigateToTab.bind(self, 1),
             "tabTitle":                 "REMOVAL_DATA",
-            "subElements":              getSubElementsForNcGenPopup1RemovalTab(self),
+            "subElements":              getSubElementsForNcGenPopup1RemovalTab(self)
         },
         {
             "id":                       "ncGenPopup1FailureTab",
@@ -53,7 +53,7 @@ function getTabsForNcGenPopup1(self: TipPopupComponent): TipQaUiElement[]{
             "isReadOnly":               true,
             "ngClickEvent":             self.navigateToTab.bind(self, 2),
             "tabTitle":                 "FAILURE_DATA",
-            "subElements":              getSubElementsForNcGenPopup1FailureTab(self),
+            "subElements":              getSubElementsForNcGenPopup1FailureTab(self)
         }]
 }
 
@@ -75,7 +75,7 @@ function getSubElementsForNcGenPopup1TestTab(self: TipPopupComponent): TipQaUiEl
             "cssClass":             "col-sm-7 form-control tip-pop-up-box-3",
             "cssClassLabel":        "col-sm-4",
             "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
-            "cssStyleParent":      {"margin-top": "20px"},      
+            "cssStyleParent":      {"margin-top": "20px"}      
         },
         {
             "id":                   "ncGenPop1Paragraph",
@@ -113,7 +113,7 @@ function getSubElementsForNcGenPopup1TestTab(self: TipPopupComponent): TipQaUiEl
             "cssClassLabel":        "col-sm-3",
             "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline",
             "cssStyleParent":       {'left': 'calc(10% - 118px)'},
-            "cssStyleLabel":        {'left': 'calc(10% - 57px)'},
+            "cssStyleLabel":        {'left': 'calc(10% - 57px)'}
         },
         {
             "id":                   "ncGenPop1Etm",
@@ -130,7 +130,7 @@ function getSubElementsForNcGenPopup1TestTab(self: TipPopupComponent): TipQaUiEl
             // "helpdoc_key":       "",
             "cssClass":             "col-sm-6 form-control tip-pop-up-box-2",
             "cssClassLabel":        "col-sm-4",
-            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "ncGenPop1RefDes",
@@ -147,7 +147,7 @@ function getSubElementsForNcGenPopup1TestTab(self: TipPopupComponent): TipQaUiEl
             // "helpdoc_key":       "",
             "cssClass":             "col-sm-6 form-control tip-pop-up-box-2tip-pop-up-box-2",
             "cssClassLabel":        "col-sm-4",
-            "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "ncGenPop1DarNo",
@@ -164,7 +164,7 @@ function getSubElementsForNcGenPopup1TestTab(self: TipPopupComponent): TipQaUiEl
             // "helpdoc_key":       "",
             "cssClass":             "col-sm-6 form-control tip-pop-up-box-2",
             "cssClassLabel":        "col-sm-4",
-            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "ncGenPop1TestTechStamp",
@@ -181,7 +181,7 @@ function getSubElementsForNcGenPopup1TestTab(self: TipPopupComponent): TipQaUiEl
             // "helpdoc_key":       "",
             "cssClass":             "col-sm-6 form-control tip-pop-up-box-2",
             "cssClassLabel":        "col-sm-4",
-            "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline"
         }]
 }
 
@@ -205,7 +205,7 @@ function getSubElementsForNcGenPopup1RemovalTab(self: TipPopupComponent): TipQaU
             "cssClassLabel":        "col-sm-5",
             "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline",
             "cssStyleParent":      {"margin-top": "20px", 'left': 'calc(10% - 142px)'}, 
-            "cssStyleLabel":       {'left': 'calc(10% - 57px)'},
+            "cssStyleLabel":       {'left': 'calc(10% - 57px)'}
         },
         {
             "id":                   "ncGenPop1DateCodeOut",
@@ -222,7 +222,7 @@ function getSubElementsForNcGenPopup1RemovalTab(self: TipPopupComponent): TipQaU
             // "helpdoc_key":       "",
             "cssClass":             "col-sm-6 form-control",
             "cssClassLabel":        "col-sm-5",
-            "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "ncGenPop1DateCodeIn",
@@ -239,7 +239,7 @@ function getSubElementsForNcGenPopup1RemovalTab(self: TipPopupComponent): TipQaU
             // "helpdoc_key":       "",
             "cssClass":             "col-sm-6 form-control",
             "cssClassLabel":        "col-sm-5",
-            "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "ncGenPop1SerialNoOut",
@@ -293,7 +293,7 @@ function getSubElementsForNcGenPopup1RemovalTab(self: TipPopupComponent): TipQaU
             // "helpdoc_key":       "",
             "cssClass":             "col-sm-6 form-control",
             "cssClassLabel":        "col-sm-5",
-            "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "ncGenPop1QualIdRemove",
@@ -311,7 +311,7 @@ function getSubElementsForNcGenPopup1RemovalTab(self: TipPopupComponent): TipQaU
             // "helpdoc_key":       "",
             "cssClass":             "col-sm-6 form-control",
             "cssClassLabel":        "col-sm-5",
-            "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "ncGenPop1OperDateRemove",
@@ -329,7 +329,7 @@ function getSubElementsForNcGenPopup1RemovalTab(self: TipPopupComponent): TipQaU
             // "helpdoc_key":       "",
             "cssClass":             "col-sm-5 form-control",
             "cssClassLabel":        "col-sm-5",
-            "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "ncGenPop1QualDateRemove",
@@ -347,7 +347,7 @@ function getSubElementsForNcGenPopup1RemovalTab(self: TipPopupComponent): TipQaU
             // "helpdoc_key":       "",
             "cssClass":             "col-sm-5 form-control",
             "cssClassLabel":        "col-sm-5",
-            "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline"
         }
     ]
 }
@@ -390,7 +390,7 @@ function getSubElementsForNcGenPopup1FailureTab(self: TipPopupComponent): TipQaU
             "cssClassLabel":        "col-sm-5",
             "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline",
             "cssStyleParent":       {'left': 'calc(10% - 137px)'},
-            "cssStyleLabel":        {'left': 'calc(10% - 55px)'},
+            "cssStyleLabel":        {'left': 'calc(10% - 55px)'}
         },
         {
             "id":                   "ncGenPop1SystemCorrected",
@@ -408,7 +408,7 @@ function getSubElementsForNcGenPopup1FailureTab(self: TipPopupComponent): TipQaU
             "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
             "cssStyleParent":       {'left': 'calc(10% - 120px)'},
             "cssStyleLabel":        {'left': 'calc(10% - 65px)'},
-            "cssStyle":             {'left': 'calc(10% - 95px)'},
+            "cssStyle":             {'left': 'calc(10% - 95px)'}
         },
         {
             "id":                   "ncGenPop1NextTfr",
@@ -425,7 +425,7 @@ function getSubElementsForNcGenPopup1FailureTab(self: TipPopupComponent): TipQaU
             // "helpdoc_key":       "",
             "cssClass":             "col-sm-6 form-control",
             "cssClassLabel":        "col-sm-6",
-            "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "ncGenPop1TechIdFailure",
@@ -442,7 +442,7 @@ function getSubElementsForNcGenPopup1FailureTab(self: TipPopupComponent): TipQaU
             // "helpdoc_key":       "",
             "cssClass":             "col-sm-6 form-control",
             "cssClassLabel":        "col-sm-6",
-            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "ncGenPop1TestTechDate",
@@ -460,7 +460,7 @@ function getSubElementsForNcGenPopup1FailureTab(self: TipPopupComponent): TipQaU
             // "helpdoc_key":       "",
             "cssClass":             "col-sm-5 form-control",
             "cssClassLabel":        "col-sm-6",
-            "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "ncGenPop1CoatReq",
@@ -478,7 +478,7 @@ function getSubElementsForNcGenPopup1FailureTab(self: TipPopupComponent): TipQaU
             "cssClassParent":       "col-sm-7 tip-pop-up-parent-div form-inline",
             "cssStyleParent":       {'left': 'calc(10% - 192px)'},
             "cssStyleLabel":        {'left': 'calc(10% - 58px)'},
-            "cssStyle":             {'left': 'calc(10% - 90px)'},
+            "cssStyle":             {'left': 'calc(10% - 90px)'}
         },
         {
             "id":                   "ncGenPop1OperIdFailure",
@@ -496,7 +496,7 @@ function getSubElementsForNcGenPopup1FailureTab(self: TipPopupComponent): TipQaU
             // "helpdoc_key":       "",
             "cssClass":             "col-sm-6 form-control",
             "cssClassLabel":        "col-sm-6",
-            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "ncGenPop1QualIdFailure",
@@ -514,7 +514,7 @@ function getSubElementsForNcGenPopup1FailureTab(self: TipPopupComponent): TipQaU
             // "helpdoc_key":       "",
             "cssClass":             "col-sm-6 form-control",
             "cssClassLabel":        "col-sm-6",
-            "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "ncGenPop1OperDateFailure",
@@ -532,7 +532,7 @@ function getSubElementsForNcGenPopup1FailureTab(self: TipPopupComponent): TipQaU
             // "helpdoc_key":       "",
             "cssClass":             "col-sm-5 form-control",
             "cssClassLabel":        "col-sm-6",
-            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline"
         },
         {
             "id":                   "ncGenPop1QualDateFailure",
@@ -550,6 +550,6 @@ function getSubElementsForNcGenPopup1FailureTab(self: TipPopupComponent): TipQaU
             // "helpdoc_key":       "",
             "cssClass":             "col-sm-5 form-control",
             "cssClassLabel":        "col-sm-6",
-            "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline"
         }]
 }

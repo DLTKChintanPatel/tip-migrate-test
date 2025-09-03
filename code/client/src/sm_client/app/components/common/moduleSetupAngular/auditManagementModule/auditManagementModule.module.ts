@@ -13,7 +13,7 @@ import { AuditManagementModuleComponent  } from './auditManagementModule.compone
     ],
     exports: [
         AuditManagementModuleComponent
-    ],
+    ]
 })
 
 export class AuditManagementModuleModule {}

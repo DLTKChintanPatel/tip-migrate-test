@@ -142,9 +142,9 @@ export class ReorderPoint extends BaseComponentController implements OnInit, OnD
 
     prepParamsForReport() {
         let params: GtReorderPointReportDTO = {
-            "itemNumber":   isNullOrUndefined(this.record.itemNumber) ? "" : this.record.itemNumber,
-            "gtype":        isNullOrUndefined(this.record.gtype) ? "" : this.record.gtype,
-            "stockRoom":    isNullOrUndefined(this.record.stockRoom) ? "" : this.record.stockRoom,
+            "itemNumber": isNullOrUndefined(this.record.itemNumber) ? "" : this.record.itemNumber,
+            "gtype": isNullOrUndefined(this.record.gtype) ? "" : this.record.gtype,
+            "stockRoom": isNullOrUndefined(this.record.stockRoom) ? "" : this.record.stockRoom,
             "businessUnit": this.userData.businessUnit
         };
         return params;

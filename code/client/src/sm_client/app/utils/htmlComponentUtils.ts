@@ -21,11 +21,11 @@ export function makeAllTipUsedModalResizableAndDraggable() {
 }
 
 export function showModal(selector: string | HTMLElement) {
-    ($(selector as any) as any).modal('show')
+    ($(selector as any) as any).modal('show');
 }
 
 export function hideModal(selector: string | HTMLElement) {
-    ($(selector as any) as any).modal('hide')
+    ($(selector as any) as any).modal('hide');
 }
 
 //When findform is open form such a screen where background tab is not implemented as Component.
@@ -94,7 +94,7 @@ export function openTabFunction(evt: any, idName: string, specificTab?: string, 
         } else {
             tabcontent = document.getElementsByClassName("tabcontent");
         }
-        for (i = 0; i < tabcontent.length; i++) {
+        for (i = 0, i < tabcontent.length; i++) {
             tabcontent[i].style.display = "none";
         }
         if (specificTabLinks) {
@@ -103,7 +103,7 @@ export function openTabFunction(evt: any, idName: string, specificTab?: string, 
         if (!specificTabLinks || tablinks == null || tablinks.length == 0) {
             tablinks = document.getElementsByClassName("tablinks");
         }
-        for (i = 0; i < tablinks.length; i++) {
+        for (i = 0, i < tablinks.length; i++) {
             tablinks[i].className = tablinks[i].className.replace(" active", "");
             tablinks[i].className = tablinks[i].className.replace("active", "");
             tablinks[i].style.height = "";
@@ -168,7 +168,7 @@ export function addElementsToAuditTrail(customElements: SfeTipQaUiElement[], ang
     screenName: string): void {
     angularDataService.setSpecificInstructionScopeForRenderingDs(parentScope);
     let j=0;
-    for (let i=0; i < customElements.length; i++) {
+    for (let i = 0; i < customElements.length; i++) {
         let element = customElements[i];
         if (!objectIsEmpty(element)) {
             let spanId: string = element.elementId.toString();
@@ -189,7 +189,7 @@ export function addElementsToEditor(customElements: SfeTipQaUiElement[], angular
     screenName: string, dividedHtmlStrings: string[], customElementSpanIds: number[], tinyMceEditorElem?: any) {
     angularDataService.setSpecificInstructionScopeForRenderingDs(parentScope);
     let j=0;
-    for (let i=0; i < dividedHtmlStrings.length; i++) {
+    for (let i = 0; i < dividedHtmlStrings.length; i++) {
         const tempDiv = renderer.createElement('div');
         renderer.setProperty(tempDiv, 'innerHTML', dividedHtmlStrings[i]);
         while (tempDiv.childNodes.length != 0) {

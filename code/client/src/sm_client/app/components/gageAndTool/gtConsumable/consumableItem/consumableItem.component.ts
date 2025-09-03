@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent
-  ],
+  ]
     
   })
 export class ConsumableItem extends BaseComponentController implements OnInit, OnDestroy{
-    consumableItemService: ConsumableItemService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ConsumableItemDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    consumableItemService: ConsumableItemService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ConsumableItemDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -60,8 +60,7 @@ export class ConsumableItem extends BaseComponentController implements OnInit, O
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].CONSUMABLE_ITEM);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -76,9 +75,9 @@ export class ConsumableItem extends BaseComponentController implements OnInit, O
         let params : GtConsumablesSaveUpdateRequestDTO= {
             consumableItem: { 
                 ...this.domain.currentSelectedRecord,
-                rstatus: "A",
+                rstatus: "A"
             },
-            businessUnit:   this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit
         };
         
         if(!isReactivating) {

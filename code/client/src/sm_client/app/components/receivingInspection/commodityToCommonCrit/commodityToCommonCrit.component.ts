@@ -23,12 +23,12 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   ]
   })
 export class CommodityToCommonCrit extends BaseComponentController implements OnInit, OnDestroy{
-    commodityToCommonCritService: CommodityToCommonCritService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CommodityToCommonCritDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    commodityToCommonCritService: CommodityToCommonCritService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CommodityToCommonCritDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     uiRouter: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -57,8 +57,7 @@ export class CommodityToCommonCrit extends BaseComponentController implements On
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].COMMODITY_TO_COMMON_CRIT);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }

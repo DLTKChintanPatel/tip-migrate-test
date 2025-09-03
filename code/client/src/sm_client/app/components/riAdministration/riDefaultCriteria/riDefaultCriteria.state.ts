@@ -8,11 +8,11 @@ import {RiDefaultCriteria} from './riDefaultCriteria.component';
 
   name: "app.ridefaultcriteria",
   url: "/ridefaultcriteria",
-  component: RiDefaultCriteria,
+  component: RiDefaultCriteria
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {RiDefaultCriteria} from './riDefaultCriteria.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ridefaultcriteria'])
+// this.router.navigate(['/ridefaultcriteria']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riDefaultCriteria')])
+// this.router.navigate([this.navigationService.getRouteForState('riDefaultCriteria')]);

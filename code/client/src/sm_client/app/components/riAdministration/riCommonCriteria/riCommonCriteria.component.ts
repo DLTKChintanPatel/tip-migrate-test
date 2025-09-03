@@ -23,8 +23,8 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
     ]
 })
 export class RiCommonCriteria extends RiCommonCriteriaCommonController implements OnInit, OnDestroy {
-	gridCanEdit: boolean;
-	isCritCreated: boolean;
+	gridCanEdit: boolean,
+	isCritCreated: boolean,
 	displayToleranceWarning: boolean;
 	
     constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, public riCommonCriteriaService: RiCommonCriteriaService, private router: Router) {
@@ -155,9 +155,9 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
 
     deleteWarning(): void {
 		let validateDeleteParams = {
-			"loginId":            this.userData.loginId,
-			"businessUnit":       this.userData.businessUnit,
-			"moduleName":         null,
+			"loginId": this.userData.loginId,
+			"businessUnit": this.userData.businessUnit,
+			"moduleName": null,
 			"validApprovalGroup": this.domain.riSetup.approvalGroup
 		};
 		this.riCommonCriteriaService.validatePermissionToDelete(validateDeleteParams).subscribe(data => {
@@ -165,8 +165,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
 				this.showOkWarningMessage(data.message);
 			} else if (this.domain.riSetup.reqCritApproval != 'T' || data.isValid === true) {
 				let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-				this.messageDialogBoxService.show(this.getVariMessage(warningMessage), MESSAGE_DIALOG_BOX.YESNO)
-					.then(response => {
+				this.messageDialogBoxService.show(this.getVariMessage(warningMessage), MESSAGE_DIALOG_BOX.YESNO).then(response => {
 						if (response == MESSAGE_DIALOG_BOX.YES) {
 							this.saveDataToDb(true);
 						}

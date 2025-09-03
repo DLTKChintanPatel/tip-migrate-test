@@ -35,7 +35,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
   }
 ]),
         ChEscalationQuery
-    ],
+    ]
 })
 class ChEscalationQueryModule { }
 

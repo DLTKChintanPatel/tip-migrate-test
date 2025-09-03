@@ -12,7 +12,7 @@ import {AuditObjectiveCommentsFormView} from './auditObjectiveCommentsFormView.c
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {AuditObjectiveCommentsFormView} from './auditObjectiveCommentsFormView.c
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/auditobjectivecommentsformview'])
+// this.router.navigate(['/auditobjectivecommentsformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('auditObjectiveCommentsFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('auditObjectiveCommentsFormView')]);

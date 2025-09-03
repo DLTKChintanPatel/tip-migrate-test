@@ -38,7 +38,7 @@ import { GtProcessPmResultsModule } from './gtResults/gtProcessPmResults/gtProce
         GtProcessCaliResultsModule,
         GtProcessPmResultsModule,
         GtProcess
-    ],
+    ]
 })
 class GtProcessModule { }
 

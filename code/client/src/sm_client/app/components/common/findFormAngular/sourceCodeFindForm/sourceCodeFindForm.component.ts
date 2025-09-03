@@ -29,10 +29,10 @@ export class SourceCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<ChSource> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -46,16 +46,16 @@ export class SourceCodeFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'sourceCodeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,17 +65,17 @@ export class SourceCodeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'sourceCode',
-                "caption":   this.lang.SOURCE_CODE,
+                "caption": this.lang.SOURCE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'sourceDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -86,8 +86,8 @@ export class SourceCodeFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params = {
-            "sourceCode":   this.findFormData.sourceCode,
-            "sourceDesc":   this.findFormData.sourceDesc,
+            "sourceCode": this.findFormData.sourceCode,
+            "sourceDesc": this.findFormData.sourceDesc,
             "businessUnit": this.userData.businessUnit
         };
         this.angularDataService.findSourceCodeList(params).subscribe(data =>{
@@ -102,7 +102,7 @@ export class SourceCodeFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

@@ -30,17 +30,17 @@ import { PopupAdditionalParamsType } from 'src/sm_client/app/components/tipBasic
 import { AmRecord } from 'src/sm_client/app/common/dataservice/domain/amRecord.model';
 
 export class AuditProcessCommonController extends BaseComponentController {
-    isAmSchedulingDisabled: boolean;
+    isAmSchedulingDisabled: boolean,
     customElementData: any = {};
-    hasCustomElement: boolean;
-    isCustomElementUpdated: boolean;
-    adminDrawerView: TipQaUiElement[] = [];
-    isFromAmUIConfig: boolean;
+    hasCustomElement: boolean,
+    isCustomElementUpdated: boolean,
+    adminDrawerView: TipQaUiElement[] = [],
+    isFromAmUIConfig: boolean,
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    amTypeDomain: AmTypeDomain;
-    zoomMemoForm: TipZoomMemoFormComponent;
-    zoomElement: TipQaUiElement;
+    amTypeDomain: AmTypeDomain,
+    zoomMemoForm: TipZoomMemoFormComponent,
+    zoomElement: TipQaUiElement,
     recordLockIsProcessing: boolean;
     
     constructor(public name: string, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router) {
@@ -121,9 +121,9 @@ export class AuditProcessCommonController extends BaseComponentController {
         if (lockSn) {
             let params: RecordLockingRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "lockSN":       lockSn,
-                "moduleCode":   "AM"
+                "loginId": this.userData.loginId,
+                "lockSN": lockSn,
+                "moduleCode": "AM"
             };
             return firstValueFrom(this.auditProcessService.lockRecord(params)).then( result => {
                 if ( result && result.lockStatus) {
@@ -172,7 +172,7 @@ export class AuditProcessCommonController extends BaseComponentController {
 
     loadFracasIdentifier() {
         let params: BaseRequestDTO = {
-            "rStatus":      "A",
+            "rStatus": "A",
             "businessUnit": this.userData.businessUnit
         };
         if (this.domain.fracasIdentifierList && this.domain.fracasIdentifierList.length <= 0) {
@@ -197,12 +197,12 @@ export class AuditProcessCommonController extends BaseComponentController {
             this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
             this.handleRecordLockForSameUserOnNotificationArrived(data, "AM", {
                 "showPromptIfLockedInOtherSession": true,
-                "messageDialogBoxService":          this.tipSharedService.messageDialogBoxService,
+                "messageDialogBoxService": this.tipSharedService.messageDialogBoxService,
                 "handleLockInOtherSession": () => {
                     this.setScreenViewOnly(true);
                     this.updateLockStatus(0, true);
                 },
-                "onClickOkInPrompt": () => this.clearRecordChanged()
+                "onClickOkInPrompt": () => this.clearRecordChanged();
             });
         } else {
             this.domain.lockedByOther = false;
@@ -214,11 +214,10 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     addDataSegment(): void {
-        this.dataSegmentFindForm.loadComponent()
-            .then(element => {
+        this.dataSegmentFindForm.loadComponent().then(element => {
                 let findFormParams = {
                     "appliesTo": "AM"
-                };
+                },
                 element.showFindForm(findFormParams, false, false, false, true);
             });
     }
@@ -249,12 +248,12 @@ export class AuditProcessCommonController extends BaseComponentController {
     loadCustomElements(): Promise<void> {
         let auditType = this.domain.getAmType();
         let params: CustomElementGetRequestDTO = {
-            "moduleFk":     auditType.amTypeKey,
-            "moduleRev":    auditType.typeRev,
-            "moduleSn":     this.domain.amRecord ? this.domain.amRecord.amsn : 0,
+            "moduleFk": auditType.amTypeKey,
+            "moduleRev": auditType.typeRev,
+            "moduleSn": this.domain.amRecord ? this.domain.amRecord.amsn : 0,
             "businessUnit": this.domain.amRecord ? this.domain.amRecord.businessUnit : "",
-            "moduleName":   "AM",
-            "screenName":   this.name
+            "moduleName": "AM",
+            "screenName": this.name
         };
         this.customElementData = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
@@ -355,15 +354,15 @@ export class AuditProcessCommonController extends BaseComponentController {
     
     getAttachmentSettings(isFieldsReadOnly: boolean) {
         let attachmentSetting = {
-            "isViewOnly":          isFieldsReadOnly,
-            "moduleType":          "AM",
+            "isViewOnly": isFieldsReadOnly,
+            "moduleType": "AM",
             "canInsertAttachment": isFieldsReadOnly,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(attachmentSetting);
         return attachmentSetting;
@@ -382,9 +381,9 @@ export class AuditProcessCommonController extends BaseComponentController {
 
         if (this.domain.amRecord && this.domain.amRecord.amsn && elementIdList.length > 0) {
             let params: AmCustomDataGetRequestDTO = {
-                "elementId":    elementIdList,
-                "amsn":         this.domain.amRecord.amsn,
-                "screenName":   this.name,
+                "elementId": elementIdList,
+                "amsn": this.domain.amRecord.amsn,
+                "screenName":   this.name;
                 "businessUnit": this.domain.amRecord.businessUnit
             };
             return this.auditProcessService.getSavedCustomElementDataForAm(params).subscribe(data => {
@@ -402,21 +401,21 @@ export class AuditProcessCommonController extends BaseComponentController {
     /**Assign database data to element to display on screen */
     assignCustomDataToElement(dataFromDb: AmCustomData[]) {
         if ( dataFromDb && dataFromDb.length > 0 ) {
-            for ( let i = 0; i < dataFromDb.length; i++ ) {
+            for (let i = 0; i < dataFromDb.length; i++) {
                 for (let value of this.lookUpUIElementById.values()) {
                     if ( dataFromDb[i].elementId == value.elementId ) {
                         switch ( value.elementType ) {
-                            case 'input':
-                            case 'checkbox':
-                            case 'dropdown':
-                            case 'radiogroup':
+                            case 'input':;
+                            case 'checkbox':;
+                            case 'dropdown':;
+                            case 'radiogroup':;
                                 this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
                                 break;
-                            case 'textarea':
-                            case 'attachmentbarWithTextarea':
+                            case 'textarea':;
+                            case 'attachmentbarWithTextarea':;
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
+                                        this.customElementData[ dataFromDb[i].elementId ] = data.text,
                                         value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
                                     });
                                 } else {
@@ -426,19 +425,19 @@ export class AuditProcessCommonController extends BaseComponentController {
                                     value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
-                            case 'number':
+                            case 'number':;
                                 this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
                                 break;
-                            case 'date':
-                            case 'datetime':
+                            case 'date':;
+                            case 'datetime':;
                                 this.customElementData[ dataFromDb[i].elementId ] = frmtDateToDate( dataFromDb[i].dateValue );
                                 break;
-                            case 'timeControlled':
+                            case 'timeControlled':;
                                 this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
                                 this.customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate( dataFromDb[i].startTime, true );
                                 this.customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate( dataFromDb[i].endTime, true );
                                 break;
-                            default:
+                            default:;
                                 break;
                         }
                     }
@@ -451,9 +450,9 @@ export class AuditProcessCommonController extends BaseComponentController {
     getMemoTextByMtsn(mtsn: number) {
         let chParams: MemoRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   'AM',
-            "rStatus":      'A',
-            "mtsn":         mtsn
+            "moduleType": 'AM',
+            "rStatus": 'A',
+            "mtsn": mtsn
         };
         return firstValueFrom(this.auditProcessService.getMemoText(chParams)).then(data => {
             if (data) {
@@ -478,13 +477,13 @@ export class AuditProcessCommonController extends BaseComponentController {
             let auditType = this.domain.getAmType();
             let params: EnableCustomDataCaptureRequestDTO = {
                 "enableDataCapture": true,
-                "moduleFk":          auditType.amTypeKey,
-                "moduleRev":         auditType.typeRev,
-                "moduleName":        "AM",
-                "loginId":           this.userData.loginId,
-                "elementSpecData":   elementSpecData,
-                "screenName":        this.name,
-                "businessUnit":      this.userData.businessUnit
+                "moduleFk": auditType.amTypeKey,
+                "moduleRev": auditType.typeRev,
+                "moduleName": "AM",
+                "loginId": this.userData.loginId,
+                "elementSpecData": elementSpecData,
+                "screenName": this.name,
+                "businessUnit": this.userData.businessUnit
             };
             this.auditProcessService.updateRecordsToElementsRelation(params).subscribe(data => {
                 if (data.message) {
@@ -502,10 +501,10 @@ export class AuditProcessCommonController extends BaseComponentController {
         if (this.domain.amRecord.amsn) {
             let params: AmCustomDataSaveRequestDTO = {
                 "customElementsData": dataToSave,
-                "loginId":            this.userData.loginId,
-                "businessUnit":       this.userData.businessUnit,
-                "amsn":               this.domain.amRecord.amsn,
-                "screenName":         this.name,
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
+                "amsn": this.domain.amRecord.amsn,
+                "screenName": this.name
             };
             return firstValueFrom(this.auditProcessService.saveCustomElementDataForAm(params)).then(data => {
                 if (data.message) {
@@ -554,19 +553,19 @@ export class AuditProcessCommonController extends BaseComponentController {
                                 data.attachmentGrp = this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp;
                             }
                             break;
-                        case 'number':
+                        case 'number':;
                             data.numberValue = Number(this.customElementData[key]);
                             break;
-                        case 'date':
-                        case 'datetime':
+                        case 'date':;
+                        case 'datetime':;
                             data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
                             break;
-                        case 'timeControlled'://TODO
+                        case 'timeControlled'!: //TODO;
                             // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
                             // data.endTime = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
                             // data.elapsedTime = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
                             break;
-                        default:
+                        default:;
                             break;
                     }
                     customElementDataDTO.push(data);
@@ -582,9 +581,9 @@ export class AuditProcessCommonController extends BaseComponentController {
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   "AM"
+            "loginId": this.userData.loginId,
+            "lockSN": lockSn,
+            "moduleCode": "AM"
         };
         return firstValueFrom(this.auditProcessService.recordLockStatus(params)).then(data => {
             if (data) {
@@ -612,7 +611,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                         this.domain.isRecordRefreshing = true;
                         this.domain.dispatchEvent("RECORD_REFRESHED");
                     }
-                    this.updateLockStatus(0, false)
+                    this.updateLockStatus(0, false);
                 }
 
                 return data;
@@ -625,9 +624,9 @@ export class AuditProcessCommonController extends BaseComponentController {
     updateRecordLockWithNewSession(moduleCode: string, lockSn: number) {
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   moduleCode
+            "loginId": this.userData.loginId,
+            "lockSN": lockSn,
+            "moduleCode": moduleCode
         };
 
         return firstValueFrom(this.auditProcessService.updateRecordLockWithNewSession(params)).then(data => {
@@ -658,8 +657,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     viewInfoDrilldown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType, drilldownValue2?: string) {
-        this.domain.infoDrillDown.loadComponent()
-            .then(component => {
+        this.domain.infoDrillDown.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
                     drilldownValue: drilldownValue,
@@ -671,7 +669,7 @@ export class AuditProcessCommonController extends BaseComponentController {
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
     updateAmType(self: any) {
@@ -692,10 +690,10 @@ export class AuditProcessCommonController extends BaseComponentController {
 
     isReocredReadOnly(): boolean {
         if ( this.domain.lockedByOther || this.domain.isAuditReadOnly
-            || ( this.domain?.getSelectedListRow()?.RStatus == "I")
-            || (this.domain?.getSelectedListRow()?.businessUnit != this.userData.businessUnit)
+            || ( this.domain?.getSelectedListRow()?.RStatus == "I");
+            || (this.domain?.getSelectedListRow()?.businessUnit != this.userData.businessUnit);
             || (this.domain?.getSelectedListRow()?.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T'
-            && !(this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.domain.getSelectedListRow().assignedTo, "AM")))
+            && !(this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.domain.getSelectedListRow().assignedTo, "AM")));
             || (this.domain?.getSelectedListRow()?.auditStatus == "C" && (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().editCompletedAudit == 'F') )) {
             return true;
         }
@@ -707,10 +705,10 @@ export class AuditProcessCommonController extends BaseComponentController {
             this.domain.tipPopupComponent.loadComponent().then((element) => {
                 let params = {
                     popupId: popupId,
-                    screenIsViewOnly : isScreenViewOnly,
-                    moduleSn : amRecord.amsn,
-                    record : amRecord,
-                    isRequired : isRequired,
+                    screenIsViewOnly !: isScreenViewOnly;
+                    moduleSn !: amRecord.amsn;
+                    record !: amRecord;
+                    isRequired !: isRequired;
                     additionalParams: additionalParams ? additionalParams : {}	
                 };
                 element.openTipPopup(params);

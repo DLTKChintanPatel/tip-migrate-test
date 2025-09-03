@@ -13,7 +13,7 @@ import { GageAndToolModuleComponent  } from './gageAndToolModule.component';
     ],
     exports: [
         GageAndToolModuleComponent
-    ],
+    ]
 })
 
 export class GageAndToolModuleModule {}

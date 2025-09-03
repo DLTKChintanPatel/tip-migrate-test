@@ -30,8 +30,7 @@ export class TipAttachmentBarContentComponent implements OnInit {
   isFileLink(attachment) {
     return (
         !attachment.filename
-        || attachment.filename.includes('file:///') 
-        || attachment.filename.substring(1, 3) === ':\\'
+        || attachment.filename.includes('file:///') || attachment.filename.substring(1, 3) === '!: \\';
       )
   }
 

@@ -26,18 +26,18 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class ExportClassificationList extends ExportClassificationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    exportClassificationListService: ExportClassificationListService;
-    angularDataService: AngularDataService;
-    domain: ExportClassificationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    exportClassificationListService: ExportClassificationListService,
+    angularDataService: AngularDataService,
+    domain: ExportClassificationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
-    gridListGenericName: string;
-    gridListContainer: string;
+    gridListGenericName: string,
+    gridListContainer: string,
     gridListConfig: TipGridConfig<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    exportClassificationGridHelper: GridHelper;
+    exportClassificationGridHelper: GridHelper,
     exportClassificationGridDataSource: TipGridDataSource<any>;
     constructor(exportClassificationListService: ExportClassificationListService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -76,7 +76,7 @@ export class ExportClassificationList extends ExportClassificationCommonControll
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setOriginalGridDataResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.activate();
     }
@@ -95,7 +95,7 @@ export class ExportClassificationList extends ExportClassificationCommonControll
     }
 
     getListGridConfig(self) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer)
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer);
         gridConfig.columns = self.exportClassificationListService.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -120,10 +120,10 @@ export class ExportClassificationList extends ExportClassificationCommonControll
             superOnContentReady(e);
             this.exportClassificationGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.exportClassificationGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.exportClassificationGridDataSource.storeState(e.component, this.domain.setExportClassificationGridState.bind(this.domain));

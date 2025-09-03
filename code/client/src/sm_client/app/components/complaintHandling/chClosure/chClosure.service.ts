@@ -56,53 +56,53 @@ export class ChClosureService {
             {
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "dataType":  'number',
-                "caption":   lang.QUANTITY
+                "dataType": 'number',
+                "caption": lang.QUANTITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'serialNumber',
-                "dataType":  'string',
-                "caption":   lang.SERIAL_NUMBER
+                "dataType": 'string',
+                "caption": lang.SERIAL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "dataType":  'string',
-                "caption":   lang.LOT_CODE
+                "dataType": 'string',
+                "caption": lang.LOT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'heatCode',
-                "dataType":  'string',
-                "caption":   lang.HEAT_CODE
+                "dataType": 'string',
+                "caption": lang.HEAT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',
-                "dataType":  'string',
-                "caption":   lang.DATE_CODE
+                "dataType": 'string',
+                "caption": lang.DATE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'chTransactSn',
-                "dataType":  'number',
-                "caption":   '',
-                "visible":   false
+                "dataType": 'number',
+                "caption": '',
+                "visible": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'chsn',
-                "dataType":  'number',
-                "caption":   '',
-                "visible":   false
+                "dataType": 'number',
+                "caption": '',
+                "visible": false
             },
             {
                 "alignment": 'center',
                 "dataField": 'chLetter',
-                "dataType":  'string',
-                "caption":   '',
-                "visible":   false
+                "dataType": 'string',
+                "caption": '',
+                "visible": false
             }
         ];
         return columns;
@@ -113,37 +113,37 @@ export class ChClosureService {
             {
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "dataType":  'number',
-                "caption":   lang.QUANTITY,
-                "width":     80
+                "dataType": 'number',
+                "caption": lang.QUANTITY,
+                "width": 80
             },
             {
                 "alignment": 'center',
                 "dataField": 'serialNumber',
-                "dataType":  'string',
-                "caption":   lang.SERIAL_NUMBER,
-                "width":     110
+                "dataType": 'string',
+                "caption": lang.SERIAL_NUMBER,
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "dataType":  'string',
-                "caption":   lang.LOT_CODE,
-                "width":     110
+                "dataType": 'string',
+                "caption": lang.LOT_CODE,
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'heatCode',
-                "dataType":  'string',
-                "caption":   lang.HEAT_CODE,
-                "width":     110
+                "dataType": 'string',
+                "caption": lang.HEAT_CODE,
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',
-                "dataType":  'string',
-                "caption":   lang.DATE_CODE,
-                "width":     110
+                "dataType": 'string',
+                "caption": lang.DATE_CODE,
+                "width": 110
             }
             // ,
             // {
@@ -174,37 +174,37 @@ export class ChClosureService {
             {
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "dataType":  'number',
-                "caption":   lang.QUANTITY,
-                "width":     80
+                "dataType": 'number',
+                "caption": lang.QUANTITY,
+                "width": 80
             },
             {
                 "alignment": 'center',
                 "dataField": 'serialNumber',
-                "dataType":  'string',
-                "caption":   lang.SERIAL_NUMBER,
-                "width":     110
+                "dataType": 'string',
+                "caption": lang.SERIAL_NUMBER,
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "dataType":  'string',
-                "caption":   lang.LOT_CODE,
-                "width":     110
+                "dataType": 'string',
+                "caption": lang.LOT_CODE,
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'heatCode',
-                "dataType":  'string',
-                "caption":   lang.HEAT_CODE,
-                "width":     110
+                "dataType": 'string',
+                "caption": lang.HEAT_CODE,
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',
-                "dataType":  'string',
-                "caption":   lang.DATE_CODE,
-                "width":     110
+                "dataType": 'string',
+                "caption": lang.DATE_CODE,
+                "width": 110
             }
             // ,
             // {
@@ -234,14 +234,14 @@ export class ChClosureService {
             {
                 "alignment": 'center',
                 "dataField": 'shortDesc',
-                "dataType":  'string',
-                "caption":   lang.SHORT_DESC
+                "dataType": 'string',
+                "caption": lang.SHORT_DESC
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "dataType":  'string',
-                "caption":   lang.BUSINESS_UNIT
+                "dataType": 'string',
+                "caption": lang.BUSINESS_UNIT
             }];
         return columns;
     }
@@ -251,44 +251,44 @@ export class ChClosureService {
             {
                 "alignment": 'center',
                 "dataField": 'approvalGroup',
-                "dataType":  'string',
-                "caption":   lang.APPROVAL_GROUP
+                "dataType": 'string',
+                "caption": lang.APPROVAL_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "dataType":  'string',
-                "caption":   lang.LOGIN_ID
+                "dataType": 'string',
+                "caption": lang.LOGIN_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstName',
-                "dataType":  'string',
-                "caption":   lang.FIRST_NAME
+                "dataType": 'string',
+                "caption": lang.FIRST_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastName',
-                "dataType":  'string',
-                "caption":   lang.LAST_NAME
+                "dataType": 'string',
+                "caption": lang.LAST_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "dataType":  'string',
-                "caption":   lang.BUSINESS_UNIT
+                "dataType": 'string',
+                "caption": lang.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'string',
-                "caption":   lang.DATE_MODIFIED
+                "dataType": 'string',
+                "caption": lang.DATE_MODIFIED
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "dataType":  'string',
-                "caption":   lang.WHO_MODIFIED
+                "dataType": 'string',
+                "caption": lang.WHO_MODIFIED
             }
 
         ];
@@ -308,26 +308,26 @@ export class ChClosureService {
             {
                 "alignment": 'center',
                 "dataField": 'chLetter',
-                "dataType":  'string',
-                "caption":   lang.LETTER,
+                "dataType": 'string',
+                "caption": lang.LETTER
             },
             {
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "dataType":  'number',
-                "caption":   lang.QUANTITY,
+                "dataType": 'number',
+                "caption": lang.QUANTITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'complaintCode',
-                "dataType":  'string',
-                "caption":   lang.COMPLAINT_CODE,
+                "dataType": 'string',
+                "caption": lang.COMPLAINT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'complaintCodeDescription',
-                "dataType":  'string',
-                "caption":   lang.DESCRIPTION
+                "dataType": 'string',
+                "caption": lang.DESCRIPTION
             }
         ];
         return columns;

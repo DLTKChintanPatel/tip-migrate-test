@@ -15,26 +15,26 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ViewAllocationsDomainEventTypes = 'VIEW_OVERRIDE' | 'RECORD_CHANGED' | 'PRINT_LABEL';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ViewAllocationsDomain extends EventQueueService<ViewAllocationsDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number;
-    currentGridResults: (ViewAllocationDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: ViewAllocationDTO;
-    currentSelectedRecordList: ViewAllocationDTO[];
-    originalGridData: (ViewAllocationDTO) [];
-    newRecord: boolean;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    queryArg: QueryBuilderConfig;
-    qfQuery: QueryBuilderQueryType;
-    pwAdmin: TcmPwadmin;
+    currentRecordIndex: number,
+    currentGridResults: (ViewAllocationDTO) [],
+    recordEdited: boolean,
+    currentSelectedRecord: ViewAllocationDTO,
+    currentSelectedRecordList: ViewAllocationDTO[],
+    originalGridData: (ViewAllocationDTO) [],
+    newRecord: boolean,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    queryArg: QueryBuilderConfig,
+    qfQuery: QueryBuilderQueryType,
+    pwAdmin: TcmPwadmin,
     moduleSetup: boolean;
 
     constructor () {

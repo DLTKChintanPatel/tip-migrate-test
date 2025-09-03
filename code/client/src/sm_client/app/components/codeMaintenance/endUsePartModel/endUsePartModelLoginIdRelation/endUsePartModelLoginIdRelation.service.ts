@@ -8,7 +8,7 @@ import { EndUsePartModelLoginIdRelationUpdateRequestDTO } from 'src/sm_client/ap
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class EndUsePartModelLoginIdRelationService {
@@ -40,18 +40,18 @@ export class EndUsePartModelLoginIdRelationService {
       let columns:TipGridColumn[] = [
           {
               "allowEditing": true,
-              "alignment":    'center',
-              "dataField":    'loginId',
-              "caption":      lang.LOGIN_ID,
+              "alignment": 'center',
+              "dataField": 'loginId',
+              "caption": lang.LOGIN_ID,
               "cellTemplate": "loginIdViewTemplate",
-              "editCellTemplate": "loginIdEditTemplate",
+              "editCellTemplate": "loginIdEditTemplate"
           },
           {
-              "alignment":          'center',
-              "dataField":          'emailRecipient',
-              "dataType":           "boolean",
-              "allowEditing":       true,
-              "caption":            lang.EMAIL_ADDRESS,
+              "alignment": 'center',
+              "dataField": 'emailRecipient',
+              "dataType": "boolean",
+              "allowEditing": true,
+              "caption": lang.EMAIL_ADDRESS,
               "calculateCellValue": function (data) {
                   let cellvalue = data.emailRecipient == 'T' ? true : false;
                   return cellvalue;
@@ -59,49 +59,49 @@ export class EndUsePartModelLoginIdRelationService {
              "setCellValue": function (rowData, value, currentRowData) {
                   var newValue = (value == true ? 'T' : 'F');
                   this.defaultSetCellValue(rowData, newValue, currentRowData);
-              },
+              }
           },
           {
               "allowEditing": false,
-              "alignment":    'center',
-              "dataField":    'firstName',
-              "caption":      lang.FIRST_NAME,
-              "cssClass":     'readonly'
+              "alignment": 'center',
+              "dataField": 'firstName',
+              "caption": lang.FIRST_NAME,
+              "cssClass": 'readonly'
           },
           {
               "allowEditing": false,
-              "alignment":    'center',
-              "dataField":    'lastName',
-              "caption":      lang.LAST_NAME,
-              "cssClass":     'readonly'
+              "alignment": 'center',
+              "dataField": 'lastName',
+              "caption": lang.LAST_NAME,
+              "cssClass": 'readonly'
           },
           {
               "allowEditing": false,
-              "alignment":    'center',
-              "dataField":    'phoneNumber',
-              "caption":      lang.TELEPHONE_NUMBER,
-              "cssClass":     'readonly'
+              "alignment": 'center',
+              "dataField": 'phoneNumber',
+              "caption": lang.TELEPHONE_NUMBER,
+              "cssClass": 'readonly'
           },
           {
               "allowEditing": false,
-              "alignment":    'center',
-              "dataField":    'departmentNumber',
-              "caption":      lang.DEPARTMENT_NUMBER,
-              "cssClass":     'readonly'
+              "alignment": 'center',
+              "dataField": 'departmentNumber',
+              "caption": lang.DEPARTMENT_NUMBER,
+              "cssClass": 'readonly'
           },
           {
               "allowEditing": false,
-              "alignment":    'center',
-              "dataField":    'title',
-              "caption":      lang.TITLE_OCCUPATION,
-              "cssClass":     'readonly'
+              "alignment": 'center',
+              "dataField": 'title',
+              "caption": lang.TITLE_OCCUPATION,
+              "cssClass": 'readonly'
           },
           {
               "allowEditing": false,
-              "alignment":    'center',
-              "dataField":    'businessUnit',
-              "caption":      lang.BUSINESS_UNIT,
-              "cssClass":     'readonly'
+              "alignment": 'center',
+              "dataField": 'businessUnit',
+              "caption": lang.BUSINESS_UNIT,
+              "cssClass": 'readonly'
           }
       ];
       return columns;

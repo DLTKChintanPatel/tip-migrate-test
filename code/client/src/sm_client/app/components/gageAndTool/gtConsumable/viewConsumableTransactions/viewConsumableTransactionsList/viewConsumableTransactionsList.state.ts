@@ -12,7 +12,7 @@ import {ViewConsumableTransactionsList} from './viewConsumableTransactionsList.c
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {ViewConsumableTransactionsList} from './viewConsumableTransactionsList.c
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/viewconsumabletransactionslist'])
+// this.router.navigate(['/viewconsumabletransactionslist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('viewConsumableTransactionsList')])
+// this.router.navigate([this.navigationService.getRouteForState('viewConsumableTransactionsList')]);

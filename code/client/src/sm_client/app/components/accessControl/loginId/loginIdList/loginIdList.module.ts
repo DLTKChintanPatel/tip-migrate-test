@@ -36,7 +36,7 @@ import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicCompone
   }
 ]),
         LoginIdListComponent
-    ],
+    ]
 })
 class LoginIdListModule {};
 

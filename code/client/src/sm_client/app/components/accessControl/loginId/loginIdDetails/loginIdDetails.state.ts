@@ -9,11 +9,11 @@ import { LoginIdDetailsComponent } from "./loginIdDetails.component";
 
   name: "app.accesscontrol.loginid.loginiddetails",
   url: "/loginiddetails",
-  component: LoginIdDetailsComponent,
+  component: LoginIdDetailsComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { LoginIdDetailsComponent } from "./loginIdDetails.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/loginiddetails'])
+// this.router.navigate(['/loginiddetails']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('loginIdDetails')])
+// this.router.navigate([this.navigationService.getRouteForState('loginIdDetails')]);

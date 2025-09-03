@@ -21,10 +21,10 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
     })
 export class ProcessToCommonRelationQuery extends BaseComponentController {
-    processToCommonRelationQueryService: ProcessToCommonRelationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ProcessToCommonRelationDomain;
+    processToCommonRelationQueryService: ProcessToCommonRelationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ProcessToCommonRelationDomain,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(processToCommonRelationQueryService: ProcessToCommonRelationQueryService, 
@@ -44,8 +44,7 @@ export class ProcessToCommonRelationQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.processToCommonRelationQueryService.findProcessCodeList(params)
-            .subscribe(data => {
+        this.processToCommonRelationQueryService.findProcessCodeList(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

@@ -12,36 +12,36 @@ export type WarehouseDomainEventTypes = "RECORD_CHANGED" | "RECORD_DELETED" | "R
 const AP = new WeakMap();
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes, any> implements DomainInterface{
-    businessUnit: string;
-    customTabSettings: CustomTabInfoListSettings;
-    tabInfoList: TabInfo[];
-    readOnly: boolean;
-    viewOnly: boolean;
-    recordEdited: boolean;
-    saveDataDisable: boolean;
-    includeChild: boolean;
-    active: boolean;
-    queryData: QueryDataType;
-    userData: QueryDataType;
-    originalGridData: GWarehouse[];
-    currentWarehouseGridResults: GWarehouse[];
-    currentRecordIndex: number;
-    warehousePartNumberData: WarehouseItemRelationDTO[];
-    unchangedWarehouseData: WarehouseItemRelationDTO[];
+    businessUnit: string,
+    customTabSettings: CustomTabInfoListSettings,
+    tabInfoList: TabInfo[],
+    readOnly: boolean,
+    viewOnly: boolean,
+    recordEdited: boolean,
+    saveDataDisable: boolean,
+    includeChild: boolean,
+    active: boolean,
+    queryData: QueryDataType,
+    userData: QueryDataType,
+    originalGridData: GWarehouse[],
+    currentWarehouseGridResults: GWarehouse[],
+    currentRecordIndex: number,
+    warehousePartNumberData: WarehouseItemRelationDTO[],
+    unchangedWarehouseData: WarehouseItemRelationDTO[],
     currentSelectedPartRelation: {};
-    currentWarehouseRelationGridResults: any[];
-    currentPartRelationRecordIndex: number;
-    firstLoad: boolean;
-    partNumberFilter: string;
-    newRecord: any;
-    currentSelectedRecord: GWarehouse;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    defaultItemType: string;
+    currentWarehouseRelationGridResults: any[],
+    currentPartRelationRecordIndex: number,
+    firstLoad: boolean,
+    partNumberFilter: string,
+    newRecord: any,
+    currentSelectedRecord: GWarehouse,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    defaultItemType: string,
     partNumberChanged: boolean;
 
     constructor() {
@@ -54,24 +54,24 @@ export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes
     getTabSettings() {
         return [
             {
-                title:'QUERY',
-                url:'query',
-                name:'query',
+                title: 'QUERY',
+                url: 'query',
+                name: 'query'
             },
             {
-                title:'LIST',
-                url:'list',
-                name:'list',
+                title: 'LIST',
+                url: 'list',
+                name: 'list'
             },
             {
-                title:'PART_NUMBER_RELATION',
-                url:'partnumber',
-                name:'partnumber',
+                title: 'PART_NUMBER_RELATION',
+                url: 'partnumber',
+                name: 'partnumber'
             },
             {
-                title:'WAREHOUSE',
-                url:'formview',
-                name:'formview',
+                title: 'WAREHOUSE',
+                url: 'formview',
+                name: 'formview'
             }]
     }
 

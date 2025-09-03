@@ -11,7 +11,7 @@ import { RskTypeSaveOrUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
 import { RskTypeSaveOrUpdateResponseDTO } from 'src/sm_client/app/common/dataservice/dto/rskTypeSaveOrUpdateResponseDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class RskTypeService {
     constructor(public angularDataService: AngularDataService) {}

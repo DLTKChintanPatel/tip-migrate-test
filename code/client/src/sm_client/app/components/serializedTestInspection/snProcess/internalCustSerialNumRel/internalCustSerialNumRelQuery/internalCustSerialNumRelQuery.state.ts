@@ -9,12 +9,12 @@ import {InternalCustSerialNumRelQuery} from "./internalCustSerialNumRelQuery.com
 export const internalCustSerialNumRelQueryState: Ng2StateDeclaration = { // declares that 'contacts' is a child of 'app'
     name: "app.internalcustserialnumrel.internalcustserialnumrelquery",
     url: "/internalcustserialnumrelquery",
-    component: InternalCustSerialNumRelQuery,
+    component: InternalCustSerialNumRelQuery
 };
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -25,7 +25,7 @@ export const internalCustSerialNumRelQueryState: Ng2StateDeclaration = { // decl
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/internalcustserialnumrelquery'])
+// this.router.navigate(['/internalcustserialnumrelquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('internalCustSerialNumRelQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('internalCustSerialNumRelQuery')]);

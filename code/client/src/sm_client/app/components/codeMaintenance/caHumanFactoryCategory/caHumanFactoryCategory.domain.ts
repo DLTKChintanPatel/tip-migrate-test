@@ -13,26 +13,26 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type CaHumanFactoryCategoryDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFactoryCategoryDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<CaHumanFactorCategory, CaHumanFactoryCategoryDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (CaHumanFactorCategory) [];
-    recordEdited: boolean;
-    currentSelectedRecord: CaHumanFactorCategory;
-    originalGridData: (CaHumanFactorCategory) [];
-    newRecord: boolean;
-    queryData: CaHumanFactoryCategoryQuery;
-    userData: CaHumanFactoryCategoryQuery; 
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    createNewDisable: boolean;
-    deleteDisable: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (CaHumanFactorCategory) [],
+    recordEdited: boolean,
+    currentSelectedRecord: CaHumanFactorCategory,
+    originalGridData: (CaHumanFactorCategory) [],
+    newRecord: boolean,
+    queryData: CaHumanFactoryCategoryQuery,
+    userData: CaHumanFactoryCategoryQuery,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    createNewDisable: boolean,
+    deleteDisable: boolean,
     saveDataDisable: boolean;
 
     constructor () {
@@ -56,12 +56,12 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
         this.queryData = {
             active: true,
             humanFactorCategory: "",
-            humanFactorCategoryDesc: "",
+            humanFactorCategoryDesc: ""
         };
         this.userData = {
             active: true,
             humanFactorCategory: "",
-            humanFactorCategoryDesc: "",
+            humanFactorCategoryDesc: ""
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -168,20 +168,20 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
         this.queryData = {
             active: true,
             humanFactorCategory: "",
-            humanFactorCategoryDesc: "",
+            humanFactorCategoryDesc: ""
         };
         this.userData = {
             active: true,
             humanFactorCategory: "",
-            humanFactorCategoryDesc: "",
+            humanFactorCategoryDesc: ""
         };
     }
 
 }
 
 type CaHumanFactoryCategoryQuery = {
-    humanFactorCategory: string;
-    humanFactorCategoryDesc: string;
+    humanFactorCategory: string,
+    humanFactorCategoryDesc: string,
     active: boolean;
     usingChildren?: boolean;
 }

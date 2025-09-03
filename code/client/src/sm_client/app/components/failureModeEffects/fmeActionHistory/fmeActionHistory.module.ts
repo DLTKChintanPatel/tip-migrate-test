@@ -30,6 +30,6 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         FmeActionHistoryComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class FmeActionHistoryModule {}

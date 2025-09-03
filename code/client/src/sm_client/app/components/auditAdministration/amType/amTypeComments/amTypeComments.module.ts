@@ -27,7 +27,7 @@ import { CommonModule } from "@angular/common";
   }
 ]),
         AmTypeCommentsComponent
-    ],
+    ]
 })
 class AmTypeCommentsModule {};
 

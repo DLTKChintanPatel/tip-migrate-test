@@ -14,22 +14,22 @@ export type FracasDomainEventTypes =
     'DELETE_DATA';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class FracasDomain extends EventQueueService<FracasDomainEventTypes, any> implements DomainInterface {
-    active: boolean;
+    active: boolean,
     queryData: {fracasIdentifier: string; description: string; usingChildren: boolean};
     userData: {fracasIdentifier: string; description: string; usingChildren: boolean};
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    originalGridData: (GFracasIdentifier) [];
-    fracasGridState: any;
-    gridDataResults: (GFracasIdentifier) [];
-    currentRecordIndex: number;
-    currentSelectedRecord: (GFracasIdentifier);
-    businessUnit: string;
-    viewOnly: boolean;
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    originalGridData: (GFracasIdentifier) [],
+    fracasGridState: any,
+    gridDataResults: (GFracasIdentifier) [],
+    currentRecordIndex: number,
+    currentSelectedRecord: (GFracasIdentifier),
+    businessUnit: string,
+    viewOnly: boolean,
     dataGrid: GridComponent;
 
     constructor () {

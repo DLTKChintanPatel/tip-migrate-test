@@ -6,7 +6,7 @@ import {ApqProcessReportDeleteRequestDTO} from "src/sm_client/app/common/dataser
 import { ApqProcessReportUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqProcessReportUpdateSaveRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class ApqProcessReportTypeService {

@@ -27,7 +27,7 @@ import { DispositionCodeFindFormModule } from "src/sm_client/app/components/comm
         StandardDispositionFindFormModule,
         DispositionCodeFindFormModule,
         NcTypeSetupCodeUsageGeneral
-    ],
+    ]
 })
 class NcTypeSetupCodeUsageGeneralModule { }
 

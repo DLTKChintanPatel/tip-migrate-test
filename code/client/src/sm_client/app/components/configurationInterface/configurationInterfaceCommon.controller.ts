@@ -10,7 +10,7 @@ import { InterfaceOptions } from "src/sm_client/app/common/dataservice/domain/in
 
 export class ConfigurationInterfaceCommonController extends BaseComponentController {
 
-    screenIsViewOnly: boolean;
+    screenIsViewOnly: boolean,
     SapECCAgents: string[] = ['VendorApproval'];
 
     constructor(name: string, private configurationInterfaceService: ConfigurationInterfaceService, public domain: ConfigurationInterfaceDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -37,7 +37,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
     getResults() {
         let params: AgentsInfoRequestDTO  = {
             "businessUnit": this.domain.originalGridDataFromInterface.businessUnit,
-            "serviceType":  this.domain.originalGridDataFromInterface.mrpType
+            "serviceType": this.domain.originalGridDataFromInterface.mrpType
         };
 
         this.configurationInterfaceService.getAgentsInfo(params).subscribe(data => {
@@ -116,12 +116,12 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
             this.domain.currentSelectedAgent = this.domain.originalGridData.filter(row => row.agentType == agent.agentType && row.interfaceType == agent.interfaceType)[0];
             this.domain.disableAgent = (lodash.get(this.domain.currentSelectedAgent, "enableAgent") == 'F') ? true : false;
             let nameToUrl = {
-                "agentLog":          'app.configurationinterface.agentlog',
-                "schedule":          'app.configurationinterface.schedule',
-                "options":           'app.configurationinterface.options',
-                "maintainence":      'app.configurationinterface.maintainence',
+                "agentLog": 'app.configurationinterface.agentlog',
+                "schedule": 'app.configurationinterface.schedule',
+                "options": 'app.configurationinterface.options',
+                "maintainence": 'app.configurationinterface.maintainence',
                 "overwriteSettings": 'app.configurationinterface.overwritesettings',
-                "hostMapping":       'app.configurationinterface.hostmapping',
+                "hostMapping": 'app.configurationinterface.hostmapping'
             };
             const url = nameToUrl[this.domain.currentScreenName];
             this.router.navigate([this.navigationService.getRouteForState(url)], { queryParams: {
@@ -152,18 +152,17 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
 
     changeAgentStatus(agent: ExtAgentInfoDTO) {
         let params: ChangeAgentStatusRequestDTO = {
-            "agentStatusPk":    agent.agentStatusPk,
-            "status":           agent.agentStatusValue,
+            "agentStatusPk": agent.agentStatusPk,
+            "status": agent.agentStatusValue,
             "scheduleInterval": agent.agentOptions.interfaceAgentOptionsData.ScheduleInterval,
-            "scheduleType":     agent.agentOptions.interfaceAgentOptionsData.ScheduleType,
-            "businessUnit":     this.domain.originalGridDataFromInterface.businessUnit,
-            "mrpType":          agent.mrpType
+            "scheduleType": agent.agentOptions.interfaceAgentOptionsData.ScheduleType,
+            "businessUnit": this.domain.originalGridDataFromInterface.businessUnit,
+            "mrpType": agent.mrpType
         };
         if (this.domain.currentSelectedAgent && this.domain.currentSelectedAgent.agentType == agent.agentType) {
             this.domain.currentSelectedAgent = this.domain.originalGridData.filter(row => row.agentType == agent.agentType)[0];
         }
-        this.configurationInterfaceService.changeAgentStatus(params)
-            .subscribe(data => {
+        this.configurationInterfaceService.changeAgentStatus(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 }
@@ -178,7 +177,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
 
     setActiveAgentSliders() {
         if (!isNullOrEmpty(this.domain.originalGridData)) {
-            for (let i = 0; i < this.domain.originalGridData.length; ++i) {
+            for (let i = 0, i < this.domain.originalGridData.length; ++i) {
                 this.domain.originalGridData[i].agentStatusValue = 'Stopped';
                 if (this.domain.originalGridData[i].agentStatus == 'Active' || this.domain.originalGridData[i].agentStatus == 'Running') {
                     this.domain.originalGridData[i].agentStatusValue = 'Active';

@@ -47,74 +47,74 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]
 })
 export class RiDefaultCriteria extends BaseComponentController implements OnInit, OnDestroy{
-    riDefaultCriteriaService: RiDefaultCriteriaService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RiDefaultCriteriaDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    riDefaultCriteriaService: RiDefaultCriteriaService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RiDefaultCriteriaDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
-    recordEdited: boolean;
-    dataLoading: boolean;
-    dmTemplateAttachmentSettings: TipAttachmentSettings;
-    visibleAttachmentSettings: TipAttachmentSettings;
-    instructionAttachSettings: TipAttachmentSettings;
-    accountabilityValues: LabelValueType;
-    oldMethod: string;
-    oldClassification: string;
-    critDate: Date;
-    dateExpires: Date;
-    dateApproved: Date;
-    dateCompleted: Date;
-    dateNextLoad: Date;
-    hostLastImportDate: Date;
-    okExecute: string;
-    instructionMemoText: string;
-    skillLevelElementArrayList: LabelValueType;
-    skillLevelList: GInspSkillLevel[];
-    classCodeElementArrayList: LabelValueType;
-    defectLocationList:  GDefectLocation[];
-    defectLocationElementArrayList: LabelValueType;
-    methodList: GSamplePlans[];
-    methodElementArrayList: LabelValueType;
-    levelList: GSampleLevels[];
-    inspectionLevelList: LabelValueType;
+    recordEdited: boolean,
+    dataLoading: boolean,
+    dmTemplateAttachmentSettings: TipAttachmentSettings,
+    visibleAttachmentSettings: TipAttachmentSettings,
+    instructionAttachSettings: TipAttachmentSettings,
+    accountabilityValues: LabelValueType,
+    oldMethod: string,
+    oldClassification: string,
+    critDate: Date,
+    dateExpires: Date,
+    dateApproved: Date,
+    dateCompleted: Date,
+    dateNextLoad: Date,
+    hostLastImportDate: Date,
+    okExecute: string,
+    instructionMemoText: string,
+    skillLevelElementArrayList: LabelValueType,
+    skillLevelList: GInspSkillLevel[],
+    classCodeElementArrayList: LabelValueType,
+    defectLocationList: GDefectLocation[],
+    defectLocationElementArrayList: LabelValueType,
+    methodList: GSamplePlans[],
+    methodElementArrayList: LabelValueType,
+    levelList: GSampleLevels[],
+    inspectionLevelList: LabelValueType,
     aqlArrayList: {
-        "aql"?:   number,
-        "order"?: number
+        "aql"?!: number;
+        "order"?!: number;
     }[];
-    aqlDisable: boolean;
-    inspectionLevelDisable: boolean;
-    percentageQtyDisable: boolean;
-    aql: number;
-    percentQtyDisable: boolean;
-    measurementReqDisable: boolean;
-    specMinDisable: boolean;
-    specMaxDisable: boolean;
-    bilateralToleranceDisable: boolean;
-    positiveToleranceDisable: boolean;
-    negativeToleranceDisable: boolean;
-    targetDisable: boolean;
-    methodDesc: string;
-    classificationCodeDesc: string;
-    skillLevelDesc: string;
-    inspectionLevelDesc: string;
-    riDefaultCriteriaHistoryList: ExtendedRiCriteria[];
-    htmlEditor: any;
-    drawRedBorder: boolean;
-    expanded: boolean;
-    toleranceControlDisable: boolean;
-    critRecord: ExtendedRiCriteria;
+    aqlDisable: boolean,
+    inspectionLevelDisable: boolean,
+    percentageQtyDisable: boolean,
+    aql: number,
+    percentQtyDisable: boolean,
+    measurementReqDisable: boolean,
+    specMinDisable: boolean,
+    specMaxDisable: boolean,
+    bilateralToleranceDisable: boolean,
+    positiveToleranceDisable: boolean,
+    negativeToleranceDisable: boolean,
+    targetDisable: boolean,
+    methodDesc: string,
+    classificationCodeDesc: string,
+    skillLevelDesc: string,
+    inspectionLevelDesc: string,
+    riDefaultCriteriaHistoryList: ExtendedRiCriteria[],
+    htmlEditor: any,
+    drawRedBorder: boolean,
+    expanded: boolean,
+    toleranceControlDisable: boolean,
+    critRecord: ExtendedRiCriteria,
     classCodeList: GClassCode[];
     @ViewChild('criteriaAuditTrailModal', { static: false }) auditTrailElement: ElementRef;
     @ViewChild("instAttachment") instAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("dmTemplateToolbar") dmTemplateToolBar: TipAttachmentBarComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    riDefaultCriteriaHistoryListGridContainer: string;
-    riDefaultCriteriaHistoryListGridConfig: TipGridConfig<ExtendedRiCriteria>;
-    riDefaultCriteriaHistoryListGenericName: string;
-    riDefaultCriteriaHistoryGridHelper: GridHelper;
+    riDefaultCriteriaHistoryListGridContainer: string,
+    riDefaultCriteriaHistoryListGridConfig: TipGridConfig<ExtendedRiCriteria>,
+    riDefaultCriteriaHistoryListGenericName: string,
+    riDefaultCriteriaHistoryGridHelper: GridHelper,
     gdtPrimaryList: string[];
     constructor(riDefaultCriteriaService: RiDefaultCriteriaService, 
         riDefaultCriteriaDomain: RiDefaultCriteriaDomain, tipSharedService: TipSharedService) {
@@ -190,8 +190,8 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
 
     getDefaultCriteria() {
         let params : GetDefaultCritRequestDTO = {
-            "critSn":       1,
-            "parentBu":     this.userData.masterBusinessUnit,
+            "critSn": 1,
+            "parentBu": this.userData.masterBusinessUnit,
             "businessUnit": this.userData.businessUnit
         };
         this.riDefaultCriteriaService.getRiDefaultCriteria(params).subscribe(data => {
@@ -249,45 +249,45 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
 
     initAttachmentBars() {
         this.dmTemplateAttachmentSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "RI",
+            "isViewOnly": false,
+            "moduleType": "RI",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "useDmTemplate":       true,
-            "excludeDocRev":       true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "useDmTemplate": true,
+            "excludeDocRev": true
         };
 
         this.visibleAttachmentSettings = {
-            "isViewOnly":             false,
-            "moduleType":             "RI",
-            "canInsertAttachment":    false,
-            "maxAttachmentSize":      0,
-            "allowProprietary":       false,
-            "canShowProprietary":     false,
-            "businessUnit":           this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
-            "attachmentGrp":          0,
-            "viewingDoc":             false,
+            "isViewOnly": false,
+            "moduleType": "RI",
+            "canInsertAttachment": false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false,
             "maxNumberOfAttachments": 1,
             "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ],
-            "insertFileOnly":         true
+            "insertFileOnly": true
         };
 
         this.instructionAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "RI",
+            "isViewOnly": false,
+            "moduleType": "RI",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
-            "excludeDocRev":       true
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false,
+            "excludeDocRev": true,
             // "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ]
         };
 
@@ -380,15 +380,14 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
         return new Promise<string> ((resolve) => {
             // crit instruction
             let memoTextReqDto :MemoRequestDTO = {
-                "moduleType":   "RI",
-                "rStatus":      "A",
-                "mtsn":         this.critRecord.instMtsn,
+                "moduleType": "RI",
+                "rStatus": "A",
+                "mtsn": this.critRecord.instMtsn,
                 "businessUnit": this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit
             };
 
             if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
-                return this.riDefaultCriteriaService.getMemoText(memoTextReqDto)
-                    .subscribe(data => {
+                return this.riDefaultCriteriaService.getMemoText(memoTextReqDto).subscribe(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.instructionMemoText = data.memoHtml;
                             this.dataLoading = true;
@@ -442,9 +441,9 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
             this.critRecord.dateExpires = this.critRecord.dateExpires ? dateToFrmtDate(this.critRecord.dateExpires) : null;
             // TODO: Fix hlog usage - $log.info("saveDataToDb");
             let params : RiUpdateDefaultCritRequestDTO = {
-                "critRecord":   (this.critRecord) as RiCriteria,
+                "critRecord": (this.critRecord) as RiCriteria,
                 "businessUnit": this.userData.businessUnit,
-                "parentBu":     this.userData.masterBusinessUnit
+                "parentBu": this.userData.masterBusinessUnit
             };
             this.riDefaultCriteriaService.updateRiDefaultCriteriaRecord(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info("saveDataToDb result: ", data);
@@ -515,7 +514,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
                 if (includeBlank) {
                     resultElementArrayList.push({ "value": '', "label": '' });
                 }
-                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push( {
                         "value": objectArrayToBeConverted[i][fieldName],
                         "label": objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
@@ -527,7 +526,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
                 if (includeBlank) {
                     resultElementArrayList.push( "" );
                 }
-                for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
+                for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
                 }
                 resultElementArrayList.sort();
@@ -567,7 +566,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
             if (this.critRecord && this.critRecord.planCode && this.critRecord.businessUnit) {
                 let params = {
                     "businessUnit": this.critRecord.businessUnit,
-                    "planCode":     this.critRecord.planCode
+                    "planCode": this.critRecord.planCode
                 };
                 this.riDefaultCriteriaService.getAqlSampleList(params).subscribe(data => {
                     if (data.message) {
@@ -585,7 +584,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
                         this.aqlArrayList = [];
                         for (let item of initAqlArrayList) {
                             this.aqlArrayList.push({
-                                "aql":   item,
+                                "aql": item,
                                 "order": index++
                             });
                         }
@@ -626,12 +625,12 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
                 let cls = this.critRecord.classification;
                 let level = this.getFieldValue("classCriticalityCode", cls, "classification", this.classCodeList);
                 switch (level) {
-                    case 'Minor':
-                    case 'Major':
-                    case 'Critical':
+                    case 'Minor':;
+                    case 'Major':;
+                    case 'Critical':;
                         this.aqlDisable = true;
                         break;
-                    default:
+                    default:;
                         this.aqlDisable = false;
                         break;
                 }
@@ -660,26 +659,26 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
                 this.generateElementArrayFromObjects(tarr, this.inspectionLevelList, "inspectionLevel", "inspLevelName");
 
                 switch (level) {
-                    case 'Minor':
+                    case 'Minor':;
                         this.critRecord.inspectionLevel = this.domain.riSetup.initMinorSampLvl1916;
                         break;
-                    case 'Major':
+                    case 'Major':;
                         this.critRecord.inspectionLevel = this.domain.riSetup.initMajorSampLvl1916;
                         break;
-                    case 'Critical':
+                    case 'Critical':;
                         tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
                         this.generateElementArrayFromObjects(tarr, this.inspectionLevelList, "inspectionLevel", "inspLevelName");
                         this.critRecord.inspectionLevel = "1916-VII";
                         break;
-                    default:
+                    default:;
                         break;
                 }
 
                 // this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
                 break;
             }
-            case "Z14":
-            default:
+            case "Z14":;
+            default:;
                 this.generateElementArrayFromObjects(this.classCodeList, this.classCodeElementArrayList, "classification", "description");
                 tarr = this.levelList.filter(item => item.planCode == pcode);
                 this.generateElementArrayFromObjects(tarr, this.inspectionLevelList, "inspectionLevel", "inspLevelName");
@@ -855,7 +854,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
     openRiCriteriaHistory() {
         if (this.critRecord && this.critRecord.critSn > 0) {
             let params = {
-                "critSn":       1,
+                "critSn": 1,
                 "businessUnit": this.critRecord.businessUnit
             };
             this.riDefaultCriteriaService.getRiSpecificCriteriaHistory(params).subscribe(data => {
@@ -912,10 +911,10 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
 
     warnClickOK() {
         switch (this.okExecute) {
-            case "methodReset":
+            case "methodReset":;
                 this.resetMethod();
                 break;
-            default:
+            default:;
                 if (this.warningMessage == this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE')) {
                     setTimeout(() => $('#numberRowsPerPiece').focus(), 10);
                 }
@@ -976,7 +975,7 @@ export class RiDefaultCriteria extends BaseComponentController implements OnInit
     updateDmWhereUsedList(): void {
         let dmAttachmentBarComponents = [this.instAttachmentBar, this.dmTemplateToolBar];
         dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp
         });
         this.instAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrp;
         this.dmTemplateToolBar.settings.attachmentGrp = this.critRecord.attachmentGrpTemplate;

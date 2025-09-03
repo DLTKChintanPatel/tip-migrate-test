@@ -18,14 +18,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class ActionFormView extends BaseComponentController implements OnInit, OnDestroy {
-    actionFormViewService: ActionFormViewService;
-    angularDataService: AngularDataService;
-    domain: ActionDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newActionRecord: any;
-    record: any;
-    vari: any[];
+    actionFormViewService: ActionFormViewService,
+    angularDataService: AngularDataService,
+    domain: ActionDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newActionRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -73,7 +73,7 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
             "actionCode": {
                 ...this.record
             },
-            "isNew":        this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -99,8 +99,8 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -108,8 +108,8 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -119,8 +119,8 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
     recordChanged(record: any) {
         this.record = record;
         this.readOnly = 
-            this.domain.isViewOnly() 
-            || (objectIsEmpty(record) && !this.domain.isNewRecord())
+            this.domain.isViewOnly();
+            || (objectIsEmpty(record) && !this.domain.isNewRecord());
             || record.businessUnit != this.userData.businessUnit;
     }
 }

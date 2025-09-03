@@ -9,7 +9,7 @@ import {CustomerMasterSaveContactRequestDTO} from "src/sm_client/app/common/data
 import {CustomerSiteContactRequestDTO} from "src/sm_client/app/common/dataservice/dto/customerSiteContactRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class CustomerMasterContactService {
@@ -22,82 +22,82 @@ export class CustomerMasterContactService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'customerMasterContactGrid1',
+				"id": 'customerMasterContactGrid1',
                 "alignment": 'center',
                 "dataField": 'institution',
-                "caption":   lang['INSTITUTION']
+                "caption": lang['INSTITUTION']
             },
             {
-				"id":	'customerMasterContactGrid2',
+				"id": 'customerMasterContactGrid2',
                 "alignment": 'center',
                 "dataField": 'address1',
-                "caption":   lang['ADDRESS_1']
+                "caption": lang['ADDRESS_1']
             },
             {
-				"id":	'customerMasterContactGrid3',
+				"id": 'customerMasterContactGrid3',
                 "alignment": 'center',
                 "dataField": 'address2',
-                "caption":   lang['ADDRESS_2']
+                "caption": lang['ADDRESS_2']
             },
             {
-				"id":	'customerMasterContactGrid4',
+				"id": 'customerMasterContactGrid4',
                 "alignment": 'center',
                 "dataField": 'address3',
-                "caption":   lang['ADDRESS_3']
+                "caption": lang['ADDRESS_3']
             },
             {
-				"id":	'customerMasterContactGrid5',
+				"id": 'customerMasterContactGrid5',
                 "alignment": 'center',
                 "dataField": 'address4',
-                "caption":   lang['ADDRESS_4']
+                "caption": lang['ADDRESS_4']
             },
             {
-				"id":	'customerMasterContactGrid6',
+				"id": 'customerMasterContactGrid6',
                 "alignment": 'center',
                 "dataField": 'city',
-                "caption":   lang['CITY']
+                "caption": lang['CITY']
             },
             {
-				"id":	'customerMasterContactGrid7',
+				"id": 'customerMasterContactGrid7',
                 "alignment": 'center',
                 "dataField": 'state',
-                "caption":   lang['STATE']
+                "caption": lang['STATE']
             },
             {
-				"id":	'customerMasterContactGrid8',
+				"id": 'customerMasterContactGrid8',
                 "alignment": 'center',
                 "dataField": 'county',
-                "caption":   lang['COUNTY']
+                "caption": lang['COUNTY']
             },
             {
-				"id":	'customerMasterContactGrid9',
+				"id": 'customerMasterContactGrid9',
                 "alignment": 'center',
                 "dataField": 'province',
-                "caption":   lang['PROVINCE']
+                "caption": lang['PROVINCE']
             },
             {
-				"id":	'customerMasterContactGrid10',
+				"id": 'customerMasterContactGrid10',
                 "alignment": 'center',
                 "dataField": 'country',
-                "caption":   lang['COUNTRY']
+                "caption": lang['COUNTRY']
             },
             {
-				"id":	'customerMasterContactGrid11',
+				"id": 'customerMasterContactGrid11',
                 "alignment": 'center',
                 "dataField": 'postalCode',
-                "caption":   lang['ZIP_CODE']
+                "caption": lang['ZIP_CODE']
             },
             {
-				"id":	'customerMasterContactGrid12',
+				"id": 'customerMasterContactGrid12',
                 "alignment": 'center',
                 "dataField": 'location',
-                "caption":   lang['LOCATION']
+                "caption": lang['LOCATION']
             },
             {
-				"id":	'customerMasterContactGrid13',
+				"id": 'customerMasterContactGrid13',
                 "alignment": 'center',
                 "dataField": 'hostAddressId',
-                "caption":   lang['HOST_ADDRESS_ID']
+                "caption": lang['HOST_ADDRESS_ID']
             }
         ];
         return columns;

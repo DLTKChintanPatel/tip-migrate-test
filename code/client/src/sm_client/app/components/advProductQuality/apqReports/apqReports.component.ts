@@ -16,7 +16,7 @@ import { ApqReportsService } from "./apqReports.service";
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 
 export class ApqReports extends ApqReportsCommonController implements OnInit, OnDestroy{

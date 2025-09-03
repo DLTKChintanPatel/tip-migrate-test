@@ -22,7 +22,7 @@ import { DxDataGridModule } from 'devextreme-angular';
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TaskCodeList
-    ],
+    ]
 })
 class TaskCodeListModule { }
 

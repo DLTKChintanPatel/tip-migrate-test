@@ -24,12 +24,12 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class ProcedureCode extends BaseComponentController implements OnInit, OnDestroy{
-    procedureCodeService: ProcedureCodeService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ProcedureCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    procedureCodeService: ProcedureCodeService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ProcedureCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     statusFieldName: string;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -60,8 +60,7 @@ export class ProcedureCode extends BaseComponentController implements OnInit, On
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].PROCEDURE_CODE);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -76,12 +75,12 @@ export class ProcedureCode extends BaseComponentController implements OnInit, On
         let params = {
             "isNew": false,
 
-            "businessUnit":         this.userData.businessUnit,
-            "commRefNum":           this.domain.currentSelectedRecord.commRefNum,
-            "commDesc":             this.domain.currentSelectedRecord.commDesc,
+            "businessUnit": this.userData.businessUnit,
+            "commRefNum": this.domain.currentSelectedRecord.commRefNum,
+            "commDesc": this.domain.currentSelectedRecord.commDesc,
             "appliesToCalibration": this.domain.currentSelectedRecord.appliesToCalibration,
-            "appliesToPm":          this.domain.currentSelectedRecord.appliesToPm,
-            "status":               isReactivating ? "A" : "I"
+            "appliesToPm": this.domain.currentSelectedRecord.appliesToPm,
+            "status": isReactivating ? "A" : "I"
         };
 
         this.procedureCodeService.deleteProcedureCode(params).subscribe(data => {

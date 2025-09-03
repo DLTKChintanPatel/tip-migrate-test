@@ -8,11 +8,11 @@ import { FmeLoginIdRelationComponent } from './fmeLoginIdRelation.component';
 
   name: "app.approvalgroup.approvalgroupformview.fmeloginidrelation",
   url: "/fmeloginidrelation",
-  component: FmeLoginIdRelationComponent,
+  component: FmeLoginIdRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { FmeLoginIdRelationComponent } from './fmeLoginIdRelation.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/fmeloginidrelation'])
+// this.router.navigate(['/fmeloginidrelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('fmeLoginIdRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('fmeLoginIdRelation')]);

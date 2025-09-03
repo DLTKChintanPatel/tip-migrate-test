@@ -11,12 +11,12 @@ import { SmSurveyResultsComponent } from "../../../supplierMaster/smSurveyResult
 
     name: "app.suppliercategory.suppliercategoryuiconfig.surveyresults",
     url: "/surveyresults",
-    component: SmSurveyResultsComponent,
+    component: SmSurveyResultsComponent
   };
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -27,7 +27,7 @@ import { SmSurveyResultsComponent } from "../../../supplierMaster/smSurveyResult
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/surveyresults'])
+// this.router.navigate(['/surveyresults']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('supplierCategoryUiConfigSurveyResults')])
+// this.router.navigate([this.navigationService.getRouteForState('supplierCategoryUiConfigSurveyResults')]);

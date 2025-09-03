@@ -29,7 +29,7 @@ export const ncDisPopup7: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-4",
                 "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
                 "cssStyleLabel":        {"margin-top": "10px"},
-                "cssStyleParent":       {"margin-top": "25px"},
+                "cssStyleParent":       {"margin-top": "25px"}
             },
             {
                 "id":                   "ncDisPop9Line",
@@ -47,7 +47,7 @@ export const ncDisPopup7: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-4",
                 "cssClassParent":       "col-sm-5 tip-pop-up-parent-div form-inline",
                 "cssStyleLabel":        {"margin-top": "10px"},
-                "cssStyleParent":       {"margin-top": "25px"},
+                "cssStyleParent":       {"margin-top": "25px"}
             },
             {
                 "id":                   "ncDisPop9GroupBox",
@@ -71,7 +71,7 @@ export const ncDisPopup7: TipPopupUiElement = {
                         "cssClass":             "col-sm-6 tip-pop-up-box-1 form-control",
                         "cssClassLabel":        "col-sm-4 pr-0 pl-0",
                         "cssClassParent":       "col-sm-4 form-inline tip-pop-up-parent-div",
-                        "cssStyleLabel":        {"text-align": "left", "padding-top": "10px"},
+                        "cssStyleLabel":        {"text-align": "left", "padding-top": "10px"}
                     },
                     {
                         "id":                   "ncDisPop9Hours",
@@ -88,7 +88,7 @@ export const ncDisPopup7: TipPopupUiElement = {
                         "cssClass":             "col-sm-6 tip-pop-up-box-1 form-control",
                         "cssClassLabel":        "col-sm-3",
                         "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
-                        "cssStyleLabel":        {"margin-right": "20px", "padding-left": "0px", "padding-top": "10px"},
+                        "cssStyleLabel":        {"margin-right": "20px", "padding-left": "0px", "padding-top": "10px"}
                     },
                     {
                         "id":                   "ncDisPop9Cost",
@@ -105,8 +105,8 @@ export const ncDisPopup7: TipPopupUiElement = {
                         "cssClass":             "col-sm-6 tip-pop-up-box-1 form-control",
                         "cssClassLabel":        "col-sm-3",
                         "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
-                        "cssStyleLabel":        {"margin-right": "15px", "padding-left": "0px", "padding-top": "10px"},
-                    }],
+                        "cssStyleLabel":        {"margin-right": "15px", "padding-left": "0px", "padding-top": "10px"}
+                    }]
             },
             {
                 "id":                   "ncDisPop9SketchReq",
@@ -193,7 +193,7 @@ export const ncDisPopup7: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-3",
                 "cssClassParent":       "col-sm-6 form-inline",
                 "cssStyle":             {"width": "20px", "height": "20px", "margin-left": "0px", "margin-right": "0px"},
-                "cssStyleLabel":        {"width": "180px", "padding-top": "5px", "margin-left": "50px", "text-align": "right"},
+                "cssStyleLabel":        {"width": "180px", "padding-top": "5px", "margin-left": "50px", "text-align": "right"}
             },
             {
                 "id":                   "ncDisPop9PONumber",
@@ -246,7 +246,7 @@ export const ncDisPopup7: TipPopupUiElement = {
                 "cssClass":             "col-sm-4 form-control",
                 "cssClassLabel":        "col-sm-4",
                 "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
-                "cssStyleLabel":        {"margin-top": "10px"},
+                "cssStyleLabel":        {"margin-top": "10px"}
             },
             {
                 "id":                   "ncDisPop9MajorMinor",
@@ -281,7 +281,7 @@ export const ncDisPopup7: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-4",
                 "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
                 "cssStyleParent":       {"padding-right": "55px"},
-                "cssStyleLabel":        {"padding-right": "3px"}, 
+                "cssStyleLabel":        {"padding-right": "3px"} 
             },
             {
                 "id":                   "ncDisPop9InspectionCode",
@@ -298,7 +298,7 @@ export const ncDisPopup7: TipPopupUiElement = {
                 "cssClassLabel":        "col-sm-4",
                 "cssClassParent":       "col-sm-6 tip-pop-up-parent-div form-inline",
                 "cssStyleParent":       {"float": "right", "padding-right": "55px"},
-                "cssStyleLabel":        {"padding-right": "3px"},   
+                "cssStyleLabel":        {"padding-right": "3px"}   
             },
             {
                 "id":                   "ncDisPop9SupPartQuery",

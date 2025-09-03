@@ -27,14 +27,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class StockroomFormView extends BaseComponentController implements OnInit, OnDestroy {
-    stockroomFormViewService: StockroomFormViewService;
-    angularDataService: AngularDataService;
-    domain: StockroomDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newStockroomRecord: any;
-    record: GtStockRoomResponseDTO;
-    vari: any[];
+    stockroomFormViewService: StockroomFormViewService,
+    angularDataService: AngularDataService,
+    domain: StockroomDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newStockroomRecord: any,
+    record: GtStockRoomResponseDTO,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -74,14 +74,13 @@ export class StockroomFormView extends BaseComponentController implements OnInit
         if (this.validationCheck()) {
             let params : GtStockRoomRequestDTO = {
                 isNew: this.domain.newRecord,
-                businessUnit:   this.userData.businessUnit,
-                stockRoom:      this.record.stockRoom,
-                stockRoomDesc:  this.record.stockRoomDesc,
-                rstatus:         "A",
+                businessUnit: this.userData.businessUnit,
+                stockRoom: this.record.stockRoom,
+                stockRoomDesc: this.record.stockRoomDesc,
+                rstatus: "A",
                 empNumScanOnly: "F"
             };
-            this.stockroomFormViewService.saveUpdateStockRoom( params )
-                .subscribe( data => {
+            this.stockroomFormViewService.saveUpdateStockRoom( params ).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'saveUpdateStockRoom: ', data );
                     if ( data?.message ) {
                         //DUPLICATE_RECORD_IN_OTHER_BU
@@ -110,8 +109,8 @@ export class StockroomFormView extends BaseComponentController implements OnInit
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -119,8 +118,8 @@ export class StockroomFormView extends BaseComponentController implements OnInit
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -9,12 +9,12 @@ import { SmGeneralComponent } from "../../../supplierMaster/smGeneral/smGeneral.
 
     name: "app.suppliercategory.suppliercategoryuiconfig.general",
     url: "/general",
-    component: SmGeneralComponent,
+    component: SmGeneralComponent
   };
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -25,7 +25,7 @@ import { SmGeneralComponent } from "../../../supplierMaster/smGeneral/smGeneral.
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/general'])
+// this.router.navigate(['/general']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('supplierCategoryUiConfigGeneral')])
+// this.router.navigate([this.navigationService.getRouteForState('supplierCategoryUiConfigGeneral')]);

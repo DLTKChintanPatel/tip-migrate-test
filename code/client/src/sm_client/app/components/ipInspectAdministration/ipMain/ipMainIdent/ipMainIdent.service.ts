@@ -23,38 +23,38 @@ export class IpMainIdentService {
             {
                 "alignment": "center",
                 "dataField": "processCode",
-                "caption":   lang.PROCESS_CODE,
+                "caption": lang.PROCESS_CODE
             },
             {
                 "alignment": "center",
                 "dataField": "processDesc",
-                "caption":   lang.DESCRIPTION,
+                "caption": lang.DESCRIPTION
             },
             {
                 "alignment": "center",
                 "dataField": "processSpec",
-                "caption":   lang.SPECIFICATION,
+                "caption": lang.SPECIFICATION
             },
             {
                 "alignment": "center",
                 "dataField": "customerApproval",
-                "caption":   lang.CUSTOMER_APPROVAL_VARIFICATION,
+                "caption": lang.CUSTOMER_APPROVAL_VARIFICATION
             },
             {
                 "alignment": "center",
                 "dataField": "specialProcess",
-                "caption":   lang.SPECIAL_PROCESS_SUPPLIER_CODE,
+                "caption": lang.SPECIAL_PROCESS_SUPPLIER_CODE
             },
             {
                 "alignment": "center",
                 "dataField": "whoModified",
-                "caption":   lang.REVISED_BY,
+                "caption": lang.REVISED_BY
             },
             {
                 "alignment": "center",
                 "dataField": "dateModified",
-                "dataType":  'date',
-                "caption":   lang.DATE_REVISED,
+                "dataType": 'date',
+                "caption": lang.DATE_REVISED
             }
         ];
 

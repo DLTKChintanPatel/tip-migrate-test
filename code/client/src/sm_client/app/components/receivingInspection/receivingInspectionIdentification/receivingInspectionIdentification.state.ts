@@ -14,13 +14,13 @@ export const ReceivingInspectionIdentificationState: Ng2StateDeclaration = { // 
     params: {
         "risn": null,
         "stateToReturn": null,
-        "sessionSn": null,
+        "sessionSn": null
     }
 };
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -31,7 +31,7 @@ export const ReceivingInspectionIdentificationState: Ng2StateDeclaration = { // 
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/receivinginspectionidentification'])
+// this.router.navigate(['/receivinginspectionidentification']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ReceivingInspectionIdentification')])
+// this.router.navigate([this.navigationService.getRouteForState('ReceivingInspectionIdentification')]);

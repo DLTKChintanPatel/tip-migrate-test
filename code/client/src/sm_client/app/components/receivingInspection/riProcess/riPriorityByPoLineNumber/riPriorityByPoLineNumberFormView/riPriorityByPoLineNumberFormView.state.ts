@@ -12,7 +12,7 @@ import {RiPriorityByPoLineNumberFormView} from './riPriorityByPoLineNumberFormVi
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {RiPriorityByPoLineNumberFormView} from './riPriorityByPoLineNumberFormVi
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/riprioritybypolinenumberformview'])
+// this.router.navigate(['/riprioritybypolinenumberformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riPriorityByPoLineNumberFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('riPriorityByPoLineNumberFormView')]);

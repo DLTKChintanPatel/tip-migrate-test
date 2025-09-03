@@ -23,7 +23,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         AmTypeCATypeRelationComponent
-    ],
+    ]
 })
 class AmTypeCATypeRelationModule { }
 

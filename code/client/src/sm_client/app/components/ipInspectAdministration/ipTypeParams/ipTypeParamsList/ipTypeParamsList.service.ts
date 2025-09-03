@@ -5,14 +5,14 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class IpTypeParamsListService {
     constructor(private angularDataService: AngularDataService) {
     }
     
     getIPTypeList() {
-        return this.angularDataService.getIPTypeList()
+        return this.angularDataService.getIPTypeList();
             .pipe(map(response => response.body));
     }
 
@@ -31,7 +31,7 @@ export class IpTypeParamsListService {
             {            
                 alignment: 'center',
                 dataField: 'revisionDate',
-                dataType : 'datetime',
+                dataType !: 'datetime';
                 caption: lang.DATE_REVISED
             },
             {

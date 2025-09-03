@@ -48,7 +48,7 @@ type RskTypeValidationField = { lockField: string; validationField: string; requ
 interface RskIdentificationRskRecord extends ExtendedRskRecord {
     supplierList?: TipQaDropDownSelectOptions[],
     siteCodeList?: TipQaDropDownSelectOptions[],
-    _customerNamePromise?: Promise<void>,
+    _customerNamePromise?: Promise<void>
 }
 @Component({
     selector: 'rsk-identification',
@@ -79,17 +79,17 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     criticalView: TipQaUiElement[] = [];
     partView: TipQaUiElement[] = [];
     standardView: TipQaUiElement[] = [];
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsPartView: TipUiSortableOptions;
-    sortableOptionsStandardView: TipUiSortableOptions;
-    receiving: boolean;
-    updating: boolean;
-    rskRecord: RskIdentificationRskRecord;
-    isOwnerValid: boolean;
-    warningMessage: string;
-    originalPONumber: string;
-    originalPOLineNumber: number;
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    sortableOptionsPartView: TipUiSortableOptions,
+    sortableOptionsStandardView: TipUiSortableOptions,
+    receiving: boolean,
+    updating: boolean,
+    rskRecord: RskIdentificationRskRecord,
+    isOwnerValid: boolean,
+    warningMessage: string,
+    originalPONumber: string,
+    originalPOLineNumber: number,
     originalReleaseNumber: number;
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
@@ -270,7 +270,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             let uiElementsToEnableDisableFields = this.getUiElementsToRskTypeValidationFields();
             let uiElementsKey = Object.keys(uiElementsToEnableDisableFields);
             uiElementsKey.forEach(elementId => {
-                let lockAndValidationField = uiElementsToEnableDisableFields[elementId];
+                let lockAndValidationField = uiElementsToEnableDisableFields[elementId],
                 let lockFieldValue = this.domain.getRskType()[lockAndValidationField.lockField];
                 let validateFieldValue = this.domain.getRskType()[lockAndValidationField.validationField] ?
                     this.domain.getRskType()[lockAndValidationField.validationField] : "O";
@@ -340,7 +340,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             let uiElementsToRskTypeValidationFields = this.getUiElementsToRskTypeValidationFields();
             let uiElementsForValidation = Object.keys(uiElementsToRskTypeValidationFields);
             uiElementsForValidation.forEach(elementId => {
-                let validationFields = uiElementsToRskTypeValidationFields[elementId];
+                let validationFields = uiElementsToRskTypeValidationFields[elementId],
                 if (validationFields.lockField) {
                     this.domain.getRskType()[validationFields.lockField] = this.lookUpUIElementById.get(elementId).isLocked ? "T" : "F";
                 }
@@ -370,10 +370,10 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         if (this.domain.getRskType()?.typeRev) {
             return this.loadCustomElements().then(() => {
                 let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     this.domain.getRskType().type,
-                    "typeRev":      this.domain.getRskType().typeRev,
+                    "loginId": this.userData.loginId,
+                    "screenName": this.name,
+                    "typeCode": this.domain.getRskType().type,
+                    "typeRev": this.domain.getRskType().typeRev,
                     "businessUnit": this.userData.businessUnit
                 };
                 return super.loadUILayout(params).then(result => {
@@ -417,10 +417,10 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         let uiLayoutString = JSON.stringify(uiLayout);
 
         let params: SaveLayoutRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     this.domain.getRskType().type,
-            "typeRev":      this.domain.getRskType().typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": this.domain.getRskType().type,
+            "typeRev": this.domain.getRskType().typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -491,7 +491,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     initializeRskIdentificationFields(): void {
         if (this.rsksn) {
             let params = {
-                "rsksn":        this.rsksn,
+                "rsksn": this.rsksn,
                 "businessUnit": this.userData.businessUnit
             };
             this.getRskData(params).subscribe(data => {
@@ -524,8 +524,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     setDefaultValues(): void {
         if (this.domain.isRskCreating) {
-            this.angularDataService.getCurrentDBTime()
-                .subscribe(data => {
+            this.angularDataService.getCurrentDBTime().subscribe(data => {
                     if (data.currentDate) {
                         this.rskRecord.rskDateCreat = frmtDateToDate(data.currentDate);
                     }
@@ -558,14 +557,14 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     private performSave(userAcceptedAllWarnings: boolean): void {
         let rskRecordParams: RskCreateOrUpdateRequestDTO = {
-            "rskRecord":               this.getReadOnlyRskRecordOnThisScreen() as RskRecord,
-            "isCreating":              this.domain.isRskCreating,
-            "isUpdating":              this.domain.isRskUpdating,
-            "isDeleting":              false,
+            "rskRecord": this.getReadOnlyRskRecordOnThisScreen() as RskRecord,
+            "isCreating": this.domain.isRskCreating,
+            "isUpdating": this.domain.isRskUpdating,
+            "isDeleting": false,
             "userAcceptedAllWarnings": userAcceptedAllWarnings,
-            "businessUnit":            this.userData.businessUnit,
-            "conditions":              this.getListQueryConditions(),
-            "screenName":              this.name
+            "businessUnit": this.userData.businessUnit,
+            "conditions": this.getListQueryConditions(),
+            "screenName": this.name
         };
         this.formatDatesToString(rskRecordParams.rskRecord);
 
@@ -587,8 +586,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                     this.applyDmWhereUsedChanges(this.userData.businessUnit, "RSK", this.rskRecord.rsksn, 
                         this.rskRecord.rsksn, this.rskRecord.rskPn);
                 }
-                this.saveCustomElementsData(this.domain.getRskRecord())
-                    .then(() => {
+                this.saveCustomElementsData(this.domain.getRskRecord()).then(() => {
                         this.saveDataCompleted(data.rskData, data.rskListRow, rskRecordParams.isCreating);
                         if (rskRecordParams.isCreating) {
                             this.navigateToProcessing();
@@ -637,7 +635,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 }
             }
             supplierList.sort();
-            this.rskRecord.supplierList = supplierList.map(r => ({id: r, name: r}));
+            this.rskRecord.supplierList = supplierList.map(r => ({id: r, name: r});)
             this.updateSiteCode(this.lookUpUIElementById.has('siteCode') ? this.lookUpUIElementById.get('siteCode').isReadOnly: false);
         }
     }
@@ -666,7 +664,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                 if (siteCodeList && this.rskRecord.siteCode && siteCodeList.indexOf(this.rskRecord.siteCode) < 0) {
                     this.rskRecord.siteCode = "";
                 }
-                this.rskRecord.siteCodeList = siteCodeList.map(r => ({name: r ? r : " ", id: r ? r : " "}));
+                this.rskRecord.siteCodeList = siteCodeList.map(r => ({name: r ? r : " ", id: r ? r : " "});)
             } else {
                 this.validateSupplierAndGetSiteCodes();
             }
@@ -677,12 +675,11 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         if (this.rskRecord?.rskSupplier) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.rskRecord.rskSupplier
+                "supplier": this.rskRecord.rskSupplier
             };
-            firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params))
-                .then(result => result.body)
+            firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params)).then(result => result.body);
                 .then(data => {
-                    let siteCodeList = [];
+                    let siteCodeList = [],
                     if (data.siteCodeList) {
                         siteCodeList = data.siteCodeList;
                     } else if (this.rskRecord.siteCode) {
@@ -691,14 +688,13 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                     if (siteCodeList && this.rskRecord.siteCode && siteCodeList.indexOf(this.rskRecord.siteCode) < 0) {
                         this.rskRecord.siteCode = "";
                     }
-                    this.rskRecord.siteCodeList = siteCodeList.map(r => ({ name: r , id: r }));
+                    this.rskRecord.siteCodeList = siteCodeList.map(r => ({ name: r , id: r });)
                 });
         }
     }
 
     openPoNumberFindForm(): void {
-        this.poNumberFindForm.loadComponent()
-            .then(element => {
+        this.poNumberFindForm.loadComponent().then(element => {
                 element.showFindForm(this, false);
             })
     }
@@ -722,16 +718,14 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     openSupPartFindForm(): void {
         this.focusId = 'rskSupPn';
-        this.alternateFindForm.loadComponent()
-            .then(element => {
+        this.alternateFindForm.loadComponent().then(element => {
                 element.showFindForm(false, this.rskRecord.rskPn);
             })
     }
 
     openMfgPartFindForm(): void {
         this.focusId = 'mfgPartNumber';
-        this.alternateFindForm.loadComponent()
-            .then(element => {
+        this.alternateFindForm.loadComponent().then(element => {
                 element.showFindForm(false, this.rskRecord.rskPn);
             })
     }
@@ -754,8 +748,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     openPartNumberFindForm(): void {
-        this.partNumberFindForm.loadComponent()
-            .then(element => {
+        this.partNumberFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -790,8 +783,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     openProductGroupFindForm(): void {
-        this.productGroupFindForm.loadComponent()
-            .then(element => {
+        this.productGroupFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -806,8 +798,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     openProductSubGroupFindForm(): void {
-        this.productSubGroupFindForm.loadComponent()
-            .then(element => {
+        this.productSubGroupFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -822,8 +813,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
     
     openContractFindForm(): void {
-        this.contractFindForm.loadComponent()
-            .then(element => {
+        this.contractFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -841,8 +831,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     projectFindForm(): void {
-        this.projectFindFormComponent.loadComponent()
-            .then(element => {
+        this.projectFindFormComponent.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -864,7 +853,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     getProjectData(): void {
         if (!isNullOrEmpty(this.rskRecord.rskProject)) {
             let params: FindFormProjectListRequestDTO = {
-                "project":      this.rskRecord.rskProject,
+                "project": this.rskRecord.rskProject,
                 "businessUnit": this.userData.businessUnit
             };
             this.rskIdentificationService.getProjectList(params).subscribe(data => {
@@ -895,8 +884,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
         findFormParams.contract = "";
         findFormParams.useProjectToProgram = "F";
         findFormParams.project = this.rskRecord.rskProject ? this.rskRecord.rskProject : '';
-        this.programFindForm.loadComponent()
-            .then(element => {
+        this.programFindForm.loadComponent().then(element => {
                 element.showFindForm(findFormParams, false);
             })
     }
@@ -911,8 +899,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     openCustomerFindForm(): void {
-        this.customerFindForm.loadComponent()
-            .then(element => {
+        this.customerFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
@@ -928,8 +915,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     openLoginIdFindForm(): void {
-        this.loginIdFindForm.loadComponent()
-            .then(element => {
+        this.loginIdFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
@@ -946,7 +932,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     loadPartNumberDetails(partNumber: string) {
         if (partNumber) {
             let params: ItemMasterRequestDTO = {
-                "partNumber":   partNumber,
+                "partNumber": partNumber,
                 "businessUnit": this.userData.businessUnit
             };
             return firstValueFrom(this.tipSharedService.angularDataService.getItemMaster(params)).then(data => {
@@ -959,8 +945,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     }
 
     openSupplierFindForm(): void {
-        this.supplierFindForm.loadComponent()
-            .then(element => {
+        this.supplierFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
@@ -979,16 +964,14 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     lookupPartNumber (): void {
         if (this.rskRecord && this.rskRecord.rskPn) {
-            this.loadPartNumberDetails(this.rskRecord.rskPn)
-                .then(() => this.dataModified());
+            this.loadPartNumberDetails(this.rskRecord.rskPn).then(() => this.dataModified());
         } else {
             this.partInfoFromItemMaster({});
         }
     }
 
     openAddDataSegment(): void {
-        this.dataSegmentFindForm.loadComponent()
-            .then(element => super.addDataSegment(element))
+        this.dataSegmentFindForm.loadComponent().then(element => super.addDataSegment(element));
     }
 
     drilldownBuyer(): void {
@@ -1018,14 +1001,13 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string): void {
         if (!isNullOrEmpty(fieldData) && type != null) {
-            this.infoDrillDown.loadComponent()
-                .then(element => {
+            this.infoDrillDown.loadComponent().then(element => {
                     let params: InfoDrilldownRequestDTO = {
-                        "drilldownValue":  fieldData,
+                        "drilldownValue": fieldData,
                         "drilldownValue2": fieldData2,
-                        "businessUnit":    this.userData.businessUnit,
-                        "drilldownType":   type
-                    };
+                        "businessUnit": this.userData.businessUnit,
+                        "drilldownType": type
+                    },
                     element.showInfoDrilldown(caption, params);
                 });
         }
@@ -1049,696 +1031,696 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
             "planner":        this.makeRskTypeValidationFieldsObject("lockPlannerFld", null, null, null),
             "rskBuyer":       this.makeRskTypeValidationFieldsObject("lockBuyerFld", null, null, null),
             "customerNumber": this.makeRskTypeValidationFieldsObject("lockCustomerNumber", "customerNumberValidate", null, null),
-            "customerName":   this.makeRskTypeValidationFieldsObject("lockCustomerName", "customerNameValidate", null, null)
+            "customerName":   this.makeRskTypeValidationFieldsObject("lockCustomerName", "customerNameValidate", null, null);
         };
     }
 
     defaultUiFields(): void {
         this.adminDrawerView = [
             {
-                "id":                      "rskProjectDesc",
-                "elementType":             "input",
-                "displayLabelID":          "PROJECT_DESC",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskProjectDesc",
-                "maxlength":               60,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "rskProjectDesc",
+                "elementType": "input",
+                "displayLabelID": "PROJECT_DESC",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskProjectDesc",
+                "maxlength": 60,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PROJECT_DESC",
-                "ngChangeEvent":           this.dataModified.bind(this),
+                "helpdoc_key": "PROJECT_DESC",
+                "ngChangeEvent": this.dataModified.bind(this)
             },
             {
-                "id":                      "customerName",
-                "elementType":             "mixedcasesearchableinputnouserentry",
-                "displayLabelID":          "CUSTOMER_NAME",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "customerName",
-                "ngClickEvent":            this.openCustomerFindForm.bind(this),
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "maxlength":               80,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "customerName",
+                "elementType": "mixedcasesearchableinputnouserentry",
+                "displayLabelID": "CUSTOMER_NAME",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "customerName",
+                "ngClickEvent": this.openCustomerFindForm.bind(this),
+                "ngChangeEvent": this.dataModified.bind(this),
+                "maxlength": 80,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "CUSTOMER_NAME"
+                "helpdoc_key": "CUSTOMER_NAME"
             }
         ];
         this.criticalView = [
             {
-                "id":                      "rskSummary",
-                "elementType":             "textareaForTextSummary",
-                "displayLabelID":          "RSK_SUMMARY",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              true,
-                "drawRedBorder":           false,
-                "maxlength":               255,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskSummary",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "rskSummary",
+                "elementType": "textareaForTextSummary",
+                "displayLabelID": "RSK_SUMMARY",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "maxlength": 255,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskSummary",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isSummaryElement":        true,
-                "helpdoc_key":             "SUMMARY"
+                "isSummaryElement": true,
+                "helpdoc_key": "SUMMARY"
             },
             {
-                "id":                      "rskPo",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PO_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskPo",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngClickEvent":            this.openPoNumberFindForm.bind(this),
-                "ngFocusEvent":            this.lookUpPODetailsBeforeUpdate.bind(this),
-                "ngBlurEvent":             this.lookUpPODetails.bind(this),
-                "maxlength":               20,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "rskPo",
+                "elementType": "searchableinput",
+                "displayLabelID": "PO_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskPo",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngClickEvent": this.openPoNumberFindForm.bind(this),
+                "ngFocusEvent": this.lookUpPODetailsBeforeUpdate.bind(this),
+                "ngBlurEvent": this.lookUpPODetails.bind(this),
+                "maxlength": 20,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "PO_NUMBER"
+                "helpdoc_key": "PO_NUMBER"
             },
             {
-                "id":                      "rskLn",
-                "elementType":             "number",
-                "displayLabelID":          "PO_LINE_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskLn",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngFocusEvent":            this.lookUpPODetailsBeforeUpdate.bind(this),
-                "ngBlurEvent":             this.lookUpPODetails.bind(this),
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "rskLn",
+                "elementType": "number",
+                "displayLabelID": "PO_LINE_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskLn",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngFocusEvent": this.lookUpPODetailsBeforeUpdate.bind(this),
+                "ngBlurEvent": this.lookUpPODetails.bind(this),
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PO_LINE_NUMBER",
-                "integerLen":              10,
-                "floatLen":                0
+                "helpdoc_key": "PO_LINE_NUMBER",
+                "integerLen": 10,
+                "floatLen": 0
             },
             {
-                "id":                      "releaseNum",
-                "elementType":             "number",
-                "displayLabelID":          "RELEASE_NUM",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "releaseNum",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngFocusEvent":            this.lookUpPODetailsBeforeUpdate.bind(this),
-                "ngBlurEvent":             this.lookUpPODetails.bind(this),
-                "minimum":                 0,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "releaseNum",
+                "elementType": "number",
+                "displayLabelID": "RELEASE_NUM",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "releaseNum",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngFocusEvent": this.lookUpPODetailsBeforeUpdate.bind(this),
+                "ngBlurEvent": this.lookUpPODetails.bind(this),
+                "minimum": 0,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "RELEASE_NUMBER"
+                "helpdoc_key": "RELEASE_NUMBER"
             },
             {
-                "id":                      "rskSupPn",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "SUPPLIER_PART_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskSupPn",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngClickEvent":            this.openSupPartFindForm.bind(this),
-                "maxlength":               50,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "rskSupPn",
+                "elementType": "searchableinput",
+                "displayLabelID": "SUPPLIER_PART_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskSupPn",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngClickEvent": this.openSupPartFindForm.bind(this),
+                "maxlength": 50,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "SUPPLIER_PART_NUMBER"
+                "helpdoc_key": "SUPPLIER_PART_NUMBER"
             },
             {
-                "id":                      "rskSupplier",
-                "elementType":             this.userData.restrictSupplier ? "dropdown" : "searchableinput",
-                "displayLabelID":          "SUPPLIER",
-                "isVisible":               true,
-                "isRequired":              true,
-                "isReadOnly":              false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskSupplier",
-                "dropdownselection":       "supplierList",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngBlurEvent":             this.supplierBlurred.bind(this),
-                "ngClickEvent":            this.openSupplierFindForm.bind(this),
-                "maxlength":               30,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "rskSupplier",
+                "elementType": this.userData.restrictSupplier ? "dropdown" : "searchableinput",
+                "displayLabelID": "SUPPLIER",
+                "isVisible": true,
+                "isRequired": true,
+                "isReadOnly": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskSupplier",
+                "dropdownselection": "supplierList",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngBlurEvent": this.supplierBlurred.bind(this),
+                "ngClickEvent": this.openSupplierFindForm.bind(this),
+                "maxlength": 30,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.supplierDrillDownOpen.bind(this),
-                "helpdoc_key":             "SUPPLIER"
+                "isDrilldown": true,
+                "drilldownClickEvent": this.supplierDrillDownOpen.bind(this),
+                "helpdoc_key": "SUPPLIER"
             },
             {
-                "id":                      "siteCode",
-                "elementType":             "dropdown",
-                "displayLabelID":          "SITE_CODE",
-                "isVisible":               true,
-                "isRequired":              true,
-                "isReadOnly":              false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "siteCode",
-                "dropdownselection":       "siteCodeList",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "siteCode",
+                "elementType": "dropdown",
+                "displayLabelID": "SITE_CODE",
+                "isVisible": true,
+                "isRequired": true,
+                "isReadOnly": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "siteCode",
+                "dropdownselection": "siteCodeList",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "SITE_CODE"
+                "helpdoc_key": "SITE_CODE"
             },
             {
-                "id":                      "rskDateCreat",
-                "elementType":             "datetime",
-                "displayLabelID":          "DATE_CREATED",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskDateCreat",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "rskDateCreat",
+                "elementType": "datetime",
+                "displayLabelID": "DATE_CREATED",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskDateCreat",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_AWARE"
+                "helpdoc_key": "DATE_AWARE"
             },
             {
-                "id":                      "mfgPartNumber",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "MFG_PART_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "mfgPartNumber",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngClickEvent":            this.openMfgPartFindForm.bind(this),
-                "maxlength":               50,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "mfgPartNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "MFG_PART_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "mfgPartNumber",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngClickEvent": this.openMfgPartFindForm.bind(this),
+                "maxlength": 50,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "MANUFACTURING_PART_NUMBER"
+                "helpdoc_key": "MANUFACTURING_PART_NUMBER"
             }
         ];
         this.partView = [
             {
-                "id":                      "rskPn",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PART_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskPn",
-                "ngClickEvent":            this.openPartNumberFindForm.bind(this),
-                "ngChangeEvent":           this.partNumberChanged.bind(this),
-                "ngBlurEvent":              this.lookupPartNumber.bind(this),
-                "maxlength":               50,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "rskPn",
+                "elementType": "searchableinput",
+                "displayLabelID": "PART_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskPn",
+                "ngClickEvent": this.openPartNumberFindForm.bind(this),
+                "ngChangeEvent": this.partNumberChanged.bind(this),
+                "ngBlurEvent": this.lookupPartNumber.bind(this),
+                "maxlength": 50,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.partNumberDrillDownOpen.bind(this),
-                "helpdoc_key":             "PART_NUMBER"
+                "isDrilldown": true,
+                "drilldownClickEvent": this.partNumberDrillDownOpen.bind(this),
+                "helpdoc_key": "PART_NUMBER"
             },
             {
-                "id":                      "partDescription",
-                "elementType":             "input",
-                "displayLabelID":          "PART_DESCRIPTION",
-                "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0007.38
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "partDescription",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "partDescription",
+                "elementType": "input",
+                "displayLabelID": "PART_DESCRIPTION",
+                "isVisible": true,
+                "isReadOnly": true, //WR-TWJ-783JMW0007.38,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "partDescription",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PART_DESCRIPTION"
+                "helpdoc_key": "PART_DESCRIPTION"
             },
             {
-                "id":                      "rskPnRev",
-                "elementType":             "input",
-                "displayLabelID":          "PART_REVISION",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskPnRev",
-                "maxlength":               20,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "rskPnRev",
+                "elementType": "input",
+                "displayLabelID": "PART_REVISION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskPnRev",
+                "maxlength": 20,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PART_REVISION"
+                "helpdoc_key": "PART_REVISION"
             },
             {
-                "id":                      "rskCommodity",
-                "elementType":             "input",
-                "displayLabelID":          "COMMODITY_CODE",
-                "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0007.44
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskCommodity",
-                "maxlength":               81,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "rskCommodity",
+                "elementType": "input",
+                "displayLabelID": "COMMODITY_CODE",
+                "isVisible": true,
+                "isReadOnly": true, //WR-TWJ-783JMW0007.44,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskCommodity",
+                "maxlength": 81,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "COMMODITY_CODE"
+                "helpdoc_key": "COMMODITY_CODE"
             },
             {
-                "id":                      "rskModelNumber",
-                "elementType":             "input",
-                "displayLabelID":          "END_USE_PART_MODEL_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0007.47
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskModelNumber",
-                "maxlength":               50,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "rskModelNumber",
+                "elementType": "input",
+                "displayLabelID": "END_USE_PART_MODEL_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true, //WR-TWJ-783JMW0007.47,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskModelNumber",
+                "maxlength": 50,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "END_USE_PART_MODEL_NUMBER"
+                "helpdoc_key": "END_USE_PART_MODEL_NUMBER"
             },
             {
-                "id":                      "rskPartCriticality",
-                "elementType":             "input",
-                "displayLabelID":          "PART_CRITICALITY",
-                "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0007.50
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskPartCriticality",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "rskPartCriticality",
+                "elementType": "input",
+                "displayLabelID": "PART_CRITICALITY",
+                "isVisible": true,
+                "isReadOnly": true, //WR-TWJ-783JMW0007.50,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskPartCriticality",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PART_CRITICALITY"
+                "helpdoc_key": "PART_CRITICALITY"
             },
             {
-                "id":                      "rskMslLevel",
-                "elementType":             "input",
-                "displayLabelID":          "MOISTURE_SENSITIVITY",
-                "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0007.53
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskMslLevel",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "rskMslLevel",
+                "elementType": "input",
+                "displayLabelID": "MOISTURE_SENSITIVITY",
+                "isVisible": true,
+                "isReadOnly": true, //WR-TWJ-783JMW0007.53,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskMslLevel",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "MOISTURE_SENSITIVITY_LVL"
+                "helpdoc_key": "MOISTURE_SENSITIVITY_LVL"
             },
             {
-                "id":                      "productGroup",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PRODUCT_GROUP",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "productGroup",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngClickEvent":            this.openProductGroupFindForm.bind(this),
-                "maxlength":               16,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "productGroup",
+                "elementType": "searchableinput",
+                "displayLabelID": "PRODUCT_GROUP",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "productGroup",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngClickEvent": this.openProductGroupFindForm.bind(this),
+                "maxlength": 16,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PRODUCT_GROUP"
+                "helpdoc_key": "PRODUCT_GROUP"
             },
             {
-                "id":                      "productSubgroup",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PRODUCT_SUB_GROUP",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "productSubgroup",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngClickEvent":             this.openProductSubGroupFindForm.bind(this),
-                "maxlength":               10,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "productSubgroup",
+                "elementType": "searchableinput",
+                "displayLabelID": "PRODUCT_SUB_GROUP",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "productSubgroup",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngClickEvent": this.openProductSubGroupFindForm.bind(this),
+                "maxlength": 10,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PRODUCT_SUB_GROUP"
+                "helpdoc_key": "PRODUCT_SUB_GROUP"
             },
             {
-                "id":                      "alternate",
-                "elementType":             "input",
-                "displayLabelID":          "ALTERNATE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "alternate",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "maxlength":               50,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "alternate",
+                "elementType": "input",
+                "displayLabelID": "ALTERNATE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "alternate",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "maxlength": 50,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "ALTERNATE"
+                "helpdoc_key": "ALTERNATE"
             }
         ];
         this.standardView = [
             {
-                "id":                      "rskContract",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "CONTRACT",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskContract",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngClickEvent":            this.openContractFindForm.bind(this),
-                "maxlength":               130,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "rskContract",
+                "elementType": "searchableinput",
+                "displayLabelID": "CONTRACT",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskContract",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngClickEvent": this.openContractFindForm.bind(this),
+                "maxlength": 130,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "CONTRACT"
+                "helpdoc_key": "CONTRACT"
             },
             {
-                "id":                      "rskProject",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PROJECT",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskProject",
-                "ngClickEvent":            this.projectFindForm.bind(this),
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngBlurEvent":             this.getProjectData.bind(this),
-                "maxlength":               50,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "rskProject",
+                "elementType": "searchableinput",
+                "displayLabelID": "PROJECT",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskProject",
+                "ngClickEvent": this.projectFindForm.bind(this),
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngBlurEvent": this.getProjectData.bind(this),
+                "maxlength": 50,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "PROJECT_NUMBER"
+                "helpdoc_key": "PROJECT_NUMBER"
             },
             {
-                "id":                      "rskPriority",
-                "elementType":             "input",
-                "displayLabelID":          "PRIORITY_RATING",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskPriority",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "maxlength":               30,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "rskPriority",
+                "elementType": "input",
+                "displayLabelID": "PRIORITY_RATING",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskPriority",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "maxlength": 30,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PRIORITY_RATING"
+                "helpdoc_key": "PRIORITY_RATING"
             },
             {
-                "id":                      "rskProgramcode",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PROGRAM_CODE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskProgramcode",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngClickEvent":            this.openProgramFindForm.bind(this),
-                "maxlength":               20,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "rskProgramcode",
+                "elementType": "searchableinput",
+                "displayLabelID": "PROGRAM_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskProgramcode",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngClickEvent": this.openProgramFindForm.bind(this),
+                "maxlength": 20,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "PROGRAM_CODE"
+                "helpdoc_key": "PROGRAM_CODE"
             },
             {
-                "id":                      "rskDrawNum",
-                "elementType":             "input",
-                "displayLabelID":          "DRAWING_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0007.63
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskDrawNum",
-                "ngChangeEvent":           this.rskDrawNumModified.bind(this),
-                "maxlength":               30,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "rskDrawNum",
+                "elementType": "input",
+                "displayLabelID": "DRAWING_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true, //WR-TWJ-783JMW0007.63,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskDrawNum",
+                "ngChangeEvent": this.rskDrawNumModified.bind(this),
+                "maxlength": 30,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DRAWING_NUMBER"
+                "helpdoc_key": "DRAWING_NUMBER"
             },
             {
-                "id":                      "rskDrawRev",
-                "elementType":             "input",
-                "displayLabelID":          "DRAWING_REVISION",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskDrawRev",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "maxlength":               10,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "rskDrawRev",
+                "elementType": "input",
+                "displayLabelID": "DRAWING_REVISION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskDrawRev",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "maxlength": 10,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DRAWING_REVISION"
+                "helpdoc_key": "DRAWING_REVISION"
             },
             {
-                "id":                      "planner",
-                "elementType":             "input",
-                "displayLabelID":          "PLANNER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "planner",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownPlanner.bind(this),
-                "maxlength":               12,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "planner",
+                "elementType": "input",
+                "displayLabelID": "PLANNER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "planner",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownPlanner.bind(this),
+                "maxlength": 12,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PLANNER"
+                "helpdoc_key": "PLANNER"
             },
             {
-                "id":                      "rskBuyer",
-                "elementType":             "input",
-                "displayLabelID":          "BUYER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskBuyer",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownBuyer.bind(this),
-                "maxlength":               12,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "rskBuyer",
+                "elementType": "input",
+                "displayLabelID": "BUYER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskBuyer",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownBuyer.bind(this),
+                "maxlength": 12,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "BUYER"
+                "helpdoc_key": "BUYER"
             },
             {
-                "id":                      "rskInspector",
-                "elementType":             "input",
-                "displayLabelID":          "AUTHOR",
-                "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0006.07
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskInspector",
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownRskInspector.bind(this),
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "maxlength":               8,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "rskInspector",
+                "elementType": "input",
+                "displayLabelID": "AUTHOR",
+                "isVisible": true,
+                "isReadOnly": true, //WR-TWJ-783JMW0006.07,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskInspector",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownRskInspector.bind(this),
+                "ngChangeEvent": this.dataModified.bind(this),
+                "maxlength": 8,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "AUTHOR"
+                "helpdoc_key": "AUTHOR"
             },
             {
-                "id":                      "whoModified",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "REVISED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "whoModified",
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "whoModified",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "REVISED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "whoModified",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownRevisedBy.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":                      "dateModified",
-                "elementType":             "datetime",
-                "displayLabelID":          "DATE_REVISED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "dateModified",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateModified",
+                "elementType": "datetime",
+                "displayLabelID": "DATE_REVISED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "dateModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":                      "customerNumber",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "CUSTOMER",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "customerNumber",
-                "ngClickEvent":            this.openCustomerFindForm.bind(this),
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "ngBlurEvent":             () => this.dataModified(),
-                "maxlength":               30,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "customerNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "CUSTOMER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "customerNumber",
+                "ngClickEvent": this.openCustomerFindForm.bind(this),
+                "ngChangeEvent": this.dataModified.bind(this),
+                "ngBlurEvent":             () => this.dataModified();
+                "maxlength": 30,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "CUSTOMER"
+                "helpdoc_key": "CUSTOMER"
             },
             {
-                "id":                      "salesOrderNumber",
-                "elementType":             "input",
-                "displayLabelID":          "SALES_ORDER_NUM",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "salesOrderNumber",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "maxlength":               20,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "salesOrderNumber",
+                "elementType": "input",
+                "displayLabelID": "SALES_ORDER_NUM",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "salesOrderNumber",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "maxlength": 20,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "SALES_ORDER_NUMBER"
+                "helpdoc_key": "SALES_ORDER_NUMBER"
             },
             {
-                "id":                      "salesOrderLineNumber",
-                "elementType":             "input",
-                "displayLabelID":          "SALES_ORDER_LINE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "salesOrderLineNumber",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "maxlength":               10,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "salesOrderLineNumber",
+                "elementType": "input",
+                "displayLabelID": "SALES_ORDER_LINE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "salesOrderLineNumber",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "maxlength": 10,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
+                "helpdoc_key": 'SALES_ORDER_LINE_ITEM'
             }
         ];
         if (this.isFromUIConfig && this.rskTypeDomain) {
@@ -1811,7 +1793,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
 
         this.rskIdentificationService.validatePO(params)
             .subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     if (shouldDisplayValidation) {  
                         if (message.indexOf("exception") >= 0) {
@@ -1822,8 +1804,7 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
                             let warningMessage = "";
                             if (this.domain.getRskType()?.poNumberValidate === 'L') {
                                 warningMessage = this.getVariMessage(message) + " " + this.getVariMessage('WOULD_YOU_LIKE_TO_CONTINUE');
-                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                                    .then(response => {
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                             this.poValidationSuccess(data);
                                         } else {

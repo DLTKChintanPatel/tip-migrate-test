@@ -12,7 +12,7 @@ import { RskTypeActivationComponent } from "./rskTypeActivation.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { RskTypeActivationComponent } from "./rskTypeActivation.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rsktypeactivation'])
+// this.router.navigate(['/rsktypeactivation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskTypeActivation')])
+// this.router.navigate([this.navigationService.getRouteForState('rskTypeActivation')]);

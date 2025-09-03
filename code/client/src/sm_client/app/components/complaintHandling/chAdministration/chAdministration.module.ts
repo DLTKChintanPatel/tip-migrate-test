@@ -8,7 +8,7 @@ import { ChReportsModule } from './chReports/chReports.module';
   imports: [
     CommonModule,
     ChGeneralModule,
-    ChReportsModule],
+    ChReportsModule]
   
 })
 class ChAdministrationModule { }

@@ -28,6 +28,6 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/c
         // GenericCodeMaintenanceTabsModule - commented out due to wrong import path
         ,
         RiPriorityByPartNumber
-    ],
+    ]
 })
 export class RiPriorityByPartNumberModule {}

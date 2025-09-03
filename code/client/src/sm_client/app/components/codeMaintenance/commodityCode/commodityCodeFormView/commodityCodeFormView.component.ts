@@ -27,13 +27,13 @@ import { CommonModule } from '@angular/common';
     ]
 })
 export class CommodityCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    commodityCodeFormViewService: CommodityCodeFormViewService;
-    angularDataService: AngularDataService;
-    domain: CommodityCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: GCommCode;
-    vari: any[];
+    commodityCodeFormViewService: CommodityCodeFormViewService,
+    angularDataService: AngularDataService,
+    domain: CommodityCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: GCommCode,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -65,14 +65,14 @@ export class CommodityCodeFormView extends BaseComponentController implements On
             } else {
                 let warningMessage = this.vari[0].ENTER_COMMODITY_CODE;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.doFocus("commRefNum")
+                    this.doFocus("commRefNum");
                 })
                 return true;
             }
         } else {
             let warningMessage = this.vari[0].OPPORTUNITY_COUNT_MUST_BE_A_NUMBER;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.doFocus("opportunityCount")
+                this.doFocus("opportunityCount");
             })
         }
         return false;
@@ -84,14 +84,13 @@ export class CommodityCodeFormView extends BaseComponentController implements On
         }
         
         let params : CommCodeUpdateRequestDTO = {
-            "isNew":          this.domain.newRecord,
-            "commRecord":     this.record,
-            "businessUnit":   this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "commRecord": this.record,
+            "businessUnit": this.userData.businessUnit,
             "isReactivating": false
         };
 
-        this.commodityCodeFormViewService.saveUpdateCommodityCode( params )
-            .subscribe( data => {
+        this.commodityCodeFormViewService.saveUpdateCommodityCode( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateCommodityCode: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -123,8 +122,8 @@ export class CommodityCodeFormView extends BaseComponentController implements On
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -132,8 +131,8 @@ export class CommodityCodeFormView extends BaseComponentController implements On
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

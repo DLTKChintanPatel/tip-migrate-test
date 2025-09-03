@@ -22,7 +22,7 @@ import { DxTextBoxModule } from 'devextreme-angular';
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ContractToLocationRelationLocationCode
-    ],
+    ]
 })
 class ContractToLocationRelationLocationCodeModule { }
 

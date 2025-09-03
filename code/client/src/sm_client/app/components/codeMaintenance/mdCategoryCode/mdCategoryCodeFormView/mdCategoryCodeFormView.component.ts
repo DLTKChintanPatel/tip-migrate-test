@@ -23,16 +23,16 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         FormsModule
     ],  })
 export class MDCategoryCodeFormView extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
-    mdCategoryCodeFormViewService: MDCategoryCodeFormViewService;
-    angularDataService: AngularDataService;
-    domain: MDCategoryCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: any;
-    vari: any[];
-    readOnly: boolean;
-    segmentRecord: any;
-    viewOnly: boolean;
+    mdCategoryCodeFormViewService: MDCategoryCodeFormViewService,
+    angularDataService: AngularDataService,
+    domain: MDCategoryCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: any,
+    vari: any[],
+    readOnly: boolean,
+    segmentRecord: any,
+    viewOnly: boolean,
     dataChanged: boolean;
     
     constructor(mdCategoryCodeFormViewService: MDCategoryCodeFormViewService, angularDataService: AngularDataService,
@@ -153,22 +153,22 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
 
     setAppliesToCheckBox() {
         switch (this.domain.module) {
-            case "CA":
+            case "CA":;
                 this.segmentRecord.appliesToCa = 'T';
                 break;
-            case "APQ":
+            case "APQ":;
                 this.segmentRecord.appliesToApq  = 'T';
                 break;
-            case "FME":
+            case "FME":;
                 this.segmentRecord.appliesToFme  = 'T';
                 break;
-            case "RSK":
+            case "RSK":;
                 this.segmentRecord.appliesToRsk  = 'T';
                 break;
-            case "CM":
+            case "CM":;
                 this.segmentRecord.appliesToCm  = 'T';
                 break;
-            case "SFE":
+            case "SFE":;
                 this.segmentRecord.appliesToSfe = 'T';
                 break;
         }
@@ -177,8 +177,8 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (!this.domain.saveDataDisable && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -186,8 +186,8 @@ export class MDCategoryCodeFormView extends MDCategoryCodeCommonController imple
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

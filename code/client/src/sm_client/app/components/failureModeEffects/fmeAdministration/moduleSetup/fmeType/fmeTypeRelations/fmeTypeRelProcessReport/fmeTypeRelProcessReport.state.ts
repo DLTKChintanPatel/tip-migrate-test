@@ -8,11 +8,11 @@ import { FmeTypeRelProcessReportComponent } from './fmeTypeRelProcessReport.comp
 
   name: "app.fmetype.fmetyperelations.fmetyperelprocessreport",
   url: "/fmetyperelprocessreport",
-  component: FmeTypeRelProcessReportComponent,
+  component: FmeTypeRelProcessReportComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { FmeTypeRelProcessReportComponent } from './fmeTypeRelProcessReport.comp
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/fmetyperelprocessreport'])
+// this.router.navigate(['/fmetyperelprocessreport']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('fmeTypeRelProcessReport')])
+// this.router.navigate([this.navigationService.getRouteForState('fmeTypeRelProcessReport')]);

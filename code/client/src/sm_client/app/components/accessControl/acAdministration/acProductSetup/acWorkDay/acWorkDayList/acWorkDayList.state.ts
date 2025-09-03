@@ -12,7 +12,7 @@ import {AcWorkDayList} from './acWorkDayList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {AcWorkDayList} from './acWorkDayList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/acworkdaylist'])
+// this.router.navigate(['/acworkdaylist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('acWorkDayList')])
+// this.router.navigate([this.navigationService.getRouteForState('acWorkDayList')]);

@@ -13,7 +13,7 @@ import { SupplierRatingModuleComponent  } from './supplierRatingModule.component
     ],
     exports: [
         SupplierRatingModuleComponent
-    ],
+    ]
 })
 
 export class SupplierRatingModuleModule {}

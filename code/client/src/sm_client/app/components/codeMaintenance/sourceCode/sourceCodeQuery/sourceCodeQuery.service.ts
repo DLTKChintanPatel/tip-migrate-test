@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {SourceCodeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/sourceCodeListRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class SourceCodeQueryService {
@@ -16,7 +16,7 @@ export class SourceCodeQueryService {
   }
 
   getSourceCodeList(params: SourceCodeListRequestDTO) {
-    return this.angularDataService.getSourceCodeList(params)
+    return this.angularDataService.getSourceCodeList(params);
         .pipe(map(response => response.body));
   }
 }

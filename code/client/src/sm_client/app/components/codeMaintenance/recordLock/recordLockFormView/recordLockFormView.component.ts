@@ -28,13 +28,13 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
 
 export class RecordLockFormView extends RecordLockCommonController implements OnInit, OnDestroy{
     //     this.changeRecordTo(this.domain.currentSelectedRecord); 
-    recordLockFormViewService: RecordLockFormViewService;
-    angularDataService: AngularDataService;
-    domain: RecordLockDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    record: GLockFile;
+    recordLockFormViewService: RecordLockFormViewService,
+    angularDataService: AngularDataService,
+    domain: RecordLockDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    record: GLockFile,
     focusId: string;
     warningMessOkClickAction = null;
     constructor(recordLockFormViewService: RecordLockFormViewService, angularDataService: AngularDataService,
@@ -86,7 +86,7 @@ export class RecordLockFormView extends RecordLockCommonController implements On
         let params = {
             "recordLock": {
                 ...this.record,
-                "lockedForOffline": this.record.lockedForOfflineValue == true ? 'T' : 'F',
+                "lockedForOffline": this.record.lockedForOfflineValue == true ? 'T' !: 'F';
             }
         };
 
@@ -119,8 +119,8 @@ export class RecordLockFormView extends RecordLockCommonController implements On
     cleanup ( eventType, transitionInfo ) {
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -128,12 +128,12 @@ export class RecordLockFormView extends RecordLockCommonController implements On
                     return false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 return false;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 return false;
         }

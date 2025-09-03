@@ -23,14 +23,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class CostWorkTypeFormView extends BaseComponentController {
-    costWorkTypeFormViewService: CostWorkTypeFormViewService;
-    angularDataService: AngularDataService;
-    domain: CostWorkTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newCostWorkTypeRecord: any;
-    record: any;
-    vari: any[];
+    costWorkTypeFormViewService: CostWorkTypeFormViewService,
+    angularDataService: AngularDataService,
+    domain: CostWorkTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newCostWorkTypeRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -65,10 +65,10 @@ export class CostWorkTypeFormView extends BaseComponentController {
             "costWorkType": {
                 ...this.record,
                 "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus,
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit
             },
             "businessUnit": this.userData.businessUnit,
-            "isNew":        this.domain.newRecord
+            "isNew": this.domain.newRecord
         };
 
         this.costWorkTypeFormViewService.updateSaveCostWorkType(params).subscribe(data => {
@@ -98,8 +98,8 @@ export class CostWorkTypeFormView extends BaseComponentController {
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -107,8 +107,8 @@ export class CostWorkTypeFormView extends BaseComponentController {
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

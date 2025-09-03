@@ -49,6 +49,6 @@ import { NcTypeListModalModule } from 'src/sm_client/app/components/common/ncTyp
         NcDispositionComponent
     ],
     exports: [
-        ],
+        ]
 })
 export class NcDispositionModule {}

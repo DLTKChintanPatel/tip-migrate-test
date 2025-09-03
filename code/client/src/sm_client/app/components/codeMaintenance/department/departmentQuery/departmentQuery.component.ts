@@ -23,11 +23,11 @@ import {CodeMaintenanceDepartmentListRequestDTO} from "src/sm_client/app/common/
 })
 
 export class DepartmentQuery extends DepartmentCommonController implements OnInit, OnDestroy{
-    departmentQueryService: DepartmentQueryService;
-    domain: DepartmentDomain;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    departmentQueryService: DepartmentQueryService,
+    domain: DepartmentDomain,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     constructor(departmentQueryService: DepartmentQueryService, angularDataService: AngularDataService, navigationService: NavigationService,
                 tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -68,12 +68,11 @@ export class DepartmentQuery extends DepartmentCommonController implements OnIni
             deptCode: this.domain.userData.deptCode,
             deptNumber: this.domain.userData.deptNumber,
             deptName: this.domain.userData.deptName,
-            rStatus: this.domain.active == true ? "A" : "I",
+            rStatus: this.domain.active == true ? "A" !: "I";
             businessUnit: this.userData.businessUnit,
             includeChild: this.domain.includeChild
         };
-        this.departmentQueryService.getDepartmentList( params )
-            .subscribe( data => {
+        this.departmentQueryService.getDepartmentList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'departmentList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);

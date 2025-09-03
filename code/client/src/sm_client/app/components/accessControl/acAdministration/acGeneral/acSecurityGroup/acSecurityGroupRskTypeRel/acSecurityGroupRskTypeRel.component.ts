@@ -23,27 +23,27 @@ import { AcSecurityGroupRskTypeRelService } from "./acSecurityGroupRskTypeRel.se
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController implements OnInit, OnDestroy{
-    acSecurityGroupRskTypeRelService: AcSecurityGroupRskTypeRelService;
-    secGrpToRskTypeRelationGridData: any[];
-    gridDataCopyBeforeInserting: any[];
-    oldRecord: any;
-    gridListContainer: string;
-    domain: AcSecurityGroupDomain;
-    rskTypeList: any[];
-    gridListConfig: TipGridConfig<any>;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    continueModel: any[];
-    newRec: number;
-    acSecurityGroupComponent: AcSecurityGroupComponent;
+    acSecurityGroupRskTypeRelService: AcSecurityGroupRskTypeRelService,
+    secGrpToRskTypeRelationGridData: any[],
+    gridDataCopyBeforeInserting: any[],
+    oldRecord: any,
+    gridListContainer: string,
+    domain: AcSecurityGroupDomain,
+    rskTypeList: any[],
+    gridListConfig: TipGridConfig<any>,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    continueModel: any[],
+    newRec: number,
+    acSecurityGroupComponent: AcSecurityGroupComponent,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToRskTypeGridComponent') secGrpToRskTypeGridComponent:GridComponent;
-    selectedRelationIndex: any;
-    selectedRelation: any;
+    selectedRelationIndex: any,
+    selectedRelation: any,
     selectedRelationCopy: any;
 
     constructor(acSecurityGroupRskTypeRelService : AcSecurityGroupRskTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
@@ -100,8 +100,8 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
 
     loadSecGrpToRskTypeRelationGridData() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup
         };
         this.acSecurityGroupRskTypeRelService.getSecGrpToRskTypeRelList(params).subscribe(data => {
             if (data.message) {
@@ -119,14 +119,14 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            "securityGroup":   this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":    this.userData.businessUnit,
-            "denyCreate":      "T",
-            "denyViewEdit":    "F",
-            "allowCreate":     "F",
-            "allowEdit":       "F",
-            "allowView":       "F",
-            "allowClose":      "F",
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "denyCreate": "T",
+            "denyViewEdit": "F",
+            "allowCreate": "F",
+            "allowEdit": "F",
+            "allowView": "F",
+            "allowClose": "F",
             "gsecToRskTypePk": 0
         };
         this.secGrpToRskTypeRelationGridData.push(params);
@@ -148,9 +148,9 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
     deleteRelation() {
         let params:SecGrpToRskTypeRelSaveRequestDTO = {
             "secGrpToRskTypeRelList": [],
-            "securityGroup":          this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":           this.userData.businessUnit,
-            "isDeleting":             true
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting": true
         };
         params.secGrpToRskTypeRelList.push(this.selectedRelation);
         this.acSecurityGroupRskTypeRelService.updateSecGrpToRskTypeRel(params).subscribe(data => {
@@ -198,8 +198,8 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !self.domain.viewOnly,
+            "mode": 'cell',
+            "allowUpdating": !self.domain.viewOnly
         };
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -316,7 +316,7 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'type',
+                        "valueExpr": 'type',
                         "displayExpr": 'type'
                     };
                 }
@@ -340,8 +340,8 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
         this.newRec = this.selectedRelationIndex;
         let params:SecGrpToRskTypeRelSaveRequestDTO = {
             "secGrpToRskTypeRelList": [],
-            "securityGroup":          "",
-            "businessUnit":           this.userData.businessUnit
+            "securityGroup": "",
+            "businessUnit": this.userData.businessUnit
         };
         let exists = false;
         for (let i = 0; i < data.length; i++) {
@@ -391,7 +391,7 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
     getRskTypeList() {
         let params = {
             "typeIdentifier": "RskType",
-            "businessUnit":   this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         return firstValueFrom(this.acSecurityGroupRskTypeRelService.getActiveTypeList(params)).then(data => {
             if (data.message) {
@@ -411,7 +411,7 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
     changeAccessType() {
         if(this.domain.currentSelectedRecord.allowDenyRskType == 'D') {
             this.secGrpToRskTypeRelationGridData.forEach(row => {
-                row.allowCreate = 'F';
+                row.allowCreate = 'F',
                 row.allowClose = 'F';
                 row.allowView = 'F';   
                 row.allowEdit = 'F'; 
@@ -419,8 +419,8 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
         
             let params:SecGrpToRskTypeRelSaveRequestDTO = {
                 "secGrpToRskTypeRelList": this.secGrpToRskTypeRelationGridData,
-                "securityGroup":          this.domain.currentSelectedRecord.securityGroup,
-                "businessUnit":           this.userData.businessUnit
+                "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+                "businessUnit": this.userData.businessUnit
             };
 
             this.acSecurityGroupRskTypeRelService.updateSecGrpToRskTypeRel(params).subscribe(data => {
@@ -439,7 +439,7 @@ export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;

@@ -20,59 +20,59 @@ export class SfeOrderStatusService {
             {
                 alignment: 'left',
                 dataField: 'serialNum',
-                caption: lang["SERIAL_NUMBER"],
+                caption: lang["SERIAL_NUMBER"]
             },
             {
                 alignment: 'left',
                 dataField: 'operationCode',
-                caption: lang["OPERATION"],
+                caption: lang["OPERATION"]
             },
             {
                 alignment: 'left',
                 dataField: 'stepOrder',
-                caption: lang["STEP_ORDER"],
+                caption: lang["STEP_ORDER"]
             },
             {
                 alignment: 'left',
                 dataField: 'subStepOrder',
-                caption: lang["SUB_STEP_ORDER"],
+                caption: lang["SUB_STEP_ORDER"]
             },
             {
                 alignment: 'left',
                 dataField: 'ipsn',
-                caption: lang["SEQUENCE_NUMBER"],
+                caption: lang["SEQUENCE_NUMBER"]
             },
             {
                 alignment: 'left',
                 dataField: 'inspStatus',
-                caption: lang["STATUS"],
+                caption: lang["STATUS"]
             },
             {
                 alignment: 'left',
                 dataField: 'dateInsp',
-                dataType : 'date',
-                caption: lang["DATE_STARTED"],
+                dataType !: 'date';
+                caption: lang["DATE_STARTED"]
             },
             {
                 alignment: 'left',
                 dataField: 'startedBy',
-                caption: lang["STARTED_BY"],
+                caption: lang["STARTED_BY"]
             },
             {
                 alignment: 'left',
                 dataField: 'dateCompleted',
-                dataType : 'date',
-                caption: lang["DATE_COMPLETED"],
+                dataType !: 'date';
+                caption: lang["DATE_COMPLETED"]
             },
             {
                 alignment: 'left',
                 dataField: 'inspBy',
-                caption: lang["COMPLETED_BY"],
+                caption: lang["COMPLETED_BY"]
             },
             {
                 alignment: 'center',
                 dataField: 'linkedNC',
-                caption: lang["LINKED_NC"],
+                caption: lang["LINKED_NC"]
             }
         ];
 
@@ -84,27 +84,27 @@ export class SfeOrderStatusService {
             {
                 alignment: 'left',
                 dataField: 'serialnum',
-                caption: lang["SERIAL_NUMBER"],
+                caption: lang["SERIAL_NUMBER"]
             },
             {
                 alignment: 'left',
                 dataField: 'operation',
-                caption: lang["OPERATION"],
+                caption: lang["OPERATION"]
             },
             {
                 alignment: 'left',
                 dataField: 'stepOrder',
-                caption: lang["STEP_ORDER"],
+                caption: lang["STEP_ORDER"]
             },
             {
                 alignment: 'left',
                 dataField: 'stepOrderSub',
-                caption: lang["SUB_STEP_ORDER"],
+                caption: lang["SUB_STEP_ORDER"]
             },
             {
                 alignment: 'left',
                 dataField: 'snsn',
-                caption: lang["SEQUENCE_NUMBER"],
+                caption: lang["SEQUENCE_NUMBER"]
             },
             //{
             //    alignment: 'left',
@@ -124,18 +124,18 @@ export class SfeOrderStatusService {
             {
                 alignment: 'left',
                 dataField: 'opdatetime',
-                dataType : 'date',
-                caption: lang["DATE_COMPLETED"],
+                dataType !: 'date';
+                caption: lang["DATE_COMPLETED"]
             },
             {
                 alignment: 'left',
                 dataField: 'operator',
-                caption: lang["COMPLETED_BY"],
+                caption: lang["COMPLETED_BY"]
             },
             {
                 alignment: 'center',
                 dataField: 'linkedNC',
-                caption: lang["LINKED_NC"],
+                caption: lang["LINKED_NC"]
             }
         ];
 
@@ -147,17 +147,17 @@ export class SfeOrderStatusService {
             {
                 alignment: 'left',
                 dataField: 'sn',
-                caption: lang["SERIAL_NUMBER"],
+                caption: lang["SERIAL_NUMBER"]
             },
             {
                 alignment: 'left',
                 dataField: 'operationCode',
-                caption: lang["OPERATION"],
+                caption: lang["OPERATION"]
             },
             {
                 alignment: 'left',
                 dataField: 'stepOrder',
-                caption: lang["STEP_ORDER"],
+                caption: lang["STEP_ORDER"]
             },
             //{
             //    alignment: 'left',
@@ -167,18 +167,18 @@ export class SfeOrderStatusService {
             {
                 alignment: 'left',
                 dataField: 'ncnumber',
-                caption: lang["NC_NUMBER"],
+                caption: lang["NC_NUMBER"]
             },
             {
                 alignment: 'left',
                 dataField: 'ncStatus',
-                caption: lang["STATUS"],
+                caption: lang["STATUS"]
             },
             {
                 alignment: 'left',
                 dataField: 'ncDateCreat',
-                dataType : 'date',
-                caption: lang["DATE_STARTED"],
+                dataType !: 'date';
+                caption: lang["DATE_STARTED"]
             },
             //{
             //    alignment: 'left',
@@ -204,7 +204,7 @@ export class SfeOrderStatusService {
         let columns: TipGridColumn[] = [
             {
                 dataField: 'ulSerialNumber',
-                caption: lang["SERIAL_NUMBER"],
+                caption: lang["SERIAL_NUMBER"]
             },
             {
                 dataField: 'isConfigComplete',
@@ -213,7 +213,7 @@ export class SfeOrderStatusService {
                 calculateCellValue: function (data) {
                     let cellvalue = (data.isConfigComplete == 'T' || data.isConfigComplete == true)? true: false;
                     return cellvalue;
-                },
+                }
             },
             {
                 dataField: 'deviceApproved',
@@ -222,7 +222,7 @@ export class SfeOrderStatusService {
                 calculateCellValue: function (data) {
                     let cellvalue = (data.deviceApproved == 'T' || data.deviceApproved == true)? true: false;
                     return cellvalue;
-                },
+                }
             }
             //{
             //    alignment: 'left',

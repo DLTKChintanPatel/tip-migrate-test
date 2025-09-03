@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class NcTaskPlanTemplateListService {
     constructor() {
@@ -12,22 +12,22 @@ export class NcTaskPlanTemplateListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'ncTaskPlanTemplateListGrid1',
+				"id": 'ncTaskPlanTemplateListGrid1',
                 "alignment": 'center',
                 "dataField": 'templateName',
-                "caption":   lang['TASK_PLAN_TEMPLATE_NAME']
+                "caption": lang['TASK_PLAN_TEMPLATE_NAME']
             },
             {
-				"id":	'ncTaskPlanTemplateListGrid2',
+				"id": 'ncTaskPlanTemplateListGrid2',
                 "alignment": 'center',
                 "dataField": 'templateDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
-				"id":	'ncTaskPlanTemplateListGrid3',
+				"id": 'ncTaskPlanTemplateListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['templateDesc']
+                "caption": lang['templateDesc']
             }]
         return columns;
     }

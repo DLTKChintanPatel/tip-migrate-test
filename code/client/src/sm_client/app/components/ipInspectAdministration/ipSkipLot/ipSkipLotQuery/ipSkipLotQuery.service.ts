@@ -4,7 +4,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { IpSkipLotListRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipSkipLotListRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class IpSkipLotQueryService {
@@ -15,7 +15,7 @@ export class IpSkipLotQueryService {
     }
 
     getIpSkipLotList(params: IpSkipLotListRequestDTO) {
-        return this.angularDataService.getIpSkipLotList(params)
+        return this.angularDataService.getIpSkipLotList(params);
         .pipe(map(response => response.body));
     }
 }

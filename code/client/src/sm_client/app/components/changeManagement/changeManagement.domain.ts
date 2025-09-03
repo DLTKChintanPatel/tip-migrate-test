@@ -36,48 +36,48 @@ export interface ExtendedCmRecord extends Omit<CmRecord, CmDateTypeKeys>, CmAddi
 }
 
 export interface CmData extends Omit<ChangeManagementResponseDTO, "cmRecord"> {
-    cmRecord?: ExtendedCmRecord,
+    cmRecord?: ExtendedCmRecord
 }
 
 @Injectable ({
         providedIn: "root"
     })
 export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any> implements DomainInterface {
-    userData: any;
-    currentGridResults: CmListResultDTO[];
-    originalCmGridData: CmListResultDTO[];
-    selectedCmListRow: CmListResultDTO;
-    allSelectedCmListRows: CmListResultDTO[];
-    currentCmRecordIndex: number;
-    query: CmProcessQueryParams;
-    isCmCreating: boolean;
-    isCmUpdating: boolean;
-    headerInfo: CmListResultDTO;
-    originalCurrentSelectedRow: CmListResultDTO;
-    lockedSnInCurrentSession: number;
-    currentRecordLockedByOther: boolean;
-    recordLockStatusMessage: string;
-    cmData: CmData;
-    categoryList: GCategory[];
-    changeDispositionList: CmChangeDisposition[];
-    changeClassificationList: CmChangeClassification[];
-    changePriorityList: CmChangePriority[];
-    riskAssessmentLevelList: string[];
-    currentTab: string;
-    processEnabled: boolean;
-    userHasEditAccess: boolean;
-    subscribedRecords: any[];
-    showDetail: boolean;
-    allAttachmentBarSettings: TipAttachmentSettings[];
+    userData: any,
+    currentGridResults: CmListResultDTO[],
+    originalCmGridData: CmListResultDTO[],
+    selectedCmListRow: CmListResultDTO,
+    allSelectedCmListRows: CmListResultDTO[],
+    currentCmRecordIndex: number,
+    query: CmProcessQueryParams,
+    isCmCreating: boolean,
+    isCmUpdating: boolean,
+    headerInfo: CmListResultDTO,
+    originalCurrentSelectedRow: CmListResultDTO,
+    lockedSnInCurrentSession: number,
+    currentRecordLockedByOther: boolean,
+    recordLockStatusMessage: string,
+    cmData: CmData,
+    categoryList: GCategory[],
+    changeDispositionList: CmChangeDisposition[],
+    changeClassificationList: CmChangeClassification[],
+    changePriorityList: CmChangePriority[],
+    riskAssessmentLevelList: string[],
+    currentTab: string,
+    processEnabled: boolean,
+    userHasEditAccess: boolean,
+    subscribedRecords: any[],
+    showDetail: boolean,
+    allAttachmentBarSettings: TipAttachmentSettings[],
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
-    lockedByOther: boolean;
-    supplierRestrictionObj: any;
-    defaultContacts: SupplierContactDTO[];
-    processingGridDataEdited: boolean;
-    cmPwadmin: CmPwadmin;
-    CHANAGE_MANAGEMENT_ENUMS: any;
-    cmTaskPlanGridData: CmTaskPlan[];
-    doNotCheckRecordLockStatus: boolean;
+    lockedByOther: boolean,
+    supplierRestrictionObj: any,
+    defaultContacts: SupplierContactDTO[],
+    processingGridDataEdited: boolean,
+    cmPwadmin: CmPwadmin,
+    CHANAGE_MANAGEMENT_ENUMS: any,
+    cmTaskPlanGridData: CmTaskPlan[],
+    doNotCheckRecordLockStatus: boolean,
     isRecordRefreshing: boolean = false;
     gridSettings: any;
     
@@ -105,27 +105,27 @@ export class ChangeManagementDomain extends EventQueueService<CmDomainEvents,any
         this.cmTaskPlanGridData = [];
         this.CHANAGE_MANAGEMENT_ENUMS = {
             "screenNames": {
-                "Header":         "changemanagement",
-                "List":           "cmList",
+                "Header": "changemanagement",
+                "List": "cmList",
                 "Identification": "cmIdentification",
-                "Approvals":      "cmApproval",
-                "Closure":        "cmClosure"
+                "Approvals": "cmApproval",
+                "Closure": "cmClosure"
             },
-            "ModuleShortName":         "CM",
+            "ModuleShortName": "CM",
             "CustomDataSegmentModule": "CM",
             "cmStyles":                {
-                "documentManagementChangeRequest":     "DOCUMENT_MANAGEMENT_CHANGE_REQUEST",
-                "engineeringChangeRequest":            "ENGINEERING_CHANGE_REQUEST",
+                "documentManagementChangeRequest": "DOCUMENT_MANAGEMENT_CHANGE_REQUEST",
+                "engineeringChangeRequest": "ENGINEERING_CHANGE_REQUEST",
                 "manufacturingOrQualityChangeRequest": "MANUFACTUING_OR_QUALITY_CHANGE_REQUEST",
-                "manufacturingPlanChangeRequest":      "MANUFACTURING_PLAN_CHANGE_REQUEST",
-                "standardChangeRequest":               "STANDARD_CHANGE_REQUEST",
-                "supplierChangeRequest":               "SUPPLIER_CHANGE_REQUEST"
+                "manufacturingPlanChangeRequest": "MANUFACTURING_PLAN_CHANGE_REQUEST",
+                "standardChangeRequest": "STANDARD_CHANGE_REQUEST",
+                "supplierChangeRequest": "SUPPLIER_CHANGE_REQUEST"
             }
         };
         this.clear ();
     }
     onBusinessUnitUpdated(userData: any) {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
     setUserData(userData: any) {
         this.userData = userData;

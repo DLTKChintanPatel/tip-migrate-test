@@ -40,21 +40,21 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 export class DmAssociatedCustomers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmCustomersDTO, DmProcessDomain, DmAssociatedCustomerService> {
 
-    domain: DmProcessDomain;
-    relationService: DmAssociatedCustomerService;
-    selectedRelationIndex: number;
-    selectedRelation: DmCustomersDTO;
-    selectedRelationOriginalData: DmCustomersDTO;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: DmCustomersDTO[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<DmCustomersDTO>;
-    gridContainer: string;
-    gridContainerGenericName: string;
-    stateName: string;
+    domain: DmProcessDomain,
+    relationService: DmAssociatedCustomerService,
+    selectedRelationIndex: number,
+    selectedRelation: DmCustomersDTO,
+    selectedRelationOriginalData: DmCustomersDTO,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: DmCustomersDTO[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<DmCustomersDTO>,
+    gridContainer: string,
+    gridContainerGenericName: string,
+    stateName: string,
     todayDate: Date;
     @ViewChild("dmAssociatedCustomerGrid") dataGrid: GridComponent;
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
@@ -86,7 +86,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
         });
         
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName } }).then(() => window.location.reload());
         });
 
         super.recordLockCheck();
@@ -122,7 +122,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
 
     getGridConfig(): TipGridConfig<DmCustomersDTO> {
         let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmCustomersDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmCustomersDTO;
             DmProcessDomain, DmAssociatedCustomerService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
@@ -180,8 +180,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
             "businessUnit":       this.userData.businessUnit,
             "siteIdSpecificSite": true
         };
-        return firstValueFrom(this.tipSharedService.angularDataService.getCustomerList(params))
-            .then(data => {
+        return firstValueFrom(this.tipSharedService.angularDataService.getCustomerList(params)).then(data => {
                 return (data.customerList && data.customerList.length > 0) ? data.customerList[0] : null;
             });
     }
@@ -242,7 +241,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
             "address3":       null,
             "address4":       null,
             "businessUnit":   this.userData.businessUnit,
-            "notification":   "T",
+            "notification":   "T"
         };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
@@ -277,7 +276,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                 "siteId":       this.gridData[this.selectedRelationIndex].siteId,
                 "businessUnit": this.userData.businessUnit,
                 "customer":     this.gridData[this.selectedRelationIndex].customerNumber,
-                "notification": this.gridData[this.selectedRelationIndex].notification,
+                "notification": this.gridData[this.selectedRelationIndex].notification
             };
             dataToSave.push(list);
             if (dataToSave.length > 0) {
@@ -285,7 +284,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                     "dmDocumentPk":      this.domain.dmData.dmRecord.dmDocumentPk,
                     "dmCustomerRelList": lodash.cloneDeep(dataToSave),
                     "businessUnit":     this.userData.businessUnit,
-                    "dmsn":            this.domain.dmData.dmRecord.dmsn,
+                    "dmsn":            this.domain.dmData.dmRecord.dmsn
                 };
                 if (params.dmDocumentPk > 0) {
                     this.relationService.updateSaveRelationRecord(params).subscribe(data => {
@@ -330,7 +329,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
             "businessUnit":     this.userData.businessUnit,
             "whoModified":      this.userData.loginId,
             "dateModified":     dateToFrmtDate(this.todayDate),
-            "dmsn":            this.domain.dmData.dmRecord.dmsn,
+            "dmsn":            this.domain.dmData.dmRecord.dmsn
         };
         this.relationService.deleteRelationRecord(params).subscribe(data => {
             if (!data.success) {
@@ -376,8 +375,7 @@ export class DmAssociatedCustomers extends DmProcessCommonController implements 
                         this.goingToStateWithoutSaving =  transitionInfo.goingToState;
                         //added because state reload is used on cancel changes
                         let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                            .then(response => {
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;

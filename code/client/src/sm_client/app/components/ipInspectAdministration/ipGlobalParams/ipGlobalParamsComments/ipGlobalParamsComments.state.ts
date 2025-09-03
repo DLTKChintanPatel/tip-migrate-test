@@ -8,11 +8,11 @@ import { IpGlobalParamsComments } from "./ipGlobalParamsComments.component";
 
     name: "app.ipglobalparams.ipglobalparamscomments",
     url: "/ipglobalparamscomments",
-    component: IpGlobalParamsComments,
+    component: IpGlobalParamsComments
   };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { IpGlobalParamsComments } from "./ipGlobalParamsComments.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ipglobalparamscomments'])
+// this.router.navigate(['/ipglobalparamscomments']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ipGlobalParamsComments')])
+// this.router.navigate([this.navigationService.getRouteForState('ipGlobalParamsComments')]);

@@ -12,23 +12,23 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type LocationCodeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class LocationCodeDomain extends EventQueueService<LocationCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GLocationCodes, LocationCodeDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GLocationCodes) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GLocationCodes;
-    originalGridData: (GLocationCodes) [];
-    newRecord: boolean;
-    queryData: QueryType;
-    userData: QueryType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (GLocationCodes) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GLocationCodes,
+    originalGridData: (GLocationCodes) [],
+    newRecord: boolean,
+    queryData: QueryType,
+    userData: QueryType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -42,9 +42,9 @@ export class LocationCodeDomain extends EventQueueService<LocationCodeDomainEven
 
     getAdditionalTabInfo() {
          return {
-            "name":   "LocationToBinLocation",
-            "url":    "app.codemaintenance.locationcode.locationcodebinlocation",
-            "title":  "LOCATION_TO_BIN_LOCATION"
+            "name": "LocationToBinLocation",
+            "url": "app.codemaintenance.locationcode.locationcodebinlocation",
+            "title": "LOCATION_TO_BIN_LOCATION"
         }
     }
 
@@ -132,21 +132,21 @@ export class LocationCodeDomain extends EventQueueService<LocationCodeDomainEven
     getNewRecord(userData: any) {
         return {
             "whoModified": userData.loginId,
-            "businessUnit":      userData.businessUnit,
-            "appliesToAm":       "F",
-            "appliesToCa":       "F",
-            "appliesToCh":       "F",
-            "appliesToGt":       "F",
-            "appliesToIp":       "F",
-            "appliesToNc":       "F",
-            "appliesToRi":       "F",
-            "appliesToTm":       "F",
-            "appliesToDm":       "F",
-            "appliesToSn":       "F",
-            "appliesToIm":       "F",
-            "fromHost":          "F",
+            "businessUnit": userData.businessUnit,
+            "appliesToAm": "F",
+            "appliesToCa": "F",
+            "appliesToCh": "F",
+            "appliesToGt": "F",
+            "appliesToIp": "F",
+            "appliesToNc": "F",
+            "appliesToRi": "F",
+            "appliesToTm": "F",
+            "appliesToDm": "F",
+            "appliesToSn": "F",
+            "appliesToIm": "F",
+            "fromHost": "F",
             "useLocToBinLocRel": "F",
-            "locateCode":        "",
+            "locateCode": ""
         };
     }
 
@@ -185,11 +185,11 @@ export class LocationCodeDomain extends EventQueueService<LocationCodeDomainEven
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

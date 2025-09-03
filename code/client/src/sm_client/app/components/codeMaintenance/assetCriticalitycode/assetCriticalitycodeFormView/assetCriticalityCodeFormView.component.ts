@@ -23,11 +23,11 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class AssetCriticalityCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    domain: AssetCriticalityCodeDomain;
-    navigationService: NavigationService;
-    record: GtToolCriticalityResponseDTO;
-    vari: any[];
+    angularDataService: AngularDataService,
+    domain: AssetCriticalityCodeDomain,
+    navigationService: NavigationService,
+    record: GtToolCriticalityResponseDTO,
+    vari: any[],
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     priorityArray: string[];
@@ -66,17 +66,16 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
             return;
         }
         let params = {
-            "isNew":               this.domain.newRecord,
-            "businessUnit":        this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit,
             "toolCriticalityCode": this.record.toolCriticalityCode,
             "toolCriticalityDesc": this.record.toolCriticalityDesc,
-            "priority":            this.record.priority,
-            "status":              "A",
-            "isDefault":           this.record.isDefault 
+            "priority": this.record.priority,
+            "status": "A",
+            "isDefault": this.record.isDefault 
         };
 
-        this.assetCriticalityCodeFormViewService.saveUpdateAssetCriticality(params)
-            .subscribe(data => {
+        this.assetCriticalityCodeFormViewService.saveUpdateAssetCriticality(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateAssetCriticalityCode: ', data);
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -95,11 +94,10 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
 
     getAllCriticalityCodes() {
         let params = {
-            "status":       "A",
+            "status": "A",
             "businessUnit": this.userData.businessUnit
         };
-        this.assetCriticalityCodeFormViewService.listAssetCriticality(params)
-            .subscribe(data => {
+        this.assetCriticalityCodeFormViewService.listAssetCriticality(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -107,7 +105,7 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
                     this.domain.originalGridData = data.toolCriticalities;
                     this.domain.currentRecordIndex = 0;
                     if (this.domain.currentSelectedRecord) {
-                        for (let i = 0; i < this.domain.currentGridResults.length; ++i) {
+                        for (let i = 0, i < this.domain.currentGridResults.length; ++i) {
                             if (this.domain.currentGridResults[i].businessUnit == this.domain.currentSelectedRecord.businessUnit &&
                                 this.domain.currentGridResults[i].toolCriticalityCode == this.domain.currentSelectedRecord.toolCriticalityCode) {
                                 this.domain.currentRecordIndex = i;
@@ -126,8 +124,8 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -135,8 +133,8 @@ export class AssetCriticalityCodeFormView extends BaseComponentController implem
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -17,7 +17,7 @@ import { SaveLabelDataResponseDTO } from "src/sm_client/app/common/dataservice/d
 import { StandardToolUsedHistoryResponseDTO } from "src/sm_client/app/common/dataservice/dto/standardToolUsedHistoryResponseDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class GtProcessCaliResultsService {
@@ -26,27 +26,27 @@ export class GtProcessCaliResultsService {
     }
 
     getGtCalibrationRecord(request: GtProcCalibPmResultsRequestDTO): Observable<GtProcCalibResultsResponseDTO> {
-        return this.angularDataService.getGtCalibrationRecord(request)
+        return this.angularDataService.getGtCalibrationRecord(request);
             .pipe(map(response => response.body));
     }
 
     saveUpdateDeleteCalibStdTools(request: GtCalibStdToolSaveUpdateRequestDTO): Observable<GtCalibStdToolSaveUpdateRequestDTO> {
-        return this.angularDataService.saveUpdateDeleteCalibStdTools(request)
+        return this.angularDataService.saveUpdateDeleteCalibStdTools(request);
             .pipe(map(response => response.body));
     }
 
     updateGtCalibResultRecord(request: GtUpdateCaliResultsRequestDTO): Observable<GtProcCalibResultsResponseDTO> {
-        return this.angularDataService.updateGtCalibResultRecord(request)
+        return this.angularDataService.updateGtCalibResultRecord(request);
             .pipe(map(response => response.body));
     }
 
     getCalRecord(request: GetCalRecordRequestDTO): Observable<GetCalRecordResponseDTO> {
-        return this.angularDataService.getCalRecord(request)
+        return this.angularDataService.getCalRecord(request);
             .pipe(map(response => response.body));
     }
 
     saveLabelData(request: SaveLabelDataRequestDTO): Observable<SaveLabelDataResponseDTO> {
-        return this.angularDataService.saveLabelData(request)
+        return this.angularDataService.saveLabelData(request);
             .pipe(map(response => response.body));
     }
 }

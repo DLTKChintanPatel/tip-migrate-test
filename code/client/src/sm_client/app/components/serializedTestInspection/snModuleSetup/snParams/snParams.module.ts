@@ -38,7 +38,7 @@ import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSet
         UiConfigurationModule,
         DownloadModuleTypeSettingsModule,
         SnParams
-    ],
+    ]
 })
 class SnParamsModule { }
 

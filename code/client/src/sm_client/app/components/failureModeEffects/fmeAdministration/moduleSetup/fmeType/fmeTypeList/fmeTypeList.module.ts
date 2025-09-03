@@ -22,7 +22,7 @@ import { DownloadModuleTypeSettingsModule } from 'src/sm_client/app/components/d
   }
 ]),
         FmeTypeListComponent
-    ],
+    ]
 })
 class FmeTypeListModule {};
 export { FmeTypeListModule };

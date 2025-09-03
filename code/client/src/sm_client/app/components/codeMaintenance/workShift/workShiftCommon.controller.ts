@@ -10,7 +10,7 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
 import {WorkShiftDomain} from "./workShift.domain";
 
 export class WorkShiftCommonController extends BaseComponentController {
-    navigationService: NavigationService;
+    navigationService: NavigationService,
     domain: WorkShiftDomain;
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, workShiftDomain: WorkShiftDomain,
                 messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService) {

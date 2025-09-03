@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class StockroomListService {
@@ -14,36 +14,36 @@ export class StockroomListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'stockroomListGrid1',
+				"id": 'stockroomListGrid1',
               alignment: 'center',
               dataField: 'stockRoom',
-              caption:   lang['STOCK_ROOM']
+              caption: lang['STOCK_ROOM']
           },
           {
-				"id":	'stockroomListGrid2',
+				"id": 'stockroomListGrid2',
               alignment: 'center',
               dataField: 'stockRoomDesc',
-              caption:   lang['DESCRIPTION']
+              caption: lang['DESCRIPTION']
           },
           {
-				"id":	'stockroomListGrid3',
+				"id": 'stockroomListGrid3',
               alignment: 'center',
               dataField: 'revisedBy',
-              caption:   lang['REVISED_BY']
+              caption: lang['REVISED_BY']
           },
           {
-				"id":	'stockroomListGrid4',
+				"id": 'stockroomListGrid4',
               alignment: 'center',
-              dataType:  'date',
-              caption:   lang['DATE_REVISED'],
+              dataType: 'date',
+              caption: lang['DATE_REVISED'],
               dataField: 'dateRevised',
-              format:    'MM/dd/yyyy HH:mm:ss',
+              format: 'MM/dd/yyyy HH:mm:ss'
           },
           {
-				"id":	'stockroomListGrid5',
+				"id": 'stockroomListGrid5',
               alignment: 'center',
               dataField: 'businessUnit',
-              caption:   lang['BUSINESS_UNIT']
+              caption: lang['BUSINESS_UNIT']
 
           }
       ];

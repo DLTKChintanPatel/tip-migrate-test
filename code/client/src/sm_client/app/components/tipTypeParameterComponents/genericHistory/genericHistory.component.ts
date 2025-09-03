@@ -25,11 +25,11 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
     imports: [
         CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],    
+    ]    
   })
 export class GenericHistory implements AfterViewInit {
-    commentAttachmentSetting: TipAttachmentSettings;
-    commentString: string;
+    commentAttachmentSetting: TipAttachmentSettings,
+    commentString: string,
     gridHelper: GridHelper;
     @Input() results: any[];
     @Input() gridConfig: TipGridConfig<any>;
@@ -79,15 +79,15 @@ export class GenericHistory implements AfterViewInit {
 
     initAttachmentBars () {
         this.commentAttachmentSetting = {
-            "isViewOnly":          !this.canEdit,
-            "moduleType":          this.moduleType,
+            "isViewOnly": !this.canEdit,
+            "moduleType": this.moduleType,
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false,
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars.emit(this.commentAttachmentSetting);
@@ -144,15 +144,14 @@ export class GenericHistory implements AfterViewInit {
     loadCommentData(histReocrd) {
         if (histReocrd && histReocrd[this.commentMtsnFieldName] > 0) {
             let memoRequestDto: MemoRequestDTO = {
-                "moduleType":   this.moduleType,
-                "rStatus":      "A",
-                "mtsn":         histReocrd[this.commentMtsnFieldName],
+                "moduleType": this.moduleType,
+                "rStatus": "A",
+                "mtsn": histReocrd[this.commentMtsnFieldName],
                 "businessUnit": histReocrd.businessUnit
             };
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
-                this.genericHistoryService.getMemo( memoRequestDto )
-                    .subscribe( data => {
-                        this.commentString = data.memoHtml;
+                this.genericHistoryService.getMemo( memoRequestDto ).subscribe( data => {
+                        this.commentString = data.memoHtml
                     } );
             } else {
                 this.commentString = "";
@@ -182,8 +181,7 @@ export class GenericHistory implements AfterViewInit {
         let key = datagrid.getKeyByRowIndex(index);
 		if (key) {
 			datagrid.byKey(key).then(data => {
-                this.infoDrillDown.loadComponent()
-                    .then(element => {
+                this.infoDrillDown.loadComponent().then(element => {
                         element.showInfoDrilldown(this.vari[0].TRANSACTED_BY, {
                             drilldownType: new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO,
                             drilldownValue: data.actionBy,
@@ -199,8 +197,7 @@ export class GenericHistory implements AfterViewInit {
         let key = datagrid.getKeyByRowIndex(index);
 		if (key) {
 			datagrid.byKey(key).then(data => {
-                this.infoDrillDown.loadComponent()
-                    .then(element => {
+                this.infoDrillDown.loadComponent().then(element => {
                         element.showInfoDrilldown(this.vari[0].AFTER_RESPONSIBLE, {
                             drilldownType: new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO,
                             drilldownValue: data.afterResp,
@@ -216,8 +213,7 @@ export class GenericHistory implements AfterViewInit {
         let key = datagrid.getKeyByRowIndex(index);
 		if (key) {
 			datagrid.byKey(key).then(data => {
-                this.infoDrillDown.loadComponent()
-                    .then(element => {
+                this.infoDrillDown.loadComponent().then(element => {
                         element.showInfoDrilldown(this.vari[0].DEPARTMENT_DETAILS, {
                             drilldownType: new Enums().INFO_DRILLDOWN_TYPE.DEPARTMENT,
                             drilldownValue: data.afterDept,

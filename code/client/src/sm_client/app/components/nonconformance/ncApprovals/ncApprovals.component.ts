@@ -62,7 +62,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	
     @ViewChild("updateCommentsAttachment") updateCommentsAttachment: TipAttachmentBarComponent;
     @ViewChild("commentsAttachment") commentsAttachment: TipAttachmentBarComponent;
-	updateCommentsAttachSettings: TipAttachmentSettings;
+	updateCommentsAttachSettings: TipAttachmentSettings,
 	commentsAttachSettings: TipAttachmentSettings;
 
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
@@ -71,30 +71,30 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	
 	stateName: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any;
+	stateParams: any,
 	ncApprovalsGridContainer: string = "ncApprovalsGridContainer";
 	ncApprovalsGridData: NcAppr[] = [];
 	currentRevision: string = "";
 	ncApprovalsgridCanEdit: boolean = false;
 	forceLoginChange: () => void;
-	ncApprovalsGridConfig: TipGridConfig<NcAppr>;
-	ApprUserName: string;
-	addApprovalGrp: boolean;
-	isStatusViewOnly: boolean;
-	selectedRowData: NcAppr;
-	ncRowData: NcAppr;
-	previousComments: string;
-	previousMemoAttachement: number;
-	nextStatusAssignee: string;
-	loginIdGridData: GApprGroupsToLoginRel[];
-	loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-	assignToTemp: string;
-	approveStatus: string;
-	doProcessToNextStatus: boolean;
+	ncApprovalsGridConfig: TipGridConfig<NcAppr>,
+	ApprUserName: string,
+	addApprovalGrp: boolean,
+	isStatusViewOnly: boolean,
+	selectedRowData: NcAppr,
+	ncRowData: NcAppr,
+	previousComments: string,
+	previousMemoAttachement: number,
+	nextStatusAssignee: string,
+	loginIdGridData: GApprGroupsToLoginRel[],
+	loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
+	assignToTemp: string,
+	approveStatus: string,
+	doProcessToNextStatus: boolean,
 	loginIdContainer: string = 'loginIdContainer';
-	nextOrder: number;
-	ApprPassword: string;
-	thisContext: any;
+	nextOrder: number,
+	ApprPassword: string,
+	thisContext: any,
     splittedWarningMsgs: string[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private ncApprovalsService: NcApprovalsService, private router: Router) {
@@ -134,7 +134,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 			this.handleReverse();
 		}
 		config({
-			forceIsoDateParsing: false,
+			forceIsoDateParsing: false
 		})
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
@@ -145,7 +145,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	ngOnDestroy(): void {
 		super.onDestroy();
 		config({
-			forceIsoDateParsing: true,
+			forceIsoDateParsing: true
 		})
 	}
 
@@ -227,27 +227,27 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
     initAttachmentBars(): void {
         this.commentsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "NC",
+            "isViewOnly": true,
+            "moduleType": "NC",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.updateCommentsAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "NC",
+            "isViewOnly": false,
+            "moduleType": "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.commentsAttachSettings);
@@ -368,11 +368,10 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
     loadNCApprovalsGrid(): void {
         let param: NcApprovalsListRequestDTO = {
-            "ncsn":         this.ncData.ncRecord.ncsn,
-            "businessUnit": this.userData.businessUnit,
+            "ncsn": this.ncData.ncRecord.ncsn,
+            "businessUnit": this.userData.businessUnit
         };
-        this.ncApprovalsService.getNCApprovalsData(param)
-            .subscribe(data => {
+        this.ncApprovalsService.getNCApprovalsData(param).subscribe(data => {
                 if (data.message) {
 					this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -406,15 +405,14 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
     loadCommentMemoText(): void {
         let descriptionMemoReqDto: MemoRequestDTO = {
-            "moduleType":   "NC",
-            "rStatus":      "A",
-            "mtsn":         this.ncRecord.approvalMtsn,
+            "moduleType": "NC",
+            "rStatus": "A",
+            "mtsn": this.ncRecord.approvalMtsn,
             "businessUnit": this.userData.businessUnit
         };
         if (descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0) {
-            this.ncApprovalsService.getMemoText(descriptionMemoReqDto)
-                .subscribe(data => {
-                    this.ncData.descriptionText = data.text;
+            this.ncApprovalsService.getMemoText(descriptionMemoReqDto).subscribe(data => {
+                    this.ncData.descriptionText = data.text,
                     this.previousComments = this.ncData.descriptionText;
                 });
         } else {
@@ -437,15 +435,14 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             coRecordParams.ncDateCreat = coRecordParams.ncDateCreat ? dateToFrmtDateDetailed(coRecordParams.ncDateCreat) : null;
             coRecordParams.dueDate = coRecordParams.dueDate ? dateToFrmtDate(coRecordParams.dueDate) : null;
             let descriptionMemoReqDto: NCApprovalCommentsRequestDTO = {
-                "ncsn":                this.ncRecord.ncsn,
+                "ncsn": this.ncRecord.ncsn,
                 "approvalDescription": this.ncData.descriptionText,
-                "approvalMtsn":        this.ncRecord.approvalMtsn,
-                "businessUnit":        this.userData.businessUnit,
-                "ncRecord":            coRecordParams
+                "approvalMtsn": this.ncRecord.approvalMtsn,
+                "businessUnit": this.userData.businessUnit,
+                "ncRecord": coRecordParams
             };
-            this.ncApprovalsService.updateApprovalComment(descriptionMemoReqDto)
-                .subscribe(data => {
-                    this.ncRecord = data.ncRecord;
+            this.ncApprovalsService.updateApprovalComment(descriptionMemoReqDto).subscribe(data => {
+                    this.ncRecord = data.ncRecord,
                     this.domain.ncData.ncRecord = this.ncRecord;
                     super.unlockNc(this.ncRecord.ncsn);
                     this.previousComments = this.ncData.descriptionText;
@@ -458,9 +455,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     addRequirement(): void {
         super.lockNc(this.ncRecord.ncsn);
         this.addApprovalGrp = true;
-		this.reassignFindForm.loadComponent()
-            .then(element => {
-                this.addApprovalGrp = true;
+		this.reassignFindForm.loadComponent().then(element => {
+                this.addApprovalGrp = true,
                 element.showPersonApprovalFindForm(false);
             });
     }
@@ -497,9 +493,9 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
     processToNextNcStatus(): void {
         let params: NcProcessToNextStatusRequestDTO = {
-            "ncsn":         this.ncRecord.ncsn,
+            "ncsn": this.ncRecord.ncsn,
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId
+            "loginId": this.userData.loginId
         };
         this.ncApprovalsService.getNextStatusAssignTo(params).subscribe(data => {
             if (data.message) {
@@ -512,11 +508,10 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                         this.processToNextStatus();
                     } else {
                         let params: ApprovalGroupRequestDTO = {
-                            "businessUnit":  this.userData.businessUnit,
+                            "businessUnit": this.userData.businessUnit,
                             "approvalGroup": this.nextStatusAssignee
                         };
-                        this.ncApprovalsService.getApprovalData(params)
-                            .subscribe(result => {
+                        this.ncApprovalsService.getApprovalData(params).subscribe(result => {
                                 if (result.message) {
 									this.showNcApprovalsWarning(result.message);
                                 } else {
@@ -546,11 +541,10 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             this.ncRecord.ncWhoResp = nextStatusAssignee;
         } else {
             let params: ApprovalGroupRequestDTO = {
-                "businessUnit":  this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit,
                 "approvalGroup": nextStatusAssignee
             };
-            this.ncApprovalsService.getApprovalData(params)
-                .subscribe(appData => {
+            this.ncApprovalsService.getApprovalData(params).subscribe(appData => {
                     if (appData.message) {
                         if (this.vari[0][appData.message]) {
                             this.warningMessage = this.vari[0][appData.message];
@@ -633,14 +627,13 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
     processToNextStatus(userAcceptedAllWarnings?: boolean): void {
         let params: NcProcessToNextStatusRequestDTO = {
-            "ncsn":                    this.ncRecord.ncsn,
-            "businessUnit":            this.userData.businessUnit,
-            "loginId":                 this.userData.loginId,
-            "ncWhoResp":               this.ncRecord.ncWhoResp,
+            "ncsn": this.ncRecord.ncsn,
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "ncWhoResp": this.ncRecord.ncWhoResp,
             "userAcceptedAllWarnings": userAcceptedAllWarnings
         };
-        this.ncApprovalsService.processToNextNcStatus(params)
-            .subscribe(data =>{
+        this.ncApprovalsService.processToNextNcStatus(params).subscribe(data =>{
                 if (data.message && data.message.includes("PROCESSING_NC_TYPE_TO_CLOSE_STATUS_NOT_ALLOWED")) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
@@ -663,16 +656,15 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 						this.showNcApprovalsWarning();
                     }
                     let reqParams: NonconformanceGetRequestDTO = {
-                        "ncnumber":       this.ncRecord.ncnumber,
-                        "loginId":        this.userData.loginId,
-                        "businessUnit":   this.userData.businessUnit,
-                        "ncsn":           this.ncRecord.ncsn,
-                        "siteCode":       this.ncRecord.siteCode,
+                        "ncnumber": this.ncRecord.ncnumber,
+                        "loginId": this.userData.loginId,
+                        "businessUnit": this.userData.businessUnit,
+                        "ncsn": this.ncRecord.ncsn,
+                        "siteCode": this.ncRecord.siteCode,
                         "supplierNumber": this.ncRecord.ncSupplier,
                         "securityGroups": this.userData.securityGroups
                     };
-                    this.ncApprovalsService.getNcRecord(reqParams)
-                        .subscribe(ncData => {
+                    this.ncApprovalsService.getNcRecord(reqParams).subscribe(ncData => {
                             if (ncData.message) {
                                 this.warningMessage = ncData.message;
 								this.showNcApprovalsWarning();
@@ -707,19 +699,19 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     createNCApprovalGroup(newWhoResp: string,  approvalGroup: string): void {
         this.incrementOrd();
         let params: NcProcessToNextStatusRequestDTO = {
-            "ncsn":                       this.ncRecord.ncsn,
-            "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true : false,
-            "locateCode":                 this.ncRecord.ncLocation,
-            "businessUnit":               this.userData.businessUnit,
-            "loginId":                    this.userData.loginId,
-            "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
-            "asmntOrder":                 this.nextOrder,
-            "markNoNaAppr":               this.ncApprovalsGridData && this.ncApprovalsGridData.length > 0 ? "F" : "T",
-            "isCreateApprovalGroup":      true,
-            "ncWhoResp":                  this.userData.loginId
+            "ncsn": this.ncRecord.ncsn,
+            "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true !: false;
+            "locateCode": this.ncRecord.ncLocation,
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "groupId": approvalGroup ? approvalGroup : newWhoResp,
+            "asmntOrder": this.nextOrder,
+            "markNoNaAppr": this.ncApprovalsGridData && this.ncApprovalsGridData.length > 0 ? "F" : "T",
+            "isCreateApprovalGroup": true,
+            "ncWhoResp": this.userData.loginId
         };
         this.ncApprovalsService.createOrUpdateNcApproval(params).subscribe(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
@@ -753,12 +745,11 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
     sortApprovals(): void {
         let sortApprovalsReqDto: NcSortApprovalRequestDTO = {
-            "ncsn":         this.ncRecord.ncsn,
+            "ncsn": this.ncRecord.ncsn,
             "businessUnit": this.userData.businessUnit,
-            "ncApprList":   this.ncApprovalsGridData
+            "ncApprList": this.ncApprovalsGridData
         };
-        this.ncApprovalsService.sortApprovals(sortApprovalsReqDto)
-            .subscribe(() => {
+        this.ncApprovalsService.sortApprovals(sortApprovalsReqDto).subscribe(() => {
                 this.loadNCApprovalsGrid();
             });
     }
@@ -767,8 +758,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         super.lockNc(this.ncRecord.ncsn);
         if (!markedTrue) {
 			let infoMessage = "Do you wish to mark as 'Not Applicable' the line assigned to " + this.selectedRowData.presp + " ?";
-			this.tipSharedService.messageDialogBoxService.show(infoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-				.then(response => {
+			this.tipSharedService.messageDialogBoxService.show(infoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 					if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 						this.markNotApplicable(true);
 					} else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
@@ -777,21 +767,20 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 				});
         } else {
             let params: NcProcessToNextStatusRequestDTO = {
-                "ncsn":           this.ncRecord.ncsn,
-                "ncType":         this.ncType.typeCode,
-                "businessUnit":   this.userData.businessUnit,
-                "groupId":        this.selectedRowData.presp,
-                "ncWhoResp":      this.userData.loginId,
+                "ncsn": this.ncRecord.ncsn,
+                "ncType": this.ncType.typeCode,
+                "businessUnit": this.userData.businessUnit,
+                "groupId": this.selectedRowData.presp,
+                "ncWhoResp": this.userData.loginId,
                 "approvalStatus": "N/A",
-                "ncApprPk":       this.selectedRowData.ncApprPk,
-                "asmntOrder":     this.selectedRowData.asmntOrder,
-                "revision":       this.selectedRowData.revision,
-                "markNoNaAppr":   this.selectedRowData.markNoNaAppr,
+                "ncApprPk": this.selectedRowData.ncApprPk,
+                "asmntOrder": this.selectedRowData.asmntOrder,
+                "revision": this.selectedRowData.revision,
+                "markNoNaAppr": this.selectedRowData.markNoNaAppr,
                 //"apprGroup":      this.selectedRowData.presp
-                "apprGroup":      approvalGroup ? approvalGroup : "",
+                "apprGroup": approvalGroup ? approvalGroup : ""
             };
-            this.ncApprovalsService.createOrUpdateNcApproval(params)
-                .subscribe(data => {
+            this.ncApprovalsService.createOrUpdateNcApproval(params).subscribe(data => {
                     if (data.message) {
                         if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
                             this.getApprovalData(data.ncRecord.ncWhoResp, "N/A");
@@ -819,14 +808,13 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             } else {
                 this.apprModelClear();
                 let params: ValidateApprovedGrpRequestDTO = {
-                    "loginid":            this.userData.loginId,
-                    "businessUnit":       this.userData.businessUnit,
+                    "loginid": this.userData.loginId,
+                    "businessUnit": this.userData.businessUnit,
                     "responsibleForAppr": this.selectedRowData.presp,
-                    "moduleName":         "NC",
-                    "moduleSn":           this.ncRecord.ncsn,
+                    "moduleName": "NC",
+                    "moduleSn": this.ncRecord.ncsn
                 };
-                this.ncApprovalsService.validateApprovedGrp(params)
-                    .subscribe(data => {
+                this.ncApprovalsService.validateApprovedGrp(params).subscribe(data => {
                         if (data.message) {
                             this.warningMessage = data.message;
                             this.showNcApprovalsWarning();
@@ -861,27 +849,25 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             }
         } else {
             let params: NcProcessToNextStatusRequestDTO = {
-                "ncsn":           this.ncRecord.ncsn,
-                "ncType":         this.ncType.typeCode,
-                "businessUnit":   this.userData.businessUnit,
-                "groupId":        this.selectedRowData.presp,
-                "ncWhoResp":      this.ApprUserName ? this.ApprUserName : this.userData.loginId,
+                "ncsn": this.ncRecord.ncsn,
+                "ncType": this.ncType.typeCode,
+                "businessUnit": this.userData.businessUnit,
+                "groupId": this.selectedRowData.presp,
+                "ncWhoResp": this.ApprUserName ? this.ApprUserName : this.userData.loginId,
                 "approvalStatus": "ACC",
-                "ncApprPk":       this.selectedRowData.ncApprPk,
-                "asmntOrder":     this.selectedRowData.asmntOrder,
-                "revision":       this.selectedRowData.revision,
-                "markNoNaAppr":   this.selectedRowData.markNoNaAppr,
-                "apprGroup":      approvalGroup ? approvalGroup : "",
+                "ncApprPk": this.selectedRowData.ncApprPk,
+                "asmntOrder": this.selectedRowData.asmntOrder,
+                "revision": this.selectedRowData.revision,
+                "markNoNaAppr": this.selectedRowData.markNoNaAppr,
+                "apprGroup": approvalGroup ? approvalGroup : ""
             };
-            this.ncApprovalsService.createOrUpdateNcApproval(params)
-                .subscribe(data => {
+            this.ncApprovalsService.createOrUpdateNcApproval(params).subscribe(data => {
                     if (data.message) {
                         if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
                             this.getApprovalData(data.ncRecord.ncWhoResp, "ACC");
                         } else if (data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROJECT_APPR_REL") {
                             let warningMessage = this.vari[0][data.message];
-                            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL)
-                                .then(response => {
+                            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                                         this.forceLoginChange = () => {
                                             this.markAsApprove(true);
@@ -911,16 +897,15 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             showModal('#changeLoginModel');
         } else {
             let params: ValidateApprovedGrpRequestDTO = {
-                "loginid":            this.ApprUserName,
-                "passwd":             this.ApprPassword,
-                "businessUnit":       this.userData.businessUnit,
+                "loginid": this.ApprUserName,
+                "passwd": this.ApprPassword,
+                "businessUnit": this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowData.presp,
-                "userChanged":        true,
-                "moduleName":         "NC",
-                "moduleSn":           this.ncRecord.ncsn,
+                "userChanged": true,
+                "moduleName": "NC",
+                "moduleSn": this.ncRecord.ncsn
             };
-            this.ncApprovalsService.validateApprovedGrp(params)
-                .subscribe(data => {
+            this.ncApprovalsService.validateApprovedGrp(params).subscribe(data => {
                     if (data.message) {
                         hideModal('#changeLoginModel');
                         this.warningMessage = data.message;
@@ -945,11 +930,10 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     getApprovalData(record: string, status: string): void {
         let self = this;
         let params: ApprovalGroupRequestDTO = {
-            "businessUnit":  this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "approvalGroup": record
         };
-        this.ncApprovalsService.getApprovalData(params)
-            .subscribe(appData =>  {
+        this.ncApprovalsService.getApprovalData(params).subscribe(appData =>  {
                 if (appData.message) {
                     if (self.vari[0][appData.message]) {
                         self.warningMessage = self.vari[0][appData.message];
@@ -986,13 +970,13 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
     forceLoginIdModalClickOk(): void {
 		switch (this.approveStatus) {
-			case "ACC":
+			case "ACC":;
 				this.markAsApprove(true, this.assignToTemp);
 				break;
-			case "REJ":
+			case "REJ":;
 				this.markAsReject(true, this.assignToTemp);
 				break;
-			case "N/A":
+			case "N/A":;
 				this.markNotApplicable(true, this.assignToTemp);
 				break;
 		}
@@ -1009,14 +993,13 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             } else {
                 this.apprModelClear();
                 let params: ValidateApprovedGrpRequestDTO = {
-                    "loginid":            this.userData.loginId,
-                    "businessUnit":       this.userData.businessUnit,
+                    "loginid": this.userData.loginId,
+                    "businessUnit": this.userData.businessUnit,
                     "responsibleForAppr": this.selectedRowData.presp,
-                    "moduleName":         "NC",
-                    "moduleSn":           this.ncRecord.ncsn,
+                    "moduleName": "NC",
+                    "moduleSn": this.ncRecord.ncsn
                 };
-                this.ncApprovalsService.validateApprovedGrp(params)
-                    .subscribe(data => {
+                this.ncApprovalsService.validateApprovedGrp(params).subscribe(data => {
                         if (data.message) {
                             this.warningMessage = data.message;
                             this.showNcApprovalsWarning();
@@ -1049,28 +1032,26 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             }
         } else {
             let params: NcProcessToNextStatusRequestDTO = {
-                "ncsn":           this.ncRecord.ncsn,
-                "ncType":         this.ncType.typeCode,
-                "businessUnit":   this.userData.businessUnit,
-                "groupId":        this.selectedRowData.presp,
-                "ncWhoResp":      this.ApprUserName ? this.ApprUserName : this.userData.loginId,
+                "ncsn": this.ncRecord.ncsn,
+                "ncType": this.ncType.typeCode,
+                "businessUnit": this.userData.businessUnit,
+                "groupId": this.selectedRowData.presp,
+                "ncWhoResp": this.ApprUserName ? this.ApprUserName : this.userData.loginId,
                 "approvalStatus": "REJ",
-                "ncApprPk":       this.selectedRowData.ncApprPk,
-                "asmntOrder":     this.selectedRowData.asmntOrder,
-                "revision":       this.selectedRowData.revision,
-                "markNoNaAppr":   this.selectedRowData.markNoNaAppr,
+                "ncApprPk": this.selectedRowData.ncApprPk,
+                "asmntOrder": this.selectedRowData.asmntOrder,
+                "revision": this.selectedRowData.revision,
+                "markNoNaAppr": this.selectedRowData.markNoNaAppr,
                 //"apprGroup":      this.selectedRowData.presp,
-                "apprGroup":      approvalGroup ? approvalGroup : "",
+                "apprGroup": approvalGroup ? approvalGroup : ""
             };
-            this.ncApprovalsService.createOrUpdateNcApproval(params)
-                .subscribe(data => {
+            this.ncApprovalsService.createOrUpdateNcApproval(params).subscribe(data => {
                     if (data.message) {
                         if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
                             this.getApprovalData(this.selectedRowData.presp, "REJ");
                         } else if (data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_PROJECT_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROGRAM_APPR_REL" || data.message == "USER_NOT_ASSIGNED_TO_PROJECT_APPR_REL") {
                             let warningMessage = this.vari[0][data.message];
-                            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL)
-                                .then(response => {
+                            this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                                         this.forceLoginChange = () => {
                                             this.markAsReject(true);
@@ -1099,16 +1080,15 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             this.showNcApprovalsWarning();
         } else {
             let params: ValidateApprovedGrpRequestDTO = {
-                "loginid":            this.ApprUserName,
-                "passwd":             this.ApprPassword,
-                "businessUnit":       this.userData.businessUnit,
+                "loginid": this.ApprUserName,
+                "passwd": this.ApprPassword,
+                "businessUnit": this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowData.presp,
-                "userChanged":        true,
-                "moduleName":         "NC",
-                "moduleSn":           this.ncRecord.ncsn,
+                "userChanged": true,
+                "moduleName": "NC",
+                "moduleSn": this.ncRecord.ncsn
             };
-            this.ncApprovalsService.validateApprovedGrp(params)
-                .subscribe(data => {
+            this.ncApprovalsService.validateApprovedGrp(params).subscribe(data => {
                     if (data.message) {
                         hideModal('#changeApprovalModel');
                         this.warningMessage = data.message;
@@ -1134,16 +1114,15 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             this.showNcApprovalsWarning();
         } else {
             let params: ValidateApprovedGrpRequestDTO = {
-                "loginid":            this.ApprUserName,
-                "passwd":             this.ApprPassword,
-                "businessUnit":       this.userData.businessUnit,
+                "loginid": this.ApprUserName,
+                "passwd": this.ApprPassword,
+                "businessUnit": this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowData.presp,
-                "userChanged":        true,
-                "moduleName":         "NC",
-                "moduleSn":           this.ncRecord.ncsn,
+                "userChanged": true,
+                "moduleName": "NC",
+                "moduleSn": this.ncRecord.ncsn
             };
-            this.ncApprovalsService.validateApprovedGrp(params)
-                .subscribe(data => {
+            this.ncApprovalsService.validateApprovedGrp(params).subscribe(data => {
                     if (data.message) {
 						hideModal('#changeRejectModel');
                         this.warningMessage = data.message;
@@ -1193,7 +1172,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     }
                     break;
                 }
-                case "tip:download":
+                case "tip!: download":;
 					if (this.commentsAttachSettings.viewingDoc || this.updateCommentsAttachSettings.viewingDoc) {
 						this.commentsAttachSettings.viewingDoc = false;
 						this.updateCommentsAttachSettings.viewingDoc = false;
@@ -1203,7 +1182,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     super.cleanup("unloadHandler");
                     break;
                 }
-                case "tip:logout":
+                case "tip!: logout":;
                     super.cleanup();
                     if (this.ncRecord && this.ncRecord.ncsn > 0) {
                         super.unlockNc(this.ncRecord.ncsn, true);
@@ -1220,8 +1199,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     getDefaultContacts(): void {
         if (this.ncRecord && this.ncRecord.ncSupplier) {
             let params: SupplierDefaultContactRequestDTO = {
-                "supplier":     this.ncRecord.ncSupplier,
-                "siteCode":     isNullOrEmpty(this.ncRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
+                "supplier": this.ncRecord.ncSupplier,
+                "siteCode": isNullOrEmpty(this.ncRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
                 "businessUnit": this.ncRecord.businessUnit
             };
             this.ncApprovalsService.getSupplierDefaultContacts(params).subscribe(data =>{
@@ -1308,8 +1287,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	}
 
 	showMarkAsApprovedMessage(markAsApprovalMsg: string): void {
-		this.tipSharedService.messageDialogBoxService.show(markAsApprovalMsg, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-			.then(response => {
+		this.tipSharedService.messageDialogBoxService.show(markAsApprovalMsg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 				if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 					this.markAsApprove(true);
 				} else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
@@ -1319,8 +1297,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	}
 
 	showMarkAsRejectMessage(markAsApprovalMsg: string): void {
-		this.tipSharedService.messageDialogBoxService.show(markAsApprovalMsg, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-			.then(response => {
+		this.tipSharedService.messageDialogBoxService.show(markAsApprovalMsg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 				if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 					this.markAsReject(true);
 				} else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {

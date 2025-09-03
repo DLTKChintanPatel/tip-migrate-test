@@ -25,9 +25,9 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
         TipDownloadFileComponent
     ],})
 export class DmSecondaryDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy {
-	stateName: string;
-	relationIsScreenReadOnly: boolean;
-	fileRef: File;
+	stateName: string,
+	relationIsScreenReadOnly: boolean,
+	fileRef: File,
 	checkInFileChooser: HTMLElement;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     angularDataService: AngularDataService;
@@ -52,7 +52,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
         }
 
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName } }).then(() => window.location.reload());
         });
 
         super.recordLockCheck();
@@ -140,14 +140,13 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
 
     deleteSecondary(): void {
         let warningMessage = this.vari[0].DELETE_SECONDARY_DOC;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params: DmDocumentSecondaryDocRequestDTO = {
                         "dmsn":         this.domain.dmData.dmRecord.dmsn,
                         "businessUnit": this.domain.dmData.dmRecord.businessUnit,
                         "loginId":      this.userData.loginId,
-                        "isDeleting":   true,
+                        "isDeleting":   true
                     };
                     this.dmSecondaryDocumentService.updateSecondaryDmDocument(params).subscribe(data => {
                         if (data.message) {
@@ -211,8 +210,7 @@ export class DmSecondaryDocumentComponent extends DmProcessCommonController impl
                         this.goingToStateWithoutSaving =  transitionInfo.goingToState;
                         //added because state reload is used on cancel changes
                         let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                            .then(response => {
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;

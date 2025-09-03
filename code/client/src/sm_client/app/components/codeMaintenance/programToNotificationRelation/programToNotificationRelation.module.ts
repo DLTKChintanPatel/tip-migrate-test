@@ -30,7 +30,7 @@ import { ProgramToNotificationRelationFormViewModule } from './programToNotifica
         ProgramToNotificationRelationListModule,
         ProgramToNotificationRelationFormViewModule,
         ProgramToNotificationRelationComponent
-    ],
+    ]
 })
 
 class ProgramToNotificationRelationModule { }

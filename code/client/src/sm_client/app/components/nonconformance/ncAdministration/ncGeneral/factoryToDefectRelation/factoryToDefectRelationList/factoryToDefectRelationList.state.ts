@@ -12,7 +12,7 @@ import {FactoryToDefectRelationList} from './factoryToDefectRelationList.compone
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {FactoryToDefectRelationList} from './factoryToDefectRelationList.compone
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/factorytodefectrelationlist'])
+// this.router.navigate(['/factorytodefectrelationlist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('factoryToDefectRelationList')])
+// this.router.navigate([this.navigationService.getRouteForState('factoryToDefectRelationList')]);

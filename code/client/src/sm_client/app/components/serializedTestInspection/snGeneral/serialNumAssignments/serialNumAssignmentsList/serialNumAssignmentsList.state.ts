@@ -12,7 +12,7 @@ import {SerialNumAssignmentsList} from './serialNumAssignmentsList.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {SerialNumAssignmentsList} from './serialNumAssignmentsList.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/serialnumassignmentslist'])
+// this.router.navigate(['/serialnumassignmentslist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('SerialNumAssignmentsList')])
+// this.router.navigate([this.navigationService.getRouteForState('SerialNumAssignmentsList')]);

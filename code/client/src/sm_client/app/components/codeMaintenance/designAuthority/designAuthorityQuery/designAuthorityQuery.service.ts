@@ -5,7 +5,7 @@ import { DesignAuthorityListRequestDTO } from 'src/sm_client/app/common/dataserv
 'use strict';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
 export class DesignAuthorityQueryService {
     angularDataService: AngularDataService;  

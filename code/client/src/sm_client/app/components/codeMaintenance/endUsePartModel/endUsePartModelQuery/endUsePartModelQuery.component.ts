@@ -24,7 +24,7 @@ import * as lodash from 'lodash';
     ]
 })
 export class EndUsePartModelQuery extends EndUsePartModelCommonController implements OnInit, OnDestroy {
-    endUsePartModelQueryService: endUsePartModelQueryService;
+    endUsePartModelQueryService: endUsePartModelQueryService,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(endUsePartModelQueryService: endUsePartModelQueryService, angularDataService: AngularDataService, endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -54,15 +54,14 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            "modelNumber":  this.domain.userData.modelNumber,
-            "modelDesc":    this.domain.userData.modelDesc,
-            "loginid":      this.domain.userData.loginid,
-            "rStatus":      this.domain.userData.active == true ? "A" : "I",
+            "modelNumber": this.domain.userData.modelNumber,
+            "modelDesc": this.domain.userData.modelDesc,
+            "loginid": this.domain.userData.loginid,
+            "rStatus":      this.domain.userData.active == true ? "A" !: "I";
             "businessUnit": this.userData.businessUnit,
-            "queryLbu":     this.domain.userData.usingChildren
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.endUsePartModelQueryService.getEndUsePartModelList(params)
-            .subscribe(data => {
+        this.endUsePartModelQueryService.getEndUsePartModelList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('endUsePartModelList: ', data);
                 if (data.message) {
                     this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -70,7 +69,7 @@ export class EndUsePartModelQuery extends EndUsePartModelCommonController implem
                     this.domain.originalGridData = data.endUsePartModelList;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.endusepartmodel.endusepartmodellist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.endusepartmodel.endusepartmodellist')]);
                 }
             });
     }

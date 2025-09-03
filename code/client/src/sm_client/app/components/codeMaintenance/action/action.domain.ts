@@ -12,23 +12,23 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ActionDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ActionDomain extends EventQueueService<ActionDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GActionCodes, ActionDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GActionCodes) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GActionCodes;
-    originalGridData: (GActionCodes) [];
-    newRecord: boolean;
-    queryData: ActionQueryData;
-    userData: ActionQueryData; 
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (GActionCodes) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GActionCodes,
+    originalGridData: (GActionCodes) [],
+    newRecord: boolean,
+    queryData: ActionQueryData,
+    userData: ActionQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -119,9 +119,9 @@ export class ActionDomain extends EventQueueService<ActionDomainEventTypes, any>
 
     getNewRecord(userData: any) {
         return {
-            "businessUnit":         userData.businessUnit,
-            "rstatus":              'A',
-            "isReplacementAction":  'F'
+            "businessUnit": userData.businessUnit,
+            "rstatus": 'A',
+            "isReplacementAction": 'F'
         };
     }
 

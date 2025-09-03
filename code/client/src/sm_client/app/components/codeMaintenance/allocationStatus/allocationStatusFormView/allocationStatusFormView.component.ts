@@ -35,23 +35,23 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
   ]
 })
 export class AllocationStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
-    allocationStatusFormViewService: AllocationStatusFormViewService;
-    angularDataService: AngularDataService;
-    domain: AllocationStatusDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newAllocationStatusRecord: any;
-    record: any;
-    vari: any[];
+    allocationStatusFormViewService: AllocationStatusFormViewService,
+    angularDataService: AngularDataService,
+    domain: AllocationStatusDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newAllocationStatusRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
     reasonCodeGridContainer = GRID_CONTAINERS_GENERIC_NAMES.REASON_CODE_GRID_CONTAINER;
 	reasonCodeGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.REASON_CODE_GRID_GENERIC_NAME;
-    reasonCodeGridConfig: TipGridConfig<any>;
-    reasonCodeGridHelper: GridHelper;
+    reasonCodeGridConfig: TipGridConfig<any>,
+    reasonCodeGridHelper: GridHelper,
     reasonCodeGridData: TCMAllocationStatusReasonCode[] = [];
-	reasonCodeGridDataOrig: TCMAllocationStatusReasonCode[];
+	reasonCodeGridDataOrig: TCMAllocationStatusReasonCode[],
 	reasonCodeModified: boolean = false;
-	selectedReasonCodeRecord: TCMAllocationStatusReasonCode;
+	selectedReasonCodeRecord: TCMAllocationStatusReasonCode,
     selectedDataIndex: number;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -144,7 +144,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
     saveData(reactiveWhenDuplicate?: boolean) {
         let params = {
             ...this.record,
-            "active":                this.domain.newRecord ? 'A' : this.domain.currentSelectedRecord.active,
+            "active": this.domain.newRecord ? 'A' : this.domain.currentSelectedRecord.active,
             "reactiveWhenDuplicate": reactiveWhenDuplicate ? 'T' : 'F'
         };
 
@@ -197,8 +197,8 @@ export class AllocationStatusFormView extends BaseComponentController implements
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -206,8 +206,8 @@ export class AllocationStatusFormView extends BaseComponentController implements
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -229,9 +229,9 @@ export class AllocationStatusFormView extends BaseComponentController implements
     createReasonCode() {
         if (this.canCreateReasonCode()) {
             let reasonCodeRecord: TCMAllocationStatusReasonCode = {
-                "allocationStatus":   this.record.allocStatus,
-                "reasonCode":         "",
-                "businessUnit":       this.userData.businessUnit
+                "allocationStatus": this.record.allocStatus,
+                "reasonCode": "",
+                "businessUnit": this.userData.businessUnit
             };
             this.reasonCodeGridData.push(reasonCodeRecord);
             this.reasonCodeModified = true;
@@ -261,8 +261,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
     triggerReasonCodeDeletion() {
         this.setSelectedDataIndex(this.selectedReasonCodeRecord ? this.selectedReasonCodeRecord : null);
         let warningMessage = this.getVariMessage('DELETE_RECORD_CONFIRM');
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteReasonCode(this.selectedReasonCodeRecord);
                 }
@@ -274,7 +273,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
             let reasonCodeList = [];
             reasonCodeList.push(record);
             let params: AllocationStatusReasonCodeListDTO = {
-                "isDeleting":                    true,
+                "isDeleting": true,
                 "allocationStatusReasonCodeList": reasonCodeList
             } 
             this.allocationStatusFormViewService.saveOrUpdateReasonCode(params).subscribe(data => {
@@ -394,7 +393,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
             "visible": false
         };
         gridConfig.columnChooser = {
-            "enabled": false,
+            "enabled": false
         };
         gridConfig.export = {
             "enabled": false
@@ -402,7 +401,7 @@ export class AllocationStatusFormView extends BaseComponentController implements
 
 		gridConfig.editing = {
             "mode": 'cell',
-			"allowUpdating": this.canEditReasonCodeGrid()
+			"allowUpdating": this.canEditReasonCodeGrid();
         };
 
         let superOnContentReady = gridConfig.onContentReady;

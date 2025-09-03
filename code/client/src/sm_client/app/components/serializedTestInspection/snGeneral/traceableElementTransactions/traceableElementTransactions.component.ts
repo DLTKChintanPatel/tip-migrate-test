@@ -31,11 +31,11 @@ import { Router } from '@angular/router';
     ]
   })
 export class TraceableElementTransactions extends BaseComponentController {
-    traceableElementTransactionsService: TraceableElementTransactionsService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: TraceableElementTransactionsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    traceableElementTransactionsService: TraceableElementTransactionsService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: TraceableElementTransactionsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -190,7 +190,7 @@ export class TraceableElementTransactions extends BaseComponentController {
 
     getNcPwadmin() {
         let params: pwAdminRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
         this.traceableElementTransactionsService.getNcPwAdmin(params).subscribe(data => {
@@ -206,8 +206,7 @@ export class TraceableElementTransactions extends BaseComponentController {
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].TRACEABLE_ELEMENT_TRANSACTIONS);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.saveDataToDb(false, true);
                 }
@@ -243,11 +242,11 @@ export class TraceableElementTransactions extends BaseComponentController {
                 }
                 let params = {
                     "snTransHistRecord": this.domain.currentSelectedRecord,
-                    "businessUnit":      this.domain.currentSelectedRecord.businessUnit,
-                    "isReactivating":    isReactivating ? true : false,
-                    "isUpdating":        !isDeleting && this.domain.currentSelectedRecord.snTransHistPk > 0 ? true : false,
-                    "isCreating":        ( this.domain.currentSelectedRecord.snTransHistPk != 0 && this.domain.currentSelectedRecord.snTransHistPk > 0 ) ? false : true,
-                    "isDeleting":        isDeleting ? true : false,
+                    "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                    "isReactivating": isReactivating ? true : false,
+                    "isUpdating": !isDeleting && this.domain.currentSelectedRecord.snTransHistPk > 0 ? true : false,
+                    "isCreating":        ( this.domain.currentSelectedRecord.snTransHistPk != 0 && this.domain.currentSelectedRecord.snTransHistPk > 0 ) ? false !: true;
+                    "isDeleting": isDeleting ? true : false
                 };
                 // if((params.isUpdating) && !this.validateData()){
                 //     return;
@@ -294,7 +293,7 @@ export class TraceableElementTransactions extends BaseComponentController {
                                 }
                             }
                             if (!this.domain.originalGridData || this.domain.originalGridData.length == 0 ) {
-                                this.router.navigate([this.navigationService.getRouteForState('app.traceableelementtransactions.traceableelementtransactionsquery')]));
+                                this.router.navigate([this.navigationService.getRouteForState('app.traceableelementtransactions.traceableelementtransactionsquery')]);
                             }
                             this.domain.dispatchEvent('DELETE_RECORD');
                             return;

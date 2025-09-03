@@ -2719,7 +2719,7 @@ export enum GRID_CONTAINERS_GENERIC_NAMES {
   POPUP_AUDIT_TRAIL_GRID_GENERIC_NAME = "popupAuditTrailGridGenericName",
 
   POPUP_CODE_SETUP_GRID_CONTAINER = "popupCodeSetupGridContainer",
-  POPUP_CODE_SETUP_GRID_GENERIC_NAME = "popupCodeSetupGridGenericName",
+  POPUP_CODE_SETUP_GRID_GENERIC_NAME = "popupCodeSetupGridGenericName"
 }
 
 export enum FIND_FORM_USE_CASES {
@@ -2750,7 +2750,7 @@ export enum CODE_MAINTENANCE_TABS {
   LIST =      "list",
   FORM_VIEW = "formView",
   RESULT = "result",
-  CHART = "chart",
+  CHART = "chart"
 }
 
 export enum DOMAIN_EVENT_TYPES {
@@ -2773,7 +2773,7 @@ export enum INFO_DRILLDOWN_TYPE {
   COMMODITY =    9,
   CUSTOMER =     10,
   MANUFACTURER = 11,
-  DEPARTMENT = 12,
+  DEPARTMENT = 12
 };
 
 export enum STATUS_CODE_TYPE {
@@ -2831,18 +2831,18 @@ export enum SUPPLIER_PERFORMANCE_ACTIVITY_TYPE {
     QUALITY = "Q",
     PO = "P",
     ACTIVITY_NC = "A",
-    DORMANT = "D",
+    DORMANT = "D"
 }
 
 export enum SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE {
     UI,
-    CRON,
+    CRON
 }
 
 export enum SUPPLIER_PERFORMANCE_BY_MONTH_TYPE {
     PREVIOUS= "P",
     SPECIFIC= "S",
-    RANGE= "R",
+    RANGE= "R"
 }
 
 export enum MESSAGE_TYPE {
@@ -2870,7 +2870,7 @@ export enum MODULE_NAME {
 
 export enum LOCAL_STORAGE_KEYS {
   MFG_PLAN_REPORT_INCLUDE_ATTACHMENTS = "",
-  MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE = "",
+  MFG_PLAN_REPORT_INCLUDE_HEADER_IMAGE = ""
 }
 
 export enum ITEM_MASTER_HOLD {
@@ -2896,12 +2896,12 @@ export enum VALIDATION_TYPE {
   'LOOKUP' =     'L',
   'VALIDATION' = 'V',
   'NULL_ALLOW' = 'N',
-  'DISABLED' =   'D',
+  'DISABLED' =   'D'
 };
 
 export enum SAP_VERSION {
   'S4HANA' =     'S/4 HANA - 1909 Cloud',
-  'ECC60' =     'ECC6.0-EhP7',
+  'ECC60' =     'ECC6.0-EhP7'
 };
 
 export const gtProcessChoice = [
@@ -3002,7 +3002,7 @@ export enum REQUIRED_LINE_NUM_FOR_TIP_POPUP {
   NC_CUST_INTERFACE_POPUP = 1,
   NC_DIS_POPUP_7 = 0,
   NC_FAILURE_LEVEL_POPUP = 0,
-  NC_WORK_CENTER_POPUP = -1,
+  NC_WORK_CENTER_POPUP = -1
 }
 
 export enum TIP_POPUP_IDS {
@@ -3073,5 +3073,5 @@ export enum TIP_POPUP_CODE_TYPES {
   NC_PREDISP_POPUP_13_ESCP_TYPE = 32,
   NC_PREDISP_POPUP_13_DEPERTMENT_RESPONSIBLE = 33,
   NC_DISP_POPUP_7_SITE_CODE = 7,
-  NC_DISP_POPUP_7_INSPECTION_CODE = 8,
+  NC_DISP_POPUP_7_INSPECTION_CODE = 8
 }

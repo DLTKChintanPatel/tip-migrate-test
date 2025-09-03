@@ -24,7 +24,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
   }
 ]),
         MotdList
-    ],
+    ]
 })
 
 export class MotdListModule {};

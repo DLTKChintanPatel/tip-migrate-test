@@ -16,11 +16,11 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
   })
 export class NcTypeSetupIntegrationType extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    domain: NcTypeSetupDomain;
-    screenIsViewOnly: boolean;
+    domain: NcTypeSetupDomain,
+    screenIsViewOnly: boolean,
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(ncTypeSetupIntegrationTypeService: NcTypeSetupIntegrationTypeService, ncTypeSetupDomain: NcTypeSetupDomain, 
@@ -66,7 +66,7 @@ export class NcTypeSetupIntegrationType extends NcTypeSetupCommonController impl
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState);
                 if ( this.domain.saveDataDisable == false && this.checkGoingIsTotallyNewState(transitionInfo)) {
@@ -74,13 +74,13 @@ export class NcTypeSetupIntegrationType extends NcTypeSetupCommonController impl
                     doLogout = false;
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;

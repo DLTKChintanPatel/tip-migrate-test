@@ -2,13 +2,13 @@ import { Injectable } from "@angular/core";
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ApqReportsDomain implements DomainInterface {
-    businessUnit: string;
-    supplierRestrictionObj: any;
-    activeApqTypes: string[];
+    businessUnit: string,
+    supplierRestrictionObj: any,
+    activeApqTypes: string[],
     allApqTypes: string[];
 
     constructor () {

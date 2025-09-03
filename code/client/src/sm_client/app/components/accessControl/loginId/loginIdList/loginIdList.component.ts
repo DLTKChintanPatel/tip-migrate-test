@@ -46,30 +46,30 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     GridComponent,
     LoginIdFindFormComponent,
     DepartmentFindFormComponent
-  ],
+  ]
     
 })
 export class LoginIdListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy  {
-    loginIdListGridContainer: string;
-    loginIdListGenericName: string;
-    mapSource: DataSource;
-    gridHelper: GridHelper;
-    loginIdListGridConfig: TipGridConfig<LoginIdDTO>;
-    loginIdGridData: LoginIdDTO[];
-    loginIdRowData: LoginIdDTO;
-    selectedLoginids: LoginIdDTO[];
-    doubleClickDelay: boolean;
-    massUpdateDepartmentNumber: string;
-    massUpdateSupervisor: string;
-    massUpdateWhenViewingScreen: boolean;
-    massUpdateWhenPrintingReport: boolean;
+    loginIdListGridContainer: string,
+    loginIdListGenericName: string,
+    mapSource: DataSource,
+    gridHelper: GridHelper,
+    loginIdListGridConfig: TipGridConfig<LoginIdDTO>,
+    loginIdGridData: LoginIdDTO[],
+    loginIdRowData: LoginIdDTO,
+    selectedLoginids: LoginIdDTO[],
+    doubleClickDelay: boolean,
+    massUpdateDepartmentNumber: string,
+    massUpdateSupervisor: string,
+    massUpdateWhenViewingScreen: boolean,
+    massUpdateWhenPrintingReport: boolean,
     loginIdListGridCanEdit: boolean;
 
-    customStore: CustomStore;
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
+    customStore: CustomStore,
+    pivotGridContainer: string,
+    pivotGridGenericName: string,
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper;
+    pivotGridHelper: TipPivotGridHelper,
     pivotDataSource: PivotGridDataSource;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
 
@@ -141,7 +141,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         this.setMenuItemAccess("ACfrmLoginIdSetup318");
 
         this.mapSource = new DataSource({
-            "store":    this.domain.loginIdGridData.slice(),
+            "store": this.domain.loginIdGridData.slice(),
             "paginate": false
         });
     }
@@ -200,8 +200,8 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
 			"gridContainer": this.loginIdListGridContainer,
 			"gridHelper": this.gridHelper,
 			"isMultiSelect": true,
-            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
-			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
+            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns();
+			"onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord);
 		} as TipGridConfigPreparationParams;
 	}
     listGetGridConfig() : TipGridConfig<LoginIdDTO> {
@@ -260,7 +260,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
           filterPanel: grid.option('filterPanel'),
           searchPanel: grid.option('searchPanel'),
           grouping: grid.option('grouping'),
-          sorting: grid.option('sorting')
+          sorting: grid.option('sorting');
       };
 
       // Update the store with new values
@@ -410,14 +410,14 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         let params: LoginIdMassUpdateRequestDTO = {
             "selectedLoginids": this.selectedLoginids ? this.selectedLoginids.map(logins => {
                 return {
-                    "loginid":      logins.loginid,
+                    "loginid": logins.loginid,
                     "businessUnit": logins.businessUnit
-                };
-            }) : [],
+                }
+            }) !: [];
     
-            "supervisor":         this.massUpdateSupervisor,
-            "departmentNumber":   this.massUpdateDepartmentNumber,
-            "whenViewingScreen":  this.massUpdateWhenViewingScreen ? 'T' : 'F',
+            "supervisor": this.massUpdateSupervisor,
+            "departmentNumber": this.massUpdateDepartmentNumber,
+            "whenViewingScreen": this.massUpdateWhenViewingScreen ? 'T' : 'F',
             "whenPrintingReport": this.massUpdateWhenPrintingReport ? 'T' : 'F'
         };
 
@@ -432,7 +432,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
                     mapByLoginBU[login.loginid][login.businessUnit] = login;
                 }
                   const updatedRecords = this.selectedLoginids.map(login => {
-              const updated = {...login};
+              const updated = {...login},
               if (!lodash.isEmpty(this.massUpdateSupervisor)) {
                   updated.supervisor = this.massUpdateSupervisor;
               }

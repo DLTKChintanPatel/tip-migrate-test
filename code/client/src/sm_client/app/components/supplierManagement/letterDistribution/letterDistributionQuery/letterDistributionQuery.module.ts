@@ -29,7 +29,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         SupplierFindFormModule,
         DxCheckBoxModule,
         LetterDistributionQueryComponent
-    ],
+    ]
 })
 class LetterdistributionQueryModule { }
 

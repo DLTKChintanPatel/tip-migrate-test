@@ -44,7 +44,7 @@ export class CorrectiveActionService {
             }
 
             return result.body;
-        }));
+        });
     }
 
     reverseCa(params: CaReverseRequestDTO) {
@@ -59,7 +59,7 @@ export class CorrectiveActionService {
             }
 
             return result.body;
-        }));
+        });
     }
 
     unlockCa(params: RecordLockingRequestDTO, cleanUp: boolean, hideLoadPanel: boolean) {
@@ -159,22 +159,22 @@ export class CorrectiveActionService {
             {
                 "alignment": 'center',
                 "dataField": 'type',
-                "caption":   lang.CA_TYPE
+                "caption": lang.CA_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang.CA_TYPE_DESCRIPTION
+                "caption": lang.CA_TYPE_DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeStyle',
-                "caption":   lang.TYPE_STYLE
+                "caption": lang.TYPE_STYLE
             },
             {
                 "alignment": 'center',
                 "dataField": 'caTypeClass',
-                "caption":   lang.TYPE_CLASSIFICATION
+                "caption": lang.TYPE_CLASSIFICATION
             }
         ];
         return columns;
@@ -185,14 +185,14 @@ export class CorrectiveActionService {
             {
                 "alignment": 'center',
                 "dataField": 'loginId',
-                "caption":   lang.LOGIN_ID,
+                "caption": lang.LOGIN_ID,
                 "cellTemplate": 'loginViewTemplate',
                 "editCellTemplate": 'loginEditTemplate'
             },
             {
                 "alignment": 'center',
                 "dataField": 'subscriptionIdent',
-                "caption":   lang.SUBSCRIPTION_IDENTIFIER,
+                "caption": lang.SUBSCRIPTION_IDENTIFIER,
                 "lookup": {
                     dataSource: subscriptionIdentList,
                     valueExpr: 'subscriptionIdent',
@@ -200,76 +200,76 @@ export class CorrectiveActionService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'firstName',
-                "caption":      lang.FIRST_NAME,
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption": lang.FIRST_NAME,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'lastName',
-                "caption":      lang.LAST_NAME,
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption": lang.LAST_NAME,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'deptNum',
-                "caption":      lang.DEPARTMENT_NUMBER,
+                "alignment": 'center',
+                "dataField": 'deptNum',
+                "caption": lang.DEPARTMENT_NUMBER,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'deptName',
-                "caption":      lang.DEPARTMENT_NAME,
+                "alignment": 'center',
+                "dataField": 'deptName',
+                "caption": lang.DEPARTMENT_NAME,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'phone',
-                "caption":      lang.PHONE,
+                "alignment": 'center',
+                "dataField": 'phone',
+                "caption": lang.PHONE,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'phoneExtension',
-                "caption":      lang.PHONE_EXTENSION,
+                "alignment": 'center',
+                "dataField": 'phoneExtension',
+                "caption": lang.PHONE_EXTENSION,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'email',
-                "caption":      lang.EMAIL,
+                "alignment": 'center',
+                "dataField": 'email',
+                "caption": lang.EMAIL,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'personnelTitle',
-                "caption":      lang.TITLE_OCCUPATION,
+                "alignment": 'center',
+                "dataField": 'personnelTitle',
+                "caption": lang.TITLE_OCCUPATION,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "dataType":     'date',
-                "caption":      lang.DATE_REVISED,
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType": 'date',
+                "caption": lang.DATE_REVISED,
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly',
                 // "customizeText": e => e.value ? this.dateToFrmtDate(e.value) : ''
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang.REVISED_BY,
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang.REVISED_BY,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

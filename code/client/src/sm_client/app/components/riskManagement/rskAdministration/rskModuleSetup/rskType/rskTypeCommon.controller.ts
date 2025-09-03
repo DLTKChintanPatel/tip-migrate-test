@@ -34,7 +34,7 @@ export class RskTypeCommonController extends BaseComponentController {
 
     createLocalizationService(): LocalizationService {
         let options: LocalizationServiceType = {
-            "labelEditEnabled":     this.isUiLabelEditEnabled(),
+            "labelEditEnabled": this.isUiLabelEditEnabled(),
             "exceptionOccurred":    (message) => this.showMessage(message, MESSAGE_DIALOG_BOX.OK),
             "selectingNewLanguage": () => {
                 return this.isSelectingNewLanguageAllowed();
@@ -103,7 +103,7 @@ export class RskTypeCommonController extends BaseComponentController {
             this.checkTemplateExist(field);
         } else {
             let params: GetNotificationTemplateRequestDTO = {
-                "moduleType":   'RSK',
+                "moduleType": 'RSK',
                 "businessUnit": this.userData.businessUnit
             };
             this.tipSharedService.angularDataService.getNotificationTemplates(params).subscribe(data => {
@@ -157,7 +157,7 @@ export class RskTypeCommonController extends BaseComponentController {
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.checkShouldPreventStateChange(transitionInfo)) {
@@ -165,8 +165,8 @@ export class RskTypeCommonController extends BaseComponentController {
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

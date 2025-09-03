@@ -12,7 +12,7 @@ import { FmeNotificationComponent } from "./fmeNotification.component";
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { FmeNotificationComponent } from "./fmeNotification.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/fmenotification'])
+// this.router.navigate(['/fmenotification']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('fmeNotification')])
+// this.router.navigate([this.navigationService.getRouteForState('fmeNotification')]);

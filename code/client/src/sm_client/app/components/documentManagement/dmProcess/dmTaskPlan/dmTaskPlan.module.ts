@@ -37,6 +37,6 @@ import { TipTaskPlanCommonModule } from "src/sm_client/app/components/tipProcess
   }
 ]),
         DmTaskPlanComponent
-    ],
+    ]
 })
 export class DmTaskPlanModule {}

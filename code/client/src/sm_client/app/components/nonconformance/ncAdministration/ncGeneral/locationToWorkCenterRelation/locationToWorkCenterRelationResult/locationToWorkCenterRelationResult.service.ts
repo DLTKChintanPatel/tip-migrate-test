@@ -10,7 +10,7 @@ import { LocationWorkCenterRelSaveUpdateRequestDTO } from 'src/sm_client/app/com
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class LocationToWorkCenterRelationResultService {
     
@@ -19,52 +19,52 @@ export class LocationToWorkCenterRelationResultService {
     getRelationListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-				"id":	            'locationToWorkCenterRelationResultGrid1',
-                "alignment":        'center',
-                "dataField":        'workCenter',
-                "caption":          lang['WORK_CENTER'],
-                "cellTemplate":     "workCenterViewTemplate",
+				"id": 'locationToWorkCenterRelationResultGrid1',
+                "alignment": 'center',
+                "dataField": 'workCenter',
+                "caption": lang['WORK_CENTER'],
+                "cellTemplate": "workCenterViewTemplate",
                 "editCellTemplate": "workCenterEditTemplate"
             },
             {
-				"id":	        'locationToWorkCenterRelationResultGrid2',
-                "alignment":    'center',
-                "dataField":    'wcDesc',
-                "caption":      lang['DESCRIPTION'],
+				"id": 'locationToWorkCenterRelationResultGrid2',
+                "alignment": 'center',
+                "dataField": 'wcDesc',
+                "caption": lang['DESCRIPTION'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	        'locationToWorkCenterRelationResultGrid3',
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang['REVISED_BY'],
+				"id": 'locationToWorkCenterRelationResultGrid3',
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang['REVISED_BY'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	        'locationToWorkCenterRelationResultGrid4',
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "caption":      lang['DATE_REVISED'],
+				"id": 'locationToWorkCenterRelationResultGrid4',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang['DATE_REVISED'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	        'locationToWorkCenterRelationResultGrid5',
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
+				"id": 'locationToWorkCenterRelationResultGrid5',
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang['ORIGINATING_BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	        'locationToWorkCenterRelationResultGrid6',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT'],
+				"id": 'locationToWorkCenterRelationResultGrid6',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }];
         return columns;
     }

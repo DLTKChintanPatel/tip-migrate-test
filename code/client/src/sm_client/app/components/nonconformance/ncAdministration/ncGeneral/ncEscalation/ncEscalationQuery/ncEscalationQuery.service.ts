@@ -6,7 +6,7 @@ import { NcListEscalationRequestDTO } from 'src/sm_client/app/common/dataservice
 import { NcTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/ncTypeRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class NcEscalationQueryService {
   angularDataService: AngularDataService;
@@ -16,12 +16,12 @@ export class NcEscalationQueryService {
   }
 
   getNcTypeListForCodeMaintenance( params: NcTypeRequestDTO ) {
-    return this.angularDataService.getNcTypeListForCodeMaintenance(params)
+    return this.angularDataService.getNcTypeListForCodeMaintenance(params);
       .pipe(map(response => response.body));
   }
 
   getNcListForEsca( params: NcListEscalationRequestDTO ) {
-    return this.angularDataService.getNcListForEsca(params)
+    return this.angularDataService.getNcListForEsca(params);
       .pipe(map(response => response.body));
   }
 }

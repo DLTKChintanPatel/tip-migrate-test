@@ -18,7 +18,7 @@ import { ViewTransactionsCommonController } from './viewTransactionsCommon.contr
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class ViewTransactionsComponent extends ViewTransactionsCommonController implements OnInit, OnDestroy {
     screenIsViewOnly: boolean;

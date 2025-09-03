@@ -32,7 +32,7 @@ import { SfeDeviceApprovalModule } from './sfeDeviceApproval/sfeDeviceApproval.m
     path: '',
     component: SfeTcManageIndentureModule
   }
-])
+]);
     ]
 })
 export class SfeTraceableConfigurationModule {}

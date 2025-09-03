@@ -29,7 +29,7 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
         LocationFindFormModule,
         ReassigneeFindFormModule,
         NcTypeSetupApprovalGroup
-    ],
+    ]
 })
 class NcTypeSetupApprovalGroupModule { }
 

@@ -9,25 +9,25 @@ export type TcmWorkOrderRelationDomainEventType = "TCM_WORK_ORDER_RECORD_CHANGED
     providedIn: 'root'
 })
 export class TcmWorkOrderRelationDomain extends EventQueueService<TcmWorkOrderRelationDomainEventType, any> implements DomainInterface {
-    userData: any;
-    currentInputField: TCMWORelationDTO; 
-    originalGridData: TCMWORelationDTO[]; 
-    firstLoad: boolean;
-    currentRecordIndex: number;
-    currentSelectedRecord: TCMWORelationDTO; 
-    currentTcmWorkOrderGridResults: TCMWORelationDTO[]; 
-    saveDataDisable: boolean;
-    isDataModified: boolean;
-    deleteDisable: boolean;
-    createNewDisable: boolean;
-    isCopyHeaderDisable: boolean;
-    reactivateDisable: boolean;
-    auditTrailDisable: boolean;
-    isCreatingNewSpecificInstruction: boolean;
-    currentSelectedModule: string;
-    accessTypeChanged: boolean;
-    canSubmit: boolean;
-    currentBuffer: any[]; 
+    userData: any,
+    currentInputField: TCMWORelationDTO,
+    originalGridData: TCMWORelationDTO[],
+    firstLoad: boolean,
+    currentRecordIndex: number,
+    currentSelectedRecord: TCMWORelationDTO,
+    currentTcmWorkOrderGridResults: TCMWORelationDTO[],
+    saveDataDisable: boolean,
+    isDataModified: boolean,
+    deleteDisable: boolean,
+    createNewDisable: boolean,
+    isCopyHeaderDisable: boolean,
+    reactivateDisable: boolean,
+    auditTrailDisable: boolean,
+    isCreatingNewSpecificInstruction: boolean,
+    currentSelectedModule: string,
+    accessTypeChanged: boolean,
+    canSubmit: boolean,
+    currentBuffer: any[],
     buttonDisableState: { first: boolean; prev: boolean; next: boolean; last: boolean; new: boolean; delete: boolean; accept: boolean; cancel: boolean; }; 
     mode: string;
 
@@ -56,7 +56,7 @@ export class TcmWorkOrderRelationDomain extends EventQueueService<TcmWorkOrderRe
     initializeDomain() {
         this.currentInputField = {
             "parentWorkOrder": "",
-            "childWorkOrder":  ""
+            "childWorkOrder": ""
         };
         this.originalGridData = [];
         this.firstLoad = true;
@@ -94,7 +94,7 @@ export class TcmWorkOrderRelationDomain extends EventQueueService<TcmWorkOrderRe
                 "prev":   index == 0,
                 "next":   index == (this.originalGridData.length - 1),
                 "last":   index == (this.originalGridData.length - 1),
-                "new":    false,
+                "new": false,
                 "delete": (this.originalGridData.length == 0) ||
                         (this.currentRecordIndex == -1),
                 "accept": true,
@@ -103,11 +103,11 @@ export class TcmWorkOrderRelationDomain extends EventQueueService<TcmWorkOrderRe
         } else {
             // when grid has only 1 row or no rows
             this.buttonDisableState = {
-                "first":  true,
-                "prev":   true,
-                "next":   true,
-                "last":   true,
-                "new":    false,
+                "first": true,
+                "prev": true,
+                "next": true,
+                "last": true,
+                "new": false,
                 "delete": (this.originalGridData.length == 0) ||
                         (this.currentRecordIndex == -1),
                 "accept": true,
@@ -118,11 +118,11 @@ export class TcmWorkOrderRelationDomain extends EventQueueService<TcmWorkOrderRe
     
     setNewModeButtonState() {
         this.buttonDisableState = {
-            "first":  true,
-            "prev":   true,
-            "next":   true,
-            "last":   true,
-            "new":    true,
+            "first": true,
+            "prev": true,
+            "next": true,
+            "last": true,
+            "new": true,
             "delete": true,
             "accept": false,
             "cancel": false
@@ -131,11 +131,11 @@ export class TcmWorkOrderRelationDomain extends EventQueueService<TcmWorkOrderRe
 
     setEditModeButtonState() {
         this.buttonDisableState = {
-            "first":  true,
-            "prev":   true,
-            "next":   true,
-            "last":   true,
-            "new":    true,
+            "first": true,
+            "prev": true,
+            "next": true,
+            "last": true,
+            "new": true,
             "delete": true,
             "accept": false,
             "cancel": false

@@ -20,15 +20,15 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent
-  ],
+  ]
     
   })
 export class FactoryToOperationRelation extends BaseComponentController implements OnInit, OnDestroy{
-    factoryToOperationRelationService: FactoryToOperationRelationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: FactoryToOperationRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    factoryToOperationRelationService: FactoryToOperationRelationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: FactoryToOperationRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -58,8 +58,7 @@ export class FactoryToOperationRelation extends BaseComponentController implemen
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].FACTORY_TO_OPERATION_RELATION);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }

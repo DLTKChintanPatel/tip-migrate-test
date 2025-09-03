@@ -10,19 +10,19 @@ import { EventAuditAtRevisionResponseDTO } from "src/sm_client/app/common/datase
 import { EventListResponseDTO } from "src/sm_client/app/common/dataservice/dto/eventListResponseDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class TcManageIndentureEventHistoryService {
 
     constructor(public angularDataService: AngularDataService) {}
 
     getEventAuditAtRevision(params: EventAuditAtRevisionRequestDTO): Observable<EventAuditAtRevisionResponseDTO> {
-        return this.angularDataService.getEventAuditAtRevision(params)
+        return this.angularDataService.getEventAuditAtRevision(params);
             .pipe(map(response => response.body));
     }
 
     getEventList(params: EventListRequestDTO): Observable<EventListResponseDTO> {
-        return this.angularDataService.getEventList(params)
+        return this.angularDataService.getEventList(params);
             .pipe(map(response => response.body));
     }
 
@@ -31,14 +31,14 @@ export class TcManageIndentureEventHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'eventType',
-                "dataType":  'string',
-                "caption":   lang['EVENT_TYPE']
+                "dataType": 'string',
+                "caption": lang['EVENT_TYPE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'description',
-                "dataType":  'string',
-                "caption":   lang['DESCRIPTION']
+                "dataType": 'string',
+                "caption": lang['DESCRIPTION']
             }];
     }
 }

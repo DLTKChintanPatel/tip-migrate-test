@@ -5,7 +5,7 @@ import { Get5WhyPopupRequestDTO } from "src/sm_client/app/common/dataservice/dto
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class WhyPopUpAuditService {
     constructor(public angularDataService: AngularDataService) {
@@ -19,22 +19,22 @@ export class WhyPopUpAuditService {
     getAuditTrailGridColumns(lang: Map<string, string>): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'revision',
+				"id": 'revision',
                 alignment: 'center',
                 dataField: 'revision',
                 caption: lang['REVISION']
             },
             {
-				"id":	'dateModified',
+				"id": 'dateModified',
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang['DATE_REVISED']
             },
             {
-				"id":	'whoModified',
+				"id": 'whoModified',
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption: lang['REVISED_BY'],
+                caption: lang['REVISED_BY']
                 
             }
         ]

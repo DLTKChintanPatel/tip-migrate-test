@@ -8,12 +8,12 @@ import { RskIdentificationComponent } from "src/sm_client/app/components/riskMan
 
   name: "app.rsktype.rsktypeuiconfig.rskidentification",
   url: "/rskidentification",
-  component: RskIdentificationComponent,
+  component: RskIdentificationComponent
 };
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { RskIdentificationComponent } from "src/sm_client/app/components/riskMan
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rskidentification'])
+// this.router.navigate(['/rskidentification']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskTypeUiConfigRskIdentification')])
+// this.router.navigate([this.navigationService.getRouteForState('rskTypeUiConfigRskIdentification')]);

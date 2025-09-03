@@ -6,7 +6,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { CorrectiveActionCodeUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/correctiveActionCodeUpdateRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })  
 export class CorrectiveActionCodeFormViewService {
     angularDataService: AngularDataService;

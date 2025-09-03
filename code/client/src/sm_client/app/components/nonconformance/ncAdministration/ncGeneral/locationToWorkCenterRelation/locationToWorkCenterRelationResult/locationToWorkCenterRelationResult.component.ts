@@ -31,20 +31,20 @@ import { GLocationWorkCenterRel } from 'src/sm_client/app/common/dataservice/dom
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class LocationToWorkCenterRelationResultComponent extends LocationToWorkCenterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    relationGridHelper: GridHelper;
-    relationGridConfig: TipGridConfig<LocationWorkCenterRelDTO>;
-    relationGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    relationGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    relationGridData: LocationWorkCenterRelDTO[];
-    selectedRelationIndex: number;
-    selectedRelation: LocationWorkCenterRelDTO;
-    selectedRelationOriginalData: LocationWorkCenterRelDTO;
-    relationNewRecord: boolean;
-    relationDataEdited: boolean;
-    insertMultiple: boolean;
+    relationGridHelper: GridHelper,
+    relationGridConfig: TipGridConfig<LocationWorkCenterRelDTO>,
+    relationGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    relationGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    relationGridData: LocationWorkCenterRelDTO[],
+    selectedRelationIndex: number,
+    selectedRelation: LocationWorkCenterRelDTO,
+    selectedRelationOriginalData: LocationWorkCenterRelDTO,
+    relationNewRecord: boolean,
+    relationDataEdited: boolean,
+    insertMultiple: boolean,
     disableDeleteButton: boolean;
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     duplicateWorkCenterList: string[];
@@ -85,10 +85,10 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
     loadRelationGridData(): void {
         if (this.domain.currentSelectedRecord?.locateCode) {
             let params: LocationCodeListRequestDTO = {
-                "locateCode":   this.domain.currentSelectedRecord.locateCode,
+                "locateCode": this.domain.currentSelectedRecord.locateCode,
                 "businessUnit": this.userData.businessUnit == this.userData.masterBusinessUnit ? 
-                                this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":     this.domain.userData.usingChildren
+                                this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+                "queryLbu": this.domain.userData.usingChildren
             };
             this.relationService.getRelationRecordList(params).subscribe(data => {
                 if (data.message) {
@@ -104,8 +104,8 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
         let gridConfig: TipGridConfig<LocationWorkCenterRelDTO> = GridComponent.getGridDefaultConfig(this.relationGridContainer);
         gridConfig.columns = this.relationService.getRelationListGridColumns(this.vari[0]);
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
 
         let superOnContentReady: any = gridConfig.onContentReady;
@@ -199,9 +199,9 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
                         this.duplicateWorkCenterList.push(gworkCenterCode.workCenter);
                     } else {
                         let newRelation: GLocationWorkCenterRel = {
-                            "locateCode":       this.domain.currentSelectedRecord.locateCode,
-                            "workCenter":      gworkCenterCode.workCenter,
-                            "businessUnit":     this.userData.businessUnit
+                            "locateCode": this.domain.currentSelectedRecord.locateCode,
+                            "workCenter": gworkCenterCode.workCenter,
+                            "businessUnit": this.userData.businessUnit
                         };
                         relListToSave.push(newRelation);
                     }
@@ -223,11 +223,11 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
 
     saveRelationChanges(relList: GLocationWorkCenterRel[]) : void {
         let params: LocationWorkCenterRelSaveUpdateRequestDTO = {
-            "locateCode":             this.domain.currentSelectedRecord.locateCode,
+            "locateCode": this.domain.currentSelectedRecord.locateCode,
             "locationWorkCenterRelList": relList,
             "businessUnit":           this.userData.businessUnit == this.userData.masterBusinessUnit ? 
-                                      this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":               this.domain.userData.usingChildren
+                                      this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            "queryLbu": this.domain.userData.usingChildren
         };
         this.relationService.updateSaveRelationRecord(params).subscribe(data => {
             if (data.message) {
@@ -263,10 +263,10 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
         this.relationNewRecord = true;
         this.relationDataEdited = true;
         let newRelation: LocationWorkCenterRelDTO = {
-            "locateCode":       this.domain.currentSelectedRecord.locateCode,
-            "businessUnit":     this.userData.businessUnit,
-            "whoModified":      this.userData.loginId,
-            "dateModified":     dateToFrmtDate(new Date()),
+            "locateCode": this.domain.currentSelectedRecord.locateCode,
+            "businessUnit": this.userData.businessUnit,
+            "whoModified": this.userData.loginId,
+            "dateModified": dateToFrmtDate(new Date())
         };
         this.relationGridData.push(newRelation);
         this.selectedRelation = newRelation;
@@ -317,7 +317,7 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
         let params: LocationWorkCenterRelDeleteRequestDTO = {
             "locationWorkCenterRel": this.selectedRelation,
             "businessUnit":       this.userData.businessUnit == this.userData.masterBusinessUnit ? 
-                                  this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit
+                                  this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
         };
         this.relationService.deleteRelationRecord(params).subscribe(data => {
             if (data.message) {
@@ -354,12 +354,12 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
     }
 
     disabledCreateRelation(): boolean {
-        return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly()
+        return !this.domain.currentSelectedRecord || this.relationDataEdited || this.domain.isViewOnly();
             || !this.canEditRelationRecordBasedOnBu(this.domain.currentSelectedRecord.businessUnit);
     }
 
     disabledDeleteRelation(): boolean {
-        return !this.domain.currentSelectedRecord || this.relationDataEdited  || this.domain.isViewOnly() 
+        return !this.domain.currentSelectedRecord || this.relationDataEdited  || this.domain.isViewOnly();
             || this.disableDeleteButton || (this.userData.businessUnit != this.selectedRelation?.businessUnit);
     }
 
@@ -370,16 +370,16 @@ export class LocationToWorkCenterRelationResultComponent extends LocationToWorkC
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     this.showMessageBox("SAVE_DATA_WARNING", this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -8,7 +8,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class DefectToFactoryRelationFactoryCodeService {
@@ -40,58 +40,58 @@ export class DefectToFactoryRelationFactoryCodeService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'defectToFactoryRelationFactoryCodeGrid1',
-                "alignment":    'center',
-                "dataField":    'factoryCode',
-                "caption":      lang["FACTORY_CODE"],
+				"id": 'defectToFactoryRelationFactoryCodeGrid1',
+                "alignment": 'center',
+                "dataField": 'factoryCode',
+                "caption": lang["FACTORY_CODE"],
                 //"customizeText": (e) => e.value ? e.value.toUpperCase() : null,
                 "cellTemplate": "factoryCodeViewTemplate",
                 "editCellTemplate": "factoryCodeEditTemplate",
-                "validationRules":  [
+                "validationRules": [,
                     {
-                        "type":    "required",
+                        "type": "required",
                         "message": lang["ENTER_VALID_FACTORY_CODE"]
                     }]
             },
             {
-				"id":	'defectToFactoryRelationFactoryCodeGrid2',
-                "alignment":    'center',
-                "dataField":    'factoryDesc',
-                "caption":      lang["DESCRIPTION"],
+				"id": 'defectToFactoryRelationFactoryCodeGrid2',
+                "alignment": 'center',
+                "dataField": 'factoryDesc',
+                "caption": lang["DESCRIPTION"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'defectToFactoryRelationFactoryCodeGrid3',
-                "alignment":    'center',
-                "dataField":    'whoModified', // ? 'whoModified' : null, // MIGRATION: Always truthy expression fixed
-                "caption":      lang["REVISED_BY"],
+				"id": 'defectToFactoryRelationFactoryCodeGrid3',
+                "alignment": 'center',
+                "dataField": 'whoModified', // ? 'whoModified' : null, // MIGRATION: Always truthy expression fixed,
+                "caption": lang["REVISED_BY"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'defectToFactoryRelationFactoryCodeGrid4',
-                "alignment":    'center',
-                "dataField":    'dateModified', // ? 'dateModified' : null, // MIGRATION: Always truthy expression fixed
-                "caption":      lang["DATE_REVISED"],
+				"id": 'defectToFactoryRelationFactoryCodeGrid4',
+                "alignment": 'center',
+                "dataField": 'dateModified', // ? 'dateModified' : null, // MIGRATION: Always truthy expression fixed,
+                "caption": lang["DATE_REVISED"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'defectToFactoryRelationFactoryCodeGrid5',
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang["ORIGINATING_BUSINESS_UNIT"],
+				"id": 'defectToFactoryRelationFactoryCodeGrid5',
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang["ORIGINATING_BUSINESS_UNIT"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'defectToFactoryRelationFactoryCodeGrid6',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang["BUSINESS_UNIT"],
+				"id": 'defectToFactoryRelationFactoryCodeGrid6',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang["BUSINESS_UNIT"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }]
         return columns;
     }

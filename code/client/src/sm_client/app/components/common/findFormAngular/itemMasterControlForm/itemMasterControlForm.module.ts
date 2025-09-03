@@ -21,7 +21,7 @@ import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipI
     ],
     exports: [
         ItemMasterControlFindFormComponent
-    ],
+    ]
 })
 class ItemMasterControlFindFormModule { }
 

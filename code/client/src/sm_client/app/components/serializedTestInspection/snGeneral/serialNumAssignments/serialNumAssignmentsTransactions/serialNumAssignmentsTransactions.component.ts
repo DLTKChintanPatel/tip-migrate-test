@@ -23,11 +23,11 @@ import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/
         GridComponent,        FormsModule
     ],    })
 export class SerialNumAssignmentsTransactions extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    transGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    transGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    transGridData: TraceElemTransactionsQueryResponseObj[];
-    transGridConfig: TipGridConfig<TraceElemTransactionsQueryResponseObj>;
-    gridHelper: GridHelper;
+    transGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    transGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    transGridData: TraceElemTransactionsQueryResponseObj[],
+    transGridConfig: TipGridConfig<TraceElemTransactionsQueryResponseObj>,
+    gridHelper: GridHelper,
     selectedGridRow: TraceElemTransactionsQueryResponseObj;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -109,8 +109,8 @@ export class SerialNumAssignmentsTransactions extends SerialNumAssignmentsCommon
             let params = {
                 "serialNumber": this.domain.selectedListRow.serialnum,
                 "businessUnit": this.domain.selectedListRow.businessUnit,
-                "partNumber":   this.domain.selectedListRow.partNumber,
-                "rStatus":      null
+                "partNumber": this.domain.selectedListRow.partNumber,
+                "rStatus": null
             };
             this.serialNumAssignmentsTransactionsService.getTraceElemTransactionsQueryResult(params).subscribe(data =>{
                 if (data.message) {

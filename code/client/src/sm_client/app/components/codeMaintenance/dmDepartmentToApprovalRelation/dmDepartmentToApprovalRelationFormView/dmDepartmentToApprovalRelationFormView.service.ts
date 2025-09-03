@@ -9,7 +9,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { DmDepartmentToApprovalRelationFormView } from './dmDepartmentToApprovalRelationFormView.component';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class DmDepartmentToApprovalRelationFormViewService {
@@ -20,17 +20,17 @@ export class DmDepartmentToApprovalRelationFormViewService {
     }
 
     getGDepartmentToApprovalList(params: GDepartmentsRequestDTO) {
-        return this.angularDataService.getGDepartmentToApprovalList(params)
+        return this.angularDataService.getGDepartmentToApprovalList(params);
         .pipe(map(response => response.body));;
     }
 
     deleteGDeptToApprovalRecord(params: GDepartmentToAprovalRequestDTO) {
-    return this.angularDataService.deleteGDeptToApprovalRecord(params)
+    return this.angularDataService.deleteGDeptToApprovalRecord(params);
     .pipe(map(response => response.body));;
     }
 
     updateGDepartmentToApprovalList(params: UpdateDerpartmentToApprovalRelationRequestDTO ) {
-    return this.angularDataService.updateGDepartmentToApprovalList(params)
+    return this.angularDataService.updateGDepartmentToApprovalList(params);
     .pipe(map(response => response.body));;
     }
 
@@ -38,24 +38,24 @@ export class DmDepartmentToApprovalRelationFormViewService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'dmDepartmentToApprovalRelationFormViewGrid1',
-                "alignment":    'center',
-                "dataField":    'approvalGroup',
-                "caption":      lang["PERSONAPPROVAL_GROUP"],
+				"id": 'dmDepartmentToApprovalRelationFormViewGrid1',
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "caption": lang["PERSONAPPROVAL_GROUP"],
                 "cellTemplate": "approvalGroupViewTemplate",
-                "editCellTemplate": "approvalGroupEditTemplate",
+                "editCellTemplate": "approvalGroupEditTemplate"
             },
             {
-				"id":	'dmDepartmentToApprovalRelationFormViewGrid2',
-                "alignment":    'center',
-                "dataField":    'asmntOrder',
-                "caption":      lang["ASSIGNMENT_ORDER"],
+				"id": 'dmDepartmentToApprovalRelationFormViewGrid2',
+                "alignment": 'center',
+                "dataField": 'asmntOrder',
+                "caption": lang["ASSIGNMENT_ORDER"]
             },
 			{
-				"id":	'dmDepartmentToApprovalRelationFormViewGrid3',
-                "alignment":    'center',
-                "dataField":    'approvals',
-                "caption":      lang["APPROVAL"],
+				"id": 'dmDepartmentToApprovalRelationFormViewGrid3',
+                "alignment": 'center',
+                "dataField": 'approvals',
+                "caption": lang["APPROVAL"],
                 "dataType": 'boolean',
                 calculateCellValue: function (data) {
                     let cellValue = (data.approvals == 'T' || data.approvals == true) ? true : false;
@@ -63,9 +63,9 @@ export class DmDepartmentToApprovalRelationFormViewService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'notification',
-                "caption":      lang["NOTIFICATION"],
+                "alignment": 'center',
+                "dataField": 'notification',
+                "caption": lang["NOTIFICATION"],
                 "dataType": 'boolean',
                 calculateCellValue: function (data) {
                     let cellValue = (data.notification == 'T' || data.notification == true) ? true : false;
@@ -73,23 +73,23 @@ export class DmDepartmentToApprovalRelationFormViewService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'revisedBy',
-                "caption":      lang["REVISED_BY"],
-                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption": lang["REVISED_BY"],
+                "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateRevised',
-                "caption":      lang["REVISED_DATE"],
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "caption": lang["REVISED_DATE"],
                 "allowEditing": false,
-                "dataType" : 'date'
+                "dataType" !: 'date';
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang["BUSINESS_UNIT"],
-                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang["BUSINESS_UNIT"],
+                "allowEditing": false
             }]
         return columns;
     }

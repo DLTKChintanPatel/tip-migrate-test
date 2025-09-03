@@ -25,6 +25,6 @@ import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZo
         DxHtmlEditorModule,
         TipZoomMemoFormModule,
         ChProcessReportTypeBodyAndClosing
-    ],
+    ]
 })
 export class ChProcessReportTypeBodyAndClosingModule { }

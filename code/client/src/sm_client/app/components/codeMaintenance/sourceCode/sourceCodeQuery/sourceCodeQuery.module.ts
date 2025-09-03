@@ -31,7 +31,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMai
   }
 ]),
         SourceCodeQuery
-    ],
+    ]
 })
 class SourceCodeQueryModule { }
 

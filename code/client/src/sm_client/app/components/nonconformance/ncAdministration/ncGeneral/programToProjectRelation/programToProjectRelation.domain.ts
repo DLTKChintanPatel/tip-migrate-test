@@ -13,26 +13,26 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ProgramToProjectRelationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ProgramToProjectRelationDomain extends EventQueueService<ProgramToProjectRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ProgramToProjectRelationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
-    recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
-    newRecord: boolean;
-    queryData: ProgramToProjectRelationQuery; //Add properties, or create a separate type for queryData
-    userData: ProgramToProjectRelationQuery;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    programProjectData: ProgramProjectRelDTO[];
-    usingChildren: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (TempEmptyModel) [],
+    recordEdited: boolean,
+    currentSelectedRecord: TempEmptyModel,
+    originalGridData: (TempEmptyModel) [],
+    newRecord: boolean,
+    queryData: ProgramToProjectRelationQuery; //Add properties, or create a separate type for queryData;
+    userData: ProgramToProjectRelationQuery,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    programProjectData: ProgramProjectRelDTO[],
+    usingChildren: boolean,
     screenIsViewOnly: boolean;
 
     constructor () {
@@ -53,19 +53,19 @@ export class ProgramToProjectRelationDomain extends EventQueueService<ProgramToP
         baseUrl = baseUrl + "." + baseScreenName;
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      baseUrl + "query",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": baseUrl + "query",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      baseUrl + "list",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": baseUrl + "list",
+                "title": "LIST"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      baseUrl + "projectcode",
-                "title":    formViewTitle
+                "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url": baseUrl + "projectcode",
+                "title": formViewTitle
             }
         ]
     }
@@ -190,7 +190,7 @@ export class ProgramToProjectRelationDomain extends EventQueueService<ProgramToP
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             programCode: null
         };
     }

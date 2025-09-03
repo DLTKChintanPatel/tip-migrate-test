@@ -29,11 +29,11 @@ export class FailureModeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<FailureModeFindFormEvent>();
     multiSelect: boolean = false;
-    findForm: FailureModeFindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
-    failureModeMRUValues: string[];
+    findForm: FailureModeFindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
+    failureModeMRUValues: string[],
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -48,16 +48,16 @@ export class FailureModeFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'failureModeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickFailureModeOkFunction.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -67,12 +67,12 @@ export class FailureModeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'failureMode',
-                "caption":   this.lang.FAILURE_MODE
+                "caption": this.lang.FAILURE_MODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -83,8 +83,8 @@ export class FailureModeFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
 
         let params = {
-            "failureMode":  this.findForm.failureMode,
-            "rStatus":      'A',
+            "failureMode": this.findForm.failureMode,
+            "rStatus": 'A',
             "businessUnit": this.userData.businessUnit
         };
         this.angularDataService.getFailureModeList(params).subscribe(data => {
@@ -100,7 +100,7 @@ export class FailureModeFindFormComponent implements OnInit {
     }
 
     clickFailureModeOkFunction() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

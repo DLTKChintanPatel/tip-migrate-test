@@ -19,41 +19,41 @@ export type CaTypeDomainEventTypes =
     'SAVE_CONFIGURATION';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
 export class CaTypeDomain extends EventQueueService<CaTypeDomainEventTypes, any> implements DomainInterface, RelationTabDomainInterface {
-    dataToConvert: string[];
-    localizationService: LocalizationService;
-    saveDataWarningModalActive: boolean;
-    recordEdited: boolean;
-    newRecord: boolean;
-    relationDataEdited: boolean;
-    saveDataDisable: boolean;
-    isScreenReadOnly: boolean;
-    savedIsScreenReadOnly: boolean;
-    isCommentsUpdated: boolean;
-    comments: string
-    currentRecordIndex: number;
-    currentSelectedRecord: CaType | CaTypeHist | any;
-    currentSelectedRecordOriginalData: CaType | CaTypeHist;
-    caTypeGridOriginalData: CaType[] | CaTypeHist[] | any;
-    caTypeGridData: CaType[] | CaTypeHist[] | any;
-    caTypeGridResults: CaType[] | CaTypeHist[];
-    savedCurrentRecordIndex: number;
-    savedCurrentSelectedRecord: CaType | CaTypeHist;
-    savedCaTypeGridOriginalData: CaType[] | CaTypeHist[];
-    savedCaTypeGridData: CaType[] | CaTypeHist[];
-    savedCaTypeGridResults: CaType[] | CaTypeHist[];
-    showHistory: boolean;
-    mapSource: any;
-    timeOfDayWarn: boolean;
-    allAttachmentBarComponents: TipAttachmentBarComponent[];
-    businessUnit: string;
-    gridSettings: any;
-    dataGrid: any;
-    caTypeGridDataSource: TipGridDataSource<any>;
-    caTypeFilterValue: any;
-    savedCaTypeFilterValue: string;
+    dataToConvert: string[],
+    localizationService: LocalizationService,
+    saveDataWarningModalActive: boolean,
+    recordEdited: boolean,
+    newRecord: boolean,
+    relationDataEdited: boolean,
+    saveDataDisable: boolean,
+    isScreenReadOnly: boolean,
+    savedIsScreenReadOnly: boolean,
+    isCommentsUpdated: boolean,
+    comments: string,
+    currentRecordIndex: number,
+    currentSelectedRecord: CaType | CaTypeHist | any,
+    currentSelectedRecordOriginalData: CaType | CaTypeHist,
+    caTypeGridOriginalData: CaType[] | CaTypeHist[] | any,
+    caTypeGridData: CaType[] | CaTypeHist[] | any,
+    caTypeGridResults: CaType[] | CaTypeHist[],
+    savedCurrentRecordIndex: number,
+    savedCurrentSelectedRecord: CaType | CaTypeHist,
+    savedCaTypeGridOriginalData: CaType[] | CaTypeHist[],
+    savedCaTypeGridData: CaType[] | CaTypeHist[],
+    savedCaTypeGridResults: CaType[] | CaTypeHist[],
+    showHistory: boolean,
+    mapSource: any,
+    timeOfDayWarn: boolean,
+    allAttachmentBarComponents: TipAttachmentBarComponent[],
+    businessUnit: string,
+    gridSettings: any,
+    dataGrid: any,
+    caTypeGridDataSource: TipGridDataSource<any>,
+    caTypeFilterValue: any,
+    savedCaTypeFilterValue: string,
 	firstLoad: boolean;
 
     constructor () {
@@ -81,24 +81,24 @@ export class CaTypeDomain extends EventQueueService<CaTypeDomainEventTypes, any>
         this.allAttachmentBarComponents = [];
         this.currentSelectedRecord = {
             "caTypeExt": {
-                "notiTempltWarnUser":      'Default CA Escalation Template',
-                "notiTempltEscalation":    'Default CA Escalation Template',
-                "notiTempltAssigned":      'Default CA Escalation Template',
-                "notiTempltApproved":      'Default CA Escalation Template',
+                "notiTempltWarnUser": 'Default CA Escalation Template',
+                "notiTempltEscalation": 'Default CA Escalation Template',
+                "notiTempltAssigned": 'Default CA Escalation Template',
+                "notiTempltApproved": 'Default CA Escalation Template',
                 "notiTempltTaskCompleted": 'Default CA Escalation Template',
-                "notiTempltReassigned":    'Default CA Notification Template',
-                "useEmailForCa":           'T',
-                'reqTaskActionDueDate':    'F',
-                'statusForTaskEmail':      'P',
-                'sendTaskEmailAssigned':   'T',
-                'sendTaskEmailApproved':   'F',
-                'sendTaskEmailPrior':      'F',
-                'ownerValidate':           'O',
+                "notiTempltReassigned": 'Default CA Notification Template',
+                "useEmailForCa": 'T',
+                'reqTaskActionDueDate'!: 'F';
+                'statusForTaskEmail'!: 'P';
+                'sendTaskEmailAssigned'!: 'T';
+                'sendTaskEmailApproved'!: 'F';
+                'sendTaskEmailPrior'!: 'F';
+                'ownerValidate'!: 'O';
                 "editOwnerWoReverseValue": "",
-                "discrepancyDesc":         "",
-                "discrepancyDescTable":    null,
-                "followUpDesc":            "",
-                "followUpDescTable":       ""
+                "discrepancyDesc": "",
+                "discrepancyDescTable": null,
+                "followUpDesc": "",
+                "followUpDescTable": ""
             }
         };
         this.caTypeGridOriginalData = [];
@@ -118,7 +118,7 @@ export class CaTypeDomain extends EventQueueService<CaTypeDomainEventTypes, any>
     createMapSource() {
         // this.caTypeGridDataSource.refreshMapSource();
         this.mapSource =  new DataSource( {
-            "store":    this.caTypeGridData.slice(),
+            "store": this.caTypeGridData.slice(),
             "paginate": false
         });
 

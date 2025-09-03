@@ -14,7 +14,7 @@ import { GenericCodeMaintenanceListModule } from "../../genericCodeMaintenance/g
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DmCategoryList
-    ],
+    ]
 })
 class DmCategoryListModule { }
 

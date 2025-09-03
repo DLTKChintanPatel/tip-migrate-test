@@ -6,7 +6,7 @@ import { CauseCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/
 import { InterfaceProfileRequestDTO } from 'src/sm_client/app/common/dataservice/dto/interfaceProfileRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class CauseCodeService {
@@ -17,12 +17,12 @@ export class CauseCodeService {
   }
 
   saveUpdateCauseCode(params: CauseCodeUpdateRequestDTO) {
-    return this.angularDataService.saveUpdateCauseCode(params)
+    return this.angularDataService.saveUpdateCauseCode(params);
         .pipe(map(response => response.body));
   }
 
   getInterFaceProfile(params: InterfaceProfileRequestDTO) {
-    return this.angularDataService.getInterFaceProfile(params)
+    return this.angularDataService.getInterFaceProfile(params);
         .pipe(map(response => response.body));
   }
 }

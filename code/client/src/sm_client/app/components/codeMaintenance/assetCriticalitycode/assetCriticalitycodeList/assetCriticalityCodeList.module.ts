@@ -18,7 +18,7 @@ import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/c
   }
 ]),
         AssetCriticalityCodeList
-    ],
+    ]
 })
 class AssetCriticalityCodeListModule { }
 

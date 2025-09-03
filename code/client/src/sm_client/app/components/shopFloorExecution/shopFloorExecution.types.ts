@@ -200,8 +200,8 @@ export type SfeCustomElementsInfo = {
 }
 
 export type ValidationFailObj = {
-    message: string;
-    failedField: string;
+    message: string,
+    failedField: string,
     isActionRequired: boolean;
 }
 
@@ -212,8 +212,8 @@ export type DataSegmentListingValidationObj = {
 }
 
 export type OpStepObj = {
-    operationStep: GWorkOrderOperationSteps;
-    workOrder: GWorkOrders;
+    operationStep: GWorkOrderOperationSteps,
+    workOrder: GWorkOrders,
     operationCode: GOperation;
 }
 
@@ -264,7 +264,7 @@ export type IssuedQuantityMapEntry = {
     lowerRecord?: TcLowerLevel, 
     reached?: boolean,
     issuedQuantityChange?: number,
-    lowerLevelTransactionType?: TCMAllocationStatusDTO,
+    lowerLevelTransactionType?: TCMAllocationStatusDTO
 }
 
 export type SfeTestInspCreateSetup = TestInspectCreateSetupResponseDTO & {

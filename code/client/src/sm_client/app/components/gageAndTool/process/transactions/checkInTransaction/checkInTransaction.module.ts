@@ -44,7 +44,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FromSupplierModule,
         TransferInModule,
         CheckInTransactionComponent
-    ],
+    ]
 })
 export class CheckInTransactionModule {}
 

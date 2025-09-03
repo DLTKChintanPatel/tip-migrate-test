@@ -29,8 +29,8 @@ export class ManufacturerFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<ManufacturerFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: ManufacturerFindFormType;
-    userData: any;
+    findFormData: ManufacturerFindFormType,
+    userData: any,
     gridInfo: FindFormGridInfo<GManufacturer> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -41,20 +41,20 @@ export class ManufacturerFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = "manufacturerListGridContainer";
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(,
                 gridContainer, 
                 this.getManufacturerListGridColumns(), 
                 this.multiSelect, 
-                this.manufacturerGridClickOK.bind(this)
+                this.manufacturerGridClickOK.bind(this);
                 ),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -63,107 +63,107 @@ export class ManufacturerFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'manufacturer',
-                "caption":   this.lang.MANUFACTURER,
+                "caption": this.lang.MANUFACTURER
             },
             {
                 "alignment": 'center',
                 "dataField": 'manufacturerDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'add1',
-                "caption":   this.lang.ADDRESS_1,
+                "caption": this.lang.ADDRESS_1
             },
             {
                 "alignment": 'center',
                 "dataField": 'add2',
-                "caption":   this.lang.ADDRESS_2,
+                "caption": this.lang.ADDRESS_2
             },
             {
                 "alignment": 'center',
                 "dataField": 'add3',
-                "caption":   this.lang.ADDRESS_3,
+                "caption": this.lang.ADDRESS_3
             },
             {
                 "alignment": 'center',
                 "dataField": 'add4',
-                "caption":   this.lang.ADDRESS_4,
+                "caption": this.lang.ADDRESS_4
             },
             {
                 "alignment": 'center',
                 "dataField": 'add5',
-                "caption":   this.lang.ADDRESS_5,
+                "caption": this.lang.ADDRESS_5
             },
             {
                 "alignment": 'center',
                 "dataField": 'add6',
-                "caption":   this.lang.ADDRESS_6,
+                "caption": this.lang.ADDRESS_6
             },
             {
                 "alignment": 'center',
                 "dataField": 'city',
-                "caption":   this.lang.CITY,
+                "caption": this.lang.CITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'state',
-                "caption":   this.lang.STATE,
+                "caption": this.lang.STATE
             },
             {
                 "alignment": 'center',
                 "dataField": 'province',
-                "caption":   this.lang.PROVINCE,
+                "caption": this.lang.PROVINCE
             },
             {
                 "alignment": 'center',
                 "dataField": 'country',
-                "caption":   this.lang.COUNTRY,
+                "caption": this.lang.COUNTRY
             },
             {
                 "alignment": 'center',
                 "dataField": 'zip',
-                "caption":   this.lang.ZIP_CODE,
+                "caption": this.lang.ZIP_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'phone',
-                "caption":   this.lang.PHONE_NUMBER,
+                "caption": this.lang.PHONE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'fax',
-                "caption":   this.lang.FAX_NUMBER,
+                "caption": this.lang.FAX_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'www',
-                "caption":   this.lang.WWW_ADDRESS,
+                "caption": this.lang.WWW_ADDRESS
             },
             {
                 "alignment": 'center',
                 "dataField": 'cageCode',
-                "caption":   this.lang.CAGE_CODE,
+                "caption": this.lang.CAGE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'doDaac',
-                "caption":   this.lang.DO_DAAC,
+                "caption": this.lang.DO_DAAC
             },
             {
                 "alignment": 'center',
                 "dataField": 'duns',
-                "caption":   this.lang.DUNS,
+                "caption": this.lang.DUNS
             },
             {
                 "alignment": 'center',
                 "dataField": 'caoAdp',
-                "caption":   this.lang.CAO_ADP,
+                "caption": this.lang.CAO_ADP
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESSS_UNIT,
+                "caption": this.lang.BUSINESSS_UNIT
             }
     ];
 
@@ -173,20 +173,19 @@ export class ManufacturerFindFormComponent implements OnInit {
     findManufacturer() {
         this.gridInfo.gridData = [];
         let params = {
-            "manufacturer":     this.findFormData.manufacturer ? this.findFormData.manufacturer.toUpperCase() : "",
+            "manufacturer": this.findFormData.manufacturer ? this.findFormData.manufacturer.toUpperCase() : "",
             "manufacturerDesc": this.findFormData.description,
-            "businessUnit":     this.userData.businessUnit,
-            "city":             this.findFormData.city,
-            "state":            this.findFormData.state,
-            "country":          this.findFormData.country,
-            "doDaac":           this.findFormData.doDaac,
-            "cageCode":         this.findFormData.cageCode,
-            "duns":             this.findFormData.duns,
-            "caoAdp":           this.findFormData.caoAdp
+            "businessUnit": this.userData.businessUnit,
+            "city": this.findFormData.city,
+            "state": this.findFormData.state,
+            "country": this.findFormData.country,
+            "doDaac": this.findFormData.doDaac,
+            "cageCode": this.findFormData.cageCode,
+            "duns": this.findFormData.duns,
+            "caoAdp": this.findFormData.caoAdp
         };
 
-        this.angularDataService.findManufacturerList(params)
-            .subscribe(data =>{
+        this.angularDataService.findManufacturerList(params).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
@@ -198,7 +197,7 @@ export class ManufacturerFindFormComponent implements OnInit {
     }
 
     manufacturerGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

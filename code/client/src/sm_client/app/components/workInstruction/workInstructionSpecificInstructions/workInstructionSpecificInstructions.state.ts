@@ -9,7 +9,7 @@ import { WorkInstructionSpecificInstructionsComponent } from "./workInstructionS
 
   name: "app.workinstruction.workinstructionspecificinstructions",
   url: "/workinstructionspecificinstructions",
-  component: WorkInstructionSpecificInstructionsComponent,
+  component: WorkInstructionSpecificInstructionsComponent
 };*/
 
 // Angular Router equivalent configured in routing modules

@@ -31,57 +31,57 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class PurchasingDetailService {
-    angularDataService: AngularDataService;
-    shipFirst: boolean;
-    shipPrev: boolean;
-    shipNext: boolean;
-    shipLast: boolean;
-    firstLoad: boolean;
-    opLineIndex: number;
-    clauseList: PurchasingDetailClauseListResponseDTO[];
-    poLineList: PurchasingDetailListResponseDTO[];
-    anyPurchaseOrders: boolean;
-    anyCurrentShipments: boolean;
-    massUpdateData: PurchasingDetailMassUpdateResponseDTO;
-    unprocessedMassUpdateMessage: string;
-    listLoaded: boolean;
-    currentlyActive: boolean;
-    multipleSelection: boolean;
-    riPwAdmin: RiPwadmin;
-    warningMessage: string;
-    vari: any[];
+    angularDataService: AngularDataService,
+    shipFirst: boolean,
+    shipPrev: boolean,
+    shipNext: boolean,
+    shipLast: boolean,
+    firstLoad: boolean,
+    opLineIndex: number,
+    clauseList: PurchasingDetailClauseListResponseDTO[],
+    poLineList: PurchasingDetailListResponseDTO[],
+    anyPurchaseOrders: boolean,
+    anyCurrentShipments: boolean,
+    massUpdateData: PurchasingDetailMassUpdateResponseDTO,
+    unprocessedMassUpdateMessage: string,
+    listLoaded: boolean,
+    currentlyActive: boolean,
+    multipleSelection: boolean,
+    riPwAdmin: RiPwadmin,
+    warningMessage: string,
+    vari: any[],
     messageDialogBoxService: MessageDialogBoxService;
     // MIGRATION: NavigationService removed, using Angular Router instead
     // navigationService: NavigationService;
-    riSetupData : RiSetup;
-    canEditAndIsActivePO: boolean;
-    userCanEdit: boolean;
-    shipIndex: number;
-    shipLastIdx: number;
-    canSave: boolean;
-    activeNew: boolean;
-    activeDelete: boolean;
-    activeCancel: boolean;
-    activeSave: boolean;
-    canDelete: boolean;
-    newInspRequired: boolean; 
-    currentPoActiveStatus: boolean;
-    activeStatusToggle: boolean;
-    origPoLineNotes: string;
-    UpdatePDData: PurchasingDetailUpdateResponseDTO;
-    routeCodeList: GRouteCodeResponseDTO[];
-    allAttachmentBarSettings: TipAttachmentBarComponent[];
-    purchaseData: any;
-    origPoLine: any;
-    clauseValues: any[];
-    sortedFilteredGpoLineList: PurchasingDetailListResponseDTO[];
-    currentPOLine: any;
-    newRouteCode: any;
-    newPlanningStatus: any;
+    riSetupData !: RiSetup;
+    canEditAndIsActivePO: boolean,
+    userCanEdit: boolean,
+    shipIndex: number,
+    shipLastIdx: number,
+    canSave: boolean,
+    activeNew: boolean,
+    activeDelete: boolean,
+    activeCancel: boolean,
+    activeSave: boolean,
+    canDelete: boolean,
+    newInspRequired: boolean,
+    currentPoActiveStatus: boolean,
+    activeStatusToggle: boolean,
+    origPoLineNotes: string,
+    UpdatePDData: PurchasingDetailUpdateResponseDTO,
+    routeCodeList: GRouteCodeResponseDTO[],
+    allAttachmentBarSettings: TipAttachmentBarComponent[],
+    purchaseData: any,
+    origPoLine: any,
+    clauseValues: any[],
+    sortedFilteredGpoLineList: PurchasingDetailListResponseDTO[],
+    currentPOLine: any,
+    newRouteCode: any,
+    newPlanningStatus: any,
     poLineNoteAttachment: TipAttachmentBarComponent; 
   
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, private router: Router, private activatedRoute: ActivatedRoute) {
@@ -170,12 +170,11 @@ export class PurchasingDetailService {
         let userData = this.angularDataService.getUser().getUserData();
         if (this.objectIsEmpty(this.riPwAdmin)) {
             let params: pwAdminRequestDTO = {
-                "loginId":      userData.loginId,
+                "loginId": userData.loginId,
                 "businessUnit": userData.businessUnit
             };
             
-            this.getSiPwAdmin(params)
-                .subscribe(data => {
+            this.getSiPwAdmin(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                     if (data.message) {
                         
@@ -195,8 +194,7 @@ export class PurchasingDetailService {
         let params: SiCreateBeginRequestDTO = {
             "businessUnit": userData.businessUnit
         };
-        this.getSIConfig(params)
-            .subscribe(result => {
+        this.getSIConfig(params).subscribe(result => {
                 // TODO: Fix hlog usage - $log.info('Received: ', result);
                 if (result.message) {
                     // MIGRATION: UI-Router stateService replaced with Angular Router
@@ -263,7 +261,7 @@ export class PurchasingDetailService {
         }
 
         this.getPurchasingDetailList(params).subscribe(async data => {
-            let response = data;
+            let response = data,
             let message = response[0] ? response[0].message : null;
             let messageType = response[0] ? response[0].messageType : null;
             if (message && messageType != "INFO") {
@@ -301,7 +299,7 @@ export class PurchasingDetailService {
         params.manageSupplierBySiteCode = userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
         this.poLineList = [];
         this.getPurchasingDetailList(params).subscribe(data => {
-            let message = data[0].message;
+            let message = data[0].message,
             if (message) {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
@@ -321,7 +319,7 @@ export class PurchasingDetailService {
     getPurchaseLineClauseList() {
         let params: PurchasingDetailClauseListRequestDTO = this.getParamBase();
         this.getPurchasingDetailClauseList(params).subscribe(data => {
-            //let message = data[0].message;
+            //let message = data[0].message,
             if (data[0] && data[0].message) {
                 if (data[0].message.indexOf("exception") >= 0) {
                     this.warningMessage = data[0].message;
@@ -351,7 +349,7 @@ export class PurchasingDetailService {
         this.canEditAndIsActivePO = this.userCanEdit && this.activeStatusToggle;
         // TODO: Fix hlog usage - $log.info('currentPOLine params', params);
         return this.getPurchasingDetail(params).pipe(map (data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
@@ -523,10 +521,10 @@ export class PurchasingDetailService {
         }
         this.currentlyActive = this.purchaseData.activeStatus;
         let params: any = {
-            "loginId":            userData.loginId,
-            "businessUnit":       userData.businessUnit,
+            "loginId": userData.loginId,
+            "businessUnit": userData.businessUnit,
             "masterBusinessUnit": userData.masterBusinessUnit,
-            "rStatus":            activeStatus
+            "rStatus": activeStatus
         };
         return params;
     }
@@ -575,7 +573,7 @@ export class PurchasingDetailService {
     processMassUpdate(params) {
         this.unprocessedMassUpdateMessage = "";
         return this.processMassUpdateResponse(params).pipe(map(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
@@ -598,7 +596,7 @@ export class PurchasingDetailService {
 
     getRouteCodeList(params) {
         return this.getRouteCodeListResponse(params).pipe(map(data => {
-            let message = data[0].message;
+            let message = data[0].message,
             if (message) {
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
@@ -620,7 +618,7 @@ export class PurchasingDetailService {
 
     deleteClause(params) {
         let deleteClauseData = this.processClauseDelete(params).pipe(map(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK);
@@ -640,7 +638,7 @@ export class PurchasingDetailService {
     
     createClause(params) {
         let createClauseData = this.processClauseInsert(params).pipe(map(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -661,7 +659,7 @@ export class PurchasingDetailService {
     updatePD(params) {
         if (this.userCanEdit ) {
             this.updatePurchaseDetail(params).subscribe(data => {
-                let message = data.message;
+                let message = data.message,
                 if (message) {
                     if (message.indexOf("exception") >= 0) {
                         this.warningMessage = message;
@@ -733,37 +731,37 @@ export class PurchasingDetailService {
         let columns: Array<TipGridColumn> = [{
                 "alignment": 'center',
                 "dataField": 'routeCode',
-                "caption":   lang.ROUTE_CODE
+                "caption": lang.ROUTE_CODE
             },
             {
-				"id":	'purchasingDetailGrid1',
+				"id": 'purchasingDetailGrid1',
                 "alignment": 'center',
                 "dataField": 'planningStatus',
-                "caption":   lang.PLANNING_STATUS
+                "caption": lang.PLANNING_STATUS
             },
             {
-				"id":	'purchasingDetailGrid2',
+				"id": 'purchasingDetailGrid2',
                 "alignment": 'center',
                 "dataField": 'inspRequired',
-                "caption":   lang.INSPECTION_REQUIRED
+                "caption": lang.INSPECTION_REQUIRED
             },
             {
-				"id":	'purchasingDetailGrid3',
+				"id": 'purchasingDetailGrid3',
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang.REVISION
+                "caption": lang.REVISION
             },
             {
-				"id":	'purchasingDetailGrid4',
+				"id": 'purchasingDetailGrid4',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang.REVISED_BY
+                "caption": lang.REVISED_BY
             },
             {
-				"id":	'purchasingDetailGrid5',
+				"id": 'purchasingDetailGrid5',
                 "alignment": 'center',
                 "dataField": 'dateRevised',
-                "caption":   lang.DATE_REVISED
+                "caption": lang.DATE_REVISED
             }];
         return columns;
     }

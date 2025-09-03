@@ -26,20 +26,20 @@ import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseReq
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class IpGlobalParamsHistory extends IpGlobalParamsController implements OnInit, AfterViewInit, OnDestroy {
 
-   ipGlobalParamsHistoryService: IpGlobalParamsHistoryService;
-   domain: IpGlobalParamsDomain;
-   ipGlobalParamsHistoryGridContainer: string;
-   ipGlobalParamsHistoryGenericName: string;
-   ipGlobalParamsHistory: IpSetup[];
-   firstLoad: boolean;
-   ipGlobalParamsHistGridHelper: GridHelper;
-   ipGlobalParamsHistGridConfig: TipGridConfig<IpSetup>;
-   sortOptions: any[];
-   filter: any;
+   ipGlobalParamsHistoryService: IpGlobalParamsHistoryService,
+   domain: IpGlobalParamsDomain,
+   ipGlobalParamsHistoryGridContainer: string,
+   ipGlobalParamsHistoryGenericName: string,
+   ipGlobalParamsHistory: IpSetup[],
+   firstLoad: boolean,
+   ipGlobalParamsHistGridHelper: GridHelper,
+   ipGlobalParamsHistGridConfig: TipGridConfig<IpSetup>,
+   sortOptions: any[],
+   filter: any,
    mapSource: DataSource;
 
    @ViewChild(GridComponent) ipGlobalParamsHistDataGrid: GridComponent;
@@ -85,7 +85,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
     createMapSource() {
         let self_ = this;
         this.domain.mapSource = new DataSource( {
-            "store":    self_.ipGlobalParamsHistory.slice(),
+            "store": self_.ipGlobalParamsHistory.slice(),
             "paginate": false
         } );
         if (this.domain.newQueryExecuted) {
@@ -153,7 +153,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
         };
         gridConfig.height = 650;
         gridConfig.paging = {
-            "enabled":  true,
+            "enabled": true,
             "pageSize": 8
         };
 
@@ -227,7 +227,7 @@ export class IpGlobalParamsHistory extends IpGlobalParamsController implements O
             // TODO: Fix hlog usage - $log.info( 'onInitNewRow', e );
         };
       
-        gridConfig.stateStoring = this.ipGlobalParamsHistGridHelper.initGridStateStoring()
+        gridConfig.stateStoring = this.ipGlobalParamsHistGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.ipGlobalParamsHistGridHelper.getToolBarConfig(gridConfig.columns);
     
         return gridConfig;

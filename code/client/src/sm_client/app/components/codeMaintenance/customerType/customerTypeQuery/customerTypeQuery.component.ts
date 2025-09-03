@@ -25,11 +25,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class CustomerTypeQuery extends CustomerTypeCommonController implements OnInit, OnDestroy {
-    customerTypeQueryService: CustomerTypeQueryService;
-    angularDataService: AngularDataService;
-    domain: CustomerTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    customerTypeQueryService: CustomerTypeQueryService,
+    angularDataService: AngularDataService,
+    domain: CustomerTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     constructor(customerTypeQueryService: CustomerTypeQueryService, angularDataService: AngularDataService, customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
         super('customerTypeQuery', angularDataService, navigationService, customerTypeDomain, tipSharedService);
@@ -57,24 +57,23 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
     clearQuery() {
         // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.userData = {
-            active:        true,
+            active: true,
             usingChildren: false,
             customerType: "",
-            customerTypeDesc: "",
+            customerTypeDesc: ""
         };
     }
 
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params : CustomerTypeListRequestDTO= {
-            customerType:     this.domain.userData.customerType,
+            customerType: this.domain.userData.customerType,
             customerTypeDesc: this.domain.userData.customerTypeDesc,
-            rStatus:          this.domain.userData.active == true ? "A" : "I",
-            businessUnit:     this.userData.businessUnit,
-            queryLbu:         this.domain.userData.usingChildren
+            rStatus:          this.domain.userData.active == true ? "A" !: "I";
+            businessUnit: this.userData.businessUnit,
+            queryLbu: this.domain.userData.usingChildren
         };
-        this.customerTypeQueryService.getCustomerTypeList(params)
-            .subscribe(data => {
+        this.customerTypeQueryService.getCustomerTypeList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('customerTypeList: ', data);
                 if ( data?.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -83,7 +82,7 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
                     this.domain.originalGridData = data.customerTypeList;
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = {};
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.customertype.customertypelist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.customertype.customertypelist')]);
                 }
             } );
     }

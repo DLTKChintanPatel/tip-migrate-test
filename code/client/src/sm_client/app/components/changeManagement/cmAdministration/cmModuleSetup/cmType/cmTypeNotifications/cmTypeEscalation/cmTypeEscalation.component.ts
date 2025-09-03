@@ -17,7 +17,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class CmTypeEscalationComponent extends CmTypeCommonController implements OnInit, OnDestroy {
     templateFindFormDataField: string;

@@ -33,15 +33,15 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
     @ViewChild('assetTypeStockRoomSelect', { static: false }) assetTypeStockRoomSelect: ElementRef;
     @ViewChild(FindFormGridComponent) findFormGridComponent: FindFormGridComponent;
     multiSelect: boolean = false;
-    angularDataService: AngularDataService;
-    userData: any;
-    vari: any[];
-    navigationService: NavigationService;
-    messageDialogBoxService: MessageDialogBoxService;
+    angularDataService: AngularDataService,
+    userData: any,
+    vari: any[],
+    navigationService: NavigationService,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<AcGtAccess> = {};
-    gtStockRoomListWithDups: any[];
+    gtStockRoomListWithDups: any[],
     stockRoomMap: {};
-    selectedRow: any;
+    selectedRow: any,
     isOKDisabled: boolean;
 
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, private router: Router) {
@@ -149,7 +149,7 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
                                 if (gtStockRoom.gtype == this.userData.gtData.gtype && gtStockRoom.stockRoom == this.userData.gtData.stockRoom) {
                                     setTimeout(() => {
                                         this.selectedRow = gtStockRoom;
-                                    }, 0);
+                                    }; 0);
                                     break;
                                 }
                             }

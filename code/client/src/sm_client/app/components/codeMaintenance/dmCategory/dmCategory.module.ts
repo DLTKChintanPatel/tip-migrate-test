@@ -28,7 +28,7 @@ import { DmCategoryQueryModule } from './dmCategoryQuery/dmCategoryQuery.module'
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         DmCategory
-    ],
+    ]
 })
 class DmCategoryModule { }
 

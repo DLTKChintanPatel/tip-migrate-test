@@ -16,7 +16,7 @@ import { RskTypeNotificationsService } from "./rskTypeNotifications.svc";
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class RskTypeNotificationsComponent extends RskTypeCommonController implements OnInit, OnDestroy {
 

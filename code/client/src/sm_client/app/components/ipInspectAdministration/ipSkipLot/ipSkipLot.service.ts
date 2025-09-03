@@ -5,7 +5,7 @@ import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseReq
 import { IpSkipLotSaveUpdateRequestResponseDTO } from "src/sm_client/app/common/dataservice/dto/ipSkipLotSaveUpdateRequestResponseDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class IpSkipLotService {
@@ -16,12 +16,12 @@ export class IpSkipLotService {
     }
 
     saveOrUpdateIpSkipLot(params: IpSkipLotSaveUpdateRequestResponseDTO) {
-        return this.angularDataService.saveOrUpdateIpSkipLot(params)
+        return this.angularDataService.saveOrUpdateIpSkipLot(params);
             .pipe(map(response => response.body));
     }
 
     getIpGlobalSetupParam(params: BaseRequestDTO) {
-        return this.angularDataService.getIpGlobalSetupParam(params)
+        return this.angularDataService.getIpGlobalSetupParam(params);
             .pipe(map(response => response.body));
     }
 }

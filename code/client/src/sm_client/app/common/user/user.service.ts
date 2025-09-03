@@ -9,13 +9,13 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import * as lodash from "lodash";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class UserService {
     loginId: string = ''; //GE Alias or login from Postmessage
     postMessageData: UserLoginResponseDTO = {};
     userData: UserLoginResponseDTO = {};
-    user: User;
+    user: User,
     businessUnit: string;
 
     constructor(private angularDataService: AngularDataService) {
@@ -43,7 +43,7 @@ export class UserService {
         return this.processResult(this.postMessageData);
         /*
         I know the below is cut and pasted. someone can tweak this. but for future use remove it anywa
-        TODO: remove after dev or incorporate it into a proper $httpBackend
+        TODO: remove after dev or incorporate it into a proper $httpBackend,
          */
         // if(this.postMessageData.dummyLogin){
         //     return REST.get(this).getHttp().get('./'+this.loginId+'.user.json').then(result => {
@@ -103,7 +103,7 @@ export class UserService {
             //Rest.get(this).getMRU(loginid).then(.. {...  rest.get(this).setMRU(result.data)})
     
             // REST.get(this).getMRUfromDb("admin").then(mruData => {
-            //     this.mruTempData = mruData.data.ldata;
+            //     this.mruTempData = mruData.data.ldata,
     
             //     console.log(JSON.parse(this.mruTempData));
             //     // let a = JSON.parse(this.mruTempData);
@@ -113,7 +113,7 @@ export class UserService {
             // });
     
             // REST.get(this).setMRUToDb().then(mruData1 => {
-            //     let asd = mruData1.data;
+            //     let asd = mruData1.data,
             //     //REST.get(this).setMRU(this.mruTempData);
             //     console.log("MRU SETTTT........",asd);
             // });

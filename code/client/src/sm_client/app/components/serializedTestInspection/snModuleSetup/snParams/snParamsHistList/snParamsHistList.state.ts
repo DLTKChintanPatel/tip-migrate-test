@@ -10,12 +10,12 @@ import { SnParamsHistList } from "./snParamsHistList.component";
     url: "/snparamshistlist",
     component: SnParamsHistList,
     params: {
-        accessType : null,  
-    },
+        accessType : null  
+    }
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -26,7 +26,7 @@ import { SnParamsHistList } from "./snParamsHistList.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/snparamshistlist'])
+// this.router.navigate(['/snparamshistlist']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('snParamsHistList')])
+// this.router.navigate([this.navigationService.getRouteForState('snParamsHistList')]);

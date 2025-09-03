@@ -23,7 +23,7 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         InventoryStatusFormView
-    ],
+    ]
 })
 class InventoryStatusFormViewModule { }
 

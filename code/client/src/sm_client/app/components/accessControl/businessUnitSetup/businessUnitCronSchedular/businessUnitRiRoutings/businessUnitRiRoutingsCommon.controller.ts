@@ -37,12 +37,11 @@ export class BusinessUnitRiRoutingsCommonController extends BaseComponentControl
     getResults(): void {
         let params: AgentsInfoRequestDTO = {
             "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
-            "serviceType":  SERVICE_TYPE,
-            "agentType":    AGENT_TYPE,
+            "serviceType": SERVICE_TYPE,
+            "agentType": AGENT_TYPE
         };
 
-        this.businessUnitRiRoutingsService.getAgentDetail(params)
-            .subscribe(data => {
+        this.businessUnitRiRoutingsService.getAgentDetail(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else if (data.agentInfoList && data.agentInfoList.length) {
@@ -74,12 +73,12 @@ export class BusinessUnitRiRoutingsCommonController extends BaseComponentControl
     changeAgentStatus(): void {
         const agent = this.domain.agentData;
         let params: ChangeAgentStatusRequestDTO = {
-            "agentStatusPk":    agent.agentStatusPk,
+            "agentStatusPk": agent.agentStatusPk,
             "scheduleInterval": agent.agentOptions['TRIRoutingsOptions.Data'].ScheduleInterval,
-            "scheduleType":     agent.agentOptions['TRIRoutingsOptions.Data'].ScheduleType,
-            "businessUnit":     this.userData.businessUnit,
-            "mrpType":          agent.mrpType,
-            "status":           agent.agentStatus,
+            "scheduleType": agent.agentOptions['TRIRoutingsOptions.Data'].ScheduleType,
+            "businessUnit": this.userData.businessUnit,
+            "mrpType": agent.mrpType,
+            "status": agent.agentStatus
         };
         if (agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED) {
             this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.ACTIVE;
@@ -88,8 +87,7 @@ export class BusinessUnitRiRoutingsCommonController extends BaseComponentControl
             this.domain.agentData.agentStatus = AGENT_STATUS_OPTIONS.STOPPED;
             params.status = AGENT_STATUS_OPTIONS.STOPPED;
         }
-        this.businessUnitRiRoutingsService.changeAgentStatus(params)
-            .subscribe(data => {
+        this.businessUnitRiRoutingsService.changeAgentStatus(params).subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -101,8 +99,8 @@ export class BusinessUnitRiRoutingsCommonController extends BaseComponentControl
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -110,8 +108,8 @@ export class BusinessUnitRiRoutingsCommonController extends BaseComponentControl
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

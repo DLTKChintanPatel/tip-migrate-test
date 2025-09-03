@@ -15,7 +15,7 @@ import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
   })
 export class IpTypeParamsValidation extends IpTypeParamsCommonController implements OnInit, OnDestroy {
     domain: IpTypeParamsDomain;
@@ -41,7 +41,7 @@ export class IpTypeParamsValidation extends IpTypeParamsCommonController impleme
     setDefaultExtRecord() {
         if (!this.domain.selectedListRow.ipTypeExt) {
             this.domain.selectedListRow.ipTypeExt = {
-                'invokeTraceabilityControlIp': 'P'
+                'invokeTraceabilityControlIp'!: 'P';
             };
         }
     }

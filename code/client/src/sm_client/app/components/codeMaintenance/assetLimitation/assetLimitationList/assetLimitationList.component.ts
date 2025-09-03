@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class AssetLimitationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    assetLimitationListService: AssetLimitationListService;
-    domain: AssetLimitationDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    assetLimitationListService: AssetLimitationListService,
+    domain: AssetLimitationDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(assetLimitationListService: AssetLimitationListService, angularDataService: AngularDataService,
-        assetLimitationDomain: AssetLimitationDomain, 
+        assetLimitationDomain: AssetLimitationDomain,
         navigationService : NavigationService,tipSharedService: TipSharedService) {
         super("assetLimitationList", angularDataService, navigationService, assetLimitationDomain, tipSharedService);
 

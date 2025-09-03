@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class ProjectToNcrApprovalRelationListService {
@@ -14,28 +14,28 @@ export class ProjectToNcrApprovalRelationListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'projectToNcrApprovalRelationListGrid1',
+				"id": 'projectToNcrApprovalRelationListGrid1',
             "alignment": 'center',
             "dataField": 'project',
-            "caption":   lang["PROJECT"]
+            "caption": lang["PROJECT"]
         },
         {
-				"id":	'projectToNcrApprovalRelationListGrid2',
+				"id": 'projectToNcrApprovalRelationListGrid2',
             "alignment": 'center',
             "dataField": 'contract',
-            "caption":   lang["CONTRACT"]
+            "caption": lang["CONTRACT"]
         },
         {
-				"id":	'projectToNcrApprovalRelationListGrid3',
+				"id": 'projectToNcrApprovalRelationListGrid3',
             "alignment": 'center',
             "dataField": 'priorityRating',
-            "caption":   lang["PRIORITY_RATING"]
+            "caption": lang["PRIORITY_RATING"]
         },
         {
-				"id":	'projectToNcrApprovalRelationListGrid4',
+				"id": 'projectToNcrApprovalRelationListGrid4',
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang["BUSINESS_UNIT"]
+            "caption": lang["BUSINESS_UNIT"]
         }
         ]
         return columns;

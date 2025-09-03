@@ -13,24 +13,24 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type MassDocReassignmentDomainEventTypes = DomainEventTypes | 'CLEAR_BUTTON_CLICKED' | 'UPDATE_CALL';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class MassDocReassignmentDomain extends EventQueueService<MassDocReassignmentDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, MassDocReassignmentDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (TempEmptyModel) [];
-    recordEdited: boolean;
-    currentSelectedRecord: TempEmptyModel;
-    originalGridData: (TempEmptyModel) [];
-    newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for userData
-    userData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (TempEmptyModel) [],
+    recordEdited: boolean,
+    currentSelectedRecord: TempEmptyModel,
+    originalGridData: (TempEmptyModel) [],
+    newRecord: boolean,
+    queryData: queryDataType; //Add properties, or create a separate type for userData;
+    userData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     customTabSettings: CustomTabInfoListSettings;
 
     selectionValidationFail: boolean = false;
@@ -52,12 +52,12 @@ export class MassDocReassignmentDomain extends EventQueueService<MassDocReassign
             {
                 name: CODE_MAINTENANCE_TABS.QUERY,
                 url: 'query',
-                title: 'QUERY',
+                title: 'QUERY'
             },
             {
                 name: CODE_MAINTENANCE_TABS.LIST,
                 url: 'list',
-                title: 'LIST',
+                title: 'LIST'
             }
         ]
     }
@@ -186,7 +186,7 @@ export class MassDocReassignmentDomain extends EventQueueService<MassDocReassign
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
 
         this.dispatchEvent("CLEAR_BUTTON_CLICKED");
@@ -195,7 +195,7 @@ export class MassDocReassignmentDomain extends EventQueueService<MassDocReassign
 }
 
 type queryDataType = {
-    active: boolean;
+    active: boolean,
     usingChildren: boolean;
     [key: string]: any;
 }

@@ -32,7 +32,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // Modal component - no routing needed,
         PlanningApprovalTypeFormViewComponent
-    ],
+    ]
 })
 class PlanningApprovalTypeFormViewModule { }
 

@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class TmEscalationListService {
@@ -13,26 +13,26 @@ export class TmEscalationListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'tmEscalationListGrid1',
+				"id": 'tmEscalationListGrid1',
             alignment: 'center',
             dataField: 'skillLevel',
             caption: lang['SKILL_LEVEL']
         },
         {
-				"id":	'tmEscalationListGrid2',
+				"id": 'tmEscalationListGrid2',
             alignment: 'center',
             dataField: 'loginid',
             caption: lang['LOGIN_ID']
         },
         {
-				"id":	'tmEscalationListGrid3',
+				"id": 'tmEscalationListGrid3',
             alignment: 'center',
             dataField: 'nextEscDate',
-            dataType : 'date',
+            dataType !: 'date';
             caption: lang['DATE_NEXT_ESCALATION_DUE']
         },
         {
-				"id":	'tmEscalationListGrid4',
+				"id": 'tmEscalationListGrid4',
             alignment: 'center',
             dataField: 'lastEscLoginid',
             caption: lang['LAST_ESCALATION_ID']

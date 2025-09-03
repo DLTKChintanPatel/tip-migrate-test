@@ -31,11 +31,11 @@ export class AmTypeCriteriaComponent extends AmTypeCommonController implements O
         this.displayOrderRange = Array.from(Array(5), (_, i) => i + 1);
         this.auditScoreList = [
             {
-                "id":   'O',
+                "id": 'O',
                 "name": 'On'
             }, 
             {
-                "id":   'D',
+                "id": 'D',
                 "name": 'Disable'
             } 
         ];

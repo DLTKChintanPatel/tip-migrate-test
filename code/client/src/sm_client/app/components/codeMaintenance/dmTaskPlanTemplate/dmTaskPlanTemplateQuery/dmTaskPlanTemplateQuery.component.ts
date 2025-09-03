@@ -31,16 +31,16 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
   ]
   })
 export class DmTaskPlanTemplateQuery extends BaseComponentController implements OnInit, OnDestroy {
-    dmTaskPlanTemplateQueryService: DmTaskPlanTemplateQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: DmTaskPlanTemplateDomain;
+    dmTaskPlanTemplateQueryService: DmTaskPlanTemplateQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: DmTaskPlanTemplateDomain,
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 
     constructor(dmTaskPlanTemplateQueryService: DmTaskPlanTemplateQueryService, angularDataService: AngularDataService, 
-        dmTaskPlanTemplateDomain: DmTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService, 
+        dmTaskPlanTemplateDomain: DmTaskPlanTemplateDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService ) {
         super("dmTaskPlanTemplateQuery", angularDataService, navigationService, dmTaskPlanTemplateDomain, tipSharedService);
         this.dmTaskPlanTemplateQueryService = dmTaskPlanTemplateQueryService;
@@ -61,16 +61,15 @@ export class DmTaskPlanTemplateQuery extends BaseComponentController implements 
     getQueryData() {
         let params: GTaskPlanTemplateUpperRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "rstatus":      this.domain.userData.active ? 'A' : 'I',
+            "rstatus": this.domain.userData.active ? 'A' : 'I',
             "templateName": this.domain.userData.templateName,
             "templateDesc": this.domain.userData.templateDesc,
             "appliesToDM":  prepareCheckboxParams(this.domain.userData, 'appliesToDM'),
             "appliesToAPQ": prepareCheckboxParams(this.domain.userData, 'appliesToAPQ'),
             "appliesToCM":  prepareCheckboxParams(this.domain.userData, 'appliesToCM'),
-            "queryLbu":     this.domain.userData.usingChildren,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.dmTaskPlanTemplateQueryService.getGTaskPlanTemplateUpperList(params)
-            .subscribe(data => {
+        this.dmTaskPlanTemplateQueryService.getGTaskPlanTemplateUpperList(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);

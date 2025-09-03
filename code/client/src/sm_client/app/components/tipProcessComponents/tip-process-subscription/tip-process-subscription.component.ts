@@ -48,21 +48,21 @@ export class TipProcessSubscriptionComponent implements OnInit {
     @Input() loginIdFieldName: string = 'loginid';
     @Input() dataSource: TipProcessSubscriptionDataSource<SubscriptionRelationRecord, SubscriptionParentInfo>;
     enums = new Enums();
-    processSubscriptionGridHelper: GridHelper
-    userData: any;
-    processSubscriptionGridData: SubscriptionRelationRecord[];
-    currentGridResults: SubscriptionRelationRecord[];
-    currentSubscriptionIndex: number;
-    sortOptions: any;
-    filter: any;
-    mapSource: any;
-    modified: boolean;
-    modifiedRow: SubscriptionRelationRecord;
-    savedRow: SubscriptionRelationRecord;
-    firstLoad: boolean;
-    processSubscriptionGridConfig: TipGridConfig<SubscriptionRelationRecord>;
-    parentInfo: SubscriptionParentInfo;
-    subscriptionIdentifiers: GSubscriptionIdent[];
+    processSubscriptionGridHelper: GridHelper,
+    userData: any,
+    processSubscriptionGridData: SubscriptionRelationRecord[],
+    currentGridResults: SubscriptionRelationRecord[],
+    currentSubscriptionIndex: number,
+    sortOptions: any,
+    filter: any,
+    mapSource: any,
+    modified: boolean,
+    modifiedRow: SubscriptionRelationRecord,
+    savedRow: SubscriptionRelationRecord,
+    firstLoad: boolean,
+    processSubscriptionGridConfig: TipGridConfig<SubscriptionRelationRecord>,
+    parentInfo: SubscriptionParentInfo,
+    subscriptionIdentifiers: GSubscriptionIdent[],
     processSubscriptionGrid: GridComponent;
     @ViewChild(GridComponent) set subscriptionGridInit(element: GridComponent) {
         this.processSubscriptionGrid = element;
@@ -81,8 +81,8 @@ export class TipProcessSubscriptionComponent implements OnInit {
     @ViewChild(LoginIdFindFormComponent) set loginFindFormInit(e: LoginIdFindFormComponent) {
         this.loginFindForm.componentSetter(e);
     };
-    loginIdRowIndex: any;
-    loginIdRecords: any[];
+    loginIdRowIndex: any,
+    loginIdRecords: any[],
     subscriptionIdentifierLoaded: Promise<void>;
     constructor(private messageDialogBoxService: MessageDialogBoxService,
         private angularDataService: AngularDataService) {
@@ -123,14 +123,13 @@ export class TipProcessSubscriptionComponent implements OnInit {
 
     loadSubscriptionList() {
         this.dataSource
-            .getSubscriptionList(this.userData.businessUnit, this.parentInfo)
-            .then(data => {
-                this.processSubscriptionGridData = data;
+            .getSubscriptionList(this.userData.businessUnit, this.parentInfo).then(data => {
+                this.processSubscriptionGridData = data,
                 this.mapSource = new DataSource({
-                    "store":    lodash.cloneDeep(this.processSubscriptionGridData),
+                    "store": lodash.cloneDeep(this.processSubscriptionGridData),
                     "paginate": false
                 });
-                this.currentGridResults = this.mapSource.store()_array;
+                this.currentGridResults = this.mapSource.store()._array;
                 if(this.processSubscriptionGrid) {
                     this.processSubscriptionGrid.getGridInstance().refresh();
                 }
@@ -143,14 +142,14 @@ export class TipProcessSubscriptionComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": this.loginIdFieldName,
-                "caption":   lang.LOGIN_ID,
+                "caption": lang.LOGIN_ID,
                 "cellTemplate": 'loginViewTemplate',
                 "editCellTemplate": 'loginEditTemplate'
             },
             {
                 "alignment": 'center',
                 "dataField": 'subscriptionIdent',
-                "caption":   lang.SUBSCRIPTION_IDENTIFIER,
+                "caption": lang.SUBSCRIPTION_IDENTIFIER,
                 "lookup": {
                     dataSource: subscriptionIdentList,
                     valueExpr: 'subscriptionIdent',
@@ -158,75 +157,75 @@ export class TipProcessSubscriptionComponent implements OnInit {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'firstName',
-                "caption":      lang.FIRST_NAME,
+                "alignment": 'center',
+                "dataField": 'firstName',
+                "caption": lang.FIRST_NAME,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'lastName',
-                "caption":      lang.LAST_NAME,
+                "alignment": 'center',
+                "dataField": 'lastName',
+                "caption": lang.LAST_NAME,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'deptNum',
-                "caption":      lang.DEPARTMENT_NUMBER,
+                "alignment": 'center',
+                "dataField": 'deptNum',
+                "caption": lang.DEPARTMENT_NUMBER,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'deptName',
-                "caption":      lang.DEPARTMENT_NAME,
+                "alignment": 'center',
+                "dataField": 'deptName',
+                "caption": lang.DEPARTMENT_NAME,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'phone',
-                "caption":      lang.PHONE,
+                "alignment": 'center',
+                "dataField": 'phone',
+                "caption": lang.PHONE,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'phoneExtension',
-                "caption":      lang.PHONE_EXTENSION,
+                "alignment": 'center',
+                "dataField": 'phoneExtension',
+                "caption": lang.PHONE_EXTENSION,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'email',
-                "caption":      lang.EMAIL,
+                "alignment": 'center',
+                "dataField": 'email',
+                "caption": lang.EMAIL,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'personnelTitle',
-                "caption":      lang.TITLE_OCCUPATION,
+                "alignment": 'center',
+                "dataField": 'personnelTitle',
+                "caption": lang.TITLE_OCCUPATION,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "dataType":     'date',
-                "caption":      lang.DATE_REVISED,
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType": 'date',
+                "caption": lang.DATE_REVISED,
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang.REVISED_BY,
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang.REVISED_BY,
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;
@@ -242,7 +241,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = '350';
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": this.parentInfo.allowSubscribeOwnLogin === 'T' ||
                                 this.parentInfo.allowSubscribeAllLogin === 'T'
         };
@@ -274,9 +273,9 @@ export class TipProcessSubscriptionComponent implements OnInit {
                         if (this.currentSubscriptionIndex != -1) {
                             lastSelectedRow = this.currentGridResults[this.currentSubscriptionIndex];
                         }
-                        this.currentGridResults = this.mapSource.store() ? this.mapSource.store()_array : [];
+                        this.currentGridResults = this.mapSource.store() ? this.mapSource.store()._array : [];
                         if (newFilter || newSortOptions) {
-                            this.mapSource.load()
+                            this.mapSource.load();
                                 .done( (items) => {
                                     // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                     this.currentGridResults = items;
@@ -292,7 +291,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
 
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
-                this.modified = true;
+                this.modified = true,
                 this.modifiedRow = data;
             });
         };
@@ -360,7 +359,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
         };
 
         gridConfig.stateStoring = this.processSubscriptionGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.processSubscriptionGridHelper.getToolBarConfig(gridConfig.columns)
+        gridConfig.toolbar = this.processSubscriptionGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
     }
 
@@ -384,13 +383,12 @@ export class TipProcessSubscriptionComponent implements OnInit {
         this.subscriptionIdentifiers = [];
         let params: SubscriptionIdentifierListRequestDTO = {
             "subscriptionIdent": null,
-            "subscriptionDesc":  null,
-            "rStatus":           'A',
-            "businessUnit":      this.userData.businessUnit,
-            "includeChild":      false
+            "subscriptionDesc": null,
+            "rStatus": 'A',
+            "businessUnit": this.userData.businessUnit,
+            "includeChild": false
         };
-        return firstValueFrom(this.angularDataService.getSubscriptionIdentsForCodeMaintenance(params))
-            .then(result => result.body)
+        return firstValueFrom(this.angularDataService.getSubscriptionIdentsForCodeMaintenance(params)).then(result => result.body);
             .then(data => {
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -404,9 +402,8 @@ export class TipProcessSubscriptionComponent implements OnInit {
         if (!this.modified || this.dataSource.areSameRecord(this.currentGridResults[rowIndex], this.modifiedRow)) {
             this.loginIdRowIndex = rowIndex;
             let supplierRestObj = getRestrictSupplierParamInfoObj(this.parentInfo.supplier, this.parentInfo.siteCode, this.parentInfo.supplierRestricted, true, true);
-            this.loginFindForm.loadComponent()
-                .then( component => {
-                    component.showFindForm(supplierRestObj, false)
+            this.loginFindForm.loadComponent().then( component => {
+                    component.showFindForm(supplierRestObj, false);
                 })
         }
     }
@@ -538,20 +535,20 @@ export class TipProcessSubscriptionComponent implements OnInit {
     createSubscription() {
         let dataGrid = this.processSubscriptionGrid.getGridInstance();
         let newSubscriptionRecord: SubscriptionRelationRecord = {
-            "subscriptionIdent":         '',
-            "loginid":                   this.parentInfo.allowSubscribeAllLogin != 'T' ? this.userData.loginId : '',
-            "loginId":                   this.parentInfo.allowSubscribeAllLogin != 'T' ? this.userData.loginId : '',
-            "firstName":                 '',
-            "lastName":                  '',
-            "deptNum":                   '',
-            "deptName":                  '',
-            "personnelTitle":            '',
-            "phone":                     '',
-            "phoneExtension":            '',
-            "email":                     '',
-            "dateModified":              null,
-            "whoModified":               '',
-            "businessUnit":              this.userData.businessUnit
+            "subscriptionIdent": '',
+            "loginid":                   this.parentInfo.allowSubscribeAllLogin != 'T' ? this.userData.loginId !: '';
+            "loginId":                   this.parentInfo.allowSubscribeAllLogin != 'T' ? this.userData.loginId !: '';
+            "firstName": '',
+            "lastName": '',
+            "deptNum": '',
+            "deptName": '',
+            "personnelTitle": '',
+            "phone": '',
+            "phoneExtension": '',
+            "email": '',
+            "dateModified": null,
+            "whoModified": '',
+            "businessUnit": this.userData.businessUnit
         };
 
         newSubscriptionRecord = this.dataSource.processNewSubscriptionRecord(newSubscriptionRecord, this.parentInfo);
@@ -598,8 +595,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
         if (keys.length > 0) {
             const rowIndex = dataGrid.getRowIndexByKey(keys[0]);
             const row = this.currentGridResults[rowIndex];
-            this.dataSource.deleteSubscriptionRelation(row)
-                .then(() => {
+            this.dataSource.deleteSubscriptionRelation(row).then(() => {
                     let index = this.processSubscriptionGridData.findIndex(item => this.dataSource.areSameRecord(row, item));
                     if (index != -1) {
                         this.processSubscriptionGridData.splice(index, 1);

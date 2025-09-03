@@ -28,14 +28,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class TmSkillClassificationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    tmSkillClassificationFormViewService: TmSkillClassificationFormViewService;
-    angularDataService: AngularDataService;
-    domain: TmSkillClassificationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newTmSkillClassificationRecord: any;
-    record: GInspSkillClass;
-    vari: any[];
+    tmSkillClassificationFormViewService: TmSkillClassificationFormViewService,
+    angularDataService: AngularDataService,
+    domain: TmSkillClassificationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newTmSkillClassificationRecord: any,
+    record: GInspSkillClass,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -80,9 +80,9 @@ export class TmSkillClassificationFormView extends BaseComponentController imple
             return;
         }
         let params = {
-            "isNew":                     this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "skillClassificationRecord": this.record,
-            "businessUnit":              this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.tmSkillClassificationFormViewService.saveUpdateTmSkillClassification( params )
             .subscribe( data => {
@@ -90,7 +90,7 @@ export class TmSkillClassificationFormView extends BaseComponentController imple
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
                     message = message.replace("%1%", this.vari[0].SKILL_CLASSIFICATION);
-                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.record = lodash.cloneDeep(data.skillClassificationRecord);
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
@@ -108,8 +108,8 @@ export class TmSkillClassificationFormView extends BaseComponentController imple
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -117,8 +117,8 @@ export class TmSkillClassificationFormView extends BaseComponentController imple
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

@@ -25,7 +25,7 @@ export class ApqSubscriptionDataSource implements TipProcessSubscriptionDataSour
             "apqsn": parentInfo.apqsn,
             "businessUnit": businessUnit
         };
-        const result = await firstValueFrom(this.angularDataService.getApqSubscriptionList(params))
+        const result = await firstValueFrom(this.angularDataService.getApqSubscriptionList(params));
         const data = result.body;
         if (data.message) {
             throw data.message;

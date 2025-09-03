@@ -11,7 +11,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         TipTaskPlanCommonComponent
     ],
-    exports: [TipTaskPlanCommonComponent],
+    exports: [TipTaskPlanCommonComponent]
 })
 class TipTaskPlanCommonModule {
 }

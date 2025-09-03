@@ -27,6 +27,6 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 ]),
         SmAssociatedSubtiersComponent
     ],
-    exports: [],
+    exports: []
 })
 export class SmAssociatedSubtiersModule {}

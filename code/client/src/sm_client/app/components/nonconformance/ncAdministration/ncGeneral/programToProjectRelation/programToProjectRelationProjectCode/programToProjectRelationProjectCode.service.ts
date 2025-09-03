@@ -8,7 +8,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class ProgramToProjectRelationProjectCodeService {
@@ -40,57 +40,57 @@ export class ProgramToProjectRelationProjectCodeService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'programToProjectRelationProjectCodeGrid1',
-                "alignment":    'center',
-                "dataField":    'project',
-                "caption":      lang["PROJECT_CODE"],
-                "validationRules" : [
+				"id": 'programToProjectRelationProjectCodeGrid1',
+                "alignment": 'center',
+                "dataField": 'project',
+                "caption": lang["PROJECT_CODE"],
+                "validationRules" !: [;
                     {
-                        "type":    "required",
+                        "type": "required",
                         "message": lang["ENTER_VALID_PROJECT_CODE"]
                     }],
                 "cellTemplate": "projectCodeViewTemplate",
-                "editCellTemplate": "projectCodeEditTemplate",
+                "editCellTemplate": "projectCodeEditTemplate"
             },
             {
-				"id":	'programToProjectRelationProjectCodeGrid2',
-                "alignment":    'center',
-                "dataField":    'projectDesc',
-                "caption":      lang["DESCRIPTION"],
+				"id": 'programToProjectRelationProjectCodeGrid2',
+                "alignment": 'center',
+                "dataField": 'projectDesc',
+                "caption": lang["DESCRIPTION"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'programToProjectRelationProjectCodeGrid3',
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang["REVISED_BY"],
+				"id": 'programToProjectRelationProjectCodeGrid3',
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang["REVISED_BY"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'programToProjectRelationProjectCodeGrid4',
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "caption":      lang["DATE_REVISED"],
+				"id": 'programToProjectRelationProjectCodeGrid4',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang["DATE_REVISED"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'programToProjectRelationProjectCodeGrid5',
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang["ORIGINATING_BUSINESS_UNIT"],
+				"id": 'programToProjectRelationProjectCodeGrid5',
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang["ORIGINATING_BUSINESS_UNIT"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-				"id":	'programToProjectRelationProjectCodeGrid6',
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang["BUSINESS_UNIT"],
+				"id": 'programToProjectRelationProjectCodeGrid6',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang["BUSINESS_UNIT"],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }]
         return columns;
     }

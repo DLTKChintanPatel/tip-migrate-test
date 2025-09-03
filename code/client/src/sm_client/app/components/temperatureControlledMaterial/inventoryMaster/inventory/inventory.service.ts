@@ -83,7 +83,7 @@ export class InventoryService {
     }
 
     getLocationCodeList(params: FindFormLocationCodeRequestDTO) {
-        return this.angularDataService.getLocationList(params)
+        return this.angularDataService.getLocationList(params);
             .pipe(map(response => response));
     }
 }

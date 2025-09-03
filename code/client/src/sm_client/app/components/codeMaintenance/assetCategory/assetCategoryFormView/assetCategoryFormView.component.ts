@@ -24,11 +24,11 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class AssetCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    domain: AssetCategoryDomain;
-    navigationService: NavigationService;
-    record: GtCategoryResponseDTO;
-    vari: any[];
+    angularDataService: AngularDataService,
+    domain: AssetCategoryDomain,
+    navigationService: NavigationService,
+    record: GtCategoryResponseDTO,
+    vari: any[],
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     constructor(private assetCategoryFormViewService: AssetCategoryFormViewService, angularDataService: AngularDataService,
@@ -59,14 +59,13 @@ export class AssetCategoryFormView extends BaseComponentController implements On
             return;
         }
         let params = {
-            "isNew":        this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "businessUnit": this.userData.businessUnit,
-            "category":     this.record.category,
+            "category": this.record.category,
             "categoryDesc": this.record.categoryDesc || "",
-            "status":       "A"
+            "status": "A"
         };
-        this.assetCategoryFormViewService.saveUpdateAssetCategory(params)
-            .subscribe(data => {
+        this.assetCategoryFormViewService.saveUpdateAssetCategory(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateAssetCategory: ', data);
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -85,8 +84,8 @@ export class AssetCategoryFormView extends BaseComponentController implements On
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -94,8 +93,8 @@ export class AssetCategoryFormView extends BaseComponentController implements On
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

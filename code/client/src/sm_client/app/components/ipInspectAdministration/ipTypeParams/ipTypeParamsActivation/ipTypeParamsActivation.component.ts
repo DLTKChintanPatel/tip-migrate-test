@@ -22,14 +22,14 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
   })
 export class IpTypeParamsActivation extends IpTypeParamsCommonController implements OnInit, OnDestroy {
-    domain: IpTypeParamsDomain;
-    findFormField: string;
-    screenIsViewOnly: boolean;
-    revisionDate: string;
-    messageDialogBoxService: MessageDialogBoxService;
+    domain: IpTypeParamsDomain,
+    findFormField: string,
+    screenIsViewOnly: boolean,
+    revisionDate: string,
+    messageDialogBoxService: MessageDialogBoxService,
     displayInspMenuItemsArray: BasicDropdownElement[];
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

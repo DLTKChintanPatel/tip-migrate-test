@@ -13,7 +13,7 @@ import { Enums } from "src/sm_client/app/components/common/enums-angular";
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 export class TipTaskPlanCommonComponent {
     vari?: any;
@@ -47,8 +47,8 @@ export class TipTaskPlanCommonComponent {
     emitModlaClosedEvent (reason: string, okClicked: boolean): void {
         this.cleanUp();
         this.onReasonDateExtendedModalClosed.emit({
-            reason: reason, 
-            okClicked: okClicked,
+            reason: reason,
+            okClicked: okClicked
         });
     }
 

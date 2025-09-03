@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {ClauseCodeDeleteOrReactivateRequestDTO} from "src/sm_client/app/common/dataservice/dto/clauseCodeDeleteOrReactivateRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class RiClauseService {
@@ -16,7 +16,7 @@ export class RiClauseService {
   }
 
   deleteOrReactivateClauseCode(params: ClauseCodeDeleteOrReactivateRequestDTO) {
-    return this.angularDataService.deleteOrReactivateClauseCode(params)
+    return this.angularDataService.deleteOrReactivateClauseCode(params);
         .pipe(map(response => response.body));
   }
 }

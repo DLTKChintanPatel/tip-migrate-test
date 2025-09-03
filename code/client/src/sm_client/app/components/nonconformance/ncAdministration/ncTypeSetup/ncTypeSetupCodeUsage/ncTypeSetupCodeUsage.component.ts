@@ -17,7 +17,7 @@ import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
   })
 export class NcTypeSetupCodeUsage extends NcTypeSetupCommonController implements OnInit, OnDestroy {
     constructor(ncTypeSetupCodeUsageService: NcTypeSetupCodeUsageService, 

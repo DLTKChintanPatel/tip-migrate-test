@@ -44,7 +44,7 @@ type ProcessReportOption = {
 })
 export class GtMasterComponent extends GtMasterCommonController implements OnInit, OnDestroy, DoCheck {
     processReport: ProcessReportOption = {};
-    watchValue: string;
+    watchValue: string,
     isCopyWizardToolNumEditable: boolean;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -138,36 +138,36 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         let messageKey = '';
         if (warnDeletingCheckedOut === 'M') {
             switch (gtStatusCode) {
-                case 'OC':
+                case 'OC':;
                     messageKey = 'DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_TO_CUSTOMER';
                     break;
-                case 'OE':
+                case 'OE':;
                     messageKey = 'DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_BY_EMPLOYEE';
                     break;
-                case 'OS':
+                case 'OS':;
                     messageKey = 'DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_TO_SUPPLIER';
                     break;
-                case 'TO':
+                case 'TO':;
                     messageKey = 'DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_TRANSFERRED_OUT';
                     break;
-                default:
+                default:;
                     break;
             }
         } else {
             switch (gtStatusCode) {
-                case 'OC':
+                case 'OC':;
                     messageKey = 'CANNOT_DELETE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_TO_CUSTOMER';
                     break;
-                case 'OE':
+                case 'OE':;
                     messageKey = 'CANNOT_DELETE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_BY_EMPLOYEE';
                     break;
-                case 'OS':
+                case 'OS':;
                     messageKey = 'CANNOT_DELETE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_TO_SUPPLIER';
                     break;
-                case 'TO':
+                case 'TO':;
                     messageKey = 'CANNOT_DELETE_ASSET_NUMBER_IS_CURRENTLY_TRANSFERRED_OUT';
                     break;
-                default:
+                default:;
                     break;
             }
         }
@@ -188,8 +188,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
             let message = this.getVariMessage(messageKey);
             message = message.replace('%1%', this.domain.currentSelectedRecord.toolNum);
             this.messageDialogBoxService
-                .show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                .then(res => {
+                .show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                     if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.deleteSegment();
                     }
@@ -208,17 +207,16 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         let toolNums = [ this.domain.currentSelectedRecord.toolNum ];
         if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.gtmaster.gtmastergridview' && this.domain.multipleSelectedRecords && this.domain.multipleSelectedRecords.length > 0) {
             toolNums = this.domain.multipleSelectedRecords.map(gtMasterRecord => {
-                return gtMasterRecord.toolNum;
+                return gtMasterRecord.toolNum
             });
         }
         let params: GtMasterDeleteReactivetDTO = {
             "businessUnit": this.userData.businessUnit,
-            "toolNums":     toolNums,
-            "isDeleting":   true
+            "toolNums": toolNums,
+            "isDeleting": true
         };
 
-        this.deleteReactiveGtMaster(params)
-            .then(data => {
+        this.deleteReactiveGtMaster(params).then(data => {
                 // TODO: Fix hlog usage - $log.info('deleteReactiveGtMaster: ', data);
                 if (data.message == "RECORD_NOT_FOUND") {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -257,16 +255,15 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
         let toolNums = [ this.domain.currentSelectedRecord.toolNum ];
         if (this.tipSharedService.stateInfoService.getCurrentState() == 'app.gtmaster.gtmastergridview' && this.domain.multipleSelectedRecords && this.domain.multipleSelectedRecords.length > 0) {
             toolNums = this.domain.multipleSelectedRecords.map(gtMasterRecord => {
-                return gtMasterRecord.toolNum;
+                return gtMasterRecord.toolNum
             });
         }
         let params: GtMasterDeleteReactivetDTO = {
-            "businessUnit":   this.userData.businessUnit,
-            "toolNums":       toolNums,
-            "isReactivating": true,
+            "businessUnit": this.userData.businessUnit,
+            "toolNums": toolNums,
+            "isReactivating": true
         };
-        this.deleteReactiveGtMaster(params)
-            .then(data => {
+        this.deleteReactiveGtMaster(params).then(data => {
                 // TODO: Fix hlog usage - $log.info('deleteReactiveGtMaster: ', data);
                 if (data.message == "RECORD_NOT_FOUND") {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -344,11 +341,11 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     }
 
     navToListTab() {
-        this.router.navigate([this.navigationService.getRouteForState('app.gtmaster.gtmastergridview')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.gtmaster.gtmastergridview')]);
     }
 
     navToQueryTab() {
-        this.router.navigate([this.navigationService.getRouteForState('app.gtmaster.gtmastergridview')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.gtmaster.gtmastergridview')]);
     }
 
     convertCheckbox(value) {
@@ -462,8 +459,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
 
     discardAllCopy() {
         let warningMessage = this.vari[0].CONFIRM_DISCARD_ASSET_RECORDS_TO_BE_COPIED;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.clearAllCopy();
                     hideModal('#copyWizardFormView');
@@ -478,14 +474,14 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
 
     saveAllNewCopy() {
         let params: CopyWizardGtmasterRecordsSaveRequestDTO = {
-            'copyWizardGtMasterRecordList': this.domain.copyWizardNewRecordList,
-            'businessUnit':                 this.userData.businessUnit
+            'copyWizardGtMasterRecordList'!: this.domain.copyWizardNewRecordList;
+            'businessUnit'!: this.userData.businessUnit;
         };
         let warningMessage = this.vari[0].GT_MASTER_COPY_WIZARD_END_SESSION_WARNING_MESSAGE;
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                 this.gtMasterService.saveCopyWizardGtMasterRecords(params).subscribe(result => {
-                    let data = result as any;
+                    let data = result as any,
                     if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -494,14 +490,14 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
                             let message = this.vari[0].COPY_STATUS + "\n";
                             // let errorMsg = JSON.parse(data.message);
                             data.responseMessages.forEach(response => {
-                                message += "\n" + this.vari[0].TOOL_NUMBER;
+                                message += "\n" + this.vari[0].TOOL_NUMBER,
                                 message += ": " + response.toolNum;
                                 message += "  Status: ";
                                 message += response.message ? this.vari[0].FAIL : this.vari[0].PASS;
                             });
                             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.clearAllCopy();
-                            this.router.navigate([this.navigationService.getRouteForState('app.gtmaster.gtmastergridview')]), { queryParams: { "refreshData": true }, { "reload": "app.gtmaster.gtmastergridview" }  });
+                            this.router.navigate([this.navigationService.getRouteForState('app.gtmaster.gtmastergridview')]), { queryParams: { "refreshData": true }, { reload: "app.gtmaster.gtmastergridview" }  });
                         }
                     }
                 });
@@ -511,8 +507,8 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
 
     openReportModal() {
         this.processReport = {
-            'reportOption':         'currentRecord',
-            'showSqlQueryOnReport': false
+            'reportOption'!: 'currentRecord';
+            'showSqlQueryOnReport'!: false;
         };
         showModal('#GtMasterReportModal');
     }
@@ -531,9 +527,8 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     }
 
     showAuditTrail() {
-        this.auditTrailComponent.loadComponent()
-            .then(element => {
-                element.showAuditTrail("GT_MASTER", this.domain.currentSelectedRecord.toolNum, this.userData.businessUnit)
+        this.auditTrailComponent.loadComponent().then(element => {
+                element.showAuditTrail("GT_MASTER", this.domain.currentSelectedRecord.toolNum, this.userData.businessUnit);
             })
     }
 
@@ -543,7 +538,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
             isValid = false;
         }
         if (this.processReport.reportOption == "currentRecord"
-            && (this.objectIsEmpty(this.domain.currentSelectedRecord)
+            && (this.objectIsEmpty(this.domain.currentSelectedRecord);)
                 || !this.domain.currentSelectedRecord.toolNum)) {
             isValid = false;
         }
@@ -556,7 +551,7 @@ export class GtMasterComponent extends GtMasterCommonController implements OnIni
     prepParamsForReport(): GtMasterReportRequestDTO {
         let params: GtMasterReportRequestDTO = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit,
+            'businessUnit'!: this.userData.businessUnit;
             "toolNumList": []
         };
         if (this.processReport.reportOption == "currentRecord") {

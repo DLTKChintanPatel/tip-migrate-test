@@ -19,7 +19,7 @@ import { MassUpdateWorkOrderComponent  } from './massUpdateWorkOrder.component';
     ],
     exports: [
         MassUpdateWorkOrderComponent
-    ],
+    ]
 })
 class MassUpdateWorkOrderModule { }
 

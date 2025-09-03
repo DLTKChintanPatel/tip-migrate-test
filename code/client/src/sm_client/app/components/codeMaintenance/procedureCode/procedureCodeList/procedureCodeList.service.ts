@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class ProcedureCodeListService {
@@ -14,55 +14,55 @@ export class ProcedureCodeListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'procedureCodeListGrid1',
+				"id": 'procedureCodeListGrid1',
             "alignment": 'center',
             "dataField": 'commRefNum',
-            "caption":   lang["PROCEDURE_CODE"]
+            "caption": lang["PROCEDURE_CODE"]
         },
         {
-				"id":	'procedureCodeListGrid2',
+				"id": 'procedureCodeListGrid2',
             "alignment": 'center',
             "dataField": 'commDesc',
-            "caption":   lang["DESCRIPTION"]
+            "caption": lang["DESCRIPTION"]
 
         },
         {
-				"id":	'procedureCodeListGrid3',
-            "alignment":          'center',
-            "dataField":          'appliesToCalibration',
-            "caption":            lang["CALIBRATION"],
+				"id": 'procedureCodeListGrid3',
+            "alignment": 'center',
+            "dataField": 'appliesToCalibration',
+            "caption": lang["CALIBRATION"],
             "calculateCellValue": function (data) {
                 let cellvalue = (data.appliesToCalibration == 'T' || data.appliesToCalibration == true) ? true : false;
                 return cellvalue;
-            },
+            }
 
         },
         {
-            "alignment":          'center',
-            "dataField":          'appliesToPm',
-            "caption":            lang["PREVENTIVE_MAINTENANCE"],
+            "alignment": 'center',
+            "dataField": 'appliesToPm',
+            "caption": lang["PREVENTIVE_MAINTENANCE"],
             "calculateCellValue": function (data) {
                 let cellvalue = (data.appliesToPm == 'T' || data.appliesToPm == true) ? true : false;
                 return cellvalue;
-            },
+            }
 
         },
         {
             "alignment": 'center',
             "dataField": 'revisedBy',
-            "caption":   lang["REVISED_BY"]
+            "caption": lang["REVISED_BY"]
         },
         {
             "alignment": 'center',
-            "dataType":  'date',
-            "caption":   lang["DATE_REVISED"],
+            "dataType": 'date',
+            "caption": lang["DATE_REVISED"],
             "dataField": 'dateRevised',
-            "format":    'MM/dd/yyyy HH:mm:ss',
+            "format": 'MM/dd/yyyy HH:mm:ss'
         },
         {
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang["BUSINESS_UNIT"]
+            "caption": lang["BUSINESS_UNIT"]
         }]
         return columns;
     }

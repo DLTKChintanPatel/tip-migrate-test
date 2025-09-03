@@ -10,11 +10,11 @@ const AP = new WeakMap();
 export type ManufacturerEventTypes = 'MANUFACTURER_RECORD_CHANGED' | 'CANCEL_MANUFACTURER_CHANGES' | 'CREATE_MANUFACTURER_RECORD' | 'DELETE_MANUFACTURER_RECORD' | 'SAVE_MANUFACTURER_CHANGES';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes, any> implements DomainInterface {
-    active: boolean;
+    active: boolean,
     queryData: {
         manufacturer: string,
         manufacturerDesc: string,
@@ -24,7 +24,7 @@ export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes
         country: string,
         issuingAgencyCode: string,
         enterpriseIdentifier: string,
-        usingChildren: boolean,
+        usingChildren: boolean
     }
     userData: {
         manufacturer: string,
@@ -35,18 +35,18 @@ export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes
         country: string,
         issuingAgencyCode: string,
         enterpriseIdentifier: string,
-        usingChildren: boolean,
+        usingChildren: boolean
     }
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    originalGridData: (GManufacturer)[];
-    currentRecordIndex: number;
-    currentSelectedRecord: GManufacturer;
-    currentManufacturerGridResults: (GManufacturer)[];
-    businessUnit: string;
-    screenReadOnly: boolean;
-    gridSettings: any;
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    originalGridData: (GManufacturer)[],
+    currentRecordIndex: number,
+    currentSelectedRecord: GManufacturer,
+    currentManufacturerGridResults: (GManufacturer)[],
+    businessUnit: string,
+    screenReadOnly: boolean,
+    gridSettings: any,
     dataGrid: GridComponent;
     constructor() {
         super();
@@ -73,7 +73,7 @@ export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes
             country: '',
             issuingAgencyCode: '',
             enterpriseIdentifier: '',
-            usingChildren: false,
+            usingChildren: false
         };
         this.userData = {
             manufacturer: '',
@@ -84,7 +84,7 @@ export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes
             country: '',
             issuingAgencyCode: '',
             enterpriseIdentifier: '',
-            usingChildren: false,
+            usingChildren: false
         };
         this.recordEdited = false;
         this.newRecord = false;

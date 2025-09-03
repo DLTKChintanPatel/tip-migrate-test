@@ -22,12 +22,12 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         NotificationTemplateFindFormComponent,
         TipAttributeDirectivesModule
-    ],    
+    ]    
   })
 export class CaEscalation extends CaTypeCommonController implements OnInit, OnDestroy {
-    caEscalationService: CaEscalationService;
-    caTypeService: CaTypeService;
-    domain: CaTypeDomain;
+    caEscalationService: CaEscalationService,
+    caTypeService: CaTypeService,
+    domain: CaTypeDomain,
     moduleType: string;
     @ViewChild(NotificationTemplateFindFormComponent) notificationTemplateFindForm: NotificationTemplateFindFormComponent;
     templateFindFormDataField: string;

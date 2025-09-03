@@ -12,7 +12,7 @@ import { RskTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rskT
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class RskTypeRelApprovalGroupService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService) {
@@ -35,57 +35,57 @@ export class RskTypeRelApprovalGroupService implements RelationTabServiceInterfa
             {
                 "alignment": 'center',
                 "dataField": 'groupId',
-                "caption":   lang['APPROVAL_GROUP'],
-                "cellTemplate":     "groupIdViewTemplate",
+                "caption": lang['APPROVAL_GROUP'],
+                "cellTemplate": "groupIdViewTemplate",
                 "editCellTemplate": "groupIdEditTemplate",
-                "validationRules" : [
+                "validationRules" !: [;
                     {
-                        "type":    "required",
+                        "type": "required",
                         "message": lang['ENTER_VALID_LOGIN_ID']
                     }
-                ],
+                ]
             },
             {
                 "alignment": 'center',
                 "dataField": 'asmntOrder',
-                "caption":   lang['ASSIGNMENT_ORDER'],
-                "dataType":  'number'
+                "caption": lang['ASSIGNMENT_ORDER'],
+                "dataType": 'number'
             },
             {
-                "alignment":    'center',
-                "dataField":    'groupDesc',
-                "caption":      lang['DESCRIPTION'],
+                "alignment": 'center',
+                "dataField": 'groupDesc',
+                "caption": lang['DESCRIPTION'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateModified',
-                "caption":      lang['DATE_REVISED'],
-                "dataType":     'date',
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption": lang['DATE_REVISED'],
+                "dataType": 'date',
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'whoModified',
-                "caption":      lang['REVISED_BY'],
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption": lang['REVISED_BY'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang['ORIGINATING_BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT'],
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

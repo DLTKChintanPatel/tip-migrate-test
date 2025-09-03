@@ -9,7 +9,7 @@ import { SpecificInstructionComponent } from "src/sm_client/app/components/codeM
 
   name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions",
   url: "/mdmanufacturingplanspecificinstructions",
-  component: SpecificInstructionComponent,
+  component: SpecificInstructionComponent
 };
 */
 

@@ -26,14 +26,14 @@ import { CommonModule } from '@angular/common';
     ]
 })
 export class SourceCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    sourceCodeFormViewService: SourceCodeFormViewService;
-    angularDataService: AngularDataService;
-    domain: SourceCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newSourceCodeRecord: any;
-    record: any;
-    vari: any[];
+    sourceCodeFormViewService: SourceCodeFormViewService,
+    angularDataService: AngularDataService,
+    domain: SourceCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newSourceCodeRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -73,15 +73,14 @@ export class SourceCodeFormView extends BaseComponentController implements OnIni
         }
         let params : SourceCodeUpdateRequestDTO = {
             "source": this.record,
-            "isNew":            this.domain.newRecord,
-            "businessUnit":     this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit
         };
-        this.sourceCodeFormViewService.saveSourceCode(params)
-            .subscribe(data => {
+        this.sourceCodeFormViewService.saveSourceCode(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SOURCE_CODE);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.source) {
                     let sourceCodeRecord = data.source;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(sourceCodeRecord, this.filterBy.bind(this));
@@ -104,8 +103,8 @@ export class SourceCodeFormView extends BaseComponentController implements OnIni
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -113,8 +112,8 @@ export class SourceCodeFormView extends BaseComponentController implements OnIni
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -135,7 +134,7 @@ export class SourceCodeFormView extends BaseComponentController implements OnIni
     }
 
     isDescFieldDisabled() {
-        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent()
-            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit)
+        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent();)
+            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit);
     }
 }

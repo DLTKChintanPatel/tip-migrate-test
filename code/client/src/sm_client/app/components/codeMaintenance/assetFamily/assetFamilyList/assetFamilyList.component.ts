@@ -29,15 +29,15 @@ import { FormsModule } from '@angular/forms';
     ]
   })
 export class AssetFamilyList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    assetFamilyListService: AssetFamilyListService;
-    domain: AssetFamilyDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    assetFamilyListService: AssetFamilyListService,
+    domain: AssetFamilyDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<GtToolFamilyResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(assetFamilyListService: AssetFamilyListService, angularDataService: AngularDataService,
-        assetFamilyDomain: AssetFamilyDomain, 
+        assetFamilyDomain: AssetFamilyDomain,
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetFamilyList", angularDataService, navigationService, assetFamilyDomain, tipSharedService);
 

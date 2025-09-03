@@ -33,18 +33,18 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
   ]
 })
 export class StandardTextFormView extends StandardTextCommonController implements OnInit, OnDestroy, AfterViewInit {
-    standardTextFormViewService: StandardTextFormViewService;
-    angularDataService: AngularDataService;
-    domain: StandardTextDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newStandardTextRecord: any;
-    record: any;
-    vari: any[];
-    readOnly: boolean;
+    standardTextFormViewService: StandardTextFormViewService,
+    angularDataService: AngularDataService,
+    domain: StandardTextDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newStandardTextRecord: any,
+    record: any,
+    vari: any[],
+    readOnly: boolean,
     memoLoading: boolean = false;
-    dmTemplateToolbarSettings: TipAttachmentSettings
-    attachmentBarSettings: TipAttachmentSettings; 
+    dmTemplateToolbarSettings: TipAttachmentSettings,
+    attachmentBarSettings: TipAttachmentSettings,
     standardTextComments: string;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -108,28 +108,28 @@ export class StandardTextFormView extends StandardTextCommonController implement
 
     getAttachmentSettings() {
         this.dmTemplateToolbarSettings = {
-            isViewOnly:          this.readOnly,
-            moduleType:          "G",
+            isViewOnly: this.readOnly,
+            moduleType: "G",
             canInsertAttachment: true,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  false,
-            businessUnit:        this.record.businessUnit,
-            attachmentGrp:       this.record.attachmentGrpTemplate,
-            viewingDoc:          false,
-            useDmTemplate:       true,
-            excludeDocRev:       true
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: this.record.businessUnit,
+            attachmentGrp: this.record.attachmentGrpTemplate,
+            viewingDoc: false,
+            useDmTemplate: true,
+            excludeDocRev: true
         };
         this.attachmentBarSettings = {
-            isViewOnly:          this.readOnly,
-            moduleType:          "G",
+            isViewOnly: this.readOnly,
+            moduleType: "G",
             canInsertAttachment: true,
-            maxAttachmentSize:   0,
-            allowProprietary:    false,
-            canShowProprietary:  false,
-            businessUnit:        this.record.businessUnit,
-            attachmentGrp:       this.record.attachmentGrp,
-            viewingDoc:          false
+            maxAttachmentSize: 0,
+            allowProprietary: false,
+            canShowProprietary: false,
+            businessUnit: this.record.businessUnit,
+            attachmentGrp: this.record.attachmentGrp,
+            viewingDoc: false
         };
         this.setupAttachBars(this.dmTemplateToolbarSettings);
         this.setupAttachBars(this.attachmentBarSettings);
@@ -143,9 +143,9 @@ export class StandardTextFormView extends StandardTextCommonController implement
 
     loadStandardTextComments() {
         let standardTextCommentsRequestDto : MemoRequestDTO = {
-            "moduleType":   "G",
-            "rStatus":      "A",
-            "mtsn":         this.record.standardTextMtsn,
+            "moduleType": "G",
+            "rStatus": "A",
+            "mtsn": this.record.standardTextMtsn,
             "businessUnit": this.record.businessUnit
         };
         if (standardTextCommentsRequestDto.mtsn != null && standardTextCommentsRequestDto.mtsn != 0) {
@@ -198,12 +198,12 @@ export class StandardTextFormView extends StandardTextCommonController implement
             this.convertDataForServer(this.record);
             let params : StandardTextUpdateRequestDTO = {
                 standardText: {
-                    ...this.record,
+                    ...this.record
                 },
                 businessUnit: this.userData.businessUnit,
-                isNew:        this.domain.newRecord,
-                textUpdated:  this.domain.standardTextUpdated,
-                memoText:     this.standardTextComments
+                isNew: this.domain.newRecord,
+                textUpdated: this.domain.standardTextUpdated,
+                memoText: this.standardTextComments
             };
 
             this.standardTextFormViewService.updateSaveStandardText(params).subscribe(data => {
@@ -230,8 +230,8 @@ export class StandardTextFormView extends StandardTextCommonController implement
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -239,8 +239,8 @@ export class StandardTextFormView extends StandardTextCommonController implement
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

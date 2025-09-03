@@ -9,7 +9,7 @@ import { RelationTabServiceInterface } from 'src/sm_client/app/interfaces/relati
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ChTypeRelCaTypeService implements RelationTabServiceInterface {
     constructor(public angularDataService: AngularDataService) {
@@ -26,61 +26,61 @@ export class ChTypeRelCaTypeService implements RelationTabServiceInterface {
     }
 
     getCATypeList(params: CaTypeRequestDTO) {
-        return this.angularDataService.getCaTypeCurrentList(params)
+        return this.angularDataService.getCaTypeCurrentList(params);
             .pipe(map(response => response.body));
     }
 
     getChTypeToCaTypeList(params: ChTypeToCaTypeListRequestDTO) {
-        return this.angularDataService.getChTypeToCaTypeList(params)
+        return this.angularDataService.getChTypeToCaTypeList(params);
             .pipe(map(response => response.body));
     }
 
     saveUpdateChTypeToCaType(params: ChTypeToCaTypeSaveUpdateRequestDTO) {
-        return this.angularDataService.saveUpdateChTypeToCaType(params)
+        return this.angularDataService.saveUpdateChTypeToCaType(params);
             .pipe(map(response => response.body));
     }
 
     deleteChTypeToCaType(params: ChTypeToCaTypeSaveUpdateRequestDTO) {
-        return this.angularDataService.deleteChTypeToCaType(params)
+        return this.angularDataService.deleteChTypeToCaType(params);
             .pipe(map(response => response.body));
     }
 
     getGridColumns(lang: Map<string, string>, caTypeLookUpData: string[]): Array<TipGridColumn> {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'ChTypeRelCaTypeGrid1',
+				"id": 'ChTypeRelCaTypeGrid1',
                 "alignment": 'center',
                 "dataField": 'caType',
-                "caption":   lang['CA_TYPE'],
+                "caption": lang['CA_TYPE'],
                 "lookup":     {
                     "dataSource": (options) => {
                         let dataSourceConfiguration = {
                             "store": caTypeLookUpData
                         };
                         return dataSourceConfiguration;
-                    },
+                    }
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'description',
-                "caption":      lang['DESCRIPTION'],
+                "alignment": 'center',
+                "dataField": 'description',
+                "caption": lang['DESCRIPTION'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang['BUSINESS_UNIT'],
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang['BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'origBusinessUnit',
-                "caption":      lang['ORIGINATING_BUSINESS_UNIT'],
+                "alignment": 'center',
+                "dataField": 'origBusinessUnit',
+                "caption": lang['ORIGINATING_BUSINESS_UNIT'],
                 "allowEditing": false,
-                "cssClass":     'readonly'
+                "cssClass": 'readonly'
             }
         ];
         return columns;

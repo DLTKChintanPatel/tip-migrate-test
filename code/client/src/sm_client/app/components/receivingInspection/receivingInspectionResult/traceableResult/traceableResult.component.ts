@@ -71,62 +71,62 @@ import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/ti
     ]
 })
 export class TraceableResult extends RIResultController implements OnInit, OnDestroy, AfterViewInit {
-    uidEnabled: boolean;
-    RITraceableResultGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    RITraceableResultGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    riFaiCompleteGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    RITraceableResultGridConfig: TipGridConfig<RiTransactDTO>;
-    riFaiCompleteGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    traceGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    traceGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    assignGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    uidEnabled: boolean,
+    RITraceableResultGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    RITraceableResultGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    riFaiCompleteGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    RITraceableResultGridConfig: TipGridConfig<RiTransactDTO>,
+    riFaiCompleteGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    traceGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    traceGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    assignGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
     assignGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
 
     riTraceabilityModal = new LazyLoadedChildHelper<RITraceability>();
-    snPwadmin: SnPwadmin;
-    selectBOMPartRevContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    selectBOMPartRev: GRID_CONTAINERS_GENERIC_NAMES;
-    splitQty: number;
-    RITraceableResultGridHelper: GridHelper;
-    riTraceableResultGridDataSource: TipGridDataSource<RiTransactDTO>;
-    canCreateConfig: boolean;
+    snPwadmin: SnPwadmin,
+    selectBOMPartRevContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    selectBOMPartRev: GRID_CONTAINERS_GENERIC_NAMES,
+    splitQty: number,
+    RITraceableResultGridHelper: GridHelper,
+    riTraceableResultGridDataSource: TipGridDataSource<RiTransactDTO>,
+    canCreateConfig: boolean,
     inspectionRemarksLabelElement: TipQaUiElement = {};
     inspectionApprovedLabelElement: TipQaUiElement = {};
     approvedByLabelElement: TipQaUiElement = {};
     dateApprovedLabelElement: TipQaUiElement = {};
-    riFaiCompleteGridConfig: TipGridConfig<RiFirstArticleTransact>;
-    assignGridData: RiFirstArticleTransact[];
-    traceGridData: RiTransactDTO[];
-    traceGridConfig: TipGridConfig<RiFirstArticleTransact>;
-    assignGridConfig: TipGridConfig<RiFirstArticleTransact>;
-    configurationPartRev: string;
-    snBOMUpperList: SnBomUpper[];
-    BOMPartRevRowSelectedData: SnBomUpper;
-    multipleTCBom: boolean = false;
-    bomPartRevGridConfig: TipGridConfig<SnBomUpper>;
-    snSetup: SnSetupDTO;
-    inspectionViewOnly: boolean = false;
-    tccTopView: TipQaUiElement[] = [];
-    tccMiddleView: TipQaUiElement[] = [];
-    tccBottomView: TipQaUiElement[] = [];
+    riFaiCompleteGridConfig: TipGridConfig<RiFirstArticleTransact>,
+    assignGridData: RiFirstArticleTransact[],
+    traceGridData: RiTransactDTO[],
+    traceGridConfig: TipGridConfig<RiFirstArticleTransact>,
+    assignGridConfig: TipGridConfig<RiFirstArticleTransact>,
+    configurationPartRev: string,
+    snBOMUpperList: SnBomUpper[],
+    BOMPartRevRowSelectedData: SnBomUpper,
+    multipleTCBom: boolean = false,
+    bomPartRevGridConfig: TipGridConfig<SnBomUpper>,
+    snSetup: SnSetupDTO,
+    inspectionViewOnly: boolean = false,
+    tccTopView: TipQaUiElement[] = [],
+    tccMiddleView: TipQaUiElement[] = [],
+    tccBottomView: TipQaUiElement[] = [],
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    createConfigRowsData: RiTransactDTO[];
-    tccData: TcCreateRequestDTO;
-    defaultOperationWarningMessage: string;
-    enableDefaultOperationCodeForNewTC: boolean;
-    promptWhenSNAssignTCCreateIsInited: boolean;
-    partRevWarningMessage: string;
-    onlyCreateSNUpper: boolean;
-    defaultOperationCode: string;
-    bomPartRevExits: boolean;
-    skipOperationCodeValidation: boolean;
-    skipBomUpperLevelValidation: boolean;
-    operationCodeField: boolean;
-    NO_TRACEABLE_BOM_FOR_PN: boolean;
-    failedSerialList: string[];
-    serialNumberValidationFailed: boolean;
-    sortableOptionsRIDrawer: any;
-    sortableOptionsCriticalView: any;
+    createConfigRowsData: RiTransactDTO[],
+    tccData: TcCreateRequestDTO,
+    defaultOperationWarningMessage: string,
+    enableDefaultOperationCodeForNewTC: boolean,
+    promptWhenSNAssignTCCreateIsInited: boolean,
+    partRevWarningMessage: string,
+    onlyCreateSNUpper: boolean,
+    defaultOperationCode: string,
+    bomPartRevExits: boolean,
+    skipOperationCodeValidation: boolean,
+    skipBomUpperLevelValidation: boolean,
+    operationCodeField: boolean,
+    NO_TRACEABLE_BOM_FOR_PN: boolean,
+    failedSerialList: string[],
+    serialNumberValidationFailed: boolean,
+    sortableOptionsRIDrawer: any,
+    sortableOptionsCriticalView: any,
     sortableOptionsQualityView: any;
     @ViewChild(RITraceability) set RITraceabilityInit(element: RITraceability) {
         this.riTraceabilityModal.componentSetter(element);
@@ -314,7 +314,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             this.domain.getCurrentRiTraceableResultIndex.bind(this.domain),
             this.domain.setCurrentRiTraceableResultList.bind(this.domain),
             this.domain.setcurrentRiTraceableResultRecord.bind(this.domain),
-            this.domain.setCurrentRiTraceableResultIndex.bind(this.domain)
+            this.domain.setCurrentRiTraceableResultIndex.bind(this.domain);
         );
         this.RITraceableResultGridConfig = this.getListGridConfig();
         this.getEditorConfigForResult();
@@ -375,10 +375,10 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             return;
         }
         let params: RITransactSplitRequestDTO = {
-            risn:           this.domain.currentSelectedRI.risn,
-            businessUnit:   this.userData.businessUnit,
+            risn: this.domain.currentSelectedRI.risn,
+            businessUnit: this.userData.businessUnit,
             sourceTransact: this.domain.currentRiTraceableResultRecord,
-            splitAmount:    this.splitQty,
+            splitAmount: this.splitQty
         };
         this.traceableResultService.splitRiTransact(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("splitRiTransact result: ", data);
@@ -421,8 +421,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         let gridConfig = GridComponent.getGridDefaultConfig<RiTransactDTO>(this.RITraceableResultGridContainer);
         gridConfig.columns = this.traceableResultService.getListGridColumns(this.vari[0], this.enableTraceFieldsToEdit(), this.domain.riSetup);
         gridConfig.editing = {
-            'mode':             'cell',
-            'allowUpdating':    true
+            'mode'!: 'cell';
+            'allowUpdating'!: true;
         };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -442,7 +442,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             });
 
             this.riTraceableResultGridDataSource.applyFilterAndSortingChanges(e.component,{
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
         };
@@ -580,142 +580,142 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.RIDrawerView = [];
         this.quantityView = [
             {
-                "id":             "qtyOpen",
-                "elementType":    "number",
+                "id": "qtyOpen",
+                "elementType": "number",
                 "displayLabelID": "OPEN",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
-                "bindValue":      "qtyOpen",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+                "bindValue": "qtyOpen"
             },
             {
-                "id":             "qtyAccepted",
-                "elementType":    "number",
+                "id": "qtyAccepted",
+                "elementType": "number",
                 "displayLabelID": "ACCEPTED",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
-                "bindValue":      "qtyAccepted",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+                "bindValue": "qtyAccepted"
             },
             {
-                "id":             "qtyRejected",
-                "elementType":    "number",
+                "id": "qtyRejected",
+                "elementType": "number",
                 "displayLabelID": "RTV",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
-                "bindValue":      "qtyRejected",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+                "bindValue": "qtyRejected"
             },
             {
-                "id":             "qtyMrb",
-                "elementType":    "number",
+                "id": "qtyMrb",
+                "elementType": "number",
                 "displayLabelID": "NCR",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
-                "bindValue":      "qtyMrb",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+                "bindValue": "qtyMrb"
             },
             {
-                "id":             "qtyScrap",
-                "elementType":    "number",
+                "id": "qtyScrap",
+                "elementType": "number",
                 "displayLabelID": "SCRAPPED",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
-                "bindValue":      "qtyScrap",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+                "bindValue": "qtyScrap"
             },
             {
-                "id":             "qtyDestroyed",
-                "elementType":    "number",
+                "id": "qtyDestroyed",
+                "elementType": "number",
                 "displayLabelID": "DESTROYED_IN_TEST",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
-                "bindValue":      "qtyDestroyed",
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+                "bindValue": "qtyDestroyed"
             },
             {
-                "id":             "qtyStocked",
-                "elementType":    "number",
+                "id": "qtyStocked",
+                "elementType": "number",
                 "displayLabelID": "STOCKED",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSource":     this.domain.modifiedRiIdentRec.riRecord,
-                "bindValue":      "qtyStocked",
-                "defaultValue":   0
+                "isVisible": true,
+                "isReadOnly": true,
+                "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+                "bindValue": "qtyStocked",
+                "defaultValue": 0
             }
         ];
         
         this.criticalView = [ {
-            "id":                "additionalChanges",
-            "elementType":       "input",
-            "displayLabelID":    "ADDITIONAL_CHANGES",
-            "isVisible":         true,
-            "isReadOnly":        this.fieldReadOnly,
-            "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
-            "bindValue":         "additionalChanges",
-            "ngChangeEvent":     this.valueChanged.bind(this),
+            "id": "additionalChanges",
+            "elementType": "input",
+            "displayLabelID": "ADDITIONAL_CHANGES",
+            "isVisible": true,
+            "isReadOnly": this.fieldReadOnly,
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue": "additionalChanges",
+            "ngChangeEvent": this.valueChanged.bind(this)
         }, {
-            "id":                "country",
-            "elementType":       "input",
-            "displayLabelID":    "COUNTRY_OF_ORIGIN",
-            "maxlength":         3,
-            "isVisible":         true,
-            "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.skipCoOfOrigin == 'T',
-            "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
-            "bindValue":         "country",
-            "ngChangeEvent":    this.valueChanged.bind(this),
+            "id": "country",
+            "elementType": "input",
+            "displayLabelID": "COUNTRY_OF_ORIGIN",
+            "maxlength": 3,
+            "isVisible": true,
+            "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.skipCoOfOrigin == 'T';
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue": "country",
+            "ngChangeEvent": this.valueChanged.bind(this)
         }, {
-            "id":                "countryOfMelt",
-            "elementType":       "input",
-            "displayLabelID":    "COUNTRY_OF_MELT",
-            "maxlength":         3,
-            "isVisible":         true,
-            "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.skipCoOfMelt == 'T',
-            "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
-            "bindValue":         "countryOfMelt",
-            "ngChangeEvent":    this.valueChanged.bind(this),
+            "id": "countryOfMelt",
+            "elementType": "input",
+            "displayLabelID": "COUNTRY_OF_MELT",
+            "maxlength": 3,
+            "isVisible": true,
+            "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.skipCoOfMelt == 'T';
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue": "countryOfMelt",
+            "ngChangeEvent": this.valueChanged.bind(this)
         },
         {
-            "id":                "dateCompleted",
-            "elementType":       "input",
-            "displayLabelID":    "DATE_INSP_COMPLETE",
-            "isVisible":         true,
-            "isReadOnly":        true,
-            "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
-            "bindValue":         "dateCompleted",
-            "ngChangeEvent":     this.valueChanged.bind(this),
+            "id": "dateCompleted",
+            "elementType": "input",
+            "displayLabelID": "DATE_INSP_COMPLETE",
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue": "dateCompleted",
+            "ngChangeEvent": this.valueChanged.bind(this)
         },
         {
-            "id":                      "inspBy",
-            "elementType":             "input",
-            "displayLabelID":          "INSPECTED_BY",
-            "isVisible":               true,
-            "isReadOnly":              true,
-            "dataSource":              this.domain.modifiedRiIdentRec.riRecord,
-            "bindValue":               "inspBy",
-            "isDrilldown":             true,
-            "drilldownClickEvent":     this.drilldownInspectedBy.bind(this),
-            "ngChangeEvent":            this.valueChanged.bind(this),
+            "id": "inspBy",
+            "elementType": "input",
+            "displayLabelID": "INSPECTED_BY",
+            "isVisible": true,
+            "isReadOnly": true,
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue": "inspBy",
+            "isDrilldown": true,
+            "drilldownClickEvent": this.drilldownInspectedBy.bind(this),
+            "ngChangeEvent": this.valueChanged.bind(this)
         }, {
-            "id":                "dateInsp",
-            "elementType":       "date",
-            "displayLabelID":    "DATE_INSP_STARTED",
-            "isVisible":         true,
-            "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.alwDtEntOnLot != 'T',
-            "dataSource":        this.domain.modifiedRiIdentRec.riRecord,
-            "bindValue":         "dateInsp",
-            "ngChangeEvent":    this.valueChanged.bind(this),
+            "id": "dateInsp",
+            "elementType": "date",
+            "displayLabelID": "DATE_INSP_STARTED",
+            "isVisible": true,
+            "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.alwDtEntOnLot != 'T';
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "bindValue": "dateInsp",
+            "ngChangeEvent": this.valueChanged.bind(this)
         }, {
-            "id":                  "acceptanceLocation",
-            "elementType":         this.getInspStatus() == "C" ? "input" : "searchableinput",
-            "displayLabelID":      "ACCEPTANCE_LOCATION",
-            "isVisible":           true,
-            "isReadOnly":          this.fieldReadOnly || this.getInspStatus() == "C",
-            "dataSource":          this.domain.modifiedRiIdentRec.riRecord,
-            "isLookupIconVisible": this.getInspStatus() == "C" ? false : true,
-            "bindValue":           "locationAccept",
-            "ngChangeEvent":       this.valueChanged.bind(this),
-            "ngClickEvent":        this.getInspStatus() == "C" ? null : this.openLocationCodeFindForm.bind(this),
+            "id": "acceptanceLocation",
+            "elementType":         this.getInspStatus() == "C" ? "input" !: "searchableinput";
+            "displayLabelID": "ACCEPTANCE_LOCATION",
+            "isVisible": true,
+            "isReadOnly":          this.fieldReadOnly || this.getInspStatus() == "C";
+            "dataSource": this.domain.modifiedRiIdentRec.riRecord,
+            "isLookupIconVisible": this.getInspStatus() == "C" ? false !: true;
+            "bindValue": "locationAccept",
+            "ngChangeEvent": this.valueChanged.bind(this),
+            "ngClickEvent":        this.getInspStatus() == "C" ? null !: this.openLocationCodeFindForm.bind(this);
         }
     ];
         if (this.isFromRiUIConfig && this.riParametersDomain) {
@@ -854,22 +854,22 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     decrementQtyBasedOnAction(action, qty) {
         switch (action) {
-            case 'A':
+            case 'A':;
                 this.domain.modifiedRiIdentRec.riRecord.qtyAccepted = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyAccepted - qty);
                 break;
-            case 'R':
+            case 'R':;
                 this.domain.modifiedRiIdentRec.riRecord.qtyRejected = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyRejected - qty);
                 break;
-            case 'N':
+            case 'N':;
                 this.domain.modifiedRiIdentRec.riRecord.qtyMrb = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyMrb - qty);
                 break;
-            case 'S':
+            case 'S':;
                 this.domain.modifiedRiIdentRec.riRecord.qtyScrap = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyScrap - qty);
                 break;
-            case 'D':
+            case 'D':;
                 this.domain.modifiedRiIdentRec.riRecord.qtyDestroyed = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyDestroyed - qty);
                 break;
-            default:
+            default:;
                 break;
         }
     }
@@ -1024,8 +1024,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     viewAuditTrail() {
         if (this.domain.modifiedRiIdentRec.riRecord) {
             let params: RiAuditTrailModalParams = {
-                "risn":         this.domain.modifiedRiIdentRec.riRecord.risn,
-                "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+                "risn": this.domain.modifiedRiIdentRec.riRecord.risn,
+                "receiverNum": this.domain.modifiedRiIdentRec.riRecord.receiverNum,
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
                 "isTraceControlled": this.isTraceControlled(),
                 "riSetup": this.domain.riSetup
@@ -1041,11 +1041,10 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     //get SN PwAdmin Data
     getPwadmin() {
         let params: pwAdminRequestDTO = {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit
         };
-        return this.traceableResultService.getSnPwAdmin(params)
-            .subscribe(data => {
+        return this.traceableResultService.getSnPwAdmin(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('getSnPwAdmin: ', data);
                 if (data.message) {
                     let warningMessage = this.getVariMessage(data.message);
@@ -1125,16 +1124,16 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     navigateToTc(selectedRow) {
         let params = {
-            "serialNum":      selectedRow.beginningSn,
-            "lotCode":        selectedRow.lotCode,
-            "dateCode":       selectedRow.dateCode,
-            "traceCode":      selectedRow.traceCode,
-            "heatCode":       selectedRow.heatCode,
+            "serialNum": selectedRow.beginningSn,
+            "lotCode": selectedRow.lotCode,
+            "dateCode": selectedRow.dateCode,
+            "traceCode": selectedRow.traceCode,
+            "heatCode": selectedRow.heatCode,
             "receiverNumber": this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-            "partNumber":     this.domain.modifiedRiIdentRec.riRecord.partNumber,
-            "snSetup":        this.snSetup,
-            "snPwadmin":      this.snPwadmin,
-            "accessType":     "E"
+            "partNumber": this.domain.modifiedRiIdentRec.riRecord.partNumber,
+            "snSetup": this.snSetup,
+            "snPwadmin": this.snPwadmin,
+            "accessType": "E"
         };
         this.router.navigate([this.navigationService.getRouteForState('app.traceableconfiguration.tcdetail')]), { queryParams: params });
     }
@@ -1238,14 +1237,14 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     retrivePartRev() {
         let params: UpperLowerPartRevRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "workOrder":    this.domain.modifiedRiIdentRec.riRecord.workOrder,
-            "partNumber":   this.domain.modifiedRiIdentRec.riRecord.partNumber,
+            "loginId": this.userData.loginId,
+            "workOrder": this.domain.modifiedRiIdentRec.riRecord.workOrder,
+            "partNumber": this.domain.modifiedRiIdentRec.riRecord.partNumber,
             "businessUnit": this.userData.businessUnit,
             "partRevision": this.domain.modifiedRiIdentRec.riRecord.partRevision
         };
         return this.traceableResultService.getConfigurationPartRev(params).subscribe(data => {
-            this.configurationPartRev = data.partRev ? data.partRev : this.domain.modifiedRiIdentRec.riRecord.partRevision ? this.domain.modifiedRiIdentRec.riRecord.partRevision : this.snSetup.substPartRev;
+            this.configurationPartRev = data.partRev ? data.partRev !: this.domain.modifiedRiIdentRec.riRecord.partRevision ? this.domain.modifiedRiIdentRec.riRecord.partRevision : this.snSetup.substPartRev;
             if (data.message) {
                 if (data.message == "NO_TC_BOM_FOUND") {
                     this.partRevWarningMessage = this.vari[0].NO_TC_BOM_FIND_WANT_TO_YES_NO;
@@ -1289,7 +1288,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     getUserPreference() {
         let params: UserSettingsRequestDTO = {
-            "loginId": this.userData.loginId,
+            "loginId": this.userData.loginId
         };
         return firstValueFrom(this.traceableResultService.getUserPref(params)).then(result => {
             if (result.ldata) {
@@ -1539,9 +1538,9 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.bindingOptions = {
-            "value":    this.domain.modifiedRiIdentRec.riRecord.resultText,
+            "value": this.domain.modifiedRiIdentRec.riRecord.resultText,
             "readOnly": this.fieldReadOnly,
-            "disabled": false,
+            "disabled": false
         };
         setHtmlConfigToComponent(this.resultsCommentsTextEditor, editorConfig);
     }
@@ -1556,9 +1555,9 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.bindingOptions = {
-            "value":    this.scopeMemoText,
+            "value": this.scopeMemoText,
             "readOnly": this.fieldReadOnly,
-            "disabled": false,
+            "disabled": false
         };
         setHtmlConfigToComponent(this.scopeFaiCommentsTextEditor, editorConfig);
     }
@@ -1631,12 +1630,12 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         }
         for (let row of rows) {
             let rowPart = {
-                "storedUid":       row.storedUid,
-                "rawUid":          row.rawUid,
+                "storedUid": row.storedUid,
+                "rawUid": row.rawUid,
                 "concatenatedUid": row.concatenatedUid,
-                "uidConfirmed":    row.uidConfirmed,
-                "whoConfirmed":    row.whoUidConfirmed,
-                "dateConfirmed":   row.dateUidConfirmed
+                "uidConfirmed": row.uidConfirmed,
+                "whoConfirmed":    row.whoUidConfirmed;
+                "dateConfirmed": row.dateUidConfirmed
             };
             let foundRow = serialMap.get(row.beginningSn);
             if (foundRow) {
@@ -1650,8 +1649,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         let serialList = this.domain.originalRiTraceableResultList.map(entry => {
             return {
                 "serialNumber": entry.beginningSn,
-                "dispCode":     entry.action
-            };
+                "dispCode": entry.action
+            }
         });
         this.RiLabelModal.loadComponent().then(element => {
             element.openRiLabelModal(serialList);
@@ -1713,8 +1712,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     actuallyViewSpcPastResults() {
         let params: StandaloneSpcPastResultDetailParams = {
-            "partNumber":   this.domain.riIdentRec.riRecord.partNumber,
-            "machine":      'FROMRI',
+            "partNumber": this.domain.riIdentRec.riRecord.partNumber,
+            "machine": 'FROMRI',
             "businessUnit": this.domain.riIdentRec.riRecord.businessUnit
         };
 
@@ -1728,15 +1727,15 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         let updating = false;
         this.sortableOptionsRIDrawer = {
             "connectWith": '#RIInspectResultTraceable .tipitem',
-            'ui-floating': true,
-            "helper":      'clone',
+            'ui-floating'!: true;
+            "helper": 'clone',
             "receive":     () => {
                 receiving = true;
             },
             "update": () => {
                 if (receiving) {
                     this.RIDrawerView.map(i => {
-                        return i.id;
+                        return i.id
                     });
                     receiving = false;
                 }
@@ -1751,8 +1750,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         };
         this.sortableOptionsCriticalView = {
             "connectWith": '#RIInspectResultTraceable .tipitem',
-            'ui-floating': true,
-            "helper":      'clone',
+            'ui-floating'!: true;
+            "helper": 'clone',
             "receive":     () => {
                 receiving = true;
             },
@@ -1777,8 +1776,8 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         };
         this.sortableOptionsQualityView = {
             "connectWith": '#RIInspectResultTraceable .tipitem',
-            'ui-floating': true,
-            "helper":      'clone',
+            'ui-floating'!: true;
+            "helper": 'clone',
             "receive":     () => {
                 receiving = true;
             },
@@ -1803,13 +1802,13 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         };
         if (this.userData.isWebAdmin == false || !this.isFromRiUIConfig || this.riParametersDomain.recordIsEdited || (this.isFromRiUIConfig && this.riParametersDomain.isScreenReadOnly)) {
             this.sortableOptionsRIDrawer = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsCriticalView = {
-                "disabled": true,
+                "disabled": true
             };
             this.sortableOptionsQualityView = {
-                "disabled": true,
+                "disabled": true
             };
         }
 

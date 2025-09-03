@@ -27,25 +27,25 @@ export interface ApqProcessQueryParams extends QueryRequestDTO{
     templateUrl: './apqList.html',
     standalone: true,
     imports: [QueryBuilderComponent, GridComponent],
-    selector: 'apq-list',
+    selector: 'apq-list'
     
 })
 export class ApqListComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit{
-    passedQuery: any;
-    apqListGridContainer: string;
-    apqListGenericName: string;
-    firstLoad: boolean;
-    apqListGridData: ApqListResultDTO[];
-    apqMapSource: DataSource;
-    filter: any;
-    sortOptions: any;
-    autoload: boolean;
+    passedQuery: any,
+    apqListGridContainer: string,
+    apqListGenericName: string,
+    firstLoad: boolean,
+    apqListGridData: ApqListResultDTO[],
+    apqMapSource: DataSource,
+    filter: any,
+    sortOptions: any,
+    autoload: boolean,
     addCol: {[key: string]: QueryBuilderField;}
-    queryArg: QueryBuilderConfig;
-    apqListGridConfig: TipGridConfig<ApqListResultDTO>;
-    apqListGridHelper: GridHelper;
-    lastRowCLickedId: number;
-    clickTimer: any;
+    queryArg: QueryBuilderConfig,
+    apqListGridConfig: TipGridConfig<ApqListResultDTO>,
+    apqListGridHelper: GridHelper,
+    lastRowCLickedId: number,
+    clickTimer: any,
     pageSize: number;
     @ViewChild(GridComponent) apqListGrid: GridComponent;
     constructor ( private apqListService: ApqListService, public angularDataService: AngularDataService, public navigationService: NavigationService,
@@ -72,17 +72,17 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         this.addCol = {
             "showTaskPlanningDetail": {
                 "display": true,
-                "label":   'SHOW_TASK_PLANNING_DETAIL',
-                "val":     this.domain.showTaskPlanningDetail
+                "label": 'SHOW_TASK_PLANNING_DETAIL',
+                "val": this.domain.showTaskPlanningDetail
             }
         };
 
         this.queryArg = {
-            "queryType":    'APQ',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     this.autoload,
-            "addCol":       this.addCol
+            "queryType": 'APQ',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": this.autoload,
+            "addCol": this.addCol
         };
 
         this.domain.currentTab = this.name;
@@ -115,7 +115,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         } else if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
             this.apqListGridData = this.domain.originalApqGridData;
             this.apqMapSource = new DataSource( {
-                "store":    this.apqListGridData,
+                "store": this.apqListGridData,
                 "paginate": false,
                 "pageSize": this.pageSize
             } );
@@ -189,10 +189,9 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
                     if (this.apqMapSource) {
                         this.apqMapSource.filter(this.filter ? this.filter : null);
                         this.apqMapSource.sort(this.sortOptions ? this.sortOptions : null);
-                        this.domain.currentGridResults = this.apqMapSource.store() ? (this.apqMapSource.store() as any)_array.slice() : [];
+                        this.domain.currentGridResults = this.apqMapSource.store() ? (this.apqMapSource.store() as any)._array.slice() : [];
                         if (newFilter || newSortOptions) {
-                            this.apqMapSource.load()
-                                .then((items) => {
+                            this.apqMapSource.load().then((items) => {
                                     // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                     this.domain.currentGridResults = items;
                                     if (this.domain.selectedApqListRow) {
@@ -243,10 +242,10 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         gridConfig.toolbar = this.apqListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push({
             "location": "after",
-            "widget":   "dxButton",
+            "widget": "dxButton",
             "options":  {
-                "hint":    this.vari[0].REFRESH,
-                "icon":    "refresh",
+                "hint": this.vari[0].REFRESH,
+                "icon": "refresh",
                 "onClick": () => {
                     this.refreshData();
                 }
@@ -278,8 +277,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         params.showTaskPlanningDetail = this.queryArg.addCol["showTaskPlanningDetail"].val;
         this.domain.showTaskPlanningDetail = params.showTaskPlanningDetail;
         this.domain.query.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
-        this.tipSharedService.angularDataService.queryApqList( params )
-            .subscribe( data => {
+        this.tipSharedService.angularDataService.queryApqList( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'loadApqList Received: ', data );
                 if ( data.body.message && !this.isMessageTypeInfo(data.body.message, data.body.messageType)) {
                     this.showWarningMessage(data.body.message);
@@ -290,7 +288,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
                     this.firstLoad = true;
                     this.domain.originalApqGridData = this.apqListGridData;
                     this.apqMapSource = new DataSource( {
-                        "store":    this.apqListGridData,
+                        "store": this.apqListGridData,
                         "paginate": false,
                         "pageSize": this.pageSize
                     } );
@@ -346,10 +344,10 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             let field = "additionalFields[" + i + "].customValue";
             let display = this.getVariMessage(addon[i].displayName);
             let column: TipGridColumn = {
-                "name":      name,
+                "name": name,
                 "alignment": 'center',
                 "dataField": field,
-                "caption":   display
+                "caption": display
             };
             if (addon[i].name.includes("DATE")) {
                 column.dataType = "datetime"
@@ -403,8 +401,8 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     getDefaultContacts( apqRecord) {
         if ( apqRecord && apqRecord.apqSupplier ) {
             let params = {
-                "supplier":     apqRecord.apqSupplier,
-                "siteCode":     isNullOrEmpty( apqRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : apqRecord.siteCode,
+                "supplier": apqRecord.apqSupplier,
+                "siteCode": isNullOrEmpty( apqRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : apqRecord.siteCode,
                 "businessUnit": apqRecord.businessUnit
             };
             this.advProductQualityService.getSupplierDefaultContacts(params).subscribe(data => {

@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
   ]
   })
 export class RiPriorityByPoLineNumber extends BaseComponentController implements OnInit, OnDestroy{
-    riPriorityByPoLineNumberService: RiPriorityByPoLineNumberService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RiPriorityByPoLineNumberDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    riPriorityByPoLineNumberService: RiPriorityByPoLineNumberService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RiPriorityByPoLineNumberDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -59,8 +59,7 @@ export class RiPriorityByPoLineNumber extends BaseComponentController implements
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].RI_PRIORITY_BY_PO_LINE_NUMBER);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -74,7 +73,7 @@ export class RiPriorityByPoLineNumber extends BaseComponentController implements
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : RiPriorityDeleteRequestDTO  = {
             riPrioritySn: this.domain.currentSelectedRecord.riPrioritySn,
-            businessUnit: this.domain.currentSelectedRecord.businessUnit,
+            businessUnit: this.domain.currentSelectedRecord.businessUnit
         };
 
         this.riPriorityByPoLineNumberService.deleteRiPriority(params).subscribe(data => {

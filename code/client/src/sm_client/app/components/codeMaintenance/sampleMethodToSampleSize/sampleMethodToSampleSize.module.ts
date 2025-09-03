@@ -25,7 +25,7 @@ import { SampleMethodToSampleSizeQueryModule } from './sampleMethodToSampleSizeQ
         SampleMethodToSampleSizeQueryModule, SampleMethodToSampleSizeListModule,
         SampleMethodToSampleSizeFormViewModule,
         SampleMethodToSampleSize
-    ],
+    ]
 })
 
 class SampleMethodToSampleSizeModule {  }

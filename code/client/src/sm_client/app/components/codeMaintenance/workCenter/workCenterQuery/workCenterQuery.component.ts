@@ -20,11 +20,11 @@ import { WorkCenterQueryService } from './workCenterQuery.service';
         DxCheckBoxModule,        FormsModule
     ],  })
 export class WorkCenterQuery extends WorkCenterCommonController implements OnInit, OnDestroy {
-    workCenterQueryService: WorkCenterQueryService;
-    dataSerice: AngularDataService;
-    domain: WorkCenterDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    workCenterQueryService: WorkCenterQueryService,
+    dataSerice: AngularDataService,
+    domain: WorkCenterDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     workCenterMRUValues: any;
 
     constructor(workCenterQueryService: WorkCenterQueryService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
@@ -55,7 +55,7 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
         this.domain.userData = {
             usingChildren: false,
             workCenter: null,
-            wcDesc: null,
+            wcDesc: null
         };
         this.domain.active = true;
     }
@@ -66,14 +66,13 @@ export class WorkCenterQuery extends WorkCenterCommonController implements OnIni
             this.angularDataService.addMRUEntry('workCenterMRU', this.domain.userData.workCenter);
         }
         let params = {
-            "workCenter":   this.domain.userData.workCenter,
-            "description":  this.domain.userData.wcDesc,
+            "workCenter": this.domain.userData.workCenter,
+            "description": this.domain.userData.wcDesc,
             "businessUnit": this.userData.businessUnit,
-            "rStatus":      this.domain.active == true ? "A" : "I",
-            "queryLbu":     this.domain.userData.usingChildren
+            "rStatus":      this.domain.active == true ? "A" !: "I";
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.workCenterQueryService.findWorkCenterList( params ).toPromise()
-            .then( data => {
+        this.workCenterQueryService.findWorkCenterList( params ).toPromise().then( data => {
                 // TODO: Fix hlog usage - $log.info( 'getWorkCenterList: ', data );
                 if ( data.message ) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -31,15 +31,15 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 })
 export class CriteriaClassificationList extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
    
-    criteriaClassificationListService: CriteriaClassificationListService;
-    criteriaClassificationGridContainer: string;
-    criteriaClassificationListGridGenericName: string;
+    criteriaClassificationListService: CriteriaClassificationListService,
+    criteriaClassificationGridContainer: string,
+    criteriaClassificationListGridGenericName: string,
     criteriaClassificationListGridData: GClassCode[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    criteriaClassificationGridConfig: TipGridConfig<any>;
-    criteriaClassificationGridHelper: GridHelper;
-    domain: CriteriaClassificationDomain;
-    criteriaClassificationGridDataSource: any;
+    criteriaClassificationGridConfig: TipGridConfig<any>,
+    criteriaClassificationGridHelper: GridHelper,
+    domain: CriteriaClassificationDomain,
+    criteriaClassificationGridDataSource: any,
     firstLoad: boolean;
 
     constructor(criteriaClassificationListService: CriteriaClassificationListService, angularDataService: AngularDataService, criteriaClassificationdomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -73,7 +73,7 @@ export class CriteriaClassificationList extends CriteriaClassificationCommonCont
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setOriginalGridDataResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.loadData();
     }
@@ -118,7 +118,7 @@ export class CriteriaClassificationList extends CriteriaClassificationCommonCont
                 forceSelection: true
             });
             this.criteriaClassificationGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
             this.criteriaClassificationGridDataSource.storeState(e.component, this.domain.setCriterialClassificationGridState.bind(this.domain));

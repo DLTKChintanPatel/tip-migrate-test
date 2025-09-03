@@ -5,20 +5,20 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 const AP = new WeakMap();
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SpcPastResultsCodeDomain implements DomainInterface{
-    currentSelectedRecord: any;
-    currentRecordIndex: number;
-    gridData: any[];
-    originalData: any[];
-    gridDataResults: any[];
-    points: any[];
-    firstLoad: boolean;
-    mapSource: any;
-    readOnly: boolean;
-    standalone: boolean;
-    query: any;
+    currentSelectedRecord: any,
+    currentRecordIndex: number,
+    gridData: any[],
+    originalData: any[],
+    gridDataResults: any[],
+    points: any[],
+    firstLoad: boolean,
+    mapSource: any,
+    readOnly: boolean,
+    standalone: boolean,
+    query: any,
     userData: any;
 
     constructor () {
@@ -54,7 +54,7 @@ export class SpcPastResultsCodeDomain implements DomainInterface{
     }   
 
     onBusinessUnitUpdated(userData: any) {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any) {

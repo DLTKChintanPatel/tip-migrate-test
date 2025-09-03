@@ -26,11 +26,11 @@ import $log from 'hlog'
     GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class RepairQuery extends BaseComponentController {
-    repairQueryService: RepairQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RepairDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    repairQueryService: RepairQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RepairDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(repairQueryService: RepairQueryService, angularDataService: AngularDataService, 
@@ -49,8 +49,7 @@ export class RepairQuery extends BaseComponentController {
             businessUnit: this.userData.businessUnit
         };
 
-        this.repairQueryService.listRepair(params)
-            .subscribe(data => {
+        this.repairQueryService.listRepair(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

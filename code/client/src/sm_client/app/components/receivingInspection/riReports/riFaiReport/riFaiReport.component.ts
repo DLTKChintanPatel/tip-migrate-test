@@ -35,11 +35,11 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDownloadFileComponent
     ]})
 export class RiFaiReport extends BaseComponentController implements OnInit, OnDestroy{
-    riFaiReportService: RiFaiReportService;
-    angularDataService: AngularDataService;
+    riFaiReportService: RiFaiReportService,
+    angularDataService: AngularDataService,
     vari: any[];
 
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -51,11 +51,11 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     findFormLoaded: Map<string,boolean>;
-    partNumberMRUValues: string[];
-    supplierMRUValues: string[];
-    firstDateFrom: string;
-    firstDateTo: string;
-    params: RiFaiReportRequestDTO;
+    partNumberMRUValues: string[],
+    supplierMRUValues: string[],
+    firstDateFrom: string,
+    firstDateTo: string,
+    params: RiFaiReportRequestDTO,
     siteCodeList: string[];
 
     constructor(riFaiReportService: RiFaiReportService, angularDataService: AngularDataService,
@@ -86,8 +86,7 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
     }
     validateFaiDateRange() {
         if (this.firstDateFrom && this.firstDateTo && this.validateDateRange(this.firstDateFrom,this.firstDateTo) < 0) {
-            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK)
-                .then(() => {
+            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     $('#firstDateFrom').trigger('focus');
                 });
             return false;
@@ -186,7 +185,7 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
         this.params.vNumber = row[0].supplierNumber;
         let params : SupplierNameRequestDTO = {
             "businessUnit": row[0].businessUnit,
-            "supplier":     row[0].supplierNumber
+            "supplier": row[0].supplierNumber
         };
         this.getSupplierSiteData(params);
     }
@@ -196,7 +195,7 @@ export class RiFaiReport extends BaseComponentController implements OnInit, OnDe
             if (!params) {
                 params = {
                     "businessUnit": this.userData.businessUnit,
-                    "supplier":     this.params.vNumber
+                    "supplier": this.params.vNumber
                 };
             }
             this.riFaiReportService.getSupplierName(params).subscribe(data => {

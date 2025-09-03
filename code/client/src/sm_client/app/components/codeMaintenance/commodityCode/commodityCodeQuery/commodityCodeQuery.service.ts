@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { ListCommCodeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/listCommCodeRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class CommodityCodeQueryService {
@@ -26,7 +26,7 @@ export class CommodityCodeQueryService {
   }
 
   addMRUEntry(params: string, commRefNum: string) {
-    return this.angularDataService.addMRUEntry(params,commRefNum)
+    return this.angularDataService.addMRUEntry(params,commRefNum);
   }
 
 }

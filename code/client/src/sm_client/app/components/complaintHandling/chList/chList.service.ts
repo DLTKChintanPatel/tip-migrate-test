@@ -14,309 +14,309 @@ export class ChListService {
             {
                 "alignment": 'center',
                 "dataField": 'chnumber',
-                "dataType":  'string',
-                "caption":   lang["CH_NUMBER"]
+                "dataType": 'string',
+                "caption": lang["CH_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'chsn',
-                "dataType":  'number',
-                "caption":   lang["CHSN"]
+                "dataType": 'number',
+                "caption": lang["CHSN"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'chStatus',
-                "dataType":  'string',
-                "caption":   lang["STATUS"]
+                "dataType": 'string',
+                "caption": lang["STATUS"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'chRev',
-                "dataType":  'string',
-                "caption":   lang["REVISION"]
+                "dataType": 'string',
+                "caption": lang["REVISION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'chSummary',
-                "dataType":  'string',
-                "caption":   lang["CH_SUMMARY"]
+                "dataType": 'string',
+                "caption": lang["CH_SUMMARY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'chAuthor',
-                "dataType":  'string',
-                "caption":   lang["AUTHOR"]
+                "dataType": 'string',
+                "caption": lang["AUTHOR"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'authorName',
-                "dataType":  'string',
-                "caption":   lang["AUTHOR_NAME"]
+                "dataType": 'string',
+                "caption": lang["AUTHOR_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'chDateCreat',
-                "dataType":  "date",
-                "caption":   lang["DATE_CREATED"]
+                "dataType": "date",
+                "caption": lang["DATE_CREATED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'chDateAware',
-                "dataType":  "date",
-                "caption":   lang["DATE_AWARE"]
+                "dataType": "date",
+                "caption": lang["DATE_AWARE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'processDateWcl',
-                "dataType":  "date",
-                "caption":   lang["CH_DATE_CLOSED"]
+                "dataType": "date",
+                "caption": lang["CH_DATE_CLOSED"]
             },
             {
                 "alignment": 'center',
-                "dataType":  'string',
+                "dataType": 'string',
                 "dataField": 'product',
-                "caption":   lang["PRODUCT"]
+                "caption": lang["PRODUCT"]
             },
             {
                 "alignment": 'center',
-                "dataType":  'string',
+                "dataType": 'string',
                 "dataField": 'systemic',
-                "caption":   lang["SYSTEMIC"]
+                "caption": lang["SYSTEMIC"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'chWhoResp',
-                "dataType":  'string',
-                "caption":   lang["ASSIGNED_TO"]
+                "dataType": 'string',
+                "caption": lang["ASSIGNED_TO"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'assignedToName',
-                "dataType":  'string',
-                "caption":   lang["ASSIGNED_TO_NAME"]
+                "dataType": 'string',
+                "caption": lang["ASSIGNED_TO_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'chDeptResp',
-                "dataType":  'string',
-                "caption":   lang["DEPARTMENT"]
+                "dataType": 'string',
+                "caption": lang["DEPARTMENT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'reportedByName',
-                "dataType":  'string',
-                "caption":   lang["REPORTED_BY_NAME"]
+                "dataType": 'string',
+                "caption": lang["REPORTED_BY_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'reportedByAddr1',
-                "dataType":  'string',
-                "caption":   lang["REPORTED_BY_ADDRESS_1"]
+                "dataType": 'string',
+                "caption": lang["REPORTED_BY_ADDRESS_1"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'reportedByAddr2',
-                "dataType":  'string',
-                "caption":   lang["REPORTED_BY_ADDRESS_2"]
+                "dataType": 'string',
+                "caption": lang["REPORTED_BY_ADDRESS_2"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'reportedByAddr3',
-                "dataType":  'string',
-                "caption":   lang["REPORTED_BY_ADDRESS_3"]
+                "dataType": 'string',
+                "caption": lang["REPORTED_BY_ADDRESS_3"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'reportedByCity',
-                "dataType":  'string',
-                "caption":   lang["REPORTED_BY_CITY"]
+                "dataType": 'string',
+                "caption": lang["REPORTED_BY_CITY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'reportedByState',
-                "dataType":  'string',
-                "caption":   lang["REPORTED_BY_STATE"]
+                "dataType": 'string',
+                "caption": lang["REPORTED_BY_STATE"]
             },
             {
                 "alignment": 'center',
-                "dataType":  'string',
+                "dataType": 'string',
                 "dataField": 'reportedByZip',
-                "caption":   lang["REPORTED_BY_ZIP_CODE"]
+                "caption": lang["REPORTED_BY_ZIP_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'reportedByOccu',
-                "dataType":  'string',
-                "caption":   lang["REPORTED_BY_TITLE_OCCUPATION"]
+                "dataType": 'string',
+                "caption": lang["REPORTED_BY_TITLE_OCCUPATION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'reportedByPhone',
-                "dataType":  'string',
-                "caption":   lang["REPORTED_BY_Phone"]
+                "dataType": 'string',
+                "caption": lang["REPORTED_BY_Phone"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'reportedByFax',
-                "dataType":  'string',
-                "caption":   lang["REPORTED_BY_FAX"]
+                "dataType": 'string',
+                "caption": lang["REPORTED_BY_FAX"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'reportedByEmail',
-                "dataType":  'string',
-                "caption":   lang["REPORTED_BY_EMAIL"]
+                "dataType": 'string',
+                "caption": lang["REPORTED_BY_EMAIL"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'sourceCode',
-                "dataType":  'string',
-                "caption":   lang["SOURCE_CODE"]
+                "dataType": 'string',
+                "caption": lang["SOURCE_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'fracasIdentifier',
-                "dataType":  'string',
-                "caption":   lang["FRACAS_IDENTIFIER"]
+                "dataType": 'string',
+                "caption": lang["FRACAS_IDENTIFIER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerNumber',
-                "dataType":  'string',
-                "caption":   lang["CUSTOMER_NUM"]
+                "dataType": 'string',
+                "caption": lang["CUSTOMER_NUM"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerName',
-                "dataType":  'string',
-                "caption":   lang["CUSTOMER_NAME"]
+                "dataType": 'string',
+                "caption": lang["CUSTOMER_NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerAddr1',
-                "dataType":  'string',
-                "caption":   lang["CUSTOMER_ADDRESS_1"]
+                "dataType": 'string',
+                "caption": lang["CUSTOMER_ADDRESS_1"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerAddr2',
-                "dataType":  'string',
-                "caption":   lang["CUSTOMER_ADDRESS_2"]
+                "dataType": 'string',
+                "caption": lang["CUSTOMER_ADDRESS_2"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerAddr3',
-                "dataType":  'string',
-                "caption":   lang["CUSTOMER_ADDRESS_3"]
+                "dataType": 'string',
+                "caption": lang["CUSTOMER_ADDRESS_3"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerAddr4',
-                "dataType":  'string',
-                "caption":   lang["CUSTOMER_ADDRESS_4"]
+                "dataType": 'string',
+                "caption": lang["CUSTOMER_ADDRESS_4"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerCity',
-                "dataType":  'string',
-                "caption":   lang["CUSTOMER_CITY"]
+                "dataType": 'string',
+                "caption": lang["CUSTOMER_CITY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerState',
-                "dataType":  'string',
-                "caption":   lang["CUSTOMER_STATE"]
+                "dataType": 'string',
+                "caption": lang["CUSTOMER_STATE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerZip',
-                "dataType":  'string',
-                "caption":   lang["CUSTOMER_ZIP_CODE"]
+                "dataType": 'string',
+                "caption": lang["CUSTOMER_ZIP_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerType',
-                "dataType":  'string',
-                "caption":   lang["CUSTOMER_TYPE"]
+                "dataType": 'string',
+                "caption": lang["CUSTOMER_TYPE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerPhone',
-                "dataType":  'string',
-                "caption":   lang["CUSTOMER_PHONE"]
+                "dataType": 'string',
+                "caption": lang["CUSTOMER_PHONE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerFax',
-                "dataType":  'string',
-                "caption":   lang["CUSTOMER_Fax"]
+                "dataType": 'string',
+                "caption": lang["CUSTOMER_Fax"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerCountry',
-                "dataType":  'string',
-                "caption":   lang["CUSTOMER_COUNTRY"]
+                "dataType": 'string',
+                "caption": lang["CUSTOMER_COUNTRY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerEmail',
-                "dataType":  'string',
-                "caption":   lang["CUSTOMER_EMAIL"]
+                "dataType": 'string',
+                "caption": lang["CUSTOMER_EMAIL"]
             },
             {
                 "alignment": 'center',
-                "dataType":  'string',
+                "dataType": 'string',
                 "dataField": 'institution',
-                "caption":   lang["INSTITUTION"]
+                "caption": lang["INSTITUTION"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerContact',
-                "dataType":  'string',
-                "caption":   lang["CUSTOMER_CONTACT"]
+                "dataType": 'string',
+                "caption": lang["CUSTOMER_CONTACT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerHostAddressId',
-                "dataType":  'string',
-                "caption":   lang["CUSTOMER_HOST_ADDRESS_ID"]
+                "dataType": 'string',
+                "caption": lang["CUSTOMER_HOST_ADDRESS_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'chType',
-                "dataType":  'string',
-                "caption":   lang["CH_TYPE"]
+                "dataType": 'string',
+                "caption": lang["CH_TYPE"]
             },
 
             {
                 "alignment": 'center',
                 "dataField": 'nextEscDate',
-                "dataType":  "date",
-                "caption":   lang["DATE_NEXT_ESC_DUE"]
+                "dataType": "date",
+                "caption": lang["DATE_NEXT_ESC_DUE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastEscLoginid',
-                "dataType":  'string',
-                "caption":   lang["LAST_ESC_ID"]
+                "dataType": 'string',
+                "caption": lang["LAST_ESC_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'chLotQty',
-                "dataType":  'number',
-                "caption":   lang["LOT_QUANTITY"]
+                "dataType": 'number',
+                "caption": lang["LOT_QUANTITY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'chQtyCh',
-                "dataType":  'number',
-                "caption":   lang["COMPLAINT_QUANTITY"]
+                "dataType": 'number',
+                "caption": lang["COMPLAINT_QUANTITY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "dataType":  'string',
-                "caption":   lang["BUSINESS_UNIT"]
+                "dataType": 'string',
+                "caption": lang["BUSINESS_UNIT"]
             }
         ];
         return columns;

@@ -32,12 +32,12 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     ],})
 
 export class SpecificCalibrationComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy {
-    messageDialogBoxService: MessageDialogBoxService;
-    warningYesNoMessage: string;
-    focusId: string;
-    yesAction: any;
-    saveFunc: any;
-    validData: boolean;
+    messageDialogBoxService: MessageDialogBoxService,
+    warningYesNoMessage: string,
+    focusId: string,
+    yesAction: any,
+    saveFunc: any,
+    validData: boolean,
     lookupObj: any;
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
@@ -204,10 +204,10 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     deleteDataFromDb (reactivate?: boolean): void {
         if ( (!this.domain.deleteDisable || !this.domain.userData.active) && !this.domain.recordCreationInProcess && !lodash.isEmpty(this.domain.selectedListRow) ) {
             let params: GtCalCriteriaSpecificCalibrationRequestDTO = {
-                "critSn":       this.domain.selectedListRow.critSn,
-                "critCode":     this.domain.selectedListRow.critCode,
+                "critSn": this.domain.selectedListRow.critSn,
+                "critCode": this.domain.selectedListRow.critCode,
                 "businessUnit": this.domain.selectedListRow.businessUnit,
-                "active":       reactivate
+                "active": reactivate
             };
             this.specificCalibrationService.deleteSpecificCalibration( params ).subscribe( data => {
                 if ( !lodash.isEmpty(data.message) ) {
@@ -361,32 +361,32 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
 
     preventWarningMessageClickOk (): void {
         switch ( this.warningMessage ) {
-            case this.getVariMessage('ENTER_CRIT_CODE_BEFORE_CONTINUING'):
+            case this.getVariMessage('ENTER_CRIT_CODE_BEFORE_CONTINUING'):;
                 setTimeout( "$( '#critCode' ).trigger('focus')", 10 );
                 break;
-            default:
+            default:;
                 break;
         }
     }
 
     softWarningMessageClickYes (): void {
         switch ( this.warningYesNoMessage ) {
-            case this.getVariMessage('NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION'):
+            case this.getVariMessage('NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION'):;
                 this.saveDataToDb();
                 break;
-            case this.getVariMessage('DELETE_RECORD_CONFIRM'):
+            case this.getVariMessage('DELETE_RECORD_CONFIRM'):;
                 this.deleteDataFromDb();
                 break;
-            case this.getVariMessage('USE_COMM_HISTORY'):
+            case this.getVariMessage('USE_COMM_HISTORY'):;
                 this.saveDataToDb("T");
                 break;
-            case this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE").replace("%1%", this.getVariMessage("SPECIFIC_CALIBRATION")):
+            case this.getVariMessage("REACTIVATE_CONFIRMATION_MESSAGE").replace("%1%", this.getVariMessage("SPECIFIC_CALIBRATION")):;
                 this.deleteDataFromDb(true);
                 break;
             default: {
                 let self = this;
                 let index = this.domain.savedDataWarningMsgs.findIndex( element => {
-                    return element[0] == self.domain.focusId;
+                    return element[0] == self.domain.focusId
                 } );
 
                 if ( index > -1 ) {
@@ -401,12 +401,12 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
 
     softWarningMessageClickNo (): void {
         switch ( this.warningYesNoMessage ) {
-            case this.getVariMessage('NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION'):
+            case this.getVariMessage('NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION'):;
                 break;
-            case this.getVariMessage('USE_COMM_HISTORY'):
+            case this.getVariMessage('USE_COMM_HISTORY'):;
                 this.saveDataToDb("F");
                 break;
-            default:
+            default:;
                 this.doFocus();
                 break;
         }
@@ -519,10 +519,10 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         this.domain.assetNumberFindFormOpenedFrom = "parent";
         if (this.domain.recordCreationInProcess) {
             let gtData: any = {
-                "gtype":         this.userData.gtData.gtype,
-                "stockRoom":     this.userData.gtData.stockRoom,
+                "gtype": this.userData.gtData.gtype,
+                "stockRoom": this.userData.gtData.stockRoom,
                 "stockRoomList": this.userData.gtData.stockRoomList,
-                "readOnly":      true
+                "readOnly": true
             };
             this.domain.assetNumberFindFormComponent.loadComponent().then(component => {
                 component.showFindForm(false, gtData, null);
@@ -546,7 +546,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
     updateDmWhereUsedList(): void {
         let dmAttachmentBarComponents = [this.domain.instructionsAttachmentComponent, this.domain.dmTemplateAttachmentComponent];
         dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp
         });
         this.domain.instructionsAttachmentComponent.settings.attachmentGrp = this.domain.modifiedCritRecord.attachmentGrp;
         this.domain.instructionsAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,

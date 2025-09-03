@@ -25,11 +25,11 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class InventoryStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    inventoryStatusListService: InventoryStatusListService;
-    domain: InventoryStatusDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
-    messageDialogBoxService: MessageDialogBoxService;
+    inventoryStatusListService: InventoryStatusListService,
+    domain: InventoryStatusDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -71,11 +71,10 @@ export class InventoryStatusList extends BaseComponentController implements OnIn
             // TODO: Fix hlog usage - $log.info( 'queryData' );
 
             let params = {
-                "rStatus":      "A",
+                "rStatus": "A",
                 "businessUnit": this.userData.businessUnit
             };
-            this.inventoryStatusListService.getAllInventoryStatusData(params)
-                .subscribe( response => {
+            this.inventoryStatusListService.getAllInventoryStatusData(params).subscribe( response => {
                     // TODO: Fix hlog usage - $log.info( 'actionList: ', response );
                     if (response.message) {
                         let warningMessage = this.vari[0][response.message] ? this.vari[0][response.message] : response.message;

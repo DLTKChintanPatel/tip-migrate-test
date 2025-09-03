@@ -5,7 +5,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { GetCommodityCodesRequestDTO } from "src/sm_client/app/common/dataservice/dto/getCommodityCodesRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class AmCommodityQueryService {
     angularDataService: AngularDataService;

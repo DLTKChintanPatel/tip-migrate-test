@@ -32,7 +32,7 @@ export class SourceNcCriteriaSelectService {
         let userData = this.angularDataService.getUser().getUserData();
         let request = {
             businessUnit: userData.businessUnit,
-            loginId: userData.loginId, // rjw: required, users may be restricted access to some types
+            loginId!: userData.loginId, // rjw: required, users may be restricted access to some types;
             modLinkFrom: 'RI'
         }
         return this.angularDataService.getNcTypeList(request).pipe(map(response => response.body));
@@ -94,20 +94,20 @@ export class SourceNcCriteriaSelectService {
         {
             "alignment": 'center',
             "dataField": 'typeCode',
-            "dataType":  'string',
-            "caption":   lang["NC_TYPE"]
+            "dataType": 'string',
+            "caption": lang["NC_TYPE"]
         },
         {
             "alignment": 'center',
             "dataField": 'typeDesc',
-            "dataType":  'string',
-            "caption":   lang["NC_TYPE_DESCRIPTION"]
+            "dataType": 'string',
+            "caption": lang["NC_TYPE_DESCRIPTION"]
         },
         {
             "alignment": 'center',
             "dataField": 'typeSrClass',
-            "dataType":  'string',
-            "caption":   lang["TYPE_CLASSIFICATION"]
+            "dataType": 'string',
+            "caption": lang["TYPE_CLASSIFICATION"]
         }
     ];
     return columns;

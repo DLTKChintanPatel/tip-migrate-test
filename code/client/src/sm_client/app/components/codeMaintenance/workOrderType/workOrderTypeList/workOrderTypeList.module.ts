@@ -7,7 +7,7 @@ import {WorkOrderTypeList} from './workOrderTypeList.component';
 @NgModule({
     imports: [
         GridModule,
-        WorkOrderTypeList],
+        WorkOrderTypeList]
 })
 class WorkOrderTypeListModule { }
 

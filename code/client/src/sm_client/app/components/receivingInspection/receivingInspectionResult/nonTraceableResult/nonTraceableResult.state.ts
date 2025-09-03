@@ -16,13 +16,13 @@ export const NonTraceableResultState: Ng2StateDeclaration = { // declares that '
         "ncNumber": null,
         "ncStatus": null,
         "isHistoryModalOpen": false,
-        "reload": false,
+        reload: false
     }
 };
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -33,7 +33,7 @@ export const NonTraceableResultState: Ng2StateDeclaration = { // declares that '
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/nontraceableresult'])
+// this.router.navigate(['/nontraceableresult']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('NonTraceableResult')])
+// this.router.navigate([this.navigationService.getRouteForState('NonTraceableResult')]);

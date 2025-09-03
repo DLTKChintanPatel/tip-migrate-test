@@ -6,7 +6,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { MessageDialogBox } from './messageDialogBox.component';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export default class MessageDialogBoxService {
@@ -31,7 +31,7 @@ export default class MessageDialogBoxService {
                 modalHeader: modalHeader,
                 isHtmlMessage: isHtmlMessage,
                 vari: this.vari,
-                preserveSpace: preserveSpace,
+                preserveSpace: preserveSpace
             };
 
             this.bsModalRef = this.modalService.show(MessageDialogBox, {
@@ -56,8 +56,7 @@ export default class MessageDialogBoxService {
                 onModalReady(this.bsModalRef);
             }
             this.bsModalRef.onHidden
-            .pipe(first())
-            .subscribe(() => {
+            .pipe(first()).subscribe(() => {
                 resolve("");
                 setTimeout(() => {
                     if ($('.modal').hasClass('in')) {

@@ -13,7 +13,7 @@ import {IpMasterRelation} from './ipMasterRelation.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import {IpMasterRelation} from './ipMasterRelation.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ipmasterrelation'])
+// this.router.navigate(['/ipmasterrelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ipMasterRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('ipMasterRelation')]);

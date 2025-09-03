@@ -8,11 +8,11 @@ import { SnParamsTestInspection } from "./snParamsTestInspection.component";
 
     name: "app.snparams.snparamstestinspection",
     url: "/snparamstestinspection",
-    component: SnParamsTestInspection,
+    component: SnParamsTestInspection
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { SnParamsTestInspection } from "./snParamsTestInspection.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/snparamstestinspection'])
+// this.router.navigate(['/snparamstestinspection']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('snParamsTestInspection')])
+// this.router.navigate([this.navigationService.getRouteForState('snParamsTestInspection')]);

@@ -27,11 +27,11 @@ import { CommonModule } from '@angular/common';
   ]
   })
 export class SurveyApproval extends BaseComponentController implements OnInit, OnDestroy{
-    surveyApprovalService: SurveyApprovalService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: SurveyApprovalDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    surveyApprovalService: SurveyApprovalService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: SurveyApprovalDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -61,8 +61,7 @@ export class SurveyApproval extends BaseComponentController implements OnInit, O
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].SURVEY_APPROVAL_CLASS);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -83,13 +82,12 @@ export class SurveyApproval extends BaseComponentController implements OnInit, O
 
     deleteRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":         this.domain.currentSelectedRecord.appClass,
-            "description":  this.domain.currentSelectedRecord.appDescription,
+            "code": this.domain.currentSelectedRecord.appClass,
+            "description": this.domain.currentSelectedRecord.appDescription,
             "doDeleteCode": true,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
-        this.surveyApprovalService.deleteSurveyApprovalClass( params )
-            .subscribe( data => {
+        this.surveyApprovalService.deleteSurveyApprovalClass( params ).subscribe( data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -103,13 +101,12 @@ export class SurveyApproval extends BaseComponentController implements OnInit, O
 
     reactivateRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":         this.domain.currentSelectedRecord.appClass,
-            "description":  this.domain.currentSelectedRecord.appDescription,
+            "code": this.domain.currentSelectedRecord.appClass,
+            "description": this.domain.currentSelectedRecord.appDescription,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "reactivating": true
         };
-        this.surveyApprovalService.reactivateSurveyApprovalClass( params )
-            .subscribe( data => {
+        this.surveyApprovalService.reactivateSurveyApprovalClass( params ).subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SURVEY_APPROVAL_CLASS);

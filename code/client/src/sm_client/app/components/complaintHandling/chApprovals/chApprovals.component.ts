@@ -55,48 +55,48 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class ChApprovalsComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
-    stateParams: any;
-    fromState: string;
-    siState: string;
-    processClick: boolean;
-    chApprovalsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    chApprovalsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    chApprovalsGridData: ChAppr[];
-    currentRevision: string;
-    parentScope: ChApprovalsComponent;
-    internalUser: boolean;
-    chApprovalsGridCanEdit: boolean;
-    chApprovalsGridConfig: TipGridConfig<ChAppr>;
-    messageDialogBoxService: MessageDialogBoxService;
-    chApprovalsGridHelper: GridHelper;
+    stateParams: any,
+    fromState: string,
+    siState: string,
+    processClick: boolean,
+    chApprovalsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    chApprovalsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    chApprovalsGridData: ChAppr[],
+    currentRevision: string,
+    parentScope: ChApprovalsComponent,
+    internalUser: boolean,
+    chApprovalsGridCanEdit: boolean,
+    chApprovalsGridConfig: TipGridConfig<ChAppr>,
+    messageDialogBoxService: MessageDialogBoxService,
+    chApprovalsGridHelper: GridHelper,
     loginIdGridHelper: GridHelper;
     @ViewChild('approvalsGrid') chApprovalsDataGrid: GridComponent;
     @ViewChild('loginIdGrid') loginIdDataGrid: GridComponent;
-    chPwAdmin: ChPwadmin;
-    chApprovalsDataSource: TipGridDataSource<ChAppr>;
-    apprUserName: string;
-    commentsAttachSettings: TipAttachmentSettings;
-    updatecommentsAttachSettings: TipAttachmentSettings;
-    addApprovalGrp: boolean;
-    isStatusViewOnly: boolean;
-    selectedRowData: ChAppr;
-    chRowData: ChAppr;
-    navigationService: NavigationService;
-    descriptionText: string;
-    nextStatusAssignee: string;
-    loginIdGridData: GApprGroupsToLoginRel[];
-    loginIdGridConfig: TipGridConfig<any>;
-    loginIdGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    doProcessToNextStatus: boolean;
-    nextOrder: number;
-    infoMessage: string;
-    markAsApprovalMsg: string;
-    assignToTemp: string;
-    apprPassword: string;
+    chPwAdmin: ChPwadmin,
+    chApprovalsDataSource: TipGridDataSource<ChAppr>,
+    apprUserName: string,
+    commentsAttachSettings: TipAttachmentSettings,
+    updatecommentsAttachSettings: TipAttachmentSettings,
+    addApprovalGrp: boolean,
+    isStatusViewOnly: boolean,
+    selectedRowData: ChAppr,
+    chRowData: ChAppr,
+    navigationService: NavigationService,
+    descriptionText: string,
+    nextStatusAssignee: string,
+    loginIdGridData: GApprGroupsToLoginRel[],
+    loginIdGridConfig: TipGridConfig<any>,
+    loginIdGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    doProcessToNextStatus: boolean,
+    nextOrder: number,
+    infoMessage: string,
+    markAsApprovalMsg: string,
+    assignToTemp: string,
+    apprPassword: string,
     previousAttachmentGrp: number;
     @ViewChild("instructionsMemo") instructionsMemoComponent: DxHtmlEditorComponent;
     @ViewChild("instructionsMemoForModal") instructionsMemoForModalComponent: DxHtmlEditorComponent;
@@ -256,27 +256,27 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     initAttachmentBars (): void {
         this.commentsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "CH",
+            "isViewOnly": true,
+            "moduleType": "CH",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.updatecommentsAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "CH",
+            "isViewOnly": false,
+            "moduleType": "CH",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.commentsAttachSettings );
@@ -286,7 +286,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     allowAccess(): void {
         /*Based on menu item access set following flag
         For accessType == "E" default permissions will apply*/
-        let accessType: string = lodash.get(this, "userData.menuAccessMap.CHtsApprovals503.accessType", "")
+        let accessType: string = lodash.get(this, "userData.menuAccessMap.CHtsApprovals503.accessType", "");
         if (!this.userData.menuAccessMap.CHtsApprovals503) {
             this.warningMessage = this.getVariMessage('NOT_AUTHORIZED_CH_WA');
             this.router.navigate(['error'], { queryParams: { "data": this.warningMessage} });
@@ -396,8 +396,8 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     loadCHApprovalsGrid (): void {
         let param: ChApprovalsListRequestDTO = {
-            "chsn":         this.chData.chRecord.chsn,
-            "businessUnit": this.userData.businessUnit,
+            "chsn": this.chData.chRecord.chsn,
+            "businessUnit": this.userData.businessUnit
         };
         this.chApprovalsService.getCHApprovalsData( param ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
@@ -413,7 +413,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     getCurruntRevision ( data: ChAppr[] ): void {
         let revisions: string[] = [];
-        for ( let i = 0; i < data.length; i++ ) {
+        for (let i = 0; i < data.length; i++) {
             revisions.push( data[i].revision );
         }
         revisions.sort();
@@ -423,14 +423,14 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     loadCommentMemoText (): void {
         let descriptionMemoReqDto: MemoRequestDTO = {
-            "moduleType":   "CH",
-            "rStatus":      "A",
-            "mtsn":         this.chRecord.approvalMtsn,
+            "moduleType": "CH",
+            "rStatus": "A",
+            "mtsn": this.chRecord.approvalMtsn,
             "businessUnit": this.userData.businessUnit
         };
         if ( descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0 ) {
             this.chApprovalsService.getMemoText( descriptionMemoReqDto ).subscribe( data => {
-                    this.descriptionText = data.text;
+                    this.descriptionText = data.text
                 } );
         } else {
             this.descriptionText = '';
@@ -449,14 +449,14 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             coRecordParams.chDateCreat = coRecordParams.chDateCreat ? dateToFrmtDate( coRecordParams.chDateCreat ) : null;
             coRecordParams.chDateReq = coRecordParams.chDateReq ? dateToFrmtDate( coRecordParams.chDateReq ) : null;
             let descriptionMemoReqDto: CHApprovalCommentsRequestDTO = {
-                "chsn":                this.chRecord.chsn,
+                "chsn": this.chRecord.chsn,
                 "approvalDescription": this.descriptionText,
-                "approvalMtsn":        this.chRecord.approvalMtsn,
-                "businessUnit":        this.userData.businessUnit,
-                "chRecord":            coRecordParams
+                "approvalMtsn": this.chRecord.approvalMtsn,
+                "businessUnit": this.userData.businessUnit,
+                "chRecord": coRecordParams
             };
             this.chApprovalsService.updateApprovalComment( descriptionMemoReqDto ).subscribe( data => {
-                    this.chRecord = data.chRecord;
+                    this.chRecord = data.chRecord,
                     this.domain.chData.chRecord = this.chRecord;
                     hideModal('#approvalCommentsModel');
                     this.updateDmWhereUsedList();
@@ -498,9 +498,9 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     processToNextChStatus (): void {
         let params: ChProcessToNextStatusRequestDTO = {
-            "chsn":         this.chRecord.chsn,
+            "chsn": this.chRecord.chsn,
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId
+            "loginId": this.userData.loginId
         };
         this.chApprovalsService.getNextStatusAssignTo( params ).subscribe( data => {
             if ( data.message ) {
@@ -514,7 +514,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                         this.processToNextStatus();
                     } else {
                         let params: ApprovalGroupRequestDTO = {
-                            "businessUnit":  this.userData.businessUnit,
+                            "businessUnit": this.userData.businessUnit,
                             "approvalGroup": this.nextStatusAssignee
                         };
                         this.chApprovalsService.getApprovalData( params ).subscribe( result => {
@@ -543,10 +543,10 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     processToNextStatus (): void {
         let params: ChProcessToNextStatusRequestDTO = {
-            "chsn":         this.chRecord.chsn,
+            "chsn": this.chRecord.chsn,
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "chWhoResp":    this.chRecord.chWhoResp
+            "loginId": this.userData.loginId,
+            "chWhoResp": this.chRecord.chWhoResp
         };
         this.chApprovalsService.processToNextChStatus( params ).subscribe( data =>{
                 if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
@@ -558,10 +558,10 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                         showModal('#warningMessChAppr');
                     }
                     let reqParams: ChRecordGetRequestDTO = {
-                        "chnumber":       this.chRecord.chnumber,
-                        "loginId":        this.userData.loginId,
-                        "businessUnit":   this.userData.businessUnit,
-                        "chsn":           this.chRecord.chsn,
+                        "chnumber": this.chRecord.chnumber,
+                        "loginId": this.userData.loginId,
+                        "businessUnit": this.userData.businessUnit,
+                        "chsn": this.chRecord.chsn,
                         "securityGroups": this.userData.securityGroups
                     };
                     this.chApprovalsService.getChRecord( reqParams ).subscribe( chData => {
@@ -584,28 +584,28 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     changeState (): void {
         if ( this.chRecord.chStatus == 'WA' ) {
             super.navigateToPage( 'chapprovals' );
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chapprovals')]));
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chapprovals')]);
         } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS') {
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chTypeObject.typeClsPopup == 83 && this.chRecord.chStatus == 'WCL') : false;
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chclosure')]));
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chclosure')]);
         } else if ( this.chRecord.chStatus == 'WCA' ) {
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCaPop == 'T' && this.chTypeObject.typeCaPopup == 83) : false;
             super.navigateToPage( 'chcausecorrectiveaction' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chcausecorrectiveaction')]));
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chcausecorrectiveaction')]);
         }
     }
 
     createCHApprovalGroup ( newWhoResp: string, approvalGroup: string): void {
         this.incrementOrd();
         let params: ChProcessToNextStatusRequestDTO = {
-            "chsn":                       this.chRecord.chsn,
-            "businessUnit":               this.userData.businessUnit,
-            "loginId":                    this.userData.loginId,
-            "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
-            "asmntOrder":                 this.nextOrder,
-            "isCreateApprovalGroup":      true,
-            "markNoNaAppr":               this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T"
+            "chsn": this.chRecord.chsn,
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "groupId": approvalGroup ? approvalGroup : newWhoResp,
+            "asmntOrder": this.nextOrder,
+            "isCreateApprovalGroup": true,
+            "markNoNaAppr": this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T"
         };
         this.chApprovalsService.createOrUpdateChApproval(params).subscribe( data => {
             let message: string = data.message;
@@ -627,7 +627,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     incrementOrd (): void {
         let orders: number[] = [];
-        for ( var i = 0; i < this.chApprovalsGridData.length; i++ ) {
+        for (var i = 0; i < this.chApprovalsGridData.length; i++) {
             orders.push( this.chApprovalsGridData[i].asmntOrder );
         }
         orders.sort();
@@ -637,9 +637,9 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     sortApprovals (): void {
         let sortApprovalsReqDto: ChSortApprovalRequestDTO = {
-            "chsn":         this.chRecord.chsn,
+            "chsn": this.chRecord.chsn,
             "businessUnit": this.userData.businessUnit,
-            "chApprList":   this.chApprovalsGridData
+            "chApprList": this.chApprovalsGridData
         };
         this.chApprovalsService.sortApprovals( sortApprovalsReqDto ).subscribe( () => {
                 this.loadCHApprovalsGrid();
@@ -653,17 +653,17 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             showModal('#infoMess');
         } else {
             let params: ChProcessToNextStatusRequestDTO = {
-                "chsn":           this.chRecord.chsn,
-                "chType":         this.chTypeObject.chType,
-                "businessUnit":   this.userData.businessUnit,
-                "groupId":        this.selectedRowData.presp,
-                "chWhoResp":      this.userData.loginId,
+                "chsn": this.chRecord.chsn,
+                "chType": this.chTypeObject.chType,
+                "businessUnit": this.userData.businessUnit,
+                "groupId": this.selectedRowData.presp,
+                "chWhoResp": this.userData.loginId,
                 "approvalStatus": "N/A",
-                "chApprPk":       this.selectedRowData.chApprPk,
-                "asmntOrder":     this.selectedRowData.asmntOrder,
-                "revision":       this.selectedRowData.revision,
-                "markNoNaAppr":   this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T",
-                "apprGroup":      approvalGroup ? approvalGroup : "",
+                "chApprPk": this.selectedRowData.chApprPk,
+                "asmntOrder": this.selectedRowData.asmntOrder,
+                "revision": this.selectedRowData.revision,
+                "markNoNaAppr": this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T",
+                "apprGroup": approvalGroup ? approvalGroup : ""
             };
             this.chApprovalsService.createOrUpdateChApproval( params ).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
@@ -692,10 +692,10 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             } else {
                 this.apprModelClear();
                 let params: ValidateApprovedGrpRequestDTO = {
-                    "loginid":            this.userData.loginId,
-                    "businessUnit":       this.userData.businessUnit,
+                    "loginid": this.userData.loginId,
+                    "businessUnit": this.userData.businessUnit,
                     "responsibleForAppr": this.selectedRowData.presp,
-                    "moduleName":         "CH"
+                    "moduleName": "CH"
                 };
                 this.chApprovalsService.validateApprovedGrp( params ).subscribe( data => {
                         // TODO: Fix hlog usage - $log.info( 'Received: ', data );
@@ -731,17 +731,17 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             }
         } else {
             let params: ChProcessToNextStatusRequestDTO = {
-                "chsn":           this.chRecord.chsn,
-                "chType":         this.chTypeObject.chType,
-                "businessUnit":   this.userData.businessUnit,
-                "groupId":        this.selectedRowData.presp,
-                "chWhoResp":      this.apprUserName ? this.apprUserName : this.userData.loginId,
+                "chsn": this.chRecord.chsn,
+                "chType": this.chTypeObject.chType,
+                "businessUnit": this.userData.businessUnit,
+                "groupId": this.selectedRowData.presp,
+                "chWhoResp": this.apprUserName ? this.apprUserName : this.userData.loginId,
                 "approvalStatus": "ACC",
-                "chApprPk":       this.selectedRowData.chApprPk,
-                "asmntOrder":     this.selectedRowData.asmntOrder,
-                "revision":       this.selectedRowData.revision,
-                "markNoNaAppr":   this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T",
-                "apprGroup":      approvalGroup ? approvalGroup : ""
+                "chApprPk": this.selectedRowData.chApprPk,
+                "asmntOrder": this.selectedRowData.asmntOrder,
+                "revision": this.selectedRowData.revision,
+                "markNoNaAppr": this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T",
+                "apprGroup": approvalGroup ? approvalGroup : ""
             };
             this.chApprovalsService.createOrUpdateChApproval( params ).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
@@ -770,10 +770,10 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             } else {
                 this.apprModelClear();
                 let params: ValidateApprovedGrpRequestDTO = {
-                    "loginid":            this.userData.loginId,
-                    "businessUnit":       this.userData.businessUnit,
+                    "loginid": this.userData.loginId,
+                    "businessUnit": this.userData.businessUnit,
                     "responsibleForAppr": this.selectedRowData.presp,
-                    "moduleName":         "CH"
+                    "moduleName": "CH"
                 };
                 this.chApprovalsService.validateApprovedGrp( params ).subscribe( data => {
                         // TODO: Fix hlog usage - $log.info( 'Received: ', data );
@@ -809,17 +809,17 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             }
         } else {
             let params: ChProcessToNextStatusRequestDTO = {
-                "chsn":           this.chRecord.chsn,
-                "chType":         this.chTypeObject.chType,
-                "businessUnit":   this.userData.businessUnit,
-                "groupId":        this.selectedRowData.presp,
-                "chWhoResp":      this.apprUserName ? this.apprUserName : this.userData.loginId,
+                "chsn": this.chRecord.chsn,
+                "chType": this.chTypeObject.chType,
+                "businessUnit": this.userData.businessUnit,
+                "groupId": this.selectedRowData.presp,
+                "chWhoResp": this.apprUserName ? this.apprUserName : this.userData.loginId,
                 "approvalStatus": "REJ",
-                "chApprPk":       this.selectedRowData.chApprPk,
-                "asmntOrder":     this.selectedRowData.asmntOrder,
-                "revision":       this.selectedRowData.revision,
-                "markNoNaAppr":   this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T",
-                "apprGroup":      approvalGroup ? approvalGroup : "",
+                "chApprPk": this.selectedRowData.chApprPk,
+                "asmntOrder": this.selectedRowData.asmntOrder,
+                "revision": this.selectedRowData.revision,
+                "markNoNaAppr": this.chApprovalsGridData && this.chApprovalsGridData.length > 0 ? "F" : "T",
+                "apprGroup": approvalGroup ? approvalGroup : ""
             };
             this.chApprovalsService.createOrUpdateChApproval( params ).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
@@ -842,7 +842,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     getApprovalData(chWhoResp: string, status: string): void {
         let params: ApprovalGroupRequestDTO = {
-            "businessUnit":  this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "approvalGroup": chWhoResp
         };
         this.chApprovalsService.getApprovalData( params ).subscribe( appData =>  {
@@ -977,12 +977,12 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             showModal('#warningMessChAppr');
         } else {
             let params: ValidateApprovedGrpRequestDTO = {
-                "loginid":            this.apprUserName,
-                "passwd":             this.apprPassword,
-                "businessUnit":       this.userData.businessUnit,
+                "loginid": this.apprUserName,
+                "passwd": this.apprPassword,
+                "businessUnit": this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowData.presp,
-                "userChanged":        true,
-                "moduleName":         "CH"
+                "userChanged": true,
+                "moduleName": "CH"
             };
             this.chApprovalsService.validateApprovedGrp( params ).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
@@ -1014,12 +1014,12 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             showModal('#warningMessChAppr');
         } else {
             let params: ValidateApprovedGrpRequestDTO = {
-                "loginid":            this.apprUserName,
-                "passwd":             this.apprPassword,
-                "businessUnit":       this.userData.businessUnit,
+                "loginid": this.apprUserName,
+                "passwd": this.apprPassword,
+                "businessUnit": this.userData.businessUnit,
                 "responsibleForAppr": this.selectedRowData.presp,
-                "userChanged":        true,
-                "moduleName":         "NC"
+                "userChanged": true,
+                "moduleName": "NC"
             };
             this.chApprovalsService.validateApprovedGrp( params ).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
@@ -1051,7 +1051,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     clickOkWarnModal (): void {
         hideModal('#warningMessChAppr');
         if ( this.warningMessage == this.getVariMessage('SAVE_IDENTIFICATION_FIRST') ) {
-            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chidentification')]));
+            // this.router.navigate([this.navigationService.getRouteForState('app.complainthandling.chidentification')]);
             super.navigateToPage( 'chidentification' );
         }
     }
@@ -1060,7 +1060,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout: boolean = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 // this.saveData();
@@ -1070,17 +1070,17 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                 }
                 //this.domain.lockedByOther = false;
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 if ( this.commentsAttachSettings.viewingDoc || this.updatecommentsAttachSettings.viewingDoc ) {
                     this.commentsAttachSettings.viewingDoc = false;
                     this.updatecommentsAttachSettings.viewingDoc = false;
                     doLogout = false;
                 }
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup();
                 if ( this.chRecord && this.chRecord.chsn > 0 ) {
                     super.unlockCh( this.chRecord.chsn );
@@ -1094,8 +1094,8 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     getDefaultContacts (): void {
         if ( this.chRecord && !isNullOrEmpty(this.chRecord.chSupplier)) {
             let params: SupplierDefaultContactRequestDTO = {
-                "supplier":     this.chRecord.chSupplier,
-                "siteCode":     isNullOrEmpty(this.chRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
+                "supplier": this.chRecord.chSupplier,
+                "siteCode": isNullOrEmpty(this.chRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
                 "businessUnit": this.chRecord.businessUnit
             };
             this.complaintHandlingService.getSupplierDefaultContacts( params ).subscribe( data =>{
@@ -1121,18 +1121,17 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
     checkFromState (): void {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectchcreate" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
         } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]);
         }
     }
 
     viewInfoDrillDown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType) {
         this.infoDrillDownComponent
-            .loadComponent()
-            .then(element => {
+            .loadComponent().then(element => {
                 element.showInfoDrilldown(caption, {
                     drilldownType,
                     drilldownValue: drilldownValue,
@@ -1148,7 +1147,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         if (key) {
             datagrid.byKey(key).then(data => {
                 this.showInfoDrillDown(this.vari[0].APPROVED_BY, {
-                    drilldownType:  INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                    drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: data.approvedby,
                     businessUnit: data.businessUnit
                 });
@@ -1162,7 +1161,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         editorConfig.height = 350;
         editorConfig.readOnly = true;
         editorConfig.bindingOptions = {
-            "value":    'descriptionText',
+            "value": 'descriptionText',
             "readOnly": 'true',
             "disabled": 'false'
         };
@@ -1179,7 +1178,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         editorConfig.height = 250;
         editorConfig.readOnly = false;
         editorConfig.bindingOptions = {
-            "value":    'descriptionText',
+            "value": 'descriptionText',
             "readOnly": 'false',
             "disabled": 'false'
         };

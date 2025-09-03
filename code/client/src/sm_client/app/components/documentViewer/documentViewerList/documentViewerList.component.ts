@@ -48,27 +48,27 @@ type DmDocumentDownloadRequestDTO = {
         RouterOutlet 
         TipNodeViewComponent,
         TipDownloadFileComponent
-    ],
+    ]
     
   })
 export class DocumentViewerList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    documentViewerListService: DocumentViewerListService;
-    domain: DocumentViewerDomain;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    vari: any[];
+    documentViewerListService: DocumentViewerListService,
+    domain: DocumentViewerDomain,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<DmDocumentResultDTO> = {};
-    chartWidth: string = "col-md-12";
-    pageWidth: string = "hide";
-    showChartView: string = "T";
-    treeView: boolean = true;
-    dmType: DmType;
-    dmDocumentDownloadRequestDTO: DmDocumentDownloadRequestDTO;
-    dmTreeGridList: DocumentFamilyTreeView[];
-    treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>;
-    dmNodeView: DocumentFamilyNodeView;
-    treeViewListGridContainer: string = "treeViewListGridContainer";
-    isUnauthorizedDmViewer: boolean = false;
+    chartWidth: string = "col-md-12",
+    pageWidth: string = "hide",
+    showChartView: string = "T",
+    treeView: boolean = true,
+    dmType: DmType,
+    dmDocumentDownloadRequestDTO: DmDocumentDownloadRequestDTO,
+    dmTreeGridList: DocumentFamilyTreeView[],
+    treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>,
+    dmNodeView: DocumentFamilyNodeView,
+    treeViewListGridContainer: string = "treeViewListGridContainer",
+    isUnauthorizedDmViewer: boolean = false,
     dmViewerGridConfigString: string;
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -169,8 +169,8 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
     validationBeforeDownload(placeHolderParam: string = ""): void {
         let params: DmTypeRequestDTO = {
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-            "dmType":       this.domain.currentSelectedRecord.dmTypeCode,
-            "unAuthorizedDmViewer": true,
+            "dmType": this.domain.currentSelectedRecord.dmTypeCode,
+            "unAuthorizedDmViewer": true
         };
         this.documentViewerListService.getDmType(params).subscribe(data => {
             if (data.message) {
@@ -178,9 +178,9 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
             } else {
                 this.dmType = data.dmType;
                 let dmDocumentDownloadRequestDTO: DmDocumentDownloadRequestDTO = {
-                    "dmsn":         this.domain.currentSelectedRecord.dmsn,
-                    "docRev":       this.domain.currentSelectedRecord.docRev,
-                    "fileName":     this.domain.currentSelectedRecord.filename,
+                    "dmsn": this.domain.currentSelectedRecord.dmsn,
+                    "docRev": this.domain.currentSelectedRecord.docRev,
+                    "fileName": this.domain.currentSelectedRecord.filename,
                     "businessUnit": this.domain.currentSelectedRecord.businessUnit
                 };
                 this.dmDocumentDownloadRequestDTO = dmDocumentDownloadRequestDTO;
@@ -214,8 +214,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
     }
 
     showDownloadWarning(): void {
-        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-                .then(response => {
+        this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == MESSAGE_DIALOG_BOX.YES) {
                         this.modalContinue();
                     }
@@ -227,8 +226,8 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
             this.downloadFile(data);
         } else {
             let params: any = {
-                "dmsn":         data.dmsn,
-                "pageHeader":   rptHeader,
+                "dmsn": data.dmsn,
+                "pageHeader": rptHeader,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit,
                 "unAuthorizedDmViewer": this.isUnauthorizedDmViewer
             };
@@ -258,12 +257,11 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
     viewDocFamily(): void {
         let params: DocumentFamilyViewRequestDTO = {
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-            "dmsn":         this.domain.currentSelectedRecord.dmsn,
+            "dmsn": this.domain.currentSelectedRecord.dmsn,
             "unAuthorizedDmViewer": objectIsEmpty(this.userData)
         };
 
-        this.documentViewerListService.getDMFamilyViewerList(params)
-            .subscribe(data => {
+        this.documentViewerListService.getDMFamilyViewerList(params).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -285,7 +283,7 @@ export class DocumentViewerList extends BaseComponentController implements OnIni
         gridConfig['columns'] = this.documentViewerListService.getIndentureGridColumns(this.vari[0]);
         gridConfig['height'] = 550;
         gridConfig['bindingOptions'] =  {
-            "dataSource": 'vm.results',
+            "dataSource": 'vm.results'
         };
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;

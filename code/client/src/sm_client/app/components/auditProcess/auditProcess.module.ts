@@ -39,7 +39,7 @@ import { TipPopupModule } from "src/sm_client/app/components/tipBasicComponents/
         OfflineAuditModule,
         TipPopupModule,
         AuditProcessComponent
-    ],
+    ]
 })
 class AuditProcessModule {};
 export { AuditProcessModule };

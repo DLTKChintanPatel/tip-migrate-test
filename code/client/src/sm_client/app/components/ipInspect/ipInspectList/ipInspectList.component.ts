@@ -51,36 +51,36 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     selector: 'ip-inspect-list'
 })
 export class IpInspectListComponent extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService;
-    ipListService: ipInspectListService;
-    messageDialogBoxService: MessageDialogBoxService;
-    stateInfoService: StateInfoService;
-    partHoldChecks: any[];
-    ipInspectListgridCanEdit: boolean;
-    partOnHold: boolean;
-    selectedPartNumber: any;
-    selectedDescription: any;
-    userHasSkillLevel: boolean;
-    selectedPartOnHold: boolean;
-    results: any;
-    disabledMessage: any;
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
-    passedQuery: any;
-    autoLoad: boolean;
+    angularDataService: AngularDataService,
+    ipListService: ipInspectListService,
+    messageDialogBoxService: MessageDialogBoxService,
+    stateInfoService: StateInfoService,
+    partHoldChecks: any[],
+    ipInspectListgridCanEdit: boolean,
+    partOnHold: boolean,
+    selectedPartNumber: any,
+    selectedDescription: any,
+    userHasSkillLevel: boolean,
+    selectedPartOnHold: boolean,
+    results: any,
+    disabledMessage: any,
+    pivotGridContainer: string,
+    pivotGridGenericName: string,
+    passedQuery: any,
+    autoLoad: boolean,
     addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig;
-    sfedomain: any;
-    gridContainer: string;
-    ipListGenericName: string;
-    ipInspectListGridConfig: TipGridConfig<any>;
-    goingToStateWithoutSaving: any;
-    goingToStateParam: any;
-    standardAuditObjectiveAttachSettings: any;
+    queryArg: QueryBuilderConfig,
+    sfedomain: any,
+    gridContainer: string,
+    ipListGenericName: string,
+    ipInspectListGridConfig: TipGridConfig<any>,
+    goingToStateWithoutSaving: any,
+    goingToStateParam: any,
+    standardAuditObjectiveAttachSettings: any,
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper;
-    pivotDataSource: PivotGridDataSource;
-    ipListGridCustomStore: CustomStore;
+    pivotGridHelper: TipPivotGridHelper,
+    pivotDataSource: PivotGridDataSource,
+    ipListGridCustomStore: CustomStore,
     isGridContentReadyExecuted: boolean = false;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
     @ViewChild(ItemMasterControlFindFormComponent) set itemMasterControlFormInit(element: ItemMasterControlFindFormComponent) {
@@ -156,11 +156,11 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                 "showTrace": { "val": false, "display": "SHOW_TRACE" }
             };
             this.queryArg = {
-                "queryType":    'IP',
-                "accessName":   '',
-                "useDefault":   true,
-                "autoLoad":     this.autoLoad,
-                "addCol":       this.addCol
+                "queryType": 'IP',
+                "accessName": '',
+                "useDefault": true,
+                "autoLoad": this.autoLoad,
+                "addCol": this.addCol
             };
         }
 
@@ -197,7 +197,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setSelectedListRow.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
 
         this.ipInspectListGridConfig = this.getListGridConfig( this.vari[0] );
@@ -222,7 +222,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             this.domain.itemMasterControlForm.loadComponent().then(element=>{
                 element.getItemMasterHold(this.domain.woInfo.partNumber, this.partHoldChecks, false ).then( result =>{
                     if ( result && result.length > 0 ) {
-                        for ( let i = 0; i < result.length; i++ ) {
+                        for (let i = 0; i < result.length; i++) {
                             if ( result[i] == this.enums.ITEM_MASTER_HOLD.BEGINIPINSPECTION ) {
                                 this.domain.preventIPInspectionCreation = true;
                                 this.domain.sfeOperation = this.sfedomain.currentOperationInfo;
@@ -267,7 +267,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     cleanup ( eventType, transitionInfo? ) {
         var doLogout = true;
         switch ( eventType ) {
-            case "messageHandler":
+            case "messageHandler":;
                 super.cleanup();
                 doLogout = false;
                 break;
@@ -281,7 +281,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                     doLogout = false;
                     this.domain.tipSfeClockComponent.loadComponent().then(element => {
                         element.runClockOn(this.userData.loginId, this.domain.externalDomain, this.userData).then(result => {
-                            this.domain.alreadyWarnedForClockOn = true;
+                            this.domain.alreadyWarnedForClockOn = true,
                             if (result.lessSerialValidationFailed) {
                                 return;
                             }
@@ -300,16 +300,16 @@ export class IpInspectListComponent extends IpInspectCommonController implements
                 }
                 break;
             }
-            case "tip:download":
+            case "tip!: download":;
                 if ( this.standardAuditObjectiveAttachSettings.viewingDoc ) {
                     this.standardAuditObjectiveAttachSettings.viewingDoc = false;
                     doLogout = false;
                 }
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup();
                 doLogout = false;
                 break;
@@ -323,8 +323,8 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             "dataSource": this.ipListGridCustomStore,
             "gridContainer": this.ipInspectGridContainer,
             "gridHelper": this.ipInspectListGridHelper,
-            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns(),
-            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord),
+            "performTaskAfterQueryFunc": () => this.buildAdditionalGridColumns();
+            "onHeaderSelectionChangedFunc": (data, navigateToRecord) => this.listGridSelect(data, navigateToRecord);
             "isMultiSelect": true
         } as TipGridConfigPreparationParams;
     }
@@ -343,9 +343,9 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             "mode": 'row'
         };
         gridConfig.editing = {
-            'allowUpdating': false,
-            'allowDeleting': false,
-            'allowAdding':   false,
+            'allowUpdating'!: false;
+            'allowDeleting'!: false;
+            'allowAdding'!: false;
         };
 
         gridConfig.height = 510;
@@ -383,22 +383,22 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             if ( this.domain.step ) {
                 let params: QueryBuilderQueryType = {};
                 let tempCondition = {
-                    "relation":   "AND",
-                    "conditions": [
+                    "relation": "AND",
+                    "conditions": [,
                         {
-                            "columnValue":    537,
+                            "columnValue": 537,
                             "operationValue": "31",
-                            "criteriaValue":  [ this.domain.step.workOrder ]
+                            "criteriaValue": [ this.domain.step.workOrder ]
                         },
                         {
-                            "columnValue":    520,
+                            "columnValue": 520,
                             "operationValue": "1",
-                            "criteriaValue":  [ this.domain.step.operationCode ]
+                            "criteriaValue": [ this.domain.step.operationCode ]
                         },
                         {
-                            "columnValue":    535,
+                            "columnValue": 535,
                             "operationValue": "51",
-                            "criteriaValue":  [ this.domain.step.stepOrder ]
+                            "criteriaValue": [ this.domain.step.stepOrder ]
                         }
                     ]
                 };
@@ -420,7 +420,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
 
     resetCurrentSelectedRecordAndIndex() {
         let index = this.domain.currentIpGridResults.findIndex( item => {
-            return item.ipsn == this.domain.ipSelectRow.ipsn;});
+            return item.ipsn == this.domain.ipSelectRow.ipsn,});
         if (!this.domain.ipSelectRow || index< 0) {
             this.domain.ipSelectRow = null;
             this.domain.currentIpRecordIndex = 0;
@@ -496,13 +496,13 @@ export class IpInspectListComponent extends IpInspectCommonController implements
             }
 
             return Promise.resolve( {
-				"data":       data.records ?? [],
+				"data": data.records ?? [],
 				"totalCount": data.totalCount ?? 0
 			});
         }).catch(err => {
 			this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
 			return Promise.resolve({
-				"data":       [],
+				"data": [],
 				"totalCount": 0
 			});
 		});
@@ -523,7 +523,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         if (!isNullOrUndefined(inspectionRecord)) {
             this.domain.ipSelectRow = inspectionRecord;
             this.domain.currentIpRecordIndex = this.domain.currentIpGridResults.findIndex( item => {
-                return item.ipsn == this.domain.ipSelectRow.ipsn;
+                return item.ipsn == this.domain.ipSelectRow.ipsn
             });
             if(!isNullOrUndefined(navigateToPage) && navigateToPage){
                 this.navigateToTab();
@@ -584,9 +584,9 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         let previouslock = lodash.cloneDeep(this.domain.lockedByOther);
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   "IP"
+            "loginId": this.userData.loginId,
+            "lockSN": lockSn,
+            "moduleCode": "IP"
         };
         return firstValueFrom(this.ipInspectService.recordLockStatus(params)).then( data => {
             if (data) {

@@ -22,6 +22,6 @@ import { FindFormTextAttachmentModule } from '../genericFindForm/findFormTextAtt
     ],
     exports: [
         CaStdTextsFindFormComponent
-    ],
+    ]
 })
 export class CaStdTextsFindFormModule {}

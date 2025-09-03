@@ -12,7 +12,7 @@ import {SupplierTypeQuery} from './supplierTypeQuery.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {SupplierTypeQuery} from './supplierTypeQuery.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/suppliertypequery'])
+// this.router.navigate(['/suppliertypequery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('supplierTypeQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('supplierTypeQuery')]);

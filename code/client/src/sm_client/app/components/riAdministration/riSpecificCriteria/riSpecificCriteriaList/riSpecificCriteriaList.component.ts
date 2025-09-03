@@ -20,10 +20,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class RiSpecificCriteriaList extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-    riSpecificCriteriaListService: RiSpecificCriteriaListService;
-    domain: RiSpecificCriteriaDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    riSpecificCriteriaListService: RiSpecificCriteriaListService,
+    domain: RiSpecificCriteriaDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<RiCriteria> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -61,10 +61,10 @@ export class RiSpecificCriteriaList extends RiSpecificCriteriaCommonController i
             let selectedOperationStep = this.domain.workInstructions.selectedOperationStep;
             let params: IpSpecificCriteriaRequestDTO = {
                 "operationCode": selectedOperationStep.operationCode,
-                "stepOrderSub":  selectedOperationStep.stepOrderSub,
-                "stepOrder":     selectedOperationStep.stepOrder,
-                "businessUnit":  selectedOperationStep.businessUnit,
-                "partNumber":    currentRecord ? currentRecord.partNumber : "",
+                "stepOrderSub": selectedOperationStep.stepOrderSub,
+                "stepOrder": selectedOperationStep.stepOrder,
+                "businessUnit": selectedOperationStep.businessUnit,
+                "partNumber": currentRecord ? currentRecord.partNumber : ""
             };
             return firstValueFrom(this.riSpecificCriteriaListService.getSpecificCriteriaList(params)).then(data =>{
                 if (data.message) {

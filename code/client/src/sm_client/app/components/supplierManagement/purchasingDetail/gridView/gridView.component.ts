@@ -30,29 +30,29 @@ import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/
         GridComponent,        FormsModule
     ],})
 export class GridView extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
-    gridViewService: GridViewService;
-    angularDataService: AngularDataService;
-    domain: PurchasingDetailDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    purchasingDetailService: PurchasingDetailService;
-    fromName: string;
-    selectMode : 'single' | 'multiple' | 'none';
-    routeCode: string;
-    inspectionRequired: any;
-    gridContainer: string;
-    purchaseGridGenericName: string;
-    massUpdateRecords: any[];
-    gridConfig: TipGridConfig<PurchasingDetailListResponseDTO>;
-    routeCodeList: GRouteCodeResponseDTO[];
-    mapSource: any;
-    filter: any;
-    sortOptions: any;
+    gridViewService: GridViewService,
+    angularDataService: AngularDataService,
+    domain: PurchasingDetailDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    purchasingDetailService: PurchasingDetailService,
+    fromName: string,
+    selectMode !: 'single' | 'multiple' | 'none';
+    routeCode: string,
+    inspectionRequired: any,
+    gridContainer: string,
+    purchaseGridGenericName: string,
+    massUpdateRecords: any[],
+    gridConfig: TipGridConfig<PurchasingDetailListResponseDTO>,
+    routeCodeList: GRouteCodeResponseDTO[],
+    mapSource: any,
+    filter: any,
+    sortOptions: any,
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('massUpdate', { static: false }) massUpdate: ElementRef;
-    planningStatus: string;
+    planningStatus: string,
     massUpdateDisabled: boolean;
 
     routeCodeFindForm = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
@@ -124,7 +124,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.purchasingDetailService.poLineList.slice(),
+            "store": this.purchasingDetailService.poLineList.slice(),
             "paginate": false
         });
     }
@@ -139,7 +139,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
             "mode": "virtual"
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
         gridConfig.selection.mode = this.selectMode;
@@ -263,15 +263,15 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
                 for (var dataIndex = 0; dataIndex < keys.length; dataIndex++) {
                     var massUpdateRecord =
                     {
-                        "poNumber":         keys[dataIndex].poNumber,
-                        "poLine":           keys[dataIndex].poLine,
-                        "releaseNumber":    keys[dataIndex].releaseNumber,
-                        "businessUnit":     keys[dataIndex].businessUnit,
-                        "routeCode":        keys[dataIndex].routeCode,
-                        "inspRequired":     keys[dataIndex].inspRequired,
-                        "poLineStatus":     keys[dataIndex].poLineStatus,
+                        "poNumber": keys[dataIndex].poNumber,
+                        "poLine": keys[dataIndex].poLine,
+                        "releaseNumber": keys[dataIndex].releaseNumber,
+                        "businessUnit": keys[dataIndex].businessUnit,
+                        "routeCode": keys[dataIndex].routeCode,
+                        "inspRequired": keys[dataIndex].inspRequired,
+                        "poLineStatus": keys[dataIndex].poLineStatus,
                         "hostOrganization": keys[dataIndex].hostOrganization,
-                        "revision":         keys[dataIndex].revision
+                        "revision": keys[dataIndex].revision
                     };
                     this.massUpdateRecords.push(massUpdateRecord);
                 }
@@ -288,14 +288,14 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
                 var params =
                 {
                     "purchasingDetailRecords": this.massUpdateRecords,
-                    "businessUnit":            this.userData.businessUnit,
-                    "masterBusinessUnit":      this.userData.masterBusinessUnit,
+                    "businessUnit": this.userData.businessUnit,
+                    "masterBusinessUnit": this.userData.masterBusinessUnit,
                     "activateOutboundRouting": this.userData.businessUnitObj.activateOutboundPoRouting,
-                    "newRouteCode":            this.routeCode,
-                    "newPlanningStatus":       this.planningStatus, 
-                    "newInspRequired":         inspectionRequiredString,
-                    "loginId":                 this.userData.loginId,
-                    "queryBuilderRequest":     queryBuilderParams
+                    "newRouteCode": this.routeCode,
+                    "newPlanningStatus": this.planningStatus,
+                    "newInspRequired": inspectionRequiredString,
+                    "loginId": this.userData.loginId,
+                    "queryBuilderRequest": queryBuilderParams
                 };
                 this.purchasingDetailService.processMassUpdate(params).subscribe(data => {
                     dataGrid.refresh();
@@ -314,7 +314,7 @@ export class GridView extends PurchasingDetailCommonController implements OnInit
                 "businessUnit": this.userData.businessUnit
             };
             this.purchasingDetailService.getRouteCodeList(params).subscribe(data => {
-                this.routeCodeList = this.purchasingDetailService.routeCodeList;
+                this.routeCodeList = this.purchasingDetailService.routeCodeList,
                 //TODO: add auto complete text box.  The autocomplete results do not display very well in the modal window.
                 //$("#routeCode").autocomplete({
                 //    source: this.routeCodeList

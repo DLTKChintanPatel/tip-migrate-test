@@ -24,15 +24,15 @@ import { AmCommodityCodeListService } from './amCommodityCodeList.service';
     ]
 })
 export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy, AfterViewInit  {
-    amCommodityCodeListGenericName: string;
-    amCommodityCodeListGridConfig: TipGridConfig<any>;
-    amCommodityCodeListGridContainer: string;
+    amCommodityCodeListGenericName: string,
+    amCommodityCodeListGridConfig: TipGridConfig<any>,
+    amCommodityCodeListGridContainer: string,
     amCommodityListGridData: GCommCode[] = [];
-    amCommodityCodeListService: AmCommodityCodeListService;
-    domain: AmCommodityToCommonRealtionDomain;
-    firstLoad: boolean;
-    gridcanedit: boolean;
-    gridHelper: GridHelper;
+    amCommodityCodeListService: AmCommodityCodeListService,
+    domain: AmCommodityToCommonRealtionDomain,
+    firstLoad: boolean,
+    gridcanedit: boolean,
+    gridHelper: GridHelper,
     mapSource: DataSource;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -40,7 +40,7 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
     constructor(
         amCommodityCodeListService: AmCommodityCodeListService,
         domain: AmCommodityToCommonRealtionDomain,
-        tipSharedService: TipSharedService
+        tipSharedService: TipSharedService,
     ) {
         super('amCommodityCodeList', domain, tipSharedService);
 
@@ -63,7 +63,7 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
             this.tipSharedService.angularDataService,
             this.amCommodityCodeListGridContainer,
             this.amCommodityCodeListGenericName,
-            this.dataGrid.getGridInstance()
+            this.dataGrid.getGridInstance();
         );
         this.amCommodityCodeListGridConfig = this.getGridConfig();
         this.amCommodityListGridData = this.domain.getCommodityListForUI();
@@ -79,8 +79,8 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
 
     refreshMapSource() {
         this.mapSource = new DataSource({
-            "store"     : this.amCommodityListGridData? this.amCommodityListGridData.slice() : [],
-            "paginate"  : false
+            "store"     !: this.amCommodityListGridData? this.amCommodityListGridData.slice() : [];
+            "paginate"  !: false;
         });
     }
 
@@ -90,11 +90,11 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
         gridConfig.columns = this.amCommodityCodeListService.getCommodityListGridColumns(this.vari[0]);
         gridConfig.height = 500;
         gridConfig.scrolling = {
-            "mode"              : 'standard',
-            "showScrollbar"     : 'always',
-            "useNative"         : false,
-            "scrollByContent"   : true,
-            "scrollByThumb"     : true
+            "mode"              !: 'standard';
+            "showScrollbar"     !: 'always';
+            "useNative"         !: false;
+            "scrollByContent"   !: true;
+            "scrollByThumb"     !: true;
         };
 
         let superOnContentReady = gridConfig.onContentReady;
@@ -120,8 +120,8 @@ export class AmCommodityCodeList extends AmCommodityToCommoncritCommonController
                 
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
-                this.domain.commodityList = (this.mapSource.store() as any)_array;
-                this.domain.setCommodityListForUI((this.mapSource.store() as any)_array);
+                this.domain.commodityList = (this.mapSource.store() as any)._array;
+                this.domain.setCommodityListForUI((this.mapSource.store() as any)._array);
                 
                 if (filter || sortOptions) {
                     this.mapSource.load().then((items)=>{

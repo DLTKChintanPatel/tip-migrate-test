@@ -13,25 +13,25 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ClauseToCommonCritDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ClauseToCommonCritDomain extends EventQueueService<ClauseToCommonCritDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GClauseCode, ClauseToCommonCritDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GClauseCode) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GClauseCode;
-    originalGridData: (GClauseCode) [];
-    newRecord: boolean;
-    queryData: RiClauseCodeToCommCritQueryData; //Add properties, or create a separate type for queryData
-    userData: RiClauseCodeToCommCritQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    usingChildren: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GClauseCode) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GClauseCode,
+    originalGridData: (GClauseCode) [],
+    newRecord: boolean,
+    queryData: RiClauseCodeToCommCritQueryData; //Add properties, or create a separate type for queryData;
+    userData: RiClauseCodeToCommCritQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
+    usingChildren: boolean,
     clauseCritList: RiClauseToCommonCrit[];
 
     constructor () {
@@ -54,19 +54,19 @@ export class ClauseToCommonCritDomain extends EventQueueService<ClauseToCommonCr
         formViewUrl = formViewUrl ? formViewUrl : "formview";
         return [
             {
-                "name":     CODE_MAINTENANCE_TABS.QUERY,
-                "url":      "app.riclausetocommonrelation.riclausetocritclausequery",
-                "title":    "QUERY"
+                "name": CODE_MAINTENANCE_TABS.QUERY,
+                "url": "app.riclausetocommonrelation.riclausetocritclausequery",
+                "title": "QUERY"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.LIST,
-                "url":      "app.riclausetocommonrelation.riclauseidlist",
-                "title":    "LIST"
+                "name": CODE_MAINTENANCE_TABS.LIST,
+                "url": "app.riclausetocommonrelation.riclauseidlist",
+                "title": "LIST"
             },
             {
-                "name":     CODE_MAINTENANCE_TABS.FORM_VIEW,
-                "url":      "app.riclausetocommonrelation.riclausetocommoncrit",
-                "title":    formViewTitle ? formViewTitle : "FORM_VIEW"
+                "name": CODE_MAINTENANCE_TABS.FORM_VIEW,
+                "url": "app.riclausetocommonrelation.riclausetocommoncrit",
+                "title": formViewTitle ? formViewTitle : "FORM_VIEW"
             }
         ]
     }

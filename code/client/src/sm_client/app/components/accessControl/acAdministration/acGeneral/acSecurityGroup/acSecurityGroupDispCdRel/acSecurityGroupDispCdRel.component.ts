@@ -30,30 +30,30 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         GridComponent,
         FormsModule,
         DispositionCodeFindFormComponent
-    ],    
+    ]    
 })
 export class AcSecurityGroupDispCdRelComponent extends BaseComponentController implements OnInit, OnDestroy {
-    domain: AcSecurityGroupDomain;
-    acSecurityGroupDispCdRelService: AcSecurityGroupDispCdRelService;
-    angularDataService: AngularDataService;
-    secGrpToDispCdRelationGridData: SecGrpToDispCdRelDTO[];
-    gridDataCopyBeforeInserting: any[];
-    oldRecord: any;
-    gridListContainer: string;
-    gridListConfig: TipGridConfig<any>;
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectFindForm: boolean;
-    newRec: number;
-    continueModel: any[];
-    acSecurityGroupComponent: AcSecurityGroupComponent;
+    domain: AcSecurityGroupDomain,
+    acSecurityGroupDispCdRelService: AcSecurityGroupDispCdRelService,
+    angularDataService: AngularDataService,
+    secGrpToDispCdRelationGridData: SecGrpToDispCdRelDTO[],
+    gridDataCopyBeforeInserting: any[],
+    oldRecord: any,
+    gridListContainer: string,
+    gridListConfig: TipGridConfig<any>,
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectFindForm: boolean,
+    newRec: number,
+    continueModel: any[],
+    acSecurityGroupComponent: AcSecurityGroupComponent,
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToDispCdGridComponent') secGrpToDispCdGridComponent:GridComponent;
     @ViewChild(DispositionCodeFindFormComponent) dispositionCodeFindFormComponent: DispositionCodeFindFormComponent;
-    selectedRelationIndex: number;
-    selectedRelation: any;
-    selectedRelationCopy: any;
+    selectedRelationIndex: number,
+    selectedRelation: any,
+    selectedRelationCopy: any,
     gridKey: any;
     
     constructor(acSecurityGroupDispCdRelService : AcSecurityGroupDispCdRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){
@@ -122,11 +122,10 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
 
     loadSecGrpToDispCdRelationGridData() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup
         };
-        this.angularDataService.getSecGrpToDispCdRelList(params).pipe(map(response => response.body ))
-            .subscribe(data => {
+        this.angularDataService.getSecGrpToDispCdRelList(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToDispCdRelationGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
@@ -148,8 +147,8 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            "securityGroup":    this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":     this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
             "gsecToDisCdRelPk": 0
         };
         this.secGrpToDispCdRelationGridData.push(params);
@@ -162,8 +161,7 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
 
     deleteSecurityGroupRelation() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
                 }
@@ -177,13 +175,12 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
     deleteRelation() {
         let params: SecGrpToDispCdRelSaveRequestDTO = {
             "secGrpToDispCdRelList": [],
-            "securityGroup":         this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":          this.userData.businessUnit,
-            "isDeleting":            true
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting": true
         };
         params.secGrpToDispCdRelList.push(this.selectedRelation);
-        this.angularDataService.updateSecGrpToDispCdRel(params).pipe(map(response => response.body ))
-        .subscribe(data => {
+        this.angularDataService.updateSecGrpToDispCdRel(params).pipe(map(response => response.body )).subscribe(data => {
             if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -212,8 +209,8 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
         let data: any[] = [];
         let param = {
             "gsecToDisCdRelPk": 0,
-            "disCode":          this.selectedRelation.disCode ? this.selectedRelation.disCode.toUpperCase() : null,
-            "businessUnit":     this.selectedRelation.businessUnit
+            "disCode": this.selectedRelation.disCode ? this.selectedRelation.disCode.toUpperCase() : null,
+            "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectFindForm) {
@@ -251,8 +248,8 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !self.domain.viewOnly,
+            "mode": 'cell',
+            "allowUpdating": !self.domain.viewOnly
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -322,7 +319,7 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
                 if (col.dataField === 'disCode') {
                     col.validationRules = [
                         {
-                            "type":    "required",
+                            "type": "required",
                             "message": self.vari[0].ENTER_VALID_DISP_CD
                         }
     ];
@@ -393,8 +390,8 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
 
         let params: SecGrpToDispCdRelSaveRequestDTO = {
             "secGrpToDispCdRelList": [],
-            "securityGroup":         "",
-            "businessUnit":          this.userData.businessUnit
+            "securityGroup": "",
+            "businessUnit": this.userData.businessUnit
         };
         for (var i = 0; i < data.length; i++) {
             if (data[i].disCode) {
@@ -413,12 +410,12 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
                 if (!exists) {
                     var secGrpToDispCdRel: GSecToDisCdRel = {
                         "gsecToDisCdRelPk": this.oldRecord.gsecToDisCdRelPk ? this.oldRecord.gsecToDisCdRelPk : 0,
-                        "securityGroup":    this.domain.currentSelectedRecord.securityGroup,
-                        "disCode":          data[i].disCode,
-                        "businessUnit":     this.userData.businessUnit,
+                        "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+                        "disCode": data[i].disCode,
+                        "businessUnit": this.userData.businessUnit,
                         "origBusinessUnit": data[i].businessUnit,
-                        "whoModified":      this.userData.loginId,
-                        "dateModified":     this.getCurrentDate()
+                        "whoModified": this.userData.loginId,
+                        "dateModified": this.getCurrentDate()
                     };
                     params.secGrpToDispCdRelList.push(secGrpToDispCdRel);
                     params.isDeleting = false;
@@ -486,7 +483,7 @@ export class AcSecurityGroupDispCdRelComponent extends BaseComponentController i
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;

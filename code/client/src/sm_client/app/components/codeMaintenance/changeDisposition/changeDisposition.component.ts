@@ -23,9 +23,9 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     ]
   })
 export class ChangeDisposition extends BaseComponentController implements OnInit, OnDestroy{
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ChangeDispositionDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ChangeDispositionDomain,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -52,8 +52,7 @@ export class ChangeDisposition extends BaseComponentController implements OnInit
     reactivateSelectedRecord() {
         let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
         warningMessage = warningMessage.replace("%1%", this.vari[0].CHANGE_DISPOSITION);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
@@ -66,15 +65,14 @@ export class ChangeDisposition extends BaseComponentController implements OnInit
     
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
-            "isNew":                   false,
+            "isNew": false,
             "changeDispositionRecord": lodash.cloneDeep(this.domain.currentSelectedRecord),
-            "businessUnit":            this.userData.businessUnit,
-            "isReactivating":          isReactivating,
+            "businessUnit": this.userData.businessUnit,
+            "isReactivating": isReactivating
         };
         params.changeDispositionRecord.RStatus = isReactivating ? "A" : "I";
 
-        this.changeDispositionService.saveUpdateChangeDisposition(params)
-            .subscribe(data => {
+        this.changeDispositionService.saveUpdateChangeDisposition(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

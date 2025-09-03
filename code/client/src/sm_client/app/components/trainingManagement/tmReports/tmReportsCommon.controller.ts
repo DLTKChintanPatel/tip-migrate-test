@@ -12,9 +12,9 @@ import BaseComponentController from '../../baseComponent.controller';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 
 export class TmReportsCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    tmReportsService: any;
-    domain: TmReportsDomain;
+    messageDialogBoxService: MessageDialogBoxService,
+    tmReportsService: any,
+    domain: TmReportsDomain,
     moduleType: string;
 
     constructor(name: string,tmReportsService: any, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tmReportsDomain: TmReportsDomain, tipSharedService: TipSharedService) {
@@ -28,11 +28,10 @@ export class TmReportsCommonController extends BaseComponentController {
     getTmPwadmin() {
         return new Promise<string>((resolve) => {
             let params : any = {
-                "loginId":      this.userData.loginId,
+                "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
-            return this.tmReportsService.getTmPwadmin(params)
-                .subscribe(data => {
+            return this.tmReportsService.getTmPwadmin(params).subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {

@@ -63,25 +63,25 @@ export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
     ]
 })
 export class TcManageIndentureComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
-    tcManageIndentureContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    tcManageIndentureGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    treeListOptions: TipTreeListConfig<TcIndentureGridDTO>;
-    tcManageIndentureGridHelper: TipTreeListHelper;
-    tcIndenturedGridList: TcIndentureGridDTO[];
-    tcIndenturedNodeList: TraceableIndenturedChartView;
+    tcManageIndentureContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    tcManageIndentureGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    treeListOptions: TipTreeListConfig<TcIndentureGridDTO>,
+    tcManageIndentureGridHelper: TipTreeListHelper,
+    tcIndenturedGridList: TcIndentureGridDTO[],
+    tcIndenturedNodeList: TraceableIndenturedChartView,
     printEvaluateFields: { ca: boolean; ch: boolean; ip: boolean; nc: boolean; ri: boolean; };
-    showNc: string;
-    chartWidth: string;
-    pageWidth: string;
-    showChartView: string;
+    showNc: string,
+    chartWidth: string,
+    pageWidth: string,
+    showChartView: string,
     nodeMap: Map<string, TraceableIndenturedChartView>;
-    includeBatchData: boolean;
-    includeInstructions: boolean;
-    includeTimeCharges: boolean;
-    printRelatedAttachments: boolean;
-    printRelatedAttachmentsAndLinkedDm: boolean;
-    snSetup: SnSetupDTO;
-    traceableItemsOnly: boolean;
+    includeBatchData: boolean,
+    includeInstructions: boolean,
+    includeTimeCharges: boolean,
+    printRelatedAttachments: boolean,
+    printRelatedAttachmentsAndLinkedDm: boolean,
+    snSetup: SnSetupDTO,
+    traceableItemsOnly: boolean,
     tcManageIndentureTabUrlMap: Map<string, string>;
     isFromShopFloor: boolean;
 
@@ -105,11 +105,11 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         this.showChartView = "true";
         this.showNc = "show";
         this.printEvaluateFields = {
-            'ca': true,
-            'ch': true,
-            'ip': true,
-            'nc': true,
-            'ri': true,
+            'ca'!: true;
+            'ch'!: true;
+            'ip'!: true;
+            'nc'!: true;
+            'ri'!: true;
         };
         this.isFromShopFloor = ( this.tipSharedService.stateInfoService.getCurrentState().includes( 'shopfloorexecution' ) );
         this.updateTcManageIndentureTabUrls(this.isFromShopFloor);
@@ -162,7 +162,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     getIndenturedList(): void {
         let params: TraceableIndenturedViewRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "ulsn":         this.domain.tcSelectedRow.ulsn,
+            "ulsn": this.domain.tcSelectedRow.ulsn
         };
         this.tcManageIndentureService.getTcManageIndentureList(params).subscribe(data => {
             if (data.message) {
@@ -247,10 +247,10 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         gridConfig.columns = this.tcManageIndentureService.getIndentureGridColumns(this.vari[0], this.domain.showEventIntervalSegments);
         gridConfig.height = 550;
         gridConfig.columnChooser = {
-            "enabled":        true,
-            "height":         550,
-            "width":          400,
-            "mode":           'select',
+            "enabled": true,
+            "height": 550,
+            "width": 400,
+            "mode": 'select',
             "emptyPanelText": 'A place to hide the columns'
         };
         gridConfig.columnAutoWidth = true;
@@ -265,7 +265,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
             } else if (e.selectedRowsData[0] && e.selectedRowsData[0].ncsn) {
                 if (TipTreeListComponent.treeListDoubleClick(e)) {
                     let params: any = {
-                        "ncsn":          e.selectedRowsData[0].ncsn,
+                        "ncsn": e.selectedRowsData[0].ncsn,
                         "stateToReturn": this.navigationService.getCurrentState().name
                     };
                    this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')], { queryParams: params });
@@ -312,23 +312,23 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         gridConfig.stateStoring = this.tcManageIndentureGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.tcManageIndentureGridHelper.getToolBarConfig(gridConfig.columns);
         let exportButtonSettings: any = {
-            "widget":   "dxButton" as ToolbarItemComponent,
+            "widget": "dxButton" as ToolbarItemComponent,
             "options":  {
-                "icon":     'xlsxfile',
+                "icon": 'xlsxfile',
                 "onClick":  () => {
                     this.treeListExportExcel();
-                },
+                }
             }
         };
         let exportButtonIndex = gridConfig.toolbar.items.findIndex(item => item === "exportButton");
         gridConfig.toolbar.items[exportButtonIndex] = exportButtonSettings;
         let settings: any = {
             "location": "after" as ToolbarItemLocation,
-            "widget":   "dxButton" as ToolbarItemComponent,
+            "widget": "dxButton" as ToolbarItemComponent,
             "options":  {
-                "hint":     this.vari[0].CONDITIONAL_FORMATTING,
+                "hint": this.vari[0].CONDITIONAL_FORMATTING,
                 "disabled": false,
-                "icon":     "fa fa-dashboard",
+                "icon": "fa fa-dashboard",
                 "onClick":  () => {
                     this.openConditionalFormattingModal();
                 },
@@ -376,18 +376,18 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         let params: TraceableIndenturedListsRequestDTO;
         if (data.ulsn) {
             params = {
-                "ulsn":         data.ulsn,
+                "ulsn": data.ulsn,
                 "businessUnit": this.userData.businessUnit
             };
         } else {
             params = {
-                "llPartNumber":   data.llPartNumber,
+                "llPartNumber": data.llPartNumber,
                 "llSerialNumber": data.llSerialNumber,
-                "lotCode":        data.lotCode,
-                "heatCode":       data.heatCode,
-                "dateCode":       data.dateCode,
-                "businessUnit":   data.businessUnit,
-                "workOrder":      data.workOrder,
+                "lotCode": data.lotCode,
+                "heatCode": data.heatCode,
+                "dateCode": data.dateCode,
+                "businessUnit": data.businessUnit,
+                "workOrder": data.workOrder,
                 "receiverNumber": data.receiverNumber
             };
         }
@@ -410,9 +410,9 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
     getMemoData(): void {
         let params: MemoRequestDTO = {
-            "moduleType":   "SN",
-            "rStatus":      "A",
-            "mtsn":         this.domain.manageIndenturedListsData.serialRelation.custSnMtsn,
+            "moduleType": "SN",
+            "rStatus": "A",
+            "mtsn": this.domain.manageIndenturedListsData.serialRelation.custSnMtsn,
             "businessUnit": this.domain.manageIndenturedListsData.serialRelation.businessUnit
         };
         this.tcManageIndentureService.getMemoText(params).subscribe(data => {
@@ -451,7 +451,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                     row.customDataSegments.forEach(customDataSegment => {
                         let gUiElement: GUiElementsDTO = gUiElementsMap.get(`${customDataSegment.elementId}`);
                         this.createCustomDataSegmentEntry(customDataSegment, gUiElement).then(data => {
-                            row[`${customDataSegment.elementId}`] = data;
+                            row[`${customDataSegment.elementId}`] = data
                         });
                         let relSegment: ItemMasterRelSegmentDTO = row.relSegmentList.find(relSegment => relSegment.elementId == customDataSegment.elementId);
                         newTcIndenturedGridList.splice(index + 1, 0, this.createSegmentRow(row, relSegment, customDataSegment, gUiElement));
@@ -473,8 +473,8 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
     createSegmentRow(row: TcIndentureGridDTO, relSegment: ItemMasterRelSegmentDTO, customDataSegment: SnCustomData, gUiElement: GUiElementsDTO): TcIndentureGridDTO {
         let newRow: TcIndentureGridDTO = {
-            "keyId":       `customDataSegment:${customDataSegment.snCustomDataPk}` as unknown as number,
-            "parentId":    row.keyId,
+            "keyId": `customDataSegment:${customDataSegment.snCustomDataPk}` as unknown as number,
+            "parentId": row.keyId,
             "segmentName": gUiElement.label,
             "segmentType": gUiElement.elementType
         };
@@ -498,28 +498,28 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
             }
         }
         this.createCustomDataSegmentEntry(customDataSegment, gUiElement).then(data => {
-            newRow[`${customDataSegment.elementId}`] = data;
+            newRow[`${customDataSegment.elementId}`] = data
         });
         return newRow;
     }
 
     createCustomDataSegmentEntry(customDataSegment: SnCustomData, gUiElement: GUiElementsDTO): Promise<any> {
         switch (gUiElement.elementType) {
-            case 'date':
-            case 'datetime':
+            case 'date':;
+            case 'datetime':;
             case 'datetimewithtimestamp': {
                 return Promise.resolve(customDataSegment.dateValue);
             }
-            case 'input':
-            case 'dropdown':
-            case 'checkbox':
+            case 'input':;
+            case 'dropdown':;
+            case 'checkbox':;
             case 'radiogroup': {
                 return Promise.resolve(customDataSegment.textValue);
             }
             case 'number': {
                 return Promise.resolve(customDataSegment.numberValue);
             }
-            case 'textarea':
+            case 'textarea':;
             case 'attachmentbarWithTextarea': {
                 return this.getMemoTextByMtsn(customDataSegment.textMtsn).then(data => data.text);
             }
@@ -540,17 +540,17 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                 };
                 break;
             }
-            case 'datetime':
+            case 'datetime':;
             case 'datetimewithtimestamp': {
                 field = {
                     "dataType": 'datetime'
                 };
                 break;
             }
-            case 'input':
-            case 'dropdown': // Fix later
-            case 'checkbox': // Fix later
-            case 'radiogroup': { // Fix later
+            case 'input':;
+            case 'dropdown'!: // Fix later;
+            case 'checkbox'!: // Fix later;
+            case 'radiogroup'!: { // Fix later;
                 field = {
                     "dataType": 'string'
                 };
@@ -562,7 +562,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
                 };
                 break;
             }
-            case 'textarea':
+            case 'textarea':;
             case 'attachmentbarWithTextarea': {
                 field = {
                     "dataType": 'string'
@@ -587,9 +587,9 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     getMemoTextByMtsn(mtsn: number): Promise<MemoResponseDTO>{
         let params: MemoRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   'SN',
-            "rStatus":      'A',
-            "mtsn":         mtsn
+            "moduleType": 'SN',
+            "rStatus": 'A',
+            "mtsn": mtsn
         };
         return firstValueFrom(this.tcManageIndentureService.getMemoText(params));
     }
@@ -620,22 +620,22 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
             return;
         }
         let params: TraceableConfigurationReportRequestDTO = {
-            "traceableIndenturedTreeView":        this.tcIndenturedGridList,
-            "upperLevelRecord":                   this.domain.tcSelectedRow,
-            "selectedIndenturedRecord":           this.domain.manageIndenturedSelectedRow,
-            "generateCH":                         this.printEvaluateFields.ch,
-            "generateCA":                         this.printEvaluateFields.ca,
-            "generateIP":                         this.printEvaluateFields.ip,
-            "generateNC":                         this.printEvaluateFields.nc,
-            "generateRI":                         this.printEvaluateFields.ri,
-            "businessUnit":                       this.userData.businessUnit,
-            "includeBatchData":                   this.includeBatchData,
-            "includeInstructions":                this.includeInstructions,
-            "includeTimeCharges":                 this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges : false,
-            "lowerLevelCustomElementIds":         this.domain.lowerLevelCustomElementIds,
-            "upperLevelCustomElementIds":         this.domain.upperLevelCustomElementIds,
-            "includeWoTravelerReport":            this.doesUserHaveSfeLicense(),
-            "printRelatedAttachments":            this.printRelatedAttachments,   
+            "traceableIndenturedTreeView": this.tcIndenturedGridList,
+            "upperLevelRecord": this.domain.tcSelectedRow,
+            "selectedIndenturedRecord": this.domain.manageIndenturedSelectedRow,
+            "generateCH": this.printEvaluateFields.ch,
+            "generateCA": this.printEvaluateFields.ca,
+            "generateIP": this.printEvaluateFields.ip,
+            "generateNC": this.printEvaluateFields.nc,
+            "generateRI": this.printEvaluateFields.ri,
+            "businessUnit": this.userData.businessUnit,
+            "includeBatchData": this.includeBatchData,
+            "includeInstructions": this.includeInstructions,
+            "includeTimeCharges":                 this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges !: false;
+            "lowerLevelCustomElementIds": this.domain.lowerLevelCustomElementIds,
+            "upperLevelCustomElementIds": this.domain.upperLevelCustomElementIds,
+            "includeWoTravelerReport": this.doesUserHaveSfeLicense(),
+            "printRelatedAttachments": this.printRelatedAttachments,
             "printRelatedAttachmentsAndLinkedDm": this.printRelatedAttachmentsAndLinkedDm
         };
         this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'tc/traceableConfigurationPrintFunction', fields: params}, null, true);
@@ -671,25 +671,25 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         if (this.nodeMap.get(nodeText) && !this.domain.isShopFloorTc) {
             let recordSnList: Nonconform[] | RiRecMinimalInfoObj[] | IpRecMinimalInfoObj[] = [];
             switch (moduleName) {
-                case "NC":
+                case "NC":;
                     recordSnList = this.nodeMap.get(nodeText).ncList;
                     if (recordSnList.length > 0) {
                         this.generateNcQueryDataAndMove(recordSnList);
                     }
                     break;
-                case "RI":
+                case "RI":;
                     recordSnList = this.nodeMap.get(nodeText).riRecList;
                     if (recordSnList.length > 0) {
                         this.generateRiQueryDataAndMove(recordSnList);
                     }
                     break;
-                case "IP":
+                case "IP":;
                     recordSnList = this.nodeMap.get(nodeText).ipRecList;
                     if (recordSnList.length > 0) {
                         this.generateIpQueryDataAndMove(recordSnList);
                     }
                     break;
-                default:
+                default:;
                     break;
             }
         }

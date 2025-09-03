@@ -11,20 +11,20 @@ const AP = new WeakMap();
 export type FactoryCodeDomainEventTypes = 'FACTORY_CODE_RECORD_CHANGED' | 'SAVE_FACTORY_CODE_CHANGES' | 'CANCEL_FACTORY_CODE_CHANGES' | 'CREATE_FACTORY_CODE_RECORD' | 'DELETE_FACTORY_CODE_RECORD';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventTypes, any> implements DomainInterface {
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    mapSource: DataSource;
-    active: boolean;
-    originalGridData: (GFactoryCode) [];
-    gridSettings: any;
-    gridDataResults: (GFactoryCode)[]
-    currentRecordIndex: number;
-    currentSelectedRecord: GFactoryCode;
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    mapSource: DataSource,
+    active: boolean,
+    originalGridData: (GFactoryCode) [],
+    gridSettings: any,
+    gridDataResults: (GFactoryCode)[],
+    currentRecordIndex: number,
+    currentSelectedRecord: GFactoryCode,
     viewOnly: boolean;
     
     queryData: {
@@ -49,7 +49,7 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
         appliesToDm: string,
         usingChildren: boolean
     };
-    businessUnit: string;
+    businessUnit: string,
     dataGrid: GridComponent;
     constructor () {
         super();

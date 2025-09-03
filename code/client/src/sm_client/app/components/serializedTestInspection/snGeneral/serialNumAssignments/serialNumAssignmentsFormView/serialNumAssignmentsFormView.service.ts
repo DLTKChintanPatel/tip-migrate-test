@@ -7,7 +7,7 @@ import { TraceElementStatusQueryRequestDTO } from 'src/sm_client/app/common/data
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SerialNumAssignmentsFormViewService {
     
@@ -41,12 +41,12 @@ export class SerialNumAssignmentsFormViewService {
             {
                 alignment: 'center',
                 dataField: 'revision',
-                caption: lang["REVISION"],
+                caption: lang["REVISION"]
             },
             {
                 alignment: 'center',
                 dataField: 'serialnum',
-                caption: lang["INTERNAL_SERIAL_NUMBER"],
+                caption: lang["INTERNAL_SERIAL_NUMBER"]
             },
             {            
                 alignment: 'center',

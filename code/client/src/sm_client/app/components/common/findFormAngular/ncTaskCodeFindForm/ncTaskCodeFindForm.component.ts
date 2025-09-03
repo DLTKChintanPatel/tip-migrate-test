@@ -34,13 +34,13 @@ export class NcTaskCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<NcTaskCodeFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: NcTaskCodeFindFormType;
-    userData: any;
+    findFormData: NcTaskCodeFindFormType,
+    userData: any,
     gridInfo: FindFormGridInfo<GSubscriptionIdent> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    attachmentSettings: TipAttachmentSettings;
-    editorConfig: Properties;
+    attachmentSettings: TipAttachmentSettings,
+    editorConfig: Properties,
     memoText: String;
     
 	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {
@@ -57,15 +57,15 @@ export class NcTaskCodeFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = "taskCodeListGridContainer";
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(,
                 gridContainer, 
                 this.getNcTaskCodeListGridColumns(), 
                 this.multiSelect, 
                 this.ncTaskCodeGridClickOK.bind(this),
-                this.getMemoTextAndAttachment.bind(this)
+                this.getMemoTextAndAttachment.bind(this);
                 ),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -80,22 +80,22 @@ export class NcTaskCodeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'taskCode',
-                "caption":   this.lang.TASK_CODE
+                "caption": this.lang.TASK_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   this.lang.SKILL_LEVEL
+                "caption": this.lang.SKILL_LEVEL
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
     ];
 
@@ -105,13 +105,12 @@ export class NcTaskCodeFindFormComponent implements OnInit {
     findNcTaskCode() {
         this.gridInfo.gridData = [];
         let params = {
-            "taskCode":     this.findFormData.taskCode,
-            "taskDesc":     this.findFormData.taskDesc,
+            "taskCode": this.findFormData.taskCode,
+            "taskDesc": this.findFormData.taskDesc,
             "businessUnit": this.userData.businessUnit,
-            "skillLevel":   this.findFormData.skillLevel
+            "skillLevel": this.findFormData.skillLevel
         };
-        this.angularDataService.findTaskCodeList(params)
-            .subscribe(data =>{
+        this.angularDataService.findTaskCodeList(params).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
@@ -131,7 +130,7 @@ export class NcTaskCodeFindFormComponent implements OnInit {
     }
 
     ncTaskCodeGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

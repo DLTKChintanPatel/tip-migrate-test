@@ -12,7 +12,7 @@ import { OperationCodeListComponent } from "src/sm_client/app/components/codeMai
   params: {
     "accessType": null
   }
-};
+},
 
 */
 

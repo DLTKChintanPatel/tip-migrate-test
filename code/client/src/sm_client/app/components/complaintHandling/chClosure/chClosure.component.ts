@@ -46,43 +46,43 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         CommonModule,
         TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
 })
 export class ChClosureComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
-    chPwAdmin: ChPwadmin;
-    stateName: string;
-    userAcceptedAllWarnings: boolean;
-    dataLoading : boolean;
-    isStatusViewOnly: boolean;
-    navigationService: NavigationService;
-    messageDialogBoxService: MessageDialogBoxService;
-    processClick: boolean;
-    siState: string;
-    loginIdContainer: string;
-    chLineItem: ChClosure;
-    currentNumber: number;
-    letterHighest: string;
-    isFirstLoad: boolean;
-    isTaskPlanEnable: boolean;
-    isFromChUIConfig: boolean;
-    hasClosureTabEditAccess: boolean;
-    chLineItemOrig: ChClosure;
-    sortableOptionsCHDrawer: TipUiSortableOptions;
-    sortableOptionsGeneralView : TipUiSortableOptions;
+    chPwAdmin: ChPwadmin,
+    stateName: string,
+    userAcceptedAllWarnings: boolean,
+    dataLoading !: boolean;
+    isStatusViewOnly: boolean,
+    navigationService: NavigationService,
+    messageDialogBoxService: MessageDialogBoxService,
+    processClick: boolean,
+    siState: string,
+    loginIdContainer: string,
+    chLineItem: ChClosure,
+    currentNumber: number,
+    letterHighest: string,
+    isFirstLoad: boolean,
+    isTaskPlanEnable: boolean,
+    isFromChUIConfig: boolean,
+    hasClosureTabEditAccess: boolean,
+    chLineItemOrig: ChClosure,
+    sortableOptionsCHDrawer: TipUiSortableOptions,
+    sortableOptionsGeneralView !: TipUiSortableOptions;
     generalView: TipQaUiElement[] = [];
-    sortableOptionsStandardView : TipUiSortableOptions;
+    sortableOptionsStandardView !: TipUiSortableOptions;
     standardView: TipQaUiElement[] = [];
-    clsAttachSettings: TipAttachmentSettings;
-    standardClosureAttachSettings: TipAttachmentSettings;
-    creatingCH: boolean;
-    isChNonTraceable: boolean;
-    loginIdGridData: GApprGroupsToLoginRel[];
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-    letterListGridData: ChLetterListResponseDTO[];
-    letterListGridConfig: TipGridConfig<ChLetterListResponseDTO>;
-    assignToTemp: string;
-    closureTextElement: TipQaUiElement;
-    letterListGridContainer: string;
+    clsAttachSettings: TipAttachmentSettings,
+    standardClosureAttachSettings: TipAttachmentSettings,
+    creatingCH: boolean,
+    isChNonTraceable: boolean,
+    loginIdGridData: GApprGroupsToLoginRel[],
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
+    letterListGridData: ChLetterListResponseDTO[],
+    letterListGridConfig: TipGridConfig<ChLetterListResponseDTO>,
+    assignToTemp: string,
+    closureTextElement: TipQaUiElement,
+    letterListGridContainer: string,
     validData: boolean;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
     stateParams: any;
@@ -91,7 +91,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     @ViewChild("loginIdModal") loginIdModal: ElementRef;
     @ViewChild("letterList") letterList: ElementRef;
     @ViewChild("loginIdDataGrid") loginIdDataGrid: GridComponent;
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
     
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormComponentInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindFormComponent.componentSetter(element);
@@ -190,10 +190,10 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         })        
 
         this.closureTextElement = {
-            "id":         "taclosuretext",
+            "id": "taclosuretext",
             "isReadOnly": true,
             "dataSource": this,
-            "bindValue":  "standardClosureModalValue"
+            "bindValue": "standardClosureModalValue"
         };
 
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
@@ -280,7 +280,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             },
             "stop": () => {
                 this.chTypeDomain.recordEdited = true;
-            },
+            }
         };
         this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView, this.updateChType.bind(this));
         this.sortableOptionsStandardView = this.getSortableOptionsProperties(this.standardView, this.updateChType.bind(this));
@@ -306,27 +306,27 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     initAttachmentBars () {
         this.clsAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "CH",
+            "isViewOnly": false,
+            "moduleType": "CH",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.standardClosureAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "CH",
+            "isViewOnly": true,
+            "moduleType": "CH",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.clsAttachSettings );
@@ -364,7 +364,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             return;
         }
         this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-            drilldownType:  INFO_DRILLDOWN_TYPE.ASSIGNTO,
+            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
             drilldownValue: this.chLineItem.whoModified,
             businessUnit: this.chLineItem.businessUnit
         });
@@ -376,142 +376,142 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         ];
         this.generalView = [
             {
-                "id":             "chLetter",
-                "elementType":    "input",
+                "id": "chLetter",
+                "elementType": "input",
                 "displayLabelID": "LETTER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-3',
-                "dataSource":     this.chLineItem,
+                "isVisible": true,
+                "isReadOnly": true,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dataSource": this.chLineItem,
                 "dataSourceName": "chLineItem",
-                "bindValue":      "chLetter",
-                "helpdoc_key":    "LETTER"
+                "bindValue": "chLetter",
+                "helpdoc_key": "LETTER"
             },
             {
-                "id":             "letterHighest",
-                "elementType":    "input",
+                "id": "letterHighest",
+                "elementType": "input",
                 "displayLabelID": "HIGHEST_LETTER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-3',
-                "dataSource":     this,
-                "bindValue":      "letterHighest",
-                "helpdoc_key":    "HIGHEST_LETTER"
+                "isVisible": true,
+                "isReadOnly": true,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dataSource": this,
+                "bindValue": "letterHighest",
+                "helpdoc_key": "HIGHEST_LETTER"
             },
             {
-                "id":             "revision",
-                "elementType":    "number",
+                "id": "revision",
+                "elementType": "number",
                 "displayLabelID": "REVISION",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-3',
-                "dataSource":     this.chLineItem,
+                "isVisible": true,
+                "isReadOnly": true,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dataSource": this.chLineItem,
                 "dataSourceName": "chLineItem",
-                "bindValue":      "revision",
-                "drawRedBorder":  false,
-                "helpdoc_key":    "REVISION"
+                "bindValue": "revision",
+                "drawRedBorder": false,
+                "helpdoc_key": "REVISION"
             },
             {
-                "id":                      "whoModified",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "REVISED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "width":                   'col-xs-6 col-sm-3 col-md-3',
-                "dataSource":              this.chLineItem,
+                "id": "whoModified",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "REVISED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dataSource": this.chLineItem,
                 "dataSourceName": "chLineItem",
-                "bindValue":               "whoModified",
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
-                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
+                "bindValue": "whoModified",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownRevisedBy.bind(this),
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":             "dateModified",
-                "elementType":    "input",
+                "id": "dateModified",
+                "elementType": "input",
                 "displayLabelID": "DATE_REVISED",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-3',
-                "dataSource":     this.chLineItem,
+                "isVisible": true,
+                "isReadOnly": true,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dataSource": this.chLineItem,
                 "dataSourceName": "chLineItem",
-                "bindValue":      "dateModified",
-                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
+                "bindValue": "dateModified",
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":             "lineQty",
-                "elementType":    "number",
+                "id": "lineQty",
+                "elementType": "number",
                 "displayLabelID": "QUANTITY",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "width":          'col-xs-6 col-sm-3 col-md-3',
-                "dataSource":     this.chLineItem,
+                "isVisible": true,
+                "isReadOnly": true,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dataSource": this.chLineItem,
                 "dataSourceName": "chLineItem",
-                "bindValue":      "lineQty",
-                "drawRedBorder":  false,
-                "helpdoc_key":    "QUANTITY"
+                "bindValue": "lineQty",
+                "drawRedBorder": false,
+                "helpdoc_key": "QUANTITY"
             },
             {
-                "id":                "shipDate",
-                "elementType":       "date",
-                "displayLabelID":    "SHIP_DATE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "width":             'col-xs-6 col-sm-3 col-md-3',
-                "dataSource":        this.chLineItem,
+                "id": "shipDate",
+                "elementType": "date",
+                "displayLabelID": "SHIP_DATE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dataSource": this.chLineItem,
                 "dataSourceName": "chLineItem",
-                "bindValue":         "shipDate",
-                "drawRedBorder":     false,
-                "ngChangeEvent":     this.dataModified.bind(this),
-                "helpdoc_key":       "DATE_SHIPPED"
+                "bindValue": "shipDate",
+                "drawRedBorder": false,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "DATE_SHIPPED"
             },
             {
-                "id":                "trackingNumber",
-                "elementType":       "input",
-                "displayLabelID":    "TRACKING_NUMBER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "maxlength":         30,
-                "width":             'col-xs-6 col-sm-3 col-md-3',
-                "dataSource":        this.chLineItem,
+                "id": "trackingNumber",
+                "elementType": "input",
+                "displayLabelID": "TRACKING_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "maxlength": 30,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dataSource": this.chLineItem,
                 "dataSourceName": "chLineItem",
-                "bindValue":         "trackingNumber",
-                "drawRedBorder":     false,
-                "ngChangeEvent":     this.dataModified.bind(this),
-                "helpdoc_key":       "TRACKING_NUMBER"
+                "bindValue": "trackingNumber",
+                "drawRedBorder": false,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "TRACKING_NUMBER"
             },
             {
-                "id":                "customerNotified",
-                "elementType":       "checkbox",
-                "displayLabelID":    "CUSTOMER_NOTIFIED",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "width":             'col-xs-6 col-sm-3 col-md-3',
-                "dataSource":        this.chLineItem,
+                "id": "customerNotified",
+                "elementType": "checkbox",
+                "displayLabelID": "CUSTOMER_NOTIFIED",
+                "isVisible": true,
+                "isReadOnly": false,
+                "width": 'col-xs-6 col-sm-3 col-md-3',
+                "dataSource": this.chLineItem,
                 "dataSourceName": "chLineItem",
-                "bindValue":         "customerNotified",
-                "drawRedBorder":     false,
-                "ngChangeEvent":     this.dataModified.bind(this),
-                "helpdoc_key":       "CUSTOMER_NOTIFIED"
+                "bindValue": "customerNotified",
+                "drawRedBorder": false,
+                "ngChangeEvent": this.dataModified.bind(this),
+                "helpdoc_key": "CUSTOMER_NOTIFIED"
             }
         ];
 
         this.standardView = [
             {
-                "id":                      "clsCommentsText",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "CLS_COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "dataSource":              this.chLineItem,
-                "dataSourceName":          "chLineItem",
-                "bindValue":               "clsCommentsText",
-                "attachmentSettings":      this.clsAttachSettings,
-                "attachmentSaveEvent":     this.saveClsCommentsAttachments.bind(this),
-                "ngChangeEvent":           this.updateClsCommentsText.bind(this),
-                "drawRedBorder":           false,
-                "zoomMemoEvent":       this.zoomMemoEvent.bind(this),
-                "helpdoc_key":             "CLOSURE_COMMENTS"
+                "id": "clsCommentsText",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "CLS_COMMENTS",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "dataSource": this.chLineItem,
+                "dataSourceName": "chLineItem",
+                "bindValue": "clsCommentsText",
+                "attachmentSettings": this.clsAttachSettings,
+                "attachmentSaveEvent": this.saveClsCommentsAttachments.bind(this),
+                "ngChangeEvent": this.updateClsCommentsText.bind(this),
+                "drawRedBorder": false,
+                "zoomMemoEvent": this.zoomMemoEvent.bind(this),
+                "helpdoc_key": "CLOSURE_COMMENTS"
             }
     ];
 
@@ -532,7 +532,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         // TODO: Fix hlog usage - $log.info("isElementValid --> " + element);
 
         if (element.isRequired && element.isCustomElement && this.customElementData && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F')
-         || this.isNullOrEmpty(this.customElementData[element.bindValue]))) { 
+         || this.isNullOrEmpty(this.customElementData[element.bindValue])) { 
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (this.focusId == "") {
@@ -577,7 +577,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         this.bindDataToScreen();
     }
 
-    /** bindDataToScreen binds the Ch Dispsotion information to the UI: Fields, grids and the Ch Dispsotion Objective attachment bar. */
+    /** bindDataToScreen binds the Ch Dispsotion information to the UI!: Fields, grids and the Ch Dispsotion Objective attachment bar. */;
     bindDataToScreen () {
         if ( !this.isFromChUIConfig && this.chRecord ) {
             this.setHeaderInfo(this.chRecord);
@@ -626,7 +626,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     }
 
     validateChClosureata ( continueWithEmptyComments? ) {
-        // for ( let i = 0; i < this.chData.chClosures.length; i++ ) {
+        // for (let i = 0; i < this.chData.chClosures.length; i++) {
         //     if ( this.lookUpUIElementById.clsCommentsText.isRequired && this.isNullOrEmpty( this.chData.chClosures[i].closeMtsn ) ) {
         //         if ( this.chTypeObject.mustEnterClosureComment == "P" ) {
         //             this.lookUpUIElementById.clsCommentsText.drawRedBorder = true;
@@ -650,14 +650,14 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     saveData ( cleanup? ) {
         let chLineList = lodash.cloneDeep( this.chData.chClosures );
-        for ( var i = 0; i < chLineList.length; i++ ) {
+        for (var i = 0; i < chLineList.length; i++) {
             chLineList[i].shipDate = dateToFrmtDate( chLineList[i].shipDate );
         }
         let params = {
-            "chClosures":   chLineList,
-            "chsn":         this.chRecord.chsn,
+            "chClosures": chLineList,
+            "chsn": this.chRecord.chsn,
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId
+            "loginId": this.userData.loginId
         };
 
         if ( cleanup ) {
@@ -699,11 +699,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     checkFromState () {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
         } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
         } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
-            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]));
+            this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfeipinspect.sfeipinspectresult')]);
         }
     }
 
@@ -714,11 +714,10 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             this.processToNextStatus();
         } else if ( this.chTypeObject.dfltApprGrpWcl ) {
             let params = {
-                "businessUnit":  this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit,
                 "approvalGroup": this.chTypeObject.dfltApprGrpWcl
             };
-            this.chClosureService.getApprovalData( params )
-                .subscribe( data => {
+            this.chClosureService.getApprovalData( params ).subscribe( data => {
                     if ( data.message ) {
                         if (self.vari[0][data.message]) {
                             self.warningMessage = self.vari[0][data.message];
@@ -764,9 +763,9 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     loadLetterList() {
         let params = {
-            "chsn":         this.chRecord.chsn,
+            "chsn": this.chRecord.chsn,
             "businessUnit": this.userData.businessUnit,
-            "status":       'WE'
+            "status": 'WE'
         };
         this.chClosureService.getChLetterList(params).subscribe(data => {
             if (data.message) {
@@ -798,13 +797,12 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     processToNextStatus () {
         // TODO: Fix hlog usage - $log.info( 'processToNextStatus' );
         let params = {
-            "chsn":                    this.chRecord.chsn,
-            "businessUnit":            this.userData.businessUnit,
-            "loginId":                 this.userData.loginId,
-            "userAcceptedAllWarnings": this.userAcceptedAllWarnings,
+            "chsn": this.chRecord.chsn,
+            "businessUnit": this.userData.businessUnit,
+            "loginId": this.userData.loginId,
+            "userAcceptedAllWarnings": this.userAcceptedAllWarnings
         };
-        this.chClosureService.processToNextChStatus( params )
-            .subscribe( data => {
+        this.chClosureService.processToNextChStatus( params ).subscribe( data => {
                 if ( data.message && data.message == "LINKED_CA_MUST_BE_CLOSED_PRIOR_TO_CH_CLOSE") {
                     this.userAcceptedAllWarnings = false;
                     this.warningMessage = this.vari[0][data.message];
@@ -820,16 +818,15 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let reqParams = {
-                            "chnumber":       data.chRecord.chnumber,
-                            "loginId":        this.userData.loginId,
-                            "businessUnit":   this.userData.businessUnit,
-                            "chsn":           data.chRecord.chsn,
-                            "siteCode":       data.chRecord.siteCode,
+                            "chnumber": data.chRecord.chnumber,
+                            "loginId": this.userData.loginId,
+                            "businessUnit": this.userData.businessUnit,
+                            "chsn": data.chRecord.chsn,
+                            "siteCode": data.chRecord.siteCode,
                             "supplierNumber": data.chRecord.chSupplier,
                             "securityGroups": this.userData.securityGroups
                         };
-                        this.chClosureService.getChRecord( reqParams )
-                            .subscribe( chData => {
+                        this.chClosureService.getChRecord( reqParams ).subscribe( chData => {
                                 if ( chData.message ) {
                                     if (this.vari[0][chData.message]) {
                                         this.warningMessage = this.vari[0][chData.message];
@@ -856,9 +853,9 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         if ( this.chRecord.chStatus == 'CLS' ) {
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": false }, true);
             if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
-                this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.sourceinspection.sourceresults')]);
             } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.shopfloorexecution.sfetestinspect.sfetestinspectcreate')]);
             }
         }
     }
@@ -961,9 +958,9 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     loadMemoTextForLetter () {
         // TODO: Fix hlog usage - $log.info("loadMemoTextForLetter start chLineItem: ", this.chLineItem);
         let descriptionMemoReqDto = {
-            "moduleType":   "CH",
-            "rStatus":      "A",
-            "mtsn":         this.chLineItem.closeMtsn,
+            "moduleType": "CH",
+            "rStatus": "A",
+            "mtsn": this.chLineItem.closeMtsn,
             "businessUnit": this.chLineItem.businessUnit
         };
 
@@ -975,9 +972,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 // TODO: Fix hlog usage - $log.info("loadMemoTextForLetter end chLineItem: ", this.chLineItem);
                 return Promise.resolve([]);
             } else {
-                return firstValueFrom(this.chClosureService.getMemoText( descriptionMemoReqDto ))
-                    .then( data => {
-                        this.chLineItem.clsCommentsText = data.text;
+                return firstValueFrom(this.chClosureService.getMemoText( descriptionMemoReqDto )).then( data => {
+                        this.chLineItem.clsCommentsText = data.text,
                         this.domain.setMemoText( descriptionMemoReqDto.mtsn, data.text );
                         // TODO: Fix hlog usage - $log.info("loadMemoTextForLetter end chLineItem: ", this.chLineItem);
                         return Promise.resolve([]);
@@ -1004,7 +1000,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     resetMemoTextFlags () {
         if ( this.chData.chClosures ) {
-            for ( let i = 0; i < this.chData.chClosures.length; i++ ) {
+            for (let i = 0; i < this.chData.chClosures.length; i++) {
                 this.chData.chClosures[i].isTextRevised = 'F';
                 this.chData.chClosures[i].isAttachmentRevised = 'F';
             }
@@ -1041,10 +1037,10 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             let typeRev = this.chTypeObject.typeRev;
             let businessUnit = this.chTypeObject.businessUnit;
             let params = {
-                "loginId":      this.userData.loginId,
-                "screenName":   this.name,
-                "typeCode":     chType,
-                "typeRev":      typeRev,
+                "loginId": this.userData.loginId,
+                "screenName": this.name,
+                "typeCode": chType,
+                "typeRev": typeRev,
                 "businessUnit": businessUnit
             };
             super.loadUILayout( params ).then( result => {
@@ -1099,11 +1095,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                         this.setScreenViewOnly();
                     }
                 } else {
-                    this.setScreenViewOnly()
+                    this.setScreenViewOnly();
                 }
 
                 if (!this.canEditThisRecord(this.chRecord)) {
-                    this.setScreenViewOnly()
+                    this.setScreenViewOnly();
                 }
 
                 if (this.chRecord && this.chRecord.chsn > 0) {
@@ -1132,7 +1128,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     this.enableDisableFields();
                     this.loadCustomElementsData(this.chLineItem.chLetter);
                 } else {
-                    this.uiConfigSetup()
+                    this.uiConfigSetup();
                 }
                 // TODO Chinmoy: Ensure if necessary and if yes, find Appropriate Syntax
                 // $('#clsCommentsText').attr('contenteditable', !this.lookUpUIElementById["clsCommentsText"].isReadOnly);
@@ -1144,8 +1140,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     getDefaultContacts () {
         if ( this.chRecord && this.chRecord.chSupplier) {
             let params = {
-                "supplier":     this.chRecord.chSupplier,
-                "siteCode":     this.isNullOrEmpty( this.chRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
+                "supplier": this.chRecord.chSupplier,
+                "siteCode": this.isNullOrEmpty( this.chRecord.siteCode ) ? this.userData.businessUnitObj.defaultSiteCode : this.chRecord.siteCode,
                 "businessUnit": this.chRecord.businessUnit
             };
             this.angularDataService.getSupplierDefaultContacts( params ).pipe(map(response => response.body)).subscribe( data =>{
@@ -1182,10 +1178,10 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         let uiLayoutString = JSON.stringify( uiLayout ); //Angular toJson strips out any $$ properties.
 
         let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     chType,
-            "typeRev":      typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": chType,
+            "typeRev": typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -1202,9 +1198,9 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     openStandardTextFind() {
         let copyToAttachmentDTO = {
-            "moduleType":    this.clsAttachSettings.moduleType,
-            "rStatus":       "A",
-            "businessUnit":  this.clsAttachSettings.businessUnit,
+            "moduleType": this.clsAttachSettings.moduleType,
+            "rStatus": "A",
+            "businessUnit": this.clsAttachSettings.businessUnit,
             "attachmentGrp": this.clsAttachSettings.attachmentGrp
         };
         this.domain.standardTextFindFormComponent.loadComponent().then(standardTextFindForm => {
@@ -1274,7 +1270,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         var doLogout = true;
         if ( this.chRecord ) {
             switch ( eventType ) {
-                case "stateChange":
+                case "stateChange":;
                     super.cleanup();
                     // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                     if (this.domain.isChUpdating) {
@@ -1289,17 +1285,17 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     //this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     break;
-                case "tip:download":
+                case "tip!: download":;
                     if ( this.clsAttachSettings.viewingDoc || this.standardClosureAttachSettings.viewingDoc ) {
                         this.clsAttachSettings.viewingDoc = false;
                         this.standardClosureAttachSettings.viewingDoc = false;
                         doLogout = true;
                     }
                     break;
-                case "unloadHandler":
+                case "unloadHandler":;
                     super.cleanup("unloadHandler");
                     break;
-                case "tip:logout":
+                case "tip!: logout":;
                     super.cleanup();
                     if ( this.chRecord && this.chRecord.chsn > 0 ) {
                         this.saveData( true );
@@ -1353,9 +1349,9 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     commentAttachment.settings.dmWhereUsedDTOList.push({
                         prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
                         attachmentGrp: savedLine.attachmentGrp ?? 0,
-                        moduleType:    commentAttachment.settings.moduleType,
-                        businessUnit:  commentAttachment.settings.businessUnit,
-                        seqSuppNum:    savedLine.chsn?.toString(),
+                        moduleType: commentAttachment.settings.moduleType,
+                        businessUnit: commentAttachment.settings.businessUnit,
+                        seqSuppNum: savedLine.chsn?.toString(),
                         attachBarName: "Closure Comments"
                     });
                 }

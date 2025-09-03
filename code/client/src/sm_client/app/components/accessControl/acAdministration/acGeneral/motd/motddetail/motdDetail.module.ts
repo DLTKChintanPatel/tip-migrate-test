@@ -32,7 +32,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
   }
 ]),
     MotdDetail
-],
+]
 })
 
 export class MotdDetailModule {};

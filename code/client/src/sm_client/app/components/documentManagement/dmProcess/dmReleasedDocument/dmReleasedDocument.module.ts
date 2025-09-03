@@ -29,6 +29,6 @@ import { TipNodeViewModule } from "src/sm_client/app/components/tipBasicComponen
   }
 ]),
         DmReleasedDocumentComponent
-    ],
+    ]
 })
 export class DmReleasedDocumentModule {}

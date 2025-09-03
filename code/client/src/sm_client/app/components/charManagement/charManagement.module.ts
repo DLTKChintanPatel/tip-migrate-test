@@ -44,7 +44,7 @@ import { ManufacturerFindFormModule } from 'src/sm_client/app/components/common/
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         CharManagement
-    ],
+    ]
 })
 class CharManagementModule { }
 

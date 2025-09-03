@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {PotentialAreasOfImpactSaveUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/potentialAreasOfImpactSaveUpdateRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class PotentialAreasOfImpactService {
@@ -16,7 +16,7 @@ export class PotentialAreasOfImpactService {
   }
 
   updateSaveRskPotentialAreasOfImpactRecord(params : PotentialAreasOfImpactSaveUpdateRequestDTO) {
-    return this.angularDataService.updateSaveRskPotentialAreasOfImpactRecord(params)
+    return this.angularDataService.updateSaveRskPotentialAreasOfImpactRecord(params);
         .pipe(map(response => response.body));
   }
 }

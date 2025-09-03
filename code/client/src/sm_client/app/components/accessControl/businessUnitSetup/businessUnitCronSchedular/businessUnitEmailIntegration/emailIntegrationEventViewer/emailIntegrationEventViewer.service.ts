@@ -47,37 +47,37 @@ export class EmailIntegrationEventViewerService {
     getEventViewerEmailRecordColumns(lang) {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'msgId',
-                "caption":      lang.MSG_ID,
-                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'msgId',
+                "caption": lang.MSG_ID,
+                "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'messageType',
-                "caption":      lang.MESSAGE_TYPE,
-                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'messageType',
+                "caption": lang.MESSAGE_TYPE,
+                "allowEditing": false
             },
             {
-                "alignment":          'center',
-                "dataField":          'content',
-                "caption":            lang.MESSAGE_TEXT,
+                "alignment": 'center',
+                "dataField": 'content',
+                "caption": lang.MESSAGE_TEXT,
                 "calculateCellValue": (rowData) => {
                     if (rowData && (rowData.content != null && rowData.content != undefined && rowData.content != "")) {
                         return $('<i>').html(rowData.content ? rowData.content : '').text();
                     }
                     return "";
                 },
-                "allowEditing": false,
+                "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'recipntEmailAddr',
-                "caption":      lang.EMAIL_RECEIPIENT,
-                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'recipntEmailAddr',
+                "caption": lang.EMAIL_RECEIPIENT,
+                "allowEditing": false
             },
             {
-                "alignment":    'center',
+                "alignment": 'center',
                //"dataField":    'ccEmailAddr',
                "calculateCellValue": (rowData) => {
                 let ccText = "";
@@ -86,39 +86,39 @@ export class EmailIntegrationEventViewerService {
                 }
                 return ccText;
                 },   
-                "caption":      lang.CC_EMAIL_ADDR,
-                "allowEditing": false,
+                "caption": lang.CC_EMAIL_ADDR,
+                "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'enteredDate',
-                "dataType":     'datetime',
-                "caption":      lang.CREATED_DATE,
-                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'enteredDate',
+                "dataType": 'datetime',
+                "caption": lang.CREATED_DATE,
+                "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'sentDate',
-                "dataType":     'datetime',
-                "caption":      lang.SENT_DATE,
-                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'sentDate',
+                "dataType": 'datetime',
+                "caption": lang.SENT_DATE,
+                "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'rStatus',
-                "caption":      lang.RECORD_STATUS,
-                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'rStatus',
+                "caption": lang.RECORD_STATUS,
+                "allowEditing": false
             },
             {
-                "alignment":          'center',
+                "alignment": 'center',
                 "calculateCellValue": (rowData) => {
                     if (rowData) {
                         return $('<i>').html(rowData.messageText ? rowData.messageText : '').text() + $('<i>').html(rowData.messageText2 ? rowData.messageText2 : '').text();
                     }
                     return "";
                 },
-                "caption":      lang.ERROR_MESSAGE,
-                "allowEditing": false,
+                "caption": lang.ERROR_MESSAGE,
+                "allowEditing": false
             }
         ];
         return columns;

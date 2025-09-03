@@ -35,21 +35,21 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class CriteriaStatusFormView extends CriteriaStatusCommonController implements OnInit, OnDestroy {
-    criteriaStatusFormViewService: CriteriaStatusFormViewService;
-    criteriaStatusService: CriteriaStatusService;
-    angularDataService: AngularDataService;
-    domain: CriteriaStatusDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newCriteriaStatusRecord: any;
-    record: GOperationStatus;
+    criteriaStatusFormViewService: CriteriaStatusFormViewService,
+    criteriaStatusService: CriteriaStatusService,
+    angularDataService: AngularDataService,
+    domain: CriteriaStatusDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newCriteriaStatusRecord: any,
+    record: GOperationStatus,
     vari: any[];
 
-    criteriaStatusAuditTrailGridContainer: string;
-    criteriaStatusAuditTrailGridGenericName: string;
-    criteriaStatusAuditTrailGridData: any[];
-    criteriaStatusAuditTrailGridDataSource: TipGridDataSource<any>;
-    criteriaStatusAuditTrailGridConfig: TipGridConfig<any>;
+    criteriaStatusAuditTrailGridContainer: string,
+    criteriaStatusAuditTrailGridGenericName: string,
+    criteriaStatusAuditTrailGridData: any[],
+    criteriaStatusAuditTrailGridDataSource: TipGridDataSource<any>,
+    criteriaStatusAuditTrailGridConfig: TipGridConfig<any>,
     criteriaStatusAuditTrailGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
@@ -106,7 +106,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
             this.domain.getCurrentCriteriaStatusAuditTrailRecordIndex.bind(this.domain),
             this.domain.setCurrentCriteriaStatusAuditTrailGridResults.bind(this.domain),
             this.domain.setCurrentCriteriaStatusAuditTrailSelectedRecord.bind(this.domain),
-            this.domain.setCurrentCriteriaStatusAuditTrailRecordIndex.bind(this.domain)
+            this.domain.setCurrentCriteriaStatusAuditTrailRecordIndex.bind(this.domain);
         )
         this.loadData();
     }
@@ -127,19 +127,19 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
 
     getNewCriteriaStatusRecord() {
         return {
-            "businessUnit":               this.userData.businessUnit,
-            "appliesToAm":               'T',
-            "appliesToGt":               'T',
-            "appliesToIp":               'T',
-            "appliesToRi":               'T',
-            "amComplete":                'F',
-            "gtComplete":                'F',
-            "ipComplete":                'F',
-            "riComplete":                'F',
-            "excludeCriteriaReportsAm":  'F',
-            "excludeCriteriaReportsGt":  'F',
-            "excludeCriteriaReportsIp":  'F',
-            "excludeCriteriaReportsRi":  'F',
+            "businessUnit": this.userData.businessUnit,
+            "appliesToAm": 'T',
+            "appliesToGt": 'T',
+            "appliesToIp": 'T',
+            "appliesToRi": 'T',
+            "amComplete": 'F',
+            "gtComplete": 'F',
+            "ipComplete": 'F',
+            "riComplete": 'F',
+            "excludeCriteriaReportsAm": 'F',
+            "excludeCriteriaReportsGt": 'F',
+            "excludeCriteriaReportsIp": 'F',
+            "excludeCriteriaReportsRi": 'F',
             "suppressCriteriaMeasureIp": 'F',
             "suppressCriteriaMeasureRi": 'F',
             "suppressCriteriaMeasureAm": 'F',
@@ -177,7 +177,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
         let params: CriteriaStatusUpdateRequestDTO = {
             "criteriaStatus": this.record,
             "businessUnit": this.userData.businessUnit,
-            "isNew":        this.domain.newRecord
+            "isNew": this.domain.newRecord
         };
         params.criteriaStatus["rStatus"] = this.domain.newRecord ? 'A' : this.record["rStatus"];
 
@@ -220,7 +220,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
             this.criteriaStatusAuditTrailGridData = [];
             this.criteriaStatusAuditTrailGridConfig = this.getAuditTrailGridConfig();
             let params = {
-                "statusCode":   this.domain.currentSelectedRecord.statusCode,
+                "statusCode": this.domain.currentSelectedRecord.statusCode,
                 "businessUnit": this.userData.businessUnit
             };
             this.criteriaStatusFormViewService.getCriteriaStatusHist(params).subscribe(data => {
@@ -252,10 +252,10 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
         };
         gridConfig.scrolling = {
             "mode": 'virtual',
-            "showScrollbar":   "always",
-            "useNative":       false,
+            "showScrollbar": "always",
+            "useNative": false,
             "scrollByContent": true,
-            "scrollByThumb":   true
+            "scrollByThumb": true
         };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
@@ -265,13 +265,13 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
             superOnContentReady(e);
             this.criteriaStatusAuditTrailGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.criteriaStatusAuditTrailGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             e.component.endUpdate();
-            this.criteriaStatusAuditTrailGridDataSource.storeState(e.component, this.domain.setCriteriaStatusAuditTrailGridSetting.bind(this.domain))
+            this.criteriaStatusAuditTrailGridDataSource.storeState(e.component, this.domain.setCriteriaStatusAuditTrailGridSetting.bind(this.domain));
         };
 
         gridConfig.stateStoring = this.criteriaStatusAuditTrailGridHelper.initGridStateStoring(this.domain.getCriteriaStatusAuditTrailGridSetting());
@@ -294,8 +294,8 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
         if (!isNullOrEmpty(fieldData) && type != null) {
             let params = {
                 "drilldownValue": fieldData,
-                "businessUnit":   this.userData.businessUnit,
-                "drilldownType":  type
+                "businessUnit": this.userData.businessUnit,
+                "drilldownType": type
             };
             this.infoDrilldown.showInfoDrilldown(caption, params);
         }
@@ -304,8 +304,8 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -313,8 +313,8 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

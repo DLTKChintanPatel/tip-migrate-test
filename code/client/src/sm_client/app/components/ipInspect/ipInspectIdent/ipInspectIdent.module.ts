@@ -63,7 +63,7 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
         DataSegmentFindFormModule,
         IpInspectIdent
     ],
-    providers: [IpInspectIdentService],
+    providers: [IpInspectIdentService]
 })
 class IpInspectIdentModule { }
 

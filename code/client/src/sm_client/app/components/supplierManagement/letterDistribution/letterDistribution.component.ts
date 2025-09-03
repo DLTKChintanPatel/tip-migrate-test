@@ -42,8 +42,7 @@ export class LetterDistributionComponent extends LetterDistributionCommonControl
 
     getSetupData() {
         let params = this.getParamBase();
-        this.letterDistributionService.getLetterSetupTypes(params)
-            .subscribe(data => {
+        this.letterDistributionService.getLetterSetupTypes(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -53,8 +52,7 @@ export class LetterDistributionComponent extends LetterDistributionCommonControl
                 this.domain.letterSetupTypeList.sort((a, b) => (a.configName > b.configName) ? 1 : -1);
             });
 
-        this.letterDistributionService.getSupplierTypeList(params)
-            .subscribe(data => {
+        this.letterDistributionService.getSupplierTypeList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -71,8 +69,7 @@ export class LetterDistributionComponent extends LetterDistributionCommonControl
                 this.domain.userData.supplierType = this.domain.supplierTypeList[0];
             });
 
-        this.letterDistributionService.getsrCategoryList(params)
-            .subscribe(data => {
+        this.letterDistributionService.getsrCategoryList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('Received: ', data);
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });
@@ -86,17 +83,16 @@ export class LetterDistributionComponent extends LetterDistributionCommonControl
 
     getParamBase() {
         return {
-            "loginId":      this.userData.loginId,
+            "loginId": this.userData.loginId,
             "businessUnit": this.userData.businessUnit,
-            "moduleType":   "SR"
+            "moduleType": "SR"
         };
     }
 
     reactivateSelectedRecord() {
         let warningMessage = this.getVariMessage('REACTIVATE_CONFIRMATION_MESSAGE');
         warningMessage = warningMessage.replace("%1%", this.getVariMessage('LETTER_DISTRIBUTION'));
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     let params: SaveOrUpdateSrLetterDistributionRequestDTO = {
                         "srLetterDistributionRecord": {

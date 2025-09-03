@@ -72,77 +72,77 @@ export interface ExtendedLinkedNcDTO extends LinkedNcDTO{
     configCreated?: string;
 }
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
 export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInspectionRecordDTO, ReceivingInspectionDomainEventTypes > implements DomainInterface{
-    stateToReturn: string;
-    sessionSn: number;
-    isScreenReadOnly: boolean;
-    riSetup: RiSetup;
-    riPwAdmin:any;
-    allowViewEditInspections: boolean;
-    lockedSn:number;
-    uiLayout: any;
-    saveRiSubTiersFromInitiation: boolean;
-    requireRiInspection: string;
-    queryCheckBoxData:any;
-    validationMap:any;
-    recordIsEdited:boolean;
-    receivingInspectionListData: ReceivingInspectionRecordDTO[];
-    currentReceivingInspectionGridResults: ReceivingInspectionRecordDTO[];
-    currentRIIndex:number;
-    firstRILoad: boolean;
-    currentSelectedRI: RiRecord;
-    RIIdentDeliveryDateDetailListData:any[];
-    isIdentificationTabEdited: boolean;
-    isResultsTabEdited: boolean;
-    drawRedBorderRiIdent: any;
-    customElementData: any;
+    stateToReturn: string,
+    sessionSn: number,
+    isScreenReadOnly: boolean,
+    riSetup: RiSetup,
+    riPwAdmin: any,
+    allowViewEditInspections: boolean,
+    lockedSn: number,
+    uiLayout: any,
+    saveRiSubTiersFromInitiation: boolean,
+    requireRiInspection: string,
+    queryCheckBoxData: any,
+    validationMap: any,
+    recordIsEdited: boolean,
+    receivingInspectionListData: ReceivingInspectionRecordDTO[],
+    currentReceivingInspectionGridResults: ReceivingInspectionRecordDTO[],
+    currentRIIndex: number,
+    firstRILoad: boolean,
+    currentSelectedRI: RiRecord,
+    RIIdentDeliveryDateDetailListData: any[],
+    isIdentificationTabEdited: boolean,
+    isResultsTabEdited: boolean,
+    drawRedBorderRiIdent: any,
+    customElementData: any,
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
     
-    displayLabelID: any;
-    savedDataConfirmMsgs: any;
-    suffixFocusId: string;
-    readOnlyRiRecord:boolean;
-    startMs:any;
-    riPwadmin:any;
-    recordLockStatusMessage: string;
-    lockedByOther:boolean;
-    focusId: string;
-    query: any;
-    skipMaster: any;
-    initiationRecordsSavedLocally: boolean;
-    skipLotParamsCashed: any;
-    associatedSubtiersIndices: any[];
-    qfQuery: QueryBuilderQueryType;
-    userData: any;
+    displayLabelID: any,
+    savedDataConfirmMsgs: any,
+    suffixFocusId: string,
+    readOnlyRiRecord: boolean,
+    startMs: any,
+    riPwadmin: any,
+    recordLockStatusMessage: string,
+    lockedByOther: boolean,
+    focusId: string,
+    query: any,
+    skipMaster: any,
+    initiationRecordsSavedLocally: boolean,
+    skipLotParamsCashed: any,
+    associatedSubtiersIndices: any[],
+    qfQuery: QueryBuilderQueryType,
+    userData: any,
     tipEmailReportComponent: TipEmailReportComponent;
 
     // non-traceable Result
-    RINonTraceableResultData: ExtendedLinkedNcDTO[];
-    currentRINonTraceableResultRecord:ExtendedLinkedNcDTO;
-    currentRINonTraceableResultResults: ExtendedLinkedNcDTO[];
-    firstRINonTraceableResultLoad: boolean;
+    RINonTraceableResultData: ExtendedLinkedNcDTO[],
+    currentRINonTraceableResultRecord: ExtendedLinkedNcDTO,
+    currentRINonTraceableResultResults: ExtendedLinkedNcDTO[],
+    firstRINonTraceableResultLoad: boolean,
     currentRINonTraceableResultIndex: number;
 
     // Traceable Result
-    originalRiTraceableResultList : RiTransactDTO [];
-    currentRITraceableResultList: RiTransactDTO[];
-    currentRiTraceableResultRecord : RiTransactDTO;
-    currentRITraceableResultIndex : number;
+    originalRiTraceableResultList !: RiTransactDTO [];
+    currentRITraceableResultList: RiTransactDTO[],
+    currentRiTraceableResultRecord !: RiTransactDTO;
+    currentRITraceableResultIndex !: number;
     firstRITraceableResultLoad: boolean;
 
     // Initiation Modal
     initiationData : any;
 
     //AssociatedSubTierSupplier Modal
-    riAssociatedSubTierSuppliersGridData : any[];
+    riAssociatedSubTierSuppliersGridData !: any[];
     currentSelectedAssociatedSubTierSuppliers : any[];
 
     //keyData grid
-    keyDataCurrentData: keyDataType[];
-    currentKeyDataResults: keyDataType[];
-    currentSelectedKeyData: keyDataType;
+    keyDataCurrentData: keyDataType[],
+    currentKeyDataResults: keyDataType[],
+    currentSelectedKeyData: keyDataType,
     currentSelectedKeyDataIndex: number;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -163,29 +163,29 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     riSelectSIModal = new LazyLoadedChildHelper<RiSelectSI>();
     traceableElementSelectModal = new LazyLoadedChildHelper<RiTraceableElementSelect>();
     // Criteria tab data
-    riFirstArticle: RiFirstArticle;
-    riFirstArticleTransact: RiFirstArticleTransact[];
-    originalCriteriaGridData: RICriteriaRecordDTO[];
-    selectedCriteriaIndex: number;
-    RICriteriaListData: RICriteriaRecordDTO[];
-    actualCriteriaGridData: RICriteriaRecordDTO[];
-    selectedCriteria: RICriteriaRecordDTO;
-    riIdentRec: RIIdentificationRecordDTO;
-    modifiedRiIdentRec: ExtendedRIIdentificationRecordDTO;
-    initiationCriteria: boolean;
-    previewCriteria: boolean; 
-    performNextStepParams: any[];
-    editClosedComment: string;
-    setIdentificationToEditMode: boolean;
-    integrationPromptShown: boolean;
+    riFirstArticle: RiFirstArticle,
+    riFirstArticleTransact: RiFirstArticleTransact[],
+    originalCriteriaGridData: RICriteriaRecordDTO[],
+    selectedCriteriaIndex: number,
+    RICriteriaListData: RICriteriaRecordDTO[],
+    actualCriteriaGridData: RICriteriaRecordDTO[],
+    selectedCriteria: RICriteriaRecordDTO,
+    riIdentRec: RIIdentificationRecordDTO,
+    modifiedRiIdentRec: ExtendedRIIdentificationRecordDTO,
+    initiationCriteria: boolean,
+    previewCriteria: boolean,
+    performNextStepParams: any[],
+    editClosedComment: string,
+    setIdentificationToEditMode: boolean,
+    integrationPromptShown: boolean,
     topicSubscribers: any[] = [];
     isRecordRefreshing: boolean = false;
     lastQuery: QueryBuilderQueryType = {};
-    isInitiationStarted: boolean;
-    isInitiationCompleting: boolean;
-    isInitiationCanceled: boolean;
+    isInitiationStarted: boolean,
+    isInitiationCompleting: boolean,
+    isInitiationCanceled: boolean,
     isPendingInitialization: boolean; // New flag to track initialization state across tab navigation
-    gridSettings: any;
+    gridSettings: any,
     queryBuilderUsed: boolean;
 
     constructor() {
@@ -208,7 +208,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     }
 
     onBusinessUnitUpdated(userData: any): void {
-        this.setUserData(userData)
+        this.setUserData(userData);
     }
 
     setUserData(userData: any): void {
@@ -244,22 +244,22 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.customElementData = {};
         this.lookUpUIElementById = new Map<string|number, TipQaUiElement>();
         this.displayLabelID = {
-            "supplier":            'SUPPLIER',
-            "siteCode":            'SITE_CODE',
-            "manufacturer":        'MANUFACTURER',
-            "location":            'LOCATION_CODE',
-            "factoryCode":         'FACTORY_CODE',
-            "programCode":         'PROGRAM_CODE',
-            "wdsProject":          'PROJECT',
-            "contract":            'CONTRACT',
-            "poNumber":            'PO_NUMBER',
-            "partFamily":          'PART_FAMILY',
-            "partRevision":        'PART_REVISION',
-            "lotResult":           'INSPECTORS_REMARKS',
-            "acceptanceLocation":  "ACCEPTANCE_LOCATION",
-            "warehouse":           'WAREHOUSE',
+            "supplier": 'SUPPLIER',
+            "siteCode": 'SITE_CODE',
+            "manufacturer": 'MANUFACTURER',
+            "location": 'LOCATION_CODE',
+            "factoryCode": 'FACTORY_CODE',
+            "programCode": 'PROGRAM_CODE',
+            "wdsProject": 'PROJECT',
+            "contract": 'CONTRACT',
+            "poNumber": 'PO_NUMBER',
+            "partFamily": 'PART_FAMILY',
+            "partRevision": 'PART_REVISION',
+            "lotResult": 'INSPECTORS_REMARKS',
+            "acceptanceLocation": "ACCEPTANCE_LOCATION",
+            "warehouse": 'WAREHOUSE',
             "partCriticalityCode": 'PART_CRITICALITY_CODE',
-            "partGroup":           'PART_GROUP'
+            "partGroup": 'PART_GROUP'
         };
         this.savedDataConfirmMsgs = [];
         this.suffixFocusId = '';

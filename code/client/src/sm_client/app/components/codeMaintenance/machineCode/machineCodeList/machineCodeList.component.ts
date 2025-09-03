@@ -27,20 +27,20 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class MachineCodeList extends MachineCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    machineCodeListService: MachineCodeListService;
-    angularDataService: AngularDataService;
-    domain: MachineCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    machineCodeListService: MachineCodeListService,
+    angularDataService: AngularDataService,
+    domain: MachineCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
     
-    machineCodeRowData: any;
-    machineCodeGridData: any[];
-    machineCodeGridConfig: TipGridConfig<any>;
-    machineCodeGridContainer: string;
+    machineCodeRowData: any,
+    machineCodeGridData: any[],
+    machineCodeGridConfig: TipGridConfig<any>,
+    machineCodeGridContainer: string,
     machineCodeGridGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    machineCodeGridHelper: GridHelper;
+    machineCodeGridHelper: GridHelper,
     machineCodeGridDataSource: TipGridDataSource<any>;
     constructor(machineCodeListService: MachineCodeListService, angularDataService: AngularDataService, machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
             super('machineCodeList', angularDataService, navigationService, machineCodeDomain, tipSharedService)
@@ -77,7 +77,7 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setOriginalGridDataResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.loadData();
     }
@@ -105,14 +105,14 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
         gridConfig.export = {
             enabled: true,
             fileName: 'DataFile',
-            allowExportSelectedData: true,
+            allowExportSelectedData: true
         };
         gridConfig.scrolling = {
             mode: 'standard',
             showScrollbar: 'always',
             useNative: false,
             scrollByContent: true,
-            scrollByThumb: true,
+            scrollByThumb: true
         };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
@@ -122,10 +122,10 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
             superOnContentReady(e);
             this.machineCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
                 changeRecordSelection: this.changeSelectedRow.bind(this),
-                forceSelection: true,
+                forceSelection: true
             });
             this.machineCodeGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRow.bind(this),
+                changeRecordSelection: this.changeSelectedRow.bind(this)
             });
             e.component.endUpdate();
             this.machineCodeGridDataSource.storeState(e.component, this.domain.setMachineCodeGridState.bind(this.domain));
@@ -135,7 +135,7 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
         gridConfig.onRowClick = (e) => {
             if(e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if(gridDoubleClick(e)) {
-                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.machinecode.machinecodeformview')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.codemaintenance.machinecode.machinecodeformview')]);
                 } else {
                     this.domain.currentSelectedRecord = e.data;
                     this.setAccess();

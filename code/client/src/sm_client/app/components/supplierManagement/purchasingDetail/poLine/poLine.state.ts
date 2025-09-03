@@ -8,7 +8,7 @@ import { PoLine } from "./poLine.component";
 
     name: 'app.suppliermanagement.purchasingdetail.poline',
     url: '/poline',
-    component: PoLine,
+    component: PoLine
 }*/
 
 // Angular Router equivalent configured in routing modules

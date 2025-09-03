@@ -7,7 +7,7 @@ import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/gri
 import {GetAlternatePartListRequestDTO} from "src/sm_client/app/common/dataservice/dto/getAlternatePartListRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ItemMasterAlternatePartsService {
@@ -26,13 +26,13 @@ export class ItemMasterAlternatePartsService {
     getAlternatePartsListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'itemMasterAlternatePartsGrid1',
+				"id": 'itemMasterAlternatePartsGrid1',
                 "alignment": 'center',
                 "dataField": 'altPartSeqNo',
                 "caption": lang['SEQUENCE_NUMBER']
             },
             {
-				"id":	'itemMasterAlternatePartsGrid2',
+				"id": 'itemMasterAlternatePartsGrid2',
                 "alignment": 'center',
                 "dataField": 'preferredPart',
                 "caption": lang['PREFERRED_PART'],
@@ -40,7 +40,7 @@ export class ItemMasterAlternatePartsService {
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.preferredPart == 'T' || data.preferredPart == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -70,7 +70,7 @@ export class ItemMasterAlternatePartsService {
             {
                 "alignment": 'center',
                 "dataField": 'mfgPartRev',
-                "caption": lang['MANUFACTURER_PART_REVISION'],
+                "caption": lang['MANUFACTURER_PART_REVISION']
             },
             {
                 "alignment": 'center',
@@ -96,7 +96,7 @@ export class ItemMasterAlternatePartsService {
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang['REVISION']
+                "caption": lang['REVISION']
             }
         ];
         return columns;

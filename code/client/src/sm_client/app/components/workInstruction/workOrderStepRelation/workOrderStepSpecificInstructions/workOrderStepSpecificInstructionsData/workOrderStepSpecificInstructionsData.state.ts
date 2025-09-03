@@ -8,7 +8,7 @@ import { WorkInstructionSpecificInstructionsDataComponent } from '../../../workI
 
   name: "app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionsdata",
   url: "/workorderstepspecificinstructionsdata",
-  component: WorkInstructionSpecificInstructionsDataComponent,
+  component: WorkInstructionSpecificInstructionsDataComponent
 };
 */
 

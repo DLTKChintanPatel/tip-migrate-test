@@ -23,9 +23,9 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     ]
 })
 export class SnParamsTraceableConfigDetails extends SnParamsCommonController implements OnInit, OnDestroy {
-	nmpOptions: BasicDropdownElement[];
-    trnOptions: BasicDropdownElement[];
-    templateSelect: string;
+	nmpOptions: BasicDropdownElement[],
+    trnOptions: BasicDropdownElement[],
+    templateSelect: string,
     operationLookupParams: any;
 
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();
@@ -47,23 +47,23 @@ export class SnParamsTraceableConfigDetails extends SnParamsCommonController imp
 		super.onInit();
 
         this.nmpOptions = [ {
-            "id":   'N',
+            "id": 'N',
             "name": this.vari[0].NMP_NO_MESSAGE
         }, {
-            "id":   'M',
+            "id": 'M',
             "name": this.vari[0].NMP_MESSAGE
         }, {
-            "id":   'P',
+            "id": 'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
         this.trnOptions = [ {
-            "id":   'T',
+            "id": 'T',
             "name": "Traceable BOM"
         }, {
-            "id":   'R',
+            "id": 'R',
             "name": "Reciever/ Work Order"
         }, {
-            "id":   'N',
+            "id": 'N',
             "name": "Neither"
         } ];
 	}
@@ -118,7 +118,7 @@ export class SnParamsTraceableConfigDetails extends SnParamsCommonController imp
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=",  transitionInfo.goingToState );
                 if (this.domain.selectedListRow) {
@@ -129,13 +129,13 @@ export class SnParamsTraceableConfigDetails extends SnParamsCommonController imp
                     }
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;

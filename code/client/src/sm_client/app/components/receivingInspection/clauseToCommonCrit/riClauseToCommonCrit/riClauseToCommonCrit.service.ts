@@ -7,7 +7,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
   
 export class RiClauseToCommonCritService {
@@ -33,73 +33,73 @@ export class RiClauseToCommonCritService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'riClauseToCommonCritGrid1',
+				"id": 'riClauseToCommonCritGrid1',
                 "alignment": 'center',
                 "dataField": 'critCode',
-                "caption":   lang["COMMON_CRITERIA_CODE"],
+                "caption": lang["COMMON_CRITERIA_CODE"],
                 "cellTemplate": "critCodeViewTemplate",
-                "editCellTemplate": "critCodeEditTemplate",
+                "editCellTemplate": "critCodeEditTemplate"
             },
             {
-				"id":	'riClauseToCommonCritGrid2',
+				"id": 'riClauseToCommonCritGrid2',
                 "alignment": 'center',
                 "dataField": 'critDesc',
-                "caption":   lang["DESCRIPTION"],
-                "cssClass":  'readonly'
+                "caption": lang["DESCRIPTION"],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'riClauseToCommonCritGrid3',
+				"id": 'riClauseToCommonCritGrid3',
                 "alignment": 'center',
                 "dataField": 'critCodeOrder',
-                "caption":   lang["DISPLAY_ORDER"],
+                "caption": lang["DISPLAY_ORDER"],
                 "sortOrder": 'asc',
-                "cssClass":  'readonly',
-                "visible":   false
+                "cssClass": 'readonly',
+                "visible": false
             },
             {
-				"id":	'riClauseToCommonCritGrid4',
+				"id": 'riClauseToCommonCritGrid4',
                 "alignment": 'center',
                 "dataField": 'appliesToCertify',
-                "caption":   lang["CERTIFIED"],
-                "cssClass":  'readonly'
+                "caption": lang["CERTIFIED"],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'riClauseToCommonCritGrid5',
+				"id": 'riClauseToCommonCritGrid5',
                 "alignment": 'center',
                 "dataField": 'warehouse',
-                "caption":   lang["WAREHOUSE"],
+                "caption": lang["WAREHOUSE"],
                 "cellTemplate": "wareHouseViewTemplate",
-                "editCellTemplate": "wareHouseEditTemplate",
+                "editCellTemplate": "wareHouseEditTemplate"
             },
             {
-				"id":	'riClauseToCommonCritGrid6',
+				"id": 'riClauseToCommonCritGrid6',
                 "alignment": 'center',
                 "dataField": 'origBusinessUnit',
-                "caption":   lang["ORIGINATING_BUSINESS_UNIT"],
-                "cssClass":  'readonly'
+                "caption": lang["ORIGINATING_BUSINESS_UNIT"],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'riClauseToCommonCritGrid7',
+				"id": 'riClauseToCommonCritGrid7',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"],
-                "cssClass":  'readonly'
+                "caption": lang["BUSINESS_UNIT"],
+                "cssClass": 'readonly'
             },
             {
-				"id":	'riClauseToCommonCritGrid8',
+				"id": 'riClauseToCommonCritGrid8',
                 "alignment": 'center',
                 "dataField": 'dateRevised',
-                "caption":   lang["DATE_REVISED"],
-                "dataType":  'date',
-                "format":    'M/d/yyyy',
-                "cssClass":  'readonly'
+                "caption": lang["DATE_REVISED"],
+                "dataType": 'date',
+                "format": 'M/d/yyyy',
+                "cssClass": 'readonly'
             },
             {
-				"id":	'riClauseToCommonCritGrid9',
+				"id": 'riClauseToCommonCritGrid9',
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang["REVISED_BY"],
-                "cssClass":  'readonly'
+                "caption": lang["REVISED_BY"],
+                "cssClass": 'readonly'
             }
         ]
         return columns;

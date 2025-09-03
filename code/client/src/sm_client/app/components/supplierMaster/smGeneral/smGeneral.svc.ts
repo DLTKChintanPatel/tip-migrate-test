@@ -40,32 +40,32 @@ export class SmGeneralService {
     getListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'qicCode',
-                "caption":      lang['QIC_CODE'],
-                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'qicCode',
+                "caption": lang['QIC_CODE'],
+                "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'qicWeight',
-                "caption":      lang['QIC_WEIGHT'],
-                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'qicWeight',
+                "caption": lang['QIC_WEIGHT'],
+                "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'rank',
-                "caption":      lang['QIC_RANK'],
-                "dataType":     'number',
-                "format":       "#,##0.##",
-                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'rank',
+                "caption": lang['QIC_RANK'],
+                "dataType": 'number',
+                "format":       "#,##0.##";
+                "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'score',
-                "caption":      lang['SCORE'],
-                "dataType":     'number',
-                "format":       "#,##0.##",
-                "allowEditing": false,
+                "alignment": 'center',
+                "dataField": 'score',
+                "caption": lang['SCORE'],
+                "dataType": 'number',
+                "format":       "#,##0.##";
+                "allowEditing": false
             }
 
         ];

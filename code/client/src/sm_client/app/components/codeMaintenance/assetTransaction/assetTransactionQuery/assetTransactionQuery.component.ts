@@ -53,14 +53,14 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ],})
 export class AssetTransactionQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
     // MIGRATION: StateParams replaced with Angular Router params type
-    fromState: any;
-    assetTransactionQueryService: AssetTransactionQueryService;
-    assetTransactionService: AssetTransactionService;
-    domain: AssetTransactionDomain;
-    angularDataService: AngularDataService;
-    navigationService: NavigationService;
-    tipSharedService: TipSharedService;
-    workOrderMRUValues: string[];
+    fromState: any,
+    assetTransactionQueryService: AssetTransactionQueryService,
+    assetTransactionService: AssetTransactionService,
+    domain: AssetTransactionDomain,
+    angularDataService: AngularDataService,
+    navigationService: NavigationService,
+    tipSharedService: TipSharedService,
+    workOrderMRUValues: string[],
     assetTransactionComponent: AssetTransactionComponent;
     @ViewChild(ToolTypeFindFormComponent) toolTypeFindFormComponent: ToolTypeFindFormComponent;
     @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
@@ -77,17 +77,17 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
     @ViewChild(CustomerFindFormComponent) customerFindFormComponent: CustomerFindFormComponent;
     @ViewChild(StockRoomFindFormComponent) stockRoomFindFormComponent: StockRoomFindFormComponent;
 
-    record: any;
-    flag_inEmp: boolean;
-    flag_outEmp: boolean;
-    flag_empSupr: boolean;
-    flag_altLocCnt: boolean;
-    flag_altstkLocCnt: boolean;
-    flag_secstkLocCnt: boolean;
-    flag_prmstkLocCnt: boolean;
-    flag_prmLocCnt: boolean;
-    flag_secLocCnt: boolean;
-    flag_chkInStkRoom: boolean;
+    record: any,
+    flag_inEmp: boolean,
+    flag_outEmp: boolean,
+    flag_empSupr: boolean,
+    flag_altLocCnt: boolean,
+    flag_altstkLocCnt: boolean,
+    flag_secstkLocCnt: boolean,
+    flag_prmstkLocCnt: boolean,
+    flag_prmLocCnt: boolean,
+    flag_secLocCnt: boolean,
+    flag_chkInStkRoom: boolean,
     flag_chkOutStkRoom: boolean;
 
     constructor(assetTransactionQueryService: AssetTransactionQueryService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent, private activatedRoute: ActivatedRoute){
@@ -104,49 +104,49 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
         this.assetTransactionComponent = assetTransactionComponent;
 
         this.domain.userData = {
-            "InEmp":                 "",
-            "outEmp":                "",
-            "toolNum":               "",
-            "toolType":              "",
-            "outEmpSupr":            "",
-            "primaryLocContact":     "",
-            "secondaryLocContact":   "",
-            "alternateLocContact":   "",
-            "primaryStkRmLocCnt":    "",
-            "secondaryStkRmLocCnt":  "",
-            "alternateStkRmLocCnt":  "",
-            "transStatus":           "",
-            "chkOutStkRoom":         "",
-            "chkInStkRoom":          "",
-            "custodian":             "",
-            "dateExpectedRtn":       "",
-            "workOrder":             "",
-            "project":               "",
-            "contract":              "",
-            "factoryCode":           "",
-            "workdCenter":           "",
-            "locationCode":          "",
-            "programCode":           "",
-            "parentToolNum":         "",
-            "dtChkOut":              "",
-            "dtChkIn":               "",
+            "InEmp": "",
+            "outEmp": "",
+            "toolNum": "",
+            "toolType": "",
+            "outEmpSupr": "",
+            "primaryLocContact": "",
+            "secondaryLocContact": "",
+            "alternateLocContact": "",
+            "primaryStkRmLocCnt": "",
+            "secondaryStkRmLocCnt": "",
+            "alternateStkRmLocCnt": "",
+            "transStatus": "",
+            "chkOutStkRoom": "",
+            "chkInStkRoom": "",
+            "custodian": "",
+            "dateExpectedRtn": "",
+            "workOrder": "",
+            "project": "",
+            "contract": "",
+            "factoryCode": "",
+            "workdCenter": "",
+            "locationCode": "",
+            "programCode": "",
+            "parentToolNum": "",
+            "dtChkOut": "",
+            "dtChkIn": "",
             "chkOutStkRoomLocation": "",
-            "chkInStkRoomLocation":  "",
-            "workShift":             "",
-            "empChkTrans":           "",
-            "supplierChkTrans":      "",
-            "transfers":             "",
-            "custChkTrans":          "",
-            "supplier":              "",
-            "inToolType":            "",
-            "outToolType":           "",
-            "customer":              !this.userData.restrictCustomer ? "" : this.userData.restrictCustomer,
-            "owningContract":        "",
-            "receivingDoc":          "",
-            "authDoc":               "",
-            "headerSNo":             "",
-            "dtAuthDoc":             "",
-            "dtContractPosted":      "",
+            "chkInStkRoomLocation": "",
+            "workShift": "",
+            "empChkTrans": "",
+            "supplierChkTrans": "",
+            "transfers": "",
+            "custChkTrans": "",
+            "supplier": "",
+            "inToolType": "",
+            "outToolType": "",
+            "customer": !this.userData.restrictCustomer ? "" : this.userData.restrictCustomer,
+            "owningContract": "",
+            "receivingDoc": "",
+            "authDoc": "",
+            "headerSNo": "",
+            "dtAuthDoc": "",
+            "dtContractPosted": ""
 
         };
         this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
@@ -176,10 +176,9 @@ export class AssetTransactionQueryComponent extends BaseComponentController impl
             //categoryDesc: this.domain.userData.categoryDesc,
             //status: this.domain.active == true ? "A" : "I",
             //businessUnit: this.userData.businessUnit,
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
-        this.listAssetTransaction( params )
-            .subscribe( data => {
+        this.listAssetTransaction( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'listAssetTransaction: ', data );
                 if ( data.message ) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

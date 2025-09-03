@@ -25,7 +25,7 @@ import { FindFormSaveQueryModule } from 'src/sm_client/app/components/tipBasicCo
     ],
     exports: [
         OperationFindFormComponent
-    ],
+    ]
 })
 class OperationFindFormModule { }
 

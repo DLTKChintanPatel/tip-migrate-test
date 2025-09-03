@@ -26,14 +26,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class PreventionControlFormView extends BaseComponentController implements OnInit, OnDestroy {
-    preventionControlFormViewService: PreventionControlFormViewService;
-    angularDataService: AngularDataService;
-    domain: PreventionControlDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newPreventionControlRecord: any;
-    record: any;
-    vari: any[];
+    preventionControlFormViewService: PreventionControlFormViewService,
+    angularDataService: AngularDataService,
+    domain: PreventionControlDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newPreventionControlRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -85,8 +85,7 @@ export class PreventionControlFormView extends BaseComponentController implement
                 this.angularDataService.addMRUEntry('preventionControlMRU', this.record.preventionControl);
             }
 
-            this.preventionControlFormViewService.saveUpdatePreventionControl(params)
-                .subscribe(data => {
+            this.preventionControlFormViewService.saveUpdatePreventionControl(params).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('preventionControl: ', data);
                     if (data?.message) {
                         if (data.message.includes("DUPLICATE")) {
@@ -122,8 +121,8 @@ export class PreventionControlFormView extends BaseComponentController implement
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -131,8 +130,8 @@ export class PreventionControlFormView extends BaseComponentController implement
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

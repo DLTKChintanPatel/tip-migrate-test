@@ -12,22 +12,22 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type QualitativeIndicatorDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class QualitativeIndicatorDomain extends EventQueueService<QualitativeIndicatorDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<SrQICCodes, QualitativeIndicatorDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (SrQICCodes) [];
-    recordEdited: boolean;
-    currentSelectedRecord: SrQICCodes;
-    originalGridData: (SrQICCodes) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (SrQICCodes) [],
+    recordEdited: boolean,
+    currentSelectedRecord: SrQICCodes,
+    originalGridData: (SrQICCodes) [],
+    newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean; qicCode: string; qicDesc: string;};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -160,7 +160,7 @@ export class QualitativeIndicatorDomain extends EventQueueService<QualitativeInd
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             qicCode: "",
             qicDesc: ""
         };

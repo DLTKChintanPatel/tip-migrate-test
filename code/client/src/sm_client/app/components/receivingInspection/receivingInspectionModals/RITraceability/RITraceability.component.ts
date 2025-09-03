@@ -35,33 +35,33 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     @Input() lang: any;
     @Output() saveEvent= new EventEmitter<any>();
     @Output() cancelTraceableModal= new EventEmitter<any>();
-    riTraceabilityGridContainer: string;
-    RIAddRemoveTraceabilityGridGenericNameNonSerialized: string;
-    RIAddRemoveTraceabilityGridGenericNameSerialized: string;
-    riTraceGridCanEdit: boolean;
-    RiTraceCount: number;
-    riDomain: ReceivingInspectionDomain;
-    isViewOnly: boolean;
-    disableInventoryItemNumberField: boolean;
-    riTraceGridData: RiTransact[];
-    inventoryItemNumber: string;
-    manufacturerDesc: string;
-    traceabilityTitle: string;
-    ipTraceGridConfig: TipGridConfig<RiTransact>;
-    hostLot: boolean;
-    hostDate: boolean;
-    hostHeat: boolean;
-    hostTrace: boolean;
-    hostSerial: boolean;
-    hostSystem: boolean;
-    dateCode: string;
-    lotCode: string;
-    heatCode: string;
-    traceCode: string;
-    shelfLifeExpire: string;
-    manufacturer: string;
-    currentSelectedTrace: RiTransact;
-    clickedRow: RiTransact;
+    riTraceabilityGridContainer: string,
+    RIAddRemoveTraceabilityGridGenericNameNonSerialized: string,
+    RIAddRemoveTraceabilityGridGenericNameSerialized: string,
+    riTraceGridCanEdit: boolean,
+    RiTraceCount: number,
+    riDomain: ReceivingInspectionDomain,
+    isViewOnly: boolean,
+    disableInventoryItemNumberField: boolean,
+    riTraceGridData: RiTransact[],
+    inventoryItemNumber: string,
+    manufacturerDesc: string,
+    traceabilityTitle: string,
+    ipTraceGridConfig: TipGridConfig<RiTransact>,
+    hostLot: boolean,
+    hostDate: boolean,
+    hostHeat: boolean,
+    hostTrace: boolean,
+    hostSerial: boolean,
+    hostSystem: boolean,
+    dateCode: string,
+    lotCode: string,
+    heatCode: string,
+    traceCode: string,
+    shelfLifeExpire: string,
+    manufacturer: string,
+    currentSelectedTrace: RiTransact,
+    clickedRow: RiTransact,
     hostInventoryItemNumber: boolean;
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     @ViewChild(ManufacturerFindFormComponent) set manufacturerFindFormInit(element: ManufacturerFindFormComponent) {
@@ -107,10 +107,10 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
                     // CBP -  After discussion with Jim and Alex, added condition to populate host order number for Oracle interface to fix issue with outbound agentfor BAE
                     let hostOrderNumber = this.isHostNumberPopulationRequired() ? shipment.hostOrderNumber : null;
                     let newTrace = {
-                        "tempKey":         this.RiTraceCount++,
-                        "isNew":           true,
-                        "qtySn":           shipment.lotQty,
-                        "hostOrderNumber": hostOrderNumber,
+                        "tempKey": this.RiTraceCount++,
+                        "isNew": true,
+                        "qtySn": shipment.lotQty,
+                        "hostOrderNumber": hostOrderNumber;
                         "shelfLifeExpire": ((this.domain.modifiedRiIdentRec) ? this.domain.modifiedRiIdentRec.calculatedShelfLifeExpirationDate : null)
                     };
                     this.riTraceGridData.push(newTrace);
@@ -141,11 +141,11 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
             if (this.domain && this.domain.modifiedRiIdentRec) {
                 if (this.domain.modifiedRiIdentRec.riRecord && !this.domain.modifiedRiIdentRec.transactList) {
                     let params = {
-                        'receiverNum':  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-                        'businessUnit': this.domain.modifiedRiIdentRec.riRecord.businessUnit
+                        'receiverNum'!: this.domain.modifiedRiIdentRec.riRecord.receiverNum;
+                        'businessUnit'!: this.domain.modifiedRiIdentRec.riRecord.businessUnit;
                     };
                     promise = this.riTraceabilityService.getRiTransactList(params).subscribe(data => {
-                        this.domain.modifiedRiIdentRec.transactList = data.riTransactList;
+                        this.domain.modifiedRiIdentRec.transactList = data.riTransactList,
                         this.riTraceGridData = data.riTransactList;
                     });
                 } else {
@@ -381,13 +381,13 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": !this.isViewOnly,
+            "allowUpdating": !this.isViewOnly
         };
         gridConfig.height = 360;
         gridConfig.selection = {
-            "mode":           'multiple',
+            "mode": 'multiple',
             "allowSelectAll": true,
-            "selectAllMode":  'allPages'
+            "selectAllMode": 'allPages'
         };
        
         gridConfig.paging.enabled = false;
@@ -482,9 +482,9 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
         }
 
         let newTrace = {
-            "tempKey":         this.RiTraceCount++,
+            "tempKey": this.RiTraceCount++,
             "shelfLifeExpire": this.shelfLifeExpire,
-            "isNew":           true
+            "isNew": true
         };
         this.riTraceGridData.push(newTrace);
         this.currentSelectedTrace = newTrace;

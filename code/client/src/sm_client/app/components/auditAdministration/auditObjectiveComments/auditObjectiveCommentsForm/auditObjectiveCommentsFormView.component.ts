@@ -35,17 +35,17 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
   ]
 })
 export class AuditObjectiveCommentsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    auditObjectiveCommentsFormViewService: AuditObjectiveCommentsFormViewService;
-    angularDataService: AngularDataService;
-    domain: AuditObjectiveCommentsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newAuditObjectiveCommentsRecord: any;
-    record: any;
-    vari: any[];
-    readOnly: boolean;
-    memoLoading: boolean;
-    commentChanged: boolean;  
+    auditObjectiveCommentsFormViewService: AuditObjectiveCommentsFormViewService,
+    angularDataService: AngularDataService,
+    domain: AuditObjectiveCommentsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newAuditObjectiveCommentsRecord: any,
+    record: any,
+    vari: any[],
+    readOnly: boolean,
+    memoLoading: boolean,
+    commentChanged: boolean,
     memoText: string;
 
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
@@ -85,7 +85,7 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
             this.commentChanged = false;
             this.getCommentsMemoText();
         }
-        this.setEditorConfig()
+        this.setEditorConfig();
     }
 
     validationCheck() {
@@ -108,10 +108,10 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
 
     getCommentsMemoText() {
         let memoTextRequestDTO = {
-            "moduleType":   "AM",
-            "rStatus":      "A",
+            "moduleType": "AM",
+            "rStatus": "A",
             "mtsn":         lodash.get(this.record, 'objCommentMtsn', 0),
-            "businessUnit": lodash.get(this.record, 'businessUnit', '')
+            "businessUnit": lodash.get(this.record, 'businessUnit', '');
         };
 
         if (memoTextRequestDTO.mtsn != null && memoTextRequestDTO.mtsn != 0) {
@@ -224,8 +224,8 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -233,8 +233,8 @@ export class AuditObjectiveCommentsFormView extends BaseComponentController impl
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

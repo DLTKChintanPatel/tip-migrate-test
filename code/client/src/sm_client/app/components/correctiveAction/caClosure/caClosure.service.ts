@@ -17,7 +17,7 @@ export class CaClosureService {
 
     saveCaRecord ( caRecord: CaCreateOrUpdateRequestDTO ) {
         return this.angularDataService.saveCaIdentification( caRecord ).pipe(map(result => {
-            let data = result.body;
+            let data = result.body,
             if(data.caRecord) {
                 data.caRecord.isFollowupTextRevised = 'F';
                 data.caRecord.isFollowupAttachmentRevised = 'F';
@@ -29,7 +29,7 @@ export class CaClosureService {
             }
 
             return data;
-        }));
+        });
     }
 
     getMemoText(request: MemoRequestDTO) {
@@ -51,7 +51,7 @@ export class CaClosureService {
                 "casn": data.casn,
                 "typeRev": data.typeRev,
                 "caType": data.caType,
-                "loginId": data.loginId,
+                "loginId": data.loginId
             };
             return this.angularDataService.getCaRecord(request, false).pipe(map(result => result.body));
         } else {

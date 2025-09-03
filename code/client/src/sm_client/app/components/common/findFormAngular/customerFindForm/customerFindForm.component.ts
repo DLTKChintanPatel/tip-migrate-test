@@ -30,11 +30,11 @@ export class CustomerFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<CustomerFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData:  CustomerFindFormData;
+    findFormData: CustomerFindFormData,
     customerNumberMRUValues: string[] = [];
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<FindFormCustomerResponseDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -49,7 +49,7 @@ export class CustomerFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     loadAuxillaryData() {
@@ -62,10 +62,10 @@ export class CustomerFindFormComponent implements OnInit {
     prepareGridInfo() {
 		let gridContainer = 'customerFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickCustomerOkFunction.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -75,42 +75,42 @@ export class CustomerFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'customer',
-                "caption":   this.lang.CUSTOMER
+                "caption": this.lang.CUSTOMER
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerName',
-                "caption":   this.lang.CUSTOMER_NAME
+                "caption": this.lang.CUSTOMER_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'customerName2',
-                "caption":   this.lang.CUSTOMER_NAME2
+                "caption": this.lang.CUSTOMER_NAME2
             },
             {
                 "alignment": 'center',
                 "dataField": 'city',
-                "caption":   this.lang.CITY
+                "caption": this.lang.CITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'state',
-                "caption":   this.lang.STATE
+                "caption": this.lang.STATE
             },
             {
                 "alignment": 'center',
                 "dataField": 'country',
-                "caption":   this.lang.COUNTRY
+                "caption": this.lang.COUNTRY
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostAddressId',
-                "caption":   this.lang.HOST_ADDRESS_ID
+                "caption": this.lang.HOST_ADDRESS_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -123,14 +123,14 @@ export class CustomerFindFormComponent implements OnInit {
         }
         this.gridInfo.gridData = [];
         let params = {
-            "customer":      this.findFormData.customer ? this.findFormData.customer.toUpperCase() : this.findFormData.customer,
-            "customerName":  this.findFormData.customerName,
+            "customer": this.findFormData.customer ? this.findFormData.customer.toUpperCase() : this.findFormData.customer,
+            "customerName": this.findFormData.customerName,
             "customerName2": this.findFormData.customerName2,
-            "city":          this.findFormData.city,
-            "state":         this.findFormData.state ? this.findFormData.state.toUpperCase() : this.findFormData.state,
-            "country":       this.findFormData.country,
+            "city": this.findFormData.city,
+            "state": this.findFormData.state ? this.findFormData.state.toUpperCase() : this.findFormData.state,
+            "country": this.findFormData.country,
             "hostAddressId": this.findFormData.hostAddressId,
-            "businessUnit":  this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
         this.angularDataService.getCustomerList( params ).subscribe( data =>{
             if ( data.message ) {
@@ -144,7 +144,7 @@ export class CustomerFindFormComponent implements OnInit {
     }
 
     clickCustomerOkFunction() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

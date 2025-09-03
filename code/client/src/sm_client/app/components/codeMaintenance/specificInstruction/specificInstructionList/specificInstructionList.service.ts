@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SpecificInstructionListService {
     angularDataService: AngularDataService;
@@ -18,102 +18,102 @@ export class SpecificInstructionListService {
         let self = this;
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'specificInstructionListGrid1',
+				"id": 'specificInstructionListGrid1',
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang["OPERATION_CODE"]
+                "caption": lang["OPERATION_CODE"]
             },
             {
-				"id":	'specificInstructionListGrid2',
+				"id": 'specificInstructionListGrid2',
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang["PART_NUMBER"]
+                "caption": lang["PART_NUMBER"]
             },
             {
-				"id":	'specificInstructionListGrid3',
+				"id": 'specificInstructionListGrid3',
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   lang["PART_REVISION"]
+                "caption": lang["PART_REVISION"]
             },
             {
-				"id":	'specificInstructionListGrid4',
+				"id": 'specificInstructionListGrid4',
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   lang["WORK_ORDER"]
+                "caption": lang["WORK_ORDER"]
             },
             {
-				"id":	'specificInstructionListGrid5',
+				"id": 'specificInstructionListGrid5',
                 "alignment": 'center',
                 "dataField": 'specInstOrder',
-                "caption":   lang["DISPLAY_ORDER"]
+                "caption": lang["DISPLAY_ORDER"]
             },
             {
-				"id":	'specificInstructionListGrid6',
+				"id": 'specificInstructionListGrid6',
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   lang["STEP_ORDER"]
+                "caption": lang["STEP_ORDER"]
             },
             {
-				"id":	'specificInstructionListGrid7',
+				"id": 'specificInstructionListGrid7',
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   lang["SUB_STEP_ORDER"]
+                "caption": lang["SUB_STEP_ORDER"]
             },
             {
-				"id":	'specificInstructionListGrid8',
+				"id": 'specificInstructionListGrid8',
                 "alignment": 'center',
                 "dataField": 'specInstRev',
-                "caption":   lang["REVISION"]
+                "caption": lang["REVISION"]
             },
             {
-				"id":	'specificInstructionListGrid9',
+				"id": 'specificInstructionListGrid9',
                 "alignment": 'center',
                 "dataField": 'routeCode',
-                "caption":   lang["ROUTE_CODE"]
+                "caption": lang["ROUTE_CODE"]
             },
             {
-				"id":	'specificInstructionListGrid10',
+				"id": 'specificInstructionListGrid10',
                 "alignment": 'center',
                 "dataField": 'routeNumber',
-                "caption":   lang["ROUTING_NUMBER"]
+                "caption": lang["ROUTING_NUMBER"]
             },
             {
-				"id":	'specificInstructionListGrid11',
+				"id": 'specificInstructionListGrid11',
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
-                "format":    'MM/dd/yyyy hh:mm',
-                "caption":   lang["DATE_REVISED"]
+                "dataType": 'date',
+                "format": 'MM/dd/yyyy hh:mm',
+                "caption": lang["DATE_REVISED"]
             },
             {
-				"id":	'specificInstructionListGrid12',
+				"id": 'specificInstructionListGrid12',
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang["REVISED_BY"]
+                "caption": lang["REVISED_BY"]
             },
             {
-				"id":	'specificInstructionListGrid13',
+				"id": 'specificInstructionListGrid13',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang["BUSINESS_UNIT"]
+                "caption": lang["BUSINESS_UNIT"]
             },
             {
-				"id":	'specificInstructionListGrid14',
+				"id": 'specificInstructionListGrid14',
                 "alignment": 'center',
                 "dataField": 'planNumber',
-                "caption":   lang["PLAN_NUMBER"]
+                "caption": lang["PLAN_NUMBER"]
             },
             {
-				"id":	'specificInstructionListGrid15',
+				"id": 'specificInstructionListGrid15',
                 "alignment": 'center',
                 "dataField": 'planRevision',
-                "caption":   lang["PLAN_REVISION"]
+                "caption": lang["PLAN_REVISION"]
             },
             {
-				"id":	     'specificInstructionListGrid16',
+				"id": 'specificInstructionListGrid16',
                 "alignment": 'center',
                 "dataField": 'specInstSn',
-                "caption":   lang["SEQUENCE_NUMBER"]
+                "caption": lang["SEQUENCE_NUMBER"]
             }
         ];
         return columns;

@@ -28,18 +28,18 @@ import { FormsModule } from '@angular/forms';
     ]
   })
 export class ContractToProgramRelationQuery extends ContractToProgramRelationCommonController implements OnInit, OnDestroy {
-    contractToProgramRelationQueryService: ContractToProgramRelationQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ContractToProgramRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    contractToProgramRelationQueryService: ContractToProgramRelationQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ContractToProgramRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(ContractFindFormComponent) contractFindFormComponent: ContractFindFormComponent;
 
     constructor(contractToProgramRelationQueryService: ContractToProgramRelationQueryService, angularDataService: AngularDataService,
-        contractToProgramRelationDomain: ContractToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService, 
+        contractToProgramRelationDomain: ContractToProgramRelationDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, contractToProgramRelationService: ContractToProgramRelationService) {
         super("contractToProgramRelationQuery", contractToProgramRelationService, angularDataService, messageDialogBoxService, navigationService, contractToProgramRelationDomain, tipSharedService);
 
@@ -62,11 +62,10 @@ export class ContractToProgramRelationQuery extends ContractToProgramRelationCom
     queryData(){
         let params: ContractListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "contract":     this.domain.userData.contract ? lodash.toUpper(this.domain.userData.contract) : "",
-            "queryLbu":     this.domain.userData.usingChildren
+            "contract": this.domain.userData.contract ? lodash.toUpper(this.domain.userData.contract) : "",
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.contractToProgramRelationQueryService.getContractList(params)
-            .subscribe(data => {
+        this.contractToProgramRelationQueryService.getContractList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('ContractList: ', data);
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);

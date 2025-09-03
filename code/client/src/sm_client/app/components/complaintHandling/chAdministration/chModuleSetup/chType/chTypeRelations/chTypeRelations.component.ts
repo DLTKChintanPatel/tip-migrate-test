@@ -18,7 +18,7 @@ import { CaTypeRelationsService } from './chTypeRelations.service';
         CommonModule,
         RouterModule,
         FormsModule
-    ],    
+    ]    
 })
 export class ChTypeRelationsComponent extends ChTypeCommonController {
     messageDialogBoxService: MessageDialogBoxService;

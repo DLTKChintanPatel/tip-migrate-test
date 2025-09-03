@@ -23,7 +23,7 @@ import { AppStateComponent } from "./app-state.component";
     exports: [
     // Keeping module for compatibility during migration
     // Will be removed once migration is complete
-    ],
+    ]
 })
 class AppStateModule { }
 export { AppStateModule };

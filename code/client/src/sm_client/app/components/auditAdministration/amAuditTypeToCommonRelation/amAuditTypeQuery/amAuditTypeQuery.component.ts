@@ -26,11 +26,11 @@ import { FormsModule } from '@angular/forms';
     ]
 })
 export class AmAuditTypeQuery extends BaseComponentController implements OnInit, OnDestroy {
-    amAuditTypeQueryService: AmAuditTypeQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AmAuditTypeToCommonRelationDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    amAuditTypeQueryService: AmAuditTypeQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: AmAuditTypeToCommonRelationDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -56,13 +56,12 @@ export class AmAuditTypeQuery extends BaseComponentController implements OnInit,
 
     queryAuditTypeList() {
         let params: ViewableAuditTypeListRequestDTO = {
-            "typeDesc":      this.domain.userData.description,
+            "typeDesc": this.domain.userData.description,
             "auditTypeCode": lodash.toUpper(this.domain.userData.auditTypeCode),
-            "businessUnit":  this.userData.businessUnit,
-            "queryLbu":      this.domain.userData.usingChildren
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.amAuditTypeQueryService.getAuditTypeViewList(params)
-            .subscribe(data => {
+        this.amAuditTypeQueryService.getAuditTypeViewList(params).subscribe(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

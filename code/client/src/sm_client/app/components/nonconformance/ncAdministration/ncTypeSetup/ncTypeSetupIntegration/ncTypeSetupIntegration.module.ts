@@ -23,7 +23,7 @@ import { NcTypeSetupIntegrationTypeModule } from "./ncTypeSetupIntegrationType/n
         NcTypeSetupIntegrationModuleModule,
         NcTypeSetupIntegrationTypeModule,
         NcTypeSetupIntegration
-    ],
+    ]
 })
 class NcTypeSetupIntegrationModule { }
 

@@ -50,7 +50,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ],
     exports: [
         NonconformanceFindFormComponent
-    ],
+    ]
 })
 class NonconformanceFindFormModule { }
 

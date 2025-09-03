@@ -36,7 +36,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         ContractFindFormModule,
         ModelNumberFindFormModule,
         SerialAssignFindFormModule,
-        ProjectFindFormModule, SerialNumAssignmentsQuery],
+        ProjectFindFormModule, SerialNumAssignmentsQuery]
 })
 class SerialNumAssignmentsQueryModule { }
 

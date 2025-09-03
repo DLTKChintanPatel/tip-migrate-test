@@ -38,7 +38,7 @@ export const ncCustInterfacePopup2: TipPopupUiElement = {
             "ngChangeEvent":        self.dataModified.bind(self),
             "cssClass":             "col-sm-7 form-control",
             "cssClassLabel":        "col-sm-5",
-            "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline"
         }, {
             "id":                   "revisedBy",
             "elementType":          "tippopupinputwithicon",
@@ -53,7 +53,7 @@ export const ncCustInterfacePopup2: TipPopupUiElement = {
             "drilldownClickEvent":  self.drilldown.bind(self),
             "cssClass":             "col-sm-7",
             "cssClassLabel":        "col-sm-5",
-            "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline",
+            "cssClassParent":       "col-sm-4 tip-pop-up-parent-div form-inline"
         }, {
             "id":                   "radioGroupFields",
             "elementType":          "tippopupgroup",
@@ -198,7 +198,7 @@ export const ncCustInterfacePopup2: TipPopupUiElement = {
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-9",
                 "cssClassLabel":        "col-sm-3",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             }, {
                 "id":                   "classCode",
                 "elementType":          "tippopupinputwithdropdown",
@@ -212,7 +212,7 @@ export const ncCustInterfacePopup2: TipPopupUiElement = {
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-9",
                 "cssClassLabel":        "col-sm-3",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             }, {
                 "id":                   "clifscode",
                 "elementType":          "tippopupinputwithdropdown",
@@ -226,7 +226,7 @@ export const ncCustInterfacePopup2: TipPopupUiElement = {
                 "ngChangeEvent":        self.dataModified.bind(self),
                 "cssClass":             "col-sm-9",
                 "cssClassLabel":        "col-sm-3",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             }, {
                 "id":                   "classCharacteristics",
                 "elementType":          "tippopupinput",
@@ -243,7 +243,7 @@ export const ncCustInterfacePopup2: TipPopupUiElement = {
                 "isCapitalized":        true,
                 "cssClass":             "col-sm-9 form-control",
                 "cssClassLabel":        "col-sm-3",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             }, {
                 "id":                   "frequency",
                 "elementType":          "tippopupinput",
@@ -258,7 +258,7 @@ export const ncCustInterfacePopup2: TipPopupUiElement = {
                 "cssStyle":             {"width": '20%'},
                 "cssClass":             "col-sm-3 form-control",
                 "cssClassLabel":        "col-sm-3",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             }, {
                 "id":                   "fmeaCil",
                 "elementType":          "tippopupinput",
@@ -274,7 +274,7 @@ export const ncCustInterfacePopup2: TipPopupUiElement = {
                 "isCapitalized":        true,
                 "cssClass":             "col-sm-9 form-control",
                 "cssClassLabel":        "col-sm-3",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             }, {
                 "id":                   "contractType",
                 "elementType":          "tippopupinput",
@@ -290,7 +290,7 @@ export const ncCustInterfacePopup2: TipPopupUiElement = {
                 "isCapitalized":        true,
                 "cssClass":             "col-sm-9 form-control",
                 "cssClassLabel":        "col-sm-3",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             }, {
                 "id":                   "customField1",
                 "elementType":          "tippopupinput",
@@ -306,7 +306,7 @@ export const ncCustInterfacePopup2: TipPopupUiElement = {
                 "isCapitalized":        true,
                 "cssClass":             "col-sm-9 form-control",
                 "cssClassLabel":        "col-sm-3",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             }, {
                 "id":                   "customField2",
                 "elementType":          "tippopupinput",
@@ -322,7 +322,7 @@ export const ncCustInterfacePopup2: TipPopupUiElement = {
                 "isCapitalized":        true,
                 "cssClass":             "col-sm-9 form-control",
                 "cssClassLabel":        "col-sm-3",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             }, {
                 "id":                   "customField3",
                 "elementType":          "tippopupinput",
@@ -338,7 +338,7 @@ export const ncCustInterfacePopup2: TipPopupUiElement = {
                 "isCapitalized":        true,
                 "cssClass":             "col-sm-9 form-control",
                 "cssClassLabel":        "col-sm-3",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             }, {
                 "id":                   "customField4",
                 "elementType":          "tippopupinput",
@@ -354,7 +354,7 @@ export const ncCustInterfacePopup2: TipPopupUiElement = {
                 "isCapitalized":        true,
                 "cssClass":             "col-sm-9 form-control",
                 "cssClassLabel":        "col-sm-3",
-                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline",
+                "cssClassParent":       "col-sm-12 tip-pop-up-parent-div form-inline"
             }],
             "cssStyleParent":       {'border': '2px solid rgb(229, 229, 229)', 'padding-top': '25px', 'padding-bottom': '25px', 'padding-right':'3px', 'margin-left':'35px','margin-top': '10px'},
             "cssClassParent":       "col-sm-11 form-inline"  
@@ -363,7 +363,7 @@ export const ncCustInterfacePopup2: TipPopupUiElement = {
             "displayLabelID":       "NOT_ALL_FIELDS_REQUIRED_PLEASE_COMPLETE_REQUIRED_FIELDS",
             "isVisible":            true,
             "cssClassParent":       "col-sm-12",
-            "cssStyleParent":       {'text-align': 'center'},
+            "cssStyleParent":       {'text-align': 'center'}
         }];
         this.elements = elementList;
     }

@@ -25,7 +25,7 @@ import { FindFormTextAttachmentModule } from '../genericFindForm/findFormTextAtt
     ],
     exports: [
         DmTaskCodeFindFormComponent
-    ],
+    ]
 })
 class DmTaskCodeFindFormModule { }
 

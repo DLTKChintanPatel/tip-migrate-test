@@ -32,7 +32,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]
 })
 export class GtInactiveTools extends BaseComponentController implements OnInit, OnDestroy {
-    vari: any[];
+    vari: any[],
     record: QueryValues = {};
     reportType: ReportType = {};
     assetTypeFindForm = new LazyLoadedChildHelper<ToolTypeFindFormComponent>();
@@ -101,12 +101,12 @@ export class GtInactiveTools extends BaseComponentController implements OnInit, 
     prepParamsForReport () {
         let params: GtInactiveToolsRequestDTO = {
             "dateCreatedFrom": this.record.dateCreatedFrom ? dateToFrmtDate(this.record.dateCreatedFrom) : null,
-            "dateCreatedTo":   this.record.dateCreatedTo ? dateToFrmtDate(this.record.dateCreatedTo) : null,
-            "gtype":           this.record.gtype ? this.record.gtype : "",
-            "stockRoom":       this.record.stockRoom ? this.record.stockRoom : "",
-            "businessUnit":    this.userData.businessUnit,
-            "activeStatus":    this.record.activeStatus != undefined ? this.record.activeStatus ? 'A' : 'I' : null,
-            "showQuery":       this.record.showQuery,
+            "dateCreatedTo": this.record.dateCreatedTo ? dateToFrmtDate(this.record.dateCreatedTo) : null,
+            "gtype": this.record.gtype ? this.record.gtype : "",
+            "stockRoom": this.record.stockRoom ? this.record.stockRoom : "",
+            "businessUnit": this.userData.businessUnit,
+            "activeStatus":    this.record.activeStatus != undefined ? this.record.activeStatus ? 'A' !: 'I' : null;
+            "showQuery": this.record.showQuery,
             "isReportTypePDF":  this.reportType.value == "EXCEL" ? false : true
         };
 
@@ -143,7 +143,7 @@ export class GtInactiveTools extends BaseComponentController implements OnInit, 
 
     getDownloadOptions() {
         var options = [
-            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'PDF', 'text'!: this.vari[0].PDF_FILE };
             { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
         ];
         return options;

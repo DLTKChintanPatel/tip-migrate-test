@@ -37,24 +37,24 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 export class DmAssociatedSuppliers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmSupplierDTO, DmProcessDomain, DmAssociatedSuppliersService> {
 
-    domain: DmProcessDomain;
-    relationService: DmAssociatedSuppliersService;
-    selectedRelationIndex: number;
-    selectedRelation: DmSupplierDTO;
-    selectedRelationOriginalData: DmSupplierDTO;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: DmSupplierDTO[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<DmSupplierDTO>;
-    gridContainer: string;
-    gridContainerGenericName: string;
+    domain: DmProcessDomain,
+    relationService: DmAssociatedSuppliersService,
+    selectedRelationIndex: number,
+    selectedRelation: DmSupplierDTO,
+    selectedRelationOriginalData: DmSupplierDTO,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: DmSupplierDTO[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<DmSupplierDTO>,
+    gridContainer: string,
+    gridContainerGenericName: string,
     stateName: string;
     @ViewChild("dmAssociatedSuppliersGrid") dataGrid: GridComponent;
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
-    userData: any;
+    userData: any,
     angularDataService: AngularDataService;
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
         this.supplierFindForm.componentSetter(element);
@@ -86,7 +86,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
         });
         
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName } }).then(() => window.location.reload());
         });
 
         super.recordLockCheck();
@@ -121,7 +121,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
 
     getGridConfig(): TipGridConfig<DmSupplierDTO> {
         let gridColumns = this.getGridColumns(this.vari[0]);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmSupplierDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmSupplierDTO;
             DmProcessDomain, DmAssociatedSuppliersService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
@@ -178,7 +178,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
             "whoModified":    null,
             "dateModified":   null,
             "businessUnit":   this.userData.businessUnit,
-            "notification":   "T",
+            "notification":   "T"
         };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
@@ -210,7 +210,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
          ** user tries to modify an existing record into duplicate of another existing relation
          */
         let nRelation = this.gridData.length;
-        for(let idx=0; idx<nRelation; idx++){
+        for (let idx = 0; idx < nRelation; idx++){
             if(idx==selectedRelationIndex){
                 continue;
             }
@@ -336,7 +336,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
                 "dataType":  'string',
                 "caption":   lang["SUPPLIER"],
                 "cellTemplate": "supplierViewTemplate",
-                "editCellTemplate": "supplierEditTemplate",
+                "editCellTemplate": "supplierEditTemplate"
             },
             {
 				"id":	'dmAssociatedSuppliersGrid2',
@@ -355,7 +355,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
                 "caption":      lang["SITE_CODE"],
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "visible":      this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? true : false,
+                "visible":      this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? true : false
             },
             {
 				"id":	'dmAssociatedSuppliersGrid4',
@@ -424,8 +424,7 @@ export class DmAssociatedSuppliers extends DmProcessCommonController implements 
                         this.goingToStateWithoutSaving =  transitionInfo.goingToState;
                         //added because state reload is used on cancel changes
                         let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                            .then(response => {
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;

@@ -49,6 +49,6 @@ import { NcTypeListModalModule } from 'src/sm_client/app/components/common/ncTyp
     loadComponent: () => import('./ncDiscrepancy.component').then(m => m.NcDiscrepancyComponent)
   }
 ])],
-    exports: [],
+    exports: []
 })
 export class NcDiscrepancyModule {}

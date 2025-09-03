@@ -35,12 +35,12 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
   ]
   })
 export class LocationCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
-    locationCodeQueryService: LocationCodeQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: LocationCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    locationCodeQueryService: LocationCodeQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: LocationCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     contactLoginFind: string;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -78,30 +78,29 @@ export class LocationCodeQuery extends BaseComponentController implements OnInit
     queryData(){
         
         let params: LocationCodeListRequestDTO = {
-            "locateCode":               this.domain.userData.locateCode,
-            "locateCodeDesc":           this.domain.userData.locateCodeDesc,
-            "primaryLocationContact":   this.domain.userData.primaryLocationContact,
+            "locateCode": this.domain.userData.locateCode,
+            "locateCodeDesc": this.domain.userData.locateCodeDesc,
+            "primaryLocationContact": this.domain.userData.primaryLocationContact,
             "secondaryLocationContact": this.domain.userData.secondaryLocationContact,
             "alternateLocationContact": this.domain.userData.alternateLocationContact,
-            "rStatus":                  this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":             this.userData.businessUnit,
-            "useLocToBinLocRel":        this.domain.userData.useLocToBinLocRel,
-            "appliesToAm":              this.convertBooleanToString(this.domain.userData.appliesToAm),
-            "appliesToCa":              this.convertBooleanToString(this.domain.userData.appliesToCa),
-            "appliesToCh":              this.convertBooleanToString(this.domain.userData.appliesToCh),
-            "appliesToDm":              this.convertBooleanToString(this.domain.userData.appliesToDm),
-            "appliesToGt":              this.convertBooleanToString(this.domain.userData.appliesToGt),
-            "appliesToTcm":             this.convertBooleanToString(this.domain.userData.appliesToTcm),
-            "appliesToIp":              this.convertBooleanToString(this.domain.userData.appliesToIp),
-            "appliesToNc":              this.convertBooleanToString(this.domain.userData.appliesToNc),
-            "appliesToRi":              this.convertBooleanToString(this.domain.userData.appliesToRi),
-            "appliesToSn":              this.convertBooleanToString(this.domain.userData.appliesToSn),
-            "appliesToTm":              this.convertBooleanToString(this.domain.userData.appliesToTm),
-            "queryLbu":                 this.domain.userData.usingChildren
+            "rStatus":                  this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "useLocToBinLocRel": this.domain.userData.useLocToBinLocRel,
+            "appliesToAm": this.convertBooleanToString(this.domain.userData.appliesToAm),
+            "appliesToCa": this.convertBooleanToString(this.domain.userData.appliesToCa),
+            "appliesToCh": this.convertBooleanToString(this.domain.userData.appliesToCh),
+            "appliesToDm": this.convertBooleanToString(this.domain.userData.appliesToDm),
+            "appliesToGt": this.convertBooleanToString(this.domain.userData.appliesToGt),
+            "appliesToTcm": this.convertBooleanToString(this.domain.userData.appliesToTcm),
+            "appliesToIp": this.convertBooleanToString(this.domain.userData.appliesToIp),
+            "appliesToNc": this.convertBooleanToString(this.domain.userData.appliesToNc),
+            "appliesToRi": this.convertBooleanToString(this.domain.userData.appliesToRi),
+            "appliesToSn": this.convertBooleanToString(this.domain.userData.appliesToSn),
+            "appliesToTm": this.convertBooleanToString(this.domain.userData.appliesToTm),
+            "queryLbu": this.domain.userData.usingChildren
         };
 
-        this.locationCodeQueryService.listLocationCodes(params)
-            .subscribe( data => {
+        this.locationCodeQueryService.listLocationCodes(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'listLocationCodes: ', data );
                 if ( data.message ) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

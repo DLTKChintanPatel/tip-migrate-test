@@ -30,6 +30,6 @@ import { DxTextBoxModule } from 'devextreme-angular';
   }
 ]),
         DmAssociatedSuppliers
-    ],
+    ]
 })
 export class DmAssociatedSuppliersModule {}

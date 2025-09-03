@@ -17,7 +17,7 @@ import {AssetRepairFormView} from './assetRepairFormView.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -28,7 +28,7 @@ import {AssetRepairFormView} from './assetRepairFormView.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/assetrepairformview'])
+// this.router.navigate(['/assetrepairformview']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('assetRepairFormView')])
+// this.router.navigate([this.navigationService.getRouteForState('assetRepairFormView')]);

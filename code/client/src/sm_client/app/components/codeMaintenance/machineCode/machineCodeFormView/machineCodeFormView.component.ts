@@ -22,11 +22,11 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class MachineCodeFormView extends MachineCodeCommonController implements OnInit, OnDestroy{
-    machineCodeFormViewService: MachineCodeFormViewService;
-    angularDataService: AngularDataService;
-    domain: MachineCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    machineCodeFormViewService: MachineCodeFormViewService,
+    angularDataService: AngularDataService,
+    domain: MachineCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     record: any = {};
     vari: any[];
     constructor(machineCodeFormViewService: MachineCodeFormViewService, angularDataService: AngularDataService,
@@ -101,8 +101,8 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
             return;
         }
         let params = {
-            spcMachine: { ...this.record },
-            isNew:        this.domain.newRecord,
+            spcMachine: { ...this.record };
+            isNew: this.domain.newRecord,
             businessUnit: this.record.businessUnit
         };
 
@@ -138,8 +138,8 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -147,8 +147,8 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

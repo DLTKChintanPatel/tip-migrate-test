@@ -79,7 +79,7 @@ export interface stringToString {
 const AP = new WeakMap();
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ImportExportBuSettingsDomain extends EventQueueService<ImportExportBuSettingsDomainEventTypes, any> implements DomainInterface {

@@ -12,23 +12,23 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type RiClauseDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RiClauseDomain extends EventQueueService<RiClauseDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GClauseCode, RiClauseDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GClauseCode) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GClauseCode;
-    originalGridData: (GClauseCode) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GClauseCode) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GClauseCode,
+    originalGridData: (GClauseCode) [],
+    newRecord: boolean,
     queryData: { active: boolean; usingChildren: boolean; clauseCode: string; clauseDesc: string;};
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
-    viewOnly: boolean;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
+    viewOnly: boolean,
     isAttachmentAvailable: boolean;
 
     constructor () {
@@ -121,8 +121,8 @@ export class RiClauseDomain extends EventQueueService<RiClauseDomainEventTypes, 
 
     getNewRecord(queryData: any) {
         return {
-            "revisedBy":        queryData.loginId,
-            "businessUnit" :    queryData.businessUnit
+            "revisedBy": queryData.loginId,
+            "businessUnit" !: queryData.businessUnit;
         };
     }
 
@@ -161,7 +161,7 @@ export class RiClauseDomain extends EventQueueService<RiClauseDomainEventTypes, 
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             clauseCode: "",
             clauseDesc: ""
         };

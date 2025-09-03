@@ -41,6 +41,6 @@ import { TipConditionFormatModule } from 'src/sm_client/app/components/tipBasicC
     loadComponent: () => import('./ncList.component').then(m => m.NcListComponent)
   }
 ])],
-    exports: [],
+    exports: []
 })
 export class NcListModule {}

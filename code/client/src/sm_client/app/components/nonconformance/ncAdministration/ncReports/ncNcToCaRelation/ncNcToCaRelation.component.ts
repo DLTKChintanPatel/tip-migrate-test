@@ -29,14 +29,14 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
         PartNumberFindFormComponent,
         LocationFindFormComponent,
         ProcessFindFormComponent
-    ],    
+    ]    
   })
 export class NcNcToCaRelation extends NcReportsCommonController implements OnInit, OnDestroy{
-    ncNcToCaRelationService: NcNcToCaRelationService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: NcReportsDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    ncNcToCaRelationService: NcNcToCaRelationService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: NcReportsDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -56,13 +56,13 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
         this.processFindFormComponent.componentSetter(element);
     }
 
-    record: NcToCaReportRequestDTO;
-    partNumberMRUValues: string[];
-    ncNumberMRUValues: string[];
+    record: NcToCaReportRequestDTO,
+    partNumberMRUValues: string[],
+    ncNumberMRUValues: string[],
     findFormLoaded : {
-        locationCode?: boolean,
-        processCode?: boolean,
-        partNumber?: boolean,
+        locationCode?!: boolean;
+        processCode?!: boolean;
+        partNumber?!: boolean;
     } = {};
 
     constructor(ncNcToCaRelationService: NcNcToCaRelationService, angularDataService: AngularDataService,
@@ -141,9 +141,8 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
     openLocationFindForm() {
         let findFormParams : any = {};
         findFormParams.moduleType = "NC";
-        this.locationFindFormComponent.loadComponent()
-        .then( component => {
-            component.showFindForm(findFormParams)
+        this.locationFindFormComponent.loadComponent().then( component => {
+            component.showFindForm(findFormParams);
         })
     }
 
@@ -152,8 +151,7 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
     }
 
     openPartFind () {
-        this.partNumberFindFormComponent.loadComponent()
-        .then(component => {
+        this.partNumberFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }
@@ -165,8 +163,7 @@ export class NcNcToCaRelation extends NcReportsCommonController implements OnIni
     }
 
     openProcessCodeFindForm () {
-        this.processFindFormComponent.loadComponent()
-        .then(component => {
+        this.processFindFormComponent.loadComponent().then(component => {
             component.showFindForm();
         });
     }

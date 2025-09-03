@@ -42,42 +42,42 @@ export class RiFaiInspectService {
             {
                 "alignment": "center",
                 "dataField": 'serialNum',
-                "caption":   lang['SERIAL_NUMBER']
+                "caption": lang['SERIAL_NUMBER']
             },
             {
                 "alignment": "center",
                 "dataField": 'qtySn',
-                "caption":   lang['QUANTITY']
+                "caption": lang['QUANTITY']
             },
             {
                 "alignment": "center",
                 "dataField": 'dateCode',
-                "caption":   lang['DATE_CODE']
+                "caption": lang['DATE_CODE']
             },
             {
                 "alignment": "center",
                 "dataField": 'heatCode',
-                "caption":   lang['HEAT_CODE']
+                "caption": lang['HEAT_CODE']
             },
             {
                 "alignment": "center",
                 "dataField": 'lotCode',
-                "caption":   lang['LOT_CODE']
+                "caption": lang['LOT_CODE']
             },
             {
                 "alignment": "center",
                 "dataField": 'traceCode',
-                "caption":   lang['TRACE_CODE']
+                "caption": lang['TRACE_CODE']
             },
             {
                 "alignment": "center",
                 "dataField": 'storedUid',
-                "caption":   lang['STORED_UID']
+                "caption": lang['STORED_UID']
             },
             {
                 "alignment": "center",
                 "dataField": 'concatenatedUid',
-                "caption":   lang['CONCATENATED_UID'],
+                "caption": lang['CONCATENATED_UID']
             }];
     }
 

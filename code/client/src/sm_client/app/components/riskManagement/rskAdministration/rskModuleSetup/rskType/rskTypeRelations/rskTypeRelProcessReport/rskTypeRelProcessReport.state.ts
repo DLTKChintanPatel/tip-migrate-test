@@ -8,11 +8,11 @@ import { RskTypeRelProcessReport } from './rskTypeRelProcessReport.component';
 
   name: "app.rsktype.rsktyperelations.rsktyperelprocessreport",
   url: "/rsktyperelprocessreport",
-  component: RskTypeRelProcessReport,
+  component: RskTypeRelProcessReport
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { RskTypeRelProcessReport } from './rskTypeRelProcessReport.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/rsktyperelprocessreport'])
+// this.router.navigate(['/rsktyperelprocessreport']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('rskTypeRelProcessReport')])
+// this.router.navigate([this.navigationService.getRouteForState('rskTypeRelProcessReport')]);

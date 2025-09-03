@@ -11,7 +11,7 @@ import { Observable } from 'rxjs';
 import { ItemMasterResponseDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterResponseDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class RiMasterRelationService {
   angularDataService: AngularDataService;
@@ -21,17 +21,17 @@ export class RiMasterRelationService {
   }
 
   getSiPwAdmin(params: pwAdminRequestDTO) {
-    return this.angularDataService.getSiPwAdmin(params)
+    return this.angularDataService.getSiPwAdmin(params);
       .pipe(map(response => response.body));
   }
 
   getRiSetup(params: BusinessUnitOnlyRequestDTO) {
-    return this.angularDataService.getRiSetup(params)
+    return this.angularDataService.getRiSetup(params);
       .pipe(map(response => response.body));
   }
 
   saveUpdateDeleteRiMasterRecord(params: RiMasterSaveUpdateDeleteRequestDTO) {
-    return this.angularDataService.saveUpdateDeleteRiMasterRecord(params)
+    return this.angularDataService.saveUpdateDeleteRiMasterRecord(params);
       .pipe(map(response => response.body));
   }
 
@@ -40,7 +40,7 @@ export class RiMasterRelationService {
   }
 
   getSupplierName(params: SupplierNameRequestDTO) {
-    return this.angularDataService.getSupplierName(params)
+    return this.angularDataService.getSupplierName(params);
       .pipe(map(response => response.body));
   }
 

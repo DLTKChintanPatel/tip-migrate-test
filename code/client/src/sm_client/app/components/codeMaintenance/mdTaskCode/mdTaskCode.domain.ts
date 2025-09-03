@@ -12,23 +12,23 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type MdTaskCodeDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GTaskCode, MdTaskCodeDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GTaskCode) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GTaskCode;
-    originalGridData: (GTaskCode) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GTaskCode) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GTaskCode,
+    originalGridData: (GTaskCode) [],
+    newRecord: boolean,
     queryData: queryDataType = {usingChildren: false}; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    userData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     // app.controller not migrated, hard coding to mock coming from DM until migration of app.controller is complete. MUST BE REMOVED UPON FULL MIGRATION.
@@ -128,16 +128,16 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
 
     getNewRecord(userData: any) {
         return {
-            businessUnit:             userData.businessUnit,
-            appliesToDM:              this.fromModule == 'DM' ? 'T' : 'F',
-            appliesToCM:              'F',
-            taskPlanCompletion:       "P",
-            revisedBy:                userData.loginId,
-            appliesToAPQ:             this.fromModule == 'APQ' ? 'T' : 'F',
-            header:                   'F',
-            riskAssesmentRequired:    'F',
+            businessUnit: userData.businessUnit,
+            appliesToDM:              this.fromModule == 'DM' ? 'T' !: 'F';
+            appliesToCM: 'F',
+            taskPlanCompletion: "P",
+            revisedBy: userData.loginId,
+            appliesToAPQ:             this.fromModule == 'APQ' ? 'T' !: 'F';
+            header: 'F',
+            riskAssesmentRequired: 'F',
             alwScheduleStatImpactApq: 'F',
-            taskApprovalRequired:     'F'
+            taskApprovalRequired: 'F'
         };
     }
 
@@ -176,11 +176,11 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren: false,
+            usingChildren: false
         };
         this.userData = {
             active: true,
-            usingChildren: false,
+            usingChildren: false
         };
 
         // app controller is not yet migrated, hardcoding "coming from DM" until migration is complete.

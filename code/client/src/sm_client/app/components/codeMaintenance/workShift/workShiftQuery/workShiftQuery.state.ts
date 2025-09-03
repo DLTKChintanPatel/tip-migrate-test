@@ -12,7 +12,7 @@ import { WorkShiftQuery } from "./workShiftQuery.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { WorkShiftQuery } from "./workShiftQuery.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/workShiftQuery'])
+// this.router.navigate(['/workShiftQuery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('workShiftQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('workShiftQuery')]);

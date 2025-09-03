@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
   export class TmPersonnelClassListService {
  
@@ -11,36 +11,36 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
     getListGridColumns(lang: Map<string, string>) {
       let columns : Array<TipGridColumn> = [
         {
-				"id":	'tmPersonnelClassListGrid1',
+				"id": 'tmPersonnelClassListGrid1',
             "alignment": 'center',
             "dataField": 'personnelClass',
-            "caption":   lang["PERSONNEL_CLASS"]
+            "caption": lang["PERSONNEL_CLASS"]
         },
         {
-				"id":	'tmPersonnelClassListGrid2',
+				"id": 'tmPersonnelClassListGrid2',
             "alignment": 'center',
             "dataField": 'personnelClassDesc',
-            "caption":   lang["DESCRIPTION"]
+            "caption": lang["DESCRIPTION"]
         },
         {
-				"id":	'tmPersonnelClassListGrid3',
+				"id": 'tmPersonnelClassListGrid3',
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang["BUSINESS_UNIT"]
+            "caption": lang["BUSINESS_UNIT"]
         },
         {
-				"id":	'tmPersonnelClassListGrid4',
+				"id": 'tmPersonnelClassListGrid4',
             "alignment": 'center',
             "dataField": 'revisedBy',
-            "caption":   lang["REVISED_BY"]
+            "caption": lang["REVISED_BY"]
         },
         {
-				"id":	'tmPersonnelClassListGrid5',
+				"id": 'tmPersonnelClassListGrid5',
             "alignment": 'center',
-            "dataType":  'date',
-            "caption":   lang["DATE_REVISED"],
+            "dataType": 'date',
+            "caption": lang["DATE_REVISED"],
             "dataField": 'dateRevised',
-            "format":    'MM/dd/yyyy HH:mm:ss',
+            "format": 'MM/dd/yyyy HH:mm:ss'
         }
       ];
       return columns;

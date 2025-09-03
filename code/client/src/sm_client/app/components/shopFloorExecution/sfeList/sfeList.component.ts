@@ -50,20 +50,20 @@ import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/uti
 })
 export class SfeListComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    fromState: String;
-    sfeListgridCanEdit: boolean;
-    formattingConditions: ConditionalFormatItem[];
-    clickTimer: any; 
+    fromState: String,
+    sfeListgridCanEdit: boolean,
+    formattingConditions: ConditionalFormatItem[],
+    clickTimer: any,
     loadFunction: Function;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any;
-    currentDate: Date;
-    sfeRowData: ShopFloorWorkOrderItem;
-    queryResultPromise: Promise<any>;
-    lastRowCLickedId: number;
-    internalUserOrAdmin: boolean;
-    queryPromise: Promise<any>;
-    isExecutingQuery: boolean;
+    stateParams: any,
+    currentDate: Date,
+    sfeRowData: ShopFloorWorkOrderItem,
+    queryResultPromise: Promise<any>,
+    lastRowCLickedId: number,
+    internalUserOrAdmin: boolean,
+    queryPromise: Promise<any>,
+    isExecutingQuery: boolean,
     showDataCapture: boolean = false;
 
     @ViewChild(SfeQueryBuilderComponent) sfeQueryBuilderComponet: SfeQueryBuilderComponent;
@@ -92,9 +92,9 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         this.clickTimer = null;
         this.domain.tab = 'LST';
         this.domain.listQuery = {
-            "loadFunction":    this.executeQuery.bind(this),
+            "loadFunction": this.executeQuery.bind(this),
             "refreshFunction": this.refreshData.bind(this),
-            "context":         this
+            "context": this
         };
         this.domain.fullScreenDisable = true;
         this.domain.stepsToDisable = [];
@@ -191,7 +191,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 this.domain.setQueryType(origQueryType);
             });
         }
-        this.conditionFormatComponent.setupConditionFormat()
+        this.conditionFormatComponent.setupConditionFormat();
         if(this.domain.isFromDashboard == true) {
             this.refreshData();
         }
@@ -219,12 +219,12 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     getTcmImSetup(e: any): void  {
         let params: ModuleSetupRequestDTO = {
-            "businessUnit":  this.userData.businessUnit,
-            "moduleType":    'TCM'
+            "businessUnit": this.userData.businessUnit,
+            "moduleType": 'TCM'
         };
         let self = this;
         this.sfeListService.getModuleSetupData(params).subscribe(result => {
-            let data = result;
+            let data = result,
             if (data) {
                 self.domain.moduleSetup = !!data.tcmPwadmin.conditionalFormattingAllowance;
 
@@ -301,7 +301,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     listGetGridConfig(queryType): TipGridConfig<ShopFloorWorkOrderItem> {
         this.domain.current.mapSource = new DataSource({
-            "store":    this.domain.current.gridData,
+            "store": this.domain.current.gridData,
             "paginate": false
         });
 
@@ -335,7 +335,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'virtual'
+            "mode": 'virtual',
             // "mode": 'infinite'
         };
         gridConfig.height = 700;
@@ -372,11 +372,10 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 this.domain.current.mapSource.filter(filter ? filter : null);
                 this.domain.current.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.setCurrentGridResults(this.domain.current.mapSource.store() ? (this.domain.current.mapSource.store() as any)_array : []);
+                this.domain.setCurrentGridResults(this.domain.current.mapSource.store() ? (this.domain.current.mapSource.store() as any)._array : []);
 
                 if (filter || sortOptions) {
-                    this.domain.current.mapSource.load()
-                        .then((items) => {
+                    this.domain.current.mapSource.load().then((items) => {
                             this.domain.setCurrentGridResults(items);
                             if (this.domain.showGroupOperationList) {
                                 this.deselectFilteredOutRows();
@@ -400,7 +399,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     let hiddenColumns = [];
                     let i;
                     e.component.beginUpdate();
-                    for (i = 0; i < columnCount; i++) {
+                    for (i = 0, i < columnCount; i++) {
                         e.component.columnOption(i, 'selectedFilterOperation', undefined);
                         e.component.columnOption(i, 'sortOrder', undefined);
                         e.component.columnOption(i, 'filterValue', undefined);
@@ -474,9 +473,9 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         if ( this.domain.getQueryType() != "SFE_TI") {
             gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this), (e) => {
                 this.getTcmImSetup(e);
-            }));
+            });
             gridConfig.toolbar.items.unshift(GridHelper.getSfeShowRouteOperationCheckboxConfig(this.vari[0], 
-                this.domain.current.showRouteOperations ? this.domain.current.showRouteOperations : false,
+                this.domain.current.showRouteOperations ? this.domain.current.showRouteOperations !: false;
                 (data) => {
                     this.showRouteOperationCheckBoxOnValueChangedFunction(data);
                 }
@@ -631,7 +630,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 self.domain.current.gridData = data.list;
                 this.domain.setCurrentGridResults(data.list);
                 self.domain.current.mapSource = new DataSource({
-                    "store":    self.domain.current.gridData.slice(),
+                    "store": self.domain.current.gridData.slice(),
                     "paginate": false
                 });
                 self.domain.current.recordIndex = 0;
@@ -677,7 +676,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                             });
                             self.domain.current.intervals.push(selectedRow.customDataSegments.elapsedTime.timer);
                             self.startOperationIfNotStarted(selectedRow).then(response => {
-                                selectedRow.operationStatus = 'S';
+                                selectedRow.operationStatus = 'S'
                             });
                         }
                     });
@@ -736,27 +735,27 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         for (let i = 0; i < rarr.length; i++) {
             let val = rarr[i];
             switch (compare) {
-                case "EQUALS":
+                case "EQUALS":;
                     if (lval == val) {
                         res = true;
                     }
                     break;
-                case "NOTEQ":
+                case "NOTEQ":;
                     if (lval != val) {
                         res = true;
                     }
                     break;
-                case "GTEQ":
+                case "GTEQ":;
                     if (lval >= val) {
                         res = true;
                     }
                     break;
-                case "LTEQ":
+                case "LTEQ":;
                     if (lval <= val) {
                         res = true;
                     }
                     break;
-                default:
+                default:;
                     break;
             }
         }
@@ -778,7 +777,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     processFormatCriteria(crit: any, data: any): boolean {
         let arr = crit.criteriaValue;
         switch (crit.columnValue) {
-            case "segmentType":
+            case "segmentType":;
                 if (data.customDataSegments) {
                     let obj = arr.find((o) => {
                         for (let t in data.customDataSegments) {
@@ -787,24 +786,24 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                         }
                     });
                     switch (crit.operationValue) {
-                        case "INLIST1":
+                        case "INLIST1":;
                             if (obj) {
                                 return true;
                             } else {
                                 return false;
                             }
-                        case "NOTINLIST1":
+                        case "NOTINLIST1":;
                             if (obj) {
                                 return false;
                             } else {
                                 return true;
                             }
-                        default:
+                        default:;
                             break;
                     }
                 }
                 return false;
-            case "segmentName":
+            case "segmentName":;
                 if (data.customDataSegments) {
                     let obj = arr.find(function (o) {
                         for (let t in data.customDataSegments) {
@@ -813,138 +812,138 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                         }
                     });
                     switch (crit.operationValue) {
-                        case "INLIST2":
+                        case "INLIST2":;
                             if (obj) {
                                 return true;
                             } else {
                                 return false;
                             }
-                        case "NOTINLIST2":
+                        case "NOTINLIST2":;
                             if (obj) {
                                 return false;
                             } else {
                                 return true;
                             }
-                        default:
+                        default:;
                             break;
                     }
                 }
                 return false;
-            case "timeElapsed":
+            case "timeElapsed":;
                 if (data.customDataSegments && data.customDataSegments.elapsedTime) {
                     return this.numberProcess(data.customDataSegments.elapsedTime.elementValue, crit.operationValue, arr);
                 } else {
                     return false;
                 }
-            case "timeRemain":
+            case "timeRemain":;
                 if (data.customDataSegments) {
                     return this.numberProcess(data.customDataSegments.remainingTime, crit.operationValue, arr);
                 } else {
                     return false;
                 }
-            case "workCenter":
+            case "workCenter":;
                 if (data.workCenter) {
                     let obj = arr.find(function (o) {
                         return o == data.workCenter;
                     });
                     switch (crit.operationValue) {
-                        case "INLIST3":
+                        case "INLIST3":;
                             if (obj) {
                                 return true;
                             } else {
                                 return false;
                             }
-                        case "NOTINLIST3":
+                        case "NOTINLIST3":;
                             if (obj) {
                                 return false;
                             } else {
                                 return true;
                             }
-                        default:
+                        default:;
                             break;
                     }
                 }
                 return false;
-            case "operationCode":
+            case "operationCode":;
                 if (data.operationCode) {
                     let obj = arr.find(function (o) {
                         return o == data.operationCode;
                     });
                     switch (crit.operationValue) {
-                        case "INLIST4":
+                        case "INLIST4":;
                             if (obj) {
                                 return true;
                             } else {
                                 return false;
                             }
-                        case "NOTINLIST4":
+                        case "NOTINLIST4":;
                             if (obj) {
                                 return false;
                             } else {
                                 return true;
                             }
-                        default:
+                        default:;
                             break;
                     }
                 }
                 return false;
-            case "stepOrder":
+            case "stepOrder":;
                 return this.numberProcess(data.stepOrder, crit.operationValue, arr);
-            case "operationStatus":
+            case "operationStatus":;
                 if (data.operationStatus) {
                     let obj = arr.find(function (o) {
                         return o == data.operationStatus;
                     });
                     switch (crit.operationValue) {
-                        case "INLIST5":
+                        case "INLIST5":;
                             if (obj) {
                                 return true;
                             } else {
                                 return false;
                             }
-                        case "NOTINLIST5":
+                        case "NOTINLIST5":;
                             if (obj) {
                                 return false;
                             } else {
                                 return true;
                             }
-                        default:
+                        default:;
                             break;
                     }
                 }
                 return false;
-            case "partNumber":
+            case "partNumber":;
                 if (data.partNumber) {
                     for (let i = 0; i < arr.length; i++) {
                         let val = arr[i];
                         switch (crit.operationValue) {
-                            case "START":
+                            case "START":;
                                 if (data.partNumber.startsWith(val)) {
                                     return true;
                                 }
                                 break;
-                            case "END":
+                            case "END":;
                                 if (data.partNumber.endsWith(val)) {
                                     return true;
                                 }
                                 break;
-                            case "CONTAIN":
+                            case "CONTAIN":;
                                 if (data.partNumber.indexOf(val) > -1) {
                                     return true;
                                 }
                                 break;
-                            case "NOTCONTAIN":
+                            case "NOTCONTAIN":;
                                 if (data.partNumber.indexOf(val) == -1) {
                                     return true;
                                 }
                                 break;
-                            default:
+                            default:;
                                 break;
                         }
                     }
                 }
                 return false;
-            case "timeLapseWarning":
+            case "timeLapseWarning":;
                 if (data.customDataSegments && data.customDataSegments.timeLapseWarning) {
                     for (let i = 0; i < arr.length; i++) {
                         let val = arr[i];
@@ -954,7 +953,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     }
                 }
                 return false;
-            case "timeLapseExpirationDate":
+            case "timeLapseExpirationDate":;
                 if (data.customDataSegments && data.customDataSegments.timeLapseExpirationDate) {
                     for (let i = 0; i < arr.length; i++) {
                         let val = arr[i];
@@ -964,7 +963,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     }
                 }
                 return false;
-            case "shelfLifeExpirationDate":
+            case "shelfLifeExpirationDate":;
                 if (this.domain.current.sfeMaterialAllocationList && this.domain.current.sfeMaterialAllocationList.length > 0) {
                     for (let i = 0; i < arr.length; i++) {
                         let val = arr[i];
@@ -981,7 +980,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     }
                 }
                 return false;
-            case "roomTemperatureExpirationDate":
+            case "roomTemperatureExpirationDate":;
                 if (this.domain.current.sfeMaterialAllocationList && this.domain.current.sfeMaterialAllocationList.length > 0) {
                     for (let i = 0; i < arr.length; i++) {
                         let val = arr[i];
@@ -998,7 +997,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     }
                 }
                 return false;
-            case "coolerExpirationDate":
+            case "coolerExpirationDate":;
                 if (this.domain.current.sfeMaterialAllocationList && this.domain.current.sfeMaterialAllocationList.length > 0) {
                     for (let i = 0; i < arr.length; i++) {
                         let val = arr[i];
@@ -1015,7 +1014,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     }
                 }
                 return false;
-            case "remainingCoolerMinutes":
+            case "remainingCoolerMinutes":;
                 if (this.domain.current.sfeMaterialAllocationList && this.domain.current.sfeMaterialAllocationList.length > 0) {
                     if (data.matchedSfeMaterialAllocationList == null) {
                         data.matchedSfeMaterialAllocationList = this.getSfeMaterialAllocationListByWorkOrder(data.workOrder);
@@ -1027,7 +1026,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     return data.matchedSfeMaterialAllocationList.length > 0;
                 }
                 return false;
-            case "matHandlingExpLifeDate":
+            case "matHandlingExpLifeDate":;
                 if (this.domain.current.sfeMaterialAllocationList && this.domain.current.sfeMaterialAllocationList.length > 0) {
                     for (let i = 0; i < arr.length; i++) {
                         let val = arr[i];
@@ -1044,7 +1043,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     }
                 }
                 return false;
-            case "shelfLifeWipExpirationDate":
+            case "shelfLifeWipExpirationDate":;
                 if (this.domain.current.sfeMaterialAllocationList && this.domain.current.sfeMaterialAllocationList.length > 0) {
                     for (let i = 0; i < arr.length; i++) {
                         let val = arr[i];
@@ -1061,7 +1060,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     }
                 }
                 return false;
-            case "handlingLifeExpirationDate":
+            case "handlingLifeExpirationDate":;
                 if (this.domain.current.sfeMaterialAllocationList && this.domain.current.sfeMaterialAllocationList.length > 0) {
                     for (let i = 0; i < arr.length; i++) {
                         let val = arr[i];
@@ -1078,7 +1077,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     }
                 }
                 return false;
-            case "workOrderWithOpenNC":
+            case "workOrderWithOpenNC":;
                 if (!isNullOrEmptyZeroAsNotNull(data.openNcCount) ) {
                     for (let i = 0; i < arr.length; i++) {
                         let val = arr[i];
@@ -1090,7 +1089,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     }
                 }
                 return false;
-            default:
+            default:;
                 return false;
         }
     }
@@ -1157,21 +1156,21 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         //Save the data
         let params: CustomElementSaveRequestDto = {
             "customElementsData": customElementDataDTO,
-            "moduleSn":           row.minStepSn,
-            "loginId":            this.userData.loginId,
-            "workOrder":          row.workOrder,
-            "workCenter":         row.workCenter,
-            "operationCode":      row.operationCode,
-            "stepOrder":          row.stepOrder,
-            "operationStatus":    row.operationStatus,
-            "partNumber":         row.partNumber,
-            "moduleType":         "SN",
-            "businessUnit":       row.businessUnit,
-            "moduleFk":           row.goperationPk,
-            "moduleRev":          row.opcodeRevision
+            "moduleSn": row.minStepSn,
+            "loginId": this.userData.loginId,
+            "workOrder": row.workOrder,
+            "workCenter": row.workCenter,
+            "operationCode": row.operationCode,
+            "stepOrder": row.stepOrder,
+            "operationStatus": row.operationStatus,
+            "partNumber": row.partNumber,
+            "moduleType": "SN",
+            "businessUnit": row.businessUnit,
+            "moduleFk": row.goperationPk,
+            "moduleRev": row.opcodeRevision
         };
         return firstValueFrom(this.sfeListService.saveCustomElementDataForSn(params)).then(resp => {
-            let message = resp.message;
+            let message = resp.message,
             if (message) {
                 this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK);
                 return {};
@@ -1223,7 +1222,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     let newColumn: TipGridColumn = {
                         "alignment": 'center',
                         "dataField": 'customDataSegments.' + customDataFields[key].elementId + '.elementValue',
-                        "caption":   customDataFields[key].displayName
+                        "caption": customDataFields[key].displayName
                     };
                     //Add derived column
                     if (key == 'remainingTime') {
@@ -1239,8 +1238,8 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 }
 
                 let timeDurationControl: TipGridColumn = {
-                    "alignment":    'center',
-                    "dataField":    'timeDurationControl',
+                    "alignment": 'center',
+                    "dataField": 'timeDurationControl',
                     "cellTemplate": (container, options) => {
                         if (options.data.operationStatus !== "C" && options.data.customDataSegments && options.data.customDataSegments.startTime && !options.data.customDataSegments.startTime.elementValue) {
                             $('<button type="button" class="btn btn-sm btn-default">Start</button>').on('dxclick', function (evt) {
@@ -1267,15 +1266,15 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     getWorkOrderStep() {
         let gWorkOrderStep = {
-            "workOrder":       this.domain.selectedWorkOrderData.workOrder,
+            "workOrder": this.domain.selectedWorkOrderData.workOrder,
             "operationStatus": this.domain.currentOperationInfo.woOperationStepRecord.operationStatus,
             "whoModifiedStep": this.userData.loginId,
-            "stepOrder":       this.domain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
-            "stepOrderSub":    this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub : 0,
-            "businessUnit":    this.userData.businessUnit,
-            "routeRev":        this.domain.currentOperationInfo.woOperationStepRecord.routeRev ? this.domain.currentOperationInfo.woOperationStepRecord.routeRev : 0,
-            "mfgQty":          null,
-            "partNumber":      this.domain.selectedWorkOrderData.partNumber
+            "stepOrder": this.domain.currentOperationInfo.woOperationStepRecord.stepOrder ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrder : 0,
+            "stepOrderSub": this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub ? this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub : 0,
+            "businessUnit": this.userData.businessUnit,
+            "routeRev": this.domain.currentOperationInfo.woOperationStepRecord.routeRev ? this.domain.currentOperationInfo.woOperationStepRecord.routeRev : 0,
+            "mfgQty": null,
+            "partNumber": this.domain.selectedWorkOrderData.partNumber
         };
         return gWorkOrderStep;
     }
@@ -1283,15 +1282,15 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     startOperationIfNotStarted(selectedRow: ShopFloorWorkOrderItem): Promise<void> {
         let self = this;
         let gWorkOrderStep: UpdateWorkOrderOperationStepsRequestDTO = {
-            "workOrder":       selectedRow.workOrder,
+            "workOrder": selectedRow.workOrder,
             "operationStatus": selectedRow.operationStatus,
             "whoModifiedStep": this.userData.loginId,
-            "stepOrder":       selectedRow.stepOrder ? selectedRow.stepOrder : 0,
-            "stepOrderSub":    selectedRow.stepOrderSub ? selectedRow.stepOrderSub : 0,
-            "businessUnit":    this.userData.businessUnit,
-            "routeRev":        selectedRow.routeRev ? selectedRow.routeRev : 0,
-            "mfgQty":          null,
-            "partNumber":      selectedRow.partNumber
+            "stepOrder": selectedRow.stepOrder ? selectedRow.stepOrder : 0,
+            "stepOrderSub": selectedRow.stepOrderSub ? selectedRow.stepOrderSub : 0,
+            "businessUnit": this.userData.businessUnit,
+            "routeRev": selectedRow.routeRev ? selectedRow.routeRev : 0,
+            "mfgQty": null,
+            "partNumber": selectedRow.partNumber
         };
         if (selectedRow.operationStatus === 'W') {
             return firstValueFrom(this.sfeListService.startWorkOrderOperation(gWorkOrderStep)).then(data => {
@@ -1317,7 +1316,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     navigateToInstructionTab(rowData: ShopFloorWorkOrderItem): void {
         let params: any = {
-            "rowData":   rowData,
+            "rowData": rowData,
             "fromState": this.fromState
         };
         var hasOriginalOperationSteps = lodash.size(this.domain.originalOperationGridData) > 0;

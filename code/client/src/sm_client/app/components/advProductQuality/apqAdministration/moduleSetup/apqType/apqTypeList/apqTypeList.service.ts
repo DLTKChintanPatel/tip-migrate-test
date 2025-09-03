@@ -5,10 +5,10 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ApqTypeListService {
-    angularDataService: AngularDataService
+    angularDataService: AngularDataService,
 
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
@@ -22,45 +22,45 @@ export class ApqTypeListService {
         let columns: Array<TipGridColumn> = [ {
             "alignment": 'center',
             "dataField": 'type',
-            "caption":   lang.APQ_TYPE
+            "caption": lang.APQ_TYPE
         },
         {
-				"id":	'apqTypeListGrid1',
+				"id": 'apqTypeListGrid1',
             "alignment": 'center',
             "dataField": 'typeDesc',
-            "caption":   lang.DESCRIPTION
+            "caption": lang.DESCRIPTION
         },
         {
-				"id":	'apqTypeListGrid2',
+				"id": 'apqTypeListGrid2',
             "alignment": 'center',
             "dataField": 'typeOrder',
-            "caption":   lang.DISPLAY_ORDER
+            "caption": lang.DISPLAY_ORDER
         },
         {
-				"id":	'apqTypeListGrid3',
+				"id": 'apqTypeListGrid3',
             "alignment": 'center',
             "dataField": 'typeRev',
-            "caption":   lang.REVISION,
+            "caption": lang.REVISION,
             "cellTemplate": 'downloadModuleTypeSettingsTemplate'
         },
         {
-				"id":	'apqTypeListGrid4',
+				"id": 'apqTypeListGrid4',
             "alignment": 'center',
             "dataField": 'whoModified',
-            "caption":   lang.REVISED_BY
+            "caption": lang.REVISED_BY
         },
         {
-				"id":	'apqTypeListGrid5',
+				"id": 'apqTypeListGrid5',
             "alignment": 'center',
             "dataField": 'dateModified',
-            "dataType":  'string',
-            "caption":   lang.DATE_REVISED
+            "dataType": 'string',
+            "caption": lang.DATE_REVISED
         },
         {
-				"id":	'apqTypeListGrid6',
+				"id": 'apqTypeListGrid6',
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang.BUSINESS_UNIT
+            "caption": lang.BUSINESS_UNIT
         }
         ];
         return columns;

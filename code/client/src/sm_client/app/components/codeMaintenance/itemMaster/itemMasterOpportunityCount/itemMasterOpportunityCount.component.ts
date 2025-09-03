@@ -41,29 +41,29 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     ]
 })
 export class ItemMasterOpportunityCount extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: ItemMasterDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    domain: ItemMasterDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     itemMasterOpportunityCountService: ItemMasterOpportunityCountService;
 
-    opportunityCountListGridContainer: string;
-    opportunityCountListGenericName: string;
-    gridHelper: GridHelper;
-    opportunityCountListGridConfig: TipGridConfig<GPnToOperation>;
-    itemMasterRecord: GetItemMasterQueryResponseObject;
-    opportunityCountList: GPnToOperation[];
-    orignalGridData: GPnToOperation[];
-    selectedRelation: GPnToOperation;
-    newRecIndex: number;
-    selectedRelationIndex: number;
+    opportunityCountListGridContainer: string,
+    opportunityCountListGenericName: string,
+    gridHelper: GridHelper,
+    opportunityCountListGridConfig: TipGridConfig<GPnToOperation>,
+    itemMasterRecord: GetItemMasterQueryResponseObject,
+    opportunityCountList: GPnToOperation[],
+    orignalGridData: GPnToOperation[],
+    selectedRelation: GPnToOperation,
+    newRecIndex: number,
+    selectedRelationIndex: number,
     gridDataKey: any;
 
-    isScreenReadOnly: boolean;
-    disableDeleteButton: boolean;
-    isDataModified: boolean;
-    dataLoading: boolean;
-    gridCanEdit: boolean;
-    focusId: string;
-    oppertunityCountGridSetting: any
+    isScreenReadOnly: boolean,
+    disableDeleteButton: boolean,
+    isDataModified: boolean,
+    dataLoading: boolean,
+    gridCanEdit: boolean,
+    focusId: string,
+    oppertunityCountGridSetting: any,
 
     locationCodeParams = {
         appliesTo: [],
@@ -200,7 +200,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
         gridConfig.height = 500;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": this.gridCanEdit,
+            "allowUpdating": this.gridCanEdit
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -426,7 +426,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
                 "partNumber": this.itemMasterRecord.partNumber,
                 "operationCode": row.operationCode,
                 "processCode": row.processCode,
-                "businessUnit": row.businessUnit,
+                "businessUnit": row.businessUnit
             };
             this.itemMasterOpportunityCountService.deleteOpportunityCount(params).subscribe(data => {
                 if (data.message) {
@@ -506,8 +506,8 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
     cleanup(eventType, transitionInfo?) : boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.isDataModified || this.domain.modifiedItemMasterRecord) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -515,8 +515,8 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

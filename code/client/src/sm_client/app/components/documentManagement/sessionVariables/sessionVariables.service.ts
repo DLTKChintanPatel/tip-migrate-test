@@ -4,7 +4,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { DmTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/dmTypeRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
 export class SessionVariablesService {
     constructor(private angularDataService: AngularDataService) {}

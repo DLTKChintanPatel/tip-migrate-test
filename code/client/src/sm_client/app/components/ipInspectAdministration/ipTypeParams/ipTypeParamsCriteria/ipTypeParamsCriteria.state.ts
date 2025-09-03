@@ -12,7 +12,7 @@ import { IpTypeParamsCriteria } from './iptypeParamsCriteria.component';
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { IpTypeParamsCriteria } from './iptypeParamsCriteria.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/iptypeparamscriteria'])
+// this.router.navigate(['/iptypeparamscriteria']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ipTypeParamsCriteria')])
+// this.router.navigate([this.navigationService.getRouteForState('ipTypeParamsCriteria')]);

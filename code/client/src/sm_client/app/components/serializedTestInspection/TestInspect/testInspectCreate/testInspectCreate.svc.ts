@@ -82,7 +82,7 @@ export class TestInspectCreateService {
     }
 
     getWorkOrderOperationStepsListFindForm(params: GetGWorkOrderOperationStepsListRequestDTO) {
-        return this.angularDataService.getWorkOrderOperationStepsListFindForm(params).pipe(map(response => response.body))
+        return this.angularDataService.getWorkOrderOperationStepsListFindForm(params).pipe(map(response => response.body));
     }
 
     getShopDataCollectionGridColumns(lang: Map<string, string>): TipGridColumn[]  {
@@ -90,109 +90,109 @@ export class TestInspectCreateService {
             {
                 "alignment": 'center',
                 "dataField": 'toolNum',
-                "caption":   lang["TOOL_NUMBER"]
+                "caption": lang["TOOL_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolNumDesc',
-                "caption":   lang["DESCRIPTION"]
+                "caption": lang["DESCRIPTION"]
             }];
         return columns;
     }
 
-    getMultDefectColumns(lang: any, dataObject: { defectCodeList?: any; snSetup?: any; }): TipGridColumn[] {
+    getMultDefectColumns(lang: any, dataObject: { defectCodeList?: any, snSetup?: any; }): TipGridColumn[] {
         let data = dataObject.defectCodeList;
         return [
             {
                 "alignment": "center",
                 "dataField": 'defectCode',
                 "lookup":    {
-                    "dataSource":  data,
-                    "valueExpr":   'defectCode',
+                    "dataSource": data,
+                    "valueExpr": 'defectCode',
                     "displayExpr": 'defectCode'
                 },
-                "caption":      'Defect Code',
+                "caption": 'Defect Code',
                 "calculateCellValue":  (data) => {
                     return data.defectCode;
-                },
+                }
             }, {
                 "alignment": "center",
                 "dataField": 'defectQty',
-                "dataType":  'number',
-                "caption":   'Defect Qty'
+                "dataType": 'number',
+                "caption": 'Defect Qty'
             }, {
-                "alignment":    "center",
-                "dataField":    'refDesignator',
-                "caption":      'Ref Designator',
+                "alignment": "center",
+                "dataField": 'refDesignator',
+                "caption": 'Ref Designator',
                 "calculateCellValue":  (data) => {
                     return (data.refDesignator) ? data.refDesignator.toUpperCase() : "";
                 },
-                "visible": dataObject.snSetup.componentRefDesigValidate === 'D' ? false : true,
+                "visible": dataObject.snSetup.componentRefDesigValidate === 'D' ? false !: true;
             }, {
-                "alignment":    "center",
-                "dataField":    'partNumber',
-                "caption":      'Part Number',
+                "alignment": "center",
+                "dataField": 'partNumber',
+                "caption": 'Part Number',
                 "calculateCellValue":  (data) => {
                     return (data.partNumber) ? data.partNumber.toUpperCase() : "";
                 },
-                "visible": dataObject.snSetup.componentValidate === 'D' ? false : true,
+                "visible": dataObject.snSetup.componentValidate === 'D' ? false !: true;
             }, {
-                "alignment":    "center",
-                "dataField":    'ncRequired',
-                "caption":      'Defect Code NC Required',
+                "alignment": "center",
+                "dataField": 'ncRequired',
+                "caption": 'Defect Code NC Required',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "dataType":     'boolean'
+                "cssClass": 'readonly',
+                "dataType": 'boolean'
             }, {
-                "alignment":    "center",
-                "dataField":    'isNcRequired',
-                "caption":      'NC Required',
+                "alignment": "center",
+                "dataField": 'isNcRequired',
+                "caption": 'NC Required',
                 "allowEditing": false,
-                "dataType":     'boolean',
+                "dataType": 'boolean'
             }, {
-                "alignment":    "center",
-                "dataField":    'failChainRequired',
-                "caption":      'Require Fail Chain',
+                "alignment": "center",
+                "dataField": 'failChainRequired',
+                "caption": 'Require Fail Chain',
                 "allowEditing": false,
-                "cssClass":     'readonly',
-                "dataType":     'boolean'
+                "cssClass": 'readonly',
+                "dataType": 'boolean'
             }, {
-                "alignment":    "center",
-                "dataField":    'serialNumber',
-                "caption":      'Serial Number',
+                "alignment": "center",
+                "dataField": 'serialNumber',
+                "caption": 'Serial Number',
                 "calculateCellValue":  (data) => {
                     return (data.serialNumber) ? data.serialNumber.toUpperCase() : "";
                 },
-                "visible": dataObject.snSetup.componentSnValidate === 'D' ? false : true,
+                "visible": dataObject.snSetup.componentSnValidate === 'D' ? false !: true;
             }, {
-                "alignment":    "center",
-                "dataField":    'lotCode',
-                "caption":      'Lot Code',
+                "alignment": "center",
+                "dataField": 'lotCode',
+                "caption": 'Lot Code',
                 "calculateCellValue":  (data) => {
                     return (data.lotCode) ? data.lotCode.toUpperCase() : "";
                 },
-                "visible": dataObject.snSetup.componentLotValidate === 'D' ? false : true,
+                "visible": dataObject.snSetup.componentLotValidate === 'D' ? false !: true;
             }, {
-                "alignment":    "center",
-                "dataField":    'heatCode',
-                "caption":      'Heat Code',
+                "alignment": "center",
+                "dataField": 'heatCode',
+                "caption": 'Heat Code',
                 "calculateCellValue":  (data) => {
                     return (data.heatCode) ? data.heatCode.toUpperCase() : "";
                 },
-                "visible": dataObject.snSetup.componentHeatValidate === 'D' ? false : true,
+                "visible": dataObject.snSetup.componentHeatValidate === 'D' ? false !: true;
             }, {
-                "alignment":    "center",
-                "dataField":    'dateCode',
-                "caption":      'Date Code',
+                "alignment": "center",
+                "dataField": 'dateCode',
+                "caption": 'Date Code',
                 "calculateCellValue":  (data) => {
                     return (data.dateCode) ? data.dateCode.toUpperCase() : "";
                 },
-                "visible": dataObject.snSetup.componentDateValidate === 'D' ? false : true,
+                "visible": dataObject.snSetup.componentDateValidate === 'D' ? false !: true;
             },
             {
-                "alignment":    "center",
-                "dataField":    'supplier',
-                "caption":      'Supplier',
+                "alignment": "center",
+                "dataField": 'supplier',
+                "caption": 'Supplier',
                 "calculateCellValue":  (data) => {
                     return (data.supplier) ? data.supplier.toUpperCase() : "";
                 },
@@ -205,24 +205,24 @@ export class TestInspectCreateService {
     getStandardRemarkColumns(lang: Map<string, string>): TipGridColumn[] {
         return [
             {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang['DESCRIPTION'],
-                "dataField":    'shortDesc'
+                "caption": lang['DESCRIPTION'],
+                "dataField": 'shortDesc'
             }, {
-                "alignment":    "center",
+                "alignment": "center",
                 "allowEditing": false,
-                "caption":      lang['BUSINESS_UNIT'],
-                "dataField":    'businessUnit'
+                "caption": lang['BUSINESS_UNIT'],
+                "dataField": 'businessUnit'
             }
         ];
     }
 
-    getStandardRemarkMemo(qryParms: { standardTextMtsn: any; businessUnit: any; }) {
+    getStandardRemarkMemo(qryParms: { standardTextMtsn: any, businessUnit: any; }) {
         let parms: MemoRequestDTO = {
-            "rStatus":      'A',
-            "mtsn":         qryParms.standardTextMtsn,
-            "moduleType":   'G',
+            "rStatus": 'A',
+            "mtsn": qryParms.standardTextMtsn,
+            "moduleType": 'G',
             "businessUnit": qryParms.businessUnit  //JPC 3/8/16 Standard Remarks can be lbu or mbu.
         };
         return this.angularDataService.getStandardRemarkMemo(parms);
@@ -246,9 +246,8 @@ export class TestInspectCreateService {
         copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = resultAttachSettings.businessUnit;
         copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = resultAttachSettings.attachmentGrp;
 
-        this.angularDataService.copyAttachments(copyAttachmentsDTO)
-            .subscribe(result => {
-                resultAttachSettings.attachmentGrp = result;
+        this.angularDataService.copyAttachments(copyAttachmentsDTO).subscribe(result => {
+                resultAttachSettings.attachmentGrp = result
             });
     }
 
@@ -281,11 +280,11 @@ export class TestInspectCreateService {
             let userData: any = this.angularDataService.getUser().getUserData();
             if (setRetstReinspct === 'T') {
                 let parms: SerialReworkRequestDTO = {
-                    "serialNums":   serials,
-                    "partNumber":   dataObj.partNumber,
-                    "operation":    dataObj.operationCode,
+                    "serialNums": serials,
+                    "partNumber": dataObj.partNumber,
+                    "operation": dataObj.operationCode,
                     "businessUnit": userData.businessUnit,
-                    "stepOrder":    dataObj.stepOrder,
+                    "stepOrder": dataObj.stepOrder,
                     "stepOrderSub": dataObj.stepOrderSub
                 };
                 userData = '';
@@ -302,49 +301,49 @@ export class TestInspectCreateService {
         return {
             "inspPartRev": {
                 "required": true,
-                "invalid":  false,
-                "tooltip":  ""
+                "invalid": false,
+                "tooltip": ""
             },
             "comPartNumber": {
                 "required": true,
-                "invalid":  false,
-                "tooltip":  ""
+                "invalid": false,
+                "tooltip": ""
             },
             "comSupplier": {
                 "required": false,
-                "invalid":  false,
-                "tooltip":  ""
+                "invalid": false,
+                "tooltip": ""
             },
             "comSiteCode": {
                 "required": false,
-                "invalid":  false,
-                "tooltip":  ""
+                "invalid": false,
+                "tooltip": ""
             },
             "comRefDes": {
                 "required": true,
-                "invalid":  false,
-                "tooltip":  ""
+                "invalid": false,
+                "tooltip": ""
             },
             "defCode": {
                 "required": false,
-                "invalid":  false,
-                "tooltip":  ""
+                "invalid": false,
+                "tooltip": ""
             },
             "reqTool": {
                 "required": false,
-                "invalid":  false,
-                "tooltip":  ""
+                "invalid": false,
+                "tooltip": ""
             },
             "resultRemarks": {
                 "required": false,
-                "invalid":  false,
-                "tooltip":  ""
+                "invalid": false,
+                "tooltip": ""
             },
             "comSn": {
                 "required": true,
-                "invalid":  false,
-                "tooltip":  ""
-            },
+                "invalid": false,
+                "tooltip": ""
+            }
         };
     }
 
@@ -352,33 +351,33 @@ export class TestInspectCreateService {
         // for the single Defect
         return {
             "componentDetails": {
-                "partNumber":          null,
-                "serialNumber":        null,
-                "refDesignator":       null,
-                "dateCode":            null,
-                "heatCode":            null,
-                "lotCode":             null,
-                "traceCode":           null,
-                "supplier":            null,
-                "siteCode":            null,
+                "partNumber": null,
+                "serialNumber": null,
+                "refDesignator": null,
+                "dateCode": null,
+                "heatCode": null,
+                "lotCode": null,
+                "traceCode": null,
+                "supplier": null,
+                "siteCode": null,
                 "operatorResponsible": null
             },
             // for multiple defect table
             "componentItem": {
-                "defectCode":        0,
-                "defectQty":         null,
-                "refDesignator":     null,
-                "partNumber":        null,
-                "ncRequired":        null,
+                "defectCode": 0,
+                "defectQty": null,
+                "refDesignator": null,
+                "partNumber": null,
+                "ncRequired": null,
                 "failChainRequired": null,
-                "serialNumber":      null,
-                "lotCode":           null,
-                "heatCode":          null,
-                "dateCode":          null
+                "serialNumber": null,
+                "lotCode": null,
+                "heatCode": null,
+                "dateCode": null
             },
             "toolNumEntry": {
-                "toolNumDesc":        "",
-                "toolNum":            "",
+                "toolNumDesc": "",
+                "toolNum": "",
                 "toolBeingValidated": false
             }
         };
@@ -387,40 +386,40 @@ export class TestInspectCreateService {
     getAttachSettings(isViewOnly) {
         return {
             "instructionAttachSettings": {
-                "isViewOnly":          true,
-                "moduleType":          "SN",
+                "isViewOnly": true,
+                "moduleType": "SN",
                 "canInsertAttachment": false,
-                "maxAttachmentSize":   0,
-                "allowProprietary":    false,
-                "canShowProprietary":  false,
-                "businessUnit":        "",
-                "attachmentGrp":       0,
-                "viewingDoc":          false
+                "maxAttachmentSize": 0,
+                "allowProprietary": false,
+                "canShowProprietary": false,
+                "businessUnit": "",
+                "attachmentGrp": 0,
+                "viewingDoc": false
             },
             "resultAttachSettings": {
-                "isViewOnly":              isViewOnly,
-                "moduleType":              "SN",
-                "canInsertAttachment":     true,
-                "maxAttachmentSize":       0,
-                "allowProprietary":        false,
-                "canShowProprietary":      false,
-                "businessUnit":            "",
-                "attachmentGrp":           0,
-                "viewingDoc":              false,
-                "excludeDocRev":           true,
+                "isViewOnly": isViewOnly,
+                "moduleType": "SN",
+                "canInsertAttachment": true,
+                "maxAttachmentSize": 0,
+                "allowProprietary": false,
+                "canShowProprietary": false,
+                "businessUnit": "",
+                "attachmentGrp": 0,
+                "viewingDoc": false,
+                "excludeDocRev": true,
                 "requirePagesForPdfFiles": true
             },
             "standardRemarkAttachSettings": {
-                "isViewOnly":          true,
-                "moduleType":          "G",
+                "isViewOnly": true,
+                "moduleType": "G",
                 "canInsertAttachment": false,
-                "maxAttachmentSize":   0,
-                "allowProprietary":    false,
-                "canShowProprietary":  false,
-                "businessUnit":        "",
-                "attachmentGrp":       0,
-                "viewingDoc":          false,
-                "isNotLegacy":         true
+                "maxAttachmentSize": 0,
+                "allowProprietary": false,
+                "canShowProprietary": false,
+                "businessUnit": "",
+                "attachmentGrp": 0,
+                "viewingDoc": false,
+                "isNotLegacy": true
             }
         };
     }

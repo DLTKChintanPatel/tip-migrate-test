@@ -26,14 +26,14 @@ import { GenericApprovalComponent } from 'src/sm_client/app/components/common/ge
     ]
 })
 export class MdManufacturingPlanRoutingApprovalsComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy {
-    domain: MdManufacturingPlanDomain;
-    angularDataService: AngularDataService;
-    isScreenReadOnly: boolean;
-    continueWithoutSaving: any;
-    mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent;
-    messageDialogBoxService: MessageDialogBoxService;
-    thisContext: any;
-    mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
+    domain: MdManufacturingPlanDomain,
+    angularDataService: AngularDataService,
+    isScreenReadOnly: boolean,
+    continueWithoutSaving: any,
+    mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent,
+    messageDialogBoxService: MessageDialogBoxService,
+    thisContext: any,
+    mfgRoutingDomain: MdManufacturingPlanRoutingDomain,
     planAccessType: string;
 
     constructor(mdManufacturingPlanRoutingApprovalsService : MdManufacturingPlanRoutingApprovalsService, angularDataService : AngularDataService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService, private router: Router) {
@@ -112,11 +112,11 @@ export class MdManufacturingPlanRoutingApprovalsComponent extends MdManufacturin
         if (eventType != "stateChange") {
             return true;
         } else if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         } else if (!transitionInfo.goingToState.includes("routing") && this.canAddToPlan()) {
             return this.showMessageBox('WARN_ON_NO_ADD_TO_PLAN', this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                return choice == this.enums.MESSAGE_DIALOG_BOX.YES;
+                return choice == this.enums.MESSAGE_DIALOG_BOX.YES
             });
         }
         return true;

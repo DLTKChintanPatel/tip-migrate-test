@@ -13,23 +13,23 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ProjectToPlanApprovalRelationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ProjectToPlanApprovalRelationDomain extends EventQueueService<ProjectToPlanApprovalRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ProjectToPlanApprovalRelationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GProject) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GProject;
-    originalGridData: (GProject) [];
-    newRecord: boolean;
-    queryData: QueryData;
-    userData: QueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (GProject) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GProject,
+    originalGridData: (GProject) [],
+    newRecord: boolean,
+    queryData: QueryData,
+    userData: QueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -171,7 +171,7 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             project: "",
             contract: "",
             priorityRating: "",
@@ -179,7 +179,7 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
         };
         this.userData = {
             active: true,
-            usingChildren : false,
+            usingChildren !: false;
             project: "",
             contract: "",
             priorityRating: "",
@@ -190,7 +190,7 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
 }
 
 interface QueryData { 
-    active: boolean; 
+    active: boolean,
     usingChildren: boolean;
     project?: string;
     contract?: string;

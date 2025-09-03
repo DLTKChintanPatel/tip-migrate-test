@@ -10,7 +10,7 @@ import { Observable } from 'rxjs';
 import { ResultDTO } from 'src/sm_client/app/common/dataservice/dto/resultDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class DmAssociatedSuppliersService implements RelationTabServiceInterface {
     constructor(private angularDataService: AngularDataService, private domain: DmProcessDomain) {
@@ -22,7 +22,7 @@ export class DmAssociatedSuppliersService implements RelationTabServiceInterface
     }
 
     updateSaveRelationRecord(params: GDmVendorRelRequestDTO) {
-        return this.angularDataService.updateSavedmAssociateRecord(params)
+        return this.angularDataService.updateSavedmAssociateRecord(params);
             .pipe(map(response => response.body));
     }
 

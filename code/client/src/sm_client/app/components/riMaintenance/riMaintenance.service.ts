@@ -17,7 +17,7 @@ import { SiCreateBeginRequestDTO } from "src/sm_client/app/common/dataservice/dt
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
 export class ReceivingMaintenanceService {
     constructor(public angularDataService: AngularDataService) {}
@@ -83,12 +83,12 @@ export class ReceivingMaintenanceService {
         {    
             "alignment": 'center',
             "dataField": 'clauseCode',
-            "caption":   lang['CLAUSE_ID']
+            "caption": lang['CLAUSE_ID']
         },
         {
             "alignment": 'center',
             "dataField": 'clauseDesc',
-            "caption":   lang['DESCRIPTION']
+            "caption": lang['DESCRIPTION']
         }];
         return columns;
     }
@@ -96,48 +96,48 @@ export class ReceivingMaintenanceService {
     getModifyKeyDataColumns(lang:  Map<string, string>) {
         let columns: TipGridColumn[] =[ 
         {
-            "alignment":    "center",
-            "dataField":    "beginningSn",
-            "caption":      lang['SERIAL_NUMBER'],
+            "alignment": "center",
+            "dataField": "beginningSn",
+            "caption": lang['SERIAL_NUMBER'],
             "allowEditing": true
         },
         {
-            "alignment":     "center",
-            "dataField":     "dateCode",
-            "caption":       lang['DATE_CODE'],
-            "allowEditing":  true,
+            "alignment": "center",
+            "dataField": "dateCode",
+            "caption": lang['DATE_CODE'],
+            "allowEditing": true,
             "customizeText":  (cell) => {
                 return cell.valueText.toUpperCase();
             }
         },
         {
-            "alignment":     "center",
-            "dataField":     "lotCode",
-            "caption":       lang['LOT_CODE'],
-            "allowEditing":  true,
+            "alignment": "center",
+            "dataField": "lotCode",
+            "caption": lang['LOT_CODE'],
+            "allowEditing": true,
             "customizeText":  (cell) => {
                 return cell.valueText.toUpperCase();
             }
         },
         {
-            "alignment":     "center",
-            "dataField":     "heatCode",
-            "caption":       lang['HEAT_CODE'],
-            "allowEditing":  true,
+            "alignment": "center",
+            "dataField": "heatCode",
+            "caption": lang['HEAT_CODE'],
+            "allowEditing": true,
             "customizeText":  (cell) => {
                 return cell.valueText.toUpperCase();
             }
         },
         {
-            "alignment":    "center",
-            "dataField":    "manufacturer",
-            "caption":      lang['MANUFACTURER'],
+            "alignment": "center",
+            "dataField": "manufacturer",
+            "caption": lang['MANUFACTURER'],
             "allowEditing": true
         },
         {
-            "alignment":    "center",
-            "dataField":    "manufacturerDesc",
-            "caption":      lang['MANUFACTURER_DESCRIPTION'],
+            "alignment": "center",
+            "dataField": "manufacturerDesc",
+            "caption": lang['MANUFACTURER_DESCRIPTION'],
             "allowEditing": false
         }];
     return columns

@@ -39,7 +39,7 @@ import { WOOpStepRelComponent } from "./woOpStepRel.component";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
         WOOpStepRelComponent
-    ],
+    ]
 })
 class WOOpStepRelModule {};
 

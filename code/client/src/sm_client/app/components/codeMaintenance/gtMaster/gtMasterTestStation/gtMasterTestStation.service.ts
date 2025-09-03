@@ -41,77 +41,77 @@ export class GtMasterTestStationService {
             {
                 alignment: 'center',
                 dataField: 'subToolNum',
-                caption:   lang['SUB_TOOL_NUMBER'],
-                cellTemplate:     'subToolNumViewTemplate',
+                caption: lang['SUB_TOOL_NUMBER'],
+                cellTemplate: 'subToolNumViewTemplate',
                 editCellTemplate: 'subToolNumEditTemplate',
-                validationRules : [
+                validationRules !: [;
                     {
-                        type:    'required',
+                        type: 'required',
                         message: lang['ENTER_VALID_SUB_TOOL_NUMBER']
                     }
                 ]
             },
             {
-                alignment:    'center',
-                dataField:    'toolNumDesc',
-                cssClass:     'readonly',
+                alignment: 'center',
+                dataField: 'toolNumDesc',
+                cssClass: 'readonly',
                 allowEditing: false,
-                caption:      lang['DESCRIPTION']
+                caption: lang['DESCRIPTION']
             },
             {
-                alignment:    'center',
-                dataField:    'gtStatusCode',
-                cssClass:     'readonly',
+                alignment: 'center',
+                dataField: 'gtStatusCode',
+                cssClass: 'readonly',
                 allowEditing: false,
-                caption:      lang['TOOL_STATUS']
+                caption: lang['TOOL_STATUS']
             },
             {
-                alignment:    'center',
-                dataField:    'manufacturerSn',
-                cssClass:     'readonly',
+                alignment: 'center',
+                dataField: 'manufacturerSn',
+                cssClass: 'readonly',
                 allowEditing: false,
-                caption:      lang['MANUFACTURER_SERIAL_NUMBER']
+                caption: lang['MANUFACTURER_SERIAL_NUMBER']
             },
             {
-                alignment:    'center',
-                dataField:    'partNumber',
-                cssClass:     'readonly',
+                alignment: 'center',
+                dataField: 'partNumber',
+                cssClass: 'readonly',
                 allowEditing: false,
-                caption:      lang['PART_NUMBER']
+                caption: lang['PART_NUMBER']
             },
             {
-                alignment:    'center',
-                dataField:    'calDueDate',
-                cssClass:     'readonly',
+                alignment: 'center',
+                dataField: 'calDueDate',
+                cssClass: 'readonly',
                 allowEditing: false,
-                dataType:     'date',
-                caption:      lang['DATE_NEXT_CALIBRATION_DUE']
+                dataType: 'date',
+                caption: lang['DATE_NEXT_CALIBRATION_DUE']
             },
             {
-                alignment:    'center',
-                dataField:    'whoModified',
-                cssClass:     'readonly',
+                alignment: 'center',
+                dataField: 'whoModified',
+                cssClass: 'readonly',
                 allowEditing: false,
-                caption:      lang['REVISED_BY']
+                caption: lang['REVISED_BY']
             },
             {
-                alignment:    'center',
-                dataField:    'gtype',
-                cssClass:     'readonly',
+                alignment: 'center',
+                dataField: 'gtype',
+                cssClass: 'readonly',
                 allowEditing: false,
-                caption:      lang['TOOL_TYPE']
+                caption: lang['TOOL_TYPE']
             },
             {
-                alignment:    'center',
-                dataField:    'stockRoom',
-                cssClass:     'readonly',
+                alignment: 'center',
+                dataField: 'stockRoom',
+                cssClass: 'readonly',
                 allowEditing: false,
-                caption:      lang['STOCK_ROOM']
+                caption: lang['STOCK_ROOM']
             },
             {
                 alignment: 'center',
                 dataField: 'location',
-                caption:   lang['STOCK_ROOM_LOCATION'],
+                caption: lang['STOCK_ROOM_LOCATION'],
                 lookup:    {
                     dataSource: (options) => {
                         let dataSourceConfiguration = {
@@ -119,58 +119,58 @@ export class GtMasterTestStationService {
                         };
                         return dataSourceConfiguration;
                     },
-                    valueExpr:   'location',
+                    valueExpr: 'location',
                     displayExpr: 'location'
                 }
             },
             {
-                alignment:    'center',
-                dataField:    'custodian',
-                cssClass:     'readonly',
+                alignment: 'center',
+                dataField: 'custodian',
+                cssClass: 'readonly',
                 allowEditing: false,
-                caption:      lang['CUSTODIAN']
+                caption: lang['CUSTODIAN']
             },
             {
-                alignment:    'center',
-                dataField:    'owningOrganization',
-                cssClass:     'readonly',
+                alignment: 'center',
+                dataField: 'owningOrganization',
+                cssClass: 'readonly',
                 allowEditing: false,
-                caption:      lang['CUSTOMER']
+                caption: lang['CUSTOMER']
             },
             {
-                alignment:    'center',
-                dataField:    'owningDepartment',
-                cssClass:     'readonly',
+                alignment: 'center',
+                dataField: 'owningDepartment',
+                cssClass: 'readonly',
                 allowEditing: false,
-                caption:      lang['OWNING_DEPARTMENT']
+                caption: lang['OWNING_DEPARTMENT']
             },
             {
-                alignment:    'center',
-                dataField:    'owningContract',
-                cssClass:     'readonly',
+                alignment: 'center',
+                dataField: 'owningContract',
+                cssClass: 'readonly',
                 allowEditing: false,
-                caption:      lang['OWINING_CONTRACT']
+                caption: lang['OWINING_CONTRACT']
             },
             {
-                alignment:    'center',
-                dataField:    'locationCmnts',
-                cssClass:     'readonly',
+                alignment: 'center',
+                dataField: 'locationCmnts',
+                cssClass: 'readonly',
                 allowEditing: false,
-                caption:      lang['LOCATION_COMMENTS']
+                caption: lang['LOCATION_COMMENTS']
             },
             {
-                alignment:    'center',
-                dataField:    'modelNum',
-                cssClass:     'readonly',
+                alignment: 'center',
+                dataField: 'modelNum',
+                cssClass: 'readonly',
                 allowEditing: false,
-                caption:      lang['MODEL_NO']
+                caption: lang['MODEL_NO']
             },
             {
-                alignment:    'center',
-                dataField:    'rangeNum',
-                cssClass:     'readonly',
+                alignment: 'center',
+                dataField: 'rangeNum',
+                cssClass: 'readonly',
                 allowEditing: false,
-                caption:      lang['RANGE']
+                caption: lang['RANGE']
             }
 
         ];
@@ -182,29 +182,29 @@ export class GtMasterTestStationService {
             {
                 alignment: 'center',
                 dataField: 'subToolNum',
-                caption:   lang['SECURITY_GROUP']
+                caption: lang['SECURITY_GROUP']
             },
             {
                 alignment: 'center',
                 dataField: 'subToolNumDesc',
-                caption:   lang['DESCRIPTION']
+                caption: lang['DESCRIPTION']
             },
             {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption:   lang['REVISED_BY']
+                caption: lang['REVISED_BY']
             },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                caption:   lang['DATE_REVISED'],
-                dataType:  'date'
+                caption: lang['DATE_REVISED'],
+                dataType: 'date'
             },
             {
                 alignment: 'center',
                 dataField: 'reasonModified',
-                caption:   lang['RESASON_MODIFIED'],
-                dataType:  'date'
+                caption: lang['RESASON_MODIFIED'],
+                dataType: 'date'
             }];
         return columns;
     }

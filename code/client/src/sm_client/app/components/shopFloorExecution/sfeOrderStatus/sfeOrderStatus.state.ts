@@ -8,11 +8,11 @@ import { SfeOrderStatusComponent } from "./sfeOrderStatus.component";
 
   name: 'app.shopfloorexecution.sfeorderstatus',
   url:  '/sfeorderstatus',
-  component: SfeOrderStatusComponent,
+  component: SfeOrderStatusComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { SfeOrderStatusComponent } from "./sfeOrderStatus.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/sfeorderstatus'])
+// this.router.navigate(['/sfeorderstatus']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeOrderStatus')])
+// this.router.navigate([this.navigationService.getRouteForState('sfeOrderStatus')]);

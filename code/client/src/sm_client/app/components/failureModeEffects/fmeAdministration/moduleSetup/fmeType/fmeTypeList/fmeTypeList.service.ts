@@ -6,7 +6,7 @@ import { BaseRequestDTO } from 'src/sm_client/app/common/dataservice/dto/baseReq
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class FmeTypeListService {
@@ -22,39 +22,39 @@ export class FmeTypeListService {
         let columns: TipGridColumn[] = [{
                 alignment: 'center',
                 dataField: 'type',
-                caption:   lang["FME_TYPE"]
+                caption: lang["FME_TYPE"]
             },
             {
                 alignment: 'center',
                 dataField: 'typeDesc',
-                caption:   lang["DESCRIPTION"]
+                caption: lang["DESCRIPTION"]
             },
             {
                 alignment: 'center',
                 dataField: 'typeOrder',
-                caption:   lang["DISPLAY_ORDER"]
+                caption: lang["DISPLAY_ORDER"]
             },
             {
                 alignment: 'center',
                 dataField: 'typeRev',
-                caption:   lang["REVISION"],
+                caption: lang["REVISION"],
                 cellTemplate: 'downloadModuleTypeSettingsTemplate'
             },
             {
                 alignment: 'center',
                 dataField: 'whoModified',
-                caption:   lang["REVISED_BY"]
+                caption: lang["REVISED_BY"]
             },
             {
                 alignment: 'center',
                 dataField: 'dateModified',
-                dataType:  'string',
-                caption:   lang["DATE_REVISED"]
+                dataType: 'string',
+                caption: lang["DATE_REVISED"]
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   lang["BUSINESS_UNIT"]
+                caption: lang["BUSINESS_UNIT"]
             }
         ];
         return columns;

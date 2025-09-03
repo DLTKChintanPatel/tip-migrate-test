@@ -24,17 +24,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ],  })
 
   export class ProjectFormView extends ProjectCommonController implements OnInit, OnDestroy {
-    projectFormViewService: ProjectFormViewService;
-    angularDataService: AngularDataService;
-    domain: ProjectDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    record: any;
-    vari: any[];
-    readOnly: boolean;
-    segmentRecord: any;
-    viewOnly: boolean;
-    dataChanged: boolean;
+    projectFormViewService: ProjectFormViewService,
+    angularDataService: AngularDataService,
+    domain: ProjectDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    record: any,
+    vari: any[],
+    readOnly: boolean,
+    segmentRecord: any,
+    viewOnly: boolean,
+    dataChanged: boolean,
     focusId: string;
     constructor(projectFormViewService: ProjectFormViewService, angularDataService: AngularDataService,
         projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -45,10 +45,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         this.domain = projectDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         let newProjectRecord = {
-            "businessUnit":    this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "appliesToFracas": false,
-            "useProjMrbAppr":  false,
-            "contractType":    '',
+            "useProjMrbAppr": false,
+            "contractType": ''
         };
         if (!this.domain.newRecord) {
             this.changeRecordTo(this.domain.currentSelectedRecord == null ? {} : this.domain.currentSelectedRecord);
@@ -68,10 +68,10 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
             this.vari = this.angularDataService.returnLanguage();
         });
         let newProjectRecord = {
-            "businessUnit":    this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "appliesToFracas": false,
-            "useProjMrbAppr":  false,
-            "contractType":    '',
+            "useProjMrbAppr": false,
+            "contractType": ''
         };
         this.subscribeToEventQueueService(this.domain, "PROJECT_RECORD_CHANGED", () => {
             this.changeRecordTo(this.domain.currentSelectedRecord);
@@ -120,13 +120,13 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         let params = {
             "contract": {
                 ...this.record,
-                "appliesToFracas": this.record.appliesToFracas == true ? 'T' : 'F',
-                "useProjMrbAppr":  this.record.useProjMrbAppr == true ? 'T' : 'F',
-                "rStatus":         this.domain.newRecord ? 'A' : this.record.rStatus,
-                "businessUnit": this.userData.businessUnit,
+                "appliesToFracas": this.record.appliesToFracas == true ? 'T' !: 'F';
+                "useProjMrbAppr":  this.record.useProjMrbAppr == true ? 'T' !: 'F';
+                "rStatus": this.domain.newRecord ? 'A' : this.record.rStatus,
+                "businessUnit": this.userData.businessUnit
             },
-            "isNew":        this.domain.newRecord,
-            "businessUnit": this.userData.businessUnit,
+            "isNew": this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit
         };
 
         this.projectFormViewService.saveOrUpdateRecord(params).subscribe(data => {

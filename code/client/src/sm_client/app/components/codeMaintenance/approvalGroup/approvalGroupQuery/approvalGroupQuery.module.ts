@@ -29,7 +29,7 @@ import { SupplierFindFormModule } from "src/sm_client/app/components/common/find
   }
 ]),
         ApprovalGroupQueryComponent
-    ],
+    ]
 })
 class ApprovalGroupQueryModule {};
 

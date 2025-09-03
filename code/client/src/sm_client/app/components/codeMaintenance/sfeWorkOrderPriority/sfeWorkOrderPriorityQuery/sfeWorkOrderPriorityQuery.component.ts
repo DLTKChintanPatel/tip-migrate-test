@@ -26,11 +26,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class SfeWorkOrderPriorityQuery extends BaseComponentController implements OnInit, OnDestroy {
-    sfeWorkOrderPriorityQueryService: SfeWorkOrderPriorityQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: SfeWorkOrderPriorityDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    sfeWorkOrderPriorityQueryService: SfeWorkOrderPriorityQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: SfeWorkOrderPriorityDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -58,13 +58,12 @@ export class SfeWorkOrderPriorityQuery extends BaseComponentController implement
     queryData(){
         // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            "priority":     this.domain.userData.priority,
+            "priority": this.domain.userData.priority,
             "businessUnit": this.userData.businessUnit,
-            "rstatus":      this.domain.userData.active ? "A" : "I"
+            "rstatus": this.domain.userData.active ? "A" : "I"
         };
         console.log(params);
-        this.sfeWorkOrderPriorityQueryService.getSfeWorkOrderPriorityList(params)
-            .subscribe(data => {
+        this.sfeWorkOrderPriorityQueryService.getSfeWorkOrderPriorityList(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

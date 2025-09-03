@@ -12,15 +12,15 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ChangeClassificationDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ChangeClassificationDomain extends EventQueueService<ChangeClassificationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<CmChangeClassification, ChangeClassificationDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (CmChangeClassification) [];
-    recordEdited: boolean;
-    currentSelectedRecord: CmChangeClassification;
-    originalGridData: (CmChangeClassification) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (CmChangeClassification) [],
+    recordEdited: boolean,
+    currentSelectedRecord: CmChangeClassification,
+    originalGridData: (CmChangeClassification) [],
+    newRecord: boolean,
     queryData: {
         active: boolean,
         usingChildren: boolean,
@@ -33,12 +33,12 @@ export class ChangeClassificationDomain extends EventQueueService<ChangeClassifi
         changeClassification: string,
         changeClassificationDesc: string
     };
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {

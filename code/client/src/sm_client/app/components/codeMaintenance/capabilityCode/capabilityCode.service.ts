@@ -5,7 +5,7 @@ import {CodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/cod
 import {map} from "rxjs/operators";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class CapabilityCodeService {
@@ -16,12 +16,12 @@ export class CapabilityCodeService {
   }
 
   reactivateCapability(params: CodeUpdateRequestDTO) {
-    return this.angularDataService.reactivateCapability(params)
+    return this.angularDataService.reactivateCapability(params);
         .pipe(map(response => response.body));
   }
 
   deleteCapability(params: CodeUpdateRequestDTO) {
-    return this.angularDataService.deleteCapability(params)
+    return this.angularDataService.deleteCapability(params);
         .pipe(map(response => response.body));
   }
 }

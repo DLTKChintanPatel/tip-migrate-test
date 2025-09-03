@@ -23,7 +23,7 @@ import { EndUsePartModelLoginIdRelationModule } from './endUsePartModelLoginIdRe
         EndUsePartModelFormViewModule,
         EndUsePartModelLoginIdRelationModule,
         EndUsePartModel
-    ],
+    ]
 })
 class EndUsePartModelModule { }
 

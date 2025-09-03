@@ -31,10 +31,10 @@ export class InspectionSkillLevelFindFormComponent implements OnInit {
     @Input() moduleType: string;
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<GInspSkillLevel> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -48,16 +48,16 @@ export class InspectionSkillLevelFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'inspectionSkillLevelFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -67,102 +67,102 @@ export class InspectionSkillLevelFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   this.lang.SKILL_LEVEL
+                "caption": this.lang.SKILL_LEVEL
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToAm',
-                "caption":            this.lang.APPLIES_TO_AM,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToAm',
+                "caption": this.lang.APPLIES_TO_AM,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToIp',
-                "caption":            this.lang.APPLIES_TO_IP,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToIp',
+                "caption": this.lang.APPLIES_TO_IP,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToRi',
-                "caption":            this.lang.APPLIES_TO_RI,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToRi',
+                "caption": this.lang.APPLIES_TO_RI,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToRi == 'T' || data.appliesToRi == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToNc',
-                "caption":            this.lang.APPLIES_TO_NC,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToNc',
+                "caption": this.lang.APPLIES_TO_NC,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToCa',
-                "caption":            this.lang.APPLIES_TO_CA,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToCa',
+                "caption": this.lang.APPLIES_TO_CA,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToGt',
-                "caption":            this.lang.APPLIES_TO_GT,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToGt',
+                "caption": this.lang.APPLIES_TO_GT,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToGt == 'T' || data.appliesToGt == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                "alignment":          'center',
-                "dataField":          'appliesToSn',
-                "caption":            this.lang.APPLIES_TO_SN,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'appliesToSn',
+                "caption": this.lang.APPLIES_TO_SN,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToSn == 'T' || data.appliesToSn == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'trainingType',
-                "caption":   this.lang.TRAINING_TYPE
+                "caption": this.lang.TRAINING_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'trainingTypeCode',
-                "caption":   this.lang.TRAINING_TYPE_CODE
+                "caption": this.lang.TRAINING_TYPE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillClass',
-                "caption":   this.lang.SKILL_CLASSIFICATION
+                "caption": this.lang.SKILL_CLASSIFICATION
             }
     ];
 
@@ -173,12 +173,12 @@ export class InspectionSkillLevelFindFormComponent implements OnInit {
         
         this.gridInfo.gridData = [];
         let params = {
-            "skillLevel":       this.findFormData.skillLevel ? this.findFormData.skillLevel.toUpperCase() : "",
-            "skillDesc":        this.findFormData.skillDesc,
-            "trainingType":     this.findFormData.trainingType,
+            "skillLevel": this.findFormData.skillLevel ? this.findFormData.skillLevel.toUpperCase() : "",
+            "skillDesc": this.findFormData.skillDesc,
+            "trainingType": this.findFormData.trainingType,
             "trainingTypeCode": this.findFormData.trainingTypeCode,
-            "skillClass":       this.findFormData.skillClass,
-            "businessUnit":     this.userData.businessUnit,
+            "skillClass": this.findFormData.skillClass,
+            "businessUnit": this.userData.businessUnit
         };
         this.angularDataService.getInspectionSkillLevelList(params).subscribe(data =>{
             if (data.message) {
@@ -192,7 +192,7 @@ export class InspectionSkillLevelFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

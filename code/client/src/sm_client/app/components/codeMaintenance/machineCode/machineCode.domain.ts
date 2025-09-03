@@ -11,22 +11,22 @@ const AP = new WeakMap();
 export type MachineCodeDomainEventType = 'MACHINE_CODE_RECORD_CHANGED' | 'SAVE_MACHINE_CODE_CHANGES';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventType, any> implements DomainInterface {
-    recordEdited: boolean;
-    newRecord: boolean;
-    currentSelectedRecord: SpcMachines;
-    originalGridData: SpcMachines[];
-    originalGridDataResults: (SpcMachines)[];
-    isScreenReadOnly: boolean;
-    dataGrid: GridComponent;
+    recordEdited: boolean,
+    newRecord: boolean,
+    currentSelectedRecord: SpcMachines,
+    originalGridData: SpcMachines[],
+    originalGridDataResults: (SpcMachines)[],
+    isScreenReadOnly: boolean,
+    dataGrid: GridComponent,
     queryData: { active: boolean, allowQueryLbu: boolean, machine: string, machineDesc: string};
     userData: { active: boolean, allowQueryLbu: boolean, machine: string, machineDesc: string};
-    currentRecordIndex: number;
-    businessUnit: string;
-    mapSource: DataSource;
+    currentRecordIndex: number,
+    businessUnit: string,
+    mapSource: DataSource,
     machineCodeGridState: any;
     constructor () {
         super();
@@ -51,13 +51,13 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
         this.isScreenReadOnly = false;
         this.queryData = {
             "allowQueryLbu": false,
-            "active":        true,
+            "active": true,
             "machine": null,
             "machineDesc": null
         };
         this.userData = {
             "allowQueryLbu": false,
-            "active":        true,
+            "active": true,
             "machine": null,
             "machineDesc": null
         };
@@ -66,7 +66,7 @@ export class MachineCodeDomain extends EventQueueService<MachineCodeDomainEventT
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
+            "store": this.originalGridData.slice(),
             "paginate": false
         });
     }

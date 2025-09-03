@@ -8,11 +8,11 @@ import { NcLoginIdRelationComponent } from './ncLoginIdRelation.component';
 
   name: "app.approvalgroup.approvalgroupformview.ncloginidrelation",
   url: "/ncloginidrelation",
-  component: NcLoginIdRelationComponent,
+  component: NcLoginIdRelationComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { NcLoginIdRelationComponent } from './ncLoginIdRelation.component';
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ncloginidrelation'])
+// this.router.navigate(['/ncloginidrelation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncLoginIdRelation')])
+// this.router.navigate([this.navigationService.getRouteForState('ncLoginIdRelation')]);

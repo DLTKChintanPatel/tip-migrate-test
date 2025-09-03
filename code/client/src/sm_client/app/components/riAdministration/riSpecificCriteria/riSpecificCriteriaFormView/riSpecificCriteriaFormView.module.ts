@@ -43,7 +43,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ],
     exports: [
         RiSpecificCriteriaFormView
-    ],
+    ]
 })
 class RiSpecificCriteriaFormViewModule { }
 

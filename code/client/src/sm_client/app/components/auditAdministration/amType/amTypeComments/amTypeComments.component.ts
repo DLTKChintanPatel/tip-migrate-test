@@ -28,9 +28,9 @@ import { CleanUpEvents, StateTransitionInfo } from './../../../baseComponent.con
     ]
 })
 export class AmTypeCommentsComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    suppressSave: boolean;
-    hasSavedAttachmentBars: boolean;
-    isScreenReadOnly: boolean;
+    suppressSave: boolean,
+    hasSavedAttachmentBars: boolean,
+    isScreenReadOnly: boolean,
     dataLoading: boolean;
     
     commentsAttachSettings: TipAttachmentSettings;
@@ -74,15 +74,15 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
 
     initAttachmentBars () {
         this.commentsAttachSettings = {
-            "isViewOnly":          this.isScreenReadOnly,
-            "moduleType":          "AM",
+            "isViewOnly": this.isScreenReadOnly,
+            "moduleType": "AM",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.commentsAttachSettings);
@@ -116,15 +116,14 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
         this.commentsAttachSettings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
         this.commentsAttachSettings.businessUnit = this.domain.currentSelectedRecord.businessUnit;
         let memoTextReqDto: MemoRequestDTO = {
-            "moduleType":   "AM",
-            "rStatus":      "A",
-            "mtsn":         this.domain.currentSelectedRecord.commentsMtsn,
+            "moduleType": "AM",
+            "rStatus": "A",
+            "mtsn": this.domain.currentSelectedRecord.commentsMtsn,
             "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
-            return this.amTypeCommentsService.getMemoText(memoTextReqDto)
-                .subscribe( data => {
+            return this.amTypeCommentsService.getMemoText(memoTextReqDto).subscribe( data => {
                     if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
                         this.domain.memoText = data.memoHtml;
                     } else {
@@ -160,7 +159,7 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if (!this.hasSavedAttachmentBars) {
@@ -178,13 +177,13 @@ export class AmTypeCommentsComponent extends AmTypeCommonController implements O
                 }
                 
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 doLogout = false;
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 // TODO: Fix hlog usage - $log.info( "unloadHandler" );
                 doLogout = false;
                 break;

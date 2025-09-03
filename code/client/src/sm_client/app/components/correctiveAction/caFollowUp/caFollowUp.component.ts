@@ -47,55 +47,55 @@ import { TIP_POPUP_IDS } from 'src/sm_client/app/components/common/enums-angular
     imports: [
         CommonModule,
         TipAttachmentBarComponent,        TipZoomMemoFormComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class CaFollowUpComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any;
-	caRecord: ExtendedCaRecord;
+	stateParams: any,
+	caRecord: ExtendedCaRecord,
 	currentLetterScope: { currentNumber?: number; letterHighest?: string; } = { "currentNumber": 0, "letterHighest": "A" };
-	canEditWithoutReverse: boolean = false;
-	canEditThisStatus: boolean = false;
-	defaultContacts: SupplierContactDTO[] = [];
-	userAcceptedAllWarnings: boolean = false;
-	deleteTaskplanData: boolean = false;
-	isCreateApprovalGroup: boolean = false;
-	userAcceptedClientWarnings: boolean = false;
-	disStdTextElement: any;
-	sortableOptionsFollowUpView: TipUiSortableOptions;
-	sortableOptionsReinspectionResultView: TipUiSortableOptions;
-	sortableOptionsEffectivityView: TipUiSortableOptions;
-	sortableOptionsD6PermanentCorrectiveView: TipUiSortableOptions;
-	sortableOptionsPopupView: TipUiSortableOptions;
-	standardTextGridContainer: string = 'standardTextGridContainer';
-	standardTextGridConfig: TipGridConfig<GStandardText>;
-	standardTextGridData: GStandardText[];
-	savedDataWarningMsgs: any[];
-	followupAttachSettings: TipAttachmentSettings;
-	standardTextAttachSettings: TipAttachmentSettings;
-	followUpView: TipQaUiElement[] = [];
-	reinspectionResultView: TipQaUiElement[] = [];
-	effectivityView: TipQaUiElement[] = [];
-	d6PermanentCorrectiveView: TipQaUiElement[] = [];
-	thisContext: any;
+	canEditWithoutReverse: boolean = false,
+	canEditThisStatus: boolean = false,
+	defaultContacts: SupplierContactDTO[] = [],
+	userAcceptedAllWarnings: boolean = false,
+	deleteTaskplanData: boolean = false,
+	isCreateApprovalGroup: boolean = false,
+	userAcceptedClientWarnings: boolean = false,
+	disStdTextElement: any,
+	sortableOptionsFollowUpView: TipUiSortableOptions,
+	sortableOptionsReinspectionResultView: TipUiSortableOptions,
+	sortableOptionsEffectivityView: TipUiSortableOptions,
+	sortableOptionsD6PermanentCorrectiveView: TipUiSortableOptions,
+	sortableOptionsPopupView: TipUiSortableOptions,
+	standardTextGridContainer: string = 'standardTextGridContainer',
+	standardTextGridConfig: TipGridConfig<GStandardText>,
+	standardTextGridData: GStandardText[],
+	savedDataWarningMsgs: any[],
+	followupAttachSettings: TipAttachmentSettings,
+	standardTextAttachSettings: TipAttachmentSettings,
+	followUpView: TipQaUiElement[] = [],
+	reinspectionResultView: TipQaUiElement[] = [],
+	effectivityView: TipQaUiElement[] = [],
+	d6PermanentCorrectiveView: TipQaUiElement[] = [],
+	thisContext: any,
 	lookUp: {};
-	folStdTextElement: any;
-	caFlwUpPrevStatus: any;
-	hasTaskPlans: boolean;
-	caRecordOrig: ExtendedCaRecord;
-	standardTextModalValue: string;
-    standardTextAttachTemplate: number;
-	continueWithoutSaving: boolean;
-	prevFollowUpAttachGrp: number;
+	folStdTextElement: any,
+	caFlwUpPrevStatus: any,
+	hasTaskPlans: boolean,
+	caRecordOrig: ExtendedCaRecord,
+	standardTextModalValue: string,
+    standardTextAttachTemplate: number,
+	continueWithoutSaving: boolean,
+	prevFollowUpAttachGrp: number,
     comingfromProcess: boolean = false;
 
-	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+	@ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
 	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 	@ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     
 	@ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-		this.dataSegmentFindForm.componentSetter(element)
+		this.dataSegmentFindForm.componentSetter(element);
 	}
 	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
 	@ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
@@ -207,10 +207,10 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         }
 
         this.folStdTextElement = {
-            "id":         "tafolstdtext",
+            "id": "tafolstdtext",
             "isReadOnly": true,
             "dataSource": this,
-            "bindValue":  "standardTextModalValue"
+            "bindValue": "standardTextModalValue"
         };
 		if (this.isFromCaUIConfig && this.userData.isWebAdmin) {
 			this.adminUiDrawer.handleAdminUIPaneOpenClose("CAFollowUpParentId", false);
@@ -230,7 +230,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         this.caPwadmin = this.domain.getCaPwadmin();
     }
 
-	/** bindDataToScreen binds the CA information to the UI: Fields, grids and the CA Objective attachment bar. */
+	/** bindDataToScreen binds the CA information to the UI!: Fields, grids and the CA Objective attachment bar. */;
 	bindDataToScreen(): void {
 		this.caRecord = this.caData.caResults ? this.caData.caResults : this.caRecord;
         this.prevFollowUpAttachGrp = this.caRecord?.attachGrpFlw;
@@ -265,12 +265,12 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         let params: StandardTextListRequestDTO = {
             "standardText": {
                 "appliesToCaFollowup": 'T',
-                "businessUnit":        this.userData.businessUnit,
-                "RStatus":             'A',
-                "shortDesc":           followUpDesc
+                "businessUnit": this.userData.businessUnit,
+                "RStatus": 'A',
+                "shortDesc": followUpDesc
             },
             "businessUnit": this.userData.businessUnit,
-            "rStatus":      'A'
+            "rStatus": 'A'
         };
 
         return firstValueFrom(this.caFollowUpService.getStandardTextList(params)).then( data => {
@@ -286,27 +286,27 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	initAttachmentBars () {
         let isViewOnly = this.isFromCaUIConfig || this.isViewOnlyUIConfig();
         this.followupAttachSettings = {
-            "isViewOnly":          isViewOnly,
-            "moduleType":          "CA",
+            "isViewOnly": isViewOnly,
+            "moduleType": "CA",
             "canInsertAttachment": !isViewOnly,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.standardTextAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "G",
+            "isViewOnly": true,
+            "moduleType": "G",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars( this.followupAttachSettings );
@@ -365,10 +365,10 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             let caTypeRev = this.caType ? this.caType.typeRev : null;
             let caTypeBusinessUnit = this.caType ? this.caType.businessUnit : null;
             let params = {
-                "loginId":      this.userData.loginId,
-                "screenName":   this.name,
-                "typeCode":     caType,
-                "typeRev":      caTypeRev,
+                "loginId": this.userData.loginId,
+                "screenName": this.name,
+                "typeCode": caType,
+                "typeRev": caTypeRev,
                 "businessUnit": caTypeBusinessUnit
             };
             super.loadUILayout(params).then(result => {
@@ -485,289 +485,289 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         this.popupView = [];
         this.followUpView = [
             {
-                "id":                      "caFlwOk",
-                "elementType":             "checkbox",
-                "displayLabelID":          "VERIFIED",
-                "isVisible":               true,
-                "isReadOnly":              false,
-				"dataSource": 	  		   this.caRecord,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caFlwOk",
-                "isRequired":              true,
-                "drawRedBorder":           false,
-                "embeddedHtml":            false,
-                "ngChangeEvent":           this.setResetVerified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "caFlwOk",
+                "elementType": "checkbox",
+                "displayLabelID": "VERIFIED",
+                "isVisible": true,
+                "isReadOnly": false,
+				"dataSource": this.caRecord,
+                "dataSourceName": "caRecord",
+                "bindValue": "caFlwOk",
+                "isRequired": true,
+                "drawRedBorder": false,
+                "embeddedHtml": false,
+                "ngChangeEvent": this.setResetVerified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "VERIFIED"
+                "helpdoc_key": "VERIFIED"
             },
             {
-                "id":                      "caFlwDate",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_VERIFIED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-				"dataSource": 	  		   this.caRecord,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caFlwDate",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "caFlwDate",
+                "elementType": "date",
+                "displayLabelID": "DATE_VERIFIED",
+                "isVisible": true,
+                "isReadOnly": true,
+				"dataSource": this.caRecord,
+                "dataSourceName": "caRecord",
+                "bindValue": "caFlwDate",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_VERIFIED"
+                "helpdoc_key": "DATE_VERIFIED"
             },
             {
-                "id":                      "caFlwWho",
-                "elementType":             "input",
-                "displayLabelID":          "VERIFIED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-				"dataSource": 	  		   this.caRecord,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caFlwWho",
-                "isDrilldown":             true,
-                "drilldownClickEvent":	   this.drilldownCaFlwWho.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "caFlwWho",
+                "elementType": "input",
+                "displayLabelID": "VERIFIED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+				"dataSource": this.caRecord,
+                "dataSourceName": "caRecord",
+                "bindValue": "caFlwWho",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownCaFlwWho.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "VERIFIED_BY"
+                "helpdoc_key": "VERIFIED_BY"
             },
             {
-                "id":                      "caFlwActionDue",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_ACTION_DUE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-				"dataSource": 	  		   this.caRecord,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caFlwActionDue",
-                "ngChangeEvent":       	   this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "caFlwActionDue",
+                "elementType": "date",
+                "displayLabelID": "DATE_ACTION_DUE",
+                "isVisible": true,
+                "isReadOnly": false,
+				"dataSource": this.caRecord,
+                "dataSourceName": "caRecord",
+                "bindValue": "caFlwActionDue",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_ACTION_DUE"
+                "helpdoc_key": "DATE_ACTION_DUE"
             },
             {
-                "id":                      "flwWhoModified",
-                "elementType":             "input",
-                "displayLabelID":          "REVISED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-				"dataSource": 	  		   this.caRecord,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "flwWhoModified",
-                "isDrilldown":             true,
-                "drilldownClickEvent": 	   this.drilldownWhoModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "flwWhoModified",
+                "elementType": "input",
+                "displayLabelID": "REVISED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+				"dataSource": this.caRecord,
+                "dataSourceName": "caRecord",
+                "bindValue": "flwWhoModified",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownWhoModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":                      "flwDateModified",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_REVISED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-				"dataSource": 	  		   this.caRecord,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "flwDateModified",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "flwDateModified",
+                "elementType": "date",
+                "displayLabelID": "DATE_REVISED",
+                "isVisible": true,
+                "isReadOnly": true,
+				"dataSource": this.caRecord,
+                "dataSourceName": "caRecord",
+                "bindValue": "flwDateModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":                      "followupText",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "FOLLOW_UP_COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "width":                   'col-xs-12 col-sm-12 col-md-8',
-                "attachmentSettings":  	   this.followupAttachSettings,
-                "attachmentSaveEvent":     this.saveFollowupAttachments.bind(this),
-                "ngChangeEvent":       	   this.updateFollowupText.bind(this),
-				"dataSource": 	  		   this.caRecord,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "followupText",
-                "zoomMemoEvent":       		this.openZoomMemoFormCaFollowUp.bind(this),
-                "disableResize":           this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "followupText",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "FOLLOW_UP_COMMENTS",
+                "isVisible": true,
+                "isReadOnly": false,
+                "width": 'col-xs-12 col-sm-12 col-md-8',
+                "attachmentSettings": this.followupAttachSettings,
+                "attachmentSaveEvent": this.saveFollowupAttachments.bind(this),
+                "ngChangeEvent": this.updateFollowupText.bind(this),
+				"dataSource": this.caRecord,
+                "dataSourceName": "caRecord",
+                "bindValue": "followupText",
+                "zoomMemoEvent": this.openZoomMemoFormCaFollowUp.bind(this),
+                "disableResize": this.isFromCaUIConfig || this.isViewOnlyUIConfig(),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "FOLLOW_UP_COMMENTS"
+                "helpdoc_key": "FOLLOW_UP_COMMENTS"
             }
     ];
         this.reinspectionResultView = [
             {
-                "id":                      "caReinOh",
-                "elementType":             "number",
-                "displayLabelID":          "ON_HAND",
-                "isVisible":               true,
-                "isReadOnly":              this.isFromCaUIConfig && this.caTypeDomain && this.caTypeDomain.isScreenReadOnly ? true : false,
-                "dataSource": 	  		   this.caRecord,
-				"dataSourceName":          "caRecord",
-                "bindValue":               "caReinOh",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "caReinOh",
+                "elementType": "number",
+                "displayLabelID": "ON_HAND",
+                "isVisible": true,
+                "isReadOnly": this.isFromCaUIConfig && this.caTypeDomain && this.caTypeDomain.isScreenReadOnly ? true : false,
+                "dataSource": this.caRecord,
+				"dataSourceName": "caRecord",
+                "bindValue": "caReinOh",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "REINSPECTION_RESULTS_GB"
+                "helpdoc_key": "REINSPECTION_RESULTS_GB"
             },
             {
-                "id":                      "caReinAcc",
-                "elementType":             "number",
-                "displayLabelID":          "ACCEPTED",
-                "isVisible":               true,
-                "isReadOnly":              this.isFromCaUIConfig && this.caTypeDomain && this.caTypeDomain.isScreenReadOnly ? true : false,
-                "dataSource": 	  		   this.caRecord,
-				"dataSourceName":          "caRecord",
-                "bindValue":               "caReinAcc",
-                "ngChangeEvent":       	   this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "caReinAcc",
+                "elementType": "number",
+                "displayLabelID": "ACCEPTED",
+                "isVisible": true,
+                "isReadOnly": this.isFromCaUIConfig && this.caTypeDomain && this.caTypeDomain.isScreenReadOnly ? true : false,
+                "dataSource": this.caRecord,
+				"dataSourceName": "caRecord",
+                "bindValue": "caReinAcc",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "REINSPECTION_RESULTS_GB"
+                "helpdoc_key": "REINSPECTION_RESULTS_GB"
             },
             {
-                "id":                      "caReinDiscr",
-                "elementType":             "number",
-                "displayLabelID":          "DISCREPANT",
-                "isVisible":               true,
-                "isReadOnly":              this.isFromCaUIConfig && this.caTypeDomain && this.caTypeDomain.isScreenReadOnly ? true : false,
-                "dataSource": 	  		   this.caRecord,
-				"dataSourceName":          "caRecord",
-                "bindValue":               "caReinDiscr",
-                "ngChangeEvent":       	   this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "caReinDiscr",
+                "elementType": "number",
+                "displayLabelID": "DISCREPANT",
+                "isVisible": true,
+                "isReadOnly": this.isFromCaUIConfig && this.caTypeDomain && this.caTypeDomain.isScreenReadOnly ? true : false,
+                "dataSource": this.caRecord,
+				"dataSourceName": "caRecord",
+                "bindValue": "caReinDiscr",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "REINSPECTION_RESULTS_GB"
+                "helpdoc_key": "REINSPECTION_RESULTS_GB"
             }
     ];
         this.effectivityView = [
             {
-                "id":                      "caDateEff",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_EFFECTIVE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-				"dataSource": 	  		   this.caRecord,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caDateEff",
-                "ngChangeEvent":       	   this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "caDateEff",
+                "elementType": "date",
+                "displayLabelID": "DATE_EFFECTIVE",
+                "isVisible": true,
+                "isReadOnly": false,
+				"dataSource": this.caRecord,
+                "dataSourceName": "caRecord",
+                "bindValue": "caDateEff",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_EFFECTIVE_LOCAL"
+                "helpdoc_key": "DATE_EFFECTIVE_LOCAL"
             },
             {
-                "id":                      "caEffectQty",
-                "elementType":             "number",
-                "displayLabelID":          "QUANTITY_EFFECTIVE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-				"dataSource": 	  		   this.caRecord,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caEffectQty",
-                "ngChangeEvent":       	   this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "caEffectQty",
+                "elementType": "number",
+                "displayLabelID": "QUANTITY_EFFECTIVE",
+                "isVisible": true,
+                "isReadOnly": false,
+				"dataSource": this.caRecord,
+                "dataSourceName": "caRecord",
+                "bindValue": "caEffectQty",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "QUANTITY_EFFECTIVE_LOCAL"
+                "helpdoc_key": "QUANTITY_EFFECTIVE_LOCAL"
             },
             {
-                "id":                      "caEffectUnit",
-                "elementType":             "input",
-                "displayLabelID":          "UNIT_EFFECTIVE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-				"dataSource": 	  		   this.caRecord,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "caEffectUnit",
-                "ngChangeEvent":       	   this.dataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "caEffectUnit",
+                "elementType": "input",
+                "displayLabelID": "UNIT_EFFECTIVE",
+                "isVisible": true,
+                "isReadOnly": false,
+				"dataSource": this.caRecord,
+                "dataSourceName": "caRecord",
+                "bindValue": "caEffectUnit",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "UNIT_EFFECTIVE_LOCAL"
+                "helpdoc_key": "UNIT_EFFECTIVE_LOCAL"
             }
     ];
 
         this.d6PermanentCorrectiveView = [
             {
-                "id":                      "pcaEffectivityVerified",
-                "elementType":             "checkbox",
-                "displayLabelID":          "PCA_EFFECTIVITY_VERI",
-                "isVisible":               true,
-                "isReadOnly":              false,
-				"dataSource": 	  		   this.caRecord,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "pcaEffectivityVerified",
-                "isRequired":              this.caType && this.caType.effectiveness === 'T' && this.caType.typeStyle === 'T',
-                "drawRedBorder":           false,
-                "ngChangeEvent":       	   this.setResetPca.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "pcaEffectivityVerified",
+                "elementType": "checkbox",
+                "displayLabelID": "PCA_EFFECTIVITY_VERI",
+                "isVisible": true,
+                "isReadOnly": false,
+				"dataSource": this.caRecord,
+                "dataSourceName": "caRecord",
+                "bindValue": "pcaEffectivityVerified",
+                "isRequired":              this.caType && this.caType.effectiveness === 'T' && this.caType.typeStyle === 'T';
+                "drawRedBorder": false,
+                "ngChangeEvent": this.setResetPca.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "pcaVerifiedBy",
-                "elementType":             "input",
-                "displayLabelID":          "PCA_VERIFIED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-				"dataSource": 	  		   this.caRecord,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "pcaVerifiedBy",
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownPCAVerifiedBy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "pcaVerifiedBy",
+                "elementType": "input",
+                "displayLabelID": "PCA_VERIFIED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+				"dataSource": this.caRecord,
+                "dataSourceName": "caRecord",
+                "bindValue": "pcaVerifiedBy",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownPCAVerifiedBy.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "datePcaVerified",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_PCA_VERIFIED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-				"dataSource": 	  		   this.caRecord,
-                "dataSourceName":          "caRecord",
-                "bindValue":               "datePcaVerified",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "datePcaVerified",
+                "elementType": "date",
+                "displayLabelID": "DATE_PCA_VERIFIED",
+                "isVisible": true,
+                "isReadOnly": true,
+				"dataSource": this.caRecord,
+                "dataSourceName": "caRecord",
+                "bindValue": "datePcaVerified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false
             }
     ];
@@ -975,15 +975,15 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
 	processToWCL (reassignTo?: string): void {
         let params = {
-            "nextState":    'WCL',
+            "nextState": 'WCL',
             "currentState": this.caRecord.caStatus,
-            "casn":         this.caRecord.casn,
+            "casn": this.caRecord.casn,
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "reassignTo":   reassignTo,
+            "loginId": this.userData.loginId,
+            "reassignTo": reassignTo
         };
 		this.correctiveActionService.processCa( params ).subscribe( data => {
-            let message = data.message;
+            let message = data.message,
 			if ( message ) {
 				if (message === "ASSIGN_LOGIN") {
 					this.forceLoginIdOpen(data.loginIdList);
@@ -1061,7 +1061,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
     isElementValid(element) {
         // TODO: Fix hlog usage - $log.info("isElementValid");
-        if (element.isRequired && (element.isCustomElement && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(this.customElementData[element.bindValue])))) {
+        if (element.isRequired && (element.isCustomElement && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F') || this.isNullOrEmpty(this.customElementData[element.bindValue]))) {)
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
             this.validData = false;
             if (element.elementType == 'number') {
@@ -1141,10 +1141,10 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 			let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
 	
 			let params = {
-				"loginId":      this.userData.loginId,
-				"screenName":   this.name,
-				"typeCode":     caType,
-				"typeRev":      typeRev,
+				"loginId": this.userData.loginId,
+				"screenName": this.name,
+				"typeCode": caType,
+				"typeRev": typeRev,
 				"businessUnit": this.caType.businessUnit,
 				"layoutObject": uiLayoutString
 			};
@@ -1198,9 +1198,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                             super.saveAndCleanup( coRecordParams, cleanup );
                             return Promise.resolve();
                         } else {
-                            return firstValueFrom(this.caFollowUpService.saveCaRecord( coRecordParams ))
-                                .then(data => {
-                                    let message = data.message;
+                            return firstValueFrom(this.caFollowUpService.saveCaRecord( coRecordParams )).then(data => {
+                                    let message = data.message,
                                     if ( message ) {
                                         if (this.vari[0][message]) {
                                             this.warningMessage = this.vari[0][message];
@@ -1328,9 +1327,9 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
     loadMemoText () {
         let followupMemoReqDto: any = {
-            "moduleType":   "CA",
-            "rStatus":      "A",
-            "mtsn":         this.caRecord.followupMtsn,
+            "moduleType": "CA",
+            "rStatus": "A",
+            "mtsn": this.caRecord.followupMtsn,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -1340,9 +1339,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             if ( followMemoText != null ) {
                 this.caRecord.followupText = followMemoText;
             } else {
-                this.caFollowUpService.getMemoText( followupMemoReqDto )
-                    .subscribe( data => {
-                        this.caRecord.followupText = data.text;
+                this.caFollowUpService.getMemoText( followupMemoReqDto ).subscribe( data => {
+                        this.caRecord.followupText = data.text,
                         this.domain.setMemoText( followupMemoReqDto.mtsn, data.text );
                     } );
             }
@@ -1354,17 +1352,16 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	getStandardTextMemo(selectedRowData: GStandardText): Promise<void> {
         // TODO: Fix hlog usage - $log.info( 'getStandardTextMemo()', JSON.stringify( selectedRowData ) );
         let standardTextMemoReqDto = {
-            "moduleType":   'G',
-            "rStatus":      "A",
-            "mtsn":         selectedRowData.standardTextMtsn,
+            "moduleType": 'G',
+            "rStatus": "A",
+            "mtsn": selectedRowData.standardTextMtsn,
             "businessUnit": selectedRowData.businessUnit
         };
 
         let memoTextPromise = Promise.resolve();
         if ( standardTextMemoReqDto.mtsn != null && standardTextMemoReqDto.mtsn != 0 ) {
-            memoTextPromise = firstValueFrom(this.caFollowUpService.getMemoText( standardTextMemoReqDto ))
-                .then( data => {
-                    this.standardTextModalValue = data.text;
+            memoTextPromise = firstValueFrom(this.caFollowUpService.getMemoText( standardTextMemoReqDto )).then( data => {
+                    this.standardTextModalValue = data.text
                 } );
         } else {
             this.standardTextModalValue = '';
@@ -1406,21 +1403,20 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.followupAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.followupAttachSettings.attachmentGrp;
 
-            responsePromise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO))
-                .then( result => {
-                    this.caRecord.attachGrpFlw = this.followupAttachSettings.attachmentGrp = result;
+            responsePromise = firstValueFrom(this.tipSharedService.angularDataService.copyAttachments(copyAttachmentsDTO)).then( result => {
+                    this.caRecord.attachGrpFlw = this.followupAttachSettings.attachmentGrp = result,
                     this.caRecord.isFollowupAttachmentRevised = 'T';
                 } );
         }
 
         switch (appendOrReplace) {
-            case "A":
+            case "A":;
                 this.caRecord.followupText = ( this.caRecord.followupText  || '' ) + '\n' + ( this.standardTextModalValue || '' );
                 break;
-            case "R":
+            case "R":;
                 this.caRecord.followupText =  ( this.standardTextModalValue || '' );
                 break;
-            default:
+            default:;
                 break;
         }
         this.updateFollowupText();
@@ -1450,11 +1446,11 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         let params: StandardTextListRequestDTO = {
             "standardText": {
                 "appliesToCaFollowup": 'T',
-                "businessUnit":        this.userData.businessUnit,
-                "RStatus":             'A'
+                "businessUnit": this.userData.businessUnit,
+                "RStatus": 'A'
             },
             "businessUnit": this.userData.businessUnit,
-            "rStatus":      'A'
+            "rStatus": 'A'
         };
         if (this.domain.caData?.caTypes?.useCaToStdText === 'T') {
             params.module = 'CA';
@@ -1538,7 +1534,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             if (cont) {
                 let params = {
                     "businessUnit": this.caRecord.businessUnit,
-                    "casn":         this.caRecord.casn
+                    "casn": this.caRecord.casn
                 };
                 let data = await this.caFollowUpService.isTaskPlansCompleted( params );
                 if ( data ) {
@@ -1556,7 +1552,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
 	openTaskPlanning () {
         let params = {
-            "fromState":      this.tipSharedService.stateInfoService.getCurrentState(),
+            "fromState": this.tipSharedService.stateInfoService.getCurrentState(),
             "screenReadOnly": !this.domain.userHasEditAccess  || !this.domain.relatedCaTypeAllowsEdit
         };
         this.router.navigate([this.navigationService.getRouteForState('app.correctiveaction.cataskplan')], { queryParams: params });
@@ -1620,12 +1616,11 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 
 	openZoomMemoFormCaFollowUp: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element)
+        this.zoomMemoForm.openZoomMemoForm(element);
     }
 
 	viewInfoDrilldown(drilldownValue: any, caption: string, drilldownType: InfoDrillDownType, drilldownValue2?: string) {
-        this.domain.infoDrillDown.loadComponent()
-            .then(component => {
+        this.domain.infoDrillDown.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
                     drilldownValue: drilldownValue,
@@ -1734,24 +1729,23 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
     allowEditPopup(): boolean {
-        return !this.getIsStatusViewOnly()
+        return !this.getIsStatusViewOnly();
             && (this.caRecord.caStatus == 'WFL'
-                || (!['CLS', 'VD'].includes(this.caRecord.caStatus) && this.caData.caTypes.editPopupWoReverseFlw == 'T' && this.caPwadmin.alwEditWoRev == 'T')
+                || (!['CLS', 'VD'].includes(this.caRecord.caStatus) && this.caData.caTypes.editPopupWoReverseFlw == 'T' && this.caPwadmin.alwEditWoRev == 'T');
                 || (this.caRecord.caStatus == 'CLS' && this.caData.caTypes.editPopupWoReverseFlw == 'T' && this.caPwadmin.alwEditWoRevCls == 'T'));
     }
 
 	 cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 if (transitionInfo) {
                     //Warn user if leaving without saving
                     if ((!this.isFromCaUIConfig && this.caRecord && this.caRecord.casn && this.domain.getIsCaUpdating() && !this.continueWithoutSaving) ||
                         (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving)) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-						.then(response => {
+						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 								this.contWithoutSave();
 							} 
@@ -1779,15 +1773,15 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                     this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                 }
                 break;
-            case "tip:download":
+            case "tip!: download":;
                 if ( this.followupAttachSettings.viewingDoc ) {
                     this.followupAttachSettings.viewingDoc = false;
                 }
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup();
                 if ( this.caRecord && this.caRecord.casn > 0 ) {
                     this.saveData( true );
@@ -1802,7 +1796,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
     }
 
 	shouldDisableStandardTextButton(): boolean {
-        return this.isStatusViewOnly || !this.caRecord || this.isCaStatusInWflPrevStatus(this.caRecord.caStatus)
+        return this.isStatusViewOnly || !this.caRecord || this.isCaStatusInWflPrevStatus(this.caRecord.caStatus);
             || !(this.caRecord.caStatus == "WFL" || (this.caType?.editFlwCommOnFlwTab == "T" && this.canEditWithoutReverse));
     }
 

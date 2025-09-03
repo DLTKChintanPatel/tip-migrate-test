@@ -12,7 +12,7 @@ import { SmRatingHistoryComponent } from "./smRatingHistory.components";
   };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { SmRatingHistoryComponent } from "./smRatingHistory.components";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/smratinghistory'])
+// this.router.navigate(['/smratinghistory']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('smRatingHistory')])
+// this.router.navigate([this.navigationService.getRouteForState('smRatingHistory')]);

@@ -23,7 +23,7 @@ import { RskTypeCommentsService } from "./rskTypeComments.svc";
         CommonModule,
         DxHtmlEditorModule,        FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ]    
 })
 export class RskTypeCommentsComponent extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskTypeAttachmentSettings: TipAttachmentSettings;
@@ -60,15 +60,15 @@ export class RskTypeCommentsComponent extends RskTypeCommonController implements
 
     initializeAttachmentBar(): void {
         this.rskTypeAttachmentSettings = {
-            "isViewOnly":          this.domain.isScreenReadOnly,
-            "moduleType":          "RSK",
+            "isViewOnly": this.domain.isScreenReadOnly,
+            "moduleType": "RSK",
             "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       this.domain.currentSelectedRecord.attachmentGrp,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": this.domain.currentSelectedRecord.attachmentGrp,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.rskTypeAttachmentSettings);
         this.domain.allAttachmentBars = [ this.rskTypeCommentsAttachmentsComponent ];
@@ -82,9 +82,9 @@ export class RskTypeCommentsComponent extends RskTypeCommonController implements
     loadRskTypeComments(): void {
         if (this.domain.currentSelectedRecord && !this.domain.isCommentsUpdated) {
             let params: MemoRequestDTO = {
-                "moduleType":   "RSK",
-                "rStatus":      "A",
-                "mtsn":         this.domain.currentSelectedRecord.commentsMtsn,
+                "moduleType": "RSK",
+                "rStatus": "A",
+                "mtsn": this.domain.currentSelectedRecord.commentsMtsn,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
             if (params.mtsn != null && params.mtsn != 0) {

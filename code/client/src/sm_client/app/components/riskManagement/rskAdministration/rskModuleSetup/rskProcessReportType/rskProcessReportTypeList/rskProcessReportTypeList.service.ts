@@ -6,7 +6,7 @@ import {AngularDataService} from "src/sm_client/app/common/dataservice/angularDa
 import {BaseRequestDTO} from "src/sm_client/app/common/dataservice/dto/baseRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class RskProcessReportTypeListService {
@@ -25,124 +25,124 @@ export class RskProcessReportTypeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'rskProcessReportTypeListGrid1',
+				"id": 'rskProcessReportTypeListGrid1',
                 "alignment": 'center',
                 "dataField": 'rskRptType',
-                "caption":   lang['REPORT_SETUP_TYPE']
+                "caption": lang['REPORT_SETUP_TYPE']
             },
             {
-				"id":	'rskProcessReportTypeListGrid2',
+				"id": 'rskProcessReportTypeListGrid2',
                 "alignment": 'center',
                 "dataField": 'rskRptTypeOrder',
-                "caption":   lang['REPORT_SETUP_ORDER']
+                "caption": lang['REPORT_SETUP_ORDER']
             },
             {
-				"id":	'rskProcessReportTypeListGrid3',
+				"id": 'rskProcessReportTypeListGrid3',
                 "alignment": 'center',
                 "dataField": 'showReportTitle',
-                "caption":   lang['SHOW_REPORT_TITLE_APP']
+                "caption": lang['SHOW_REPORT_TITLE_APP']
             },
             {
-				"id":	'rskProcessReportTypeListGrid4',
+				"id": 'rskProcessReportTypeListGrid4',
                 "alignment": 'center',
                 "dataField": 'reportTitle',
-                "caption":   lang['SHOW_REPORT_TITLE']
+                "caption": lang['SHOW_REPORT_TITLE']
             },
             {
-				"id":	'rskProcessReportTypeListGrid5',
+				"id": 'rskProcessReportTypeListGrid5',
                 "alignment": 'center',
                 "dataField": 'showAttention',
-                "caption":   lang['SHOW_ATTENTION_LINE']
+                "caption": lang['SHOW_ATTENTION_LINE']
             },
             {
-				"id":	'rskProcessReportTypeListGrid6',
+				"id": 'rskProcessReportTypeListGrid6',
                 "alignment": 'center',
                 "dataField": 'attention',
-                "caption":   lang['ATTENTION_LINE']
+                "caption": lang['ATTENTION_LINE']
             },
             {
-				"id":	'rskProcessReportTypeListGrid7',
+				"id": 'rskProcessReportTypeListGrid7',
                 "alignment": 'center',
                 "dataField": 'showIntroMtsn',
-                "caption":   lang['SHOW_INTRODUCTION_APP']
+                "caption": lang['SHOW_INTRODUCTION_APP']
             },
             {
-				"id":	'rskProcessReportTypeListGrid8',
+				"id": 'rskProcessReportTypeListGrid8',
                 "alignment": 'center',
                 "dataField": 'dfltLinesHeader',
-                "caption":   lang['LINES_AFTER_TITLE']
+                "caption": lang['LINES_AFTER_TITLE']
             },
             {
-				"id":	'rskProcessReportTypeListGrid9',
+				"id": 'rskProcessReportTypeListGrid9',
                 "alignment": 'center',
                 "dataField": 'dfltLinesBody',
-                "caption":   lang['LINES_AFTER_BODY']
+                "caption": lang['LINES_AFTER_BODY']
             },
             {
-				"id":	'rskProcessReportTypeListGrid10',
+				"id": 'rskProcessReportTypeListGrid10',
                 "alignment": 'center',
                 "dataField": 'dfltLinesFooter',
-                "caption":   lang['LINES_AFTER_CLOSE']
+                "caption": lang['LINES_AFTER_CLOSE']
             },
             {
-				"id":	'rskProcessReportTypeListGrid11',
+				"id": 'rskProcessReportTypeListGrid11',
                 "alignment": 'center',
                 "dataField": 'showProcessing',
-                "caption":   lang['SHOW_PROCESSING']
+                "caption": lang['SHOW_PROCESSING']
             },
             {
-				"id":	'rskProcessReportTypeListGrid12',
+				"id": 'rskProcessReportTypeListGrid12',
                 "alignment": 'center',
                 "dataField": 'showApprovals',
-                "caption":   lang['SHOW_APPROVALS']
+                "caption": lang['SHOW_APPROVALS']
             },
             {
-				"id":	'rskProcessReportTypeListGrid13',
+				"id": 'rskProcessReportTypeListGrid13',
                 "alignment": 'center',
                 "dataField": 'showClosure',
-                "caption":   lang['SHOW_CLOSURE']
+                "caption": lang['SHOW_CLOSURE']
             },
             {
-				"id":	'rskProcessReportTypeListGrid14',
+				"id": 'rskProcessReportTypeListGrid14',
                 "alignment": 'center',
                 "dataField": 'showActionHist',
-                "caption":   lang['SHOW_ACTION_HISTORY']
+                "caption": lang['SHOW_ACTION_HISTORY']
             },
             {
-				"id":	'rskProcessReportTypeListGrid15',
+				"id": 'rskProcessReportTypeListGrid15',
                 "alignment": 'center',
                 "dataField": 'showCloseMtsn',
-                "caption":   lang['SHOW_CLOSING']
+                "caption": lang['SHOW_CLOSING']
             },
             {
-				"id":	'rskProcessReportTypeListGrid16',
+				"id": 'rskProcessReportTypeListGrid16',
                 "alignment": 'center',
                 "dataField": 'showAuthor',
-                "caption":   lang['SHOW_AUTHOR_APP']
+                "caption": lang['SHOW_AUTHOR_APP']
             },
             {
-				"id":	'rskProcessReportTypeListGrid17',
+				"id": 'rskProcessReportTypeListGrid17',
                 "alignment": 'center',
                 "dataField": 'author',
-                "caption":   lang['AUTHOR']
+                "caption": lang['AUTHOR']
             },
             {
-				"id":	'rskProcessReportTypeListGrid18',
+				"id": 'rskProcessReportTypeListGrid18',
                 "alignment": 'center',
                 "dataField": 'showAuthTitle',
-                "caption":   lang['SHOW_AUTHORS_TITLE_APP']
+                "caption": lang['SHOW_AUTHORS_TITLE_APP']
             },
             {
-				"id":	'rskProcessReportTypeListGrid19',
+				"id": 'rskProcessReportTypeListGrid19',
                 "alignment": 'center',
                 "dataField": 'authTitle',
-                "caption":   lang['SHOW_AUTHORS_TITLE']
+                "caption": lang['SHOW_AUTHORS_TITLE']
             },
             {
-				"id":	'rskProcessReportTypeListGrid20',
+				"id": 'rskProcessReportTypeListGrid20',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             }
         ];
         return columns;

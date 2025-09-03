@@ -39,21 +39,21 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         FormsModule,
         LanguageOptionsComponent,
         GenericHistory
-    ],    
+    ]    
 })
 export class ChActionHistoryComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService;
-    stateName: string;
-    warningMessage: string;
-    chActionHistoryGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    chActionHistoryGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    chActionHistoryData: ChAging[];
-    count: number;
-    currentActionHistoryComments: string;
-    screenIsViewOnly: boolean;
-    navigationService: NavigationService;
-    chActionHistoryGridConfig: TipGridConfig<ChAging>;
-    chActionHistoryGridHelper: TipPivotGridHelper;
+    messageDialogBoxService: MessageDialogBoxService,
+    stateName: string,
+    warningMessage: string,
+    chActionHistoryGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    chActionHistoryGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    chActionHistoryData: ChAging[],
+    count: number,
+    currentActionHistoryComments: string,
+    screenIsViewOnly: boolean,
+    navigationService: NavigationService,
+    chActionHistoryGridConfig: TipGridConfig<ChAging>,
+    chActionHistoryGridHelper: TipPivotGridHelper,
     commentsAttachSettings: TipAttachmentSettings;
     @ViewChild(GridComponent) chActionHistoryDataGrid: GridComponent;
     @ViewChild('instructionsMemo') htmlEditorComponent: DxHtmlEditorComponent;
@@ -93,7 +93,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
 
         this.screenIsViewOnly = true;
         if ( !isNullOrEmptyZeroAsNotNull(this.userData.suppliers) && lodash.size(this.userData.suppliers) > 0 ) {
-            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getPreviousState()]));
+            this.router.navigate([this.navigationService.getRouteForState(this.tipSharedService.stateInfoService.getPreviousState()]);
         } else {
         //if((this.userData.menuAccessMap.CHfrmChProcess65 && this.userData.menuAccessMap.CHfrmChProcess65!='N')){
             if ( this.vari ) {
@@ -105,7 +105,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
                 } );
             }
             this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
-                this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+                this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName }).then(() => window.location.reload());
             });
         }
     }
@@ -126,7 +126,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
             } );
         }
         this.subscribeToEventQueueService(this.domain, 'CH_RECORD_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName }).then(() => window.location.reload());
         });
         this.loadData();
     }
@@ -137,7 +137,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
             this.checkRecordLockStatus(this.domain.chData.chRecord.chsn);
             this.getActionHistoryAttachmentSetting();
             let params: ChBaseDTO = {
-                "chsn":         this.domain.chData.chRecord.chsn,
+                "chsn": this.domain.chData.chRecord.chsn,
                 "businessUnit": this.userData.businessUnit
             };
             this.chActionHistoryService.getActionHistoryList( params ).subscribe( data =>{
@@ -190,15 +190,15 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
 
     getActionHistoryAttachmentSetting(record?: ChType): void {
         this.commentsAttachSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "CH",
+            "isViewOnly": true,
+            "moduleType": "CH",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       record && record.attachmentGrp ? record.attachmentGrp : 0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": record && record.attachmentGrp ? record.attachmentGrp : 0,
+            "viewingDoc": false
         };
 
     }
@@ -213,7 +213,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                // this.domain.findFormLoaded.tipinfodrilldownform = true;
+                // this.domain.findFormLoaded.tipinfodrilldownform = true,
                 this.showInfoDrillDown(this.vari[0].ACTION_BY, {
                     drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: data.actionBy,
@@ -227,20 +227,20 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
         let doLogout: boolean = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange":;
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 // this.saveData();
                 if ( ( !transitionInfo.goingToState.includes( "app.complainthandling" ) 
-                    || transitionInfo.goingToState.includes( "app.complainthandling.chlist" ) ) 
+                    || transitionInfo.goingToState.includes( "app.complainthandling.chlist" ) );
                     && this.domain.chData?.chRecord?.chsn ) {
                     super.unlockCh( this.domain.chData.chRecord.chsn );
                 }
                 break;
-            case "unloadHandler":
+            case "unloadHandler":;
                 super.cleanup("unloadHandler");
                 break;
-            case "tip:logout":
+            case "tip!: logout":;
                 super.cleanup();
                 if ( this.domain.chData?.chRecord?.chsn > 0 ) {
                     super.unlockCh(this.domain.chData.chRecord.chsn, true);
@@ -256,7 +256,7 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
         editorConfig.height = 350;
         editorConfig.readOnly = true;
         editorConfig.bindingOptions = {
-            "value":    'currentActionHistoryComments',
+            "value": 'currentActionHistoryComments',
             "readOnly": 'true',
             "disabled": 'false'
         };

@@ -21,7 +21,7 @@ import { FmeTrackingReportModule } from './fmeTrackingReport/fmeTrackingReport.m
   }
 ]),
         FmeReports
-    ],
+    ]
 })
 class FmeReportsModule { }
 

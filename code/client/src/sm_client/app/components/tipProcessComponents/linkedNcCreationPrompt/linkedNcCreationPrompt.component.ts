@@ -75,20 +75,20 @@ export type LinkedNcCreationLineLetterType = LinkedNcCreationLetterTypeForCh;
 export type LinkedNcCreationLetterCommonType =  NcLineItem & {
     letter?: string
     defectCode?: string
-    ncDesc?: string,
+    ncDesc?: string
 }
 
 export type LinkedNcCreationParentRecordType = (GtRepair | ExtendedChRecordType) & {[key: string]: any}; // TODO Migration: add other record types when they are migrated
 
 export type LinkedNcRecordCreateDataInfo = {
-    ncRecordParams: NcCreateAndUpdateRequestDTO;
-    parentLines: LinkedNcCreationLineLetterType[];
-    selectedLetters: LinkedNcCreationLineLetterType[];
-    letterFieldName: string;
-    parentRecord: LinkedNcCreationParentRecordType;
-    selectLinesNotSerialNumbers: boolean;
-    selectedFailedCriteria: RICriteriaRecordDTO[];
-    transactionList: RiTransactDTO[];
+    ncRecordParams: NcCreateAndUpdateRequestDTO,
+    parentLines: LinkedNcCreationLineLetterType[],
+    selectedLetters: LinkedNcCreationLineLetterType[],
+    letterFieldName: string,
+    parentRecord: LinkedNcCreationParentRecordType,
+    selectLinesNotSerialNumbers: boolean,
+    selectedFailedCriteria: RICriteriaRecordDTO[],
+    transactionList: RiTransactDTO[],
     inspOrigin: string;
 };
 
@@ -112,7 +112,7 @@ export type SerialMasterRecordType = {
 };
 
 export type LinkedNcEmittedEventsType = {
-    ncRecord: Nonconform;
+    ncRecord: Nonconform,
     selectedLetters: SerialListType & LinkedNcCreationLineLetterType[];
 }
 
@@ -125,7 +125,7 @@ export type SerialListType = ChSerialEvaluation[] & SnTransactionsDTO[] & RiTran
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 
 export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit {
@@ -133,50 +133,50 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     @Output() cancelCreationUnlock = new EventEmitter();
     @Output() createLinkedNcCallback: EventEmitter<LinkedNcEmittedEventsType> = new EventEmitter<LinkedNcEmittedEventsType>();
 
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
-    stateInfoService: StateInfoService;
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
+    stateInfoService: StateInfoService,
     currentStateName: string;
 
     ncTypeGridContainerLinkedNc: string = "ncTypeGridContainerLinkedNc";
     letterDataGridContainer: string = "serialListDataGridContainer";
     warningMessage: string;
 
-    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>;
+    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>,
     letterDataGridConfig: TipGridConfig<ChSerialEvaluation | SnTransactionsDTO>;
 
-    parentLines: LinkedNcCreationLineLetterType[];
-    serialList: SerialListType; /// TODO add type as per screen requirement
-    ncDataField: string;
-    parentModule: string;
-    letterFieldName: string;
-    parentRecord: LinkedNcCreationParentRecordType;
+    parentLines: LinkedNcCreationLineLetterType[],
+    serialList: SerialListType; /// TODO add type as per screen requirement;
+    ncDataField: string,
+    parentModule: string,
+    letterFieldName: string,
+    parentRecord: LinkedNcCreationParentRecordType,
     propertyMap: Map<string, string>;
-    allowLetterSelect: boolean;
-    defaultLine: LinkedNcCreationLineLetterType;
-    isSerialized: boolean;
-    lotControlled: boolean;
-    selectLinesNotSerialNumbers: boolean;
-    selectedFailedCriteria: RICriteriaRecordDTO[];
-    transactionList: RiTransactDTO[];
-    screenName: string;
-    isFromSfe: boolean;
-    moduleFk: number;
-    moduleRev: number;
-    moduleSn: number;
-    screenNameforCustomData: string;
-    moduleName: string;
+    allowLetterSelect: boolean,
+    defaultLine: LinkedNcCreationLineLetterType,
+    isSerialized: boolean,
+    lotControlled: boolean,
+    selectLinesNotSerialNumbers: boolean,
+    selectedFailedCriteria: RICriteriaRecordDTO[],
+    transactionList: RiTransactDTO[],
+    screenName: string,
+    isFromSfe: boolean,
+    moduleFk: number,
+    moduleRev: number,
+    moduleSn: number,
+    screenNameforCustomData: string,
+    moduleName: string,
     inspOrigin: string;
 
-    selectedLetters: SerialListType & LinkedNcCreationLineLetterType[];
-    ncLineList: Ncline[];
-    attachmentGrp: number;
-    customElementsData: ChCustomData[] & RiCustomData[] & DmCustomData[];
-    customDataDivArray: number[];
-    customElements: CustomElementDTO[];
-    ncTypeListGridData: NcTypeExtDTO[];
-    lettersForCreateNCListData: SerialListType;
+    selectedLetters: SerialListType & LinkedNcCreationLineLetterType[],
+    ncLineList: Ncline[],
+    attachmentGrp: number,
+    customElementsData: ChCustomData[] & RiCustomData[] & DmCustomData[],
+    customDataDivArray: number[],
+    customElements: CustomElementDTO[],
+    ncTypeListGridData: NcTypeExtDTO[],
+    lettersForCreateNCListData: SerialListType,
     ncTypeCode: string;
 
     @ViewChild('letterSelectForNc', { static: false }) letterSelectForNcElement: ElementRef;
@@ -204,7 +204,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             ($(id.nativeElement).find('.modal-content') as any).draggable({ "handle": '.modal-header' });
             $(id.nativeElement).on('show.bs.modal', function() {
                 $(this).find('.modal-body').css({
-                    'max-height': '100%'
+                    'max-height'!: '100%';
                 });
             });
         }
@@ -275,7 +275,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                     let newColumn : TipGridColumn = {
                         "alignment": 'center',
                         "dataField": this.letterFieldName,
-                        "caption":   this.lang.LETTER
+                        "caption": this.lang.LETTER
                     };
                     let columns : TipGridColumn[] = gridInstance.option("columns") as TipGridColumn[];
                     columns.push(newColumn);
@@ -343,7 +343,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     initNC() : void {
         let params : NcTypeRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "modLinkFrom":  this.parentModule
+            "modLinkFrom": this.parentModule
         };
         if (this.parentModule == "SN" && this.screenName == "TRACEABLE_ELEMENT_TRANSACTIONS") {
             params.typeSrClass = "P";
@@ -386,17 +386,17 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     /**Load custom element in screen */
     loadCustomElements() : Promise<void> {
         let params :  CustomElementGetRequestDTO = {
-            "moduleFk":     this.moduleFk,
-            "moduleRev":    this.moduleRev,
-            "moduleSn":     this.moduleSn,
+            "moduleFk": this.moduleFk,
+            "moduleRev": this.moduleRev,
+            "moduleSn": this.moduleSn,
             "businessUnit": this.parentRecord ? this.parentRecord.businessUnit : "",
-            "moduleName":   this.moduleName,
-            "screenName":   this.screenNameforCustomData
+            "moduleName": this.moduleName,
+            "screenName": this.screenNameforCustomData
         };
         this.customElements = [];
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.angularDataService.getAllCustomElements(params).pipe(map(response => response.body))).then(data => {
-                let message = data.message;
+                let message = data.message,
                 if (!message) {
                     this.customDataDivArray = [];
                     if (data.elements && data.elements.length > 0) {
@@ -420,13 +420,13 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         if (this.parentRecord && this.customDataDivArray && this.customDataDivArray.length > 0) {
             if (this.moduleName == "CH" && this.parentRecord.chsn) {
                 let params : ChCustomDataGetRequestDTO = {
-                    "elementId":    this.customDataDivArray,
-                    "chsn":         this.parentRecord.chsn,
-                    "screenName":   this.screenNameforCustomData,
+                    "elementId": this.customDataDivArray,
+                    "chsn": this.parentRecord.chsn,
+                    "screenName": this.screenNameforCustomData,
                     "businessUnit": this.parentRecord.businessUnit ? this.parentRecord.businessUnit : ""
                 };
                 return firstValueFrom(this.angularDataService.getSavedCustomElementDataForCh(params).pipe(map(response => response.body))).then(data => {
-                    let message = data.message;
+                    let message = data.message,
                     if (message) {
                         this.warningMessage = this.lang[message] ? this.lang[message] : message;
                         this.showWarningMessage(this.warningMessage);
@@ -438,13 +438,13 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 });
             } else if (this.moduleName == "RI" && this.parentRecord.risn) {
                 let params : RiCustomDataGetRequestDTO = {
-                    "elementId":    this.customDataDivArray,
-                    "risn":         this.parentRecord.risn,
-                    "screenName":   this.screenNameforCustomData,
+                    "elementId": this.customDataDivArray,
+                    "risn": this.parentRecord.risn,
+                    "screenName": this.screenNameforCustomData,
                     "businessUnit": this.parentRecord.businessUnit ? this.parentRecord.businessUnit : ""
                 };
                 return firstValueFrom(this.angularDataService.getSavedCustomElementDataForRi(params).pipe(map(response => response.body))).then(data => {
-                    let message = data.message;
+                    let message = data.message,
                     if (message) {
                         this.warningMessage = this.lang[message] ? this.lang[message] : message;
                         this.showWarningMessage(this.warningMessage);
@@ -456,13 +456,13 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 });
             } else if (this.moduleName == "DM" && this.parentRecord.dmsn) {
                 let params : DmCustomDataGetRequestDTO = {
-                    "elementId":    this.customDataDivArray,
-                    "dmsn":         this.parentRecord.dmsn,
-                    "screenName":   this.screenNameforCustomData,
+                    "elementId": this.customDataDivArray,
+                    "dmsn": this.parentRecord.dmsn,
+                    "screenName": this.screenNameforCustomData,
                     "businessUnit": this.parentRecord.businessUnit ? this.parentRecord.businessUnit : ""
                 };
                 return firstValueFrom(this.angularDataService.getSavedCustomElementDataForDM(params).pipe(map(response => response.body))).then(data => {
-                    let message = data.message;
+                    let message = data.message,
                     if (message) {
                         this.warningMessage = this.lang[message] ? this.lang[message] : message;
                         this.showWarningMessage(this.warningMessage);
@@ -500,13 +500,13 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
 
     copyAttachmentGrpFrmCustomData (element, moduleType: string) : Promise<void> {
         let customDataFromAttachSettings : AttachmentSettingsType = {
-            "moduleType":    "G",
-            "businessUnit":  "",
+            "moduleType": "G",
+            "businessUnit": "",
             "attachmentGrp": 0
         };
         let customDataToAttachSettings : AttachmentSettingsType = {
-            "moduleType":    "NC",
-            "businessUnit":  this.userData.businessUnit,
+            "moduleType": "NC",
+            "businessUnit": this.userData.businessUnit,
             "attachmentGrp": 0
         };
 
@@ -530,9 +530,8 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = customDataToAttachSettings.businessUnit;
             copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = customDataToAttachSettings.attachmentGrp;
 
-            return firstValueFrom(this.angularDataService.copyAttachments( copyAttachmentsDTO ))
-                .then( result => {
-                    this.attachmentGrp = result;
+            return firstValueFrom(this.angularDataService.copyAttachments( copyAttachmentsDTO )).then( result => {
+                    this.attachmentGrp = result
                 } );
         }
         return Promise.resolve();
@@ -554,73 +553,73 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 this.saveCustomElementsAttachment().then(() => {
                     //Return if no parentRecordSelected
                     let ncRecordParams : NcCreateAndUpdateRequestDTO = {
-                        "loginId":                 this.userData.loginId,
-                        "isLotControlled":         this.lotControlled,
-                        "isNcCreating":            true,
-                        "isNcUpdating":            false,
+                        "loginId": this.userData.loginId,
+                        "isLotControlled": this.lotControlled,
+                        "isNcCreating": true,
+                        "isNcUpdating": false,
                         "userAcceptedAllWarnings": true,
-                        "isSerialized":            this.isSerialized,
-                        "businessUnit":            this.userData.businessUnit,
-                        "ncsn":                    0,
+                        "isSerialized": this.isSerialized,
+                        "businessUnit": this.userData.businessUnit,
+                        "ncsn": 0,
                         "nonconformance":          {
-                            "ncType":               ncType.typeCode,
-                            "ncTypeRev":            ncType.typeRev,
-                            "ncStatus":             'NEW',
-                            "businessUnit":         this.userData.businessUnit,
-                            "ncsn":                 this.parentRecord.ncsn, //This is valid only if NC is created from NC
-                            "ncRecNum":             this.parentRecord[this.propertyMap.get("ncRecNum")] ? this.parentRecord[this.propertyMap.get("ncRecNum")] : '',
-                            "ncPn":                 this.parentRecord[this.propertyMap.get("ncPn")] ? this.parentRecord[this.propertyMap.get("ncPn")] : '',
-                            "ncPnRev":              this.parentRecord[this.propertyMap.get("ncPnRev")] ? this.parentRecord[this.propertyMap.get("ncPnRev")] : '',
-                            "ncPnDesc":             this.parentRecord[this.propertyMap.get("partDescription")] ? this.parentRecord[this.propertyMap.get("partDescription")] : '',
-                            "ncSupplier":           this.parentRecord[this.propertyMap.get("ncSupplier")] ? this.parentRecord[this.propertyMap.get("ncSupplier")] : '',
-                            "siteCode":             this.parentRecord[this.propertyMap.get("siteCode")] ? this.parentRecord[this.propertyMap.get("siteCode")] : '',
-                            "workOrder":            this.parentRecord[this.propertyMap.get("workOrder")] ? this.parentRecord[this.propertyMap.get("workOrder")] : '',
-                            "ncCommodity":          this.parentRecord[this.propertyMap.get("ncCommodity")] ? this.parentRecord[this.propertyMap.get("ncCommodity")] : '',
-                            "ncContract":           this.parentRecord[this.propertyMap.get("ncContract")] ? this.parentRecord[this.propertyMap.get("ncContract")] : '',
-                            "ncModelNumber":        this.parentRecord[this.propertyMap.get("ncModelNumber")] ? this.parentRecord[this.propertyMap.get("ncModelNumber")] : '',
-                            "ncProject":            this.parentRecord[this.propertyMap.get("ncProject")] ? this.parentRecord[this.propertyMap.get("ncProject")] : '',
-                            "ncPo":                 this.parentRecord[this.propertyMap.get("ncPo")] ? this.parentRecord[this.propertyMap.get("ncPo")] : '',
-                            "ncQtyNc":              this.allowLetterSelect ? this.selectedLetters.length : this.parentRecord[this.propertyMap.get("ncQtyNc")] ? this.parentRecord[this.propertyMap.get("ncQtyNc")] : 1,
-                            "ncLotQty":             this.parentRecord[this.propertyMap.get("ncLotQty")] ? this.parentRecord[this.propertyMap.get("ncLotQty")] : 1,
-                            "ncQtyInsp":            this.parentRecord[this.propertyMap.get("ncQtyInsp")] ? this.parentRecord[this.propertyMap.get("ncQtyInsp")] : 1,
-                            "ncLn":                 this.parentRecord[this.propertyMap.get("ncLn")] ? this.parentRecord[this.propertyMap.get("ncLn")] : 0, //PO Line Number
-                            "releaseNum":           this.parentRecord[this.propertyMap.get("releaseNum")] ? this.parentRecord[this.propertyMap.get("vreleaseNum")] : 0,
-                            "mslLevel":             this.parentRecord[this.propertyMap.get("mslLevel")] ? this.parentRecord[this.propertyMap.get("mslLevel")] : '',
-                            "ncPartCriticality":    this.parentRecord[this.propertyMap.get("ncPartCriticality")] ? this.parentRecord[this.propertyMap.get("ncPartCriticality")] : '',
-                            "ncPriority":           this.parentRecord[this.propertyMap.get("ncPriority")] ? this.parentRecord[this.propertyMap.get("ncPriority")] : '',
-                            "modLinkFrom":          this.parentModule,
-                            "modLinkSn":            this.parentRecord[this.propertyMap.get("modLinkSn")] ? this.parentRecord[this.propertyMap.get("modLinkSn")] : 0,
-                            "ncWhoResp":            this.userData.loginId,
-                            "ncLocation":           this.parentRecord[this.propertyMap.get("ncLocation")] ? this.parentRecord[this.propertyMap.get("ncLocation")] : '',
-                            "ncFactoryCode":        this.parentRecord[this.propertyMap.get("ncFactoryCode")] ? this.parentRecord[this.propertyMap.get("ncFactoryCode")] : '',
-                            "fracasIdentifier":     this.parentRecord[this.propertyMap.get("fracasIdentifier")] ? this.parentRecord[this.propertyMap.get("fracasIdentifier")] : '',
-                            "ncProgramcode":        this.parentRecord[this.propertyMap.get("ncProgramCode")] ? this.parentRecord[this.propertyMap.get("ncProgramCode")] : '',
-                            "ncSummary":            this.parentRecord[this.propertyMap.get("ncSummary")] ? this.parentRecord[this.propertyMap.get("ncSummary")] : '',
-                            "ncBuyer":              this.parentRecord[this.propertyMap.get("ncBuyer")] ? this.parentRecord[this.propertyMap.get("ncBuyer")] : '',
-                            "ncSupPn":              this.parentRecord[this.propertyMap.get("ncSupPn")] ? this.parentRecord[this.propertyMap.get("ncSupPn")] : '',
-                            "mfgPartNumber":        this.parentRecord[this.propertyMap.get("mfgPartNumber")] ? this.parentRecord[this.propertyMap.get("mfgPartNumber")] : '',
-                            "ncDrawNum":            this.parentRecord[this.propertyMap.get("ncDrawNum")] ? this.parentRecord[this.propertyMap.get("ncDrawNum")] : '',
-                            "ncDrawRev":            this.parentRecord[this.propertyMap.get("ncDrawRev")] ? this.parentRecord[this.propertyMap.get("ncDrawRev")] : '',
-                            "workCenter":           this.parentRecord[this.propertyMap.get("workCenter")] ? this.parentRecord[this.propertyMap.get("workCenter")] : '',
-                            "planner":              this.parentRecord[this.propertyMap.get("planner")] ? this.parentRecord[this.propertyMap.get("planner")] : '',
-                            "lotNumber":            this.parentRecord[this.propertyMap.get("lotNumber")] ? this.parentRecord[this.propertyMap.get("lotNumber")] : '',
-                            "productGroup":         this.parentRecord[this.propertyMap.get("productGroup")] ? this.parentRecord[this.propertyMap.get("productGroup")] : '',
-                            "productSubgroup":      this.parentRecord[this.propertyMap.get("productSubgroup")] ? this.parentRecord[this.propertyMap.get("productSubgroup")] : '',
-                            "customerNumber":       this.parentRecord[this.propertyMap.get("customerNumber")] ? this.parentRecord[this.propertyMap.get("customerNumber")] : '',
-                            "salesOrderNumber":     this.parentRecord[this.propertyMap.get("salesOrderNumber")] ? this.parentRecord[this.propertyMap.get("salesOrderNumber")] : '',
+                            "ncType": ncType.typeCode,
+                            "ncTypeRev": ncType.typeRev,
+                            "ncStatus": 'NEW',
+                            "businessUnit": this.userData.businessUnit,
+                            "ncsn": this.parentRecord.ncsn, //This is valid only if NC is created from NC,
+                            "ncRecNum": this.parentRecord[this.propertyMap.get("ncRecNum")] ? this.parentRecord[this.propertyMap.get("ncRecNum")] : '',
+                            "ncPn": this.parentRecord[this.propertyMap.get("ncPn")] ? this.parentRecord[this.propertyMap.get("ncPn")] : '',
+                            "ncPnRev": this.parentRecord[this.propertyMap.get("ncPnRev")] ? this.parentRecord[this.propertyMap.get("ncPnRev")] : '',
+                            "ncPnDesc": this.parentRecord[this.propertyMap.get("partDescription")] ? this.parentRecord[this.propertyMap.get("partDescription")] : '',
+                            "ncSupplier": this.parentRecord[this.propertyMap.get("ncSupplier")] ? this.parentRecord[this.propertyMap.get("ncSupplier")] : '',
+                            "siteCode": this.parentRecord[this.propertyMap.get("siteCode")] ? this.parentRecord[this.propertyMap.get("siteCode")] : '',
+                            "workOrder": this.parentRecord[this.propertyMap.get("workOrder")] ? this.parentRecord[this.propertyMap.get("workOrder")] : '',
+                            "ncCommodity": this.parentRecord[this.propertyMap.get("ncCommodity")] ? this.parentRecord[this.propertyMap.get("ncCommodity")] : '',
+                            "ncContract": this.parentRecord[this.propertyMap.get("ncContract")] ? this.parentRecord[this.propertyMap.get("ncContract")] : '',
+                            "ncModelNumber": this.parentRecord[this.propertyMap.get("ncModelNumber")] ? this.parentRecord[this.propertyMap.get("ncModelNumber")] : '',
+                            "ncProject": this.parentRecord[this.propertyMap.get("ncProject")] ? this.parentRecord[this.propertyMap.get("ncProject")] : '',
+                            "ncPo": this.parentRecord[this.propertyMap.get("ncPo")] ? this.parentRecord[this.propertyMap.get("ncPo")] : '',
+                            "ncQtyNc": this.allowLetterSelect ? this.selectedLetters.length : this.parentRecord[this.propertyMap.get("ncQtyNc")] ? this.parentRecord[this.propertyMap.get("ncQtyNc")] : 1,
+                            "ncLotQty": this.parentRecord[this.propertyMap.get("ncLotQty")] ? this.parentRecord[this.propertyMap.get("ncLotQty")] : 1,
+                            "ncQtyInsp": this.parentRecord[this.propertyMap.get("ncQtyInsp")] ? this.parentRecord[this.propertyMap.get("ncQtyInsp")] : 1,
+                            "ncLn": this.parentRecord[this.propertyMap.get("ncLn")] ? this.parentRecord[this.propertyMap.get("ncLn")] : 0, //PO Line Number,
+                            "releaseNum": this.parentRecord[this.propertyMap.get("releaseNum")] ? this.parentRecord[this.propertyMap.get("vreleaseNum")] : 0,
+                            "mslLevel": this.parentRecord[this.propertyMap.get("mslLevel")] ? this.parentRecord[this.propertyMap.get("mslLevel")] : '',
+                            "ncPartCriticality": this.parentRecord[this.propertyMap.get("ncPartCriticality")] ? this.parentRecord[this.propertyMap.get("ncPartCriticality")] : '',
+                            "ncPriority": this.parentRecord[this.propertyMap.get("ncPriority")] ? this.parentRecord[this.propertyMap.get("ncPriority")] : '',
+                            "modLinkFrom": this.parentModule,
+                            "modLinkSn": this.parentRecord[this.propertyMap.get("modLinkSn")] ? this.parentRecord[this.propertyMap.get("modLinkSn")] : 0,
+                            "ncWhoResp": this.userData.loginId,
+                            "ncLocation": this.parentRecord[this.propertyMap.get("ncLocation")] ? this.parentRecord[this.propertyMap.get("ncLocation")] : '',
+                            "ncFactoryCode": this.parentRecord[this.propertyMap.get("ncFactoryCode")] ? this.parentRecord[this.propertyMap.get("ncFactoryCode")] : '',
+                            "fracasIdentifier": this.parentRecord[this.propertyMap.get("fracasIdentifier")] ? this.parentRecord[this.propertyMap.get("fracasIdentifier")] : '',
+                            "ncProgramcode": this.parentRecord[this.propertyMap.get("ncProgramCode")] ? this.parentRecord[this.propertyMap.get("ncProgramCode")] : '',
+                            "ncSummary": this.parentRecord[this.propertyMap.get("ncSummary")] ? this.parentRecord[this.propertyMap.get("ncSummary")] : '',
+                            "ncBuyer": this.parentRecord[this.propertyMap.get("ncBuyer")] ? this.parentRecord[this.propertyMap.get("ncBuyer")] : '',
+                            "ncSupPn": this.parentRecord[this.propertyMap.get("ncSupPn")] ? this.parentRecord[this.propertyMap.get("ncSupPn")] : '',
+                            "mfgPartNumber": this.parentRecord[this.propertyMap.get("mfgPartNumber")] ? this.parentRecord[this.propertyMap.get("mfgPartNumber")] : '',
+                            "ncDrawNum": this.parentRecord[this.propertyMap.get("ncDrawNum")] ? this.parentRecord[this.propertyMap.get("ncDrawNum")] : '',
+                            "ncDrawRev": this.parentRecord[this.propertyMap.get("ncDrawRev")] ? this.parentRecord[this.propertyMap.get("ncDrawRev")] : '',
+                            "workCenter": this.parentRecord[this.propertyMap.get("workCenter")] ? this.parentRecord[this.propertyMap.get("workCenter")] : '',
+                            "planner": this.parentRecord[this.propertyMap.get("planner")] ? this.parentRecord[this.propertyMap.get("planner")] : '',
+                            "lotNumber": this.parentRecord[this.propertyMap.get("lotNumber")] ? this.parentRecord[this.propertyMap.get("lotNumber")] : '',
+                            "productGroup": this.parentRecord[this.propertyMap.get("productGroup")] ? this.parentRecord[this.propertyMap.get("productGroup")] : '',
+                            "productSubgroup": this.parentRecord[this.propertyMap.get("productSubgroup")] ? this.parentRecord[this.propertyMap.get("productSubgroup")] : '',
+                            "customerNumber": this.parentRecord[this.propertyMap.get("customerNumber")] ? this.parentRecord[this.propertyMap.get("customerNumber")] : '',
+                            "salesOrderNumber": this.parentRecord[this.propertyMap.get("salesOrderNumber")] ? this.parentRecord[this.propertyMap.get("salesOrderNumber")] : '',
                             "salesOrderLineNumber": this.parentRecord[this.propertyMap.get("salesOrderLineNumber")] ? this.parentRecord[this.propertyMap.get("salesOrderLineNumber")] : '',
-                            "workSupervisor":       this.parentRecord[this.propertyMap.get("workSupervisor")] ? this.parentRecord[this.propertyMap.get("workSupervisor")] : '',
-                            "operationCode":        this.parentRecord[this.propertyMap.get("stepOrder")] ? this.parentRecord[this.propertyMap.get("operationCode")] : '',
-                            "stepOrder":            this.parentRecord[this.propertyMap.get("operationCode")] ? this.parentRecord[this.propertyMap.get("stepOrder")] : '',
-                            "stepOrderSub":         this.parentRecord[this.propertyMap.get("stepOrderSub")] ? this.parentRecord[this.propertyMap.get("stepOrderSub")] : '',
-                            "ncToolNum":            this.parentRecord[this.propertyMap.get("ncToolNum")] ? this.parentRecord[this.propertyMap.get("ncToolNum")] : '',
-                            "gtCommRefNum":         this.parentRecord[this.propertyMap.get("gtCommRefNum")] ? this.parentRecord[this.propertyMap.get("gtCommRefNum")] : '',
-                            "ncToolDesc":           this.parentRecord[this.propertyMap.get("ncToolDesc")] ? this.parentRecord[this.propertyMap.get("ncToolDesc")] : ''
+                            "workSupervisor": this.parentRecord[this.propertyMap.get("workSupervisor")] ? this.parentRecord[this.propertyMap.get("workSupervisor")] : '',
+                            "operationCode": this.parentRecord[this.propertyMap.get("stepOrder")] ? this.parentRecord[this.propertyMap.get("operationCode")] : '',
+                            "stepOrder": this.parentRecord[this.propertyMap.get("operationCode")] ? this.parentRecord[this.propertyMap.get("stepOrder")] : '',
+                            "stepOrderSub": this.parentRecord[this.propertyMap.get("stepOrderSub")] ? this.parentRecord[this.propertyMap.get("stepOrderSub")] : '',
+                            "ncToolNum": this.parentRecord[this.propertyMap.get("ncToolNum")] ? this.parentRecord[this.propertyMap.get("ncToolNum")] : '',
+                            "gtCommRefNum": this.parentRecord[this.propertyMap.get("gtCommRefNum")] ? this.parentRecord[this.propertyMap.get("gtCommRefNum")] : '',
+                            "ncToolDesc": this.parentRecord[this.propertyMap.get("ncToolDesc")] ? this.parentRecord[this.propertyMap.get("ncToolDesc")] : ''
                         },
-                        "serialMaster":       this.isSerialized || this.lotControlled  ? this.generateSerialList() : [],
+                        "serialMaster": this.isSerialized || this.lotControlled  ? this.generateSerialList() : [],
                         "customElementsData": this.customElementsData || [],
-                        "fromModuleName":     this.moduleName,
-                        "hasFlowOverData":    true
+                        "fromModuleName": this.moduleName,
+                        "hasFlowOverData": true
                     };
 
                     if (this.parentModule == 'GT' && this.screenName == "GT_REPAIR") {
@@ -638,15 +637,15 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
 
     createNcWithNcTypeRouting(ncType : NcTypeExtDTO, ncRecordParams : NcCreateAndUpdateRequestDTO ) : void {
         let ncDataInfo : LinkedNcRecordCreateDataInfo = {
-            "ncRecordParams":              ncRecordParams,
-            "parentLines":                 this.parentLines,
-            "selectedLetters":             this.selectedLetters,
-            "letterFieldName":             this.letterFieldName,
+            "ncRecordParams": ncRecordParams,
+            "parentLines": this.parentLines,
+            "selectedLetters": this.selectedLetters,
+            "letterFieldName": this.letterFieldName,
             "selectLinesNotSerialNumbers": this.selectLinesNotSerialNumbers,
-            "selectedFailedCriteria":      this.selectedFailedCriteria,
-            "parentRecord":                this.parentRecord,
-            "transactionList":             this.transactionList,
-            "inspOrigin":                  this.inspOrigin
+            "selectedFailedCriteria": this.selectedFailedCriteria,
+            "parentRecord": this.parentRecord,
+            "transactionList": this.transactionList,
+            "inspOrigin": this.inspOrigin
         };
 
         if (this.parentModule == 'RI') {
@@ -703,12 +702,12 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
                 for (let j = 0; j < this.selectedLetters.length; j++) {
                     let serialMasterRecord : SerialMasterRecordType = {
                         "businessUnit": this.userData.businessUnit,
-                        "quantity":     this.selectedLetters[j].qtySn ? this.selectedLetters[j].qtySn : 1,
+                        "quantity": this.selectedLetters[j].qtySn ? this.selectedLetters[j].qtySn : 1,
                         "serialNumber": this.selectedLetters[j].sn,
-                        "dateCode":     this.selectedLetters[j].dateCode,
-                        "heatCode":     this.selectedLetters[j].heatCode,
-                        "lotCode":      this.selectedLetters[j].lotCode,
-                        "traceCode":    this.selectedLetters[j].traceCode,
+                        "dateCode": this.selectedLetters[j].dateCode,
+                        "heatCode": this.selectedLetters[j].heatCode,
+                        "lotCode": this.selectedLetters[j].lotCode,
+                        "traceCode": this.selectedLetters[j].traceCode
                     };
                     if (this.parentModule == 'RI') {
                         serialMasterRecord.modLinkTransactSn = this.selectedLetters[j].riTransactSn;
@@ -721,12 +720,12 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             for (let j = 0; j < this.serialList.length; j++) {
                 let serialMasterRecord : SerialMasterRecordType = {
                     "businessUnit": this.userData.businessUnit,
-                    "quantity":     this.serialList[j].qtySn ? this.serialList[j].qtySn : 1,
+                    "quantity": this.serialList[j].qtySn ? this.serialList[j].qtySn : 1,
                     "serialNumber": this.serialList[j].sn,
-                    "dateCode":     this.serialList[j].dateCode,
-                    "heatCode":     this.serialList[j].heatCode,
-                    "lotCode":      this.serialList[j].lotCode,
-                    "traceCode":    this.serialList[j].traceCode,
+                    "dateCode": this.serialList[j].dateCode,
+                    "heatCode": this.serialList[j].heatCode,
+                    "lotCode": this.serialList[j].lotCode,
+                    "traceCode": this.serialList[j].traceCode
                 };
                 if (this.parentModule == 'RI') {
                     serialMasterRecord.modLinkTransactSn = this.serialList[j].riTransactSn;
@@ -750,14 +749,13 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         }
         if (this.ncLineList.length > 0) {
             let param_B: NclineListDTO = {
-                "ncLineList":   this.ncLineList,
-                "ncsn":         ncRecord.ncsn,
+                "ncLineList": this.ncLineList,
+                "ncsn": ncRecord.ncsn,
                 "businessUnit": this.userData.businessUnit,
-                "loginId":      this.userData.loginId
+                "loginId": this.userData.loginId
             };
-            this.angularDataService.saveNcDiscrepancy(param_B).pipe(map(response => response.body))
-                .subscribe(data1 => {
-                    let message = data1.message;
+            this.angularDataService.saveNcDiscrepancy(param_B).pipe(map(response => response.body)).subscribe(data1 => {
+                    let message = data1.message,
                     if (message) {
                         if (message.indexOf("exception") >= 0) {
                             this.warningMessage = message;
@@ -815,12 +813,12 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             {
                 "alignment": 'center',
                 "dataField": 'typeCode',
-                "caption":   lang['NC_TYPE']
+                "caption": lang['NC_TYPE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeDesc',
-                "caption":   lang['NC_TYPE_DESCRIPTION']
+                "caption": lang['NC_TYPE_DESCRIPTION']
             }
         ];
         return columns;
@@ -876,7 +874,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             {
                 "alignment": 'center',
                 "dataField": 'sn',
-                "caption":   lang['SERIAL_NUMBER']
+                "caption": lang['SERIAL_NUMBER']
             }
         ];
         return columns;
@@ -898,7 +896,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     }
 
     showWarningMessage(msg) {
-        return this.messageDialogBoxService.show(this.getVariMessage(msg), new Enums().MESSAGE_DIALOG_BOX.OK)
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), new Enums().MESSAGE_DIALOG_BOX.OK);
     }
 
     getVariMessage( keyFori18nTranslation) : string {

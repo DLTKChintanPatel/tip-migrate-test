@@ -33,11 +33,11 @@ import { CommonModule } from '@angular/common';
     ]
 })
 export class CountryCodeQuery extends BaseComponentController {
-    countryCodeQueryService: CountryCodeQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: CountryCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    countryCodeQueryService: CountryCodeQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: CountryCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(countryCodeQueryService: CountryCodeQueryService, angularDataService: AngularDataService, 
@@ -58,8 +58,7 @@ export class CountryCodeQuery extends BaseComponentController {
             rstatus: this.domain.userData.rstatus
         };
 
-        this.countryCodeQueryService.getCountryCodeList(params)
-            .subscribe(data => {
+        this.countryCodeQueryService.getCountryCodeList(params).subscribe(data => {
                 if (data?.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {

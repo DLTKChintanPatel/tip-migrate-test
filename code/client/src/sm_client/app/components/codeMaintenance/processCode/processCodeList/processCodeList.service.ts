@@ -3,7 +3,7 @@ import { Injectable } from "@angular/core";
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ProcessCodeListService {
@@ -12,130 +12,130 @@ export class ProcessCodeListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'processCodeListGrid1',
+				"id": 'processCodeListGrid1',
                 alignment: 'center',
                 dataField: 'processCode',
-                caption:   lang['PROCESS_CODE']
+                caption: lang['PROCESS_CODE']
             },
             {
-				"id":	'processCodeListGrid2',
+				"id": 'processCodeListGrid2',
                 alignment: 'center',
                 dataField: 'processDesc',
-                caption:   lang['DESCRIPTION']
+                caption: lang['DESCRIPTION']
             },
             {
-				"id":	'processCodeListGrid3',
+				"id": 'processCodeListGrid3',
                 alignment: 'center',
                 dataField: 'processSpec',
-                caption:   lang['PROCESS_SPEC']
+                caption: lang['PROCESS_SPEC']
             },
             {
-				"id":	'processCodeListGrid4',
+				"id": 'processCodeListGrid4',
                 alignment: 'center',
                 dataField: 'processSRev',
-                caption:   lang['PROCESS_SREV']
+                caption: lang['PROCESS_SREV']
             },
             {
-				"id":	'processCodeListGrid5',
+				"id": 'processCodeListGrid5',
                 alignment: 'center',
                 dataField: 'processCategory',
-                caption:   lang['PROCESS_CATEGORY']
+                caption: lang['PROCESS_CATEGORY']
             },
             {
-				"id":	'processCodeListGrid6',
+				"id": 'processCodeListGrid6',
                 alignment: 'center',
                 dataField: 'processIntS',
-                caption:   lang['PROCESS_INT_S']
+                caption: lang['PROCESS_INT_S']
             },
             {
-				"id":	'processCodeListGrid7',
+				"id": 'processCodeListGrid7',
                 alignment: 'center',
                 dataField: 'processIntSRev',
-                caption:   lang['PROCESS_INT_S_REV']
+                caption: lang['PROCESS_INT_S_REV']
             },
             {
-				"id":	'processCodeListGrid8',
+				"id": 'processCodeListGrid8',
                 alignment: 'center',
                 dataField: 'customerApproval',
-                caption:   lang['CUSTOMER_APPROVAL_VERIFICATION']
+                caption: lang['CUSTOMER_APPROVAL_VERIFICATION']
             },
             {
-				"id":	'processCodeListGrid9',
+				"id": 'processCodeListGrid9',
                 alignment: 'center',
                 dataField: 'specialProcess',
-                caption:   lang['SPECIAL_PROCESS_SUPPLIER_CODE']
+                caption: lang['SPECIAL_PROCESS_SUPPLIER_CODE']
             },
             {
-				"id":	'processCodeListGrid10',
-                alignment:          'center',
-                dataField:          'appliesToAm',
-                caption:            lang['APPLIES_TO_AM'],
+				"id": 'processCodeListGrid10',
+                alignment: 'center',
+                dataField: 'appliesToAm',
+                caption: lang['APPLIES_TO_AM'],
                 calculateCellValue: function (data) {
                     let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                alignment:          'center',
-                dataField:          'appliesToCa',
-                caption:            lang['APPLIES_TO_CA'],
+                alignment: 'center',
+                dataField: 'appliesToCa',
+                caption: lang['APPLIES_TO_CA'],
                 calculateCellValue: function (data) {
                     let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                alignment:          'center',
-                dataField:          'appliesToIp',
-                caption:            lang['APPLIES_TO_IP'],
+                alignment: 'center',
+                dataField: 'appliesToIp',
+                caption: lang['APPLIES_TO_IP'],
                 calculateCellValue: function (data) {
                     let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                alignment:          'center',
-                dataField:          'appliesToNcCreate',
-                caption:            lang['APPLIES_TO_NC_CREATE'],
+                alignment: 'center',
+                dataField: 'appliesToNcCreate',
+                caption: lang['APPLIES_TO_NC_CREATE'],
                 calculateCellValue: function (data) {
                     let cellvalue = (data.appliesToNcCreate == 'T' || data.appliesToNcCreate == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                alignment:          'center',
-                dataField:          'appliesToNcIdent',
-                caption:            lang['APPLIES_TO_NC_IDENTIFICATION'],
+                alignment: 'center',
+                dataField: 'appliesToNcIdent',
+                caption: lang['APPLIES_TO_NC_IDENTIFICATION'],
                 calculateCellValue: function (data) {
                     let cellvalue = (data.appliesToNcIdent == 'T' || data.appliesToNcIdent == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
-                alignment:          'center',
-                dataField:          'appliesToSr',
-                caption:            lang['APPLIES_TO_SR'],
+                alignment: 'center',
+                dataField: 'appliesToSr',
+                caption: lang['APPLIES_TO_SR'],
                 calculateCellValue: function (data) {
                     let cellvalue = (data.appliesToSr == 'T' || data.appliesToSr == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   lang['BUSINESS_UNIT']
+                caption: lang['BUSINESS_UNIT']
             },
             {
                 alignment: 'center',
                 dataField: 'revisedBy',
-                caption:   lang['REVISED_BY']
+                caption: lang['REVISED_BY']
             },
             {
                 alignment: 'center',
-                dataType:  'date',
+                dataType: 'date',
                 dataField: 'dateRevised',
-                format:    'MM/dd/yyyy HH:mm:ss',
-                caption:   lang['DATE_REVISED']
+                format: 'MM/dd/yyyy HH:mm:ss',
+                caption: lang['DATE_REVISED']
             }
         ];
         return columns;

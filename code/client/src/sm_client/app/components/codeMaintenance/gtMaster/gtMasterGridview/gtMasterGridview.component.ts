@@ -61,36 +61,36 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
   ]
 })
 export class GtMasterGridViewComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridListContainer: string;
-    gridListGenericName: string;
-    gridListConfig: TipGridConfig<ExtendedGtMaster>;
-    gtTypeList: string[];
-    stockroomList: string[];
-    partNumberMRUValues: string[];
-    routingListGridData: ExtendedGtMaster[];
-    gtStockRoomListWithDups: AcGtAccess[];
-    gtStockRoomList: AcGtAccess[];
-    selectedGtMasters: ExtendedGtMaster[];
-    massUpdatePartNumber: string;
-    massUpdateOwningContract: string;
-    massUpdateContractAuthDoc: string;
-    massUpdateContractAuthDate: Date;
-    massUpdateOwningOrganization: string;
-    massUpdateLocation: string;
-    massUpdateAssetFamily: string;
-    owningContractClean: boolean;
-    contractAuthDocClean: boolean;
-    dateAuthDocClean: boolean;
-    customerClean: boolean;
-    stockRoomLocationClean: boolean;
-    partNumClean: boolean;
-    assetFamilyClean: boolean;
-    gtMasterListGridHelper: GridHelper;
-    loadPivotGrid: boolean;
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
+    gridListContainer: string,
+    gridListGenericName: string,
+    gridListConfig: TipGridConfig<ExtendedGtMaster>,
+    gtTypeList: string[],
+    stockroomList: string[],
+    partNumberMRUValues: string[],
+    routingListGridData: ExtendedGtMaster[],
+    gtStockRoomListWithDups: AcGtAccess[],
+    gtStockRoomList: AcGtAccess[],
+    selectedGtMasters: ExtendedGtMaster[],
+    massUpdatePartNumber: string,
+    massUpdateOwningContract: string,
+    massUpdateContractAuthDoc: string,
+    massUpdateContractAuthDate: Date,
+    massUpdateOwningOrganization: string,
+    massUpdateLocation: string,
+    massUpdateAssetFamily: string,
+    owningContractClean: boolean,
+    contractAuthDocClean: boolean,
+    dateAuthDocClean: boolean,
+    customerClean: boolean,
+    stockRoomLocationClean: boolean,
+    partNumClean: boolean,
+    assetFamilyClean: boolean,
+    gtMasterListGridHelper: GridHelper,
+    loadPivotGrid: boolean,
+    pivotGridContainer: string,
+    pivotGridGenericName: string,
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotDataSource: PivotGridDataSource;
+    pivotDataSource: PivotGridDataSource,
     pivotGridHelper: TipPivotGridHelper;
 
     @ViewChild(GridComponent) gtMasterListGridComponent: GridComponent;
@@ -133,25 +133,25 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         this.getStockRoomLocation();
         this.domain.addCol = {};
         this.domain.addCol.gtTypeStockroom = {
-            "display":        true,
-            "gtType":         this.userData.gtData.gtype,
-            "stockroom":      this.userData.gtData.stockRoom,
-            "gtTypeList":     this.gtTypeList,
-            "stockroomList":  this.stockroomList,
-            "gtTypeLabel":    'GTYPE',
+            "display": true,
+            "gtType": this.userData.gtData.gtype,
+            "stockroom": this.userData.gtData.stockRoom,
+            "gtTypeList": this.gtTypeList,
+            "stockroomList": this.stockroomList,
+            "gtTypeLabel": 'GTYPE',
             "stockroomLabel": 'STOCK_ROOM'
         };
         this.domain.addCol.active = {
             "display": 'ACTIVE',
-            "val":     true
+            "val": true
         };
 
         this.domain.queryArg = {
-            "queryType":    'GT_MS',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     !listNullOrEmpty(this.domain.currentGridResults) ? false : true,
-            "addCol":       this.domain.addCol
+            "queryType": 'GT_MS',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": !listNullOrEmpty(this.domain.currentGridResults) ? false : true,
+            "addCol": this.domain.addCol
         };
 
         this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList("partNumberMRU");
@@ -161,7 +161,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         }
 
         this.domain.mapSource = new DataSource({
-            "store":    this.domain.originalGridData,
+            "store": this.domain.originalGridData,
             "paginate": false
         });
 
@@ -208,8 +208,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         let request = {
             "businessUnit": this.userData.businessUnit
         };
-        return firstValueFrom(this.gtMasterGridViewService.getToolTypeToStockRoom(request))
-            .then(data => {
+        return firstValueFrom(this.gtMasterGridViewService.getToolTypeToStockRoom(request)).then(data => {
                 if (data.message) {
                     this.router.navigate(['error'], { queryParams: { "data": data.message } });
                 } else {
@@ -293,7 +292,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                 this.domain.mapSource.filter(filter ? filter : null);
                 this.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.currentGridResults = (this.domain.mapSource.store() as any)_array.slice();
+                this.domain.currentGridResults = (this.domain.mapSource.store() as any)._array.slice();
 
                 if (filter || sortOptions) {
                     this.domain.mapSource.load().then((items) => {
@@ -341,7 +340,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     }
 
     navToListTab() {
-        this.router.navigate([this.navigationService.getRouteForState('app.gtmaster.gtmasteridentification')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.gtmaster.gtmasteridentification')]);
     }
 
     queryData(queryParams: QueryParamsType) {
@@ -388,7 +387,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                     this.updatePivotDataSource();
                     this.routingListGridData = this.domain.originalGridData;
                     this.domain.mapSource = new DataSource({
-                        "store":    this.domain.originalGridData,
+                        "store": this.domain.originalGridData,
                         "paginate": false
                     });
                     let dataGrid = this.gtMasterListGridComponent.getGridInstance();
@@ -430,28 +429,28 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         let params: GTMasterMassUpdateRequestDTO = {
             "selectedGtMasters": this.selectedGtMasters ? this.selectedGtMasters.map(gtMasters => {
                 return {
-                    "toolNum":      gtMasters.toolNum,
+                    "toolNum": gtMasters.toolNum,
                     "businessUnit": gtMasters.businessUnit
-                };
-            }) : [],
-            "owningContract":         this.massUpdateOwningContract,
-            "contractAuthDoc":        this.massUpdateContractAuthDoc,
-            "contractAuthDate":       this.massUpdateContractAuthDate,
-            "owningOrganization":     this.massUpdateOwningOrganization,
-            "location":               this.massUpdateLocation,
-            "partNumber":             this.massUpdatePartNumber,
-            "assetFamily":            this.massUpdateAssetFamily,
-            "owningContractClean":    this.owningContractClean ? true : false,
-            "contractAuthDocClean":   this.contractAuthDocClean ? true : false,
-            "dateAuthDocClean":       this.dateAuthDocClean ? true : false,
-            "customerClean":          this.customerClean ? true : false,
+                }
+            }) !: [];
+            "owningContract": this.massUpdateOwningContract,
+            "contractAuthDoc": this.massUpdateContractAuthDoc,
+            "contractAuthDate": this.massUpdateContractAuthDate,
+            "owningOrganization": this.massUpdateOwningOrganization,
+            "location": this.massUpdateLocation,
+            "partNumber": this.massUpdatePartNumber,
+            "assetFamily": this.massUpdateAssetFamily,
+            "owningContractClean": this.owningContractClean ? true : false,
+            "contractAuthDocClean": this.contractAuthDocClean ? true : false,
+            "dateAuthDocClean": this.dateAuthDocClean ? true : false,
+            "customerClean": this.customerClean ? true : false,
             "stockRoomLocationClean": this.stockRoomLocationClean ? true : false,
-            "partNumClean":           this.partNumClean ? true : false,
-            "assetFamilyClean":       this.assetFamilyClean ? true : false
+            "partNumClean": this.partNumClean ? true : false,
+            "assetFamilyClean": this.assetFamilyClean ? true : false
         };
 
         this.massUpdateGtMaster(params).then(data => {
-            let message = data.message;
+            let message = data.message,
             if (message) {
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -498,7 +497,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     openContractFind () {
         this.contractFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -510,7 +509,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     openCustomerFindForm () {
         this.customerFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -522,7 +521,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     openPartNumberFindForm() {
         this.partNumberFindForm.loadComponent().then(component => {
-            component.showFindForm(true)
+            component.showFindForm(true);
         });
     }
 
@@ -534,7 +533,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
     openAssetFamilyFindForm () {
         this.assetFamilyFindForm.loadComponent().then(component => {
-            component.showFindForm()
+            component.showFindForm();
         });
     }
 
@@ -576,9 +575,9 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         this.domain.wasRecordLockedbyOther = false;
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockValue":    toolNum,
-            "moduleCode":   "GT"
+            "loginId": this.userData.loginId,
+            "lockValue": toolNum,
+            "moduleCode": "GT"
         };
         return firstValueFrom(this.gtMasterService.recordLockStatusWithValue(params)).then( data => {
             if (data) {

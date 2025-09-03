@@ -27,10 +27,10 @@ import { GtMasterHistResponseDTO } from 'src/sm_client/app/common/dataservice/dt
 })
 
 export class GtMasterRevisionHistoryComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridListContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    gridListConfig: TipGridConfig<GtMasterHistResponseDTO>;
-    gtMasterRevisionHistoryGridHelper: GridHelper;
+    gridListContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    gridListConfig: TipGridConfig<GtMasterHistResponseDTO>,
+    gtMasterRevisionHistoryGridHelper: GridHelper,
     routingListGridData: GtMasterHistResponseDTO[];
     
     @ViewChild(GridComponent) gtMasterRevisionHistoryGridComponent: GridComponent;
@@ -69,11 +69,10 @@ export class GtMasterRevisionHistoryComponent extends GtMasterCommonController i
 
     getGtMasterHist() {
         let params: GtMasterHistRequestDTO = {
-            "toolNum":      this.domain.currentSelectedRecord.toolNum,
+            "toolNum": this.domain.currentSelectedRecord.toolNum,
             "businessUnit": this.userData.businessUnit
         };
-        this.gtMasterRevisionHistoryService.getgtMasterRevisiomHistory(params)
-            .subscribe(data => {
+        this.gtMasterRevisionHistoryService.getgtMasterRevisiomHistory(params).subscribe(data => {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

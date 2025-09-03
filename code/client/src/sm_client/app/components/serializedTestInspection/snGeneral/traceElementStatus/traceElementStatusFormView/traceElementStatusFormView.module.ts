@@ -41,7 +41,7 @@ import { CommonModule } from '@angular/common';
         TipAttributeDirectivesModule,
         GridModule,
         TraceElementStatusFormView
-    ],
+    ]
 })
 class TraceElementStatusFormViewModule { }
 

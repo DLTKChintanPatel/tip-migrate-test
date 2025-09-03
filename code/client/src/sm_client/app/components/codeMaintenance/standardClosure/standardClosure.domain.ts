@@ -11,23 +11,23 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type StandardClosureDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class StandardClosureDomain extends EventQueueService<StandardClosureDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GStandardClosure, StandardClosureDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GStandardClosure) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GStandardClosure;
-    originalGridData: (GStandardClosure) [];
-    newRecord: boolean;
-    queryData: StandardClosureQueryData;
-    userData: StandardClosureQueryData;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (GStandardClosure) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GStandardClosure,
+    originalGridData: (GStandardClosure) [],
+    newRecord: boolean,
+    queryData: StandardClosureQueryData,
+    userData: StandardClosureQueryData,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -118,10 +118,10 @@ export class StandardClosureDomain extends EventQueueService<StandardClosureDoma
 
     getNewRecord(userData: any) {
         return {
-            "businessUnit":          userData.businessUnit,
-            "standCloseMtsn":        0,
-            "attachmentGrp":         0,
-            "attachmentGrpTemplate": 0,
+            "businessUnit": userData.businessUnit,
+            "standCloseMtsn": 0,
+            "attachmentGrp": 0,
+            "attachmentGrpTemplate": 0
         };
     }
 

@@ -23,7 +23,7 @@ import { TipTreeListModule } from 'src/sm_client/app/components/tipBasicComponen
     TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule
-    ],
+    ]
 })
 class UnauthorizedDocumentViewerListModule { }
 

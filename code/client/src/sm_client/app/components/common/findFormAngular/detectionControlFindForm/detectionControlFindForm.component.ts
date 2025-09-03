@@ -29,8 +29,8 @@ export class DetectionControlFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<FmeDetectionControl[]>();
     multiSelect: boolean = false;
-    findFormData: DetectionControlFindFormType;
-    userData: any;
+    findFormData: DetectionControlFindFormType,
+    userData: any,
     gridInfo: FindFormGridInfo<FmeDetectionControl> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -43,20 +43,20 @@ export class DetectionControlFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = "detectionControlFindFormGridContainer";
         this.gridInfo = {
-            "gridContainer":    gridContainer,
-            "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(
+            "gridContainer": gridContainer,
+            "gridConfig": new FindFormGridUtils().getDefaultFindFormGridConfig(,
                 gridContainer, 
                 this.getDetectionControlListGridColumns(), 
                 this.multiSelect, 
-                this.detectionControlGridClickOK.bind(this)
+                this.detectionControlGridClickOK.bind(this);
                 ),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,12 +65,12 @@ export class DetectionControlFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'detectionControl',
-                "caption":   this.lang.DETECTION_CONTROL
+                "caption": this.lang.DETECTION_CONTROL
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -84,12 +84,11 @@ export class DetectionControlFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
         let params = {
             "detectionControl": this.findFormData.detectionControl,
-            "rStatus":          'A',
-            "businessUnit":     this.userData.businessUnit
+            "rStatus": 'A',
+            "businessUnit": this.userData.businessUnit
         };
 
-        this.angularDataService.getDetectionControlList(params)
-            .subscribe(data =>{
+        this.angularDataService.getDetectionControlList(params).subscribe(data =>{
                 if (data.message) {
                     let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
@@ -101,7 +100,7 @@ export class DetectionControlFindFormComponent implements OnInit {
     }
 
     detectionControlGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

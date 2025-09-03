@@ -8,11 +8,11 @@ import { ChProductComplaintComponent } from "../../../../../chProductComplaint/c
 
   name: "app.chtype.chtypeuiconfig.productcomplaint",
   url: "/productcomplaint",
-  component: ChProductComplaintComponent,
+  component: ChProductComplaintComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ChProductComplaintComponent } from "../../../../../chProductComplaint/c
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/productcomplaint'])
+// this.router.navigate(['/productcomplaint']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chTypeUiConfigProductComplaint')])
+// this.router.navigate([this.navigationService.getRouteForState('chTypeUiConfigProductComplaint')]);

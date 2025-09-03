@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {SourceCodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dto/sourceCodeUpdateRequestDTO.model";
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class SourceCodeService {
@@ -16,7 +16,7 @@ export class SourceCodeService {
   }
 
   deleteReactiveSourceCode(params: SourceCodeUpdateRequestDTO) {
-    return this.angularDataService.updateSaveSourceCode(params)
+    return this.angularDataService.updateSaveSourceCode(params);
         .pipe(map(response => response.body));
   }
 }

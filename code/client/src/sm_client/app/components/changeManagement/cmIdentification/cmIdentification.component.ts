@@ -44,7 +44,7 @@ import { populateCustomerName } from "src/sm_client/app/utils/customerUtils";
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 interface CmIdentificationCmRecord extends ExtendedCmRecord {
     supplierList?: string[],
-    siteCodeList?: string[],
+    siteCodeList?: string[]
 }
 type CmTypeFieldConfigs = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; canFlowOverField: string; }
 
@@ -80,13 +80,13 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     partView: TipQaUiElement[] = [];
     standardView: TipQaUiElement[] = [];
     referenceDocView: TipQaUiElement[] = [];
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsPartView: TipUiSortableOptions;
-    sortableOptionsStandardView: TipUiSortableOptions;
-    sortableOptionsReferenceDocView: TipUiSortableOptions;
-    cmRecord: CmIdentificationCmRecord;
-    receiving: boolean;
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsCriticalView: TipUiSortableOptions,
+    sortableOptionsPartView: TipUiSortableOptions,
+    sortableOptionsStandardView: TipUiSortableOptions,
+    sortableOptionsReferenceDocView: TipUiSortableOptions,
+    cmRecord: CmIdentificationCmRecord,
+    receiving: boolean,
     updating: boolean;
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
@@ -277,7 +277,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         let promise = Promise.resolve();
         if (this.cmsn) {
             let params = {
-                "cmsn":         this.cmsn,
+                "cmsn": this.cmsn,
                 "businessUnit": this.userData.businessUnit
             };
             promise = firstValueFrom(this.getCmData(params)).then(data => {
@@ -307,7 +307,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             let uiElementsFieldConfigs = this.getUiElementsToCmTypeFields();
             let uiElementsKey = Object.keys(uiElementsFieldConfigs);
             uiElementsKey.forEach(elementId => {
-                let fieldConfig = uiElementsFieldConfigs[elementId];
+                let fieldConfig = uiElementsFieldConfigs[elementId],
                 let lockFieldValue = this.domain.getCmType()[fieldConfig.lockField];
                 let validateFieldValue = this.domain.getCmType()[fieldConfig.validationField] ?
                     this.domain.getCmType()[fieldConfig.validationField] : "O";
@@ -374,7 +374,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             let uiElementsToCmTypeFields = this.getUiElementsToCmTypeFields();
             let uiElements = Object.keys(uiElementsToCmTypeFields);
             uiElements.forEach(elementId => {
-                let fields = uiElementsToCmTypeFields[elementId];
+                let fields = uiElementsToCmTypeFields[elementId],
                 if (fields.lockField) {
                     this.domain.getCmType()[fields.lockField] = this.lookUpUIElementById.get(elementId).isLocked ? "T" : "F";
                 }
@@ -403,10 +403,10 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         if (!objectIsEmpty(this.domain.getCmType()) && this.domain.getCmType().typeRev) {
             return this.loadCustomElements().then(() => {
                 let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     this.domain.getCmType().type,
-                    "typeRev":      this.domain.getCmType().typeRev,
+                    "loginId": this.userData.loginId,
+                    "screenName": this.name,
+                    "typeCode": this.domain.getCmType().type,
+                    "typeRev": this.domain.getCmType().typeRev,
                     "businessUnit": this.domain.getCmType().businessUnit
                 };
                 return super.loadUILayout(params).then(result => {
@@ -454,10 +454,10 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         let uiLayoutString = JSON.stringify(uiLayout);
 
         let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     this.domain.getCmType().type,
-            "typeRev":      this.domain.getCmType().typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": this.domain.getCmType().type,
+            "typeRev": this.domain.getCmType().typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -540,8 +540,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     setDefaultValues(): void {
         if (this.domain.isCmCreating) {
-            this.angularDataService.getCurrentDBTime()
-                .subscribe(data => {
+            this.angularDataService.getCurrentDBTime().subscribe(data => {
                     if (data.currentDate) {
                         this.cmRecord.cmDateCreat = frmtDateToDate(data.currentDate);
                     }
@@ -561,14 +560,14 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         }
 
         let cmRecordParams: CmCreateOrUpdateRequestDTO = {
-            "cmRecord":                this.getReadOnlyCmRecordOnThisScreen() as CmRecord,
-            "isCreating":              this.domain.isCmCreating,
-            "isUpdating":              this.domain.isCmUpdating,
-            "isDeleting":              false,
+            "cmRecord": this.getReadOnlyCmRecordOnThisScreen() as CmRecord,
+            "isCreating": this.domain.isCmCreating,
+            "isUpdating": this.domain.isCmUpdating,
+            "isDeleting": false,
             "userAcceptedAllWarnings": userAcceptedAllWarnings,
-            "businessUnit":            this.userData.businessUnit,
-            "conditions":              this.getListQueryConditions(),
-            "screenName":              this.name
+            "businessUnit": this.userData.businessUnit,
+            "conditions": this.getListQueryConditions(),
+            "screenName": this.name
         };
         this.formatDatesToString(cmRecordParams.cmRecord);
 
@@ -590,8 +589,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                 this.domain.doNotCheckRecordLockStatus = true;
                 this.subscribeForRecordLockNotification();
                 this.cmRecord = lodash.cloneDeep(this.domain.getCmRecord());
-                this.saveCustomElementsData(this.domain.getCmRecord())
-                    .then(() => {
+                this.saveCustomElementsData(this.domain.getCmRecord()).then(() => {
                         if (cmRecordParams.isCreating) {
                             this.navigateToProcessing();
                         } else {
@@ -671,23 +669,21 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         if (this.cmRecord && this.cmRecord.cmSupplier) {
             let params: SupplierNameRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "supplier":     this.cmRecord.cmSupplier
+                "supplier": this.cmRecord.cmSupplier
             };
-            firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params))
-                .then(result => result.body)
+            firstValueFrom(this.tipSharedService.angularDataService.getSupplierName(params)).then(result => result.body);
                 .then(data => {
-                    const siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                    const siteCodeList = data.siteCodeList ? data.siteCodeList !: [];
                     if (siteCodeList && this.cmRecord.siteCode && siteCodeList.indexOf(this.cmRecord.siteCode) < 0) {
                         this.cmRecord.siteCode = "";
                     }
-                    this.cmRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r}));
+                    this.cmRecord.siteCodeList = siteCodeList.map(r => ({name: r, id: r});)
                 });
         }
     }
 
     openPoNumberFindForm(): void {
-        this.poNumberFindForm.loadComponent()
-            .then(element => {
+        this.poNumberFindForm.loadComponent().then(element => {
                 element.showFindForm(this, false);
             })
     }
@@ -710,16 +706,14 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     openSupPartFindForm(): void {
         this.focusId = 'cmSupPn';
-        this.alternateFindForm.loadComponent()
-            .then(element => {
+        this.alternateFindForm.loadComponent().then(element => {
                 element.showFindForm(false, this.cmRecord.cmPn);
             })
     }
     
     openMfgPartFindForm(): void {
         this.focusId = 'mfgPartNumber';
-        this.alternateFindForm.loadComponent()
-            .then(element => {
+        this.alternateFindForm.loadComponent().then(element => {
                 element.showFindForm(false, this.cmRecord.cmPn);
             })
     }
@@ -742,8 +736,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     }
 
     openPartNumberFindForm(): void {
-        this.partNumberFindForm.loadComponent()
-            .then(element => {
+        this.partNumberFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -776,8 +769,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     }
 
     openProductGroupFindForm(): void {
-        this.productGroupFindForm.loadComponent()
-            .then(element => {
+        this.productGroupFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -792,8 +784,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     }
 
     openProductSubGroupFindForm(): void {
-        this.productSubGroupFindForm.loadComponent()
-            .then(element => {
+        this.productSubGroupFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -808,8 +799,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     }
 
     openContractFindForm(): void {
-        this.contractFindForm.loadComponent()
-            .then(element => {
+        this.contractFindForm.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -828,8 +818,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     }
 
     projectFindForm(): void {
-        this.projectFindFormComponent.loadComponent()
-            .then(element => {
+        this.projectFindFormComponent.loadComponent().then(element => {
                 element.showFindForm(false);
             })
     }
@@ -845,7 +834,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         let project = lodash.get(this, "cmRecord.cmProject", null);
         if (!isNullOrEmpty(project)) {
             let params: FindFormProjectListRequestDTO = {
-                "project":      project,
+                "project": project,
                 "businessUnit": this.userData.businessUnit
             };
             this.cmIdentificationService.getProjectList(params).subscribe(data =>{
@@ -880,8 +869,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         findFormParams.contract = "";
         findFormParams.useProjectToProgram = "F";
         findFormParams.project = this.cmRecord.cmProject ? this.cmRecord.cmProject : '';
-        this.programFindForm.loadComponent()
-            .then(element => {
+        this.programFindForm.loadComponent().then(element => {
                 element.showFindForm(findFormParams, false);
             })
     }
@@ -897,8 +885,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     openCustomerFindForm(focusId: string): void {
         this.focusId = focusId;
-        this.customerFindForm.loadComponent()
-            .then(element => {
+        this.customerFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
@@ -913,8 +900,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     }
 
     openLoginIdFindForm(): void {
-        this.loginIdFindForm.loadComponent()
-            .then(element => {
+        this.loginIdFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
@@ -928,7 +914,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     loadPartNumberDetails(partNumber: string) {
         if (partNumber) {
             let params = {
-                "partNumber":   partNumber,
+                "partNumber": partNumber,
                 "businessUnit": this.userData.businessUnit
             };
             return firstValueFrom(this.tipSharedService.angularDataService.getItemMaster(params)).then(data => {
@@ -941,8 +927,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     }
 
     openSupplierFindForm(): void {
-        this.supplierFindForm.loadComponent()
-            .then(element => {
+        this.supplierFindForm.loadComponent().then(element => {
                 element.showFindForm();
             })
     }
@@ -961,16 +946,14 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     lookupPartNumber (): void {
         if (this.cmRecord && this.cmRecord.cmPn) {
-            this.loadPartNumberDetails(this.cmRecord.cmPn)
-                .then(() => this.partNumberChanged());
+            this.loadPartNumberDetails(this.cmRecord.cmPn).then(() => this.partNumberChanged());
         } else {
             this.partInfoFromItemMaster({});
         }
     }
 
     openAddDataSegment(fromEngr?: boolean): void {
-        this.dataSegmentFindForm.loadComponent()
-            .then(element => super.addDataSegment(element, fromEngr))
+        this.dataSegmentFindForm.loadComponent().then(element => super.addDataSegment(element, fromEngr));
     }
 
     drilldownBuyer(): void {
@@ -1004,14 +987,13 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string): void {
         if (!isNullOrEmpty(fieldData) && type != null) {
-            this.infoDrillDownComponent.loadComponent()
-                .then(element => {
+            this.infoDrillDownComponent.loadComponent().then(element => {
                     let params: InfoDrilldownRequestDTO = {
-                        "drilldownValue":  fieldData,
+                        "drilldownValue": fieldData,
                         "drilldownValue2": fieldData2,
-                        "businessUnit":    this.userData.businessUnit,
-                        "drilldownType":   type
-                    };
+                        "businessUnit": this.userData.businessUnit,
+                        "drilldownType": type
+                    },
                     element.showInfoDrilldown(caption, params);
                 });
         }
@@ -1047,817 +1029,817 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             "cmCommodity":          this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverCommodityCode"),
             "cmModelNumber":        this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverEndUsePartModelNumber"),
             "partDescription":      this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverPartDescription"),            
-            "customerName":         this.makeCmTypeFieldConfigsObject("lockCustomerName", "customerNameValidate", null, null, null),
+            "customerName":         this.makeCmTypeFieldConfigsObject("lockCustomerName", "customerNameValidate", null, null, null)
         };
     }
 
     defaultUiFields(): void {
         this.adminDrawerView = [
             {
-                "id":                      "cmProjectDesc",
-                "elementType":             "input",
-                "displayLabelID":          "PROJECT_DESC",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmProjectDesc",
-                "ngChangeEvent":           this.dataModified.bind(this),
-                "maxlength":               60,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmProjectDesc",
+                "elementType": "input",
+                "displayLabelID": "PROJECT_DESC",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmProjectDesc",
+                "ngChangeEvent": this.dataModified.bind(this),
+                "maxlength": 60,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PROJECT_DESC"
+                "helpdoc_key": "PROJECT_DESC"
             },
             {
-                "id":                      "customerName",
-                "elementType":             "mixedcasesearchableinputnouserentry",
-                "displayLabelID":          "CUSTOMER_NAME",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "customerName",
+                "id": "customerName",
+                "elementType": "mixedcasesearchableinputnouserentry",
+                "displayLabelID": "CUSTOMER_NAME",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "customerName",
                 "ngClickEvent":            this.openCustomerFindForm.bind(this, "customerName"),
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "maxlength":               80,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "maxlength": 80,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "isFlowOverIconVisible":   false,
-                "helpdoc_key":             "CUSTOMER_NAME"
+                "isFlowOverIconVisible": false,
+                "helpdoc_key": "CUSTOMER_NAME"
             }
         ];
         this.criticalView = [
             {
-                "id":                      "cmSummary",
-                "elementType":             "textareaForTextSummary",
-                "displayLabelID":          "SUMMARY",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              true,
-                "drawRedBorder":           false,
-                "maxlength":               255,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmSummary",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmSummary",
+                "elementType": "textareaForTextSummary",
+                "displayLabelID": "SUMMARY",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": true,
+                "drawRedBorder": false,
+                "maxlength": 255,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmSummary",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": true,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isFlowOverIconVisible":   true,
-                "isSummaryElement":        true,
-                "helpdoc_key":             "SUMMARY"
+                "isFlowOverIconVisible": true,
+                "isSummaryElement": true,
+                "helpdoc_key": "SUMMARY"
             },
             {
-                "id":                      "cmPo",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PO_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmPo",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "ngClickEvent":            this.openPoNumberFindForm.bind(this),
-                "maxlength":               20,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "cmPo",
+                "elementType": "searchableinput",
+                "displayLabelID": "PO_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmPo",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openPoNumberFindForm.bind(this),
+                "maxlength": 20,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             "PO_NUMBER"
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": "PO_NUMBER"
             },
             {
-                "id":                      "cmLn",
-                "elementType":             "number",
-                "displayLabelID":          "PO_LINE_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmLn",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmLn",
+                "elementType": "number",
+                "displayLabelID": "PO_LINE_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmLn",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             "PO_LINE_NUMBER",
-                "integerLen":              10,
-                "floatLen":                0
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": "PO_LINE_NUMBER",
+                "integerLen": 10,
+                "floatLen": 0
             },
             {
-                "id":                      "releaseNum",
-                "elementType":             "number",
-                "displayLabelID":          "RELEASE_NUM",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "releaseNum",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "minimum":                 0,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "releaseNum",
+                "elementType": "number",
+                "displayLabelID": "RELEASE_NUM",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "releaseNum",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "minimum": 0,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             "RELEASE_NUMBER",
-                "numMaxValue":             9999999999,
-                "numMinValue":             0
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": "RELEASE_NUMBER",
+                "numMaxValue": 9999999999,
+                "numMinValue": 0
             },
             {
-                "id":                      "cmSupPn",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "SUPPLIER_PART_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmSupPn",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "ngClickEvent":            this.openSupPartFindForm.bind(this),
-                "maxlength":               50,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmSupPn",
+                "elementType": "searchableinput",
+                "displayLabelID": "SUPPLIER_PART_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmSupPn",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openSupPartFindForm.bind(this),
+                "maxlength": 50,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "SUPPLIER_PART_NUMBER"
+                "helpdoc_key": "SUPPLIER_PART_NUMBER"
             },
             {
-                "id":                      "cmSupplier",
-                "elementType":             this.userData.restrictSupplier ? "dropdown" : "searchableinput",
-                "displayLabelID":          "SUPPLIER",
-                "isVisible":               true,
-                "isRequired":              true,
-                "isReadOnly":              false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmSupplier",
-                "dropdownselection":       "supplierList",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "ngClickEvent":            this.openSupplierFindForm.bind(this),
-                "maxlength":               30,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "cmSupplier",
+                "elementType": this.userData.restrictSupplier ? "dropdown" : "searchableinput",
+                "displayLabelID": "SUPPLIER",
+                "isVisible": true,
+                "isRequired": true,
+                "isReadOnly": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmSupplier",
+                "dropdownselection": "supplierList",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openSupplierFindForm.bind(this),
+                "maxlength": 30,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "isFlowOverIconVisible":   true,
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.supplierDrillDownOpen.bind(this),
-                "helpdoc_key":             "SUPPLIER"
+                "isFlowOverIconVisible": true,
+                "isDrilldown": true,
+                "drilldownClickEvent": this.supplierDrillDownOpen.bind(this),
+                "helpdoc_key": "SUPPLIER"
             },
             {
-                "id":                      "siteCode",
-                "elementType":             "dropdown",
-                "displayLabelID":          "SITE_CODE",
-                "isVisible":               true,
-                "isRequired":              true,
-                "isReadOnly":              false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "siteCode",
-                "dropdownselection":       "siteCodeList",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "siteCode",
+                "elementType": "dropdown",
+                "displayLabelID": "SITE_CODE",
+                "isVisible": true,
+                "isRequired": true,
+                "isReadOnly": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "siteCode",
+                "dropdownselection": "siteCodeList",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             "SITE_CODE"
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": "SITE_CODE"
             },
             {
-                "id":                      "cmDateCreat",
-                "elementType":             "datetime",
-                "displayLabelID":          "DATE_CREATED",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmDateCreat",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmDateCreat",
+                "elementType": "datetime",
+                "displayLabelID": "DATE_CREATED",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmDateCreat",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_CREATED"
+                "helpdoc_key": "DATE_CREATED"
             },
             {
-                "id":                      "mfgPartNumber",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "MFG_PART_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "mfgPartNumber",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "ngClickEvent":            this.openMfgPartFindForm.bind(this),
-                "maxlength":               50,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "mfgPartNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "MFG_PART_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "mfgPartNumber",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openMfgPartFindForm.bind(this),
+                "maxlength": 50,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             "MANUFACTURING_PART_NUMBER"
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": "MANUFACTURING_PART_NUMBER"
             }
         ];
         this.partView = [
             {
-                "id":                      "cmPn",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PART_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmPn",
-                "ngClickEvent":            this.openPartNumberFindForm.bind(this),
-                "ngChangeEvent":           this.partNumberChanged.bind(this),
-                "ngBlurEvent":             this.lookupPartNumber.bind(this),
-                "maxlength":               50,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "cmPn",
+                "elementType": "searchableinput",
+                "displayLabelID": "PART_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmPn",
+                "ngClickEvent": this.openPartNumberFindForm.bind(this),
+                "ngChangeEvent": this.partNumberChanged.bind(this),
+                "ngBlurEvent": this.lookupPartNumber.bind(this),
+                "maxlength": 50,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "isFlowOverIconVisible":   true,
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.partNumberDrillDownOpen.bind(this),
-                "helpdoc_key":             "PART_NUMBER"
+                "isFlowOverIconVisible": true,
+                "isDrilldown": true,
+                "drilldownClickEvent": this.partNumberDrillDownOpen.bind(this),
+                "helpdoc_key": "PART_NUMBER"
             },
             {
-                "id":                      "partDescription",
-                "elementType":             "input",
-                "displayLabelID":          "PART_DESCRIPTION",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "partDescription",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "partDescription",
+                "elementType": "input",
+                "displayLabelID": "PART_DESCRIPTION",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "partDescription",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             "PART_DESCRIPTION"
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": "PART_DESCRIPTION"
             },
             {
-                "id":                      "cmPnRev",
-                "elementType":             "input",
-                "displayLabelID":          "PART_REVISION",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmPnRev",
-                "maxlength":               20,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmPnRev",
+                "elementType": "input",
+                "displayLabelID": "PART_REVISION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmPnRev",
+                "maxlength": 20,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             "PART_REVISION"
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": "PART_REVISION"
             },
             {
-                "id":                      "cmCommodity",
-                "elementType":             "input",
-                "displayLabelID":          "COMMODITY_CODE",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmCommodity",
-                "maxlength":               81,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmCommodity",
+                "elementType": "input",
+                "displayLabelID": "COMMODITY_CODE",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmCommodity",
+                "maxlength": 81,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             "COMMODITY_CODE"
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": "COMMODITY_CODE"
             },
             {
-                "id":                      "cmModelNumber",
-                "elementType":             "input",
-                "displayLabelID":          "END_USE_PART_MODEL_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmModelNumber",
-                "maxlength":               50,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmModelNumber",
+                "elementType": "input",
+                "displayLabelID": "END_USE_PART_MODEL_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmModelNumber",
+                "maxlength": 50,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             "END_USE_PART_MODEL_NUMBER"
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": "END_USE_PART_MODEL_NUMBER"
             },
             {
-                "id":                      "cmPartCriticality",
-                "elementType":             "input",
-                "displayLabelID":          "PART_CRITICALITY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmPartCriticality",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmPartCriticality",
+                "elementType": "input",
+                "displayLabelID": "PART_CRITICALITY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmPartCriticality",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             "PART_CRITICALITY"
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": "PART_CRITICALITY"
             },
             {
-                "id":                      "cmMslLevel",
-                "elementType":             "input",
-                "displayLabelID":          "MOISTURE_SENSITIVITY_LEVEL",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmMslLevel",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmMslLevel",
+                "elementType": "input",
+                "displayLabelID": "MOISTURE_SENSITIVITY_LEVEL",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmMslLevel",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "MOISTURE_SENSITIVITY_LVL"
+                "helpdoc_key": "MOISTURE_SENSITIVITY_LVL"
             },
             {
-                "id":                      "productGroup",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PRODUCT_GROUP",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              true,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "productGroup",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "ngClickEvent":            this.openProductGroupFindForm.bind(this),
-                "maxlength":               16,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "productGroup",
+                "elementType": "searchableinput",
+                "displayLabelID": "PRODUCT_GROUP",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": true,
+                "dataSource": this.cmRecord,
+                "bindValue": "productGroup",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openProductGroupFindForm.bind(this),
+                "maxlength": 16,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             "PRODUCT_GROUP"
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": "PRODUCT_GROUP"
             },
             {
-                "id":                      "productSubgroup",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PRODUCT_SUB_GROUP",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              true,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "productSubgroup",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "ngClickEvent":            this.openProductSubGroupFindForm.bind(this),
-                "maxlength":               10,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "productSubgroup",
+                "elementType": "searchableinput",
+                "displayLabelID": "PRODUCT_SUB_GROUP",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": true,
+                "dataSource": this.cmRecord,
+                "bindValue": "productSubgroup",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openProductSubGroupFindForm.bind(this),
+                "maxlength": 10,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             "PRODUCT_SUB_GROUP"
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": "PRODUCT_SUB_GROUP"
             },
             {
-                "id":                      "alternate",
-                "elementType":             "input",
-                "displayLabelID":          "ALTERNATE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "alternate",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "maxlength":               50,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "alternate",
+                "elementType": "input",
+                "displayLabelID": "ALTERNATE",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "alternate",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "maxlength": 50,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "ALTERNATE"
+                "helpdoc_key": "ALTERNATE"
             }
         ];
         this.standardView = [
             {
-                "id":                      "cmContract",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "CONTRACT",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmContract",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "ngClickEvent":            this.openContractFindForm.bind(this),
-                "maxlength":               130,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "cmContract",
+                "elementType": "searchableinput",
+                "displayLabelID": "CONTRACT",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmContract",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openContractFindForm.bind(this),
+                "maxlength": 130,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             "CONTRACT"
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": "CONTRACT"
             },
             {
-                "id":                      "cmProject",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PROJECT",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmProject",
-                "ngClickEvent":            this.projectFindForm.bind(this),
-                "ngBlurEvent":             this.lookUpProject.bind(this),
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "maxlength":               50,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "cmProject",
+                "elementType": "searchableinput",
+                "displayLabelID": "PROJECT",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmProject",
+                "ngClickEvent": this.projectFindForm.bind(this),
+                "ngBlurEvent": this.lookUpProject.bind(this),
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "maxlength": 50,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             "PROJECT_NUMBER"
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": "PROJECT_NUMBER"
             },
             {
-                "id":                      "cmPriority",
-                "elementType":             "input",
-                "displayLabelID":          "PRIORITY_RATING",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmPriority",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "maxlength":               30,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmPriority",
+                "elementType": "input",
+                "displayLabelID": "PRIORITY_RATING",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmPriority",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "maxlength": 30,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             "PRIORITY_RATING"
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": "PRIORITY_RATING"
             },
             {
-                "id":                      "cmProgramcode",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PROGRAM_CODE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmProgramcode",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "ngClickEvent":            this.openProgramFindForm.bind(this),
-                "maxlength":               20,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "cmProgramcode",
+                "elementType": "searchableinput",
+                "displayLabelID": "PROGRAM_CODE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmProgramcode",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngClickEvent": this.openProgramFindForm.bind(this),
+                "maxlength": 20,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             "PROGRAM_CODE"
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": "PROGRAM_CODE"
             },
             {
-                "id":                      "cmDrawNum",
-                "elementType":             "input",
-                "displayLabelID":          "DRAWING_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmDrawNum",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "maxlength":               30,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmDrawNum",
+                "elementType": "input",
+                "displayLabelID": "DRAWING_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmDrawNum",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "maxlength": 30,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DRAWING_NUMBER"
+                "helpdoc_key": "DRAWING_NUMBER"
             },
             {
-                "id":                      "cmDrawRev",
-                "elementType":             "input",
-                "displayLabelID":          "DRAWING_REVISION",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmDrawRev",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "maxlength":               10,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmDrawRev",
+                "elementType": "input",
+                "displayLabelID": "DRAWING_REVISION",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmDrawRev",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "maxlength": 10,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DRAWING_REVISION"
+                "helpdoc_key": "DRAWING_REVISION"
             },
             {
-                "id":                      "planner",
-                "elementType":             "input",
-                "displayLabelID":          "PLANNER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "planner",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownPlanner.bind(this),
-                "maxlength":               12,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "planner",
+                "elementType": "input",
+                "displayLabelID": "PLANNER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "planner",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownPlanner.bind(this),
+                "maxlength": 12,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             "PLANNER"
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": "PLANNER"
             },
             {
-                "id":                      "cmBuyer",
-                "elementType":             "input",
-                "displayLabelID":          "BUYER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmBuyer",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownBuyer.bind(this),
-                "maxlength":               12,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmBuyer",
+                "elementType": "input",
+                "displayLabelID": "BUYER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmBuyer",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownBuyer.bind(this),
+                "maxlength": 12,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             "BUYER"
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": "BUYER"
             },
             {
-                "id":                      "cmInspector",
-                "elementType":             "input",
-                "displayLabelID":          "AUTHOR",
-                "isVisible":               true,
-                "isReadOnly":              true, //WR-TWJ-783JMW0006.07
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "cmInspector",
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownCmInspector.bind(this),
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "maxlength":               8,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "cmInspector",
+                "elementType": "input",
+                "displayLabelID": "AUTHOR",
+                "isVisible": true,
+                "isReadOnly": true, //WR-TWJ-783JMW0006.07,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "cmInspector",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownCmInspector.bind(this),
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "maxlength": 8,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "AUTHOR"
+                "helpdoc_key": "AUTHOR"
             },
             {
-                "id":                      "whoModified",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "REVISED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "whoModified",
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "whoModified",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "REVISED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "whoModified",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownRevisedBy.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":                      "dateModified",
-                "elementType":             "datetime",
-                "displayLabelID":          "DATE_REVISED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "dateModified",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateModified",
+                "elementType": "datetime",
+                "displayLabelID": "DATE_REVISED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "dateModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":                      "customerNumber",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "CUSTOMER",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "customerNumber",
+                "id": "customerNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "CUSTOMER",
+                "isVisible": true,
+                "drawRedBorder": false,
+                "isReadOnly": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "customerNumber",
                 "ngClickEvent":            this.openCustomerFindForm.bind(this, "customerNumber"),
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "ngBlurEvent":             () => populateCustomerName(this.cmRecord, this.angularDataService),
-                "maxlength":               30,
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngBlurEvent":             () => populateCustomerName(this.cmRecord, this.angularDataService);
+                "maxlength": 30,
+                "isLockIconVisible": true,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             "CUSTOMER"
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": "CUSTOMER"
             },
             {
-                "id":                      "salesOrderNumber",
-                "elementType":             "input",
-                "displayLabelID":          "SALES_ORDER_NUM",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "salesOrderNumber",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "maxlength":               20,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "salesOrderNumber",
+                "elementType": "input",
+                "displayLabelID": "SALES_ORDER_NUM",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "salesOrderNumber",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "maxlength": 20,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             "SALES_ORDER_NUMBER"
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": "SALES_ORDER_NUMBER"
             },
             {
-                "id":                      "salesOrderLineNumber",
-                "elementType":             "input",
-                "displayLabelID":          "SALES_ORDER_LINE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "salesOrderLineNumber",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "maxlength":               10,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "salesOrderLineNumber",
+                "elementType": "input",
+                "displayLabelID": "SALES_ORDER_LINE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "salesOrderLineNumber",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "maxlength": 10,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "isFlowOverIconVisible":   true,
-                "helpdoc_key":             'SALES_ORDER_LINE_ITEM'
+                "isFlowOverIconVisible": true,
+                "helpdoc_key": 'SALES_ORDER_LINE_ITEM'
             }
         ];
         this.referenceDocView = [
             {
-                "id":                      "planNumber",
-                "elementType":             "number",
-                "displayLabelID":          "PLAN_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "planNumber",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "planNumber",
+                "elementType": "number",
+                "displayLabelID": "PLAN_NUMBER",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "planNumber",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PLAN_NUMBER",
-                "integerLen":              10,
-                "floatLen":                0
+                "helpdoc_key": "PLAN_NUMBER",
+                "integerLen": 10,
+                "floatLen": 0
             },
             {
-                "id":                      "planRevision",
-                "elementType":             "number",
-                "displayLabelID":          "PLAN_REVISION",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "planRevision",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "planRevision",
+                "elementType": "number",
+                "displayLabelID": "PLAN_REVISION",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "planRevision",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "PLAN_REVISION",
-                "integerLen":              10,
-                "floatLen":                0
+                "helpdoc_key": "PLAN_REVISION",
+                "integerLen": 10,
+                "floatLen": 0
             },
             {
-                "id":                      "refDocModuleCode",
-                "elementType":             "input",
-                "displayLabelID":          "MODULE_CODE",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "refDocModuleCode",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "maxlength":               3,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "refDocModuleCode",
+                "elementType": "input",
+                "displayLabelID": "MODULE_CODE",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "refDocModuleCode",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "maxlength": 3,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "MODULE_CODE"
+                "helpdoc_key": "MODULE_CODE"
             },
             {
-                "id":                      "refDocSequence",
-                "elementType":             "input",
-                "displayLabelID":          "SEQUENCE",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "refDocSequence",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "refDocSequence",
+                "elementType": "input",
+                "displayLabelID": "SEQUENCE",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "refDocSequence",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "SEQUENCE_NUMBER",
-                "integerLen":              10,
-                "floatLen":                0
+                "helpdoc_key": "SEQUENCE_NUMBER",
+                "integerLen": 10,
+                "floatLen": 0
             },
             {
-                "id":                      "refDocRevision",
-                "elementType":             "input",
-                "displayLabelID":          "REVISION",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.cmRecord,
-                "bindValue":               "refDocRevision",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "refDocRevision",
+                "elementType": "input",
+                "displayLabelID": "REVISION",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.cmRecord,
+                "bindValue": "refDocRevision",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "REVISION",
-                "integerLen":              10,
-                "floatLen":                0
+                "helpdoc_key": "REVISION",
+                "integerLen": 10,
+                "floatLen": 0
             }
     ];
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || this.cmTypeDomain.isScreenReadOnly) {

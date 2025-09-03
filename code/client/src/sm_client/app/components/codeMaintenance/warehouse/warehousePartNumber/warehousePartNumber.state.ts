@@ -8,9 +8,9 @@ import { WarehousePartNumber } from "./warehousePartNumber.component";
 
     name: 'app.codemaintenance.warehouse.warehousepartnumber',
     url: '/warehousepartnumber',
-    component: WarehousePartNumber,
+    component: WarehousePartNumber
 }*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)

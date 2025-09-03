@@ -13,23 +13,23 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type ViewConsumableTransactionsDomainEventTypes = DomainEventTypes;
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class ViewConsumableTransactionsDomain extends EventQueueService<ViewConsumableTransactionsDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ViewConsumableTransactionsDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GtInventoryTrans) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GtInventoryTrans;
-    originalGridData: (GtInventoryTrans) [];
-    newRecord: boolean;
-    queryData: queryDataType; //Add properties, or create a separate type for queryData
-    userData: queryDataType;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    currentRecordIndex: number,
+    currentGridResults: (GtInventoryTrans) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GtInventoryTrans,
+    originalGridData: (GtInventoryTrans) [],
+    newRecord: boolean,
+    queryData: queryDataType; //Add properties, or create a separate type for queryData;
+    userData: queryDataType,
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
     constructor () {
@@ -162,13 +162,13 @@ export class ViewConsumableTransactionsDomain extends EventQueueService<ViewCons
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 }
 
 type queryDataType = {
-    active: boolean;
+    active: boolean,
     usingChildren: boolean;
     [key: string]: any;
 }

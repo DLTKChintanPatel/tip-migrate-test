@@ -6,7 +6,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { SubscriptionIdentifierUpdateRequestDTO } from "src/sm_client/app/common/dataservice/dto/subscriptionIdentifierUpdateRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })  
 export class SubscriptionIdentifierFormViewService {
     angularDataService: AngularDataService;

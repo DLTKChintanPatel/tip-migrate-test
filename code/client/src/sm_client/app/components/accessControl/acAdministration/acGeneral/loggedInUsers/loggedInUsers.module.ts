@@ -28,7 +28,7 @@ import { LoggedInUsersListModule } from './loggedInUsersList/loggedInUsersList.m
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         LoggedInUsersComponent
-    ],
+    ]
 })
 
 class LoggedInUsersModule { }

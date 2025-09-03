@@ -5,7 +5,7 @@ import { map } from "rxjs/operators";
 import { PreventionControlUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/preventionControlUpdateRequestDTO.model';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class PreventionControlFormViewService {

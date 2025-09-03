@@ -30,7 +30,7 @@ import { InspectionSkillLevelFindFormModule } from 'src/sm_client/app/components
   }
 ]),
         OperationCodeSkillLevelRelationComponent
-    ],
+    ]
 })
 
 class OperationCodeSkillLevelRelationModule { }

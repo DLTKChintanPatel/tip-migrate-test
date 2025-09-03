@@ -12,7 +12,7 @@ import { FmeApprovalsComponent } from "./fmeApprovals.component";
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { FmeApprovalsComponent } from "./fmeApprovals.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/fmeapprovals'])
+// this.router.navigate(['/fmeapprovals']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('fmeApprovals')])
+// this.router.navigate([this.navigationService.getRouteForState('fmeApprovals')]);

@@ -4,7 +4,7 @@ import { GCategorySaveUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
 import { map } from 'rxjs/operators';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
   })
   export class MDCategoryCodeFormViewService {
     angularDataService: AngularDataService;
@@ -12,7 +12,7 @@ import { map } from 'rxjs/operators';
       this.angularDataService = angularDataService;
     }
     saveUpdateGCategory(params: GCategorySaveUpdateRequestDTO) {
-      return this.angularDataService.saveUpdateGCategory(params)
+      return this.angularDataService.saveUpdateGCategory(params);
       .pipe(map(response => response.body));
   }
 }

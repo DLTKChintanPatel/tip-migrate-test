@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class CmEscalationListService {
     constructor() {
@@ -12,48 +12,48 @@ export class CmEscalationListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'cmEscalationListGrid1',
+				"id": 'cmEscalationListGrid1',
                 "alignment": 'center',
                 "dataField": 'cmnumber',
-                "caption":   lang['CM_NUMBER'],
+                "caption": lang['CM_NUMBER']
             },
             {
-				"id":	'cmEscalationListGrid2',
+				"id": 'cmEscalationListGrid2',
                 "alignment": 'center',
                 "dataField": 'cmStatus',
-                "caption":   lang['STATUS'],
+                "caption": lang['STATUS']
             },
             {
-				"id":	'cmEscalationListGrid3',
+				"id": 'cmEscalationListGrid3',
                 "alignment": 'center',
                 "dataField": 'nextEscDate',
-                "dataType":  'date',
-                "caption":   lang['DATE_NEXT_ESC_DUE'],
+                "dataType": 'date',
+                "caption": lang['DATE_NEXT_ESC_DUE']
             },
             {
-				"id":	'cmEscalationListGrid4',
+				"id": 'cmEscalationListGrid4',
                 "alignment": 'center',
                 "dataField": 'lastEscLoginid',
-                "caption":   lang['LAST_ESC_ID'],
+                "caption": lang['LAST_ESC_ID']
             },
             {
-				"id":	'cmEscalationListGrid5',
+				"id": 'cmEscalationListGrid5',
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang['REVISED_BY'],
+                "caption": lang['REVISED_BY']
             },
             {
-				"id":	'cmEscalationListGrid6',
+				"id": 'cmEscalationListGrid6',
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'datetime',
-                "caption":   lang['DATE_REVISED'],
+                "dataType": 'datetime',
+                "caption": lang['DATE_REVISED']
             },
             {
-				"id":	'cmEscalationListGrid7',
+				"id": 'cmEscalationListGrid7',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT'],
+                "caption": lang['BUSINESS_UNIT']
             }]
         return columns;
     }

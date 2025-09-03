@@ -29,15 +29,15 @@ import { FormsModule } from '@angular/forms';
     FormsModule,
     LoginIdFindFormComponent,
     TipInfoDrilldownComponent
-  ],
+  ]
     
 })
 export class NcEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    domain: NcEscalationDomain;
-    navigationService: NavigationService;
-    record: Nonconform;
-    vari: any[];
+    angularDataService: AngularDataService,
+    domain: NcEscalationDomain,
+    navigationService: NavigationService,
+    record: Nonconform,
+    vari: any[],
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
@@ -65,11 +65,10 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
         return new Promise<boolean>((resolve) => {
             if (this.domain.isRecordEdited() && this.record.lastEscLoginid) {
                 let params = {
-                    "loginId":      this.record.lastEscLoginid,
+                    "loginId": this.record.lastEscLoginid,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.ncEscalationFormViewService.validateAssignToData( params )
-                    .subscribe( data =>{
+                this.ncEscalationFormViewService.validateAssignToData( params ).subscribe( data =>{
                         if ( data.message ) {
                             if ( data.message.includes( "INVALID" ) ) {
                                 let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
@@ -87,20 +86,18 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
     }
 
     saveData() {
-        this.validateEscalationId()
-            .then((isResolved: boolean) => {
+        this.validateEscalationId().then((isResolved: boolean) => {
                 if (isResolved) {
                     this.record.whoModified = this.userData.loginId;
                     this.record.dateModified = dateToFrmtDateDetailed(this.getCurrentDate());
                     this.record.nextEscDate =  dateToFrmtDate(this.record.nextEscDate);
                     let params = {
-                        "nonconform":       this.record,
-                        "businessUnit":     this.userData.businessUnit,
-                        "selectedNcStatus": this.domain.userData.selectedStatus,
+                        "nonconform": this.record,
+                        "businessUnit": this.userData.businessUnit,
+                        "selectedNcStatus": this.domain.userData.selectedStatus
                     };
 
-                    this.ncEscalationFormViewService.saveEscalationData(params)
-                        .subscribe(data => {
+                    this.ncEscalationFormViewService.saveEscalationData(params).subscribe(data => {
                             // TODO: Fix hlog usage - $log.info('saveUpdateNcEscalation: ', data);
                             if (data.message) {
                                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -129,8 +126,8 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -138,8 +135,8 @@ export class NcEscalationFormView extends BaseComponentController implements OnI
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

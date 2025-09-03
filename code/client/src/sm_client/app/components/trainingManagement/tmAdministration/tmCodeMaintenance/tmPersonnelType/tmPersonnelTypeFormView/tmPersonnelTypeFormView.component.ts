@@ -21,14 +21,14 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
     imports: [
         CommonModule,
         FormsModule
-    ],    
+    ]    
 })
 
 export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController implements OnInit, OnDestroy {
    
-    tmPersonnelTypeFormViewService: TmPersonnelTypeFormViewService;
-    domain: TmPersonnelTypeDomain;
-    record: TmPersonnelType;
+    tmPersonnelTypeFormViewService: TmPersonnelTypeFormViewService,
+    domain: TmPersonnelTypeDomain,
+    record: TmPersonnelType,
     messageDialogBoxService: MessageDialogBoxService;
    
     constructor(tmPersonnelTypeFormViewService: TmPersonnelTypeFormViewService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {
@@ -112,13 +112,12 @@ export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController imp
         record = lodash.cloneDeep(record);
         record.dateRevised = dateToFrmtDateDetailed(record.dateRevised);
         let params = {
-            "isNew":         this.domain.newRecord,
+            "isNew": this.domain.newRecord,
             "personnelType": record,
-            "businessUnit":  this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
 
-        this.tmPersonnelTypeFormViewService.saveUpdateTmPersonnelType( params )
-            .subscribe( data => {
+        this.tmPersonnelTypeFormViewService.saveUpdateTmPersonnelType( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateTmPersonnelType: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
@@ -143,8 +142,8 @@ export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController imp
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -152,8 +151,8 @@ export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController imp
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

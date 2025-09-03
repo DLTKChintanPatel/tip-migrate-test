@@ -34,22 +34,22 @@ import {firstValueFrom} from "../../../../utils/observableUtils";
         GridComponent,        FormsModule
     ],})
 export class EventsPartNumberRelationComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: EventsDomain;
+    domain: EventsDomain,
     eventsPartNumberRelationService: EventsPartNumberRelationService;
 
-    eventPartNumberRelListGridContainer: string;
-    eventPartNumberRelListGenericName: string;
-    gridHelper: GridHelper;
-    eventPartNumberRelListGridConfig: TipGridConfig<EventPartNumberRelDTO>;
-    allEventPartNumberRelList: EventPartNumberRelDTOarray;
-    eventPartNumberRelList: EventPartNumberRelDTOarray;
+    eventPartNumberRelListGridContainer: string,
+    eventPartNumberRelListGenericName: string,
+    gridHelper: GridHelper,
+    eventPartNumberRelListGridConfig: TipGridConfig<EventPartNumberRelDTO>,
+    allEventPartNumberRelList: EventPartNumberRelDTOarray,
+    eventPartNumberRelList: EventPartNumberRelDTOarray,
     eventRecord: SnEvent;
 
-    isScreenReadOnly: boolean;
-    active: boolean;
-    deleteReactivateEnabled: boolean;
-    isDataModified: boolean;
-    dataLoading: boolean;
+    isScreenReadOnly: boolean,
+    active: boolean,
+    deleteReactivateEnabled: boolean,
+    isDataModified: boolean,
+    dataLoading: boolean,
     eventsPartNumberRelationGridSetting: any;
 
     messageDialogBoxService: MessageDialogBoxService;
@@ -130,9 +130,9 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
         setTimeout(() => {
             this.partNumberFindForm.loadComponent().then(component => {
                 let params = {
-                    "forceTraceBySerialNumber":    'T',
+                    "forceTraceBySerialNumber": 'T',
                     "forceIntervalControlledItem": 'T'
-                };
+                },
                 component.showFindForm(true, params);
             });
         }, 0);
@@ -144,37 +144,37 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
             let promises = rows.map(row => {
                 let params : GetIntervalControlRequestDTO = {
                     "businessUnit": row.businessUnit,
-                    "partNumber":   row.partNumber
-                };
+                    "partNumber": row.partNumber
+                },
                 return firstValueFrom(this.eventsPartNumberRelationService.getIntervalControl(params)).then(data => {
                     let eventPartNumberRel = {
-                        "eventType":        this.eventRecord.eventType,
-                        "businessUnit":     this.userData.businessUnit,
-                        "rstatus":          'A',
-                        "partNumber":       row.partNumber,
+                        "eventType": this.eventRecord.eventType,
+                        "businessUnit": this.userData.businessUnit,
+                        "rstatus": 'A',
+                        "partNumber": row.partNumber,
                         "origBusinessUnit": row.businessUnit,
-                        "partDesc":         row.partDesc,
-                        "whoModified":      null,
-                        "dateModified":     null,
+                        "partDesc": row.partDesc,
+                        "whoModified": null,
+                        "dateModified": null,
                         "controlTypeHours": 'F',
-                        "controlTypeUse":   'F',
-                        "lifeLimitHours":   'F',
-                        "lifeLimitUse":     'F'
-                    };
+                        "controlTypeUse": 'F',
+                        "lifeLimitHours": 'F',
+                        "lifeLimitUse": 'F'
+                    },
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         data.intervalControlList.forEach(item => {
                             switch (item.controlType) {
-                                case "Hours":
+                                case "Hours":;
                                     eventPartNumberRel.controlTypeHours = 'T';
                                     eventPartNumberRel.lifeLimitHours = item.lifeLimited;
                                     break;
-                                case "Use":
+                                case "Use":;
                                     eventPartNumberRel.controlTypeUse = 'T';
                                     eventPartNumberRel.lifeLimitUse = item.lifeLimited;
                                     break;
-                                default:
+                                default:;
                                     break;
                             }
                         });
@@ -209,7 +209,7 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
     deleteRecord(reactivate): void {
         let dataGrid = this.dataGrid.getGridInstance();
         dataGrid.getSelectedRowsData().forEach(row => {
-            row.rstatus = reactivate ? 'A' : 'I';
+            row.rstatus = reactivate ? 'A' !: 'I';
         });
         this.dataChanged();
         this.applyRStatusFilter();
@@ -218,8 +218,8 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
     loadEventPartNumberRelList(): void {
         let params : GetEventPartNumberRelListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "eventType":    this.eventRecord.eventType,
-            "rStatus":      null
+            "eventType": this.eventRecord.eventType,
+            "rStatus": null
         };
         this.eventsPartNumberRelationService.getEventPartNumberRelList(params).subscribe(data => {
             if (data.message) {
@@ -249,7 +249,7 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode": 'cell'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -300,8 +300,8 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
             if (success) {
                 this.eventRecord = this.domain.currentSelectedRecord;
                 let params : SaveUpdateEventPartNumberRelRequestDTO = {
-                    "eventType":              this.eventRecord.eventType,
-                    "businessUnit":           this.eventRecord.businessUnit,
+                    "eventType": this.eventRecord.eventType,
+                    "businessUnit": this.eventRecord.businessUnit,
                     "eventPartNumberRelList": this.allEventPartNumberRelList
                 };
                 this.eventsPartNumberRelationService.saveUpdateEventPartNumberRel(params).subscribe(data => {
@@ -324,8 +324,8 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
     cleanup(eventType, transitionInfo?): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isDataModified && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -333,8 +333,8 @@ export class EventsPartNumberRelationComponent extends EventsCommonController im
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

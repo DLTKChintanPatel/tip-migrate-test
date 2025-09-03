@@ -19,7 +19,7 @@ import { RouterModule } from "@angular/router";
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // No component found
   
-  ],
+  ]
 })
 class MdManufacturingPlanOperationCodeListModule { }
 

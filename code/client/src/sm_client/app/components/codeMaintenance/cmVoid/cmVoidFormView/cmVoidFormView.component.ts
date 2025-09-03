@@ -34,20 +34,20 @@ import { Router } from '@angular/router';
   ]
 })
 export class CmVoidFormView extends BaseComponentController implements OnInit, OnDestroy {
-    cmVoidFormViewService: CmVoidFormViewService;
-    angularDataService: AngularDataService;
-    domain: CmVoidDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newCmVoidRecord: any;
-    vari: any[];
-    readOnly: boolean;
+    cmVoidFormViewService: CmVoidFormViewService,
+    angularDataService: AngularDataService,
+    domain: CmVoidDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newCmVoidRecord: any,
+    vari: any[],
+    readOnly: boolean,
     criticalView: TipQaUiElement[];
     
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent; 
-    lookUpUIElementById: any;
+    lookUpUIElementById: any,
     commentsAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; };
     query: any;
     constructor(cmVoidFormViewService: CmVoidFormViewService, angularDataService: AngularDataService, cmVoidDomain: CmVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -77,8 +77,8 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -86,8 +86,8 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -117,151 +117,150 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
     defaultUiFields () {
         this.criticalView = [
             {
-                "id":             "cmNumber",
-                "elementType":    "input",
+                "id": "cmNumber",
+                "elementType": "input",
                 "displayLabelID": "CM_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      12,
-                "bindValue":      "cmnumber",
-                "helpdoc_key":    "CM_NUMBER"
+                "maxlength": 12,
+                "bindValue": "cmnumber",
+                "helpdoc_key": "CM_NUMBER"
             },
             {
-                "id":             "cmType",
-                "elementType":    "input",
+                "id": "cmType",
+                "elementType": "input",
                 "displayLabelID": "CM_TYPE",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      4,
-                "bindValue":      "cmType",
-                "helpdoc_key":    "CM_TYPE"
+                "maxlength": 4,
+                "bindValue": "cmType",
+                "helpdoc_key": "CM_TYPE"
             },
             {
-                "id":             "cmStatus",
-                "elementType":    "input",
+                "id": "cmStatus",
+                "elementType": "input",
                 "displayLabelID": "CM_STATUS",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      3,
-                "bindValue":      "cmStatus",
-                "helpdoc_key":    "CM_STATUS"
+                "maxlength": 3,
+                "bindValue": "cmStatus",
+                "helpdoc_key": "CM_STATUS"
             },
             {
-                "id":             "cmPn",
-                "elementType":    "input",
+                "id": "cmPn",
+                "elementType": "input",
                 "displayLabelID": "PART_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      50,
-                "bindValue":      "cmPn",
-                "helpdoc_key":    "PART_NUMBER"
+                "maxlength": 50,
+                "bindValue": "cmPn",
+                "helpdoc_key": "PART_NUMBER"
             },
             {
-                "id":             "cmPo",
-                "elementType":    "input",
+                "id": "cmPo",
+                "elementType": "input",
                 "displayLabelID": "PO_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      20,
-                "bindValue":      "cmPo",
-                "helpdoc_key":    "PO_NUMBER"
+                "maxlength": 20,
+                "bindValue": "cmPo",
+                "helpdoc_key": "PO_NUMBER"
             },
             {
-                "id":             "cmSummary",
-                "elementType":    "input",
+                "id": "cmSummary",
+                "elementType": "input",
                 "displayLabelID": "SUMMARY",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      255,
-                "bindValue":      "cmSummary",
-                "helpdoc_key":    "SUMMARY"
+                "maxlength": 255,
+                "bindValue": "cmSummary",
+                "helpdoc_key": "SUMMARY"
             },
             {
-                "id":             "cmWhoResp",
-                "elementType":    "input",
+                "id": "cmWhoResp",
+                "elementType": "input",
                 "displayLabelID": "ASSIGNED_TO",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      10,
-                "bindValue":      "cmWhoResp",
-                "helpdoc_key":    "ASSIGNED_TO"
+                "maxlength": 10,
+                "bindValue": "cmWhoResp",
+                "helpdoc_key": "ASSIGNED_TO"
             },
             {
-                "id":             "whoModified",
-                "elementType":    "input",
+                "id": "whoModified",
+                "elementType": "input",
                 "displayLabelID": "REVISED_BY",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      8,
-                "bindValue":      "whoModified",
-                "helpdoc_key":    "REVISED_BY_OR_REVIEWED_BY"
+                "maxlength": 8,
+                "bindValue": "whoModified",
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":             "dateModified",
-                "elementType":    "input",
+                "id": "dateModified",
+                "elementType": "input",
                 "displayLabelID": "DATE_REVISED",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "bindValue":      "dateModified",
-                "helpdoc_key":    "DATE_REVISED_OR_DATE_REVIEWED"
+                "bindValue": "dateModified",
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":             "businessUnit",
-                "elementType":    "input",
+                "id": "businessUnit",
+                "elementType": "input",
                 "displayLabelID": "BUSINESS_UNIT",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      3,
-                "bindValue":      "businessUnit",
-                "helpdoc_key":    "BUSINESS_UNIT"
+                "maxlength": 3,
+                "bindValue": "businessUnit",
+                "helpdoc_key": "BUSINESS_UNIT"
             }
         ];
     }
 
     confirmVoid() {
         let warningMessage = this.vari[0].WARNING_VOID_DOCUMENT;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.getVoidAttachmentSetting();
                     showModal('#voidCommentModal');
@@ -271,15 +270,15 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
 
     getVoidAttachmentSetting() {
         this.commentsAttachSettings = {
-            "isViewOnly":          false,
-            "moduleType":          "CM",
+            "isViewOnly": false,
+            "moduleType": "CM",
             "canInsertAttachment": false,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": "",
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.setupAttachBars(this.commentsAttachSettings);
     }
@@ -289,16 +288,14 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
     }
 
     voidCommentCancel() {
-        TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar])
-            .then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([this.commentsAttachmentBar]).then(() => {
                 hideModal('#voidCommentModal');
                 this.query.voidComment = "";
             })
     }
 
     voidCommentOK() {
-        TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar])
-            .then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([this.commentsAttachmentBar]).then(() => {
                 hideModal('#voidCommentModal');
                 this.doVoid();
             });
@@ -374,7 +371,7 @@ export class CmVoidFormView extends BaseComponentController implements OnInit, O
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.cmvoid.' + pageName;
         if (reloadPage) {
-            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { "reload": pagePath } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { reload: pagePath } }).then(() => window.location.reload());
         } else {
             this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
         }

@@ -12,20 +12,20 @@ export type BinLocationDomainEventTypes = 'SET_WARNING_MESS' | 'RECORD_CHANGED' 
 })
 export class BinLocationDomain extends EventQueueService<BinLocationDomainEventTypes, any> implements DomainInterface  {
 
-    mapSource: DataSource;
-    active: boolean;
-    queryData: Query;
-    userData: Query;
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    originalGridData: (GBinLocationCodes)[];
-    originalGridDataResults: (GBinLocationCodes)[];
-    businessUnit: string;
-    currentRecordIndex: number;
-    currentSelectedRecord: GBinLocationCodes;
-    dataGrid: any;
-    viewOnly: boolean;
+    mapSource: DataSource,
+    active: boolean,
+    queryData: Query,
+    userData: Query,
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    originalGridData: (GBinLocationCodes)[],
+    originalGridDataResults: (GBinLocationCodes)[],
+    businessUnit: string,
+    currentRecordIndex: number,
+    currentSelectedRecord: GBinLocationCodes,
+    dataGrid: any,
+    viewOnly: boolean,
     binLocationGridState: any;
 
     constructor () {
@@ -62,11 +62,11 @@ export class BinLocationDomain extends EventQueueService<BinLocationDomainEventT
         this.active = true;
         this.queryData = {};
         this.queryData = {
-            "active":        true,
+            "active": true,
             "usingChildren": false
         };
         this.userData = {
-            "active":        true,
+            "active": true,
             "usingChildren": false
         };
         this.recordEdited = false;
@@ -78,7 +78,7 @@ export class BinLocationDomain extends EventQueueService<BinLocationDomainEventT
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.originalGridData.slice(),
+            "store": this.originalGridData.slice(),
             "paginate": false
         });
     }

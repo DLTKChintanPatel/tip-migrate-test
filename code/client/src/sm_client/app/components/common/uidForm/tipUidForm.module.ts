@@ -30,7 +30,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ],
     exports: [
         TipUidFormComponent
-    ],
+    ]
 })
 class TipUidFormModule { }
 

@@ -8,11 +8,11 @@ import { ChTypeRelProductSubgroupComponent } from './ChTypeRelProductSubgroup.co
 
   name: "app.chtype.chtyperelations.chtyperelproductsubgroup",
   url: "/chtyperelproductsubgroup",
-  component: ChTypeRelProductSubgroupComponent,
+  component: ChTypeRelProductSubgroupComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { ChTypeRelProductSubgroupComponent } from './ChTypeRelProductSubgroup.co
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chtyperelproductsubgroup'])
+// this.router.navigate(['/chtyperelproductsubgroup']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chTypeRelProductSubgroup')])
+// this.router.navigate([this.navigationService.getRouteForState('chTypeRelProductSubgroup')]);

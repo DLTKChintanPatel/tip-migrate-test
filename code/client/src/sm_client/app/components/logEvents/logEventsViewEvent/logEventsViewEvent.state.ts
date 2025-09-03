@@ -15,7 +15,7 @@ import { LogEventsViewEventComponent } from "./logEventsViewEvent.components";
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -26,7 +26,7 @@ import { LogEventsViewEventComponent } from "./logEventsViewEvent.components";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/logeventsviewevent'])
+// this.router.navigate(['/logeventsviewevent']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('logEventsViewEvent')])
+// this.router.navigate([this.navigationService.getRouteForState('logEventsViewEvent')]);

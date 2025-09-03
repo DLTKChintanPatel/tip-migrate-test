@@ -12,7 +12,7 @@ import {
 } from "src/sm_client/app/common/dataservice/dto/getEventSegmentRelPartsRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class EventsSegmentRelationService {

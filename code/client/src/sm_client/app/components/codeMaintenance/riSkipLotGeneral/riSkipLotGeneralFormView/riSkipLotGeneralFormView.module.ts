@@ -22,6 +22,6 @@ import { PartGroupFindFormModule } from 'src/sm_client/app/components/common/fin
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // Modal component - no routing needed,
         RiSkipLotGeneralFormView
-    ],
+    ]
 })
 export class RiSkipLotGeneralFormViewModule {}

@@ -37,21 +37,21 @@ export interface ApqGanttTask extends TipGanttTask {
     ]
 })
 export class ApqRiskStatusGanttChartComponent {
-    ganttContainer: string;
+    ganttContainer: string,
     chartVisible: boolean;
     enums = new Enums();
-    currentDbDate: Date;
+    currentDbDate: Date,
     parentIdxList: number[];
 
     @Input() lang: any;
 
     @ViewChild(TipGanttComponent) ganttComponent: TipGanttComponent;
-    apqRecordWithDetails: ApqProcessHeaderInfo;
-    apqTaskList: ApqTaskPlan[];
+    apqRecordWithDetails: ApqProcessHeaderInfo,
+    apqTaskList: ApqTaskPlan[],
     childTaskListMap: Map<number, ApqTaskPlan[]>;
-    ganttChartConfig: TipGanttConfig;
-    startDateOfRange: Date;
-    completionDateOfRange: Date;
+    ganttChartConfig: TipGanttConfig,
+    startDateOfRange: Date,
+    completionDateOfRange: Date,
     TIP_GANTT_THEME: { RED_AND_BLUE: string; BLACK_AND_BLUE: string; };
     constructor(private tipSharedService: TipSharedService) {
         this.ganttContainer = "APQ_RISK_STATUS_GANTT_CONTAINER";
@@ -67,8 +67,8 @@ export class ApqRiskStatusGanttChartComponent {
         // };
 
          this.TIP_GANTT_THEME = {
-            "RED_AND_BLUE":   "tip-red-blue",
-            'BLACK_AND_BLUE': "tip-black-blue"
+            "RED_AND_BLUE": "tip-red-blue",
+            'BLACK_AND_BLUE'!: "tip-black-blue";
           };
     }
 
@@ -98,8 +98,7 @@ export class ApqRiskStatusGanttChartComponent {
     getCurrentDbDate() {
         let dbDatePromise = Promise.resolve(this.currentDbDate);
         if (!this.currentDbDate) {
-            dbDatePromise = firstValueFrom(this.tipSharedService.angularDataService.getCurrentDBTime())
-                .then(data => {
+            dbDatePromise = firstValueFrom(this.tipSharedService.angularDataService.getCurrentDBTime()).then(data => {
                     if (data.currentDate) {
                         this.currentDbDate = new Date(data.currentDate);
                     }
@@ -131,7 +130,7 @@ export class ApqRiskStatusGanttChartComponent {
             this.ganttChartConfig = this.getGanttConfig();
             this.showGanttChartModal();
             if(this.ganttComponent) {
-                this.ganttComponent.getGanttInstance().refresh()
+                this.ganttComponent.getGanttInstance().refresh();
             }
         });
     }
@@ -141,8 +140,8 @@ export class ApqRiskStatusGanttChartComponent {
         let currentId = 1000;
         let ganttTaskList: ApqGanttTask[] = [];
         apqTaskList.forEach(task => {
-            let taskToBeAdded: ApqGanttTask = TipGanttComponent.makeGanttTask(currentId,
-                task && task.isHeader == "T" ? 0 : parentId,
+            let taskToBeAdded: ApqGanttTask = TipGanttComponent.makeGanttTask(currentId;
+                task && task.isHeader == "T" ? 0 !: parentId;
                 this.getTaskTitle(task),
                 this.getStartTime(task, this.getChildTasks(task, childTaskListMap)),
                 this.getEndTime(task, this.getChildTasks(task, childTaskListMap)),
@@ -273,7 +272,7 @@ export class ApqRiskStatusGanttChartComponent {
 
     getHeaderFields(): LabelValuePairDTO[] {
         return [
-            {fieldLabel: this.lang.APQ_NUMBER, fieldValue: this.apqRecordWithDetails.apqnumber},
+            {fieldLabel: this.lang.APQ_NUMBER, fieldValue!: this.apqRecordWithDetails.apqnumber};
             {fieldLabel: this.lang.PART_NUMBER, fieldValue: this.getPartNumberAndDescription()}
     ];
     }
@@ -286,15 +285,15 @@ export class ApqRiskStatusGanttChartComponent {
 
     getGanttConfig() {
         let ganttChartConfig = TipGanttComponent.getGanttDefaultConfig(
-            () => this.ganttComponent,
+            () => this.ganttComponent;
             this.tipSharedService.angularDataService,
             {
-                "showProgressLine":    true,
+                "showProgressLine": true,
                 "currentProgressDate": this.currentDbDate,
                 "exportConfig":        {
-                    "headerFields":            this.getHeaderFields(),
-                    "footerFields":            this.getFooterFields(),
-                    "exportGanttToPdfOnClick": () => this.openExportToPdfModal()
+                    "headerFields": this.getHeaderFields(),
+                    "footerFields": this.getFooterFields(),
+                    "exportGanttToPdfOnClick": () => this.openExportToPdfModal();
                 }
             });
         ganttChartConfig.onContextMenuPreparing = (e) => {
@@ -313,15 +312,15 @@ export class ApqRiskStatusGanttChartComponent {
         ganttChartConfig.columns = [
             {
                 "dataField": "title",
-                "caption":   this.lang.TASK,
-                "width":     180,
+                "caption": this.lang.TASK,
+                "width": 180,
                 "alignment": "center"
             },
             {
-                "dataField":    "schedule",
-                "caption":      this.lang.SCHEDULE,
-                "width":        120,
-                "alignment":    "center",
+                "dataField": "schedule",
+                "caption": this.lang.SCHEDULE,
+                "width": 120,
+                "alignment": "center",
                 "cellTemplate": (cellElement, options) => {
                     const container = $(cellElement)
                     container[0].innerText = options.data.schedule;
@@ -352,13 +351,13 @@ export class ApqRiskStatusGanttChartComponent {
 
     getColor(scheduleStatus: string) {
         switch (scheduleStatus) {
-            case 'Pending':
+            case 'Pending':;
                 return '#ffff00';
-            case 'Late':
+            case 'Late':;
                 return '#ff3333';
-            case null:
-            case "":
-            default:
+            case null:;
+            case "":;
+            default:;
                 return '#3693F8';
         }
     }
@@ -378,7 +377,7 @@ export class ApqRiskStatusGanttChartComponent {
             TipGanttComponent.exportGanttToPdf(this.ganttComponent, {
                 "headerFields": this.getHeaderFields(),
                 "footerFields": this.getFooterFields(),
-                "tasks":        filteredTaskPlans
+                "tasks": filteredTaskPlans
             }, this.tipSharedService.angularDataService);
             this.hideExportToPdfModal();
         }

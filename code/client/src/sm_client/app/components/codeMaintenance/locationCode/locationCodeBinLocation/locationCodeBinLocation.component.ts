@@ -32,22 +32,22 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     ]
 })
 export class LocationCodeBinLocation extends BaseComponentController implements OnInit, OnDestroy {
-    locationCodeBinLocationService: LocationCodeBinLocationService;
-    angularDataService: AngularDataService;
-    domain: LocationCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
-    readOnly: boolean;
-    gridListContainer: string;
-    gridListGenericName: string;
-    screenIsViewOnly: boolean;
-    locationCodeBinLocationListData: LocCodeBinRelDTO[];
-    originalBinRelationData: LocCodeBinRelDTO[];
-    binKey: LocCodeBinRelDTO;
-    selectedRelation: LocCodeBinRelDTO;
-    gridListHelper: GridHelper;
-    gridListConfig: TipGridConfig<LocCodeBinRelDTO>;
+    locationCodeBinLocationService: LocationCodeBinLocationService,
+    angularDataService: AngularDataService,
+    domain: LocationCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
+    readOnly: boolean,
+    gridListContainer: string,
+    gridListGenericName: string,
+    screenIsViewOnly: boolean,
+    locationCodeBinLocationListData: LocCodeBinRelDTO[],
+    originalBinRelationData: LocCodeBinRelDTO[],
+    binKey: LocCodeBinRelDTO,
+    selectedRelation: LocCodeBinRelDTO,
+    gridListHelper: GridHelper,
+    gridListConfig: TipGridConfig<LocCodeBinRelDTO>,
     relationDataEdited: boolean;
     
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -105,8 +105,8 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.scrolling = {
             "mode": 'standard',
@@ -234,9 +234,9 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
     createNewRelation () {
         if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.locateCode) {
             let entry = {
-                "locateCode":      this.domain.currentSelectedRecord.locateCode,
+                "locateCode": this.domain.currentSelectedRecord.locateCode,
                 "binLocationCode": '',
-                "businessUnit":    this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit
             };
             this.locationCodeBinLocationListData.push(entry);
             this.selectedRelation = entry;
@@ -249,10 +249,10 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
     saveData () {
         if ( this.domain.recordEdited ) {
             let params: LocCodeBinRelSaveRequestDTO =  {
-                "isDeleting":     false,
-                "locationCode":   this.domain.currentSelectedRecord,
+                "isDeleting": false,
+                "locationCode": this.domain.currentSelectedRecord,
                 "locToBinLocRel": [this.selectedRelation],
-                "businessUnit":   this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             if (this.checkDuplicateRecord()<= 1) {
                 this.locationCodeBinLocationService.saveUpdateLocationCodeBinLocation(params).subscribe(data => {
@@ -265,7 +265,7 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
                         this.originalBinRelationData = lodash.cloneDeep(this.locationCodeBinLocationListData);
                         this.selectedRelation = {};
                         this.dataGrid.getGridInstance().selectRows([this.selectedRelation], false);
-                        this.setRelationDataEdit(false)
+                        this.setRelationDataEdit(false);
                     }
                 });
             } else {
@@ -299,10 +299,10 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
             let locList = [];
             locList.push(this.selectedRelation);
             let params: LocCodeBinRelSaveRequestDTO = {
-                "isDeleting":     true,
-                "locationCode":   this.domain.currentSelectedRecord,
+                "isDeleting": true,
+                "locationCode": this.domain.currentSelectedRecord,
                 "locToBinLocRel": locList,
-                "businessUnit":   this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit
             };
             this.locationCodeBinLocationService.saveUpdateLocationCodeBinLocation(params).subscribe(data => {
                 if (data.message) {
@@ -350,8 +350,8 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -359,8 +359,8 @@ export class LocationCodeBinLocation extends BaseComponentController implements 
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

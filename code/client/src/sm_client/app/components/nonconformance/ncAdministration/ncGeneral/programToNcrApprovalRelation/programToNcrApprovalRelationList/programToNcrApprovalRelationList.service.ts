@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class ProgramToNcrApprovalRelationListService {
@@ -14,32 +14,32 @@ export class ProgramToNcrApprovalRelationListService {
         // Add grid columns here
         let columns : Array<TipGridColumn> = [
           {
-				"id":	'programToNcrApprovalRelationListGrid1',
+				"id": 'programToNcrApprovalRelationListGrid1',
             "alignment": 'center',
             "dataField": 'programCode',
-            "caption":   lang["PROGRAM_CODE"]
+            "caption": lang["PROGRAM_CODE"]
         },
         {
-				"id":	'programToNcrApprovalRelationListGrid2',
+				"id": 'programToNcrApprovalRelationListGrid2',
             "alignment": 'center',
             "dataField": 'programDesc',
-            "caption":   lang["DESCRIPTION"]
+            "caption": lang["DESCRIPTION"]
         },
         {
-				"id":	'programToNcrApprovalRelationListGrid3',
-            "alignment":          'center',
-            "dataType":           "boolean",
-            "dataField":          'useProgramMrbAppr',
-            "caption":            lang["NCR_REL_APPROVING_PROGRAM"],
+				"id": 'programToNcrApprovalRelationListGrid3',
+            "alignment": 'center',
+            "dataType": "boolean",
+            "dataField": 'useProgramMrbAppr',
+            "caption": lang["NCR_REL_APPROVING_PROGRAM"],
             "calculateCellValue": function (data) {
                 let cellvalue = (data.useProgramMrbAppr == 'T' || data.useProgramMrbAppr == true) ? true : false;
                 return cellvalue;
-            },
+            }
         },
         {
             "alignment": 'center',
             "dataField": 'businessUnit',
-            "caption":   lang["BUSINESS_UNIT"]
+            "caption": lang["BUSINESS_UNIT"]
         }
         ]
         return columns;

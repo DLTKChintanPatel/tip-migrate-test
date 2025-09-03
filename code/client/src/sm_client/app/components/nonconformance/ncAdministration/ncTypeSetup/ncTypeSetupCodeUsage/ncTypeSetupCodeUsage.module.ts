@@ -23,7 +23,7 @@ import { NcTypeSetupCodeUsageGeneralModule } from "./ncTypeSetupCodeUsageGeneral
         NcTypeSetupCodeUsageForceModule,
         NcTypeSetupCodeUsageGeneralModule,
         NcTypeSetupCodeUsage
-    ],
+    ]
 })
 class NcTypeSetupCodeUsageModule { }
 

@@ -25,16 +25,16 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
         CommonModule,
         FormsModule,
         WorkOrderFindFormComponent
-    ],    
+    ]    
   })
 export class NcWorkOrderSpecificRouter extends NcReportsCommonController implements OnInit, OnDestroy{
-    ncWorkOrderSpecificRouterService: NcWorkOrderSpecificRouterService;
-    angularDataService: AngularDataService;
-    vari: any[];
+    ncWorkOrderSpecificRouterService: NcWorkOrderSpecificRouterService,
+    angularDataService: AngularDataService,
+    vari: any[],
     findFormLoaded : {
-        workOrder?: boolean,
+        workOrder?!: boolean;
     } = {};
-    messageDialogBoxService: MessageDialogBoxService;
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
    // @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -43,8 +43,8 @@ export class NcWorkOrderSpecificRouter extends NcReportsCommonController impleme
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
         this.workOrderFindForm.componentSetter(element);
     }
-    workOrderMRUValues: string[];
-    record: WorkOrderSpecificRouterRequestDTO;
+    workOrderMRUValues: string[],
+    record: WorkOrderSpecificRouterRequestDTO,
     domain: NcReportsDomain;
     constructor(ncWorkOrderSpecificRouterService: NcWorkOrderSpecificRouterService, angularDataService: AngularDataService,ncReportsDomain: NcReportsDomain,
          messageDialogBoxService: MessageDialogBoxService,
@@ -113,8 +113,7 @@ export class NcWorkOrderSpecificRouter extends NcReportsCommonController impleme
     //Find Form Start
 
     openWorkOrderFindForm () {
-        this.workOrderFindForm.loadComponent()
-        .then(component => {
+        this.workOrderFindForm.loadComponent().then(component => {
             component.showFindForm();
         });
     }

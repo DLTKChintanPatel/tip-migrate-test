@@ -14,7 +14,7 @@ export const ReceivingInspectionCriteriaState: Ng2StateDeclaration = { // declar
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -25,7 +25,7 @@ export const ReceivingInspectionCriteriaState: Ng2StateDeclaration = { // declar
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/receivinginspectioncriteria'])
+// this.router.navigate(['/receivinginspectioncriteria']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ReceivingInspectionCriteria')])
+// this.router.navigate([this.navigationService.getRouteForState('ReceivingInspectionCriteria')]);

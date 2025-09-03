@@ -5,7 +5,7 @@ import {map} from "rxjs/operators";
 import {WorkOrderTypeListRequestDTO} from "src/sm_client/app/common/dataservice/dto/workOrderTypeListRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class WorkOrderTypeQueryService {

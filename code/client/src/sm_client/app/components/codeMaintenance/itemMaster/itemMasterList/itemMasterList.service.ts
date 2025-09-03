@@ -9,7 +9,7 @@ import {getBUObjectRequestDTO} from "src/sm_client/app/common/dataservice/dto/ge
 import { GetItemMasterQueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/getItemMasterQueryRequestDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 
 export class ItemMasterListService {
@@ -34,56 +34,56 @@ export class ItemMasterListService {
     getListGridColumns(lang: Map<string, string>) {
         let columns: Array<TipGridColumn> = [
             {
-				"id":	'itemMasterListGrid1',
+				"id": 'itemMasterListGrid1',
                 "alignment": 'center',
                 "dataField": 'partNumber',
                 "caption": lang['PART_NUMBER']
             },
             {
-				"id":	'itemMasterListGrid2',
+				"id": 'itemMasterListGrid2',
                 "alignment": 'center',
                 "dataField": 'partDesc',
                 "caption": lang['DESCRIPTION']
             },
             {
-				"id":	'itemMasterListGrid3',
+				"id": 'itemMasterListGrid3',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption": lang['BUSINESS_UNIT']
             },
             {
-				"id":	'itemMasterListGrid4',
+				"id": 'itemMasterListGrid4',
                 "alignment": 'center',
                 "dataField": 'partIsOnHold',
                 "caption": lang['ON_HOLD']
             },
             {
-				"id":	'itemMasterListGrid5',
+				"id": 'itemMasterListGrid5',
                 "alignment": 'center',
                 "dataField": 'mslLevel',
                 "caption": lang['MOISTURE_SENSITIVITY_LEVEL']
             },
             {
-				"id":	'itemMasterListGrid6',
+				"id": 'itemMasterListGrid6',
                 "alignment": 'center',
                 "dataField": 'partRevision',
                 "caption": lang['PART_REVISION']
             },
             {
-				"id":	'itemMasterListGrid7',
+				"id": 'itemMasterListGrid7',
                 "alignment": 'center',
                 "dataField": 'partCriticalityCode',
                 "caption": lang['PART_CRITICALITY_CODE']
             },
             {
-				"id":	'itemMasterListGrid8',
+				"id": 'itemMasterListGrid8',
                 "alignment": 'center',
                 "dataField": 'appliesToFracas',
                 "caption": lang['APPLIES_TO_FRACAS'],
                 "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     return (data.appliesToFracas == 'T' || data.appliesToFracas == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -113,41 +113,41 @@ export class ItemMasterListService {
             {
                 "alignment": 'center',
                 "dataField": 'factoryCode',
-                "caption": lang['FACTORY_CODE'],
+                "caption": lang['FACTORY_CODE']
 
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeCodeSn',
-                "caption": lang['ROUTE_CODE'],
+                "caption": lang['ROUTE_CODE']
 
             },
             {
                 "alignment": 'center',
                 "dataField": 'routeNumber',
-                "caption": lang['ROUTE_NUMBER'],
+                "caption": lang['ROUTE_NUMBER']
 
             },
             {
                 "alignment": 'center',
                 "dataField": 'partBuyer',
-                "caption": lang['BUYER'],
+                "caption": lang['BUYER']
 
             },
             {
                 "alignment": 'center',
                 "dataField": 'partPlanner',
-                "caption": lang['PLANNER'],
+                "caption": lang['PLANNER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'prodGroup',
-                "caption": lang['PRODUCT_GROUP'],
+                "caption": lang['PRODUCT_GROUP']
             },
             {
                 "alignment": 'center',
                 "dataField": 'productSubgroup',
-                "caption": lang['PRODUCT_SUB_GROUP'],
+                "caption": lang['PRODUCT_SUB_GROUP']
             },
             {
                 "alignment": 'center',
@@ -185,7 +185,7 @@ export class ItemMasterListService {
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption": lang['WHO_MODIFIED'],
+                "caption": lang['WHO_MODIFIED']
             },
             {
                 "alignment": 'center',
@@ -215,7 +215,7 @@ export class ItemMasterListService {
                 "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     return (data.traceBySerialNumber == 'T' || data.traceBySerialNumber == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -224,7 +224,7 @@ export class ItemMasterListService {
                 "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     return (data.traceByLotCode == 'T' || data.traceByLotCode == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -233,7 +233,7 @@ export class ItemMasterListService {
                 "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     return (data.traceByDateCode == 'T' || data.traceByDateCode == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -242,7 +242,7 @@ export class ItemMasterListService {
                 "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     return (data.traceByReceiverNumber == 'T' || data.traceByReceiverNumber == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -251,7 +251,7 @@ export class ItemMasterListService {
                 "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     return (data.traceByHeatCode == 'T' || data.traceByHeatCode == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -260,7 +260,7 @@ export class ItemMasterListService {
                 "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     return (data.traceByTraceCode == 'T' || data.traceByTraceCode == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -269,7 +269,7 @@ export class ItemMasterListService {
                 "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     return (data.traceByWorkOrder == 'T' || data.traceByWorkOrder == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -278,7 +278,7 @@ export class ItemMasterListService {
                 "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     return (data.traceByUid == 'T' || data.traceByUid == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -287,7 +287,7 @@ export class ItemMasterListService {
                 "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     return (data.traceByInventoryItemNumber == 'T' || data.traceByInventoryItemNumber == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -296,7 +296,7 @@ export class ItemMasterListService {
                 "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     return (data.itemMake == 'T' || data.itemMake == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -305,7 +305,7 @@ export class ItemMasterListService {
                 "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     return (data.itemBuy == 'T' || data.itemBuy == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -314,7 +314,7 @@ export class ItemMasterListService {
                 "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     return (data.itemCfeGfe == 'T' || data.itemCfeGfe == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -323,7 +323,7 @@ export class ItemMasterListService {
                 "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     return (data.inspRequired == 'T' || data.inspRequired == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -332,7 +332,7 @@ export class ItemMasterListService {
                 "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     return (data.riPlanningRequired == 'T' || data.riPlanningRequired == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -348,7 +348,7 @@ export class ItemMasterListService {
                         cellvalue = "From Interface";
                     }
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -372,7 +372,7 @@ export class ItemMasterListService {
                 "dataType": "boolean",
                 "calculateCellValue": function (data) {
                     return (data.proprietary == 'T' || data.proprietary == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -396,7 +396,7 @@ export class ItemMasterListService {
                 "dataType": "boolean",
                 "calculateCellValue": function (data) {
                     return (data.configurationRequired == 'T' || data.configurationRequired == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -406,7 +406,7 @@ export class ItemMasterListService {
                 "dataType": "boolean",
                 "calculateCellValue": function (data) {
                     return (data.prvntWoCloseOpenIp == 'T' || data.prvntWoCloseOpenIp == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -416,7 +416,7 @@ export class ItemMasterListService {
                 "dataType": "boolean",
                 "calculateCellValue": function (data) {
                     return (data.prvntWoCloseOpenNc == 'T' || data.prvntWoCloseOpenNc == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -426,7 +426,7 @@ export class ItemMasterListService {
                 "dataType": "boolean",
                 "calculateCellValue": function (data) {
                     return (data.prvntWoCloseMissingConfig == 'T' || data.prvntWoCloseMissingConfig == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -436,7 +436,7 @@ export class ItemMasterListService {
                 "dataType": "boolean",
                 "calculateCellValue": function (data) {
                     return (data.prvntWoCloseIncompConfig == 'T' || data.prvntWoCloseIncompConfig == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -446,7 +446,7 @@ export class ItemMasterListService {
                 "dataType": "boolean",
                 "calculateCellValue": function (data) {
                     return (data.prvntWoCloseDeviceConfig == 'T' || data.prvntWoCloseDeviceConfig == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -456,7 +456,7 @@ export class ItemMasterListService {
                 "dataType": "boolean",
                 "calculateCellValue": function (data) {
                     return (data.prvntWoCloseRoutedQty == 'T' || data.prvntWoCloseRoutedQty == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -465,12 +465,12 @@ export class ItemMasterListService {
                 "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     return (data.traceByShelfLife == 'T' || data.traceByShelfLife == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'lifeCycleDuration',
-                "caption": lang['LIFE_CYCLE_DURATION'],
+                "caption": lang['LIFE_CYCLE_DURATION']
             },
             {
                 "alignment": 'center',
@@ -479,7 +479,7 @@ export class ItemMasterListService {
                 "dataType": "boolean",
                 "calculateCellValue": function (data) {
                     return (data.timeControlledItem == 'T' || data.timeControlledItem == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -488,7 +488,7 @@ export class ItemMasterListService {
                 "dataType": "boolean",
                 "calculateCellValue": function (data) {
                     return (data.softwareRequired == 'T' || data.softwareRequired == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -497,7 +497,7 @@ export class ItemMasterListService {
                 "dataType": "boolean",
                 "calculateCellValue": function (data) {
                     return (data.hazmatControlled == 'T' || data.hazmatControlled == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -523,7 +523,7 @@ export class ItemMasterListService {
                         cellvalue = lang['CSCI'];
                     }
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -541,7 +541,7 @@ export class ItemMasterListService {
                         cellvalue = lang['REPAIR'];
                     }
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -556,7 +556,7 @@ export class ItemMasterListService {
                 "dataType": "boolean",
                 "calculateCellValue": function (data) {
                     return (data.promptCustSnInfo == 'T' || data.promptCustSnInfo == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -565,7 +565,7 @@ export class ItemMasterListService {
                 "dataType": "boolean",
                 "calculateCellValue": function (data) {
                     return (data.allowQtyGreaterThanOne == 'T' || data.allowQtyGreaterThanOne == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -574,7 +574,7 @@ export class ItemMasterListService {
                 "dataType": "boolean",
                 "calculateCellValue": function (data) {
                     return (data.manageByAssetNumber == 'T' || data.manageByAssetNumber == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -583,7 +583,7 @@ export class ItemMasterListService {
                 "dataType": "boolean",
                 "calculateCellValue": function (data) {
                     return (data.externallyManaged == 'T' || data.externallyManaged == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -592,7 +592,7 @@ export class ItemMasterListService {
                 "dataType": "boolean",
                 "calculateCellValue": function (data) {
                     return (data.customerReportable == 'T' || data.customerReportable == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -606,7 +606,7 @@ export class ItemMasterListService {
                 "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     return (data.suppressMatAllocToHost == 'T' || data.suppressMatAllocToHost == true);
-                },
+                }
             },
             {
                 "alignment": 'center',
@@ -616,7 +616,7 @@ export class ItemMasterListService {
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang['REVISION']
+                "caption": lang['REVISION']
             }
         ];
         return columns;

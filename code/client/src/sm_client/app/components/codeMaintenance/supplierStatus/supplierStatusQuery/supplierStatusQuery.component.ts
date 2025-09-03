@@ -32,11 +32,11 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
   ]
   })
 export class SupplierStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
-    supplierStatusQueryService: SupplierStatusQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: SupplierStatusDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    supplierStatusQueryService: SupplierStatusQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: SupplierStatusDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
     mrpList = ["", "A", "D", "U"];
 
@@ -64,18 +64,17 @@ export class SupplierStatusQuery extends BaseComponentController implements OnIn
 
     queryData(){
         let params : CodeRequestDTO = {
-            "code":               this.domain.userData.supplierStatus,
-            "codeDesc":           this.domain.userData.statusDesc,
-            "mrp":                this.domain.userData.statusCode,
-            "RStatus":            this.domain.userData.active == true ? "A" : "I",
+            "code": this.domain.userData.supplierStatus,
+            "codeDesc": this.domain.userData.statusDesc,
+            "mrp": this.domain.userData.statusCode,
+            "RStatus":            this.domain.userData.active == true ? "A" !: "I";
             "appliesToSupplier":  prepareCheckboxParams(this.domain.userData, "appliesToSupplier"),
             "appliesToPart":      prepareCheckboxParams(this.domain.userData, "appliesToPart"),
             "appliesToCommodity": prepareCheckboxParams(this.domain.userData, "appliesToCommodity"),
-            "businessUnit":       this.userData.businessUnit,
-            "queryLbu":           this.domain.userData.usingChildren
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.supplierStatusQueryService.getSupplierStatusList( params )
-            .subscribe( data => {
+        this.supplierStatusQueryService.getSupplierStatusList( params ).subscribe( data => {
                 if ( data.message ) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {

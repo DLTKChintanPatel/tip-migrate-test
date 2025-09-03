@@ -33,32 +33,32 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     DxTextBoxModule,
     GridComponent,
     SkillLevelFindFormComponent
-  ],
+  ]
     
 })
 export class TmJobToSkillRelation extends BaseComponentController implements OnInit, OnDestroy {
-    tmJobToSkillRelationService: TmJobToSkillRelationService;
-    angularDataService: AngularDataService;
-    domain: TmJobToSkillDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    vari: any[];
+    tmJobToSkillRelationService: TmJobToSkillRelationService,
+    angularDataService: AngularDataService,
+    domain: TmJobToSkillDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    vari: any[],
     readOnly: boolean;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    tmJobToSkillRelationGridContainer: string;
-    tmJobToSkillRelationGenericName: string;
-    tmJobToSkillRelationGridHelper: GridHelper;
-    oldData: TmJobCodeToSkillLevelRelationDetailsDTO;
-    editorPrepared: boolean;
-    tmJobToSkillRelationListData: TmJobCodeToSkillLevelRelationDetailsDTO[];
-    tmJobToSkillRelationGridConfig: TipGridConfig<GetJobCodeToSkillRelRequestDTO>;
-    recordUpdated: boolean;
-    targetInput: TmJobCodeToSkillLevelRelationDetailsDTO;
+    tmJobToSkillRelationGridContainer: string,
+    tmJobToSkillRelationGenericName: string,
+    tmJobToSkillRelationGridHelper: GridHelper,
+    oldData: TmJobCodeToSkillLevelRelationDetailsDTO,
+    editorPrepared: boolean,
+    tmJobToSkillRelationListData: TmJobCodeToSkillLevelRelationDetailsDTO[],
+    tmJobToSkillRelationGridConfig: TipGridConfig<GetJobCodeToSkillRelRequestDTO>,
+    recordUpdated: boolean,
+    targetInput: TmJobCodeToSkillLevelRelationDetailsDTO,
     mapSource: DataSource<TmJobCodeToSkillLevelRelationDetailsDTO, TmJobCodeToSkillLevelRelationDetailsDTO>;
-    tmJobToSkillRowData: TmJobCodeToSkillLevelRelationDetailsDTO[] & Promise<any[]>;
-    moduleType: string;
+    tmJobToSkillRowData: TmJobCodeToSkillLevelRelationDetailsDTO[] & Promise<any[]>,
+    moduleType: string,
     multipleRecordsInsert: boolean;
 
     constructor(tmJobToSkillRelationService: TmJobToSkillRelationService,
@@ -122,11 +122,11 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
             this.domain.currentSelectedRelation.skillLevel = this.domain.currentSelectedRelation.skillLevel.toUpperCase();
             let params : SaveJobCodeToSkillRelRequestDTO = {
                 "jobCodeToSkillRelationList": [ this.domain.currentSelectedRelation ],
-                "jobCode":                    this.domain.currentSelectedRecord.jobCode,
-                "isDeleting":                 false,
-                "isNew":                      this.domain.newRecord ? true : false,
-                "businessUnit":               this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-                "queryLbu":                   this.domain.usingChildren
+                "jobCode": this.domain.currentSelectedRecord.jobCode,
+                "isDeleting": false,
+                "isNew": this.domain.newRecord ? true : false,
+                "businessUnit":               this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+                "queryLbu": this.domain.usingChildren
             };
 
             this.tmJobToSkillRelationService.updateSaveTmJobCodeToSkillRelation(params).subscribe(data => {
@@ -159,7 +159,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
                             });
                         }
                         this.mapSource = new DataSource({
-                            "store":    this.tmJobToSkillRelationListData.slice(),
+                            "store": this.tmJobToSkillRelationListData.slice(),
                             "paginate": false
                         });
                         this.domain.newRecord = false;
@@ -177,8 +177,8 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -186,8 +186,8 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -204,9 +204,9 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
             return;
         }
         let params : GetJobCodeToSkillRelRequestDTO = {
-            "jobCode":      this.domain.currentSelectedRecord.jobCode,
-            "businessUnit": (this.userData.businessUnit == this.userData.masterBusinessUnit && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit) ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":     this.domain.usingChildren
+            "jobCode": this.domain.currentSelectedRecord.jobCode,
+            "businessUnit": (this.userData.businessUnit == this.userData.masterBusinessUnit && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.businessUnit) ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            "queryLbu": this.domain.usingChildren
         };
         this.tmJobToSkillRelationService.getTmJobCodeToSkillRelationList(params).subscribe(data => {
             if (data.message) {
@@ -228,7 +228,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
             this.tmJobToSkillRelationListData = lodash.cloneDeep(this.domain.originalRelationData[this.domain.currentSelectedRecord.jobCode]);
         }
         this.mapSource = new DataSource({
-            "store":    this.tmJobToSkillRelationListData.slice(),
+            "store": this.tmJobToSkillRelationListData.slice(),
             "paginate": false
         });
         let index = this.tmJobToSkillRelationListData.findIndex(row => row.skillLevel == this.domain.currentSelectedRelation.skillLevel);
@@ -255,11 +255,11 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
         };
         gridConfig.height = 500;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": !this.domain.screenReadOnly,
+            "mode": 'cell',
+            "allowUpdating": !this.domain.screenReadOnly
         };
         gridConfig['bindingOptions'] =  {
-            "dataSource": 'vm.results',
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -287,11 +287,10 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.currentTmJobToSkillRelationGridResults = (this.mapSource.store() as any)_array.slice();
+                this.domain.currentTmJobToSkillRelationGridResults = (this.mapSource.store() as any)._array.slice();
 
                 if (filter || sortOptions) {
-                    this.mapSource.load()
-                        .then(function (items) {
+                    this.mapSource.load().then(function (items) {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             this.domain.currentTmJobToSkillRelationGridResults = items;
                             if (!this.firstLoad) {
@@ -395,15 +394,15 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
             return;
         }
         skillLevelList = skillLevelList.map(row => {
-            row.businessUnit = this.userData.businessUnit;
+            row.businessUnit = this.userData.businessUnit,
             return row;
         });
         let params : SaveJobCodeToSkillRelRequestDTO = {
             "jobCodeToSkillRelationList": skillLevelList,
-            "jobCode":                    this.domain.currentSelectedRecord.jobCode,
-            "isNew":                      true,
-            "businessUnit":               this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":                   this.domain.usingChildren
+            "jobCode": this.domain.currentSelectedRecord.jobCode,
+            "isNew": true,
+            "businessUnit":               this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            "queryLbu": this.domain.usingChildren
         };
         this.tmJobToSkillRelationService.updateSaveTmJobCodeToSkillRelation(params).subscribe(data => {
             if (data.message) {
@@ -422,7 +421,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
                     this.domain.originalRelationData[this.domain.currentSelectedRecord.jobCode] = lodash.cloneDeep(this.tmJobToSkillRelationListData);
                 }
                 this.mapSource = new DataSource({
-                    "store":    this.tmJobToSkillRelationListData.slice(),
+                    "store": this.tmJobToSkillRelationListData.slice(),
                     "paginate": false
                 });
                 this.changeSelectedRow();
@@ -436,12 +435,12 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
     createNewTmJobToSkillRelation() {
         let newRecord = {
             "origBusinessUnit": this.userData.businessUnit,
-            "businessUnit":     this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
         this.tmJobToSkillRelationListData.push(newRecord);
         this.domain.currentTmJobToSkillRelationGridResults.push(newRecord);
         this.mapSource = new DataSource({
-            "store":    this.tmJobToSkillRelationListData.slice(),
+            "store": this.tmJobToSkillRelationListData.slice(),
             "paginate": false
         });
         this.domain.currentSelectedRelation = newRecord;
@@ -464,10 +463,10 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
     deleteRelation() {
         let params : SaveJobCodeToSkillRelRequestDTO = {
             "jobCodeToSkillRelationList": [ this.domain.currentSelectedRelation ],
-            "jobCode":                    this.domain.currentSelectedRecord.jobCode,
-            "isDeleting":                 true,
-            "businessUnit":               this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit : this.userData.businessUnit,
-            "queryLbu":                   this.domain.usingChildren
+            "jobCode": this.domain.currentSelectedRecord.jobCode,
+            "isDeleting": true,
+            "businessUnit":               this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
+            "queryLbu": this.domain.usingChildren
         };
         let tmJobCodeToSkillsPk = this.domain.currentSelectedRelation.tmJobCodeToSkillsPk;
         this.tmJobToSkillRelationService.updateSaveTmJobCodeToSkillRelation(params).subscribe(data => {

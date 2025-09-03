@@ -29,10 +29,10 @@ export class ToolTypeFindFormComponent implements OnInit {
     @Input() currentBusinessUnitOnly: boolean = false;
     @Output() onOkClicked= new EventEmitter<ToolTypeFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<GtType> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -46,16 +46,16 @@ export class ToolTypeFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'toolTypeFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickOK.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,17 +65,17 @@ export class ToolTypeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'gtype',
-                "caption":   this.lang.GT_TYPE
+                "caption": this.lang.GT_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'gtypeDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
             }
         ];
 
@@ -86,9 +86,9 @@ export class ToolTypeFindFormComponent implements OnInit {
 
         this.gridInfo.gridData = [];       
         let params = {
-            "gtype":         this.findFormData.gtype,
-            "gtypeDesc":     this.findFormData.gtypeDesc,
-            "businessUnit":  this.userData.businessUnit,
+            "gtype": this.findFormData.gtype,
+            "gtypeDesc": this.findFormData.gtypeDesc,
+            "businessUnit": this.userData.businessUnit,
             "currentBUOnly": this.currentBusinessUnitOnly
         };
         this.angularDataService.getGTTypeList(params).subscribe(data => {
@@ -103,7 +103,7 @@ export class ToolTypeFindFormComponent implements OnInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

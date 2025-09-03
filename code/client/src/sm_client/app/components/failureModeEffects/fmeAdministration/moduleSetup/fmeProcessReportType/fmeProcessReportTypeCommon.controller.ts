@@ -11,10 +11,10 @@ import * as lodash from 'lodash';
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 export class FmeProcessReportTypeCommonController extends BaseComponentController {
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: FmeProcessReportTypeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: FmeProcessReportTypeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     constructor(name, angularDataService: AngularDataService, fmeProcessReportTypeDomain: FmeProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -62,9 +62,9 @@ export class FmeProcessReportTypeCommonController extends BaseComponentControlle
 
     loadFmeProcessReportTypeMemoText(memoType, mtsn) {
         let fmeProcessReportTypeIntroRequestDto = {
-            "moduleType":   "FME",
-            "rStatus":      "A",
-            "mtsn":         mtsn,
+            "moduleType": "FME",
+            "rStatus": "A",
+            "mtsn": mtsn,
             "businessUnit": this.domain.record.businessUnit
         };
         if (fmeProcessReportTypeIntroRequestDto.mtsn != null && fmeProcessReportTypeIntroRequestDto.mtsn != 0) {
@@ -84,23 +84,23 @@ export class FmeProcessReportTypeCommonController extends BaseComponentControlle
 
     updateMemo(memoType, memoText) {
         switch (memoType) {
-            case "introText":
+            case "introText":;
                 this.domain.record.introTextUpdated = false;
                 this.domain.record.introText = memoText;
                 break;
-            case "headerText":
+            case "headerText":;
                 this.domain.record.pageHeaderTextUpdated = false;
                 this.domain.record.pageHeaderText = memoText;
                 break;
-            case "closeText":
+            case "closeText":;
                 this.domain.record.closeTextUpdated = false;
                 this.domain.record.closeText = memoText;
                 break;
-            case "footerText":
+            case "footerText":;
                 this.domain.record.pageFooterTextUpdated = false;
                 this.domain.record.pageFooterText = memoText;
                 break;
-            default:
+            default:;
                 break;
         }
     }
@@ -112,8 +112,8 @@ export class FmeProcessReportTypeCommonController extends BaseComponentControlle
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 let shouldPreventStateChange = this.checkShouldPreventStateChange(transitionInfo.leavingState, transitionInfo.goingToState);
                 if (shouldPreventStateChange) {
@@ -121,8 +121,8 @@ export class FmeProcessReportTypeCommonController extends BaseComponentControlle
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

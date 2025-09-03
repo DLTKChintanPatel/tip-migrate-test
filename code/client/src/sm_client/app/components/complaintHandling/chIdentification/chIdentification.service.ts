@@ -118,86 +118,86 @@ export class ChIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'receiverNum',
-                "dataType":  'string',
-                "caption":   lang["RECEIVER_NUM"],
+                "dataType": 'string',
+                "caption": lang["RECEIVER_NUM"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'poNumber',
-                "dataType":  'string',
-                "caption":   lang["PO_NUMBER"],
+                "dataType": 'string',
+                "caption": lang["PO_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'releaseNum',
-                "dataType":  'number',
-                "caption":   lang["RELEASE_NUM"],
+                "dataType": 'number',
+                "caption": lang["RELEASE_NUM"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lineNumber',
-                "dataType":  'number',
-                "caption":   lang["LINE_NUMBER"],
+                "dataType": 'number',
+                "caption": lang["LINE_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "dataType":  'string',
-                "caption":   lang["PART_NUMBER"],
+                "dataType": 'string',
+                "caption": lang["PART_NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'wdsProject',
-                "dataType":  'string',
-                "caption":   lang["PROJECT"],
+                "dataType": 'string',
+                "caption": lang["PROJECT"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplier',
-                "dataType":  'string',
-                "caption":   lang["SUPPLIER"],
+                "dataType": 'string',
+                "caption": lang["SUPPLIER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'inspBy',
-                "dataType":  'string',
-                "caption":   lang["INSPECTED_BY"],
+                "dataType": 'string',
+                "caption": lang["INSPECTED_BY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateRec',
-                "dataType":  'string',
-                "caption":   lang["DATE_RECEIVED"],
+                "dataType": 'string',
+                "caption": lang["DATE_RECEIVED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateInsp',
-                "dataType":  'string',
-                "caption":   lang["DATE_INSPECTED"],
+                "dataType": 'string',
+                "caption": lang["DATE_INSPECTED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dueDate',
-                "dataType":  'string',
-                "caption":   lang["DUE_DATE"],
+                "dataType": 'string',
+                "caption": lang["DUE_DATE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCompleted',
-                "dataType":  'string',
-                "caption":   lang["DATE_COMPLETED"],
+                "dataType": 'string',
+                "caption": lang["DATE_COMPLETED"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotQty',
-                "dataType":  'number',
-                "caption":   lang["LOT_QUANTITY"],
+                "dataType": 'number',
+                "caption": lang["LOT_QUANTITY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "dataType":  'string',
-                "caption":   lang["BUSINESS_UNIT"],
+                "dataType": 'string',
+                "caption": lang["BUSINESS_UNIT"]
             }];
         return columns;
     }
@@ -205,139 +205,139 @@ export class ChIdentificationService {
     getAssociatedWoGridColumns ( lang: Map<string, string> ): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'workOrder',
-                "caption":      lang["WORK_ORDER"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption": lang["WORK_ORDER"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'partNumber',
-                "caption":      lang["PART_NUMBER"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption": lang["PART_NUMBER"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'partRevision',
-                "caption":      lang["PART_REVISION"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption": lang["PART_REVISION"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'orderQty',
-                "caption":      lang["ORDER_QTY"],
-                "dataType":     'number',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'orderQty',
+                "caption": lang["ORDER_QTY"],
+                "dataType": 'number',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'project',
-                "caption":      lang["PROJECT"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'project',
+                "caption": lang["PROJECT"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'planner',
-                "caption":      lang["PLANNER"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'planner',
+                "caption": lang["PLANNER"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'subjobNum',
-                "caption":      lang["SUBJOB_NUM"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'subjobNum',
+                "caption": lang["SUBJOB_NUM"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'customerId',
-                "caption":      lang["CUSTOMER_ID"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'customerId',
+                "caption": lang["CUSTOMER_ID"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'acctClassCode',
-                "caption":      lang["ACCT_CLASS_CODE"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'acctClassCode',
+                "caption": lang["ACCT_CLASS_CODE"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'workOrderType',
-                "caption":      lang["WORK_ORDER_TYPE"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'workOrderType',
+                "caption": lang["WORK_ORDER_TYPE"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'woOffset',
-                "caption":      lang["WO_OFFSET"],
-                "dataType":     'number',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'woOffset',
+                "caption": lang["WO_OFFSET"],
+                "dataType": 'number',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'woPriority',
-                "caption":      lang["WO_PRIORITY"],
-                "dataType":     'number',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'woPriority',
+                "caption": lang["WO_PRIORITY"],
+                "dataType": 'number',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'workSupervisor',
-                "caption":      lang["WORK_SUPERVISOR"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'workSupervisor',
+                "caption": lang["WORK_SUPERVISOR"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'adddate',
-                "caption":      lang["ADDDATE"],
-                "dataType":     'date',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'adddate',
+                "caption": lang["ADDDATE"],
+                "dataType": 'date',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'jobdate',
-                "caption":      lang["JOBDATE"],
-                "dataType":     'date',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'jobdate',
+                "caption": lang["JOBDATE"],
+                "dataType": 'date',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'schCompleteDate',
-                "caption":      lang["SCH_COMPLETE_DATE"],
-                "dataType":     'date',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'schCompleteDate',
+                "caption": lang["SCH_COMPLETE_DATE"],
+                "dataType": 'date',
+                "width": '100',
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'businessUnit',
-                "caption":      lang["BUSINESS_UNIT"],
-                "dataType":     'string',
-                "width":        '100',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption": lang["BUSINESS_UNIT"],
+                "dataType": 'string',
+                "width": '100',
                 "allowEditing": false
             }];
         return columns;
@@ -346,10 +346,10 @@ export class ChIdentificationService {
     getTraceBySerialGridColumns ( lang: Map<string, string> ): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    'serialNumber',
+                "alignment": 'center',
+                "dataField": 'serialNumber',
                 // "dataType":     'string',
-                "caption":      lang["SERIAL_NUMBER"],
+                "caption": lang["SERIAL_NUMBER"],
                 "allowEditing": false
             }
         ];
@@ -360,41 +360,41 @@ export class ChIdentificationService {
         let columns: TipGridColumn[] = [
 
             {
-                "alignment":    'center',
-                "dataField":    'serialNumber',
-                "dataType":     'string',
-                "caption":      lang["SERIAL_NUMBER"],
-                "visible":      isTraceBySerial,
+                "alignment": 'center',
+                "dataField": 'serialNumber',
+                "dataType": 'string',
+                "caption": lang["SERIAL_NUMBER"],
+                "visible": isTraceBySerial,
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'lotCode',
-                "dataType":     'string',
-                "caption":      lang["LOT_CODE"],
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "dataType": 'string',
+                "caption": lang["LOT_CODE"],
                 "allowEditing": true
             },
             {
-                "alignment":    'center',
-                "dataField":    'heatCode',
-                "dataType":     'string',
-                "caption":      lang["HEAT_CODE"],
+                "alignment": 'center',
+                "dataField": 'heatCode',
+                "dataType": 'string',
+                "caption": lang["HEAT_CODE"],
                 "allowEditing": true
             },
             {
-                "alignment":    'center',
-                "dataField":    'dateCode',
-                "dataType":     'string',
-                "caption":      lang["DATE_CODE"],
+                "alignment": 'center',
+                "dataField": 'dateCode',
+                "dataType": 'string',
+                "caption": lang["DATE_CODE"],
                 "allowEditing": true
             },
             {
-                "alignment":       'center',
-                "dataField":       'quantity',
-                "caption":         lang["QUANTITY"],
+                "alignment": 'center',
+                "dataField": 'quantity',
+                "caption": lang["QUANTITY"],
                 "validationRules": [ { "type": "required", "message": 'Quantity can not be empty' } ],
-                "dataType":        'number',
-                "allowEditing":    !isTraceBySerial
+                "dataType": 'number',
+                "allowEditing": !isTraceBySerial
             }];
         return columns;
     }
@@ -404,56 +404,56 @@ export class ChIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'supplierNumber',
-                "dataType":  'string',
-                "caption":   lang["NUMBER"],
+                "dataType": 'string',
+                "caption": lang["NUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'vName',
-                "dataType":  'string',
-                "caption":   lang["NAME"],
+                "dataType": 'string',
+                "caption": lang["NAME"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'subtierType',
-                "dataType":  'string',
-                "caption":   lang["SM_SUPPLIER_TYPE"],
+                "dataType": 'string',
+                "caption": lang["SM_SUPPLIER_TYPE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'vStatus',
-                "dataType":  'string',
-                "caption":   lang["MRP_STATUS"],
+                "dataType": 'string',
+                "caption": lang["MRP_STATUS"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'parentVNumber',
-                "dataType":  'string',
-                "caption":   lang["PARENT_SUPPLIER_ID"],
+                "dataType": 'string',
+                "caption": lang["PARENT_SUPPLIER_ID"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolMfgOnly',
-                "dataType":  'string',
-                "caption":   lang["SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY"],
+                "dataType": 'string',
+                "caption": lang["SUPPLIER_LIMITED_TO_TOOL_MANUFACTURING_ONLY"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'issuingAgencyCode',
-                "dataType":  'string',
-                "caption":   lang["ISSUING_AGENCY_CODE"],
+                "dataType": 'string',
+                "caption": lang["ISSUING_AGENCY_CODE"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'enterprizeIdentifier',
-                "dataType":  'string',
-                "caption":   lang["ENTERPRISE_IDENTIFIER"],
+                "dataType": 'string',
+                "caption": lang["ENTERPRISE_IDENTIFIER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "dataType":  'string',
-                "caption":   lang["BUSINESS_UNIT"],
+                "dataType": 'string',
+                "caption": lang["BUSINESS_UNIT"]
             }];
 
         return columns;
@@ -464,37 +464,37 @@ export class ChIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "dataType":  'number',
-                "caption":   lang["QUANTITY"],
-                "width":     80
+                "dataType": 'number',
+                "caption": lang["QUANTITY"],
+                "width": 80
             },
             {
                 "alignment": 'center',
                 "dataField": 'serialNumber',
-                "dataType":  'string',
-                "caption":   lang["SERIAL_NUMBER"],
-                "width":     110
+                "dataType": 'string',
+                "caption": lang["SERIAL_NUMBER"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "dataType":  'string',
-                "caption":   lang["LOT_CODE"],
-                "width":     110
+                "dataType": 'string',
+                "caption": lang["LOT_CODE"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'heatCode',
-                "dataType":  'string',
-                "caption":   lang["HEAT_CODE"],
-                "width":     110
+                "dataType": 'string',
+                "caption": lang["HEAT_CODE"],
+                "width": 110
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',
-                "dataType":  'string',
-                "caption":   lang["DATE_CODE"],
-                "width":     110
+                "dataType": 'string',
+                "caption": lang["DATE_CODE"],
+                "width": 110
             }
 
         ];
@@ -512,9 +512,9 @@ export class ChIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'serialnum',
-                "dataType":  'string',
-                "caption":   lang["SERIAL_NUMBER"],
-                "width":     110
+                "dataType": 'string',
+                "caption": lang["SERIAL_NUMBER"],
+                "width": 110
             },
             // {
             //     alignment: 'center',
@@ -586,16 +586,16 @@ export class ChIdentificationService {
             {
                 "alignment": 'center',
                 "dataField": 'chLetter',
-                "dataType":  'string',
-                "caption":   lang["CH_LETTER"],
-                "width":     80
+                "dataType": 'string',
+                "caption": lang["CH_LETTER"],
+                "width": 80
             },
             {
                 "alignment": 'center',
                 "dataField": 'lineQty',
-                "dataType":  'number',
-                "caption":   lang["QUANTITY"],
-                "width":     110
+                "dataType": 'number',
+                "caption": lang["QUANTITY"],
+                "width": 110
             }];
         return columns;
     }

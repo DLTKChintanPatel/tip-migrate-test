@@ -27,17 +27,17 @@ import { Router } from '@angular/router';
     imports: [GenericCodeMaintenanceComponent, CommonModule, TipQaUiComponent, PartNumberFindFormComponent, GenericCodeMaintenanceQueryComponent]
   })
 export class RskVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
-    rskVoidQueryService: RskVoidQueryService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: RskVoidDomain;
-    messageDialogBoxService: MessageDialogBoxService;
+    rskVoidQueryService: RskVoidQueryService,
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: RskVoidDomain,
+    messageDialogBoxService: MessageDialogBoxService,
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
-    query: any;
-    criticalView: TipQaUiElement[];
+    query: any,
+    criticalView: TipQaUiElement[],
     lookUpUIElementById: any;
 
     constructor(rskVoidQueryService: RskVoidQueryService, angularDataService: AngularDataService, rskVoidDomain: RskVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -89,76 +89,76 @@ export class RskVoidQuery extends BaseComponentController implements OnInit, OnD
     defaultUiFields() {
         this.criticalView = [
             {
-                "id":             "rskNumber",
-                "elementType":    "input",
+                "id": "rskNumber",
+                "elementType": "input",
                 "displayLabelID": "RSK_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "bindValue":      "rskNumber",
-                "maxlength":      10,
-                "helpdoc_key":    "RSK_Number"
+                "bindValue": "rskNumber",
+                "maxlength": 10,
+                "helpdoc_key": "RSK_Number"
             },
             {
-                "id":                "rskStatus",
-                "elementType":       "dropdownMultiButtons",
-                "displayLabelID":    "RSK_STATUS",
-                "showLabel":         true,
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":    this.query,
+                "id": "rskStatus",
+                "elementType": "dropdownMultiButtons",
+                "displayLabelID": "RSK_STATUS",
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.query,
                 "dropdownselection": "statusList",
-                "bindValue":         "rskStatus",
-                "allOpenEvent":  this.allOpenRSKStatus.bind(this),
-                "maxlength":         3,
-                "clearEvent":    this.clearRSKStatus.bind(this)
+                "bindValue": "rskStatus",
+                "allOpenEvent": this.allOpenRSKStatus.bind(this),
+                "maxlength": 3,
+                "clearEvent":    this.clearRSKStatus.bind(this);
             },
             {
-                "id":             "rskPo",
-                "elementType":    "input",
+                "id": "rskPo",
+                "elementType": "input",
                 "displayLabelID": "PO_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      20,
-                "bindValue":      "rskPo",
-                "helpdoc_key":    "PO_NUMBER"
+                "maxlength": 20,
+                "bindValue": "rskPo",
+                "helpdoc_key": "PO_NUMBER"
             },
             {
-                "id":             "rskLn",
-                "elementType":    "number",
+                "id": "rskLn",
+                "elementType": "number",
                 "displayLabelID": "PO_LINE_NUMBER",
-                "showLabel":      true,
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
+                "showLabel": true,
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
                 "dataSource": this.query,
-                "maxlength":      10,
-                "bindValue":      "rskLn",
-                "helpdoc_key":    "PO_LINE_NUMBER"
+                "maxlength": 10,
+                "bindValue": "rskLn",
+                "helpdoc_key": "PO_LINE_NUMBER"
             },
             {
-                "id":               "partNumber",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "PART_NUMBER",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "showLabel":        true,
-                "dataSource":   this.query,
-                "bindValue":        "partNumber",
+                "id": "partNumber",
+                "elementType": "searchableinput",
+                "displayLabelID": "PART_NUMBER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "showLabel": true,
+                "dataSource": this.query,
+                "bindValue": "partNumber",
                 "ngClickEvent": this.insertPartNumber.bind(this),
-                "maxlength":        50
+                "maxlength": 50
             }
         ];
     }
@@ -203,7 +203,7 @@ export class RskVoidQuery extends BaseComponentController implements OnInit, OnD
     navigateToPage(pageName, params, reloadPage) {
         let pagePath = 'app.rskvoid.' + pageName;
         if (reloadPage) {
-            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { "reload": pagePath } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params, { reload: pagePath } }).then(() => window.location.reload());
         } else {
             this.router.navigate([this.navigationService.getRouteForState(pagePath)], { queryParams: params });
         }

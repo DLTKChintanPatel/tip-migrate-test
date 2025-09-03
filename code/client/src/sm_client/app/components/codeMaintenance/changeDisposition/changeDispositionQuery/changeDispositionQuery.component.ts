@@ -20,9 +20,9 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class ChangeDispositionQuery extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: ChangeDispositionDomain;
+    angularDataService: AngularDataService,
+    vari: any[],
+    domain: ChangeDispositionDomain,
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(private changeDispositionQueryService: ChangeDispositionQueryService, angularDataService: AngularDataService, 
@@ -43,14 +43,13 @@ export class ChangeDispositionQuery extends BaseComponentController implements O
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'query' );
         let params = {
-            "changeDisposition":     this.domain.userData.changeDisposition,
+            "changeDisposition": this.domain.userData.changeDisposition,
             "changeDispositionDesc": this.domain.userData.changeDispositionDesc,
-            "rStatus":               this.domain.userData.active == true ? "A" : "I",
-            "businessUnit":          this.userData.businessUnit,
-            "queryLbu":              this.domain.userData.usingChildren
+            "rStatus":               this.domain.userData.active == true ? "A" !: "I";
+            "businessUnit": this.userData.businessUnit,
+            "queryLbu": this.domain.userData.usingChildren
         };
-        this.changeDispositionQueryService.getChangeDispositionList(params)
-            .subscribe( data => {
+        this.changeDispositionQueryService.getChangeDispositionList(params).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'changeDispositionList: ', data );
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

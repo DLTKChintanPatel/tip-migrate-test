@@ -8,7 +8,7 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
 import { MemoResponseDTO } from "src/sm_client/app/common/dataservice/dto/memoResponseDTO.model";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class ChTypeCommentsService {
     constructor(public angularDataService: AngularDataService) {
@@ -16,7 +16,7 @@ export class ChTypeCommentsService {
     }
 
     getMemoText(params: MemoRequestDTO): Observable<MemoResponseDTO> {
-        return this.angularDataService.getMemo(params)
+        return this.angularDataService.getMemo(params);
             .pipe(map(response => response.body));
     }
 }

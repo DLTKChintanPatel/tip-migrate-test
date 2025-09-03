@@ -43,25 +43,25 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 export class DmAssociatedPartNumbers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmItemDTO, DmProcessDomain, DmAssociatedPartNumbersService> {
 
-    domain: DmProcessDomain;
-    relationService: DmAssociatedPartNumbersService;
-    selectedRelationIndex: number;
-    selectedRelation: DmItemDTO;
-    relationIsScreenReadOnly: boolean;
-    isCreatingNewRelation: boolean;
-    disableDeleteButton: boolean;
-    selectMultipleRelation: boolean;
-    gridData: DmItemDTO[];
-    gridHelper: GridHelper;
-    gridConfig: TipGridConfig<DmItemDTO>;
-    gridContainer: string = "dmAssociatedPartNumbers";
-    gridContainerGenericName: string;
-    modifiedList: DmItemDTO[] = [];
-    selectedRelationOriginalData: DmItemDTO;
-    todayDate: Date;
-    stateName: string;
-    supplierPartNumberGridContainer: string ;
-    supplierPartNumberGridData: SupplierPartNumberRelDTO[];
+    domain: DmProcessDomain,
+    relationService: DmAssociatedPartNumbersService,
+    selectedRelationIndex: number,
+    selectedRelation: DmItemDTO,
+    relationIsScreenReadOnly: boolean,
+    isCreatingNewRelation: boolean,
+    disableDeleteButton: boolean,
+    selectMultipleRelation: boolean,
+    gridData: DmItemDTO[],
+    gridHelper: GridHelper,
+    gridConfig: TipGridConfig<DmItemDTO>,
+    gridContainer: string = "dmAssociatedPartNumbers",
+    gridContainerGenericName: string,
+    modifiedList: DmItemDTO[] = [],
+    selectedRelationOriginalData: DmItemDTO,
+    todayDate: Date,
+    stateName: string,
+    supplierPartNumberGridContainer: string ,
+    supplierPartNumberGridData: SupplierPartNumberRelDTO[],
     supplierPartNumberGridConfig: TipGridConfig<SupplierPartNumberRelDTO>;
     @ViewChild('supplierPartNumberGrid') supplierPartNumberGrid: GridComponent;
     @ViewChild("dmAssociatedPartNumbersGrid") dataGrid: GridComponent;
@@ -95,7 +95,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         });
         
         this.subscribeToEventQueueService(this.domain, "SELECTED_ROW_CHANGED", () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName } }).then(() => window.location.reload());
         });
 
         super.recordLockCheck();
@@ -131,7 +131,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
 
     getGridConfig(): TipGridConfig<DmItemDTO> {
         let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmItemDTO,
+        let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmItemDTO;
             DmProcessDomain, DmAssociatedPartNumbersService>(this, gridColumns, this.domain);
 
         gridConfig.onCellClick = (e) => {
@@ -163,7 +163,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
 
                 if(deselectedRow) {
                     const matchingRows = this.supplierPartNumberGridData
-                        .filter(row => row.supplierNumber === deselectedRow.supplierNumber && row.siteCode === deselectedRow.siteCode)
+                        .filter(row => row.supplierNumber === deselectedRow.supplierNumber && row.siteCode === deselectedRow.siteCode);
                         .map(row => row.srPartNumberStatusPk);
                     e.component.deselectRows(matchingRows);
                 }
@@ -171,7 +171,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                     const matchingRowIds = new Set<number>();
                     selectedRows.forEach(selectedRow => {
                         this.supplierPartNumberGridData
-                            .filter(row => row.supplierNumber === selectedRow.supplierNumber && row.siteCode === selectedRow.siteCode)
+                            .filter(row => row.supplierNumber === selectedRow.supplierNumber && row.siteCode === selectedRow.siteCode);
                             .forEach(row => matchingRowIds.add(row.srPartNumberStatusPk));
                     });
                     e.component.selectRows([...matchingRowIds], true);
@@ -258,13 +258,13 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
             this.deleteRelation();
         } else {
             let params: GDmVendorRelRequestDTO = {
-                "dmVendorRelList":  this.getDmSmRelListToDelete(selectedRows)
+                "dmVendorRelList":  this.getDmSmRelListToDelete(selectedRows);
             };
             this.relationService.deleteSupplierDmRelationRecords(params).subscribe(response => {
                 if(response.success) {
                     //* remove SM-DM relation from domain
                     let filteredData = this.domain.dmData.suppliers.filter(supplier => {
-                        return !params.dmVendorRelList.some(vendorRel => vendorRel.GDmVendorRelPk == supplier.GDmVendorRelPk)
+                        return !params.dmVendorRelList.some(vendorRel => vendorRel.GDmVendorRelPk == supplier.GDmVendorRelPk);
                     });
                     this.domain.dmData.suppliers = lodash.cloneDeep(filteredData);
                     //* remove PN-DM relation
@@ -304,7 +304,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
         if (!this.selectMultipleRelation) {
             this.showManualPartNumberChangeInGrid(res[0]);
         } else {
-            for (var i = 0;i < res.length;i++) {
+            for (var i = 0; i < res.length; i++) {
                 let rec: DmItemDTO = {
                     "partNumber":          res[i].partNumber,
                     "partDesc":            res[i].partDesc,
@@ -317,7 +317,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                     "dmsn":                this.domain.dmData.dmRecord.dmsn,
                     "businessUnit":        this.userData.businessUnit,
                     "whoModified":         this.userData.loginId,
-                    "dateModified":        dateToFrmtDate(this.todayDate),
+                    "dateModified":        dateToFrmtDate(this.todayDate)
                 };
                 this.gridData.push(rec);
                 this.modifiedList.push(rec);
@@ -375,7 +375,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                     "GDmItemMasterRelPk": this.modifiedList[i].GDmItemMasterRelPk ? this.modifiedList[i].GDmItemMasterRelPk : 0,
                     "dmsn":               this.modifiedList[i].dmsn,
                     "partNumber":         this.modifiedList[i].partNumber,
-                    "businessUnit":       this.modifiedList[i].businessUnit,
+                    "businessUnit":       this.modifiedList[i].businessUnit
                 };
                 if (isNullOrEmptyString(this.modifiedList[i].partNumber)) {
                     nullOrEmptyPNFound = true;
@@ -508,8 +508,7 @@ export class DmAssociatedPartNumbers extends DmProcessCommonController implement
                         this.goingToStateWithoutSaving =  transitionInfo.goingToState;
                         //added because state reload is used on cancel changes
                         let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-                            .then(response => {
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;

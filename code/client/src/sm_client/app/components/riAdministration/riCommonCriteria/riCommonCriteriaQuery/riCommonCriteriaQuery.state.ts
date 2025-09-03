@@ -9,11 +9,11 @@ import { RiCommonCriteriaQuery } from "./riCommonCriteriaQuery.component";
     name: "app.ricommoncriteria.ricommoncriteriaquery",
     url: "/ricommoncriteriaquery",
     component: RiCommonCriteriaQuery,
-    params:   {"accessType": null},
+    params:   {"accessType": null}
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { RiCommonCriteriaQuery } from "./riCommonCriteriaQuery.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ricommoncriteriaquery'])
+// this.router.navigate(['/ricommoncriteriaquery']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('riCommonCriteriaQuery')])
+// this.router.navigate([this.navigationService.getRouteForState('riCommonCriteriaQuery')]);

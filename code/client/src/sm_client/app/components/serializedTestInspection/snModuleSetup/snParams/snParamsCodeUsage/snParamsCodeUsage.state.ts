@@ -8,12 +8,12 @@ import { SnParamsCodeUsage } from "./snParamsCodeUsage.component";
 
     name: "app.snparams.snparamscodeusage",
     url: "/snparamscodeusage",
-    component: SnParamsCodeUsage,
+    component: SnParamsCodeUsage
 };
 */
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -24,7 +24,7 @@ import { SnParamsCodeUsage } from "./snParamsCodeUsage.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/snparamscodeusage'])
+// this.router.navigate(['/snparamscodeusage']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('snParamsCodeUsage')])
+// this.router.navigate([this.navigationService.getRouteForState('snParamsCodeUsage')]);

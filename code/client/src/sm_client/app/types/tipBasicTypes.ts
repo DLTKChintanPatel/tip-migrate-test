@@ -16,17 +16,17 @@ export type SupplierRestrictionObj = {
 export type TipTriStateCheckbox = true | false | undefined;
 
 export type TipPair<T, K> = {
-    left: T;
+    left: T,
     right: K;
 }
 
 export type BasicDropdownElement = {
-    id: string;
+    id: string,
     name: string;
 }
 
 export type TipLanguageElementType = {
-    key: string;
+    key: string,
     display: string;
 }
 
@@ -61,7 +61,7 @@ export type ObjectKeyOfElement = {
 export enum ModelTypes {
     CmType,
     ExtendedCmRecord,
-    ExtendedCaRecord,
+    ExtendedCaRecord
 }
 
 export enum TraceableElements {

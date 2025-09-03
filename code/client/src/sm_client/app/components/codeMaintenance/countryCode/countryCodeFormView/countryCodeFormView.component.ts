@@ -28,14 +28,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class CountryCodeFormView extends BaseComponentController {
-    countryCodeFormViewService: CountryCodeFormViewService;
-    angularDataService: AngularDataService;
-    domain: CountryCodeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newCountryCodeRecord: any;
-    record: any;
-    vari: any[];
+    countryCodeFormViewService: CountryCodeFormViewService,
+    angularDataService: AngularDataService,
+    domain: CountryCodeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newCountryCodeRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -77,11 +77,10 @@ export class CountryCodeFormView extends BaseComponentController {
             "gCountryCode": {
                 ...this.record,
                 "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus
-            },
+            }
         };
 
-        this.countryCodeFormViewService.saveOrUpdateCountryCode(params)
-            .subscribe(data => {
+        this.countryCodeFormViewService.saveOrUpdateCountryCode(params).subscribe(data => {
                 if (data.message) {
                     let message = data.message;
                     let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
@@ -103,8 +102,8 @@ export class CountryCodeFormView extends BaseComponentController {
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -112,8 +111,8 @@ export class CountryCodeFormView extends BaseComponentController {
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

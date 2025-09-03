@@ -12,7 +12,7 @@ import {ChProcessReportTypeBodyAndClosing} from "./chProcessReportTypeBodyAndClo
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import {ChProcessReportTypeBodyAndClosing} from "./chProcessReportTypeBodyAndClo
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/chprocessreporttypebodyandclosing'])
+// this.router.navigate(['/chprocessreporttypebodyandclosing']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('chProcessReportTypeBodyAndClosing')])
+// this.router.navigate([this.navigationService.getRouteForState('chProcessReportTypeBodyAndClosing')]);

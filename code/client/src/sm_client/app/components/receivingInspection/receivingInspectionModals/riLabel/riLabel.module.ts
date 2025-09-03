@@ -13,7 +13,7 @@ import { RiLabelService } from "./riLabel.service";
         GridModule,
         RiLabel],
     exports: [RiLabel],
-    providers: [RiLabelService],
+    providers: [RiLabelService]
 })
 export class RiLabelModule {}
 

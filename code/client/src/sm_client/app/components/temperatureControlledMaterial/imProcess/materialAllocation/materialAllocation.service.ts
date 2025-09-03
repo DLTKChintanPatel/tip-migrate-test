@@ -89,39 +89,39 @@ export class MaterialAllocationService {
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   lang['WORK_ORDER'],
+                "caption": lang['WORK_ORDER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang['PART_NUMBER'],
+                "caption": lang['PART_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'partDesc',
-                "caption":   lang['DESCRIPTION'],
+                "caption": lang['DESCRIPTION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'orderQty',
-                "caption":   lang['ORDER_QUANTITY'],
+                "caption": lang['ORDER_QUANTITY']
             },
             {
                 "alignment": 'center',
                 "dataField": 'workingQty',
-                "caption":   lang['WORKING_QUANTITY']
+                "caption": lang['WORKING_QUANTITY']
             },
             {
                 "alignment": 'center',
                 "dataField": 'jobdate',
-                "caption":   lang['DATE_RELEASED'],
-                "dataType":  'date'
+                "caption": lang['DATE_RELEASED'],
+                "dataType": 'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'schCompleteDate',
-                "caption":   lang['DATE_COMPLETION_SCHEDULED'],
-                "dataType":  'date'
+                "caption": lang['DATE_COMPLETION_SCHEDULED'],
+                "dataType": 'date'
             }
         ];
         return columns;
@@ -132,102 +132,102 @@ export class MaterialAllocationService {
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   lang['WORK_ORDER']
+                "caption": lang['WORK_ORDER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'inventoryItemNumber',
-                "caption":   lang['INVENTORY_ITEM_NUMBER']
+                "caption": lang['INVENTORY_ITEM_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'inventoryStatus',
-                "caption":   lang['INVENTORY_STATUS']
+                "caption": lang['INVENTORY_STATUS']
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang['PART_NUMBER']
+                "caption": lang['PART_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'partDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "caption":   lang['LOT_CODE']
+                "caption": lang['LOT_CODE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'container',
-                "caption":   lang['CONTAINER']
+                "caption": lang['CONTAINER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'shelfLifeExpirationDate',
-                "dataType":  'date',
-                "caption":   lang['SHELF_LIFE_EXPIRATION_DATE']
+                "dataType": 'date',
+                "caption": lang['SHELF_LIFE_EXPIRATION_DATE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'lifeLimitExpDate',
-                "dataType":  'date',
-                "caption":   lang['LIFE_LIMIT_EXPIRATION_DATE']
+                "dataType": 'date',
+                "caption": lang['LIFE_LIMIT_EXPIRATION_DATE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'remainingRoomMinutes',
-                "caption":   lang['REMAINING_MECHANICAL_LIFE_MINUTES']
+                "caption": lang['REMAINING_MECHANICAL_LIFE_MINUTES']
             },
             {
                 "alignment": 'center',
                 "dataField": 'roomTemperatureExpirationDate',
-                "dataType":  'datetime',
-                "caption":   lang['ROOM_TEMP_EXPIRATION']
+                "dataType": 'datetime',
+                "caption": lang['ROOM_TEMP_EXPIRATION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'preReleaseNumber',
-                "caption":   lang['PRE_RELEASE_NUMBER']
+                "caption": lang['PRE_RELEASE_NUMBER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'coolerExpirationDate',
-                "dataType":  'date',
-                "caption":   lang['COOLER_EXPIRATION_DATE']
+                "dataType": 'date',
+                "caption": lang['COOLER_EXPIRATION_DATE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'remainingCoolerMinutes',
-                "caption":   lang['REMAINING_COOLER_MINUTES']
+                "caption": lang['REMAINING_COOLER_MINUTES']
             },
             {
                 "alignment": 'center',
                 "dataField": 'shelfLifeWipExpirationDate',
-                "dataType":  'datetime',
-                "caption":   lang['SHELF_LIFE_WIP_EXPIRATION_DATE']
+                "dataType": 'datetime',
+                "caption": lang['SHELF_LIFE_WIP_EXPIRATION_DATE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'transactionQuantity',
-                "caption":   lang['TRANSACTION_QUANTITY']
+                "caption": lang['TRANSACTION_QUANTITY']
             },
             {
-                "alignment":          'center',
-                "dataField":          'suppressMatAllocToHost',
-                "caption":            lang['SUPPRESS_MATERIAL_ALLOCATION_TO_HOST'],
-                "dataType":           'boolean',
-                "calculateCellValue": function ( data: { suppressMatAllocToHost: string | boolean; } ) {
+                "alignment": 'center',
+                "dataField": 'suppressMatAllocToHost',
+                "caption": lang['SUPPRESS_MATERIAL_ALLOCATION_TO_HOST'],
+                "dataType": 'boolean',
+                "calculateCellValue": function ( data: { suppressMatAllocToHost: string | boolean, } ) {
                     let cellvalue = ( data.suppressMatAllocToHost == 'T' || data.suppressMatAllocToHost == true ) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'remRoomMinAtCure',
-                "caption":   lang['REMAINING_MECHANICAL_LIFE_MINUTES_AT_CURE']
+                "caption": lang['REMAINING_MECHANICAL_LIFE_MINUTES_AT_CURE']
             }
         ];
         return columns;
@@ -235,22 +235,22 @@ export class MaterialAllocationService {
 
     getDuplicateInventoryWarningGridConfigColumns(lang: Map<string, string>): TipGridColumn[] {
         return [ {
-            "alignment":    "center",
-            "dataField":    "workOrder",
-            "caption":      lang['WORK_ORDER'],
+            "alignment": "center",
+            "dataField": "workOrder",
+            "caption": lang['WORK_ORDER'],
             "allowEditing": false
         },
         {
-            "alignment":    "center",
-            "dataField":    "workOrderPartNumber",
-            "caption":      lang['WORK_ORDER_PART_NUMBER'],
-            "allowEditing": false,
+            "alignment": "center",
+            "dataField": "workOrderPartNumber",
+            "caption": lang['WORK_ORDER_PART_NUMBER'],
+            "allowEditing": false
         },
         {
-            "alignment":    "center",
-            "dataField":    "inventoryItemPartNumber",
-            "caption":      lang['INVENTORY_PART_NUMBER'],
-            "allowEditing": false,
+            "alignment": "center",
+            "dataField": "inventoryItemPartNumber",
+            "caption": lang['INVENTORY_PART_NUMBER'],
+            "allowEditing": false
         }
         ];
     }

@@ -141,20 +141,20 @@ type SplitLetterDataType = {
   })
 export class NonconformanceComponent extends NonconformanceCommonController  implements OnInit, OnDestroy, AfterViewInit {
 
-	purchasingDetailGridContainer: string;
-	purchasingDetailGenericName: string;
-    purchasingDetailGridConfig: TipGridConfig<PurchasingDetailReceipt>;
-    purchasingDetailGridHelper: GridHelper;
-	ncLetterListGridContainer: string;
-	ncLetterListGenericName: string;
-    ncLetterListGridConfig: TipGridConfig<NcLineDDTO>;
-    ncLetterListGridHelper: GridHelper;
-	ncCaTypeGridContainer: string;
-	ncSubscriptionGridContainer: string;
-	keyDataGridContainer: string;
-	forceReassignContainer: string;
-	splitGridContainer: string;
-	splitLetterContainer: string;
+	purchasingDetailGridContainer: string,
+	purchasingDetailGenericName: string,
+    purchasingDetailGridConfig: TipGridConfig<PurchasingDetailReceipt>,
+    purchasingDetailGridHelper: GridHelper,
+	ncLetterListGridContainer: string,
+	ncLetterListGenericName: string,
+    ncLetterListGridConfig: TipGridConfig<NcLineDDTO>,
+    ncLetterListGridHelper: GridHelper,
+	ncCaTypeGridContainer: string,
+	ncSubscriptionGridContainer: string,
+	keyDataGridContainer: string,
+	forceReassignContainer: string,
+	splitGridContainer: string,
+	splitLetterContainer: string,
 	keyDataGridConfig: TipGridConfig<NcKeyDataDTO> = null;
 	keyDataGridData: NcKeyDataDTO[] = [];
 	keyDataCurrentData: NcKeyDataDTO[] = [];
@@ -166,50 +166,50 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 	includePopUpInfoDisable: boolean = false;
 	printRelAttachDisable: boolean = false;
 	useSupEmailDisable: boolean = true;
-	partNumberMRUValues: string[];
+	partNumberMRUValues: string[],
 	reportTypeList: string[] = [];
 	reportTypeDisable: boolean = false;
-	processReport: ProcessReportType;
-    ncProcessReport: NcProcessReport;
-    showSqlDisable: boolean;
-    doExtendChecks: boolean;
-    isWorkflowManaged: boolean;
-    documentReversalAskComments: boolean;
-    labelType: string;
+	processReport: ProcessReportType,
+    ncProcessReport: NcProcessReport,
+    showSqlDisable: boolean,
+    doExtendChecks: boolean,
+    isWorkflowManaged: boolean,
+    documentReversalAskComments: boolean,
+    labelType: string,
     letterLists: Map<string, number[]>;
-    filterNcTypeProccessReportListBystatus: NcProcessReport[];
-    documentReversalNcStatus: string;
-    documentReversalCommentModel: string;
-    reassignComments: string;
-    forceReassignGridData: GApprGroupsToLoginRel[];
-    forceReassignGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-    thisContext: any;
-    canSplitBySerial: boolean;
-    canSplitByLot: boolean;
-    canSplitByLetter: boolean;
-    splitBySerial: boolean;
-    splitByLot: boolean;
-    splitByLetter: boolean;
-    splitSelectCount: number;
-    splitLabel: string;
-    splitGridData: TraceableElementDTO[];
-    splitGridConfig: TipGridConfig<TraceableElementDTO>;
-    splitLetterConfig: TipGridConfig<SplitLetterDataType>;
-    splitLetterData: SplitLetterDataType[];
-    letterValues: string[];
-    disabledValues: string[];
-    deselecting: boolean;
-    splitToSingle: string;
-    isWorkflowReadOnly: boolean;
+    filterNcTypeProccessReportListBystatus: NcProcessReport[],
+    documentReversalNcStatus: string,
+    documentReversalCommentModel: string,
+    reassignComments: string,
+    forceReassignGridData: GApprGroupsToLoginRel[],
+    forceReassignGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
+    thisContext: any,
+    canSplitBySerial: boolean,
+    canSplitByLot: boolean,
+    canSplitByLetter: boolean,
+    splitBySerial: boolean,
+    splitByLot: boolean,
+    splitByLetter: boolean,
+    splitSelectCount: number,
+    splitLabel: string,
+    splitGridData: TraceableElementDTO[],
+    splitGridConfig: TipGridConfig<TraceableElementDTO>,
+    splitLetterConfig: TipGridConfig<SplitLetterDataType>,
+    splitLetterData: SplitLetterDataType[],
+    letterValues: string[],
+    disabledValues: string[],
+    deselecting: boolean,
+    splitToSingle: string,
+    isWorkflowReadOnly: boolean,
     originalNCDrawerView: TipQaUiElement[] = [];
-    ncDiscDesc: string;
-    ncDispInst: string;
-    ncLetterListGridData: NcLineDDTO[];
-    currentSelectedNcLetter: NcLineDDTO;
-    ncDispInstAttachmentSettings: TipAttachmentSettings;
-    ncDiscDescAttachmentSettings: TipAttachmentSettings;
-    reassignmentSiteCode: string;
-    reassignmentSupplier: string;
+    ncDiscDesc: string,
+    ncDispInst: string,
+    ncLetterListGridData: NcLineDDTO[],
+    currentSelectedNcLetter: NcLineDDTO,
+    ncDispInstAttachmentSettings: TipAttachmentSettings,
+    ncDiscDescAttachmentSettings: TipAttachmentSettings,
+    reassignmentSiteCode: string,
+    reassignmentSupplier: string,
     ncTabUrlMap: Map<string, string> = new Map();
     isCreateApprovalGroup: boolean;
 
@@ -225,12 +225,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     @ViewChild('ncDiscDescHtmlEditor') ncDiscDescCommentsContainer: DxHtmlEditorComponent;
     @ViewChild('ncDispInstHtmlEditor') ncDispInstContainer: DxHtmlEditorComponent;
     @ViewChild('refToMemoTextHtmlEditor') refToMemoTextContainer: DxHtmlEditorComponent;
-    isWorkflowEnabled: boolean;
-    workFlowStepFind: string;
-    purchasingDetailsData: PurchasingDetailReceipt[];
-    ncData: NonconformanceDTO;
-    ncTaskPlanGridData: any;
-    priorOpNotCompletedMsg: string;
+    isWorkflowEnabled: boolean,
+    workFlowStepFind: string,
+    purchasingDetailsData: PurchasingDetailReceipt[],
+    ncData: NonconformanceDTO,
+    ncTaskPlanGridData: any,
+    priorOpNotCompletedMsg: string,
     failedOpCodeList: any[];
     @ViewChild('incompleteOpModal') incompleteOpModal: ElementRef;
     incompleteOpCodeGridId: string;
@@ -314,7 +314,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.reportTypeList = [];
         this.reportTypeDisable = false;
         this.processReport = {
-            'reportType': '',
+            'reportType'!: '';
 			letters: []
         };
         
@@ -453,17 +453,17 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     openReportModal(): void {
         this.processReport = {
-            'reportOption':            'selectedCurNc',
-            'includePopUpInformation': false,
-            'printRelatedAttachments': false,
-            'showSqlQueryOnReport':    false,
-            'useEmail':                false,
-            'headerImage':             true,
-            'showSubassy':             true,
-            'includeSerials':          true,
-            'includeNonSerials':       true,
-            'onlySelectedLines':       false,
-            'customerReportable':      false
+            'reportOption'!: 'selectedCurNc';
+            'includePopUpInformation'!: false;
+            'printRelatedAttachments'!: false;
+            'showSqlQueryOnReport'!: false;
+            'useEmail'!: false;
+            'headerImage'!: true;
+            'showSubassy'!: true;
+            'includeSerials'!: true;
+            'includeNonSerials'!: true;
+            'onlySelectedLines'!: false;
+            'customerReportable'!: false;
         };
         this.ncReportOptionChanged();
         this.processReport.letters = [];
@@ -493,7 +493,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
         let ncDfctCSVData = this.prepParamsForCsv();
         let params: SaveLabelDataRequestDTO = {
-            "businessUnit":  this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "ncDfctCSVData": ncDfctCSVData
         };
 
@@ -508,21 +508,21 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     prepParamsForCsv() {
         return {
-            "ncnumber":       this.domain.ncData.ncRecord.ncnumber,
-            "ncPn":           this.domain.ncData.ncRecord.ncPn,
-            "partDesc":       this.domain.ncData.ncRecord.ncPnDesc,
-            "ncPo":           this.domain.ncData.ncRecord.ncPo,
-            "ncQtyNc":        this.domain.ncData.ncRecord.ncQtyNc,
-            "loginid":        this.domain.ncData.ncRecord.ncWhoResp,
-            "ncSummary":      this.domain.ncData.ncRecord.ncSummary,
-            "ncReferenceDoc": this.domain.ncData.ncRecord.ncReferenceDoc,
+            "ncnumber": this.domain.ncData.ncRecord.ncnumber,
+            "ncPn": this.domain.ncData.ncRecord.ncPn,
+            "partDesc": this.domain.ncData.ncRecord.ncPnDesc,
+            "ncPo": this.domain.ncData.ncRecord.ncPo,
+            "ncQtyNc": this.domain.ncData.ncRecord.ncQtyNc,
+            "loginid": this.domain.ncData.ncRecord.ncWhoResp,
+            "ncSummary": this.domain.ncData.ncRecord.ncSummary,
+            "ncReferenceDoc": this.domain.ncData.ncRecord.ncReferenceDoc
         };
     }
 
     createCsv(): void {
         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", 
-                name: 'nc/downloadCSV', 
+            this.tipDownloadFileComponent.downloadFileFromServer({method!: "POST";
+                name: 'nc/downloadCSV',
                 fields: {  
                     "data": JSON.stringify(this.prepParamsForCsv())
                 }
@@ -539,7 +539,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 }
             });
         } else {
-            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("REQUESTED_FILE_CAN_NOT_BE_GENERATED_AS_NO_RECORD_IN_HEADER"), this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("REQUESTED_FILE_CAN_NOT_BE_GENERATED_AS_NO_RECORD_IN_HEADER"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -571,7 +571,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     /**
      * 
-     * @param reportType: "Report" or "Label"
+     * @param reportType: "Report" or "Label",
      * @returns boolean value
      * To print list report, application requires at least one query to be performed.
      * To print Process report or Label for current NC, header needs to have the NCSN. Labels are not allowed to print for other options.
@@ -581,9 +581,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     validateRequestData(reportType: string): boolean {
         let isValid = true;
         if (isNullOrUndefinedOrOnlySpaces(this.userData.businessUnit)
-            || (reportType == "Report" && ["listOfAllNc", "allNcInCq"].includes(this.processReport.reportOption) && !this.domain?.lastQuery?.queryType)
+            || (reportType == "Report" && ["listOfAllNc", "allNcInCq"].includes(this.processReport.reportOption) && !this.domain?.lastQuery?.queryType);
             || (("selectedCurNc" == this.processReport.reportOption || reportType == "Label") && !this.domain.headerInfo.ncsn)
-            || ("selectedNc" == this.processReport.reportOption && listNullOrEmpty(this.domain.getAllSelectedListRows()))
+            || ("selectedNc" == this.processReport.reportOption && listNullOrEmpty(this.domain.getAllSelectedListRows()));
         ) {
             isValid = false;
         }
@@ -618,7 +618,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.processReport.ncLabelVersion = this.labelType == "v2" ? 2 : 1;
         let params: NcReportRequestDTO = {
             ...this.processReport,
-            'businessUnit': this.userData.businessUnit
+            'businessUnit'!: this.userData.businessUnit;
         };
         this.populateLineNumReqParams(params);
         if (this.processReport.reportOption == "selectedCurNc" || reportType == "Label") {
@@ -722,7 +722,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
 
         let reportTypeRelList = this.domain.ncTypeToNcProcessReportList
-            .filter(item => selectedNcType.includes(item.ncType))
+            .filter(item => selectedNcType.includes(item.ncType));
             .map(item => item.ncRptType);
 
         this.reportTypeList = this.filterNcTypeProccessReportListBystatus.map(item => item.ncRptType);
@@ -754,9 +754,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     getVendorContactAndSend(): void {
         let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
         let params: VendorContactInfoRequestDTO = {
-            "supplier":     allSelectedListRows[0].ncSupplier,
-            "siteCode":     allSelectedListRows[0].siteCode,
-            "contactType":  this.ncProcessReport.massEmailSelection,
+            "supplier": allSelectedListRows[0].ncSupplier,
+            "siteCode": allSelectedListRows[0].siteCode,
+            "contactType": this.ncProcessReport.massEmailSelection,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -766,10 +766,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let emailData: EmailDataType = {
-                        "emailTo":      this.ncProcessReport.massEmailSelection == "R" ? data.vQualEmail : data.contact2Email,
+                        "emailTo":      this.ncProcessReport.massEmailSelection == "R" ? data.vQualEmail !: data.contact2Email;
                         "emailSubject": this.ncProcessReport.ncHeaderSubject,
-                        "bodyHeader":   this.ncProcessReport.ncHeaderMessage,
-                        "emailFrom":    this.ncProcessReport.ncHeaderFrom
+                        "bodyHeader": this.ncProcessReport.ncHeaderMessage,
+                        "emailFrom": this.ncProcessReport.ncHeaderFrom
                     };
                     let emailParams = await this.prepParamsForReport("Report");
                     this.tipEmailReportComponent.openEmailReport({emailClass: "NcReportRequestDTO", emailParams: emailParams}, emailData);
@@ -830,8 +830,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             return true;
         }
         if (this.domain.getPwAdmin().alwRvrsRvsOther === 'T' && currentStatus === 'WCA' &&
-            !(this.checkCurrentPage('causecorrectiveaction')
-                || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory') 
+            !(this.checkCurrentPage('causecorrectiveaction');)
+                || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory');
                 || (this.domain.ncType.moveCcaToCls === 'F' && (this.checkCurrentPage('disposition') || this.checkCurrentPage('approvals'))))) {
             return true;
         }
@@ -854,21 +854,21 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
 
         switch (targetStatus) {
-            case 'WCA': // Waiting for Corrective Action
+            case 'WCA'!: // Waiting for Corrective Action;
                 return this.domain.ncType.activateNca === 'T';
-            case 'WD': // Waiting for Disposition
+            case 'WD'!: // Waiting for Disposition;
                 return this.domain.ncType.activateDis === 'T';
-            case 'WA': // Waiting for Approval
+            case 'WA'!: // Waiting for Approval;
                 return this.domain.ncType.activateApp === 'T';
-            case 'WCL': // Waiting for Closure
+            case 'WCL'!: // Waiting for Closure;
                 return this.domain.ncType.activateCls === 'T';
-            case 'SPR': // SPR
+            case 'SPR'!: // SPR;
                 return this.domain.ncType.activateSpr === 'T';
-            case 'WPD': // Waiting for Preliminary Disposition
+            case 'WPD'!: // Waiting for Preliminary Disposition;
                 return this.domain.ncType.activatePre === 'T';
-            case 'NEW': // NEW status is always allowed for reverse
+            case 'NEW'!: // NEW status is always allowed for reverse;
                 return true;
-            default:
+            default:;
                 return true; // For unknown statuses, allow reverse (fallback behavior)
         }
     }
@@ -887,14 +887,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.domain.headerInfo.keyDataNcsn &&
             this.domain.getNcData() &&
             this.domain.getNcData().ncTypeObject &&
-            (this.domain.getNcData().ncTypeObject.printLabels === 'T')
+            (this.domain.getNcData().ncTypeObject.printLabels === 'T');
         );
     }
 
     allowPrintReport(): boolean {
         return (
             this.domain.getPwAdmin() &&
-            (this.domain.getPwAdmin().alwProcessRptPrint == 'T')
+            (this.domain.getPwAdmin().alwProcessRptPrint == 'T');
         );
     }
     
@@ -918,7 +918,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         } else {
             allowNcCreation = true;
         }
-        return (this.domain.userHasEditAccess && this.domain.getPwAdmin().allowDocumentCreation == 'T' && !this.isEditingRecord()
+        return (this.domain.userHasEditAccess && this.domain.getPwAdmin().allowDocumentCreation == 'T' && !this.isEditingRecord();)
                     && this.domain.externalCreateFlag && allowNcCreation);
     }
 
@@ -983,7 +983,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     navigateNcRecord(data): void {
-        this.selectNcGridRow(data)
+        this.selectNcGridRow(data);
     }
 
     selectNcGridRow(data): void {
@@ -1022,14 +1022,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit();
 
             let request: NonconformanceGetRequestDTO = {
-                "loginId":        this.userData.loginId,
-                "businessUnit":   this.userData.businessUnit,
-                "ncsn":           record.ncsn,
-                "ncnumber":       record.ncNumber,
+                "loginId": this.userData.loginId,
+                "businessUnit": this.userData.businessUnit,
+                "ncsn": record.ncsn,
+                "ncnumber": record.ncNumber,
                 "securityGroups": this.userData.securityGroups,
-                "siteCode":       this.userData.restrictSupplierSite,
+                "siteCode": this.userData.restrictSupplierSite,
                 "supplierNumber": this.userData.restrictSupplier,
-                "isNcViewOnly":   record.isNcViewOnly
+                "isNcViewOnly": record.isNcViewOnly
             };
 
         this.nonconformanceService.getNcRecord(request)
@@ -1145,26 +1145,26 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             let selectedListRow = this.domain.getSelectedListRow();
             let ncType = this.domain.getNcType();
             let params: NcReverseRequestDTO = {
-                "ncsn":         this.domain.getNcData().ncsn,
+                "ncsn": this.domain.getNcData().ncsn,
                 "businessUnit": selectedListRow.businessUnit ? selectedListRow.businessUnit : this.userData.businessUnit,
-                "loginId":      this.userData.loginId,
-                "newNcStatus":  documentReversalNcStatus,
-                "comments":     comments,
-                "enableApprovalByLocateCode": ncType.enableApprovalRelation == 'T' ? true : false,
-                "locateCode":                 selectedListRow.ncLocation,
-                "groupId":                    approvalGroup ? approvalGroup : newWhoResp,
-                "ncWhoResp":                  newWhoResp,
-                "isInternalUser":             this.internalUser,
-                "isCreateApprovalGroup": approvalGroup || newWhoResp ? true : false,
+                "loginId": this.userData.loginId,
+                "newNcStatus": documentReversalNcStatus,
+                "comments": comments,
+                "enableApprovalByLocateCode": ncType.enableApprovalRelation == 'T' ? true !: false;
+                "locateCode": selectedListRow.ncLocation,
+                "groupId": approvalGroup ? approvalGroup : newWhoResp,
+                "ncWhoResp": newWhoResp,
+                "isInternalUser": this.internalUser,
+                "isCreateApprovalGroup": approvalGroup || newWhoResp ? true : false
             };
         
             if (this.isWorkflowManaged && this.domain.isShopFloorNc && documentReversalNcStatus == 'NEW') {
                 params = {
                     ...params,
                     "clearNcWorkflow": true,
-                    "operationCode":   this.domain.sfeOperation.woOperationStepRecord.operationCode,
-                    "stepOrder":       this.domain.sfeOperation.woOperationStepRecord.stepOrder,
-                    "stepOrderSub":    this.domain.sfeOperation.woOperationStepRecord.stepOrderSub
+                    "operationCode": this.domain.sfeOperation.woOperationStepRecord.operationCode,
+                    "stepOrder": this.domain.sfeOperation.woOperationStepRecord.stepOrder,
+                    "stepOrderSub": this.domain.sfeOperation.woOperationStepRecord.stepOrderSub
                 };
             }
             params.forceReassignTo = forceReassignLogin;
@@ -1191,10 +1191,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         });
                     } else {
                         let params1: NonconformanceGetRequestDTO = {
-                            "loginId":        this.userData.loginId,
-                            "businessUnit":   this.userData.businessUnit,
-                            "ncsn":           this.domain.headerInfo.ncsn,
-                            "securityGroups": this.userData.securityGroups,
+                            "loginId": this.userData.loginId,
+                            "businessUnit": this.userData.businessUnit,
+                            "ncsn": this.domain.headerInfo.ncsn,
+                            "securityGroups": this.userData.securityGroups
                         };
                         this.nonconformanceService.getNcRecord(params1).subscribe(record => {
                             if (record.message) {
@@ -1324,8 +1324,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                             supplierRestObj
                         }
     
-                        this.reassignFindForm.loadComponent()
-                            .then(element => {
+                        this.reassignFindForm.loadComponent().then(element => {
                                 element.openReassignModal(false, supplierRestObj);
                             })
                     } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
@@ -1345,17 +1344,17 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if (pwa && (pwa.allowSplitNcFromCreate == 'T' || pwa.allowSplitNcFromDisp == 'T') &&
                 this.domain.ncData && this.domain.ncData.ncStatus) {
             switch (this.domain.ncData.ncStatus) {
-                case 'WD':
-                case 'WA':
-                case 'WCA':
+                case 'WD':;
+                case 'WA':;
+                case 'WCA':;
                     result = (pwa.allowSplitNcFromDisp == 'T' ? true : false);
                     break;
-                case 'NEW':
-                case 'SPR':
-                case 'WPD':
+                case 'NEW':;
+                case 'SPR':;
+                case 'WPD':;
                     result = (pwa.allowSplitNcFromCreate == 'T' ? true : false);
                     break;
-                default:
+                default:;
                     result = false;
                     break;
             }
@@ -1428,25 +1427,25 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     splitChange(type: string): void {
         switch (type) {
-            case "serial":
+            case "serial":;
                 if (this.splitBySerial) {
                     this.splitByLot = false;
                     this.splitByLetter = false;
                 }
                 break;
-            case "lot":
+            case "lot":;
                 if (this.splitByLot) {
                     this.splitBySerial = false;
                     this.splitByLetter = false;
                 }
                 break;
-            case "letter":
+            case "letter":;
                 if (this.splitByLetter) {
                     this.splitBySerial = false;
                     this.splitByLot = false;
                 }
                 break;
-            default:
+            default:;
                 break;
         }
     }
@@ -1503,7 +1502,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         gridConfig.columns = splitLetter ? this.letterSplitColumns() : this.traceableSplitColumns();
         gridConfig.allowColumnReordering = false;
         gridConfig.export = {
-            "enabled":                 false
+            "enabled": false
         },
         gridConfig.grouping = null,
         gridConfig.groupPanel =  {
@@ -1532,7 +1531,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             "mode": "none"
         };
         gridConfig.editing = {
-            "allowAdding":   false,
+            "allowAdding": false,
             "allowDeleting": false,
             "allowUpdating": false
         };
@@ -1581,32 +1580,32 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             {
                 "alignment": 'center',
                 "dataField": 'quantity',
-                "caption":   this.vari[0].QUANTITY
+                "caption": this.vari[0].QUANTITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'serialNumber',
-                "caption":   this.vari[0].SERIAL_NUMBER
+                "caption": this.vari[0].SERIAL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotCode',
-                "caption":   this.vari[0].LOT_CODE
+                "caption": this.vari[0].LOT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateCode',
-                "caption":   this.vari[0].DATE_CODE
+                "caption": this.vari[0].DATE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'heatCode',
-                "caption":   this.vari[0].HEAT_CODE
+                "caption": this.vari[0].HEAT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'traceCode',
-                "caption":   this.vari[0].TRACE_CODE
+                "caption": this.vari[0].TRACE_CODE
             }
         ];
         return columns;
@@ -1617,32 +1616,32 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             {
                 "alignment": 'center',
                 "dataField": 'lineQty',
-                "caption":   this.vari[0].QUANTITY
+                "caption": this.vari[0].QUANTITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncLetter',
-                "caption":   this.vari[0].LETTER
+                "caption": this.vari[0].LETTER
             },
             {
                 "alignment": 'center',
                 "dataField": 'disposition',
-                "caption":   this.vari[0].DISPOSITION_CODE
+                "caption": this.vari[0].DISPOSITION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'causeCode',
-                "caption":   this.vari[0].CAUSE_CODE
+                "caption": this.vari[0].CAUSE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'defectCode',
-                "caption":   this.vari[0].DEFECT_CODE
+                "caption": this.vari[0].DEFECT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'defectLocation',
-                "caption":   this.vari[0].DEFECT_LOCATION
+                "caption": this.vari[0].DEFECT_LOCATION
             }
         ];
         return columns;
@@ -1654,26 +1653,26 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             response = this.domain.getNcData().nclinesD.map(line => {
                 let ncline = this.domain.getNcData().nclines.find(letter => letter.ncLetter == line.ncLetter);
                 return {
-                    "lineQty":        line.lineQty,
-                    "ncLetter":       line.letterAndLine,
-                    "disposition":    line.disposition,
-                    "causeCode":      line.causeCode,
-                    "defectCode":     ncline.defectCode,
+                    "lineQty": line.lineQty,
+                    "ncLetter": line.letterAndLine,
+                    "disposition": line.disposition,
+                    "causeCode": line.causeCode,
+                    "defectCode": ncline.defectCode,
                     "defectLocation": ncline.defectLocation,
-                    "onlyLetter":     ncline.ncLetter
+                    "onlyLetter": ncline.ncLetter
                 };
             });
         } else {
             response = this.domain.getNcData().nclines.map(letter => {
                 return {
-                    "lineQty":        letter.lineQty,
-                    "ncLetter":       letter.ncLetter + "1",
-                    "disposition":    "",
-                    "causeCode":      letter.causeCode,
-                    "defectCode":     letter.defectCode,
+                    "lineQty": letter.lineQty,
+                    "ncLetter": letter.ncLetter + "1",
+                    "disposition": "",
+                    "causeCode": letter.causeCode,
+                    "defectCode": letter.defectCode,
                     "defectLocation": letter.defectLocation,
-                    "onlyLetter":     letter.ncLetter
-                };
+                    "onlyLetter": letter.ncLetter
+                }
             });
         }
         return response;
@@ -1937,11 +1936,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
         processNcToNxtState(): void {
         let request = {
-            "loginId":        this.userData.loginId,
-            "businessUnit":   this.userData.businessUnit,
-            "ncsn":           this.domain.getNcData().ncRecord.modLinkSn,
-            "isNcViewOnly":   false,
-            "securityGroups": this.userData.securityGroups,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "ncsn": this.domain.getNcData().ncRecord.modLinkSn,
+            "isNcViewOnly": false,
+            "securityGroups": this.userData.securityGroups
         };
         this.nonconformanceService.getNcRecord(request)
             .subscribe(data => {
@@ -1950,8 +1949,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     let editingLineItem: NcLineItem = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineItem;
 
                     switch(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.previousState) {
-                        case "app.nonconformance.ncdiscrepancy":
-                        case "app.shopfloorexecution.sfenonconformance.sfencdiscrepancy":
+                        case "app.nonconformance.ncdiscrepancy":;
+                        case "app.shopfloorexecution.sfenonconformance.sfencdiscrepancy":;
                             if(!isNullOrEmpty(this.domain.ncData.nclines)) {
                                 let index: number = this.domain.ncData.nclines.findIndex(lineItem => lineItem.ncLetter === editingLineItem.ncLetter);
                                 if(index == -1) {
@@ -1966,8 +1965,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                             }
                             break;
 
-                        case "app.nonconformance.ncdisposition":
-                        case "app.shopfloorexecution.sfenonconformance.sfencdisposition":
+                        case "app.nonconformance.ncdisposition":;
+                        case "app.shopfloorexecution.sfenonconformance.sfencdisposition":;
                             if(!isNullOrEmpty(this.domain.ncData.nclinesD)) {
                                 let index: number = this.domain.ncData.nclinesD.findIndex(lineItem => lineItem.ncLetter === editingLineItem.ncLetter && lineItem.lineNumber === editingLineItem.lineNumber);
                                 if(index == -1) {
@@ -1982,7 +1981,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                             }
                             break;
 
-                        default:
+                        default:;
                             break;
                     }
 
@@ -2081,11 +2080,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     navigateToParentNc(ncsn: number): void {
         let request: NonconformanceGetRequestDTO = {
-            "loginId":        this.userData.loginId,
-            "businessUnit":   this.userData.businessUnit,
-            "ncsn":           ncsn,
-            "isNcViewOnly":   false,
-            "securityGroups": this.userData.securityGroups,
+            "loginId": this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
+            "ncsn": ncsn,
+            "isNcViewOnly": false,
+            "securityGroups": this.userData.securityGroups
         };
         this.nonconformanceService.getNcRecord(request)
             .subscribe(data => {
@@ -2118,7 +2117,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.keyDataModifiedRow = null;
                     this.keyDataSavedRow = null;
                     let params = {
-                        "ncsn":         this.domain.headerInfo.keyDataNcsn,
+                        "ncsn": this.domain.headerInfo.keyDataNcsn,
                         "businessUnit": this.userData.businessUnit
                     };
                     this.nonconformanceService.getNcKeyData(params).subscribe(data => {
@@ -2199,7 +2198,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
+            "mode": 'cell',
             "allowUpdating": true
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -2217,7 +2216,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         };
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
-                this.keyDataModified = true;
+                this.keyDataModified = true,
                 this.keyDataModifiedRow = data;
             });
         };
@@ -2367,7 +2366,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     saveKeyDataToDb(): void {
         let params = {
-            "updates":      [],
+            "updates": [],
             "businessUnit": this.userData.businessUnit
         };
         for (let row1 of this.keyDataOriginalData) {
@@ -2382,13 +2381,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     }
                     if (different) {
                         let saveRow = {
-                            "ncsn":         row2.ncsn,
+                            "ncsn": row2.ncsn,
                             "oldSerialNum": row1.serialNum,
                             "newSerialNum": row2.serialNum,
-                            "dateCode":     row2.dateCode,
-                            "heatCode":     row2.heatCode,
-                            "lotCode":      row2.lotCode,
-                            "traceCode":    row2.traceCode
+                            "dateCode": row2.dateCode,
+                            "heatCode": row2.heatCode,
+                            "lotCode": row2.lotCode,
+                            "traceCode": row2.traceCode
                         };
                         params.updates.push(saveRow);
                     }
@@ -2430,10 +2429,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     copyToClipboard(): void {
         const ncRecord: ExtendedNonconformanceDTO = this.domain.ncData;
         const params: ClipboardLinkParamsType = {
-            "state"        : "app.nonconformance.ncidentification",
-            "snKey"        : "ncsn",
-            "snValue"      : ncRecord.ncsn.toString(),
-            "businessUnit" : ncRecord.businessUnit
+            "state"        !: "app.nonconformance.ncidentification";
+            "snKey"        !: "ncsn";
+            "snValue"      !: ncRecord.ncsn.toString();
+            "businessUnit" !: ncRecord.businessUnit;
         };
         copyLinkToClipboard(params);
     }
@@ -2457,22 +2456,22 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         if (this.domain.selectedListRow ) {
             let stat = this.domain.selectedListRow.ncStatus;
             switch ( stat ) {
-                case "NEW":
+                case "NEW":;
                     if (this.objectIsEmpty(this.userData.menuAccessMap.NCtsCreatePreNew349) || this.userData.menuAccessMap.NCtsCreatePreNew349.accessType == 'N') {
                         return false;
                     }
                     break;
-                case "SPR":
+                case "SPR":;
                     if (this.objectIsEmpty(this.userData.menuAccessMap.NCtsCreatePreSupRvw349) || this.userData.menuAccessMap.NCtsCreatePreSupRvw349.accessType == 'N') {
                         return false;
                     }
                     break;
-                case "WPD":
+                case "WPD":;
                     if (this.objectIsEmpty(this.userData.menuAccessMap.NCtsCreatePrePredis349) || this.userData.menuAccessMap.NCtsCreatePrePredis349.accessType == 'N') {
                         return false;
                     }
                     break;
-                default:
+                default:;
                     break;
             }
         }
@@ -2506,10 +2505,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             }
         }
         let params_C: NclineListDTO = {
-            "ncLineList":   this.domain.ncData.nclines,
-            "ncsn":         this.domain.ncData.ncRecord.ncsn,
+            "ncLineList": this.domain.ncData.nclines,
+            "ncsn": this.domain.ncData.ncRecord.ncsn,
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId
+            "loginId": this.userData.loginId
         };
         return firstValueFrom(this.nonconformanceService.saveNcDiscrepancy(params_C))
             .then(data2 => {
@@ -2523,61 +2522,61 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     createCa(): void {
         let propertyMapObj = {
-            "caPn":                 "ncPn",
-            "caPnRev":              "ncPnRev",
-            "partDescription":      "ncPnDesc",
-            "caSupplier":           "ncSupplier",
-            "siteCode":             "siteCode",
-            "workOrder":            "workOrder",
-            "caCommodity":          "ncCommodity",
-            "caContract":           "ncContract",
-            "caModelNumber":        "ncModelNumber",
-            "caProject":            "ncProject",
-            "caPo":                 "ncPo",
-            "caQtyNc":              "ncQtyNc",
-            "caLotQty":             "ncLotQty",
-            "caQtyInsp":            "ncQtyInsp",
-            "caLn":                 "ncLn",
-            "releaseNum":           "releaseNum",
-            "mslLevel":             "mslLevel",
-            "caPartCriticality":    "ncPartCriticality",
-            "caPriority":           "ncPriority",
-            "modLinkSn":            "ncsn",
-            "caLocation":           "ncLocation",
-            "caFactoryCode":        "ncFactoryCode",
-            "fracasIdentifier":     "fracasIdentifier",
-            "caProgramCode":        "ncProgramcode",
-            "caSummary":            "ncSummary",
-            "caBuyer":              "ncBuyer",
-            "caSupPn":              "ncSupPn",
-            "mfgPartNumber":        "mfgPartNumber",
-            "caDrawNum":            "ncDrawNum",
-            "caDrawRev":            "ncDrawRev",
-            "workCenter":           "workCenter",
-            "planner":              "planner",
-            "lotNumber":            "lotNumber",
-            "productGroup":         "productGroup",
-            "productSubgroup":      "productSubgroup",
-            "customerNumber":       "customerNumber",
-            "salesOrderNumber":     "salesOrderNumber",
+            "caPn": "ncPn",
+            "caPnRev": "ncPnRev",
+            "partDescription": "ncPnDesc",
+            "caSupplier": "ncSupplier",
+            "siteCode": "siteCode",
+            "workOrder": "workOrder",
+            "caCommodity": "ncCommodity",
+            "caContract": "ncContract",
+            "caModelNumber": "ncModelNumber",
+            "caProject": "ncProject",
+            "caPo": "ncPo",
+            "caQtyNc": "ncQtyNc",
+            "caLotQty": "ncLotQty",
+            "caQtyInsp": "ncQtyInsp",
+            "caLn": "ncLn",
+            "releaseNum": "releaseNum",
+            "mslLevel": "mslLevel",
+            "caPartCriticality": "ncPartCriticality",
+            "caPriority": "ncPriority",
+            "modLinkSn": "ncsn",
+            "caLocation": "ncLocation",
+            "caFactoryCode": "ncFactoryCode",
+            "fracasIdentifier": "fracasIdentifier",
+            "caProgramCode": "ncProgramcode",
+            "caSummary": "ncSummary",
+            "caBuyer": "ncBuyer",
+            "caSupPn": "ncSupPn",
+            "mfgPartNumber": "mfgPartNumber",
+            "caDrawNum": "ncDrawNum",
+            "caDrawRev": "ncDrawRev",
+            "workCenter": "workCenter",
+            "planner": "planner",
+            "lotNumber": "lotNumber",
+            "productGroup": "productGroup",
+            "productSubgroup": "productSubgroup",
+            "customerNumber": "customerNumber",
+            "salesOrderNumber": "salesOrderNumber",
             "salesOrderLineNumber": "salesOrderLineNumber",
-            "workSupervisor":       "workSupervisor"
+            "workSupervisor": "workSupervisor"
         };
         let params: LinkedCaCreationParams = {
-            "parentRecord":             this.domain.ncData.ncRecord,     //Object from where you want to copy data to CA identification
-            "parentLines":              this.domain.ncData.nclines,       //Object(s) from where you want to copy data to CA Discrepancy
-            "propertyMap":              new Map<string, string>(Object.entries(propertyMapObj)),      //Map which map properties of two module
-            "currentModule":            'NC',           //Module in which you are currently in
-            "letterFieldName":          'ncLetter',    //Filed name of letter eg: ncLetter, chLetter
-            "allowLetterSelect":        true,     //If you want to create CA using multiple letter then true, else false
-            "defaultLine":              null,     //allowLetterSelect is false than set the current line as default line
-            "caDataField":              'canumber',       //casn or canumber in defaultLine/parentLines
-            "moduleFk":                 this.domain.ncType.ncTypePk,
-            "moduleRev":                this.domain.ncType.typeRev,
-            "moduleName":               "NC",
-            "moduleSn":                 this.domain.ncData.ncRecord.ncsn,
-            "screenName":               "ncIdentification",
-            "stateToReturnFromParent":  this.domain.stateToReturn
+            "parentRecord": this.domain.ncData.ncRecord,     //Object from where you want to copy data to CA identification,
+            "parentLines": this.domain.ncData.nclines,       //Object(s) from where you want to copy data to CA Discrepancy,
+            "propertyMap": new Map<string, string>(Object.entries(propertyMapObj)),      //Map which map properties of two module,
+            "currentModule": 'NC',           //Module in which you are currently in,
+            "letterFieldName": 'ncLetter',    //Filed name of letter eg: ncLetter, chLetter,
+            "allowLetterSelect": true,     //If you want to create CA using multiple letter then true, else false,
+            "defaultLine": null,     //allowLetterSelect is false than set the current line as default line,
+            "caDataField": 'canumber',       //casn or canumber in defaultLine/parentLines,
+            "moduleFk": this.domain.ncType.ncTypePk,
+            "moduleRev": this.domain.ncType.typeRev,
+            "moduleName": "NC",
+            "moduleSn": this.domain.ncData.ncRecord.ncsn,
+            "screenName": "ncIdentification",
+            "stateToReturnFromParent": this.domain.stateToReturn
         };
 
         if (this.domain.ncData.nclines.length == 1) {
@@ -2587,7 +2586,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.lockNc(this.domain.ncData.ncRecord.ncsn).then( data => {
             if (this.domain.lockedNcsn == this.domain.ncData.ncRecord.ncsn && !this.domain.lockedByOther) {
                 this.linkedCaCreationPrompt.loadComponent().then(element => {
-                    element.openLinkedCaCreationPrompt(params)
+                    element.openLinkedCaCreationPrompt(params);
                 });
             } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                 this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -2617,7 +2616,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     hideNcLineDFields(): void {
         if (this.domain.getPwAdmin().allowViewWdPriorToWcl === "F" && this.domain.ncData.ncStatus !== "WCL" && this.domain.ncData.ncStatus !== "CLS") {
             this.ncLetterListGridData = this.ncLetterListGridData.map(item => {
-                item.lineNumber = null;
+                item.lineNumber = null,
                 item.dispCauseCode = null;
                 item.dispDisposition = null;
                 item.dispLineQty = null;
@@ -2629,24 +2628,24 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     initNcLetterAttachmentSettings(): void {
         this.ncDispInstAttachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "NC",
+            "isViewOnly": true,
+            "moduleType": "NC",
             "canInsertAttachment": false,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
         this.ncDiscDescAttachmentSettings = {
-            "isViewOnly":          true,
-            "moduleType":          "NC",
+            "isViewOnly": true,
+            "moduleType": "NC",
             "canInsertAttachment": false,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
     }
 
@@ -2693,9 +2692,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     ncGetMemoText(id: number, key: string): void {
         let params = {
-            "moduleType":   "NC",
-            "rStatus":      "A",
-            "mtsn":         id,
+            "moduleType": "NC",
+            "rStatus": "A",
+            "mtsn": id,
             "businessUnit": this.userData.businessUnit
         };
         this.nonconformanceService.getMemoText(params).subscribe(data => {
@@ -2726,88 +2725,88 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             {
                 "alignment": 'center',
                 "dataField": 'ncLetter',
-                "caption":   this.vari[0].LETTER,
+                "caption": this.vari[0].LETTER
             },
             {
                 "alignment": 'center',
                 "dataField": 'lineNumber',
-                "caption":   this.vari[0].LINE_NUMBER,
+                "caption": this.vari[0].LINE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'discLineQty',
-                "caption":   this.vari[0].DISC_LINE_QTY,
+                "caption": this.vari[0].DISC_LINE_QTY
 
             },
             {
                 "alignment": 'center',
                 "dataField": 'discCauseCode',
-                "caption":   this.vari[0].DISC_CAUSE_CODE,
+                "caption": this.vari[0].DISC_CAUSE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'discDisposition',
-                "caption":   this.vari[0].DISC_DISPOSITION,
+                "caption": this.vari[0].DISC_DISPOSITION
             },
             {
                 "alignment": 'center',
                 "dataField": 'defectCode',
-                "caption":   this.vari[0].DISC_DEFECT_CODE,
+                "caption": this.vari[0].DISC_DEFECT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'defectQty',
-                "caption":   this.vari[0].DISC_DEFECT_QTY,
+                "caption": this.vari[0].DISC_DEFECT_QTY
             },
             {
                 "alignment": 'center',
                 "dataField": 'defectLocation',
-                "caption":   this.vari[0].DISC_DEFECT_LOCATION,
+                "caption": this.vari[0].DISC_DEFECT_LOCATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'complaintCode',
-                "caption":   this.vari[0].DISC_COMPLAINT_CODE,
+                "caption": this.vari[0].DISC_COMPLAINT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'processCode',
-                "caption":   this.vari[0].DISC_PROCESS_CODE,
+                "caption": this.vari[0].DISC_PROCESS_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'corrCode',
-                "caption":   this.vari[0].CACO_CORR_CODE,
+                "caption": this.vari[0].CACO_CORR_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'caCode',
-                "caption":   this.vari[0].CACO_CA_CODE,
+                "caption": this.vari[0].CACO_CA_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'dispCauseCode',
-                "caption":   this.vari[0].DISP_CAUSE_CODE,
+                "caption": this.vari[0].DISP_CAUSE_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'dispDisposition',
-                "caption":   this.vari[0].DISP_DISPOSITION,
+                "caption": this.vari[0].DISP_DISPOSITION
             },
             {
                 "alignment": 'center',
                 "dataField": 'dispLineQty',
-                "caption":   this.vari[0].DISP_LINE_QTY,
+                "caption": this.vari[0].DISP_LINE_QTY
             },
             {
                 "alignment": 'center',
                 "dataField": 'costOfQuality',
-                "caption":   this.vari[0].DISP_COST_OF_QUALITY,
+                "caption": this.vari[0].DISP_COST_OF_QUALITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'physicalQty',
-                "caption":   this.vari[0].WCLS_PHYSICAL_QTY,
+                "caption": this.vari[0].WCLS_PHYSICAL_QTY
             }
         ];
         return columns;
@@ -2836,7 +2835,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         }
         if (!ncPwadmin.ncPwadminExt) {
             ncPwadmin.ncPwadminExt = {
-                'allowModifyNcWorkflow': "T"
+                'allowModifyNcWorkflow'!: "T";
             };
         }
         return ncPwadmin.ncPwadminExt;
@@ -2871,14 +2870,14 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     saveWorkflow(): void {
         let params: BaseNonconformanceDTO = {
-            "businessUnit":        this.ncRecord.businessUnit,
-            "workOrder":           this.ncRecord.workOrder,
-            "holdOperationCode":   this.currentWorkflow.holdOperationCode,
-            "holdStepOrder":       this.currentWorkflow.holdStepOrder,
-            "holdStepOrderSub":    this.currentWorkflow.holdStepOrderSub,
+            "businessUnit": this.ncRecord.businessUnit,
+            "workOrder": this.ncRecord.workOrder,
+            "holdOperationCode": this.currentWorkflow.holdOperationCode,
+            "holdStepOrder": this.currentWorkflow.holdStepOrder,
+            "holdStepOrderSub": this.currentWorkflow.holdStepOrderSub,
             "reworkOperationCode": this.currentWorkflow.reworkOperationCode,
-            "reworkStepOrder":     this.currentWorkflow.reworkStepOrder,
-            "reworkStepOrderSub":  this.currentWorkflow.reworkStepOrderSub,
+            "reworkStepOrder": this.currentWorkflow.reworkStepOrder,
+            "reworkStepOrderSub": this.currentWorkflow.reworkStepOrderSub
         };
 
         this.nonconformanceService.validateNcWorkFlow(params).subscribe(data => {
@@ -2955,10 +2954,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let ncRecord = this.domain.getNcData().ncRecord;
         if (ncRecord && ncRecord.ncRecNum && ncRecord.ncPo && ncRecord.ncLn > 0) {
             let params: PurchasingDetailRequestDTO = {
-                "businessUnit":   ncRecord.businessUnit,
+                "businessUnit": ncRecord.businessUnit,
                 "receiverNumber": ncRecord.ncRecNum,
-                "poNumber":       ncRecord.ncPo,
-                "poLine":         ncRecord.ncLn
+                "poNumber": ncRecord.ncPo,
+                "poLine": ncRecord.ncLn
             };
             this.nonconformanceService.getPurchasingDetailForByReceiver(params).subscribe(data =>{
                 if (data.message) {
@@ -2994,113 +2993,113 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             {
                 "alignment": 'center',
                 "dataField": 'receiverNumber',
-                "caption":   this.vari[0].RECEIVER_NUMBER,
+                "caption": this.vari[0].RECEIVER_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'poNumber',
-                "caption":   this.vari[0].PO_NUMBER,
+                "caption": this.vari[0].PO_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'poLine',
-                "caption":   this.vari[0].PO_LINE,
+                "caption": this.vari[0].PO_LINE
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateRec',
-                "dataType":  'date',
-                "caption":   this.vari[0].DATE_RECEIVED,
+                "dataType": 'date',
+                "caption": this.vari[0].DATE_RECEIVED
             },
             {
                 "alignment": 'center',
                 "dataField": 'transactionType',
-                "caption":   this.vari[0].TRANSACTION_TYPE,
+                "caption": this.vari[0].TRANSACTION_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'project',
-                "caption":   this.vari[0].PROJECT,
+                "caption": this.vari[0].PROJECT
             },
             {
                 "alignment": 'center',
                 "dataField": 'poDistributionId',
-                "caption":   this.vari[0].PO_DISTRIBUTION_ID,
+                "caption": this.vari[0].PO_DISTRIBUTION_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'projectId',
-                "caption":   this.vari[0].PROJECT_ID,
+                "caption": this.vari[0].PROJECT_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'taskId',
-                "caption":   this.vari[0].TASK_ID,
+                "caption": this.vari[0].TASK_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'lotQty',
-                "caption":   this.vari[0].LOT_QUANTITY,
+                "caption": this.vari[0].LOT_QUANTITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyOrdered',
-                "caption":   this.vari[0].QUANTITY_ORDERED,
+                "caption": this.vari[0].QUANTITY_ORDERED
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyDelivered',
-                "caption":   this.vari[0].QUANTITY_DELIVERED,
+                "caption": this.vari[0].QUANTITY_DELIVERED
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyCancelled',
-                "caption":   this.vari[0].QUANTITY_CANCELED,
+                "caption": this.vari[0].QUANTITY_CANCELED
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyOpen',
-                "caption":   this.vari[0].QUANTITY_OPEN,
+                "caption": this.vari[0].QUANTITY_OPEN
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyAccepted',
-                "caption":   this.vari[0].QUANTITY_ACCEPTED,
+                "caption": this.vari[0].QUANTITY_ACCEPTED
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyRejected',
-                "caption":   this.vari[0].QUANTITY_REJECTED,
+                "caption": this.vari[0].QUANTITY_REJECTED
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyScrap',
-                "caption":   this.vari[0].QUANTITY_SCRAPPED,
+                "caption": this.vari[0].QUANTITY_SCRAPPED
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyMrb',
-                "caption":   this.vari[0].QUANTITY_MRB,
+                "caption": this.vari[0].QUANTITY_MRB
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyDestroyed',
-                "caption":   this.vari[0].QUANTITY_DESTROYED,
+                "caption": this.vari[0].QUANTITY_DESTROYED
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostMrpType',
-                "caption":   this.vari[0].HOST_MRP_TYPE,
+                "caption": this.vari[0].HOST_MRP_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostLastImportDate',
-                "caption":   this.vari[0].HOST_LAST_IMP_DATE,
+                "caption": this.vari[0].HOST_LAST_IMP_DATE
             },
             {
                 "alignment": 'center',
                 "dataField": 'hostOrganization',
-                "caption":   this.vari[0].HOST_ORGANIZATION,
+                "caption": this.vari[0].HOST_ORGANIZATION
             }
         ];
         return columns;
@@ -3114,9 +3113,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     updateRecordLockWithNewSession(moduleCode: string, lockSn: number): Promise<void> {
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   moduleCode
+            "loginId": this.userData.loginId,
+            "lockSN": lockSn,
+            "moduleCode": moduleCode
         };
 
         return firstValueFrom(this.nonconformanceService.updateRecordLockWithNewSession(params)).then(data => {
@@ -3175,8 +3174,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     showNcSubscription() {
-        this.ncSubscriptionComponent.loadComponent()
-            .then(element => {
+        this.ncSubscriptionComponent.loadComponent().then(element => {
                 element.openNcSubscriptionPrompt(
                     this.domain.getNcData().ncRecord,
                     this.domain.getPwAdmin(),
@@ -3210,8 +3208,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let ncRecord = this.domain.getNcData().ncRecord;
         if (ncRecord && ncRecord.ncSupplier) {
             let params = {
-                "supplier":     this.ncRecord.ncSupplier,
-                "siteCode":     isNullOrEmpty(this.ncRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
+                "supplier": this.ncRecord.ncSupplier,
+                "siteCode": isNullOrEmpty(this.ncRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.ncRecord.siteCode,
                 "businessUnit": this.ncRecord.businessUnit
             };
             return firstValueFrom(this.nonconformanceService.getSupplierDefaultContacts(params)).then(data =>{
@@ -3244,17 +3242,17 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let lineNumbers:any = null;
         let ncLetterList:any = null;
         let params: NonconformanceTaskLoadRequestDTO = {
-            "businessUnit":       this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             "masterBusinessUnit": this.userData.masterBusinessUnit,
-            "loginId":            this.userData.loginId,
-            "ncsn":               this.ncRecord.ncsn,
-            "lineNumber":         lineNumbers,
-            "fromSQM":            "SQM",
-            "ncLetterList":       ncLetterList //Don't send anything if tasks are consolidated into one letter
+            "loginId": this.userData.loginId,
+            "ncsn": this.ncRecord.ncsn,
+            "lineNumber": lineNumbers,
+            "fromSQM": "SQM",
+            "ncLetterList": ncLetterList //Don't send anything if tasks are consolidated into one letter
         };
         
         this.angularDataService.nonconformanceTaskLoad(params).pipe(map(result => result.body)).subscribe(result => {
-            let message = result.message;
+            let message = result.message,
             if (message) {
                 this.tipSharedService.messageDialogBoxService.show(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -3269,7 +3267,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let dateAndAssgnToList:any[] = [];
         let dateList:any[] = [];
         let assignToList: any[] = [];
-        for (let i = 0;i < this.ncTaskPlanGridData.length;i++) {
+        for (let i = 0; i < this.ncTaskPlanGridData.length; i++) {
             if(((this.ncRecord.ncStatus == 'WD' && this.domain.ncData.ncTypeObject.validateAssignedToDueDateWd == 'T') || (this.ncRecord.ncStatus == 'WCL' && this.domain.ncData.ncTypeObject.validateAssignedToDueDateWcl == 'T')) && (isNullOrEmpty(this.ncTaskPlanGridData[i].assignTo) || isNullOrEmpty(this.ncTaskPlanGridData[i].dateActionDue))){
                 if(isNullOrEmpty(this.ncTaskPlanGridData[i].assignTo) && isNullOrEmpty(this.ncTaskPlanGridData[i].dateActionDue))
                 {
@@ -3349,10 +3347,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     loadManufacturerList(): void {
         let params = {
-            "businessUnit":     this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
-        this.angularDataService.findManufacturerList(params)
-            .subscribe(data =>{
+        this.angularDataService.findManufacturerList(params).subscribe(data =>{
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -3394,7 +3391,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         if (response.message && response.messageType != "INFO") {
                             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(response.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                             return Promise.resolve({
-                                "data":       [],
+                                "data": [],
                                 "totalCount": 0
                             });
                         } else {
@@ -3421,17 +3418,17 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             let lineNumbers:any = null;
             let ncLetterList:any = null;
             let params: NonconformanceTaskLoadRequestDTO = {
-                "businessUnit":       this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit,
                 "masterBusinessUnit": this.userData.masterBusinessUnit,
-                "loginId":            this.userData.loginId,
-                "ncsn":               this.domain.ncData.ncRecord.ncsn,
-                "lineNumber":         lineNumbers,
-                "fromSQM":            "SQM",
-                "ncLetterList":       ncLetterList //Don't send anything if tasks are consolidated into one letter
+                "loginId": this.userData.loginId,
+                "ncsn": this.domain.ncData.ncRecord.ncsn,
+                "lineNumber": lineNumbers,
+                "fromSQM": "SQM",
+                "ncLetterList": ncLetterList //Don't send anything if tasks are consolidated into one letter
             };
             
             this.angularDataService.nonconformanceTaskLoad(params).pipe(map(result => result.body)).subscribe(result => {
-                let message = result.message;
+                let message = result.message,
 
                 if (this.domain.ncData.ncTypeObject.splitNcWithTaskPlan === "P" && !message) {
                     // Will prompt with yes/no and all lines associated
@@ -3441,9 +3438,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         let params2: NcSerialCreateListDTO = {
                             "ncSerailCreateList": null
                         };
-                        params2.ncSerailCreateList = selected.map(item => ({ ncsn: this.domain.ncData.ncRecord.ncsn, 
-                                                                                                  businessUnit: this.userData.businessUnit, 
-                                                                                                  ncTransactSn: item.transactSn }));
+                        params2.ncSerailCreateList = selected.map(item => ({ ncsn: this.domain.ncData.ncRecord.ncsn,
+                                                                                                  businessUnit: this.userData.businessUnit,
+                                                                                                  ncTransactSn: item.transactSn });
                                                                                                   
                         this.nonconformanceService.getNcSerialDispListWithLetterLine(params2).subscribe(data => {
                             const uniqueLineLetter = new Set();
@@ -3510,7 +3507,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.domain.copyNcTaskPlan = true;
             }
-            this.ncSplit(selected, newNcQty, isLetterSplit)
+            this.ncSplit(selected, newNcQty, isLetterSplit);
         });
     }
 

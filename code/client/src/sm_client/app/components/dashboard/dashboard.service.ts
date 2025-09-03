@@ -26,7 +26,7 @@ import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 })
 
 export class DashboardService {
-    dashboardGridData: any[];
+    dashboardGridData: any[],
     enums: Enums;
     constructor(private tipSharedService: TipSharedService, private angularDataService: AngularDataService, private router: Router) {
         this.enums = new Enums();
@@ -155,8 +155,8 @@ export class DashboardService {
 
     emitChangeBusinessUnitTo(self, toBusinessUnit, navigateToState, params) {
         self.tipSharedService.appDomain.dispatchEvent("CHANGE_BUSINESS_UNIT_TO", {
-            "toBusinessUnit":          toBusinessUnit,
-            "navigateToState":         navigateToState,
+            "toBusinessUnit": toBusinessUnit,
+            "navigateToState": navigateToState,
             "navigateWithStateParams": { "data": { "params": params } }
         });
     }
@@ -172,12 +172,12 @@ export class DashboardService {
             {
                 "alignment": 'center',
                 "dataField": 'approvalGroup',
-                "caption":   lang.APPROVAL_GROUP
+                "caption": lang.APPROVAL_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'groupName',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             }
         ];
         return columns;
@@ -190,23 +190,23 @@ export class DashboardService {
             {
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   lang.LOGIN_ID
+                "caption": lang.LOGIN_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'name',
-                "caption":   lang.NAME
+                "caption": lang.NAME
             },
             {
-                "alignment":    'center',
-                "dataField":    'workOrderCount',
-                "caption":      lang.WORK_ORDER,
+                "alignment": 'center',
+                "dataField": 'workOrderCount',
+                "caption": lang.WORK_ORDER,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.workOrderCount);
                     if (options.data.workOrderCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let navigateToState = 'app.workinstruction.workinstructionquery';
                                 options.data.menuAccessMap = 'SFEfrmSfeWorkInstructions822';
@@ -218,37 +218,37 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'ncAssignedCount',
-                "caption":      lang.NC_ASSIGNED,
+                "alignment": 'center',
+                "dataField": 'ncAssignedCount',
+                "caption": lang.NC_ASSIGNED,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.ncAssignedCount);
                     if (options.data.ncAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "NC"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    119,
+                                            "columnValue": 119,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    132,
+                                            "columnValue": 132,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    132,
+                                            "columnValue": 132,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -262,35 +262,35 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'ncApprCount',
-                "caption":      lang.NC_APPR,
+                "alignment": 'center',
+                "dataField": 'ncApprCount',
+                "caption": lang.NC_APPR,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.ncApprCount);
                     if (options.data.ncApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "NC"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    229,
+                                            "columnValue": 229,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    132,
+                                            "columnValue": 132,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ "WA" ]
+                                            "criteriaValue": [ "WA" ]
                                         },
                                         {
-                                            "columnValue":    133,
+                                            "columnValue": 133,
                                             "operationValue": "35"
                                         }
                                     ]
@@ -305,37 +305,37 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'ncTaskCount',
-                "caption":      lang.NC_TASKS,
+                "alignment": 'center',
+                "dataField": 'ncTaskCount',
+                "caption": lang.NC_TASKS,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.ncTaskCount);
                     if (options.data.ncTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "NC"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    840,
+                                            "columnValue": 840,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    132,
+                                            "columnValue": 132,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    132,
+                                            "columnValue": 132,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -349,37 +349,37 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'caAssignedCount',
-                "caption":      lang.CA_ASSIGNED,
+                "alignment": 'center',
+                "dataField": 'caAssignedCount',
+                "caption": lang.CA_ASSIGNED,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.caAssignedCount);
                     if (options.data.caAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CA"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    144,
+                                            "columnValue": 144,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    497,
+                                            "columnValue": 497,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    497,
+                                            "columnValue": 497,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -393,35 +393,35 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'caApprCount',
-                "caption":      lang.CA_APPR,
+                "alignment": 'center',
+                "dataField": 'caApprCount',
+                "caption": lang.CA_APPR,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.caApprCount);
                     if (options.data.caApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CA"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    77,
+                                            "columnValue": 77,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    81,
+                                            "columnValue": 81,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ "WA" ]
+                                            "criteriaValue": [ "WA" ]
                                         },
                                         {
-                                            "columnValue":    297,
+                                            "columnValue": 297,
                                             "operationValue": "5"
                                         }
                                     ]
@@ -436,37 +436,37 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'caTaskCount',
-                "caption":      lang.CA_TASKS,
+                "alignment": 'center',
+                "dataField": 'caTaskCount',
+                "caption": lang.CA_TASKS,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.caTaskCount);
                     if (options.data.caTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CA"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    841,
+                                            "columnValue": 841,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    497,
+                                            "columnValue": 497,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    497,
+                                            "columnValue": 497,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -480,37 +480,37 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'chAssignedCount',
-                "caption":      lang.CH_ASSIGNED,
+                "alignment": 'center',
+                "dataField": 'chAssignedCount',
+                "caption": lang.CH_ASSIGNED,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.chAssignedCount);
                     if (options.data.chAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CH"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    652,
+                                            "columnValue": 652,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    440,
+                                            "columnValue": 440,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    440,
+                                            "columnValue": 440,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -524,35 +524,35 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'chApprCount',
-                "caption":      lang.CH_APPR,
+                "alignment": 'center',
+                "dataField": 'chApprCount',
+                "caption": lang.CH_APPR,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.chApprCount);
                     if (options.data.chApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CH"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    958,
+                                            "columnValue": 958,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    440,
+                                            "columnValue": 440,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ "WA" ]
+                                            "criteriaValue": [ "WA" ]
                                         },
                                         {
-                                            "columnValue":    508,
+                                            "columnValue": 508,
                                             "operationValue": "5"
                                         }
                                     ]
@@ -567,32 +567,32 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'amCount',
-                "caption":      lang.AM_ABBR,
+                "alignment": 'center',
+                "dataField": 'amCount',
+                "caption": lang.AM_ABBR,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.amCount);
                     if (options.data.amCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click",() => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "AM"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    33,
+                                            "columnValue": 33,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    26,
+                                            "columnValue": 26,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "C" ]
+                                            "criteriaValue": [ "C" ]
                                         }
                                     ]
                                 };
@@ -606,32 +606,32 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'dmAssignedCount',
-                "caption":      lang.DM_ASSIGNED,
+                "alignment": 'center',
+                "dataField": 'dmAssignedCount',
+                "caption": lang.DM_ASSIGNED,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.dmAssignedCount);
                     if (options.data.dmAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "DM"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    393,
+                                            "columnValue": 393,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    424,
+                                            "columnValue": 424,
                                             "operationValue": "262",
-                                            "criteriaValue":  [ "WE", "WA", "WR"  ]
+                                            "criteriaValue": [ "WE", "WA", "WR"  ]
                                         }
                                     ]
                                 };
@@ -646,35 +646,35 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'dmApprCount',
-                "caption":      lang.DM_APPR,
+                "alignment": 'center',
+                "dataField": 'dmApprCount',
+                "caption": lang.DM_APPR,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.dmApprCount);
                     if (options.data.dmApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "DM"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    422,
+                                            "columnValue": 422,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    424,
+                                            "columnValue": 424,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ "WA" ]
+                                            "criteriaValue": [ "WA" ]
                                         },
                                         {
-                                            "columnValue":    425,
+                                            "columnValue": 425,
                                             "operationValue": "5"
                                         }
                                     ]
@@ -689,37 +689,37 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'dmTaskCount',
-                "caption":      lang.DM_TASKS,
+                "alignment": 'center',
+                "dataField": 'dmTaskCount',
+                "caption": lang.DM_TASKS,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.dmTaskCount);
                     if (options.data.dmTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "DM"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1006,
+                                            "columnValue": 1006,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    424,
+                                            "columnValue": 424,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    424,
+                                            "columnValue": 424,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -733,15 +733,15 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'manufacturingPlanCount',
-                "caption":      lang.MANUFACTURING_PLAN,
+                "alignment": 'center',
+                "dataField": 'manufacturingPlanCount',
+                "caption": lang.MANUFACTURING_PLAN,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.manufacturingPlanCount);
                     if (options.data.manufacturingPlanCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -756,36 +756,36 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'apqAssignedCount',
-                "caption":      lang.APQ_ASSIGNED,
+                "alignment": 'center',
+                "dataField": 'apqAssignedCount',
+                "caption": lang.APQ_ASSIGNED,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.apqAssignedCount);
                     if (options.data.apqAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    950,
+                                            "columnValue": 950,
                                             "operationValue": "31",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    910,
+                                            "columnValue": 910,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    910,
+                                            "columnValue": 910,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -800,34 +800,34 @@ export class DashboardService {
             },
 
             {
-                "alignment":    'center',
-                "dataField":    'apqApprCount',
-                "caption":      lang.APQ_APPR,
+                "alignment": 'center',
+                "dataField": 'apqApprCount',
+                "caption": lang.APQ_APPR,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.apqApprCount);
                     if (options.data.apqApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1255,
+                                            "columnValue": 1255,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    910,
+                                            "columnValue": 910,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ "WA" ]
+                                            "criteriaValue": [ "WA" ]
                                         },
                                         {
-                                            "columnValue":    945,
+                                            "columnValue": 945,
                                             "operationValue": "5"
                                         }
                                     ]
@@ -842,39 +842,39 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'apqTaskCount',
-                "caption":      lang.APQ_TASKS,
+                "alignment": 'center',
+                "dataField": 'apqTaskCount',
+                "caption": lang.APQ_TASKS,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.apqTaskCount);
                     if (options.data.apqTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    955,
+                                            "columnValue": 955,
                                             "operationValue": "31",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    910,
+                                            "columnValue": 910,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    910,
+                                            "columnValue": 910,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         },
                                         {
-                                            "columnValue":    1032,
+                                            "columnValue": 1032,
                                             "operationValue": "5"
                                         }
                                     ]
@@ -890,36 +890,36 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'rskAssignedCount',
-                "caption":      lang.RSK_ASSIGNED,
+                "alignment": 'center',
+                "dataField": 'rskAssignedCount',
+                "caption": lang.RSK_ASSIGNED,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.rskAssignedCount);
                     if (options.data.rskAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1176,
+                                            "columnValue": 1176,
                                             "operationValue": "31",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    1187,
+                                            "columnValue": 1187,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    1187,
+                                            "columnValue": 1187,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -933,34 +933,34 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'rskApprCount',
-                "caption":      lang.RSK_APPR,
+                "alignment": 'center',
+                "dataField": 'rskApprCount',
+                "caption": lang.RSK_APPR,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.rskApprCount);
                     if (options.data.rskApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1176,
+                                            "columnValue": 1176,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    1187,
+                                            "columnValue": 1187,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ "WA" ]
+                                            "criteriaValue": [ "WA" ]
                                         },
                                         {
-                                            "columnValue":    1241,
+                                            "columnValue": 1241,
                                             "operationValue": "5"
                                         }
                                     ]
@@ -975,39 +975,39 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'rskTaskCount',
-                "caption":      lang.RSK_TASKS,
+                "alignment": 'center',
+                "dataField": 'rskTaskCount',
+                "caption": lang.RSK_TASKS,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.rskTaskCount);
                     if (options.data.rskTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1215,
+                                            "columnValue": 1215,
                                             "operationValue": "31",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    1187,
+                                            "columnValue": 1187,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    1187,
+                                            "columnValue": 1187,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         },
                                         {
-                                            "columnValue":    1221,
+                                            "columnValue": 1221,
                                             "operationValue": "110"
                                         }
                                     ]
@@ -1022,36 +1022,36 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'fmeAssignedCount',
-                "caption":      lang.FME_ASSIGNED,
+                "alignment": 'center',
+                "dataField": 'fmeAssignedCount',
+                "caption": lang.FME_ASSIGNED,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.fmeAssignedCount);
                     if (options.data.fmeAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1101,
+                                            "columnValue": 1101,
                                             "operationValue": "31",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    1112,
+                                            "columnValue": 1112,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    1112,
+                                            "columnValue": 1112,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -1065,34 +1065,34 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'fmeApprCount',
-                "caption":      lang.FME_APPR,
+                "alignment": 'center',
+                "dataField": 'fmeApprCount',
+                "caption": lang.FME_APPR,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.fmeApprCount);
                     if (options.data.fmeApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1256,
+                                            "columnValue": 1256,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    1112,
+                                            "columnValue": 1112,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ "WA" ]
+                                            "criteriaValue": [ "WA" ]
                                         },
                                         {
-                                            "columnValue":    1166,
+                                            "columnValue": 1166,
                                             "operationValue": "5"
                                         }
                                     ]
@@ -1107,39 +1107,39 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'fmeTaskCount',
-                "caption":      lang.FME_TASKS,
+                "alignment": 'center',
+                "dataField": 'fmeTaskCount',
+                "caption": lang.FME_TASKS,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.fmeTaskCount);
                     if (options.data.fmeTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1140,
+                                            "columnValue": 1140,
                                             "operationValue": "31",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    1112,
+                                            "columnValue": 1112,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    1112,
+                                            "columnValue": 1112,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         },
                                         {
-                                            "columnValue":    1146,
+                                            "columnValue": 1146,
                                             "operationValue": "110"
                                         }
                                     ]
@@ -1154,36 +1154,36 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'cmAssignedCount',
-                "caption":      lang.CM_ASSIGNED,
+                "alignment": 'center',
+                "dataField": 'cmAssignedCount',
+                "caption": lang.CM_ASSIGNED,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.cmAssignedCount);
                     if (options.data.cmAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1314,
+                                            "columnValue": 1314,
                                             "operationValue": "31",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    1264,
+                                            "columnValue": 1264,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    1264,
+                                            "columnValue": 1264,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -1198,34 +1198,34 @@ export class DashboardService {
             },
 
             {
-                "alignment":    'center',
-                "dataField":    'cmApprCount',
-                "caption":      lang.CM_APPR,
+                "alignment": 'center',
+                "dataField": 'cmApprCount',
+                "caption": lang.CM_APPR,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.cmApprCount);
                     if (options.data.cmApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1319,
+                                            "columnValue": 1319,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    1264,
+                                            "columnValue": 1264,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ "WA" ]
+                                            "criteriaValue": [ "WA" ]
                                         },
                                         {
-                                            "columnValue":    1294,
+                                            "columnValue": 1294,
                                             "operationValue": "5"
                                         }
                                     ]
@@ -1240,39 +1240,39 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'cmTaskCount',
-                "caption":      lang.CM_TASKS,
+                "alignment": 'center',
+                "dataField": 'cmTaskCount',
+                "caption": lang.CM_TASKS,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.cmTaskCount);
                     if (options.data.cmTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1316,
+                                            "columnValue": 1316,
                                             "operationValue": "31",
-                                            "criteriaValue":  [ options.data.loginid ]
+                                            "criteriaValue": [ options.data.loginid ]
                                         },
                                         {
-                                            "columnValue":    1264,
+                                            "columnValue": 1264,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    1264,
+                                            "columnValue": 1264,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         },
                                         {
-                                            "columnValue":    1320,
+                                            "columnValue": 1320,
                                             "operationValue": "5"
                                         }
                                     ]
@@ -1287,21 +1287,21 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'sfeActionItemCount',
-                "caption":      lang.SFE_ACTION_ITEM,
+                "alignment": 'center',
+                "dataField": 'sfeActionItemCount',
+                "caption": lang.SFE_ACTION_ITEM,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.sfeActionItemCount);
                     if (options.data.sfeActionItemCount > 0 && self.userData.moduleId == this.enums.MODULE_NAME.SFE) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
-                                    "loginId":           options.data.loginid,
+                                    "loginId": options.data.loginid,
                                     "isActionItemQuery": true,
-                                    "isFromDashboard":   true,
-                                    "QEChoice":          "NO_COND"
+                                    "isFromDashboard": true,
+                                    "QEChoice": "NO_COND"
                                 };
                                 let navigateToState = 'app.shopfloorexecution.sfelist';
                                 params["menuAccessMap"] = 'SFEfrmSfeProcess822';
@@ -1314,7 +1314,7 @@ export class DashboardService {
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             }
         ];
         return columns;
@@ -1327,28 +1327,28 @@ export class DashboardService {
             {
                 "alignment": 'center',
                 "dataField": 'groupName',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'approvalGroup',
-                "caption":   lang.APPROVAL_GROUP
+                "caption": lang.APPROVAL_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             },
             {
-                "alignment":    'center',
-                "dataField":    'workOrderCount',
-                "caption":      lang.WORK_ORDER,
+                "alignment": 'center',
+                "dataField": 'workOrderCount',
+                "caption": lang.WORK_ORDER,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.workOrderCount);
                     if (options.data.workOrderCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let navigateToState = 'app.workinstruction.workinstructionquery';
                                 options.data.menuAccessMap = 'SFEfrmSfeWorkInstructions822';
@@ -1360,37 +1360,37 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'ncAssignedCount',
-                "caption":      lang.NC_ASSIGNED,
+                "alignment": 'center',
+                "dataField": 'ncAssignedCount',
+                "caption": lang.NC_ASSIGNED,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.ncAssignedCount);
                     if (options.data.ncAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "NC"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    119,
+                                            "columnValue": 119,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    132,
+                                            "columnValue": 132,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    132,
+                                            "columnValue": 132,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -1404,35 +1404,35 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'ncApprCount',
-                "caption":      lang.NC_APPR,
+                "alignment": 'center',
+                "dataField": 'ncApprCount',
+                "caption": lang.NC_APPR,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.ncApprCount);
                     if (options.data.ncApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "NC"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    229,
+                                            "columnValue": 229,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    132,
+                                            "columnValue": 132,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ "WA" ]
+                                            "criteriaValue": [ "WA" ]
                                         },
                                         {
-                                            "columnValue":    133,
+                                            "columnValue": 133,
                                             "operationValue": "35"
                                         }
                                     ]
@@ -1447,37 +1447,37 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'ncTaskCount',
-                "caption":      lang.NC_TASKS,
+                "alignment": 'center',
+                "dataField": 'ncTaskCount',
+                "caption": lang.NC_TASKS,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.ncTaskCount);
                     if (options.data.ncTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "NC"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    840,
+                                            "columnValue": 840,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    132,
+                                            "columnValue": 132,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    132,
+                                            "columnValue": 132,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -1491,37 +1491,37 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'caAssignedCount',
-                "caption":      lang.CA_ASSIGNED,
+                "alignment": 'center',
+                "dataField": 'caAssignedCount',
+                "caption": lang.CA_ASSIGNED,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.caAssignedCount);
                     if (options.data.caAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CA"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    144,
+                                            "columnValue": 144,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    497,
+                                            "columnValue": 497,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    497,
+                                            "columnValue": 497,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -1535,35 +1535,35 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'caApprCount',
-                "caption":      lang.CA_APPR,
+                "alignment": 'center',
+                "dataField": 'caApprCount',
+                "caption": lang.CA_APPR,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.caApprCount);
                     if (options.data.caApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CA"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    77,
+                                            "columnValue": 77,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    81,
+                                            "columnValue": 81,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ "WA" ]
+                                            "criteriaValue": [ "WA" ]
                                         },
                                         {
-                                            "columnValue":    297,
+                                            "columnValue": 297,
                                             "operationValue": "5"
                                         }
                                     ]
@@ -1578,37 +1578,37 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'caTaskCount',
-                "caption":      lang.CA_TASKS,
+                "alignment": 'center',
+                "dataField": 'caTaskCount',
+                "caption": lang.CA_TASKS,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.caTaskCount);
                     if (options.data.caTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CA"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    841,
+                                            "columnValue": 841,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    497,
+                                            "columnValue": 497,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    497,
+                                            "columnValue": 497,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -1622,37 +1622,37 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'chAssignedCount',
-                "caption":      lang.CH_ASSIGNED,
+                "alignment": 'center',
+                "dataField": 'chAssignedCount',
+                "caption": lang.CH_ASSIGNED,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.chAssignedCount);
                     if (options.data.chAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CH"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    652,
+                                            "columnValue": 652,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    440,
+                                            "columnValue": 440,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    440,
+                                            "columnValue": 440,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -1666,35 +1666,35 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'chApprCount',
-                "caption":      lang.CH_APPR,
+                "alignment": 'center',
+                "dataField": 'chApprCount',
+                "caption": lang.CH_APPR,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.chApprCount);
                     if (options.data.chApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "CH"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    958,
+                                            "columnValue": 958,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    440,
+                                            "columnValue": 440,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ "WA" ]
+                                            "criteriaValue": [ "WA" ]
                                         },
                                         {
-                                            "columnValue":    508,
+                                            "columnValue": 508,
                                             "operationValue": "5"
                                         }
                                     ]
@@ -1709,32 +1709,32 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'amCount',
-                "caption":      lang.AM_ABBR,
+                "alignment": 'center',
+                "dataField": 'amCount',
+                "caption": lang.AM_ABBR,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.amCount);
                     if (options.data.amCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "AM"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    33,
+                                            "columnValue": 33,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    26,
+                                            "columnValue": 26,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "C" ]
+                                            "criteriaValue": [ "C" ]
                                         }
                                     ]
                                 };
@@ -1748,32 +1748,32 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'dmAssignedCount',
-                "caption":      lang.DM_ASSIGNED,
+                "alignment": 'center',
+                "dataField": 'dmAssignedCount',
+                "caption": lang.DM_ASSIGNED,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.dmAssignedCount);
                     if (options.data.dmAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "DM"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    393,
+                                            "columnValue": 393,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    424,
+                                            "columnValue": 424,
                                             "operationValue": "262",
-                                            "criteriaValue":  [ "WE", "WA", "WR"  ]
+                                            "criteriaValue": [ "WE", "WA", "WR"  ]
                                         }
                                     ]
                                 };
@@ -1787,35 +1787,35 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'dmApprCount',
-                "caption":      lang.DM_APPR,
+                "alignment": 'center',
+                "dataField": 'dmApprCount',
+                "caption": lang.DM_APPR,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.dmApprCount);
                     if (options.data.dmApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "DM"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    422,
+                                            "columnValue": 422,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    424,
+                                            "columnValue": 424,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ "WA" ]
+                                            "criteriaValue": [ "WA" ]
                                         },
                                         {
-                                            "columnValue":    425,
+                                            "columnValue": 425,
                                             "operationValue": "5"
                                         }
                                     ]
@@ -1830,37 +1830,37 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'dmTaskCount',
-                "caption":      lang.DM_TASKS,
+                "alignment": 'center',
+                "dataField": 'dmTaskCount',
+                "caption": lang.DM_TASKS,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.dmTaskCount);
                     if (options.data.dmTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
                                     "queryType": "DM"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1006,
+                                            "columnValue": 1006,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    424,
+                                            "columnValue": 424,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    424,
+                                            "columnValue": 424,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -1876,33 +1876,33 @@ export class DashboardService {
             {
                 "alignment": 'center',
                 "dataField": 'ipCriteriaCount',
-                "caption":   lang.IP_CRITERIA
+                "caption": lang.IP_CRITERIA
             },
             {
                 "alignment": 'center',
                 "dataField": 'ipCommCritCount',
-                "caption":   lang.IP_COMM_CRIT
+                "caption": lang.IP_COMM_CRIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'riCriteriaCount',
-                "caption":   lang.RI_CRITERIA
+                "caption": lang.RI_CRITERIA
             },
             {
                 "alignment": 'center',
                 "dataField": 'riCommCritCount',
-                "caption":   lang.RI_COMM_CRIT
+                "caption": lang.RI_COMM_CRIT
             },
             {
-                "alignment":    'center',
-                "dataField":    'manufacturingPlanCount',
-                "caption":      lang.MANUFACTURING_PLAN,
+                "alignment": 'center',
+                "dataField": 'manufacturingPlanCount',
+                "caption": lang.MANUFACTURING_PLAN,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.manufacturingPlanCount);
                     if (options.data.manufacturingPlanCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 //Do something with options.data;
                                 let params = {
@@ -1917,36 +1917,36 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'apqAssignedCount',
-                "caption":      lang.APQ_ASSIGNED,
+                "alignment": 'center',
+                "dataField": 'apqAssignedCount',
+                "caption": lang.APQ_ASSIGNED,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.apqAssignedCount);
                     if (options.data.apqAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    950,
+                                            "columnValue": 950,
                                             "operationValue": "31",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    910,
+                                            "columnValue": 910,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    910,
+                                            "columnValue": 910,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -1960,34 +1960,34 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'apqApprCount',
-                "caption":      lang.APQ_APPR,
+                "alignment": 'center',
+                "dataField": 'apqApprCount',
+                "caption": lang.APQ_APPR,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.apqApprCount);
                     if (options.data.apqApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1255,
+                                            "columnValue": 1255,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    910,
+                                            "columnValue": 910,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ "WA" ]
+                                            "criteriaValue": [ "WA" ]
                                         },
                                         {
-                                            "columnValue":    945,
+                                            "columnValue": 945,
                                             "operationValue": "5"
                                         }
                                     ]
@@ -2002,36 +2002,36 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'apqTaskCount',
-                "caption":      lang.APQ_TASKS,
+                "alignment": 'center',
+                "dataField": 'apqTaskCount',
+                "caption": lang.APQ_TASKS,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.apqTaskCount);
                     if (options.data.apqTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "APQ"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    955,
+                                            "columnValue": 955,
                                             "operationValue": "31",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    910,
+                                            "columnValue": 910,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    910,
+                                            "columnValue": 910,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -2046,36 +2046,36 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'rskAssignedCount',
-                "caption":      lang.RSK_ASSIGNED,
+                "alignment": 'center',
+                "dataField": 'rskAssignedCount',
+                "caption": lang.RSK_ASSIGNED,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.rskAssignedCount);
                     if (options.data.rskAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1176,
+                                            "columnValue": 1176,
                                             "operationValue": "31",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    1187,
+                                            "columnValue": 1187,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    1187,
+                                            "columnValue": 1187,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -2089,34 +2089,34 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'rskApprCount',
-                "caption":      lang.RSK_APPR,
+                "alignment": 'center',
+                "dataField": 'rskApprCount',
+                "caption": lang.RSK_APPR,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.rskApprCount);
                     if (options.data.rskApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1176,
+                                            "columnValue": 1176,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    1187,
+                                            "columnValue": 1187,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ "WA" ]
+                                            "criteriaValue": [ "WA" ]
                                         },
                                         {
-                                            "columnValue":    1241,
+                                            "columnValue": 1241,
                                             "operationValue": "5"
                                         }
                                     ]
@@ -2131,39 +2131,39 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'rskTaskCount',
-                "caption":      lang.RSK_TASKS,
+                "alignment": 'center',
+                "dataField": 'rskTaskCount',
+                "caption": lang.RSK_TASKS,
                 "cellTemplate": (container, options) => {
                     container.append(options.data.rskTaskCount);
                     if (options.data.rskTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "RSK"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1215,
+                                            "columnValue": 1215,
                                             "operationValue": "31",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    1187,
+                                            "columnValue": 1187,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    1187,
+                                            "columnValue": 1187,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         },
                                         {
-                                            "columnValue":    1221,
+                                            "columnValue": 1221,
                                             "operationValue": "110"
                                         }
                                     ]
@@ -2178,37 +2178,37 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'fmeAssignedCount',
-                "caption":      lang.FME_ASSIGNED,
+                "alignment": 'center',
+                "dataField": 'fmeAssignedCount',
+                "caption": lang.FME_ASSIGNED,
                 "cellTemplate":  (cellTemplate, options) => {
                     let container = $(cellTemplate);
                     container.append(options.data.fmeAssignedCount);
                     if (options.data.fmeAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1101,
+                                            "columnValue": 1101,
                                             "operationValue": "31",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    1112,
+                                            "columnValue": 1112,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    1112,
+                                            "columnValue": 1112,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -2222,35 +2222,35 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'fmeApprCount',
-                "caption":      lang.FME_APPR,
+                "alignment": 'center',
+                "dataField": 'fmeApprCount',
+                "caption": lang.FME_APPR,
                 "cellTemplate":  (cellTemplate, options) => {
                     let container = $(cellTemplate);
                     container.append(options.data.fmeApprCount);
                     if (options.data.fmeApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1256,
+                                            "columnValue": 1256,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    1112,
+                                            "columnValue": 1112,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ "WA" ]
+                                            "criteriaValue": [ "WA" ]
                                         },
                                         {
-                                            "columnValue":    1166,
+                                            "columnValue": 1166,
                                             "operationValue": "5"
                                         }
                                     ]
@@ -2265,40 +2265,40 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'fmeTaskCount',
-                "caption":      lang.FME_TASKS,
+                "alignment": 'center',
+                "dataField": 'fmeTaskCount',
+                "caption": lang.FME_TASKS,
                 "cellTemplate":  (cellTemplate, options) => {
                     let container = $(cellTemplate);
                     container.append(options.data.fmeTaskCount);
                     if (options.data.fmeTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "FME"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1140,
+                                            "columnValue": 1140,
                                             "operationValue": "31",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    1112,
+                                            "columnValue": 1112,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    1112,
+                                            "columnValue": 1112,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         },
                                         {
-                                            "columnValue":    1146,
+                                            "columnValue": 1146,
                                             "operationValue": "110"
                                         }
                                     ]
@@ -2313,37 +2313,37 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'cmAssignedCount',
-                "caption":      lang.CM_ASSIGNED,
+                "alignment": 'center',
+                "dataField": 'cmAssignedCount',
+                "caption": lang.CM_ASSIGNED,
                 "cellTemplate":  (cellTemplate, options) => {
                     let container = $(cellTemplate);
                     container.append(options.data.cmAssignedCount);
                     if (options.data.cmAssignedCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1314,
+                                            "columnValue": 1314,
                                             "operationValue": "31",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    1264,
+                                            "columnValue": 1264,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    1264,
+                                            "columnValue": 1264,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -2357,35 +2357,35 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'cmApprCount',
-                "caption":      lang.CM_APPR,
+                "alignment": 'center',
+                "dataField": 'cmApprCount',
+                "caption": lang.CM_APPR,
                 "cellTemplate":  (cellTemplate, options) => {
                     let container = $(cellTemplate);
                     container.append(options.data.cmApprCount);
                     if (options.data.cmApprCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1319,
+                                            "columnValue": 1319,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    1264,
+                                            "columnValue": 1264,
                                             "operationValue": "1",
-                                            "criteriaValue":  [ "WA" ]
+                                            "criteriaValue": [ "WA" ]
                                         },
                                         {
-                                            "columnValue":    1294,
+                                            "columnValue": 1294,
                                             "operationValue": "5"
                                         }
                                     ]
@@ -2400,37 +2400,37 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'cmTaskCount',
-                "caption":      lang.CM_TASKS,
+                "alignment": 'center',
+                "dataField": 'cmTaskCount',
+                "caption": lang.CM_TASKS,
                 "cellTemplate":  (cellTemplate, options) => {
                     let container = $(cellTemplate);
                     container.append(options.data.cmTaskCount);
                     if (options.data.cmTaskCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
                                     "queryType": "CM"
                                 };
                                 let cond = {
-                                    "relation":   "AND",
-                                    "conditions": [
+                                    "relation": "AND",
+                                    "conditions": [,
                                         {
-                                            "columnValue":    1316,
+                                            "columnValue": 1316,
                                             "operationValue": "31",
-                                            "criteriaValue":  [ options.data.approvalGroup ]
+                                            "criteriaValue": [ options.data.approvalGroup ]
                                         },
                                         {
-                                            "columnValue":    1264,
+                                            "columnValue": 1264,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "VD" ]
+                                            "criteriaValue": [ "VD" ]
                                         },
                                         {
-                                            "columnValue":    1264,
+                                            "columnValue": 1264,
                                             "operationValue": "20",
-                                            "criteriaValue":  [ "CLS" ]
+                                            "criteriaValue": [ "CLS" ]
                                         }
                                     ]
                                 };
@@ -2444,22 +2444,22 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'sfeWitnessCount',
-                "caption":      lang.SFE_WITNESS,
+                "alignment": 'center',
+                "dataField": 'sfeWitnessCount',
+                "caption": lang.SFE_WITNESS,
                 "cellTemplate": (cellTemplate, options) => {
                     let container = $(cellTemplate);
                     container.append(options.data.sfeWitnessCount);
                     if (options.data.sfeWitnessCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
-                                    "approvalGroup":   options.data.approvalGroup,
-                                    "isWitnessQuery":  true,
+                                    "approvalGroup": options.data.approvalGroup,
+                                    "isWitnessQuery": true,
                                     "isFromDashboard": true,
-                                    "QEChoice":        "NO_COND"
+                                    "QEChoice": "NO_COND"
                                 };
                                 let navigateToState = 'app.shopfloorexecution.sfelist';
                                 params["menuAccessMap"] = 'SFEfrmSfeProcess822';
@@ -2470,24 +2470,24 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'sfeActionItemCount',
-                "caption":      lang.SFE_ACTION_ITEM,
+                "alignment": 'center',
+                "dataField": 'sfeActionItemCount',
+                "caption": lang.SFE_ACTION_ITEM,
                 "cellTemplate": (cellTemplate, options) => {
                     let container = $(cellTemplate);
                     container.append(options.data.sfeActionItemCount);
                     if (options.data.sfeActionItemCount > 0 && self.userData.moduleId == this.enums.MODULE_NAME.SFE) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
-                                    "loginId":                           options.data.loginid,
-                                    "approvalGroup":                     options.data.approvalGroup,
+                                    "loginId": options.data.loginid,
+                                    "approvalGroup": options.data.approvalGroup,
                                     "isActionItemQueryForApprovalGroup": true,
-                                    "isActionItemQuery":                 true,
-                                    "isFromDashboard":                   true,
-                                    "QEChoice":                          "NO_COND"
+                                    "isActionItemQuery": true,
+                                    "isFromDashboard": true,
+                                    "QEChoice": "NO_COND"
                                 };
                                 let navigateToState = 'app.shopfloorexecution.sfelist';
                                 params["menuAccessMap"] = 'SFEfrmSfeProcess822';
@@ -2505,43 +2505,43 @@ export class DashboardService {
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   lang.WORK_ORDER
+                "caption": lang.WORK_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   lang.PART_NUMBER
+                "caption": lang.PART_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   lang.STEP_ORDER
+                "caption": lang.STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationStatus',
-                "caption":   lang.OPERATION_STATUS
+                "caption": lang.OPERATION_STATUS
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   lang.STEP_ORDER
+                "caption": lang.STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'device',
-                "caption":   'Device'
+                "caption": 'Device'
             },
             {
                 "alignment": 'center',
                 "dataField": 'startTime',
-                "dataType":  'string',
-                "caption":   lang.START_TIME
+                "dataType": 'string',
+                "caption": lang.START_TIME
             },
             {
-                "alignment":    'center',
-                "dataField":    'duration',
-                "caption":      'Time Remaining (Mins)',
+                "alignment": 'center',
+                "dataField": 'duration',
+                "caption": 'Time Remaining (Mins)',
                 "cellTemplate":  (cellTemplate, options) => {
                     let container = $(cellTemplate);
                     if (options.data.duration <= 0) {
@@ -2550,62 +2550,62 @@ export class DashboardService {
                         container.addClass('tip-yellow-background');
                     }
                     container[0].innerText = options.data.duration;
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE
+                "caption": lang.OPERATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'launchExternalType',
-                "caption":   lang.OPERATION_METHOD
+                "caption": lang.OPERATION_METHOD
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   lang.SUB_STEP_ORDER
+                "caption": lang.SUB_STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyMfg',
-                "caption":   lang.MFG_COMPLETION_QTY
+                "caption": lang.MFG_COMPLETION_QTY
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyAccepted',
-                "caption":   lang.ACCEPTED_QTY
+                "caption": lang.ACCEPTED_QTY
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyScrap',
-                "caption":   lang.SCRAPPED_QTY
+                "caption": lang.SCRAPPED_QTY
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyNcr',
-                "caption":   lang.NCR_QTY
+                "caption": lang.NCR_QTY
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrderQty',
-                "caption":   lang.TOTAL_QTY
+                "caption": lang.TOTAL_QTY
             },
             {
-                "alignment":          'center',
-                "dataField":          'opControlInspection',
-                "caption":            lang.INSPECTION,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'opControlInspection',
+                "caption": lang.INSPECTION,
+                "dataType": 'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
                     return cellvalue;
-                },
+                }
             },
             {
                 "alignment": 'center',
                 "dataField": 'altOperation',
-                "caption":   lang.ALTERNATE_OPERATION
+                "caption": lang.ALTERNATE_OPERATION
             }
         ];
         return columns;
@@ -2669,674 +2669,674 @@ export class DashboardService {
     getSfeDashboardGridData(dateToFrmtDateDetailed) {
         let data = [
             {
-                "workOrder":              "N7.3.18.2",
-                "partNumber":             "AA00-55",
-                "device":                 "Oven 1",
+                "workOrder": "N7.3.18.2",
+                "partNumber": "AA00-55",
+                "device": "Oven 1",
                 "startTime":              this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 125),
-                "duration":               19,
-                "stepSn":                 31740,
-                "groupId":                2018388,
-                "routeRev":               1,
-                "operationCode":          "ASSY",
-                "stepOrder":              10,
-                "altOperation":           "N",
-                "operationHours":         0,
-                "businessUnit":           "ORA",
-                "workCenter":             null,
-                "operationStatus":        "S",
-                "deptCode":               null,
-                "reworkType":             null,
-                "processCode":            null,
-                "toolNum":                null,
-                "priorityOverrideType":   null,
-                "skillLevel":             null,
-                "launchExternalType":     "N",
-                "stepOrderDesc":          null,
-                "whoModifiedStep":        "njp",
-                "dateModifiedStep":       1530622532000,
-                "hostMrpType":            null,
-                "hostOrganization":       null,
-                "hostLastImportDate":     -2209140000000,
-                "hostItemid":             0,
-                "stepOrderSub":           1,
-                "fromHost":               "F",
-                "reworkStep":             "F",
-                "stepOrderMtsn":          0,
+                "duration": 19,
+                "stepSn": 31740,
+                "groupId": 2018388,
+                "routeRev": 1,
+                "operationCode": "ASSY",
+                "stepOrder": 10,
+                "altOperation": "N",
+                "operationHours": 0,
+                "businessUnit": "ORA",
+                "workCenter": null,
+                "operationStatus": "S",
+                "deptCode": null,
+                "reworkType": null,
+                "processCode": null,
+                "toolNum": null,
+                "priorityOverrideType": null,
+                "skillLevel": null,
+                "launchExternalType": "N",
+                "stepOrderDesc": null,
+                "whoModifiedStep": "njp",
+                "dateModifiedStep": 1530622532000,
+                "hostMrpType": null,
+                "hostOrganization": null,
+                "hostLastImportDate": -2209140000000,
+                "hostItemid": 0,
+                "stepOrderSub": 1,
+                "fromHost": "F",
+                "reworkStep": "F",
+                "stepOrderMtsn": 0,
                 "stepOrderAttachmentGrp": 0,
-                "opControlInspection":    "F",
+                "opControlInspection": "F",
                 "opControlManufacturing": "F",
-                "opControlOsp":           "F",
-                "qtyAccepted":            0,
-                "qtyScrap":               0,
-                "qtyNcr":                 0,
-                "qtyMfg":                 0,
-                "opcodeRevision":         128,
-                "operationDesc":          "Assembly Operation",
-                "workOrderQty":           15,
-                "ipCompletedQty":         0,
-                "prevFailedCount":        0,
-                "openNcCount":            0,
-                "closedNcCount":          0,
-                "openFailchainNcCount":   0,
-                "ncFlagCount":            0,
-                "ncClosedFlagCount":      0,
-                "reqSfeWitness":          null,
-                "rstatus":                "A",
-                "gworkOrderOperStepsPk":  1272965
+                "opControlOsp": "F",
+                "qtyAccepted": 0,
+                "qtyScrap": 0,
+                "qtyNcr": 0,
+                "qtyMfg": 0,
+                "opcodeRevision": 128,
+                "operationDesc": "Assembly Operation",
+                "workOrderQty": 15,
+                "ipCompletedQty": 0,
+                "prevFailedCount": 0,
+                "openNcCount": 0,
+                "closedNcCount": 0,
+                "openFailchainNcCount": 0,
+                "ncFlagCount": 0,
+                "ncClosedFlagCount": 0,
+                "reqSfeWitness": null,
+                "rstatus": "A",
+                "gworkOrderOperStepsPk": 1272965
             },
             {
-                "workOrder":              "N7.3.18.2",
-                "partNumber":             "AA00-55",
-                "device":                 "Oven 2",
+                "workOrder": "N7.3.18.2",
+                "partNumber": "AA00-55",
+                "device": "Oven 2",
                 "startTime":              this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 133),
-                "duration":               27,
-                "stepSn":                 31741,
-                "groupId":                2018389,
-                "routeRev":               1,
-                "operationCode":          "T/I",
-                "stepOrder":              20,
-                "altOperation":           "N",
-                "operationHours":         0,
-                "businessUnit":           "ORA",
-                "workCenter":             null,
-                "operationStatus":        "S",
-                "deptCode":               null,
-                "reworkType":             null,
-                "processCode":            null,
-                "toolNum":                null,
-                "priorityOverrideType":   null,
-                "skillLevel":             null,
-                "launchExternalType":     "S",
-                "stepOrderDesc":          null,
-                "whoModifiedStep":        "njp",
-                "dateModifiedStep":       1530622532000,
-                "hostMrpType":            null,
-                "hostOrganization":       null,
-                "hostLastImportDate":     -2209140000000,
-                "hostItemid":             0,
-                "stepOrderSub":           1,
-                "fromHost":               "F",
-                "reworkStep":             "F",
-                "stepOrderMtsn":          0,
+                "duration": 27,
+                "stepSn": 31741,
+                "groupId": 2018389,
+                "routeRev": 1,
+                "operationCode": "T/I",
+                "stepOrder": 20,
+                "altOperation": "N",
+                "operationHours": 0,
+                "businessUnit": "ORA",
+                "workCenter": null,
+                "operationStatus": "S",
+                "deptCode": null,
+                "reworkType": null,
+                "processCode": null,
+                "toolNum": null,
+                "priorityOverrideType": null,
+                "skillLevel": null,
+                "launchExternalType": "S",
+                "stepOrderDesc": null,
+                "whoModifiedStep": "njp",
+                "dateModifiedStep": 1530622532000,
+                "hostMrpType": null,
+                "hostOrganization": null,
+                "hostLastImportDate": -2209140000000,
+                "hostItemid": 0,
+                "stepOrderSub": 1,
+                "fromHost": "F",
+                "reworkStep": "F",
+                "stepOrderMtsn": 0,
                 "stepOrderAttachmentGrp": 0,
-                "opControlInspection":    "T",
+                "opControlInspection": "T",
                 "opControlManufacturing": "F",
-                "opControlOsp":           "F",
-                "qtyAccepted":            0,
-                "qtyScrap":               0,
-                "qtyNcr":                 0,
-                "qtyMfg":                 0,
-                "opcodeRevision":         1,
-                "operationDesc":          null,
-                "workOrderQty":           15,
-                "ipCompletedQty":         0,
-                "prevFailedCount":        0,
-                "openNcCount":            0,
-                "closedNcCount":          0,
-                "openFailchainNcCount":   0,
-                "ncFlagCount":            0,
-                "ncClosedFlagCount":      0,
-                "reqSfeWitness":          null,
-                "rstatus":                "A",
-                "gworkOrderOperStepsPk":  1272966
+                "opControlOsp": "F",
+                "qtyAccepted": 0,
+                "qtyScrap": 0,
+                "qtyNcr": 0,
+                "qtyMfg": 0,
+                "opcodeRevision": 1,
+                "operationDesc": null,
+                "workOrderQty": 15,
+                "ipCompletedQty": 0,
+                "prevFailedCount": 0,
+                "openNcCount": 0,
+                "closedNcCount": 0,
+                "openFailchainNcCount": 0,
+                "ncFlagCount": 0,
+                "ncClosedFlagCount": 0,
+                "reqSfeWitness": null,
+                "rstatus": "A",
+                "gworkOrderOperStepsPk": 1272966
             },
             {
-                "workOrder":              "N7.3.18.2",
-                "partNumber":             "AA00-55",
-                "device":                 "Oven 3",
+                "workOrder": "N7.3.18.2",
+                "partNumber": "AA00-55",
+                "device": "Oven 3",
                 "startTime":              this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 201),
-                "duration":               -11,
-                "stepSn":                 31742,
-                "groupId":                2018390,
-                "routeRev":               1,
-                "operationCode":          "FINS",
-                "stepOrder":              30,
-                "altOperation":           "N",
-                "operationHours":         0,
-                "businessUnit":           "ORA",
-                "workCenter":             null,
-                "operationStatus":        "S",
-                "deptCode":               null,
-                "reworkType":             null,
-                "processCode":            null,
-                "toolNum":                null,
-                "priorityOverrideType":   null,
-                "skillLevel":             null,
-                "launchExternalType":     "S",
-                "stepOrderDesc":          null,
-                "whoModifiedStep":        "njp",
-                "dateModifiedStep":       1530622532000,
-                "hostMrpType":            null,
-                "hostOrganization":       null,
-                "hostLastImportDate":     -2209140000000,
-                "hostItemid":             0,
-                "stepOrderSub":           1,
-                "fromHost":               "F",
-                "reworkStep":             "F",
-                "stepOrderMtsn":          0,
+                "duration": -11,
+                "stepSn": 31742,
+                "groupId": 2018390,
+                "routeRev": 1,
+                "operationCode": "FINS",
+                "stepOrder": 30,
+                "altOperation": "N",
+                "operationHours": 0,
+                "businessUnit": "ORA",
+                "workCenter": null,
+                "operationStatus": "S",
+                "deptCode": null,
+                "reworkType": null,
+                "processCode": null,
+                "toolNum": null,
+                "priorityOverrideType": null,
+                "skillLevel": null,
+                "launchExternalType": "S",
+                "stepOrderDesc": null,
+                "whoModifiedStep": "njp",
+                "dateModifiedStep": 1530622532000,
+                "hostMrpType": null,
+                "hostOrganization": null,
+                "hostLastImportDate": -2209140000000,
+                "hostItemid": 0,
+                "stepOrderSub": 1,
+                "fromHost": "F",
+                "reworkStep": "F",
+                "stepOrderMtsn": 0,
                 "stepOrderAttachmentGrp": 0,
-                "opControlInspection":    "T",
+                "opControlInspection": "T",
                 "opControlManufacturing": "F",
-                "opControlOsp":           "F",
-                "qtyAccepted":            0,
-                "qtyScrap":               0,
-                "qtyNcr":                 0,
-                "qtyMfg":                 0,
-                "opcodeRevision":         1,
-                "operationDesc":          null,
-                "workOrderQty":           15,
-                "ipCompletedQty":         0,
-                "prevFailedCount":        0,
-                "openNcCount":            0,
-                "closedNcCount":          0,
-                "openFailchainNcCount":   0,
-                "ncFlagCount":            0,
-                "ncClosedFlagCount":      0,
-                "reqSfeWitness":          null,
-                "rstatus":                "A",
-                "gworkOrderOperStepsPk":  1272967
+                "opControlOsp": "F",
+                "qtyAccepted": 0,
+                "qtyScrap": 0,
+                "qtyNcr": 0,
+                "qtyMfg": 0,
+                "opcodeRevision": 1,
+                "operationDesc": null,
+                "workOrderQty": 15,
+                "ipCompletedQty": 0,
+                "prevFailedCount": 0,
+                "openNcCount": 0,
+                "closedNcCount": 0,
+                "openFailchainNcCount": 0,
+                "ncFlagCount": 0,
+                "ncClosedFlagCount": 0,
+                "reqSfeWitness": null,
+                "rstatus": "A",
+                "gworkOrderOperStepsPk": 1272967
             },
             {
-                "workOrder":              "N7.3.18.2",
-                "partNumber":             "AA00-55",
-                "device":                 "Oven 4",
+                "workOrder": "N7.3.18.2",
+                "partNumber": "AA00-55",
+                "device": "Oven 4",
                 "startTime":              this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 272),
-                "duration":               53,
-                "stepSn":                 31743,
-                "groupId":                2018391,
-                "routeRev":               1,
-                "operationCode":          "DISP",
-                "stepOrder":              40,
-                "altOperation":           "N",
-                "operationHours":         0,
-                "businessUnit":           "ORA",
-                "workCenter":             null,
-                "operationStatus":        "S",
-                "deptCode":               null,
-                "reworkType":             null,
-                "processCode":            null,
-                "toolNum":                null,
-                "priorityOverrideType":   null,
-                "skillLevel":             null,
-                "launchExternalType":     "I",
-                "stepOrderDesc":          null,
-                "whoModifiedStep":        "njp",
-                "dateModifiedStep":       1530622532000,
-                "hostMrpType":            null,
-                "hostOrganization":       null,
-                "hostLastImportDate":     -2209140000000,
-                "hostItemid":             0,
-                "stepOrderSub":           1,
-                "fromHost":               "F",
-                "reworkStep":             "F",
-                "stepOrderMtsn":          0,
+                "duration": 53,
+                "stepSn": 31743,
+                "groupId": 2018391,
+                "routeRev": 1,
+                "operationCode": "DISP",
+                "stepOrder": 40,
+                "altOperation": "N",
+                "operationHours": 0,
+                "businessUnit": "ORA",
+                "workCenter": null,
+                "operationStatus": "S",
+                "deptCode": null,
+                "reworkType": null,
+                "processCode": null,
+                "toolNum": null,
+                "priorityOverrideType": null,
+                "skillLevel": null,
+                "launchExternalType": "I",
+                "stepOrderDesc": null,
+                "whoModifiedStep": "njp",
+                "dateModifiedStep": 1530622532000,
+                "hostMrpType": null,
+                "hostOrganization": null,
+                "hostLastImportDate": -2209140000000,
+                "hostItemid": 0,
+                "stepOrderSub": 1,
+                "fromHost": "F",
+                "reworkStep": "F",
+                "stepOrderMtsn": 0,
                 "stepOrderAttachmentGrp": 0,
-                "opControlInspection":    "T",
+                "opControlInspection": "T",
                 "opControlManufacturing": "F",
-                "opControlOsp":           "F",
-                "qtyAccepted":            0,
-                "qtyScrap":               0,
-                "qtyNcr":                 0,
-                "qtyMfg":                 0,
-                "opcodeRevision":         3,
-                "operationDesc":          "Final Inspection ",
-                "workOrderQty":           15,
-                "ipCompletedQty":         0,
-                "prevFailedCount":        0,
-                "openNcCount":            0,
-                "closedNcCount":          0,
-                "openFailchainNcCount":   0,
-                "ncFlagCount":            0,
-                "ncClosedFlagCount":      0,
-                "reqSfeWitness":          null,
-                "rstatus":                "A",
-                "gworkOrderOperStepsPk":  1272968
+                "opControlOsp": "F",
+                "qtyAccepted": 0,
+                "qtyScrap": 0,
+                "qtyNcr": 0,
+                "qtyMfg": 0,
+                "opcodeRevision": 3,
+                "operationDesc": "Final Inspection ",
+                "workOrderQty": 15,
+                "ipCompletedQty": 0,
+                "prevFailedCount": 0,
+                "openNcCount": 0,
+                "closedNcCount": 0,
+                "openFailchainNcCount": 0,
+                "ncFlagCount": 0,
+                "ncClosedFlagCount": 0,
+                "reqSfeWitness": null,
+                "rstatus": "A",
+                "gworkOrderOperStepsPk": 1272968
             }, {
-                "workOrder":              "N7.3.18.3",
-                "partNumber":             "AA00-56",
-                "device":                 "Oven 1",
+                "workOrder": "N7.3.18.3",
+                "partNumber": "AA00-56",
+                "device": "Oven 1",
                 "startTime":              this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 311),
-                "duration":               43,
-                "stepSn":                 31740,
-                "groupId":                2018388,
-                "routeRev":               1,
-                "operationCode":          "ASSY",
-                "stepOrder":              10,
-                "altOperation":           "N",
-                "operationHours":         0,
-                "businessUnit":           "ORA",
-                "workCenter":             null,
-                "operationStatus":        "S",
-                "deptCode":               null,
-                "reworkType":             null,
-                "processCode":            null,
-                "toolNum":                null,
-                "priorityOverrideType":   null,
-                "skillLevel":             null,
-                "launchExternalType":     "N",
-                "stepOrderDesc":          null,
-                "whoModifiedStep":        "njp",
-                "dateModifiedStep":       1530622532000,
-                "hostMrpType":            null,
-                "hostOrganization":       null,
-                "hostLastImportDate":     -2209140000000,
-                "hostItemid":             0,
-                "stepOrderSub":           1,
-                "fromHost":               "F",
-                "reworkStep":             "F",
-                "stepOrderMtsn":          0,
+                "duration": 43,
+                "stepSn": 31740,
+                "groupId": 2018388,
+                "routeRev": 1,
+                "operationCode": "ASSY",
+                "stepOrder": 10,
+                "altOperation": "N",
+                "operationHours": 0,
+                "businessUnit": "ORA",
+                "workCenter": null,
+                "operationStatus": "S",
+                "deptCode": null,
+                "reworkType": null,
+                "processCode": null,
+                "toolNum": null,
+                "priorityOverrideType": null,
+                "skillLevel": null,
+                "launchExternalType": "N",
+                "stepOrderDesc": null,
+                "whoModifiedStep": "njp",
+                "dateModifiedStep": 1530622532000,
+                "hostMrpType": null,
+                "hostOrganization": null,
+                "hostLastImportDate": -2209140000000,
+                "hostItemid": 0,
+                "stepOrderSub": 1,
+                "fromHost": "F",
+                "reworkStep": "F",
+                "stepOrderMtsn": 0,
                 "stepOrderAttachmentGrp": 0,
-                "opControlInspection":    "F",
+                "opControlInspection": "F",
                 "opControlManufacturing": "F",
-                "opControlOsp":           "F",
-                "qtyAccepted":            0,
-                "qtyScrap":               0,
-                "qtyNcr":                 0,
-                "qtyMfg":                 0,
-                "opcodeRevision":         128,
-                "operationDesc":          "Assembly Operation",
-                "workOrderQty":           15,
-                "ipCompletedQty":         0,
-                "prevFailedCount":        0,
-                "openNcCount":            0,
-                "closedNcCount":          0,
-                "openFailchainNcCount":   0,
-                "ncFlagCount":            0,
-                "ncClosedFlagCount":      0,
-                "reqSfeWitness":          null,
-                "rstatus":                "A",
-                "gworkOrderOperStepsPk":  1272965
+                "opControlOsp": "F",
+                "qtyAccepted": 0,
+                "qtyScrap": 0,
+                "qtyNcr": 0,
+                "qtyMfg": 0,
+                "opcodeRevision": 128,
+                "operationDesc": "Assembly Operation",
+                "workOrderQty": 15,
+                "ipCompletedQty": 0,
+                "prevFailedCount": 0,
+                "openNcCount": 0,
+                "closedNcCount": 0,
+                "openFailchainNcCount": 0,
+                "ncFlagCount": 0,
+                "ncClosedFlagCount": 0,
+                "reqSfeWitness": null,
+                "rstatus": "A",
+                "gworkOrderOperStepsPk": 1272965
             },
             {
-                "workOrder":              "N7.3.18.3",
-                "partNumber":             "AA00-56",
-                "device":                 "Oven 2",
+                "workOrder": "N7.3.18.3",
+                "partNumber": "AA00-56",
+                "device": "Oven 2",
                 "startTime":              this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 329),
-                "duration":               29,
-                "stepSn":                 31741,
-                "groupId":                2018389,
-                "routeRev":               1,
-                "operationCode":          "T/I",
-                "stepOrder":              20,
-                "altOperation":           "N",
-                "operationHours":         0,
-                "businessUnit":           "ORA",
-                "workCenter":             null,
-                "operationStatus":        "S",
-                "deptCode":               null,
-                "reworkType":             null,
-                "processCode":            null,
-                "toolNum":                null,
-                "priorityOverrideType":   null,
-                "skillLevel":             null,
-                "launchExternalType":     "S",
-                "stepOrderDesc":          null,
-                "whoModifiedStep":        "njp",
-                "dateModifiedStep":       1530622532000,
-                "hostMrpType":            null,
-                "hostOrganization":       null,
-                "hostLastImportDate":     -2209140000000,
-                "hostItemid":             0,
-                "stepOrderSub":           1,
-                "fromHost":               "F",
-                "reworkStep":             "F",
-                "stepOrderMtsn":          0,
+                "duration": 29,
+                "stepSn": 31741,
+                "groupId": 2018389,
+                "routeRev": 1,
+                "operationCode": "T/I",
+                "stepOrder": 20,
+                "altOperation": "N",
+                "operationHours": 0,
+                "businessUnit": "ORA",
+                "workCenter": null,
+                "operationStatus": "S",
+                "deptCode": null,
+                "reworkType": null,
+                "processCode": null,
+                "toolNum": null,
+                "priorityOverrideType": null,
+                "skillLevel": null,
+                "launchExternalType": "S",
+                "stepOrderDesc": null,
+                "whoModifiedStep": "njp",
+                "dateModifiedStep": 1530622532000,
+                "hostMrpType": null,
+                "hostOrganization": null,
+                "hostLastImportDate": -2209140000000,
+                "hostItemid": 0,
+                "stepOrderSub": 1,
+                "fromHost": "F",
+                "reworkStep": "F",
+                "stepOrderMtsn": 0,
                 "stepOrderAttachmentGrp": 0,
-                "opControlInspection":    "T",
+                "opControlInspection": "T",
                 "opControlManufacturing": "F",
-                "opControlOsp":           "F",
-                "qtyAccepted":            0,
-                "qtyScrap":               0,
-                "qtyNcr":                 0,
-                "qtyMfg":                 0,
-                "opcodeRevision":         1,
-                "operationDesc":          null,
-                "workOrderQty":           15,
-                "ipCompletedQty":         0,
-                "prevFailedCount":        0,
-                "openNcCount":            0,
-                "closedNcCount":          0,
-                "openFailchainNcCount":   0,
-                "ncFlagCount":            0,
-                "ncClosedFlagCount":      0,
-                "reqSfeWitness":          null,
-                "rstatus":                "A",
-                "gworkOrderOperStepsPk":  1272966
+                "opControlOsp": "F",
+                "qtyAccepted": 0,
+                "qtyScrap": 0,
+                "qtyNcr": 0,
+                "qtyMfg": 0,
+                "opcodeRevision": 1,
+                "operationDesc": null,
+                "workOrderQty": 15,
+                "ipCompletedQty": 0,
+                "prevFailedCount": 0,
+                "openNcCount": 0,
+                "closedNcCount": 0,
+                "openFailchainNcCount": 0,
+                "ncFlagCount": 0,
+                "ncClosedFlagCount": 0,
+                "reqSfeWitness": null,
+                "rstatus": "A",
+                "gworkOrderOperStepsPk": 1272966
             },
             {
-                "workOrder":              "N7.3.18.3",
-                "partNumber":             "AA00-56",
-                "device":                 "Oven 3",
+                "workOrder": "N7.3.18.3",
+                "partNumber": "AA00-56",
+                "device": "Oven 3",
                 "startTime":              this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 167),
-                "duration":               100,
-                "stepSn":                 31742,
-                "groupId":                2018390,
-                "routeRev":               1,
-                "operationCode":          "FINS",
-                "stepOrder":              30,
-                "altOperation":           "N",
-                "operationHours":         0,
-                "businessUnit":           "ORA",
-                "workCenter":             null,
-                "operationStatus":        "S",
-                "deptCode":               null,
-                "reworkType":             null,
-                "processCode":            null,
-                "toolNum":                null,
-                "priorityOverrideType":   null,
-                "skillLevel":             null,
-                "launchExternalType":     "S",
-                "stepOrderDesc":          null,
-                "whoModifiedStep":        "njp",
-                "dateModifiedStep":       1530622532000,
-                "hostMrpType":            null,
-                "hostOrganization":       null,
-                "hostLastImportDate":     -2209140000000,
-                "hostItemid":             0,
-                "stepOrderSub":           1,
-                "fromHost":               "F",
-                "reworkStep":             "F",
-                "stepOrderMtsn":          0,
+                "duration": 100,
+                "stepSn": 31742,
+                "groupId": 2018390,
+                "routeRev": 1,
+                "operationCode": "FINS",
+                "stepOrder": 30,
+                "altOperation": "N",
+                "operationHours": 0,
+                "businessUnit": "ORA",
+                "workCenter": null,
+                "operationStatus": "S",
+                "deptCode": null,
+                "reworkType": null,
+                "processCode": null,
+                "toolNum": null,
+                "priorityOverrideType": null,
+                "skillLevel": null,
+                "launchExternalType": "S",
+                "stepOrderDesc": null,
+                "whoModifiedStep": "njp",
+                "dateModifiedStep": 1530622532000,
+                "hostMrpType": null,
+                "hostOrganization": null,
+                "hostLastImportDate": -2209140000000,
+                "hostItemid": 0,
+                "stepOrderSub": 1,
+                "fromHost": "F",
+                "reworkStep": "F",
+                "stepOrderMtsn": 0,
                 "stepOrderAttachmentGrp": 0,
-                "opControlInspection":    "T",
+                "opControlInspection": "T",
                 "opControlManufacturing": "F",
-                "opControlOsp":           "F",
-                "qtyAccepted":            0,
-                "qtyScrap":               0,
-                "qtyNcr":                 0,
-                "qtyMfg":                 0,
-                "opcodeRevision":         1,
-                "operationDesc":          null,
-                "workOrderQty":           15,
-                "ipCompletedQty":         0,
-                "prevFailedCount":        0,
-                "openNcCount":            0,
-                "closedNcCount":          0,
-                "openFailchainNcCount":   0,
-                "ncFlagCount":            0,
-                "ncClosedFlagCount":      0,
-                "reqSfeWitness":          null,
-                "rstatus":                "A",
-                "gworkOrderOperStepsPk":  1272967
+                "opControlOsp": "F",
+                "qtyAccepted": 0,
+                "qtyScrap": 0,
+                "qtyNcr": 0,
+                "qtyMfg": 0,
+                "opcodeRevision": 1,
+                "operationDesc": null,
+                "workOrderQty": 15,
+                "ipCompletedQty": 0,
+                "prevFailedCount": 0,
+                "openNcCount": 0,
+                "closedNcCount": 0,
+                "openFailchainNcCount": 0,
+                "ncFlagCount": 0,
+                "ncClosedFlagCount": 0,
+                "reqSfeWitness": null,
+                "rstatus": "A",
+                "gworkOrderOperStepsPk": 1272967
             },
             {
-                "workOrder":              "N7.3.18.3",
-                "partNumber":             "AA00-56",
-                "device":                 "Oven 4",
+                "workOrder": "N7.3.18.3",
+                "partNumber": "AA00-56",
+                "device": "Oven 4",
                 "startTime":              this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 139),
-                "duration":               43,
-                "stepSn":                 31743,
-                "groupId":                2018391,
-                "routeRev":               1,
-                "operationCode":          "DISP",
-                "stepOrder":              40,
-                "altOperation":           "N",
-                "operationHours":         0,
-                "businessUnit":           "ORA",
-                "workCenter":             null,
-                "operationStatus":        "S",
-                "deptCode":               null,
-                "reworkType":             null,
-                "processCode":            null,
-                "toolNum":                null,
-                "priorityOverrideType":   null,
-                "skillLevel":             null,
-                "launchExternalType":     "I",
-                "stepOrderDesc":          null,
-                "whoModifiedStep":        "njp",
-                "dateModifiedStep":       1530622532000,
-                "hostMrpType":            null,
-                "hostOrganization":       null,
-                "hostLastImportDate":     -2209140000000,
-                "hostItemid":             0,
-                "stepOrderSub":           1,
-                "fromHost":               "F",
-                "reworkStep":             "F",
-                "stepOrderMtsn":          0,
+                "duration": 43,
+                "stepSn": 31743,
+                "groupId": 2018391,
+                "routeRev": 1,
+                "operationCode": "DISP",
+                "stepOrder": 40,
+                "altOperation": "N",
+                "operationHours": 0,
+                "businessUnit": "ORA",
+                "workCenter": null,
+                "operationStatus": "S",
+                "deptCode": null,
+                "reworkType": null,
+                "processCode": null,
+                "toolNum": null,
+                "priorityOverrideType": null,
+                "skillLevel": null,
+                "launchExternalType": "I",
+                "stepOrderDesc": null,
+                "whoModifiedStep": "njp",
+                "dateModifiedStep": 1530622532000,
+                "hostMrpType": null,
+                "hostOrganization": null,
+                "hostLastImportDate": -2209140000000,
+                "hostItemid": 0,
+                "stepOrderSub": 1,
+                "fromHost": "F",
+                "reworkStep": "F",
+                "stepOrderMtsn": 0,
                 "stepOrderAttachmentGrp": 0,
-                "opControlInspection":    "T",
+                "opControlInspection": "T",
                 "opControlManufacturing": "F",
-                "opControlOsp":           "F",
-                "qtyAccepted":            0,
-                "qtyScrap":               0,
-                "qtyNcr":                 0,
-                "qtyMfg":                 0,
-                "opcodeRevision":         3,
-                "operationDesc":          "Final Inspection ",
-                "workOrderQty":           15,
-                "ipCompletedQty":         0,
-                "prevFailedCount":        0,
-                "openNcCount":            0,
-                "closedNcCount":          0,
-                "openFailchainNcCount":   0,
-                "ncFlagCount":            0,
-                "ncClosedFlagCount":      0,
-                "reqSfeWitness":          null,
-                "rstatus":                "A",
-                "gworkOrderOperStepsPk":  1272968
+                "opControlOsp": "F",
+                "qtyAccepted": 0,
+                "qtyScrap": 0,
+                "qtyNcr": 0,
+                "qtyMfg": 0,
+                "opcodeRevision": 3,
+                "operationDesc": "Final Inspection ",
+                "workOrderQty": 15,
+                "ipCompletedQty": 0,
+                "prevFailedCount": 0,
+                "openNcCount": 0,
+                "closedNcCount": 0,
+                "openFailchainNcCount": 0,
+                "ncFlagCount": 0,
+                "ncClosedFlagCount": 0,
+                "reqSfeWitness": null,
+                "rstatus": "A",
+                "gworkOrderOperStepsPk": 1272968
             }, {
-                "workOrder":              "N7.3.18.4",
-                "partNumber":             "AA00-57",
-                "device":                 "Oven 1",
+                "workOrder": "N7.3.18.4",
+                "partNumber": "AA00-57",
+                "device": "Oven 1",
                 "startTime":              this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 151),
-                "duration":               36,
-                "stepSn":                 31740,
-                "groupId":                2018388,
-                "routeRev":               1,
-                "operationCode":          "ASSY",
-                "stepOrder":              10,
-                "altOperation":           "N",
-                "operationHours":         0,
-                "businessUnit":           "ORA",
-                "workCenter":             null,
-                "operationStatus":        "S",
-                "deptCode":               null,
-                "reworkType":             null,
-                "processCode":            null,
-                "toolNum":                null,
-                "priorityOverrideType":   null,
-                "skillLevel":             null,
-                "launchExternalType":     "N",
-                "stepOrderDesc":          null,
-                "whoModifiedStep":        "njp",
-                "dateModifiedStep":       1530622532000,
-                "hostMrpType":            null,
-                "hostOrganization":       null,
-                "hostLastImportDate":     -2209140000000,
-                "hostItemid":             0,
-                "stepOrderSub":           1,
-                "fromHost":               "F",
-                "reworkStep":             "F",
-                "stepOrderMtsn":          0,
+                "duration": 36,
+                "stepSn": 31740,
+                "groupId": 2018388,
+                "routeRev": 1,
+                "operationCode": "ASSY",
+                "stepOrder": 10,
+                "altOperation": "N",
+                "operationHours": 0,
+                "businessUnit": "ORA",
+                "workCenter": null,
+                "operationStatus": "S",
+                "deptCode": null,
+                "reworkType": null,
+                "processCode": null,
+                "toolNum": null,
+                "priorityOverrideType": null,
+                "skillLevel": null,
+                "launchExternalType": "N",
+                "stepOrderDesc": null,
+                "whoModifiedStep": "njp",
+                "dateModifiedStep": 1530622532000,
+                "hostMrpType": null,
+                "hostOrganization": null,
+                "hostLastImportDate": -2209140000000,
+                "hostItemid": 0,
+                "stepOrderSub": 1,
+                "fromHost": "F",
+                "reworkStep": "F",
+                "stepOrderMtsn": 0,
                 "stepOrderAttachmentGrp": 0,
-                "opControlInspection":    "F",
+                "opControlInspection": "F",
                 "opControlManufacturing": "F",
-                "opControlOsp":           "F",
-                "qtyAccepted":            0,
-                "qtyScrap":               0,
-                "qtyNcr":                 0,
-                "qtyMfg":                 0,
-                "opcodeRevision":         128,
-                "operationDesc":          "Assembly Operation",
-                "workOrderQty":           15,
-                "ipCompletedQty":         0,
-                "prevFailedCount":        0,
-                "openNcCount":            0,
-                "closedNcCount":          0,
-                "openFailchainNcCount":   0,
-                "ncFlagCount":            0,
-                "ncClosedFlagCount":      0,
-                "reqSfeWitness":          null,
-                "rstatus":                "A",
-                "gworkOrderOperStepsPk":  1272965
+                "opControlOsp": "F",
+                "qtyAccepted": 0,
+                "qtyScrap": 0,
+                "qtyNcr": 0,
+                "qtyMfg": 0,
+                "opcodeRevision": 128,
+                "operationDesc": "Assembly Operation",
+                "workOrderQty": 15,
+                "ipCompletedQty": 0,
+                "prevFailedCount": 0,
+                "openNcCount": 0,
+                "closedNcCount": 0,
+                "openFailchainNcCount": 0,
+                "ncFlagCount": 0,
+                "ncClosedFlagCount": 0,
+                "reqSfeWitness": null,
+                "rstatus": "A",
+                "gworkOrderOperStepsPk": 1272965
             },
             {
-                "workOrder":              "N7.3.18.4",
-                "partNumber":             "AA00-57",
-                "device":                 "Oven 2",
+                "workOrder": "N7.3.18.4",
+                "partNumber": "AA00-57",
+                "device": "Oven 2",
                 "startTime":              this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 249),
-                "duration":               20,
-                "stepSn":                 31741,
-                "groupId":                2018389,
-                "routeRev":               1,
-                "operationCode":          "T/I",
-                "stepOrder":              20,
-                "altOperation":           "N",
-                "operationHours":         0,
-                "businessUnit":           "ORA",
-                "workCenter":             null,
-                "operationStatus":        "S",
-                "deptCode":               null,
-                "reworkType":             null,
-                "processCode":            null,
-                "toolNum":                null,
-                "priorityOverrideType":   null,
-                "skillLevel":             null,
-                "launchExternalType":     "S",
-                "stepOrderDesc":          null,
-                "whoModifiedStep":        "njp",
-                "dateModifiedStep":       1530622532000,
-                "hostMrpType":            null,
-                "hostOrganization":       null,
-                "hostLastImportDate":     -2209140000000,
-                "hostItemid":             0,
-                "stepOrderSub":           1,
-                "fromHost":               "F",
-                "reworkStep":             "F",
-                "stepOrderMtsn":          0,
+                "duration": 20,
+                "stepSn": 31741,
+                "groupId": 2018389,
+                "routeRev": 1,
+                "operationCode": "T/I",
+                "stepOrder": 20,
+                "altOperation": "N",
+                "operationHours": 0,
+                "businessUnit": "ORA",
+                "workCenter": null,
+                "operationStatus": "S",
+                "deptCode": null,
+                "reworkType": null,
+                "processCode": null,
+                "toolNum": null,
+                "priorityOverrideType": null,
+                "skillLevel": null,
+                "launchExternalType": "S",
+                "stepOrderDesc": null,
+                "whoModifiedStep": "njp",
+                "dateModifiedStep": 1530622532000,
+                "hostMrpType": null,
+                "hostOrganization": null,
+                "hostLastImportDate": -2209140000000,
+                "hostItemid": 0,
+                "stepOrderSub": 1,
+                "fromHost": "F",
+                "reworkStep": "F",
+                "stepOrderMtsn": 0,
                 "stepOrderAttachmentGrp": 0,
-                "opControlInspection":    "T",
+                "opControlInspection": "T",
                 "opControlManufacturing": "F",
-                "opControlOsp":           "F",
-                "qtyAccepted":            0,
-                "qtyScrap":               0,
-                "qtyNcr":                 0,
-                "qtyMfg":                 0,
-                "opcodeRevision":         1,
-                "operationDesc":          null,
-                "workOrderQty":           15,
-                "ipCompletedQty":         0,
-                "prevFailedCount":        0,
-                "openNcCount":            0,
-                "closedNcCount":          0,
-                "openFailchainNcCount":   0,
-                "ncFlagCount":            0,
-                "ncClosedFlagCount":      0,
-                "reqSfeWitness":          null,
-                "rstatus":                "A",
-                "gworkOrderOperStepsPk":  1272966
+                "opControlOsp": "F",
+                "qtyAccepted": 0,
+                "qtyScrap": 0,
+                "qtyNcr": 0,
+                "qtyMfg": 0,
+                "opcodeRevision": 1,
+                "operationDesc": null,
+                "workOrderQty": 15,
+                "ipCompletedQty": 0,
+                "prevFailedCount": 0,
+                "openNcCount": 0,
+                "closedNcCount": 0,
+                "openFailchainNcCount": 0,
+                "ncFlagCount": 0,
+                "ncClosedFlagCount": 0,
+                "reqSfeWitness": null,
+                "rstatus": "A",
+                "gworkOrderOperStepsPk": 1272966
             },
             {
-                "workOrder":              "N7.3.18.4",
-                "partNumber":             "AA00-57",
-                "device":                 "Oven 3",
+                "workOrder": "N7.3.18.4",
+                "partNumber": "AA00-57",
+                "device": "Oven 3",
                 "startTime":              this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 183),
-                "duration":               62,
-                "stepSn":                 31742,
-                "groupId":                2018390,
-                "routeRev":               1,
-                "operationCode":          "FINS",
-                "stepOrder":              30,
-                "altOperation":           "N",
-                "operationHours":         0,
-                "businessUnit":           "ORA",
-                "workCenter":             null,
-                "operationStatus":        "S",
-                "deptCode":               null,
-                "reworkType":             null,
-                "processCode":            null,
-                "toolNum":                null,
-                "priorityOverrideType":   null,
-                "skillLevel":             null,
-                "launchExternalType":     "S",
-                "stepOrderDesc":          null,
-                "whoModifiedStep":        "njp",
-                "dateModifiedStep":       1530622532000,
-                "hostMrpType":            null,
-                "hostOrganization":       null,
-                "hostLastImportDate":     -2209140000000,
-                "hostItemid":             0,
-                "stepOrderSub":           1,
-                "fromHost":               "F",
-                "reworkStep":             "F",
-                "stepOrderMtsn":          0,
+                "duration": 62,
+                "stepSn": 31742,
+                "groupId": 2018390,
+                "routeRev": 1,
+                "operationCode": "FINS",
+                "stepOrder": 30,
+                "altOperation": "N",
+                "operationHours": 0,
+                "businessUnit": "ORA",
+                "workCenter": null,
+                "operationStatus": "S",
+                "deptCode": null,
+                "reworkType": null,
+                "processCode": null,
+                "toolNum": null,
+                "priorityOverrideType": null,
+                "skillLevel": null,
+                "launchExternalType": "S",
+                "stepOrderDesc": null,
+                "whoModifiedStep": "njp",
+                "dateModifiedStep": 1530622532000,
+                "hostMrpType": null,
+                "hostOrganization": null,
+                "hostLastImportDate": -2209140000000,
+                "hostItemid": 0,
+                "stepOrderSub": 1,
+                "fromHost": "F",
+                "reworkStep": "F",
+                "stepOrderMtsn": 0,
                 "stepOrderAttachmentGrp": 0,
-                "opControlInspection":    "T",
+                "opControlInspection": "T",
                 "opControlManufacturing": "F",
-                "opControlOsp":           "F",
-                "qtyAccepted":            0,
-                "qtyScrap":               0,
-                "qtyNcr":                 0,
-                "qtyMfg":                 0,
-                "opcodeRevision":         1,
-                "operationDesc":          null,
-                "workOrderQty":           15,
-                "ipCompletedQty":         0,
-                "prevFailedCount":        0,
-                "openNcCount":            0,
-                "closedNcCount":          0,
-                "openFailchainNcCount":   0,
-                "ncFlagCount":            0,
-                "ncClosedFlagCount":      0,
-                "reqSfeWitness":          null,
-                "rstatus":                "A",
-                "gworkOrderOperStepsPk":  1272967
+                "opControlOsp": "F",
+                "qtyAccepted": 0,
+                "qtyScrap": 0,
+                "qtyNcr": 0,
+                "qtyMfg": 0,
+                "opcodeRevision": 1,
+                "operationDesc": null,
+                "workOrderQty": 15,
+                "ipCompletedQty": 0,
+                "prevFailedCount": 0,
+                "openNcCount": 0,
+                "closedNcCount": 0,
+                "openFailchainNcCount": 0,
+                "ncFlagCount": 0,
+                "ncClosedFlagCount": 0,
+                "reqSfeWitness": null,
+                "rstatus": "A",
+                "gworkOrderOperStepsPk": 1272967
             },
             {
-                "workOrder":              "N7.3.18.4",
-                "partNumber":             "AA00-57",
-                "device":                 "Oven 4",
+                "workOrder": "N7.3.18.4",
+                "partNumber": "AA00-57",
+                "device": "Oven 4",
                 "startTime":              this.formatDateAfterSubtractingMins(dateToFrmtDateDetailed, new Date(), 108),
-                "duration":               77,
-                "stepSn":                 31743,
-                "groupId":                2018391,
-                "routeRev":               1,
-                "operationCode":          "DISP",
-                "stepOrder":              40,
-                "altOperation":           "N",
-                "operationHours":         0,
-                "businessUnit":           "ORA",
-                "workCenter":             null,
-                "operationStatus":        "S",
-                "deptCode":               null,
-                "reworkType":             null,
-                "processCode":            null,
-                "toolNum":                null,
-                "priorityOverrideType":   null,
-                "skillLevel":             null,
-                "launchExternalType":     "I",
-                "stepOrderDesc":          null,
-                "whoModifiedStep":        "njp",
-                "dateModifiedStep":       1530622532000,
-                "hostMrpType":            null,
-                "hostOrganization":       null,
-                "hostLastImportDate":     -2209140000000,
-                "hostItemid":             0,
-                "stepOrderSub":           1,
-                "fromHost":               "F",
-                "reworkStep":             "F",
-                "stepOrderMtsn":          0,
+                "duration": 77,
+                "stepSn": 31743,
+                "groupId": 2018391,
+                "routeRev": 1,
+                "operationCode": "DISP",
+                "stepOrder": 40,
+                "altOperation": "N",
+                "operationHours": 0,
+                "businessUnit": "ORA",
+                "workCenter": null,
+                "operationStatus": "S",
+                "deptCode": null,
+                "reworkType": null,
+                "processCode": null,
+                "toolNum": null,
+                "priorityOverrideType": null,
+                "skillLevel": null,
+                "launchExternalType": "I",
+                "stepOrderDesc": null,
+                "whoModifiedStep": "njp",
+                "dateModifiedStep": 1530622532000,
+                "hostMrpType": null,
+                "hostOrganization": null,
+                "hostLastImportDate": -2209140000000,
+                "hostItemid": 0,
+                "stepOrderSub": 1,
+                "fromHost": "F",
+                "reworkStep": "F",
+                "stepOrderMtsn": 0,
                 "stepOrderAttachmentGrp": 0,
-                "opControlInspection":    "T",
+                "opControlInspection": "T",
                 "opControlManufacturing": "F",
-                "opControlOsp":           "F",
-                "qtyAccepted":            0,
-                "qtyScrap":               0,
-                "qtyNcr":                 0,
-                "qtyMfg":                 0,
-                "opcodeRevision":         3,
-                "operationDesc":          "Final Inspection ",
-                "workOrderQty":           15,
-                "ipCompletedQty":         0,
-                "prevFailedCount":        0,
-                "openNcCount":            0,
-                "closedNcCount":          0,
-                "openFailchainNcCount":   0,
-                "ncFlagCount":            0,
-                "ncClosedFlagCount":      0,
-                "reqSfeWitness":          null,
-                "rstatus":                "A",
-                "gworkOrderOperStepsPk":  1272968
+                "opControlOsp": "F",
+                "qtyAccepted": 0,
+                "qtyScrap": 0,
+                "qtyNcr": 0,
+                "qtyMfg": 0,
+                "opcodeRevision": 3,
+                "operationDesc": "Final Inspection ",
+                "workOrderQty": 15,
+                "ipCompletedQty": 0,
+                "prevFailedCount": 0,
+                "openNcCount": 0,
+                "closedNcCount": 0,
+                "openFailchainNcCount": 0,
+                "ncFlagCount": 0,
+                "ncClosedFlagCount": 0,
+                "reqSfeWitness": null,
+                "rstatus": "A",
+                "gworkOrderOperStepsPk": 1272968
             }];
         return data;
     }
@@ -3347,12 +3347,12 @@ export class DashboardService {
             {
                 "alignment": 'center',
                 "dataField": 'displayOrder',
-                "caption":   lang.DISPLAY_ORDER
+                "caption": lang.DISPLAY_ORDER
             },
             {
-                "alignment":    'center',
-                "dataField":    'description',
-                "caption":      lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'description',
+                "caption": lang.DESCRIPTION,
                 "cellTemplate": (cellTemplate, options) => {
                     const container = $(cellTemplate);
                     if (options.data.description) {
@@ -3363,7 +3363,7 @@ export class DashboardService {
                     if (options.data.isDefined == "T" || (options.data.drillDownTable != null && options.data.drillDownTable != "")) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 self.drillDownClicked(options.data);
                             })
@@ -3372,9 +3372,9 @@ export class DashboardService {
                 }
             },
             {
-                "alignment":    'center',
-                "dataField":    'value',
-                "caption":      lang.VALUE_ELEMENT,
+                "alignment": 'center',
+                "dataField": 'value',
+                "caption": lang.VALUE_ELEMENT,
                 "cellTemplate": (cellTemplate, options) => {
                     let container = $(cellTemplate);
                     // container[0].innerText = Number(options.data.measure).toFixed(options.data.minimumDecimalPrecision == null ? 2 : options.data.minimumDecimalPrecision);
@@ -3391,32 +3391,32 @@ export class DashboardService {
             {
                 "alignment": 'center',
                 "dataField": 'alertHigh',
-                "caption":   lang.HIGH_ALERT
+                "caption": lang.HIGH_ALERT
             },
             {
                 "alignment": 'center',
                 "dataField": 'alertLow',
-                "caption":   lang.LOW_ALERT
+                "caption": lang.LOW_ALERT
             },
             {
                 "alignment": 'center',
                 "dataField": 'alarmHigh',
-                "caption":   lang.HIGH_ALARM
+                "caption": lang.HIGH_ALARM
             },
             {
                 "alignment": 'center',
                 "dataField": 'alarmLow',
-                "caption":   lang.LOW_ALERM
+                "caption": lang.LOW_ALERM
             },
             {
                 "alignment": 'center',
                 "dataField": 'slope',
-                "caption":   lang.SLOPE
+                "caption": lang.SLOPE
             },
             {
-                "alignment":    'center',
-                "dataField":    'trend',
-                "caption":      lang.TREND,
+                "alignment": 'center',
+                "dataField": 'trend',
+                "caption": lang.TREND,
                 "cellTemplate": (cellTemplate, options) => {
                     let container = $(cellTemplate);
                     if (options.data.trendHigh != null && options.data.slope > options.data.trendHigh) {
@@ -3431,38 +3431,38 @@ export class DashboardService {
             {
                 "alignment": 'center',
                 "dataField": 'itemId',
-                "caption":   lang.ITEM_ID
+                "caption": lang.ITEM_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'trendHigh',
-                "caption":   lang.TREND_HIGH
+                "caption": lang.TREND_HIGH
             },
             {
                 "alignment": 'center',
                 "dataField": 'trendLow',
-                "caption":   lang.TREND_LOW
+                "caption": lang.TREND_LOW
             },
             {
                 "alignment": 'center',
                 "dataField": 'drillDownTable',
-                "caption":   lang.DRILL_DOWN_TABLE
+                "caption": lang.DRILL_DOWN_TABLE
             },
             {
-                "alignment":          'center',
-                "dataField":          'emailOnAlertHigh',
-                "caption":            lang.HIGH_ALERT_EMAIL,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'emailOnAlertHigh',
+                "caption": lang.HIGH_ALERT_EMAIL,
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = data.emailOnAlertHigh == 'T' ? true : false;
                     return cellvalue;
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'emailOnAlertLow',
-                "caption":            lang.LOW_ALERT_EMAIL,
-                "dataType":           'boolean',
+                "alignment": 'center',
+                "dataField": 'emailOnAlertLow',
+                "caption": lang.LOW_ALERT_EMAIL,
+                "dataType": 'boolean',
                 "calculateCellValue": function ( data ) {
                     let cellvalue = data.emailOnAlertLow == 'T' ? true : false;
                     return cellvalue;
@@ -3496,7 +3496,7 @@ export class DashboardService {
             {
                 "alignment": 'center',
                 "dataField": 'description',
-                "caption":   lang.DESCRIPTION
+                "caption": lang.DESCRIPTION
             }
         ];
         return columns;
@@ -3509,30 +3509,30 @@ export class DashboardService {
             {
                 "alignment": 'center',
                 "dataField": 'approvalGroup',
-                "caption":   lang.APPROVAL_GROUP
+                "caption": lang.APPROVAL_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT
+                "caption": lang.BUSINESS_UNIT
             },
             {
-                "alignment":    'center',
-                "dataField":    'sfeInspectionCount',
-                "caption":      lang.SFE_INSPECTION,
+                "alignment": 'center',
+                "dataField": 'sfeInspectionCount',
+                "caption": lang.SFE_INSPECTION,
                 "cellTemplate": (cellTemplate, options) => {
                     const container = $(cellTemplate);
                     container.append(options.data.sfeInspectionCount);
                     if (options.data.sfeInspectionCount > 0) {
                         $('<i/>')
                             .addClass('glyphicon glyphicon-info-sign pull-right')
-                            .attr('style', 'cursor: pointer')
+                            .attr('style', 'cursor!: pointer');
                             .on("click", () => {
                                 let params = {
-                                    "approvalGroup":     options.data.approvalGroup,
+                                    "approvalGroup": options.data.approvalGroup,
                                     "isInspectionQuery": true,
-                                    "isFromDashboard":   true,
-                                    "QEChoice":          "NO_COND"
+                                    "isFromDashboard": true,
+                                    "QEChoice": "NO_COND"
                                 };
                                 let navigateToState = 'app.shopfloorexecution.sfelist';
                                 params["menuAccessMap"] = 'SFEfrmSfeProcess822';
@@ -3571,52 +3571,52 @@ export class DashboardService {
 
     getUniqueColumnInfoToNavigate(drilldownTable) {
         switch (drilldownTable) {
-            case "NONCONFORM":
+            case "NONCONFORM":;
                 return {
-                    "id":              115,
-                    "displayKey":      "NC_NUMBER",
-                    "queryType":       "NC",
+                    "id": 115,
+                    "displayKey": "NC_NUMBER",
+                    "queryType": "NC",
                     "stateToNavigate": "app.nonconformance.nclist",
-                    "menuAccessMap":   "NCfrmNcProcess65",
-                    "operationValue":  1
+                    "menuAccessMap": "NCfrmNcProcess65",
+                    "operationValue": 1
                 };
-            case "AM_RECORD":
+            case "AM_RECORD":;
                 return {
-                    "id":              21,
-                    "displayKey":      "SEQUENCE_NUMBER",
-                    "queryType":       "AM",
+                    "id": 21,
+                    "displayKey": "SEQUENCE_NUMBER",
+                    "queryType": "AM",
                     "stateToNavigate": "app.auditprocess.auditlist",
-                    "menuAccessMap":   "AMfrmAMAudit384",
-                    "operationValue":  51
+                    "menuAccessMap": "AMfrmAMAudit384",
+                    "operationValue": 51
                 };
-            case "CORRECT":
+            case "CORRECT":;
                 return {
-                    "id":              53,
-                    "displayKey":      "CA_NUMBER",
-                    "queryType":       "CA",
+                    "id": 53,
+                    "displayKey": "CA_NUMBER",
+                    "queryType": "CA",
                     "stateToNavigate": "app.correctiveaction.calist",
-                    "menuAccessMap":   "CAfrmCaProcess1",
-                    "operationValue":  1
+                    "menuAccessMap": "CAfrmCaProcess1",
+                    "operationValue": 1
                 };
-            case "IP_RECORD":
+            case "IP_RECORD":;
                 return {
-                    "id":              532,
-                    "displayKey":      "SEQUENCE_NUMBER",
-                    "queryType":       "IP",
+                    "id": 532,
+                    "displayKey": "SEQUENCE_NUMBER",
+                    "queryType": "IP",
                     "stateToNavigate": "app.ipinspect.ipinspectlist",
-                    "menuAccessMap":   "IPfrmIpInspect4",
-                    "operationValue":  51
+                    "menuAccessMap": "IPfrmIpInspect4",
+                    "operationValue": 51
                 };
-            case "RI_RECORD":
+            case "RI_RECORD":;
                 return {
-                    "id":              356,
-                    "displayKey":      "SEQUENCE_NUMBER",
-                    "queryType":       "RI",
+                    "id": 356,
+                    "displayKey": "SEQUENCE_NUMBER",
+                    "queryType": "RI",
                     "stateToNavigate": "app.receivinginspection.receivinginspectionlist",
-                    "menuAccessMap":   "RIfrmRIInspect2",
-                    "operationValue":  51
+                    "menuAccessMap": "RIfrmRIInspect2",
+                    "operationValue": 51
                 };
-            default:
+            default:;
                 return {};
         }
     }

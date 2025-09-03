@@ -9,7 +9,7 @@ import { WorkInstructionSpecificInstructionsComponent } from '../../workInstruct
   name: "app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions",
   url: "/workinstructionstepspecificinstructions",
   component: WorkInstructionSpecificInstructionsComponent,
-  abstract: true,
+  abstract: true
 };
 */
 

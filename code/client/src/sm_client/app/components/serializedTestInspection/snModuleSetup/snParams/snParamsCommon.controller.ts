@@ -7,8 +7,8 @@ import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.
 import * as lodash from 'lodash';
 
 export class SnParamsCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService;
-    domain: SnParamsDomain;
+    messageDialogBoxService: MessageDialogBoxService,
+    domain: SnParamsDomain,
     snParamsService: SnParamsService;
 
     constructor(public name: string, domain: SnParamsDomain, public tipSharedService: TipSharedService,
@@ -69,7 +69,7 @@ export class SnParamsCommonController extends BaseComponentController {
         this.domain.selectedListRow = lodash.cloneDeep(record);
         this.domain.originalRecord = lodash.cloneDeep(record);
         this.resetFlags();
-        this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED')
+        this.domain.dispatchEvent('RECORD_CHANGED_OR_SAVED_OR_CANCELED');
     }
 
     resetFlags() {

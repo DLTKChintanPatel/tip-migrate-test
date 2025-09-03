@@ -26,7 +26,7 @@ export class FmeSubscriptionDataSource implements TipProcessSubscriptionDataSour
             "fmesn": parentInfo.fmesn,
             "businessUnit": businessUnit
         };
-        const result = await firstValueFrom(this.angularDataService.getFmeSubscriptionList(params))
+        const result = await firstValueFrom(this.angularDataService.getFmeSubscriptionList(params));
         const data = result.body;
         if (data.message) {
             throw data.message;

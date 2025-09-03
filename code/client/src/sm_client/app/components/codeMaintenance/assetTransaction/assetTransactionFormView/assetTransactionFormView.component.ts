@@ -37,31 +37,31 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipInfoDrilldownComponent
     ],})
 export class AssetTransactionFormViewComponent extends BaseComponentController implements OnInit, OnDestroy {
-    fromState: any;
-    assetTransactionFormViewService: AssetTransactionFormViewService;
-    assetTransactionService: AssetTransactionService;
-    domain: AssetTransactionDomain;
-    warningMessOkClickAction: any;
-    isScreenReadOnly: boolean;
-    record: any;
-    angularDataService: AngularDataService;
-    tipSharedService: TipSharedService;
-    workOrderMRUValues: string[];
-    workCenterMRUValues: string[];
-    customerNumberMRUValues: string[];
-    inCommentsUpdated: any;
-    outCommentsUpdated: any;
-    inComments: any;
-    outComments: any;
+    fromState: any,
+    assetTransactionFormViewService: AssetTransactionFormViewService,
+    assetTransactionService: AssetTransactionService,
+    domain: AssetTransactionDomain,
+    warningMessOkClickAction: any,
+    isScreenReadOnly: boolean,
+    record: any,
+    angularDataService: AngularDataService,
+    tipSharedService: TipSharedService,
+    workOrderMRUValues: string[],
+    workCenterMRUValues: string[],
+    customerNumberMRUValues: string[],
+    inCommentsUpdated: any,
+    outCommentsUpdated: any,
+    inComments: any,
+    outComments: any,
     assetTransactionComponent: AssetTransactionComponent;
     @ViewChild(CustomerFindFormComponent) customerFindFormComponent : CustomerFindFormComponent;
     @ViewChild('outCommentsEditor') outCommentsEditor: DxHtmlEditorComponent;
     @ViewChild('inCommentsEditor') inCommentsEditor: DxHtmlEditorComponent;
     @ViewChild('updateCommentsEditor') updateCommentsEditor: DxHtmlEditorComponent;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    resultEditor: any;
-    updateCommentsHeader: any;
-    fromInComments: any;
+    resultEditor: any,
+    updateCommentsHeader: any,
+    fromInComments: any,
     updateComments: string;
 
     constructor(assetTransactionFormViewService: AssetTransactionFormViewService, angularDataService: AngularDataService, assetTransactionDomain: AssetTransactionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, assetTransactionService: AssetTransactionService, assetTransactionComponent: AssetTransactionComponent, private route: ActivatedRoute){
@@ -88,7 +88,7 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
 
         if (this.domain.recordEdited) {
             this.record = {
-                "businessUnit": this.userData.businessUnit,
+                "businessUnit": this.userData.businessUnit
             };
         }
 
@@ -110,12 +110,12 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
             if (self.record.toolNum && self.record.toolNum != "") {
                 self.updateDateToFrmtDate(self);
                 let params = {
-                    "gtTransRecordDTO":   self.record,
-                    "inCommentsUpdated":  self.inCommentsUpdated,
+                    "gtTransRecordDTO": self.record,
+                    "inCommentsUpdated": self.inCommentsUpdated,
                     "outCommentsUpdated": self.outCommentsUpdated,
-                    "inComments":         self.inComments,
-                    "outComments":        self.outComments,
-                    "businessUnit":       self.userData.businessUnit
+                    "inComments": self.inComments,
+                    "outComments": self.outComments,
+                    "businessUnit": self.userData.businessUnit
                 };
                 self.assetTransactionComponent.saveData(params);
             } else {
@@ -137,7 +137,7 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
         this.subscribeToEventQueueService(this.domain, 'CREATE_DATA', () => {
             self.record = [];
             self.record = {
-                "businessUnit": self.userData.businessUnit,
+                "businessUnit": self.userData.businessUnit
             };
             self.clearComments();
         });
@@ -229,9 +229,9 @@ export class AssetTransactionFormViewComponent extends BaseComponentController i
 
     getMemoInOutTexts(self, mtsn, isFRomIn) {
         let memoTextDto: MemoRequestDTO = {
-            "moduleType":   "GT",
-            "rStatus":      "A",
-            "mtsn":         mtsn,
+            "moduleType": "GT",
+            "rStatus": "A",
+            "mtsn": mtsn,
             "businessUnit": this.userData.businessUnit
         };
         this.angularDataService.getMemoText(memoTextDto).pipe(map(response => response.body)).subscribe(data => {

@@ -26,14 +26,14 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class FailureModeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    failureModeFormViewService: FailureModeFormViewService;
-    angularDataService: AngularDataService;
-    domain: FailureModeDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newFailureModeRecord: any;
-    record: any;
-    vari: any[];
+    failureModeFormViewService: FailureModeFormViewService,
+    angularDataService: AngularDataService,
+    domain: FailureModeDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newFailureModeRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -80,13 +80,12 @@ export class FailureModeFormView extends BaseComponentController implements OnIn
             }
     
             let params = {
-                "isNew":        this.domain.newRecord,
-                "failureMode":  this.record,
+                "isNew": this.domain.newRecord,
+                "failureMode": this.record,
                 "businessUnit": this.userData.businessUnit
             };
     
-            this.failureModeFormViewService.saveUpdateFailureMode( params )
-                .subscribe( data => {
+            this.failureModeFormViewService.saveUpdateFailureMode( params ).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'failureMode: ', data );
                     if ( data?.message ) {
                         if ( data.message.includes("DUPLICATE") ) {
@@ -122,8 +121,8 @@ export class FailureModeFormView extends BaseComponentController implements OnIn
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -131,8 +130,8 @@ export class FailureModeFormView extends BaseComponentController implements OnIn
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

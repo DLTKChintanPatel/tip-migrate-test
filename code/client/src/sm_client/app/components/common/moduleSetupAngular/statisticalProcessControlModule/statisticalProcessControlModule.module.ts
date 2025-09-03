@@ -13,7 +13,7 @@ import { StatisticalProcessControlModuleComponent  } from './statisticalProcessC
     ],
     exports: [
         StatisticalProcessControlModuleComponent
-    ],
+    ]
 })
 class StatisticalProcessControlModuleModule { }
 export {StatisticalProcessControlModuleModule }

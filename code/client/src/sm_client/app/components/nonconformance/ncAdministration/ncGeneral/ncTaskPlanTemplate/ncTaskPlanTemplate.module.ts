@@ -28,7 +28,7 @@ import { NcTaskPlanTemplateListModule } from "./ncTaskPlanTemplateList/ncTaskPla
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         NcTaskPlanTemplate
-    ],
+    ]
 })
 class NcTaskPlanTemplateModule { }
 

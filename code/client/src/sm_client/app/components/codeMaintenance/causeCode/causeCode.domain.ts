@@ -13,32 +13,32 @@ export type CauseCodeDomainEventTypes = 'RECORD_CHANGED'
     | 'VALIDATE_SAVE_DATA';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class CauseCodeDomain extends EventQueueService<CauseCodeDomainEventTypes, any> implements DomainInterface {    
-    active : boolean;
+    active !: boolean;
     queryData: {
-        usingChildren : boolean;
+        usingChildren !: boolean;
         preventClosureIfUsed: string;
         [key: string]: any;
     }
     userData: {
-        usingChildren : boolean;
+        usingChildren !: boolean;
         preventClosureIfUsed: string;
         [key: string]: any;
     }
-    recordEdited : boolean;
-    newRecord : boolean;
-    saveDataDisable : boolean;
-    originalGridData : any [];
-    gridSettings : any;
-    gridDataResults : any [];
-    currentRecordIndex : number;
-    currentSelectedRecord : any;
-    businessUnit: string;
-    dataGrid: GridComponent;
-    viewOnly: boolean;
+    recordEdited !: boolean;
+    newRecord !: boolean;
+    saveDataDisable !: boolean;
+    originalGridData !: any [];
+    gridSettings !: any;
+    gridDataResults !: any [];
+    currentRecordIndex !: number;
+    currentSelectedRecord !: any;
+    businessUnit: string,
+    dataGrid: GridComponent,
+    viewOnly: boolean,
     isDELTEKMrp: boolean;
 
     constructor () {

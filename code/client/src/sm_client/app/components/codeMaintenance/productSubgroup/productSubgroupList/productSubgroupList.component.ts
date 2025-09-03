@@ -26,18 +26,18 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class ProductSubgroupList extends ProductSubgroupCommonController implements OnInit, OnDestroy, AfterViewInit {
-    productSubgroupListService: ProductSubgroupListService;
-    angularDataService: AngularDataService;
-    domain: ProductSubgroupDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    productSubgroupListService: ProductSubgroupListService,
+    angularDataService: AngularDataService,
+    domain: ProductSubgroupDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
-    gridListGenericName: string;
-    gridListContainer: string;
+    gridListGenericName: string,
+    gridListContainer: string,
     gridListConfig: TipGridConfig<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    productSubgroupGridHelper: GridHelper;
+    productSubgroupGridHelper: GridHelper,
     productSubgroupGridDataSource: TipGridDataSource<any>;
     constructor(productSubgroupListService: ProductSubgroupListService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -81,7 +81,7 @@ export class ProductSubgroupList extends ProductSubgroupCommonController impleme
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setOriginalGridDataResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
         this.activate();
     }
@@ -115,10 +115,10 @@ export class ProductSubgroupList extends ProductSubgroupCommonController impleme
             superOnContentReady(e);
             this.productSubgroupGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.productSubgroupGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.updateGridRow.bind(this)
+                changeRecordSelection: this.updateGridRow.bind(this);
             });
             e.component.endUpdate();
             this.productSubgroupGridDataSource.storeState(e.component, this.domain.setProductSubgroupGridState.bind(this.domain));

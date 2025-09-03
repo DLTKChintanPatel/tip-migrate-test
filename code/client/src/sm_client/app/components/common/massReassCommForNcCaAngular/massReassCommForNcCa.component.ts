@@ -42,42 +42,42 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Output() onOkClicked = new EventEmitter<any[]>();
     @Output() onCancelClicked = new EventEmitter<any[]>();
-    name: string;
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    documentsListContainer: string;
-    userData: any;
-    vari: any;
-    documentsListData: any[];
-    documentsListGridConfig: TipGridConfig<any>;
-    massCommentHeader: string;
-    moduleDescLable : string;
-    defaultAllAssignedToLbl: string;
-    clearCommentLbl: string;
-    actionHistText: string;
-    descText: string;
-    defaultAssignedTo: string;
-    tagType : string;
-    moduleType : string;
-    isFromDefault: boolean;
-    doNotValidate: boolean;
-    approvalLoginIdsListGridContainer: string;
-    approvalLoginIdsListGridConfig: TipGridConfig<any>;
-    approvalLoginIdsListGridData: any[];
-    warningMessage: string;
-    enums: Enums;
-    gridKey: any;
-    thisScope: MassReassCommForNcCaComponent;
-    fromModuleScreen: string;
-    appGroup: GApprGroups;
-    assigneeRowData: any;
-    massProcessing: boolean;
-    massReversing: boolean;
-    validationReportGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
-    validationReportHeader: string;
-    validationReporTitle: string;
-    validationReportGridConfig: TipGridConfig<ExtendedValidationReportDTO>;
-    validationReportGridData: ExtendedValidationReportDTO[];
+    name: string,
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    documentsListContainer: string,
+    userData: any,
+    vari: any,
+    documentsListData: any[],
+    documentsListGridConfig: TipGridConfig<any>,
+    massCommentHeader: string,
+    moduleDescLable !: string;
+    defaultAllAssignedToLbl: string,
+    clearCommentLbl: string,
+    actionHistText: string,
+    descText: string,
+    defaultAssignedTo: string,
+    tagType !: string;
+    moduleType !: string;
+    isFromDefault: boolean,
+    doNotValidate: boolean,
+    approvalLoginIdsListGridContainer: string,
+    approvalLoginIdsListGridConfig: TipGridConfig<any>,
+    approvalLoginIdsListGridData: any[],
+    warningMessage: string,
+    enums: Enums,
+    gridKey: any,
+    thisScope: MassReassCommForNcCaComponent,
+    fromModuleScreen: string,
+    appGroup: GApprGroups,
+    assigneeRowData: any,
+    massProcessing: boolean,
+    massReversing: boolean,
+    validationReportGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    validationReportHeader: string,
+    validationReporTitle: string,
+    validationReportGridConfig: TipGridConfig<ExtendedValidationReportDTO>,
+    validationReportGridData: ExtendedValidationReportDTO[],
     updatedNcList: NonconformanceDTO[];
     @ViewChild('validationReport') validationReport: ElementRef;
     @ViewChild('massReassCommModal') massReassCommModal: ElementRef;
@@ -111,7 +111,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         this.setEditorConfigForDesc();
         this.setEditorConfigForHist();
         let ids = [
-            this.massReassCommModal.nativeElement,
+            this.massReassCommModal.nativeElement;
             this.approvalLoginIds.nativeElement,
             this.validationReport.nativeElement
         ]
@@ -123,8 +123,8 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
     initialize() {
         this.documentsListGridConfig = this.getDocumentsListGridConfig();
         this.massCommentHeader = this.moduleType === "NC" ? 
-                                    this.massProcessing ? this.lang.NC_MASS_PROCESS_REASSIGN :
-                                    this.massReversing ? this.lang.NC_MASS_REVERSE_REASSIGN :
+                                    this.massProcessing ? this.lang.NC_MASS_PROCESS_REASSIGN :;
+                                    this.massReversing ? this.lang.NC_MASS_REVERSE_REASSIGN :;
                                     this.lang.NC_MASS_COMMENT_REASSIGN : this.lang.CA_MASS_COMMENT_REASSIGN;
         this.moduleDescLable = this.moduleType === "NC" ? this.lang.NC_DESC : this.lang.CA_DESC;
         this.defaultAllAssignedToLbl = this.lang.DEFAULT_ALL_ASSIGNED_TO;
@@ -158,8 +158,8 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         let gridConfig = GridComponent.getGridDefaultConfig(this.documentsListContainer);   //Load default config from Grid Component
         gridConfig['columns'] = this.getDocumentsListGridColumns(this.lang);
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig['height'] = 275;
         let superOnContentReady = gridConfig['onContentReady'];
@@ -186,7 +186,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
             if ( ( this.moduleType == "NC" && ( e.oldData.ncWhoResp != e.newData.ncWhoResp ) && e.newData.ncWhoResp ) ||
                 ( this.moduleType == "CA" && ( e.oldData.caWhoResp != e.newData.caWhoResp ) && e.newData.caWhoResp )) {
                 let params = {
-                    "loginId":      this.moduleType == "NC" ? e.newData.ncWhoResp : e.newData.caWhoResp,
+                    "loginId":      this.moduleType == "NC" ? e.newData.ncWhoResp !: e.newData.caWhoResp;
                     "businessUnit": this.userData.businessUnit
                 };
                 e.cancel = firstValueFrom(this.angularDataService.validateAssignToData( params )).then( data =>{
@@ -221,23 +221,23 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         let isFromNC = this.moduleType == "NC" ? true : false;
         let columns: TipGridColumn[] = [
             {
-                "alignment":    'center',
-                "dataField":    isFromNC ? 'ncNumber' : 'caNumber',
-                "caption":      isFromNC ? lang.NC_NUMBER : lang.CA_NUMBER,
+                "alignment": 'center',
+                "dataField": isFromNC ? 'ncNumber' : 'caNumber',
+                "caption": isFromNC ? lang.NC_NUMBER : lang.CA_NUMBER,
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    isFromNC ? 'ncWhoResp' : 'caWhoResp',
-                "caption":      lang.ASSIGNED_TO,
+                "alignment": 'center',
+                "dataField": isFromNC ? 'ncWhoResp' : 'caWhoResp',
+                "caption": lang.ASSIGNED_TO,
                 "allowEditing": true,
                 "cellTemplate": isFromNC ? 'ncWhoRespViewTemplate': 'caWhoRespViewTemplate',
-                "editCellTemplate": isFromNC ? 'ncWhoRespEditTemplate' : 'caWhoRespEditTemplate',
+                "editCellTemplate": isFromNC ? 'ncWhoRespEditTemplate' : 'caWhoRespEditTemplate'
             },
             {
-                "alignment":    'center',
-                "dataField":    isFromNC ? 'ncStatus' : 'caStatus',
-                "caption":      lang.STATUS,
+                "alignment": 'center',
+                "dataField": isFromNC ? 'ncStatus' : 'caStatus',
+                "caption": lang.STATUS,
                 "allowEditing": false
             }
         ];
@@ -282,19 +282,18 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
 
     performMassUpdate(recordsToBeUpdated?: MassReassCommNcCaRequestObj[]) {
         let params: MassReassignCommNcCaRequestDTO = {
-            "moduleDescText":     this.descText,
-            "actionHistText":     this.actionHistText,
+            "moduleDescText": this.descText,
+            "actionHistText": this.actionHistText,
             "recordsToBeUpdated": lodash.size(recordsToBeUpdated) ? recordsToBeUpdated : this.documentsListData,
-            "moduleType":         this.moduleType,
-            "tagType":            this.tagType,
-            "businessUnit":       this.userData.businessUnit,
-            "massProcessing":     this.massProcessing,
-            "massReversing":      this.massReversing
+            "moduleType": this.moduleType,
+            "tagType": this.tagType,
+            "businessUnit": this.userData.businessUnit,
+            "massProcessing": this.massProcessing,
+            "massReversing": this.massReversing
         };
 
-        this.angularDataService.perfromNcMassReassCommUpdate(params)
-            .pipe(map(response => response.body))
-            .subscribe(data =>{
+        this.angularDataService.perfromNcMassReassCommUpdate(params);
+            .pipe(map(response => response.body)).subscribe(data =>{
             if (data.message) {
                 this.warningMessage = data.message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -305,7 +304,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
                 if (lodash.size(data.validationReportList)) {
                     this.validationReportGridData = data.validationReportList;
                     this.validationReportGridData.forEach(record => {
-                        record.continue = false;
+                        record.continue = false,
                         record.message = this.lang[record.message] ? this.lang[record.message] : record.message;
                     });
                     showModal(this.validationReport.nativeElement);
@@ -341,7 +340,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
     validateAssigneeWhenChanged() {
         if (!this.doNotValidate && this.defaultAssignedTo) {
             let params = {
-                "loginId": this.defaultAssignedTo,
+                "loginId": this.defaultAssignedTo
             };
             //check for mixed case, which is instant fail without the need for a server call.
             let msg = this.isSingleCaseValid(this.defaultAssignedTo);
@@ -371,7 +370,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
     getAppLoginIds() {
         let params = {
             "approvalGroup": this.appGroup.approvalGroup,
-            "businessUnit":  this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
             // "module":        this.getModuleForScreenName(funcModule),
             // "approval":      isApproval
         };
@@ -425,42 +424,42 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
             {
                 "alignment": 'center',
                 "dataField": 'loginid',
-                "caption":   lang.LOGIN_ID,
+                "caption": lang.LOGIN_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstname',
-                "caption":   lang.FIRST_NAME,
+                "caption": lang.FIRST_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastname',
-                "caption":   lang.LAST_NAME,
+                "caption": lang.LAST_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'personnelTitle',
-                "caption":   lang.PERSONNEL_TITLE,
+                "caption": lang.PERSONNEL_TITLE
             },
             {
                 "alignment": 'center',
                 "dataField": 'phone',
-                "caption":   lang.TELEPHONE_NUMBER,
+                "caption": lang.TELEPHONE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'phoneExtension',
-                "caption":   lang.TELEPHONE_NUMBER_EXTENSION,
+                "caption": lang.TELEPHONE_NUMBER_EXTENSION
             },
             {
                 "alignment": 'center',
                 "dataField": 'email',
-                "caption":   lang.EMAIL,
+                "caption": lang.EMAIL
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang.BUSINESS_UNIT,
+                "caption": lang.BUSINESS_UNIT
             }
     ];
 
@@ -493,7 +492,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         editorConfig.height = 250;
         editorConfig.readOnly = false;
         editorConfig.bindingOptions = {
-            "value":    'descText',
+            "value": 'descText',
             "readOnly": 'false',
             "disabled": 'false'
         };
@@ -511,7 +510,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         editorConfig.height = 250;
         editorConfig.readOnly = false;
         editorConfig.bindingOptions = {
-            "value":    'actionHistText',
+            "value": 'actionHistText',
             "readOnly": 'false',
             "disabled": 'false'
         };
@@ -527,7 +526,7 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
         let gridConfig = GridComponent.getGridDefaultConfig(this.validationReportGridContainer);
         gridConfig.columns = this.getValidationReportGridColumns(this.lang);
         gridConfig.editing = {
-            "mode":          "cell",
+            "mode": "cell",
             "allowUpdating": true
         };
         gridConfig.selection = {
@@ -545,23 +544,23 @@ export class MassReassCommForNcCaComponent implements OnInit, AfterViewInit {
     getValidationReportGridColumns(lang: Map<String, String>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
-                'alignment':    'center',
-                'dataField':    'ncNumber',
-                'caption':      lang['NC_NUMBER'],
-                "allowEditing": false,
-            },
-            {
-                "alignment":    'center',
-                "dataField":    'message',
-                "caption":      lang['ERROR_MSG'],
+                'alignment'!: 'center';
+                'dataField'!: 'ncNumber';
+                'caption'!: lang['NC_NUMBER'];
                 "allowEditing": false
             },
             {
-                "alignment":    'center',
-                "dataField":    'continue',
-                "caption":      lang['CONTINUE_QUESTION_MARK'],
+                "alignment": 'center',
+                "dataField": 'message',
+                "caption": lang['ERROR_MSG'],
+                "allowEditing": false
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'continue',
+                "caption": lang['CONTINUE_QUESTION_MARK'],
                 "allowEditing": true,
-                "dataType":     'boolean'
+                "dataType": 'boolean'
             }
         ];
         return columns;

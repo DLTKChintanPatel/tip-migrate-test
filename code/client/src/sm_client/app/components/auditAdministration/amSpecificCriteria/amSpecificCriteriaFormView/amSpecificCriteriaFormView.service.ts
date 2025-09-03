@@ -8,7 +8,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class AmSpecificCriteriaFormViewService {
     angularDataService: AngularDataService;
@@ -23,7 +23,7 @@ export class AmSpecificCriteriaFormViewService {
       }
 
     getAmCriteriaDropDownInfo() {
-        return this.angularDataService.getAmCriteriaDropDownInfo()
+        return this.angularDataService.getAmCriteriaDropDownInfo();
             .pipe(map(response => response.body));
     }
 
@@ -33,89 +33,89 @@ export class AmSpecificCriteriaFormViewService {
     }
 
     getMemo(params : MemoRequestDTO) {
-        return this.angularDataService.getMemo(params)
+        return this.angularDataService.getMemo(params);
             .pipe(map(response => response.body));
     }
 
     getMemoText(params : MemoRequestDTO) {
-        return this.angularDataService.getMemoText(params)
+        return this.angularDataService.getMemoText(params);
             .pipe(map(response => response.body));
     }
 
     getListGridColumns(lang: Map<string, string>) {
         let columns : Array<TipGridColumn> = [
             {
-				"id":	'amSpecificCriteriaFormViewGrid1',
+				"id": 'amSpecificCriteriaFormViewGrid1',
                 "alignment": 'center',
                 "dataField": 'critCode',
-                "caption":   lang['SPECIFIC_CRITERIA_CODE']
+                "caption": lang['SPECIFIC_CRITERIA_CODE']
             },
             {
-				"id":	'amSpecificCriteriaFormViewGrid2',
+				"id": 'amSpecificCriteriaFormViewGrid2',
                 "alignment": 'center',
                 "dataField": 'critDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
-				"id":	'amSpecificCriteriaFormViewGrid3',
+				"id": 'amSpecificCriteriaFormViewGrid3',
                 "alignment": 'center',
                 "dataField": 'critCodeOrder',
-                "caption":   lang['DISPLAY_ORDER']
+                "caption": lang['DISPLAY_ORDER']
             },
             {
-				"id":	'amSpecificCriteriaFormViewGrid4',
+				"id": 'amSpecificCriteriaFormViewGrid4',
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   lang['SKILL_LEVEL']
+                "caption": lang['SKILL_LEVEL']
             },
             {
-				"id":	'amSpecificCriteriaFormViewGrid5',
+				"id": 'amSpecificCriteriaFormViewGrid5',
                 "alignment": 'center',
                 "dataField": 'passFailRequired',
-                "caption":   lang['PASS_OR_FAIL_REQUIRED']
+                "caption": lang['PASS_OR_FAIL_REQUIRED']
             },
             {
-				"id":	'amSpecificCriteriaFormViewGrid6',
+				"id": 'amSpecificCriteriaFormViewGrid6',
                 "alignment": 'center',
                 "dataField": 'minScore',
-                "caption":   lang['MINIMUM']
+                "caption": lang['MINIMUM']
             },
             {
-				"id":	'amSpecificCriteriaFormViewGrid7',
+				"id": 'amSpecificCriteriaFormViewGrid7',
                 "alignment": 'center',
                 "dataField": 'maxScore',
-                "caption":   lang['MAXIMUM']
+                "caption": lang['MAXIMUM']
             },
             {
-				"id":	'amSpecificCriteriaFormViewGrid8',
+				"id": 'amSpecificCriteriaFormViewGrid8',
                 "alignment": 'center',
                 "dataField": 'weight',
-                "caption":   lang['WEIGHT']
+                "caption": lang['WEIGHT']
             },
             {
-				"id":	'amSpecificCriteriaFormViewGrid9',
+				"id": 'amSpecificCriteriaFormViewGrid9',
                 "alignment": 'center',
                 "dataField": 'critRev',
-                "caption":   lang['REVISION']
+                "caption": lang['REVISION']
             },
             {
-				"id":	'amSpecificCriteriaFormViewGrid10',
+				"id": 'amSpecificCriteriaFormViewGrid10',
                 "alignment": 'center',
                 "dataField": 'critDate',
-                "dataType":  'date',
-                "caption":   lang['DATE_REVISED']
+                "dataType": 'date',
+                "caption": lang['DATE_REVISED']
             },
             {
-				"id":	'amSpecificCriteriaFormViewGrid11',
+				"id": 'amSpecificCriteriaFormViewGrid11',
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
-				"id":	'amSpecificCriteriaFormViewGrid12',
+				"id": 'amSpecificCriteriaFormViewGrid12',
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             }
         ]
         return columns;

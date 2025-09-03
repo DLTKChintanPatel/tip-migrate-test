@@ -6,7 +6,7 @@ import { FmeProcessReportDeleteRequestDTO } from "src/sm_client/app/common/datas
 import { FmeProcessReportUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice/dto/fmeProcessReportUpdateSaveRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 
 export class FmeProcessReportTypeService {

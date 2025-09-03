@@ -33,7 +33,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../../../../../..
   }
 ]),
         DefectToFactoryRelationQuery
-    ],
+    ]
 })
 class DefectToFactoryRelationQueryModule { }
 

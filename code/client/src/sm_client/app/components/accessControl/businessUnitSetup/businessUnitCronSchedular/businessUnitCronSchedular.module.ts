@@ -34,13 +34,13 @@ import { BusinessUnitEmailIntegrationModule } from './businessUnitEmailIntegrati
         BusinessUnitLetterDistributionModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
-  {
-    path: '',
-    loadComponent: () => import('./businessUnitSrMonthlyResultModule').then(m => m.BusinessUnitAutoSamplingModule)
-  }
-])
+            {
+                path: '',
+                loadComponent: () => import('./businessUnitSrMonthlyResultModule').then(m => m.BusinessUnitAutoSamplingModule)
+            }
+        ])
         // BusinessUnitCronSchedularComponent removed - standalone components don't need wrapper modules
-    ],
+    ]
 })
 
 export class BusinessUnitCronSchedularModule {};

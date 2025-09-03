@@ -8,11 +8,11 @@ import { NcCauseCorrectiveActionComponent } from 'src/sm_client/app/components/n
 
   name: "app.nctypesetup.nctypesetupuiconfig.causecorrectiveaction",
   url: "/causecorrectiveaction",
-  component: NcCauseCorrectiveActionComponent,
+  component: NcCauseCorrectiveActionComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { NcCauseCorrectiveActionComponent } from 'src/sm_client/app/components/n
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/causecorrectiveaction'])
+// this.router.navigate(['/causecorrectiveaction']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupUiConfigCauseCorrectiveAction')])
+// this.router.navigate([this.navigationService.getRouteForState('ncTypeSetupUiConfigCauseCorrectiveAction')]);

@@ -29,10 +29,10 @@ export class AssetCriticalityFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<GtToolCriticalityResponseDTO[]>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType;
-    angularDataService: AngularDataService;
-    userData: any;
-    messageDialogBoxService: MessageDialogBoxService;
+    findFormData: FindFormDataType,
+    angularDataService: AngularDataService,
+    userData: any,
+    messageDialogBoxService: MessageDialogBoxService,
     gridInfo: FindFormGridInfo<GtToolCriticalityResponseDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -46,16 +46,16 @@ export class AssetCriticalityFindFormComponent implements OnInit {
 	}
 
     ngOnInit(): void {
-        this.prepareGridInfo()
+        this.prepareGridInfo();
     }
 
     prepareGridInfo() {
 		let gridContainer = 'assetCriticalityFindFormGridContainer';
         this.gridInfo = {
-            "gridContainer":    gridContainer,
+            "gridContainer": gridContainer,
             "gridConfig":       new FindFormGridUtils().getDefaultFindFormGridConfig(gridContainer, this.getGridColumns(), 
                                             this.multiSelect, this.clickassetCriticalityOkFunction.bind(this)),
-            "gridData":         []
+            "gridData": []
         }
     }
 
@@ -65,45 +65,45 @@ export class AssetCriticalityFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'toolCriticalityCode',
-                "caption":   this.lang.ASSET_CRITICALITY_CODE
+                "caption": this.lang.ASSET_CRITICALITY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolCriticalityDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption": this.lang.DESCRIPTION
 
             },
             {
-                "alignment":          'center',
-                "dataField":          'isDefault',
-                "caption":            this.lang.DEFAULT,
+                "alignment": 'center',
+                "dataField": 'isDefault',
+                "caption": this.lang.DEFAULT,
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.isDefault == 'T' || data.isDefault == true) ? true : false;
                     return cellvalue;
-                },
+                }
 
             },
             {
                 "alignment": 'center',
                 "dataField": 'priority',
-                "caption":   this.lang.PRIORITY,
+                "caption": this.lang.PRIORITY
             },
             {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   this.lang.REVISED_BY
+                "caption": this.lang.REVISED_BY
 
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateRevised',
-                "caption":   this.lang.DATE_REVISED
+                "caption": this.lang.DATE_REVISED
 
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption": this.lang.BUSINESS_UNIT
 
             }
         ];
@@ -114,10 +114,10 @@ export class AssetCriticalityFindFormComponent implements OnInit {
     findassetClassifictaionCodes() {
         this.gridInfo.gridData = [];
         let params = {
-            "toolCriticalityCode":     this.findFormData.toolCriticalityCode,
+            "toolCriticalityCode": this.findFormData.toolCriticalityCode,
             "toolCriticalityDesc": this.findFormData.toolCriticalityDesc,
-            "status":        'A',
-            "businessUnit":  this.userData.businessUnit,
+            "status": 'A',
+            "businessUnit": this.userData.businessUnit
         };
 
         this.angularDataService.listAssetCriticality(params).subscribe(data => {
@@ -132,7 +132,7 @@ export class AssetCriticalityFindFormComponent implements OnInit {
     }
 
     clickassetCriticalityOkFunction() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.findFormComponent.hideFindForm();
     }
 

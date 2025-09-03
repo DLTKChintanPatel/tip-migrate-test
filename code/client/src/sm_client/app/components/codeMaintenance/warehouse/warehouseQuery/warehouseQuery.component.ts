@@ -26,11 +26,11 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
     ],})
 
 export class WarehouseQuery extends WarehouseCommonController implements OnInit, OnDestroy{
-    warehouseQueryService: WarehouseQueryService;
-    angularDataService: AngularDataService;
-    domain: WarehouseDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
+    warehouseQueryService: WarehouseQueryService,
+    angularDataService: AngularDataService,
+    domain: WarehouseDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
     vari: any[];
 
     @ViewChild(LocationFindFormComponent) locationFindForm: LocationFindFormComponent;
@@ -58,10 +58,10 @@ export class WarehouseQuery extends WarehouseCommonController implements OnInit,
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params : GetWarehouseListRequestDTO = {
-            "warehouse":    this.domain.userData.warehouse,
-            "location":     this.domain.userData.location,
-            "country":      this.domain.userData.country,
-            "rStatus":      this.domain.active == true ? "A" : "I",
+            "warehouse": this.domain.userData.warehouse,
+            "location": this.domain.userData.location,
+            "country": this.domain.userData.country,
+            "rStatus":      this.domain.active == true ? "A" !: "I";
             "businessUnit": this.userData.businessUnit,
             "includeChild": this.domain.includeChild
         };
@@ -73,8 +73,7 @@ export class WarehouseQuery extends WarehouseCommonController implements OnInit,
             params.autoCompleteReceiver = this.domain.userData.autoCompleteReceiver ? 'T' : 'F';
         }
 
-        this.warehouseQueryService.getWarehouseList(params)
-            .subscribe(data => {
+        this.warehouseQueryService.getWarehouseList(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('warehouseList: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;

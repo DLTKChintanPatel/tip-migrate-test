@@ -36,7 +36,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 interface RskProcessingRecord extends ExtendedRskRecord {
     categoryList?: TipQaDropDownSelectOptions[],
-    processingComment?: string,
+    processingComment?: string
 }
 
 @Component({
@@ -53,17 +53,17 @@ interface RskProcessingRecord extends ExtendedRskRecord {
         TipZoomMemoFormComponent,
         TipAdminUiDrawerComponent,
         TipQaUiComponent
-    ],    
+    ]    
 })
 export class RskProcessingComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    rskRecord: RskProcessingRecord;
-    standardView: TipQaUiElement[];
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsStandardView: TipUiSortableOptions;
-    processingCommentAttachSettings: TipAttachmentSettings;
-    receiving: boolean;
-    updating: boolean;
-    validationWarningMessage: string;
+    rskRecord: RskProcessingRecord,
+    standardView: TipQaUiElement[],
+    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    sortableOptionsStandardView: TipUiSortableOptions,
+    processingCommentAttachSettings: TipAttachmentSettings,
+    receiving: boolean,
+    updating: boolean,
+    validationWarningMessage: string,
     thisContext: RskProcessingComponent = this;
     dmNumberFindFormParams: {};
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -74,7 +74,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         this.infoDrillDown.componentSetter(element);
     }
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element)
+        this.dataSegmentFindForm.componentSetter(element);
     }
     @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
         if(element) {
@@ -203,15 +203,15 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
 
     initAttachmentBars (): void {
         this.processingCommentAttachSettings = {
-            "isViewOnly":          this.isProcessingViewOnly(),
-            "moduleType":          "RSK",
+            "isViewOnly": this.isProcessingViewOnly(),
+            "moduleType": "RSK",
             "canInsertAttachment": !this.isProcessingViewOnly(),
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        this.userData.businessUnit,
-            "attachmentGrp":       0,
-            "viewingDoc":          false
+            "maxAttachmentSize": 0,
+            "allowProprietary": false,
+            "canShowProprietary": false,
+            "businessUnit": this.userData.businessUnit,
+            "attachmentGrp": 0,
+            "viewingDoc": false
         };
 
         this.setupAttachBars(this.processingCommentAttachSettings);
@@ -262,10 +262,10 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         if (this.domain.getRskType()?.typeRev) {
             return this.loadCustomElements().then(() => {
                 let params: LoadLayoutRequestDTO = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     this.domain.getRskType().type,
-                    "typeRev":      this.domain.getRskType().typeRev,
+                    "loginId": this.userData.loginId,
+                    "screenName": this.name,
+                    "typeCode": this.domain.getRskType().type,
+                    "typeRev": this.domain.getRskType().typeRev,
                     "businessUnit": this.userData.businessUnit
                 };
                 return super.loadUILayout(params).then(result => {
@@ -311,10 +311,10 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         let uiLayoutString: string = JSON.stringify(uiLayout);
 
         let params: SaveLayoutRequestDTO = {
-            "loginId":      this.userData.loginId,
-            "screenName":   this.name,
-            "typeCode":     this.domain.getRskType().type,
-            "typeRev":      this.domain.getRskType().typeRev,
+            "loginId": this.userData.loginId,
+            "screenName": this.name,
+            "typeCode": this.domain.getRskType().type,
+            "typeRev": this.domain.getRskType().typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -383,16 +383,16 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
 
     getCategoryList(): void {
         this.rskRecord.categoryList = lodash.cloneDeep(this.domain.getCategoryList()).map(item => ({
-            "id":   item.category,
+            "id": item.category,
             "name": item.category + (item.categoryDesc ? (' - ' + item.categoryDesc) : '')
-        }));
+        });
         this.rskRecord.categoryList.sort((item1, item2) => item1.name < item2.name ? -1 : 1);
     }
 
     loadMemoTextOfProcessingTab(): void {
         this.rskRecord.processingComment = null;
         this.getMemoTextByMtsn(this.rskRecord.processingMtsn).then(data => {
-            this.rskRecord.processingComment = data?.text;
+            this.rskRecord.processingComment = data?.text
         });
     }
 
@@ -410,14 +410,14 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         }
 
         let rskRecordParams: RskCreateOrUpdateRequestDTO = {
-            "rskRecord":               this.getReadOnlyRskRecordOnThisScreen() as RskRecord,
-            "isCreating":              this.domain.isRskCreating,
-            "isUpdating":              this.domain.isRskUpdating,
-            "isDeleting":              false,
+            "rskRecord": this.getReadOnlyRskRecordOnThisScreen() as RskRecord,
+            "isCreating": this.domain.isRskCreating,
+            "isUpdating": this.domain.isRskUpdating,
+            "isDeleting": false,
             "userAcceptedAllWarnings": userAcceptedAllWarnings,
-            "businessUnit":            this.userData.businessUnit,
-            "conditions":              this.getListQueryConditions(),
-            "processingCommentText":   this.rskRecord.processingComment,
+            "businessUnit": this.userData.businessUnit,
+            "conditions": this.getListQueryConditions(),
+            "processingCommentText": this.rskRecord.processingComment
         };
         this.formatDatesToString(rskRecordParams.rskRecord);
 
@@ -436,10 +436,9 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
                     this.setDomainRskDataAndRecord(data.rskData);
                 }
                 this.rskRecord = lodash.cloneDeep(this.domain.getRskRecord());
-                this.saveCustomElementsData(this.domain.getRskRecord())
-                    .then(() => {
+                this.saveCustomElementsData(this.domain.getRskRecord()).then(() => {
                         this.saveDataCompleted(data?.rskData, data?.rskListRow, rskRecordParams.isCreating);
-                        this.initializeRskProcessingFields()
+                        this.initializeRskProcessingFields();
                      });
             }
         });
@@ -502,8 +501,8 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
 
     getRemoveableFieldsFromAdminDrawer(): any {
         return {
-            'dueDate':  'standardView',
-            'category': 'standardView',
+            'dueDate'!: 'standardView';
+            'category'!: 'standardView';
         };
     }
 
@@ -511,137 +510,137 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
         this.adminDrawerView = [];
         this.standardView = [
             {
-                "id":                      "dueDate",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_DUE",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              true,
-                "drawRedBorder":           true,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "dueDate",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dueDate",
+                "elementType": "date",
+                "displayLabelID": "DATE_DUE",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": true,
+                "drawRedBorder": true,
+                "dataSource": this.rskRecord,
+                "bindValue": "dueDate",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_DUE"
+                "helpdoc_key": "DATE_DUE"
             },
             {
-                "id":                      "rskExtension",
-                "elementType":             "date",
-                "displayLabelID":          "DATE_EXTENDED",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "rskExtension",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "rskExtension",
+                "elementType": "date",
+                "displayLabelID": "DATE_EXTENDED",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "rskExtension",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_EXTENSION"
+                "helpdoc_key": "DATE_EXTENSION"
             },
             {
-                "id":                      "category",
-                "elementType":             "dropdownExtended",
-                "displayLabelID":          "CATEGORY_CODE",
-                "isVisible":               true,
-                "isRequired":              true,
-                "isReadOnly":              false,
-                "drawRedBorder":           true,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "category",
-                "dropdownselection":       "categoryList",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "category",
+                "elementType": "dropdownExtended",
+                "displayLabelID": "CATEGORY_CODE",
+                "isVisible": true,
+                "isRequired": true,
+                "isReadOnly": false,
+                "drawRedBorder": true,
+                "dataSource": this.rskRecord,
+                "bindValue": "category",
+                "dropdownselection": "categoryList",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "CATEGORY_CODE"
+                "helpdoc_key": "CATEGORY_CODE"
             },
             {
-                "id":                      "whoModified",
-                "elementType":             "mixedcaseinput",
-                "displayLabelID":          "REVISED_BY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "whoModified",
-                "isDrilldown":             true,
-                "drilldownClickEvent":     this.drilldownRevisedBy.bind(this),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "whoModified",
+                "elementType": "mixedcaseinput",
+                "displayLabelID": "REVISED_BY",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "whoModified",
+                "isDrilldown": true,
+                "drilldownClickEvent": this.drilldownRevisedBy.bind(this),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "REVISED_BY_OR_REVIEWED_BY"
+                "helpdoc_key": "REVISED_BY_OR_REVIEWED_BY"
             },
             {
-                "id":                      "dateModified",
-                "elementType":             "datetime",
-                "displayLabelID":          "DATE_REVISED",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "dateModified",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "dateModified",
+                "elementType": "datetime",
+                "displayLabelID": "DATE_REVISED",
+                "isVisible": true,
+                "isReadOnly": true,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "dateModified",
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "DATE_REVISED_OR_DATE_REVIEWED"
+                "helpdoc_key": "DATE_REVISED_OR_DATE_REVIEWED"
             },
             {
-                "id":                      "owner",
-                "elementType":             "mixedcasesearchableinput",
-                "displayLabelID":          "OWNER",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.rskRecord,
-                "bindValue":               "owner",
-                "ngChangeEvent":           this.tipUiDataModified.bind(this),
-                "ngBlurEvent":             this.validateOwner.bind(this),
-                "ngClickEvent":            this.openPersonApprovalGroupModal.bind(this),
-                "maxlength":               8,
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
+                "id": "owner",
+                "elementType": "mixedcasesearchableinput",
+                "displayLabelID": "OWNER",
+                "isVisible": true,
+                "isReadOnly": false,
+                "isRequired": false,
+                "drawRedBorder": false,
+                "dataSource": this.rskRecord,
+                "bindValue": "owner",
+                "ngChangeEvent": this.tipUiDataModified.bind(this),
+                "ngBlurEvent": this.validateOwner.bind(this),
+                "ngClickEvent": this.openPersonApprovalGroupModal.bind(this),
+                "maxlength": 8,
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": true,
+                "isNullIconVisible": true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "OWNER"
+                "helpdoc_key": "OWNER"
             },
             {
-                "id":                      "processingComment",
-                "elementType":             "attachmentbarWithTextarea",
-                "displayLabelID":          "COMMENTS",
-                "isVisible":               true,
-                "isReadOnly":              this.isProcessingViewOnly(),
-                "attachmentSettings":      this.processingCommentAttachSettings,
-                "attachmentSaveEvent":     this.saveProcessingCommentAttachments.bind(this),
-                "dataSource":              this.rskRecord,
-                "bindValue":               "processingComment",
-                "width":                   "col-md-12",
-                "ngChangeEvent":           this.updateProcessingCommentText.bind(this),
-                "zoomMemoEvent":           this.openZoomMemoForm.bind(this),
-                "disableResize":           this.isProcessingViewOnly(),
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
+                "id": "processingComment",
+                "elementType": "attachmentbarWithTextarea",
+                "displayLabelID": "COMMENTS",
+                "isVisible": true,
+                "isReadOnly": this.isProcessingViewOnly(),
+                "attachmentSettings": this.processingCommentAttachSettings,
+                "attachmentSaveEvent": this.saveProcessingCommentAttachments.bind(this),
+                "dataSource": this.rskRecord,
+                "bindValue": "processingComment",
+                "width": "col-md-12",
+                "ngChangeEvent": this.updateProcessingCommentText.bind(this),
+                "zoomMemoEvent": this.openZoomMemoForm.bind(this),
+                "disableResize": this.isProcessingViewOnly(),
+                "isLockIconVisible": false,
+                "isRequiredIconVisible": false,
+                "isLookupIconVisible": false,
+                "isNullIconVisible": false,
                 "isValidationIconVisible": false,
-                "helpdoc_key":             "COMMENTS_GLOBAL"
+                "helpdoc_key": "COMMENTS_GLOBAL"
             }
         ];
 
@@ -660,7 +659,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     validateOwner(): void {
         if (this.rskRecord.owner) {
             let params: NcBaseDTO = {
-                "loginId":      this.rskRecord.owner,
+                "loginId": this.rskRecord.owner,
                 "businessUnit": this.userData.businessUnit
             };
             this.rskProcessingService.validateAssignToData(params).subscribe(data =>{
@@ -678,7 +677,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     openTaskPlanning(): void {
-        this.router.navigate([this.navigationService.getRouteForState('app.riskmanagement.rsktaskplan')]));
+        this.router.navigate([this.navigationService.getRouteForState('app.riskmanagement.rsktaskplan')]);
     }
 
     disableTaskPlanButton(): boolean {
@@ -696,13 +695,12 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     openAddDataSegment(): void {
-        this.dataSegmentFindForm.loadComponent()
-            .then(element => super.addDataSegment(element))
+        this.dataSegmentFindForm.loadComponent().then(element => super.addDataSegment(element));
     }
 
     updateDmWhereUsedList(): void {
         this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
+            att.settings.prevAttachGrp = att.settings.attachmentGrp,
             att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.rskRecord.rskPn,
                 null, "Processing Comments", this.rskRecord.rsksn);
         });

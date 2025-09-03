@@ -29,7 +29,7 @@ import { CommonModule } from '@angular/common';
   }
 ]),
         PlanningTypeQuery
-    ],
+    ]
 })
 class PlanningTypeQueryModule { }
 

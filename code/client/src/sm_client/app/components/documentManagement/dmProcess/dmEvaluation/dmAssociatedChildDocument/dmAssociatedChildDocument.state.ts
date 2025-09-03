@@ -8,7 +8,7 @@ import { DmAssociatedChildDocument } from './dmAssociatedChildDocument.component
 
   name: "app.documentmanagement.dmprocess.dmevaluation.dmassociatedchilddocument",
   url: "/dmassociatedchilddocument",
-  component: DmAssociatedChildDocument,
+  component: DmAssociatedChildDocument
 };*/
 
 // Angular Router equivalent configured in routing modules

@@ -29,31 +29,31 @@ export interface CmProcessQueryParams extends QueryRequestDTO {
     templateUrl: './cmList.html',
     standalone: true,
     imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent],
-    selector: 'cm-list',
+    selector: 'cm-list'
     
 })
 export class CmListComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    queryArg: QueryBuilderConfig;
-    autoload: boolean;
+    queryArg: QueryBuilderConfig,
+    autoload: boolean,
     addCol: {[key: string]: QueryBuilderField;};
-    cmListGridContainer: string;
-    cmListGenericName: string;
-    cmListGridConfig: TipGridConfig<CmListResultDTO>;
-    cmListGridHelper: GridHelper;
+    cmListGridContainer: string,
+    cmListGenericName: string,
+    cmListGridConfig: TipGridConfig<CmListResultDTO>,
+    cmListGridHelper: GridHelper,
     firstLoad: boolean;
     @ViewChild('cmListGrid') cmListGrid: GridComponent;
-    cmMapSource: DataSource;
-    filter: any;
-    sortOptions: any;
-    lastRowCLickedId: number;
-    clickTimer: any;
+    cmMapSource: DataSource,
+    filter: any,
+    sortOptions: any,
+    lastRowCLickedId: number,
+    clickTimer: any,
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper;
+    pivotGridHelper: TipPivotGridHelper,
     pivotDataSource: PivotGridDataSource;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    loadPivotGrid: boolean;
-    pivotGridContainer: string;
-    pivotGridGenericName: string;
+    loadPivotGrid: boolean,
+    pivotGridContainer: string,
+    pivotGridGenericName: string,
     passedQuery: any;
     
     constructor( public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public cmListService: CmListService,
@@ -63,16 +63,16 @@ export class CmListComponent extends ChangemanagementCommonController implements
         this.addCol = {
             "showDetail": {
                     "display": true,
-                    "label":   'SHOW_DETAIL',
-                    "val":     this.domain.showDetail
+                    "label": 'SHOW_DETAIL',
+                    "val": this.domain.showDetail
                 }
             };
         this.queryArg = {
-            "queryType":    'CM',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     this.autoload,
-            "addCol":       this.addCol
+            "queryType": 'CM',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": this.autoload,
+            "addCol": this.addCol
         };
         this.firstLoad = true;
         this.cmMapSource = null;
@@ -137,7 +137,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
 
     createMapSource() {
         this.cmMapSource = new DataSource( {
-            "store":    this.domain.originalCmGridData,
+            "store": this.domain.originalCmGridData,
             "paginate": false,
             "pageSize": 8
         } );
@@ -152,7 +152,7 @@ export class CmListComponent extends ChangemanagementCommonController implements
             "mode": 'multiple'
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 8
         };
         gridConfig.height = 500;
@@ -199,10 +199,9 @@ export class CmListComponent extends ChangemanagementCommonController implements
                         if (this.cmMapSource) {
                             this.cmMapSource.filter(this.filter ? this.filter : null);
                             this.cmMapSource.sort(this.sortOptions ? this.sortOptions : null);
-                            this.domain.currentGridResults = this.cmMapSource.store() ? (this.cmMapSource.store() as any)_array.slice() : [];
+                            this.domain.currentGridResults = this.cmMapSource.store() ? (this.cmMapSource.store() as any)._array.slice() : [];
                             if (newFilter || newSortOptions) {
-                                this.cmMapSource.load()
-                                    .then((items) => {
+                                this.cmMapSource.load().then((items) => {
                                         // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                                         this.domain.currentGridResults = items;
                                         if (this.domain.selectedCmListRow) {

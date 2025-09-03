@@ -25,30 +25,30 @@ import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy{
-    domain: AcSecurityGroupDomain;
-    acSecurityGroupSprTypeRelService: AcSecurityGroupSprTypeRelService;
-    angularDataService: AngularDataService;
-    secGrpToSprTypeRelationGridData: any[];
-    gridDataCopyBeforeInserting: any[];
-    oldRecord: any;
-    gridListContainer: string;
-    gridListConfig: TipGridConfig<any>;
-    sprTypeList: any[];
-    relationDataEdited: boolean;
-    relationNewRecord: boolean;
-    disableDeleteButton: boolean;
-    multiSelectFindForm: boolean;
-    newRec: number;
-    continueModel: any[];
-    messageDialogBoxService: MessageDialogBoxService;
+    domain: AcSecurityGroupDomain,
+    acSecurityGroupSprTypeRelService: AcSecurityGroupSprTypeRelService,
+    angularDataService: AngularDataService,
+    secGrpToSprTypeRelationGridData: any[],
+    gridDataCopyBeforeInserting: any[],
+    oldRecord: any,
+    gridListContainer: string,
+    gridListConfig: TipGridConfig<any>,
+    sprTypeList: any[],
+    relationDataEdited: boolean,
+    relationNewRecord: boolean,
+    disableDeleteButton: boolean,
+    multiSelectFindForm: boolean,
+    newRec: number,
+    continueModel: any[],
+    messageDialogBoxService: MessageDialogBoxService,
     acSecurityGroupComponent: AcSecurityGroupComponent;
     @ViewChild('secGrpToSprTypeGridComponent') secGrpToSprTypeGridComponent: GridComponent;
-    selectedRelationIndex: number;
-    selectedRelation: any;
-    selectedRelationCopy: any;
+    selectedRelationIndex: number,
+    selectedRelation: any,
+    selectedRelationCopy: any,
     selectedRow: any;
 
     constructor(acSecurityGroupSprTypeRelService : AcSecurityGroupSprTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){
@@ -112,11 +112,10 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
 
     loadSecGrpToSprTypeRelationGridData() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup
         };
-        this.angularDataService.getSecGrpToSprTypeRelList(params).pipe(map(response => response.body ))
-            .subscribe(data => {
+        this.angularDataService.getSecGrpToSprTypeRelList(params).pipe(map(response => response.body )).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('secGrpToSprTypeRelationGridData: ', data);
                 if (data.message) {
                     let warningMessage = data.message;
@@ -137,14 +136,14 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            "securityGroup":   this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":    this.userData.businessUnit,
-            "denyCreate":      "T",
-            "denyViewEdit":    "F",
-            "allowCreate":     "F",
-            "allowEdit":       "F",
-            "allowView":       "F",
-            "allowClose":      "F",
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "denyCreate": "T",
+            "denyViewEdit": "F",
+            "allowCreate": "F",
+            "allowEdit": "F",
+            "allowView": "F",
+            "allowClose": "F",
             "gsecToSprTypePk": 0
         };
         this.secGrpToSprTypeRelationGridData.push(params);
@@ -157,8 +156,7 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
 
     deleteSecurityGroupRelation() {
         let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.modelClickYes();
                 }
@@ -172,9 +170,9 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
     deleteRelation() {
         let params : SecGrpToSprTypeRelSaveRequestDTO = {
             "secGrpToSprTypeRelList": [],
-            "securityGroup":          this.domain.currentSelectedRecord.securityGroup,
-            "businessUnit":           this.userData.businessUnit,
-            "isDeleting":             true
+            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit": this.userData.businessUnit,
+            "isDeleting": true
         };
         params.secGrpToSprTypeRelList.push(this.selectedRelation);
         this.angularDataService.updateSecGrpToSprTypeRel(params).pipe(map(response => response.body )).subscribe(data => {
@@ -239,8 +237,8 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": true,
+            "mode": 'cell',
+            "allowUpdating": true
         };
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady', e);
@@ -364,7 +362,7 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr":   'typeCode',
+                        "valueExpr": 'typeCode',
                         "displayExpr": 'typeCode'
                     };
                 }
@@ -395,8 +393,8 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
 
         let params:SecGrpToSprTypeRelSaveRequestDTO = {
             "secGrpToSprTypeRelList": [],
-            "securityGroup":          "",
-            "businessUnit":           this.userData.businessUnit
+            "securityGroup": "",
+            "businessUnit": this.userData.businessUnit
         };
         var exists = true;
         for (var i = 0; i < data.length; i++) {
@@ -463,11 +461,10 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
 
     getSprTypeList() {
         let params = {
-            "typeIdentifier": "SprType",   //Must be same as class name in java domain
-            "businessUnit":   this.userData.businessUnit
+            "typeIdentifier": "SprType",   //Must be same as class name in java domain,
+            "businessUnit": this.userData.businessUnit
         };
-        this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body ))
-        .subscribe(result => {
+        this.angularDataService.getActiveTypeList(params).pipe(map(response => response.body )).subscribe(result => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', result );
                 if ( result.message ) {
                     let warningMessage = result.message;
@@ -494,7 +491,7 @@ export class AcSecurityGroupSprTypeRelComponent extends BaseComponentController 
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         super.cleanup(eventType);
         if (eventType == "stateChange" && this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
         return true;

@@ -21,7 +21,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         GridModule, FormsModule,
         TipAttributeDirectivesModule,
         BySupplier
-    ],
+    ]
 })
 
 export class BySupplierModule {};

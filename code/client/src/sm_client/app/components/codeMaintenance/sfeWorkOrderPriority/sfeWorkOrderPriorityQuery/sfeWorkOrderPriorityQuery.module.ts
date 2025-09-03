@@ -31,6 +31,6 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from '../../genericCodeMai
   }
 ]),
         SfeWorkOrderPriorityQuery
-    ],
+    ]
 })
 export class SfeWorkOrderPriorityQueryModule {}

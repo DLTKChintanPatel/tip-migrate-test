@@ -20,14 +20,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class SurveyApprovalFormView extends BaseComponentController implements OnInit, OnDestroy {
-    surveyApprovalFormViewService: SurveyApprovalFormViewService;
-    angularDataService: AngularDataService;
-    domain: SurveyApprovalDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-    newSurveyApprovalRecord: any;
-    record: any;
-    vari: any[];
+    surveyApprovalFormViewService: SurveyApprovalFormViewService,
+    angularDataService: AngularDataService,
+    domain: SurveyApprovalDomain,
+    messageDialogBoxService: MessageDialogBoxService,
+    navigationService: NavigationService,
+    newSurveyApprovalRecord: any,
+    record: any,
+    vari: any[],
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -66,7 +66,7 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
             return;
         }
         if (!this.domain.newRecord) {
-            this.updateRecord()
+            this.updateRecord();
         } else {
             this.createRecord();
         }
@@ -74,18 +74,17 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
 
     createRecord() {
         let params : CodeCreateRequestDTO = {
-            "code":                 this.record.appClass,
-            "description":          this.record.appDescription,
-            "businessUnit":         this.record.businessUnit
+            "code": this.record.appClass,
+            "description": this.record.appDescription,
+            "businessUnit": this.record.businessUnit
         };
 
-        this.surveyApprovalFormViewService.createSurveyApprovalClass( params )
-            .subscribe( data => {
+        this.surveyApprovalFormViewService.createSurveyApprovalClass( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateSurveyApproval: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SURVEY_APPROVAL_CLASS);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let gAppClassRecord = data.gAppClass;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(gAppClassRecord, this.filterBy.bind(this));
@@ -97,19 +96,18 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
 
     updateRecord() {
         let params : CodeUpdateRequestDTO = {
-            "code":                 this.record.appClass,
-            "description":          this.record.appDescription,
+            "code": this.record.appClass,
+            "description": this.record.appDescription,
             "isDescriptionChanged": true,
-            "businessUnit":         this.record.businessUnit
+            "businessUnit": this.record.businessUnit
         };
 
-        this.surveyApprovalFormViewService.updateSurveyApprovalClass( params )
-            .subscribe( data => {
+        this.surveyApprovalFormViewService.updateSurveyApprovalClass( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'saveUpdatesurveyApproval: ', data );
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SURVEY_APPROVAL_CLASS);
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let gAppClassRecord = data.gAppClass;
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(gAppClassRecord, this.filterBy.bind(this));
@@ -132,8 +130,8 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
     cleanup(eventType, transitionInfo?) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -141,8 +139,8 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }
@@ -159,7 +157,7 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
     }
 
     isDescFieldDisabled() {
-        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent()
-            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit)
+        return this.readOnly || this.domain?.currentSelectedRecord?.rstatus == 'I' || (!this.domain.isBuIndependent();)
+            && !this.domain.isNewRecord() && this.record.businessUnit != this.userData.businessUnit);
     }
 }

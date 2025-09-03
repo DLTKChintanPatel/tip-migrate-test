@@ -11,22 +11,22 @@ export type SubscriptionIdentifierDomainEventTypes = 'SUBSCRIPTION_IDENTIFIER_RE
 const AP = new WeakMap();
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class SubscriptionIdentifierDomain extends EventQueueService<SubscriptionIdentifierDomainEventTypes, any> implements DomainInterface {
-    businessUnit: string;
-    recordEdited: boolean;
-    newRecord: boolean;
-    saveDataDisable: boolean;
-    active: boolean;
+    businessUnit: string,
+    recordEdited: boolean,
+    newRecord: boolean,
+    saveDataDisable: boolean,
+    active: boolean,
     queryData: {includeChild: boolean, subscriptionIdent: string, subscriptionDesc: string};
     userData: {includeChild: boolean, subscriptionIdent: string, subscriptionDesc: string};
-    viewOnly: boolean;
-    originalGridData: GSubscriptionIdent [];
+    viewOnly: boolean,
+    originalGridData: GSubscriptionIdent [],
     gridSettings: {};
-    currentSubscriptionIdentifierGridResults: GSubscriptionIdent [];
-    currentRecordIndex: number;
-    currentSelectedRecord: GSubscriptionIdent;
+    currentSubscriptionIdentifierGridResults: GSubscriptionIdent [],
+    currentRecordIndex: number,
+    currentSelectedRecord: GSubscriptionIdent,
     dataGrid: GridComponent;
     
     constructor () {
@@ -66,12 +66,12 @@ export class SubscriptionIdentifierDomain extends EventQueueService<Subscription
         this.queryData = {
             includeChild: false,
             subscriptionIdent: null,
-            subscriptionDesc: null,
+            subscriptionDesc: null
         }
         this.userData = {
             includeChild: false,
             subscriptionIdent: null,
-            subscriptionDesc: null,
+            subscriptionDesc: null
         }
         this.recordEdited = false;
         this.newRecord = false;

@@ -8,11 +8,11 @@ import { NcCauseCorrectiveActionComponent } from "../../../nonconformance/ncCaus
 
   name: 'app.shopfloorexecution.sfenonconformance.sfenccausecorrectiveaction',
   url:  '/sfenccausecorrectiveaction',
-  component: NcCauseCorrectiveActionComponent,
+  component: NcCauseCorrectiveActionComponent
 };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { NcCauseCorrectiveActionComponent } from "../../../nonconformance/ncCaus
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/sfenccausecorrectiveaction'])
+// this.router.navigate(['/sfenccausecorrectiveaction']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('sfeNcCauseCorrectiveAction')])
+// this.router.navigate([this.navigationService.getRouteForState('sfeNcCauseCorrectiveAction')]);

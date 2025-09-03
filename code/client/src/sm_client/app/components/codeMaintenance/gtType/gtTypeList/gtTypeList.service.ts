@@ -4,7 +4,7 @@ import { GtTypeRequestDTO } from "src/sm_client/app/common/dataservice/dto/gtTyp
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class GtTypeListService {
     constructor (private angularDataService: AngularDataService) {
@@ -19,133 +19,133 @@ export class GtTypeListService {
             {
                 "alignment": 'center',
                 "dataField": 'gtype',
-                "caption":   lang['GT_TYPE']
+                "caption": lang['GT_TYPE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'gtypeDesc',
-                "caption":   lang['DESCRIPTION']
+                "caption": lang['DESCRIPTION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeRev',
-                "caption":   lang['REVISION'],                
+                "caption": lang['REVISION'],
                 "cellTemplate": 'downloadModuleTypeSettingsTemplate'
             },
             {
                 "alignment": 'center',
                 "dataField": 'maintScreen',
-                "caption":   lang['MAINTENANCE_SCREEN']
+                "caption": lang['MAINTENANCE_SCREEN']
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeOrder',
-                "caption":   lang['DISPLAY_ORDER']
+                "caption": lang['DISPLAY_ORDER']
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeOrder',
-                "caption":   lang['ACTIVE_CALIBRATION']
+                "caption": lang['ACTIVE_CALIBRATION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'typeOrder',
-                "caption":   lang['ACTIVE_INVENTORY_CONSUMABLE']
+                "caption": lang['ACTIVE_INVENTORY_CONSUMABLE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'locValidate',
-                "caption":   lang['LOCATION_VALIDATION']
+                "caption": lang['LOCATION_VALIDATION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'categoryValidate',
-                "caption":   lang['CATEGORY_VALIDATION']
+                "caption": lang['CATEGORY_VALIDATION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'repairValidate',
-                "caption":   lang['REPAIR_VALIDATION']
+                "caption": lang['REPAIR_VALIDATION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'employeeValidate',
-                "caption":   lang['EMPLOYEE_VALIDATION']
+                "caption": lang['EMPLOYEE_VALIDATION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'lockNextCalDate',
-                "caption":   lang['DATE_NEXT_CALIBRATION_DUE']
+                "caption": lang['DATE_NEXT_CALIBRATION_DUE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'calLabelPrint',
-                "caption":   lang['CALIBRATION_LABEL_COMMAND']
+                "caption": lang['CALIBRATION_LABEL_COMMAND']
             },
             {
                 "alignment": 'center',
                 "dataField": 'usingNcTrace',
-                "caption":   lang['NC_USAGE']
+                "caption": lang['NC_USAGE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'calDueOnCkIn',
-                "caption":   lang['CALIBRATION_MESSAGE_BEFORE_CHECK_IN']
+                "caption": lang['CALIBRATION_MESSAGE_BEFORE_CHECK_IN']
             },
             {
                 "alignment": 'center',
                 "dataField": 'calDueBfCkOut',
-                "caption":   lang['CALIBRATION_MESSAGE_BEFORE_CHECK_OUT']
+                "caption": lang['CALIBRATION_MESSAGE_BEFORE_CHECK_OUT']
             },
             {
                 "alignment": 'center',
                 "dataField": 'dfltNumDysCkO',
-                "caption":   lang['NO_OF_DAYS_CHECK_OUT']
+                "caption": lang['NO_OF_DAYS_CHECK_OUT']
             },
             {
                 "alignment": 'center',
                 "dataField": 'woValidate',
-                "caption":   lang['WORK_ORDER_VALIDATION']
+                "caption": lang['WORK_ORDER_VALIDATION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'editCalEmployee',
-                "caption":   lang['EDIT_CAL_EMPLOYEE']
+                "caption": lang['EDIT_CAL_EMPLOYEE']
             },
             {
                 "alignment": 'center',
                 "dataField": 'supValidate',
-                "caption":   lang['SUPPLIER_VALIDATION']
+                "caption": lang['SUPPLIER_VALIDATION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'poValidate',
-                "caption":   lang['PO_NUMBER_VALIDATION']
+                "caption": lang['PO_NUMBER_VALIDATION']
             },
             {
                 "alignment": 'center',
                 "dataField": 'poValidate',
-                "caption":   lang['VERIFY_QUANTITY_ON_HAND']
+                "caption": lang['VERIFY_QUANTITY_ON_HAND']
             },
             {
                 "alignment": 'center',
                 "dataField": 'defaultStockRoom',
-                "caption":   lang['DEFAULT_STOCK_ROOM']
+                "caption": lang['DEFAULT_STOCK_ROOM']
             },
             {
                 "alignment": 'center',
                 "dataField": 'revDate',
-                "caption":   lang['DATE_REVISED']
+                "caption": lang['DATE_REVISED']
             },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
-                "caption":   lang['REVISED_BY']
+                "caption": lang['REVISED_BY']
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   lang['BUSINESS_UNIT']
+                "caption": lang['BUSINESS_UNIT']
             }
         ];
         return columns;

@@ -47,7 +47,7 @@ export class PlanningApprovalTypeQueryComponent extends PlanningApprovalTypeComm
             "approvalType": this.domain.queryModel.approvalType,
             "description": this.domain.queryModel.approvalDesc,
             "approvalGroup": this.domain.queryModel.approvalGroup,
-            "requireCompleteCm": (this.domain.queryModel.requireCompleteCm != null && this.domain.queryModel.requireCompleteCm != undefined) ? (this.domain.queryModel.requireCompleteCm == true ? "T" : "F") : null,
+            "requireCompleteCm": (this.domain.queryModel.requireCompleteCm != null && this.domain.queryModel.requireCompleteCm != undefined) ? (this.domain.queryModel.requireCompleteCm == true ? "T" !: "F") : null;
             "active": this.domain.queryModel.active,
             "businessUnit": this.userData.businessUnit,
             "queryLbu": this.domain.queryModel.usingChildren
@@ -55,8 +55,7 @@ export class PlanningApprovalTypeQueryComponent extends PlanningApprovalTypeComm
 
         this.domain.isActiveQuery = this.domain.queryModel.active;
 
-        this.planningApprovalTypeQueryService.getPlanningApprovalTypeList(params)
-            .subscribe(data => {
+        this.planningApprovalTypeQueryService.getPlanningApprovalTypeList(params).subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

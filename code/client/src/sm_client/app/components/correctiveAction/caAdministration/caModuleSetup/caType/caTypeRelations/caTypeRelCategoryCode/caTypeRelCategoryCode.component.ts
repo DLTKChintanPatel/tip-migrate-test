@@ -26,26 +26,26 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
     imports: [
         CommonModule,
         GridComponent,        FormsModule
-    ],    
+    ]    
 })
 export class CaTypeRelCategoryCode extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
 	RelationTabInterface<CaTypeCategoryCdRelDTO, CaTypeDomain, CaTypeRelCategoryCodeService> {
 
-	domain: CaTypeDomain;
-	relationService: CaTypeRelCategoryCodeService;
-	fromModule: string;
-	selectedRelationIndex: number;
-	selectedRelation: CaTypeCategoryCdRelDTO;
-	selectedRelationOriginalData: CaTypeCategoryCdRelDTO;
-	relationIsScreenReadOnly: boolean;
-	isCreatingNewRelation: boolean;
-	disableDeleteButton: boolean;
-	selectMultipleRelation: boolean;
-	gridData: CaTypeCategoryCdRelDTO[];
-	gridHelper: GridHelper;
-	gridConfig: TipGridConfig<CaTypeCategoryCdRelDTO>;
-	gridContainer: string;
-	gridContainerGenericName: string;
+	domain: CaTypeDomain,
+	relationService: CaTypeRelCategoryCodeService,
+	fromModule: string,
+	selectedRelationIndex: number,
+	selectedRelation: CaTypeCategoryCdRelDTO,
+	selectedRelationOriginalData: CaTypeCategoryCdRelDTO,
+	relationIsScreenReadOnly: boolean,
+	isCreatingNewRelation: boolean,
+	disableDeleteButton: boolean,
+	selectMultipleRelation: boolean,
+	gridData: CaTypeCategoryCdRelDTO[],
+	gridHelper: GridHelper,
+	gridConfig: TipGridConfig<CaTypeCategoryCdRelDTO>,
+	gridContainer: string,
+	gridContainerGenericName: string,
 	parentScope: CaTypeRelCategoryCode;
 
 	@ViewChild("caTypeRelCategoryCodeGrid") dataGrid: GridComponent;
@@ -128,7 +128,7 @@ export class CaTypeRelCategoryCode extends CaTypeCommonController implements OnI
 
 	getGridConfig() {
 		let gridColumns = this.relationService.getGridColumns(this.vari[0]);
-		let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeCategoryCdRelDTO,
+		let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<CaTypeCategoryCdRelDTO;
 			CaTypeDomain, CaTypeRelCategoryCodeService>(this, gridColumns, this.domain);
 
 		gridConfig.onCellClick = (e) => {
@@ -283,8 +283,7 @@ export class CaTypeRelCategoryCode extends CaTypeCommonController implements OnI
 	}
 
 	openDeleteRelationConfirmation() {
-		this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-			.then(response => {
+		this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 				if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 					this.deleteRelation();
 				}

@@ -25,10 +25,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class AllocationStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    allocationStatusListService: AllocationStatusListService;
-    domain: AllocationStatusDomain;
-    angularDataService: AngularDataService;
-    vari: any[];
+    allocationStatusListService: AllocationStatusListService,
+    domain: AllocationStatusDomain,
+    angularDataService: AngularDataService,
+    vari: any[],
     gridInfo: CodeMaintenanceGridInfo<TCMAllocationStatus> = {};
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
@@ -71,11 +71,10 @@ export class AllocationStatusList extends BaseComponentController implements OnI
             // TODO: Fix hlog usage - $log.info( 'queryData' );
 
             let params = {
-                'rStatus':      "A",
-                'businessUnit': this.userData.businessUnit
+                'rStatus'!: "A";
+                'businessUnit'!: this.userData.businessUnit;
             };
-            this.allocationStatusListService.getAllocationStatusList(params)
-                .subscribe( data => {
+            this.allocationStatusListService.getAllocationStatusList(params).subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'actionList: ', data );
                     if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;

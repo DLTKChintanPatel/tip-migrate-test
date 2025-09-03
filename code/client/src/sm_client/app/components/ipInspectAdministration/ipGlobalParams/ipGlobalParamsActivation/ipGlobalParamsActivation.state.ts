@@ -8,11 +8,11 @@ import { IpGlobalParamsActivation } from "./ipGlobalParamsActivation.component";
 
     name: "app.ipglobalparams.ipglobalparamsactivation",
     url: "/ipglobalparamsactivation",
-    component: IpGlobalParamsActivation,
+    component: IpGlobalParamsActivation
   };*/
 
 // Angular Router equivalent configured in routing modules
-// Navigation usage: this.router.navigate([path])
+// Navigation usage: this.router.navigate([path]);
 // Legacy compatibility: this.navigationService.getRouteForState(stateName)
 
 // Angular Router equivalent:
@@ -23,7 +23,7 @@ import { IpGlobalParamsActivation } from "./ipGlobalParamsActivation.component";
 // }
 //
 // Navigation usage:
-// this.router.navigate(['/ipglobalparamsactivation'])
+// this.router.navigate(['/ipglobalparamsactivation']);
 // 
 // Legacy compatibility via NavigationService:
-// this.router.navigate([this.navigationService.getRouteForState('ipGlobalParamsActivation')])
+// this.router.navigate([this.navigationService.getRouteForState('ipGlobalParamsActivation')]);

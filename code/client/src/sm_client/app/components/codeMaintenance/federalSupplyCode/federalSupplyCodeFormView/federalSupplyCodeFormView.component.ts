@@ -24,11 +24,11 @@ import { CommonModule } from '@angular/common';
   ]
 })
 export class FederalSupplyCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService;
-    domain: FederalSupplyCodeDomain;
-    navigationService: NavigationService;
-    record: GtFedSupplyCodeResponseDTO;
-    vari: any[];
+    angularDataService: AngularDataService,
+    domain: FederalSupplyCodeDomain,
+    navigationService: NavigationService,
+    record: GtFedSupplyCodeResponseDTO,
+    vari: any[],
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
@@ -65,15 +65,14 @@ export class FederalSupplyCodeFormView extends BaseComponentController implement
             return;
         }
         let params = {
-            "isNew":             this.domain.newRecord,
-            "fedSupplyCode":     this.record.fedSupplyCode,
+            "isNew": this.domain.newRecord,
+            "fedSupplyCode": this.record.fedSupplyCode,
             "fedSupplyCodeDesc": this.record.fedSupplyCodeDesc,
-            "businessUnit":      this.userData.businessUnit,
-            "status":            "A",
+            "businessUnit": this.userData.businessUnit,
+            "status": "A"
         };
 
-        this.federalSupplyCodeFormViewService.saveOrUpdateFederalSupplyCode(params)
-            .subscribe(data => {
+        this.federalSupplyCodeFormViewService.saveOrUpdateFederalSupplyCode(params).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateFederalSupplyCode: ', data);
                 if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -94,8 +93,8 @@ export class FederalSupplyCodeFormView extends BaseComponentController implement
     cleanup(eventType: string, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         switch (eventType) {
-            case "stateChange":
-                super.cleanup()
+            case "stateChange":;
+                super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -103,8 +102,8 @@ export class FederalSupplyCodeFormView extends BaseComponentController implement
                     return false;
                 }
                 break;
-            case "unloadHandler":
-            case "tip:logout":
+            case "unloadHandler":;
+            case "tip!: logout":;
                 super.cleanup(eventType);
                 break;
         }

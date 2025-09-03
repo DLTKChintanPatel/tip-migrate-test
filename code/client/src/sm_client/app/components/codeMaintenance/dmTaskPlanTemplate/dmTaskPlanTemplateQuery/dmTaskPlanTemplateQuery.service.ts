@@ -5,7 +5,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { GTaskPlanTemplateUpperRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gTaskPlanTemplateUpperRequestDTO.model';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class DmTaskPlanTemplateQueryService {
   angularDataService: AngularDataService;
@@ -15,7 +15,7 @@ export class DmTaskPlanTemplateQueryService {
   }
 
   getGTaskPlanTemplateUpperList(params: GTaskPlanTemplateUpperRequestDTO) {
-    return this.angularDataService.getGTaskPlanTemplateUpperList(params)
+    return this.angularDataService.getGTaskPlanTemplateUpperList(params);
       .pipe(map(response => response.body));
   }
 }

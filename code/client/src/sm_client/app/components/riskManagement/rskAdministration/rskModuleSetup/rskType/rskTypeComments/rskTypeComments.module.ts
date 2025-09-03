@@ -14,7 +14,7 @@ import { RskTypeCommentsComponent } from "./rskTypeComments.component";
     imports: [
         DxHtmlEditorModule,
         TipAttachmentBarModule,
-        RskTypeCommentsComponent],
+        RskTypeCommentsComponent]
 })
 class RskTypeCommentsModule { }
 

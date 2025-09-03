@@ -13,27 +13,27 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type CustomerMasterDomainEventTypes = DomainEventTypes | "SET_CURRENT_SCREEN";
 
 @Injectable({
-    providedIn: 'root',
+    providedIn: 'root'
 })
 export class CustomerMasterDomain extends EventQueueService<CustomerMasterDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GCustomer, CustomerMasterDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (GCustomer) [];
-    recordEdited: boolean;
-    currentSelectedRecord: GCustomer;
-    originalGridData: (GCustomer) [];
-    newRecord: boolean;
+    currentRecordIndex: number,
+    currentGridResults: (GCustomer) [],
+    recordEdited: boolean,
+    currentSelectedRecord: GCustomer,
+    originalGridData: (GCustomer) [],
+    newRecord: boolean,
     queryData: { [key: string]: any; };
     userData: { [key: string]: any; };
-    businessUnit: string;
-    dataGrid: GridComponent;
-    gridSettings: any;
-    buIndependent: boolean;
-    menuAccessKey: string;
-    tabInfoList: TabInfo[];
+    businessUnit: string,
+    dataGrid: GridComponent,
+    gridSettings: any,
+    buIndependent: boolean,
+    menuAccessKey: string,
+    tabInfoList: TabInfo[],
     viewOnly: boolean;
 
-    selectedCustomerSiteData: GCustomerSites[];
-    selectedCustomerPartRel: CustomerPartNumberRelDTO[];
+    selectedCustomerSiteData: GCustomerSites[],
+    selectedCustomerPartRel: CustomerPartNumberRelDTO[],
     agencyCodeList: {id: string}[];
 
     constructor () {
@@ -56,11 +56,11 @@ export class CustomerMasterDomain extends EventQueueService<CustomerMasterDomain
     clear () {
         this.queryData = {
             active: true,
-            usingChildren: false,
+            usingChildren: false
         };
         this.userData = {
             active: true,
-            usingChildren: false,
+            usingChildren: false
         };
         this.recordEdited = false;
         this.newRecord = false;
@@ -202,11 +202,11 @@ export class CustomerMasterDomain extends EventQueueService<CustomerMasterDomain
     clearQueryData(){
         this.queryData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
         this.userData = {
             active: true,
-            usingChildren : false
+            usingChildren !: false;
         };
     }
 

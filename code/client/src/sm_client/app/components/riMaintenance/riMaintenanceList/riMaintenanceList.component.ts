@@ -32,19 +32,19 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     selector: 'ri-maintenance-list'
 })
 export class RiMaintenanceList extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService;
-    messageDialogBoxService: MessageDialogBoxService;
-    stateInfoService: StateInfoService;
+    angularDataService: AngularDataService,
+    messageDialogBoxService: MessageDialogBoxService,
+    stateInfoService: StateInfoService,
     addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig;
-    navigationService: NavigationService;
-    riMaintenanceGridContainer: string;
-    riMaintenanceGenericName: string;
-    savedQuery: QueryBuilderQueryType;
-    qfQuery: QueryBuilderQueryType;
+    queryArg: QueryBuilderConfig,
+    navigationService: NavigationService,
+    riMaintenanceGridContainer: string,
+    riMaintenanceGenericName: string,
+    savedQuery: QueryBuilderQueryType,
+    qfQuery: QueryBuilderQueryType,
     riMaintenanceGridConfig: TipGridConfig<ReceivingInspectionRecordDTO>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    riMaintenanceListGridHelper: GridHelper;
+    riMaintenanceListGridHelper: GridHelper,
     doubleClickDelay: boolean;
     suppressSelectionEvent = false;
 
@@ -65,22 +65,22 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
         this.addCol = {};
         this.addCol.active = {
             "display": 'ACTIVE',
-            "val":     true
+            "val": true
         };
         this.addCol.showTrace = {
             "display": 'SHOW_TRACE',
-            "val":     false
+            "val": false
         };
         this.addCol.showTraceQueryTab = {
             "display": 'SHOW_TRACE',
-            "val":     false
+            "val": false
         };
         this.queryArg = {
-            "queryType":    'RI',
-            "accessName":   '',
-            "useDefault":   true,
-            "autoLoad":     !listNullOrEmpty(this.domain.getCurrentGridResults()) ? false : true,
-            "addCol":       this.addCol
+            "queryType": 'RI',
+            "accessName": '',
+            "useDefault": true,
+            "autoLoad": !listNullOrEmpty(this.domain.getCurrentGridResults()) ? false : true,
+            "addCol": this.addCol
         };
 
         this.subscribeToEventQueueService(this.domain, 'RI_MAINTENANCE_RECORD_CHANGED', () => {
@@ -105,7 +105,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
             this.domain.getCurrentRecordIndex.bind(this.domain),
             this.domain.setCurrentGridResults.bind(this.domain),
             this.domain.setCurrentSelectedRecord.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain)
+            this.domain.setCurrentRecordIndex.bind(this.domain);
         );
 
         this.riMaintenanceGridConfig = this.getListGridConfig();
@@ -196,7 +196,7 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
             "mode": 'virtual'
         };
         gridConfig.paging = {
-            "enabled":  false,
+            "enabled": false,
             "pageSize": 10
         };
         gridConfig.height = 500;
@@ -210,10 +210,10 @@ export class RiMaintenanceList extends RiMaintenanceCommonController implements 
             }
             this.domain.riMaintenanceListGridDataSource.initializeSelectionOnContentReady(e.component, {
                 forceSelection: true,
-                changeRecordSelection: this.changeSelectedRow.bind(this)
+                changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.domain.riMaintenanceListGridDataSource.applyFilterAndSortingChanges(e.component, {
-                changeRecordSelection: this.changeSelectedRowAfterSortOrFilterChanged.bind(this)
+                changeRecordSelection: this.changeSelectedRowAfterSortOrFilterChanged.bind(this);
             });
             e.component.endUpdate();
             this.domain.riMaintenanceListGridDataSource.storeState(e.component, this.domain.setGridSetting.bind(this.domain));

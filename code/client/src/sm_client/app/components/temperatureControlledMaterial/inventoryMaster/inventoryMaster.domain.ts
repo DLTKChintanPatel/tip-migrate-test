@@ -26,64 +26,64 @@ export interface TCMInventoryRecordDTOExtenedType extends TCMInventoryRecordDTO 
     providedIn: 'root'
 })
 export class InventoryMasterDomain extends EventQueueService<InventoryMasterDomainEventType, any> implements DomainInterface {
-    recordEdited: boolean;
-    newRecord: boolean;
-    isScreenReadOnly: boolean;
-    pwAdmin: TcmPwadmin;
-    imSetup: ImSetup;
-    activeStatuses: string[];
-    allInventoryStatusList: TCMInventoryStatus[];
-    statusListForChangeStatus: string[];
-    defaultForNewStatus: string;
-    allInventoryStatusListForChangeStatus: string[];
-    inventoryStatusListForChangeStatus: string[];
-    outStatusListForChangeStatus: string[];
-    inventoryMasterListGridData: TCMInventoryRecordDTOExtenedType[];
-    currentInventoryMasterListGridResults: TCMInventoryRecordDTOExtenedType[];
-    currentIMIndex: number;
-    currentSelectedIM: TCMInventoryRecordDTOExtenedType;
-    statusChangedBy: string;
-    changeStatusComment: string;
-    inventoryStatus: string;
+    recordEdited: boolean,
+    newRecord: boolean,
+    isScreenReadOnly: boolean,
+    pwAdmin: TcmPwadmin,
+    imSetup: ImSetup,
+    activeStatuses: string[],
+    allInventoryStatusList: TCMInventoryStatus[],
+    statusListForChangeStatus: string[],
+    defaultForNewStatus: string,
+    allInventoryStatusListForChangeStatus: string[],
+    inventoryStatusListForChangeStatus: string[],
+    outStatusListForChangeStatus: string[],
+    inventoryMasterListGridData: TCMInventoryRecordDTOExtenedType[],
+    currentInventoryMasterListGridResults: TCMInventoryRecordDTOExtenedType[],
+    currentIMIndex: number,
+    currentSelectedIM: TCMInventoryRecordDTOExtenedType,
+    statusChangedBy: string,
+    changeStatusComment: string,
+    inventoryStatus: string,
     addCol: {[key: string]: QueryBuilderField;};
-    allAttachmentBarSettingsComponent: TipAttachmentBarComponent[];
-    containerOpened: string;
-    copyRecordWIP: boolean;
-    disableCopyModalGenerateBtn: boolean;
-    numberOfCopies: number;
-    copyRecordGenerateList: CopyInventoryRecordDTO[];
-    containerCreateMethod: string;
-    associatedRecordQty: number;
-    gridListTotal: number;
-    associatedContainerQty: number;
-    duplicateAssociatedContainerQty: number;
-    grandTotal: number;
-    dateOfRequalification: Date;
-    newShelfLifeExpirationDate: string;
-    newRemainingRoomMinutes: number;
-    requalifiedBy: string;
-    authorizingDocument: string;
-    requalificationAttachmentGrp: number;
-    mapSource: DataSource;
-    isIMTabEdited: boolean;
-    isImUpdating: boolean;
-    isImCreating: boolean;
-    supplierRestrictionObj: SupplierRestrictionObj;
-    supplierRestricted: boolean;
-    gtLocationList: GtLocationResponseDTO[];
-    requalificationCommentText: string;
-    newShelfLifeWipExpirationDate: string;
-    newLifeLimitExpDate: string;
-    requalificationCommentUpdated: boolean;
-    copyPRNtoNewRecord: boolean;
-    businessUnit: string;
-    isBuIndependent: boolean;
-    curretnlySelectedInventoryMasterRows: TCMInventoryRecordDTOExtenedType[];
-    qfQuery: QueryBuilderQueryType;
-    isDataLoading: boolean;
-    partNumberOnly: boolean;
-    allAttachmentBarSettings: any[];
-    risn: number;
+    allAttachmentBarSettingsComponent: TipAttachmentBarComponent[],
+    containerOpened: string,
+    copyRecordWIP: boolean,
+    disableCopyModalGenerateBtn: boolean,
+    numberOfCopies: number,
+    copyRecordGenerateList: CopyInventoryRecordDTO[],
+    containerCreateMethod: string,
+    associatedRecordQty: number,
+    gridListTotal: number,
+    associatedContainerQty: number,
+    duplicateAssociatedContainerQty: number,
+    grandTotal: number,
+    dateOfRequalification: Date,
+    newShelfLifeExpirationDate: string,
+    newRemainingRoomMinutes: number,
+    requalifiedBy: string,
+    authorizingDocument: string,
+    requalificationAttachmentGrp: number,
+    mapSource: DataSource,
+    isIMTabEdited: boolean,
+    isImUpdating: boolean,
+    isImCreating: boolean,
+    supplierRestrictionObj: SupplierRestrictionObj,
+    supplierRestricted: boolean,
+    gtLocationList: GtLocationResponseDTO[],
+    requalificationCommentText: string,
+    newShelfLifeWipExpirationDate: string,
+    newLifeLimitExpDate: string,
+    requalificationCommentUpdated: boolean,
+    copyPRNtoNewRecord: boolean,
+    businessUnit: string,
+    isBuIndependent: boolean,
+    curretnlySelectedInventoryMasterRows: TCMInventoryRecordDTOExtenedType[],
+    qfQuery: QueryBuilderQueryType,
+    isDataLoading: boolean,
+    partNumberOnly: boolean,
+    allAttachmentBarSettings: any[],
+    risn: number,
     moduleSetup: boolean;
 
     constructor() {
@@ -157,7 +157,7 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
 
     createMapSource() {
         this.mapSource = new DataSource({
-            "store":    this.inventoryMasterListGridData.slice(),
+            "store": this.inventoryMasterListGridData.slice(),
             "paginate": false
         });
     }
