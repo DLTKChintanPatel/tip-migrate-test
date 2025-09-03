@@ -8,8 +8,8 @@
 
 import { LogEventsViewEventComponent } from "./logEventsViewEvent.components";
 
-    name: "app.logevents.logeventsviewevent",
-    url: "/logeventsviewevent",
+    name: "app.logevents.logeventsviewevent";
+    url: "/logeventsviewevent";
     component: LogEventsViewEventComponent
 }
 */

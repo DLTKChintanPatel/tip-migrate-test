@@ -6,8 +6,8 @@
 /*
 import { ApqClosureComponent } from "./apqClosure.component";
 
-  name: "app.advproductquality.apqclosure",
-  url: "/apqclosure",
+  name: "app.advproductquality.apqclosure";
+  url: "/apqclosure";
   component: ApqClosureComponent
 };*/
 

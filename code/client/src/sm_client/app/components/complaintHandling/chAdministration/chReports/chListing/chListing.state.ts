@@ -6,8 +6,8 @@
 /*
 import { ChListing } from "./chListing.component";
 
-  name: "app.chreports.chlisting",
-  url: "/chlisting",
+  name: "app.chreports.chlisting";
+  url: "/chlisting";
   component: ChListing
 };*/
 

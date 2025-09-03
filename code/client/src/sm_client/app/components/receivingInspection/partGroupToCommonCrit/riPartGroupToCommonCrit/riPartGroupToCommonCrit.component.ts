@@ -27,7 +27,7 @@ import { isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         CommonCriteriaFindFormComponent
     ]
 })
@@ -243,7 +243,7 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
             }
         };
         gridConfig.rowDragging = {
-            allowReordering: !this.isScreenReadOnly ,
+            allowReordering: !this.isScreenReadOnly ;
             onReorder: this.handleCommonCriteriaReorder.bind(this),
             showDragIcons: false
         };

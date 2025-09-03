@@ -82,13 +82,13 @@ type SetParamsType = {
 @Component({
     selector: 'audit-identification',
     templateUrl: './auditIdentification.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,
         FormsModule,
         TipZoomMemoFormComponent,
-        TipUiSortableComponent;
+        TipUiSortableComponent,
         TipAttachmentBarComponent
     ],})
 export class AuditIdentificationComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -2368,7 +2368,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.fromAssignedTo = true;
             let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.amRecord.supplier, this.amRecord.siteCode, true, true, true);
             this.reassignFindFormSettings = {
-                fromModule: "AM_IDENTIFICATION_ASSIGN_TO",
+                fromModule: "AM_IDENTIFICATION_ASSIGN_TO";
                 approvalOnly: false;
                 supplierRestObj
             }
@@ -2383,7 +2383,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             this.fromToBeAudited = true;
             let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.amRecord.supplier, this.amRecord.siteCode, true, true, true);
             this.reassignFindFormSettings = {
-                fromModule: "AM_IDENTIFICATION",
+                fromModule: "AM_IDENTIFICATION";
                 approvalOnly: false;
                 supplierRestObj
             }
@@ -2500,10 +2500,10 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.reassignmentSiteCode = this.amRecord.siteCode;
                 let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.amRecord.supplier, this.amRecord.siteCode, true, true, true);
                 this.reassignFindFormSettings = {
-                    fromModule: "AM",
-                    approvalOnly: false,
-                    supplierRestObj;
-                    parentType: this.amRecord.auditType,
+                    fromModule: "AM";
+                    approvalOnly: false;
+                    supplierRestObj,
+                    parentType: this.amRecord.auditType;
                     showCCLoginFld: false
                 }
                 this.reassigneeFindForm.loadComponent().then(component => {

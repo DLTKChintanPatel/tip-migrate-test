@@ -16,7 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './riskAssessmentLevelQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ],  })
 export class RiskAssessmentLevelQuery extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {

@@ -18,7 +18,7 @@ import { FormsModule } from '@angular/forms';
         GenericCodeMaintenanceTabsModule,
         InspectionLevelListModule,
         InspectionlevellotqtyrelModule,
-        FormsModule;
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

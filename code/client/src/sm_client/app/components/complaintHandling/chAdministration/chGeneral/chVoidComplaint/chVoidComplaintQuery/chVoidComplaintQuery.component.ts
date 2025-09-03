@@ -38,7 +38,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceQueryComponent,
     PartNumberFindFormComponent,
     SourceCodeFindFormComponent,
-    CustomerFindFormComponent;
+    CustomerFindFormComponent,
     ComplaintFindFormComponent
   ]
     
@@ -119,19 +119,19 @@ export class ChVoidComplaintQuery extends BaseComponentController {
         }
 
         let params : GetChVoidComplaintRequestDTO = {
-            chnumber: this.domain.userData.chnumber,
-            sourceCode: this.domain.userData.sourceCode,
-            customerNumber: this.domain.userData.customerNumber,
-            customerType: this.domain.userData.customerType,
-            partNumber: this.domain.userData.partNumber,
-            productModelNum: this.domain.userData.productModelNum,
-            lotNumber: this.domain.userData.lotNumber,
-            serialNum: this.domain.userData.serialNum,
+            chnumber: this.domain.userData.chnumber;
+            sourceCode: this.domain.userData.sourceCode;
+            customerNumber: this.domain.userData.customerNumber;
+            customerType: this.domain.userData.customerType;
+            partNumber: this.domain.userData.partNumber;
+            productModelNum: this.domain.userData.productModelNum;
+            lotNumber: this.domain.userData.lotNumber;
+            serialNum: this.domain.userData.serialNum;
             chDateAwareFrom: chDateAwareFrom;
             chDateAwareTo: chDateAwareTo;
             dateOfIncidentFrom: dateOfIncidentFrom;
             dateOfIncidentTo: dateOfIncidentTo;
-            selectedStatus: this.domain.userData.selectedStatus,
+            selectedStatus: this.domain.userData.selectedStatus;
             businessUnit: this.userData.businessUnit
         };
         this.chVoidComplaintQueryService.chGetVoidComplaintList(params).subscribe(data => {

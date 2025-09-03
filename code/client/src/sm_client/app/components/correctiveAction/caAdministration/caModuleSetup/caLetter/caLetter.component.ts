@@ -25,7 +25,7 @@ interface CaLetterRecordType extends CaLetterDTO {
   templateUrl: './caLetter.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxHtmlEditorModule,        FormsModule
     ]    
 })

@@ -38,7 +38,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule;
+        FormsModule,
         AssetNumberFindFormComponent
     ]    
 })

@@ -6,9 +6,9 @@
 /*
 import { Warehouse } from "./warehouse.component";
 
-    name: 'app.codemaintenance.warehouse',
-    url: '/warehouse',
-    component: Warehouse;
+    name: 'app.codemaintenance.warehouse';
+    url: '/warehouse';
+    component: Warehouse,
     abstract: true
 }*/
 

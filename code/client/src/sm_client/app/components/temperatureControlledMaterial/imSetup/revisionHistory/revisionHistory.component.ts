@@ -21,7 +21,7 @@ import {ImSetup} from "src/sm_client/app/common/dataservice/domain/imSetup.model
     templateUrl: './revisionHistory.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

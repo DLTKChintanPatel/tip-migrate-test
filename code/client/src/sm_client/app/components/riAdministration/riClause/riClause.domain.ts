@@ -52,7 +52,7 @@ export class RiClauseDomain extends EventQueueService<RiClauseDomainEventTypes, 
         this.queryData = {
             active: true;
             usingChildren: false;
-            clauseCode: "",
+            clauseCode: "";
             clauseDesc: ""
         };
         this.recordEdited = false;
@@ -162,7 +162,7 @@ export class RiClauseDomain extends EventQueueService<RiClauseDomainEventTypes, 
         this.queryData = {
             active: true;
             usingChildren !: false;
-            clauseCode: "",
+            clauseCode: "";
             clauseDesc: ""
         };
     }

@@ -4,7 +4,7 @@ import { PartCriticalityCode } from './partCriticalityCode.component';
 
 export const partCriticalityCodeRoute: Route = {
   path: 'partcriticalitycode',
-  component: PartCriticalityCode;
+  component: PartCriticalityCode,
   children: [] // Abstract state converted to parent route with children
 };
 

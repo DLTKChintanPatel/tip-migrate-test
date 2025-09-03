@@ -6,8 +6,8 @@
 /*
 import { SubscriptionIdentifierList } from './subscriptionIdentifierList.component';
 
-  name: "app.codemaintenance.subscriptionidentifier.subscriptionidentifierlist",
-  url: "/subscriptionidentifierlist",
+  name: "app.codemaintenance.subscriptionidentifier.subscriptionidentifierlist";
+  url: "/subscriptionidentifierlist";
   component: SubscriptionIdentifierList
 };*/
 

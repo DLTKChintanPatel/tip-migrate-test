@@ -6,8 +6,8 @@
 /*
 import {ProcessToCommonRelationList} from './amProcessToCommonRelationList.component';
 
-  name: "app.amprocesstocommonrelation.amprocesscodelist",
-  url: "/amprocesscodelist",
+  name: "app.amprocesstocommonrelation.amprocesscodelist";
+  url: "/amprocesscodelist";
   component: ProcessToCommonRelationList
 };*/
 

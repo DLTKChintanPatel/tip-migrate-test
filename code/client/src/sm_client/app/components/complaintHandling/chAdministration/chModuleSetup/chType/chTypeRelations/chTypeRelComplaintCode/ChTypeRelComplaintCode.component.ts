@@ -30,7 +30,7 @@ import { GComplaintCode } from 'src/sm_client/app/common/dataservice/domain/gCom
     templateUrl: './ChTypeRelComplaintCode.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

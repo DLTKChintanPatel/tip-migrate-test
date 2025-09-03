@@ -6,8 +6,8 @@
 /*
 import { ChTypeListComponent } from "./chTypeList.component";
 
-    name: 'app.chtype.chtypelist',
-    url: '/chtypelist',
+    name: 'app.chtype.chtypelist';
+    url: '/chtypelist';
     component: ChTypeListComponent
 }*/
 

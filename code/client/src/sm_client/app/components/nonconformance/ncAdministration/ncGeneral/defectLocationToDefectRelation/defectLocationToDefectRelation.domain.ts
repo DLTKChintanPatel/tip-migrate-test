@@ -32,6 +32,7 @@ export class DefectLocationToDefectRelationDomain extends EventQueueService<Defe
     tabInfoList: TabInfo[];
     viewOnly: boolean;
     defectLocationDefectData: DefectLocationDefectRelDTO[];
+
     constructor () {
         super();
         this.buIndependent = false;

@@ -18,7 +18,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './correctiveActionCodeFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })
@@ -82,12 +82,12 @@ export class CorrectiveActionCodeFormView extends CorrectiveActionCodeCommonCont
 
     createNewRecord() {
         this.record = {
-            businessUnit: this.domain.newRecord ? this.userData.businessUnit : null,
-            ncTrace: "F",
-            caTrace: "F",
-            chTrace: "F",
-            appliesToFracas: "F",
-            appliesToSpr: "F",
+            businessUnit: this.domain.newRecord ? this.userData.businessUnit : null;
+            ncTrace: "F";
+            caTrace: "F";
+            chTrace: "F";
+            appliesToFracas: "F";
+            appliesToSpr: "F";
             correctCode: null;
             correctLongDesc: null;
             RStatus: null;

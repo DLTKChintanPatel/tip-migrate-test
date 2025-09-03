@@ -6,8 +6,8 @@
 /*
 import {SnProcessReportTypeList} from './snProcessReportTypeList.component';
 
-  name: "app.snprocreporttype.snprocreporttypelist",
-  url: "/snprocreporttypelist",
+  name: "app.snprocreporttype.snprocreporttypelist";
+  url: "/snprocreporttypelist";
   component: SnProcessReportTypeList
 };*/
 

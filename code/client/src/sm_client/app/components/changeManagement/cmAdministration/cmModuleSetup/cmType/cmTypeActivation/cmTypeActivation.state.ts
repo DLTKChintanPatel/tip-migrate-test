@@ -6,8 +6,8 @@
 /*
 import { CmTypeActivationComponent } from "./cmTypeActivation.component";
 
-  name: "app.cmtype.cmtypeactivation",
-  url: "/cmtypeactivation",
+  name: "app.cmtype.cmtypeactivation";
+  url: "/cmtypeactivation";
   component: CmTypeActivationComponent
 };*/
 

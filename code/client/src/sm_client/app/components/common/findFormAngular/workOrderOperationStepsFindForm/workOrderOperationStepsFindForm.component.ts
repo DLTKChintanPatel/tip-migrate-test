@@ -20,7 +20,7 @@ import { FindFormGWorkOrderOperationStepsDTO } from 'src/sm_client/app/common/da
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,
         FormsModule
     ]
 })

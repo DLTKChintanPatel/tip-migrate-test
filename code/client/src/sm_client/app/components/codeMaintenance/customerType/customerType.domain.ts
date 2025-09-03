@@ -55,13 +55,13 @@ export class CustomerTypeDomain extends EventQueueService<DomainEventTypes, any>
         this.queryData = {
             active: true;
             usingChildren: false;
-            customerType: "",
+            customerType: "";
             customerTypeDesc: ""
         };
         this.userData = {
             active: true;
             usingChildren: false;
-            customerType: "",
+            customerType: "";
             customerTypeDesc: ""
         };
     }

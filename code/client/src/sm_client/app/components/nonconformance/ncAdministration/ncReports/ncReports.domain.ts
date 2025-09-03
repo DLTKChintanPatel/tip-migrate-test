@@ -23,6 +23,6 @@ export class NcReportsDomain  {
 }
 
 export type ReportType = {
-    value?: string;
+    value?: string,
     text?: string
 }

@@ -28,7 +28,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         CommonModule,
         LoginIdFindFormModule,
         TipInfoDrilldownModule,
-        TipDateFieldModule;
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         NcEscalationFormView

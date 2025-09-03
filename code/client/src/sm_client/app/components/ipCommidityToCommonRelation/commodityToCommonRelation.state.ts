@@ -6,9 +6,9 @@
 /*
 import {CommodityToCommonRelation} from './commodityToCommonRelation.component';
 
-  name: "app.ipcommoditytocommonrelation",
-  url: "/ipcommoditytocommonrelation",
-  component: CommodityToCommonRelation;
+  name: "app.ipcommoditytocommonrelation";
+  url: "/ipcommoditytocommonrelation";
+  component: CommodityToCommonRelation,
   abstract: true
 };*/
 

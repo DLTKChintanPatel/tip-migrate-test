@@ -22,7 +22,7 @@ import * as lodash from 'lodash';
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule;
+        FormsModule,
         TipAttachmentBarComponent
     ]    
 })

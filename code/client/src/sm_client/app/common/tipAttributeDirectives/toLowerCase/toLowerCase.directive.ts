@@ -7,7 +7,7 @@ import * as lodash from 'lodash';
     standalone: true
 })
 export class ToLowerCaseDirective {
-    @Input() toLowerCase: boolean,
+    @Input() toLowerCase: boolean;
 
     constructor(private el: ElementRef, private control: NgControl) { }
 

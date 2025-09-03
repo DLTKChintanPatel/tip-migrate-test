@@ -6,8 +6,8 @@
 /*
 import {BinLocationList} from './binLocationList.component';
 
-  name: "app.codemaintenance.binlocation.binlocationlist",
-  url: "/binlocationlist",
+  name: "app.codemaintenance.binlocation.binlocationlist";
+  url: "/binlocationlist";
   component: BinLocationList
 }*/
 

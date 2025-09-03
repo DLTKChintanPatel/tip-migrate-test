@@ -6,8 +6,8 @@
 /*
 import {NcDailyActivityLog} from './ncDailyActivityLog.component';
 
-  name: "app.ncreports.ncdailyactivitylog",
-  url: "/ncdailyactivitylog",
+  name: "app.ncreports.ncdailyactivitylog";
+  url: "/ncdailyactivitylog";
   component: NcDailyActivityLog
 };*/
 

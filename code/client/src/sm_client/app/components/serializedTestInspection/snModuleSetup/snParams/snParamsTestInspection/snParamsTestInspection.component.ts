@@ -14,7 +14,7 @@ import { SnParamsTestInspectionService } from './snParamsTestInspection.service'
     templateUrl: './snParamsTestInspection.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

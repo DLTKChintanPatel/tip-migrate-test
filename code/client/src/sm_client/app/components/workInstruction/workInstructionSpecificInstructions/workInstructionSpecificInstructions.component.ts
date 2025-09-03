@@ -25,7 +25,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 @Component({
 	selector: 'work-instruction-specific-instructions',
     templateUrl: './workInstructionSpecificInstructions.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,
@@ -36,7 +36,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         WorkOrderFindFormComponent,
         RouteCodeFindFormComponent,
         OperationFindFormComponent,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         TipAttributeDirectivesModule
     ]
   })

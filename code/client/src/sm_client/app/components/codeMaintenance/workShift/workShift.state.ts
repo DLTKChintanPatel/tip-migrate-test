@@ -6,9 +6,9 @@
 /*
 import {WorkShift} from "./workShift.component";
 
-    name: "app.codemaintenance.workshift",
-    url: "/workshift",
-    component: WorkShift;
+    name: "app.codemaintenance.workshift";
+    url: "/workshift";
+    component: WorkShift,
     abstract: true
 };*/
 

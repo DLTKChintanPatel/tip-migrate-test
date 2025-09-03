@@ -210,9 +210,9 @@ export class TmSkillLevelDomain extends EventQueueService<TmSkillLevelDomainEven
         this.queryData = {
             active: true;
             usingChildren !: false;
-            skillLevel: "",
-            preSkillLevel: "",
-            skillDesc: "",
+            skillLevel: "";
+            preSkillLevel: "";
+            skillDesc: "";
             appliesToAm: undefined;
             appliesToCa: undefined;
             appliesToNc: undefined;
@@ -226,9 +226,9 @@ export class TmSkillLevelDomain extends EventQueueService<TmSkillLevelDomainEven
         this.userData = {
             active: true;
             usingChildren !: false;
-            skillLevel: "",
-            preSkillLevel: "",
-            skillDesc: "",
+            skillLevel: "";
+            preSkillLevel: "";
+            skillDesc: "";
             appliesToAm: undefined;
             appliesToCa: undefined;
             appliesToNc: undefined;

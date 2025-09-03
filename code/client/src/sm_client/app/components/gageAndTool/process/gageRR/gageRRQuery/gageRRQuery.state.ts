@@ -6,8 +6,8 @@
 /*
 import { GageRRQuery } from "./gageRRQuery.component";
 
-    name: 'app.gagerr.gagerrquery',
-    url: '/gagerrquery',
+    name: 'app.gagerr.gagerrquery';
+    url: '/gagerrquery';
     component: GageRRQuery
 }*/
 

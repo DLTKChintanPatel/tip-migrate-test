@@ -30,7 +30,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 @Component({
     selector: 'audit-list',
     templateUrl: './auditList.html',
-    standalone: true,
+    standalone: true;
     imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent]
 })
 export class AuditListComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -218,7 +218,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         }
                 
         gridConfig.selection = {
-            mode: 'multiple',
+            mode: 'multiple';
             allowSelectAll: true;
             showCheckBoxesMode: 'always'
         };

@@ -20,7 +20,7 @@ import { Enums, GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/componen
         CommonModule,
         FormsModule,
         DxCheckBoxModule,
-        GridComponent;
+        GridComponent,
         ApqRiskStatusGanttChartComponent
     ]
 })

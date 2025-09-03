@@ -18,7 +18,7 @@ import * as lodash from 'lodash';
     templateUrl: './workShiftFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],})
 
@@ -85,7 +85,7 @@ export class WorkShiftFormView extends WorkShiftCommonController implements OnIn
 
     getNewWorkShiftRecord() {
         return {
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             revisedBy: this.userData.loginId
         }
     }

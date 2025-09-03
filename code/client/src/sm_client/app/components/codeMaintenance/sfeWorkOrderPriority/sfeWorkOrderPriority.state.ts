@@ -6,9 +6,9 @@
 /*
 import {SfeWorkOrderPriority} from './sfeWorkOrderPriority.component';
 
-  name: "app.codemaintenance.sfeworkorderpriority",
-  url: "/sfeworkorderpriority",
-  component: SfeWorkOrderPriority;
+  name: "app.codemaintenance.sfeworkorderpriority";
+  url: "/sfeworkorderpriority";
+  component: SfeWorkOrderPriority,
   abstract: true
 };*/
 

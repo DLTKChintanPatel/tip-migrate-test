@@ -55,7 +55,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         TipAttachmentBarComponent,
         TipZoomMemoFormComponent,
         DxHtmlEditorModule,
-        GridComponent;
+        GridComponent,
         FormsModule
     ]    
 })
@@ -346,13 +346,13 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	getTaskPlanGridConfig(): TipGridConfig<CaTaskPlanDTO> {
 		const params: TaskPlanUtilParamsType<CaTaskPlanComponent> = {
 			parentComponent: this;
-			module: "CA",
-			container: this.caTaskPlanGridContainer,
-			gridCanEdit: this.gridCanEdit,
+			module: "CA";
+			container: this.caTaskPlanGridContainer;
+			gridCanEdit: this.gridCanEdit;
 			columns: this.caTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.caData, 
 				this.caPwadmin, this.caRecord),
-			taskPlanGridDataName: "caTaskPlanGridData",
-			taskPlanGridName: "caTaskPlanGrid",
+			taskPlanGridDataName: "caTaskPlanGridData";
+			taskPlanGridName: "caTaskPlanGrid";
 			gridHelper: this.caTaskPlanGridHelper
 		}
 		//Load default config for Task Plan Grid Component
@@ -1274,8 +1274,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			datagrid.byKey(key).then(data => {
                 this.infoDrillDown.loadComponent().then(element => {
                         element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, {
-							drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-							drilldownValue: data.assignTo,
+							drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+							drilldownValue: data.assignTo;
 							businessUnit: data.businessUnit
                         });
                     })
@@ -1290,8 +1290,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			datagrid.byKey(key).then(data => {
                 this.infoDrillDown.loadComponent().then(element => {
                         element.showInfoDrilldown(this.vari[0].COMPLETED_BY, {
-							drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-							drilldownValue: data.verifiedBy,
+							drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+							drilldownValue: data.verifiedBy;
 							businessUnit: data.businessUnit
                         });
                     })
@@ -1368,19 +1368,19 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.tpsn == savedRow.tpsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 this.taskInsAttachment.settings.dmWhereUsedDTOList.push({
-					prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
-					attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-					moduleType: this.taskInsAttachment.settings.moduleType,
-					businessUnit: this.taskInsAttachment.settings.businessUnit,
+					prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0;
+					attachmentGrp: savedRow.attachGrpTaskPlan ?? 0;
+					moduleType: this.taskInsAttachment.settings.moduleType;
+					businessUnit: this.taskInsAttachment.settings.businessUnit;
 					...this.taskInsAttachment.settings.additionalDmWhereUsedData
                 });
             }
             if (!prevRow || savedRow.attachGrpFollowup != prevRow.attachGrpFollowup) {
                 this.followUpAttachment.settings.dmWhereUsedDTOList.push({
-					prevAttachGrp: prevRow ? prevRow.attachGrpFollowup : 0,
-					attachmentGrp: savedRow.attachGrpFollowup ?? 0,
-					moduleType: this.followUpAttachment.settings.moduleType,
-					businessUnit: this.followUpAttachment.settings.businessUnit,
+					prevAttachGrp: prevRow ? prevRow.attachGrpFollowup : 0;
+					attachmentGrp: savedRow.attachGrpFollowup ?? 0;
+					moduleType: this.followUpAttachment.settings.moduleType;
+					businessUnit: this.followUpAttachment.settings.businessUnit;
 					...this.followUpAttachment.settings.additionalDmWhereUsedData
                 });
             }

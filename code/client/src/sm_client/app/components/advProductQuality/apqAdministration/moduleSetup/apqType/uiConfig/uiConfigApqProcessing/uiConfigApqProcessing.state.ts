@@ -6,8 +6,8 @@
 /*
 import { ApqProcessingComponent } from 'src/sm_client/app/components/advProductQuality/apqProcessing/apqProcessing.component';
 
-  name: "app.apqtype.apqtypeuiconfig.apqprocessing",
-  url: "/apqprocessing",
+  name: "app.apqtype.apqtypeuiconfig.apqprocessing";
+  url: "/apqprocessing";
   component: ApqProcessingComponent
 };*/
 

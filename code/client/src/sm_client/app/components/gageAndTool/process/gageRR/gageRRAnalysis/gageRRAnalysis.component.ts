@@ -16,7 +16,7 @@ import { GageRRAnalysisService } from "./gageRRAnalysis.service";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
 })

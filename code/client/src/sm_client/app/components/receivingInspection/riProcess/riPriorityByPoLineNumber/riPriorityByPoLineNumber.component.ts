@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent;
+    GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent
   ]
   })
@@ -72,7 +72,7 @@ export class RiPriorityByPoLineNumber extends BaseComponentController implements
 
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : RiPriorityDeleteRequestDTO  = {
-            riPrioritySn: this.domain.currentSelectedRecord.riPrioritySn,
+            riPrioritySn: this.domain.currentSelectedRecord.riPrioritySn;
             businessUnit: this.domain.currentSelectedRecord.businessUnit
         };
 

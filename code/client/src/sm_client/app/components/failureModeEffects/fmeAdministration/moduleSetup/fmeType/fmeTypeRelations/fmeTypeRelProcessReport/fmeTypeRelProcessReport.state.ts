@@ -6,8 +6,8 @@
 /*
 import { FmeTypeRelProcessReportComponent } from './fmeTypeRelProcessReport.component';
 
-  name: "app.fmetype.fmetyperelations.fmetyperelprocessreport",
-  url: "/fmetyperelprocessreport",
+  name: "app.fmetype.fmetyperelations.fmetyperelprocessreport";
+  url: "/fmetyperelprocessreport";
   component: FmeTypeRelProcessReportComponent
 };*/
 

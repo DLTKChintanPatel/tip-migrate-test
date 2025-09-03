@@ -20,7 +20,7 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
     templateUrl: './chLetterTypeIntroduction.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxHtmlEditorModule,        DxCheckBoxModule,        FormsModule
     ]    
 })

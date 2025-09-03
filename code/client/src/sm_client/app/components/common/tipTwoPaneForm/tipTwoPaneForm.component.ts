@@ -13,7 +13,7 @@ import { showModal, hideModal } from '../../../utils/htmlComponentUtils';
   templateUrl: './tipTwoPaneForm.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

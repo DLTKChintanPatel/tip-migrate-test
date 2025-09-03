@@ -24,7 +24,7 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
         LocationToWorkCenterRelationResultModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule;
+        GenericCodeMaintenanceTabsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

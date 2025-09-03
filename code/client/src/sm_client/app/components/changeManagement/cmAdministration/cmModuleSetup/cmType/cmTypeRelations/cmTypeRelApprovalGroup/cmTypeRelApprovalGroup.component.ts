@@ -30,7 +30,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
     templateUrl: './cmTypeRelApprovalGroup.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

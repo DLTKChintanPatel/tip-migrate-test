@@ -17,7 +17,7 @@ export class SpcPastResultsCodeDomain implements DomainInterface{
     firstLoad: boolean;
     mapSource: any;
     readOnly: boolean;
-    standalone: boolean,
+    standalone: boolean;
     query: any;
     userData: any;
 

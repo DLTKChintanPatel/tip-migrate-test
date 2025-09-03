@@ -8,8 +8,8 @@
 
 import { BidCalculatorComponent } from "./bidCalculator.component";
 
-    name: "app.suppliermanagement.bidcalculator",
-    url: "/bidcalculator",
+    name: "app.suppliermanagement.bidcalculator";
+    url: "/bidcalculator";
     component: BidCalculatorComponent
 };
 */

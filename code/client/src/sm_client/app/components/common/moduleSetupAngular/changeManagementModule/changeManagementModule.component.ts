@@ -49,7 +49,7 @@ export interface cmPwadminExtended extends Omit<CmPwadmin, cmPwadminBooleanKeys>
     templateUrl: './changeManagementModule.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })

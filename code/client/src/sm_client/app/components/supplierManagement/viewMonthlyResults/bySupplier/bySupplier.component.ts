@@ -19,7 +19,7 @@ import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supp
     templateUrl: './bySupplier.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 export class BySupplier extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{

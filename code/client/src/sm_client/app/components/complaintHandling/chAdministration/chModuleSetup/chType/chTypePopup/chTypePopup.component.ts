@@ -17,7 +17,7 @@ import { POP_UP_5_WHY_TITLES } from "src/sm_client/app/components/common/enums-a
 	templateUrl: './chTypePopup.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
   })

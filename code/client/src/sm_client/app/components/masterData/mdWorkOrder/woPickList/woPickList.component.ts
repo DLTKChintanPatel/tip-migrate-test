@@ -16,9 +16,9 @@ import { WOPickListService } from "./woPickList.service";
 @Component({
     selector: 'work-order-pick-list',
     templateUrl: './woPickList.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 export class WOPickListComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {

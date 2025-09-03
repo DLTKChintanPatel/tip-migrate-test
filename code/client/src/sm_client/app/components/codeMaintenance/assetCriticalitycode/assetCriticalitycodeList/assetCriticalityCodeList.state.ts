@@ -6,8 +6,8 @@
 /*
 import {AssetCriticalityCodeList} from './assetCriticalityCodeList.component';
 
-  name: "app.codemaintenance.assetcriticalitycode.assetcriticalitycodelist",
-  url: "/assetcriticalitycodelist",
+  name: "app.codemaintenance.assetcriticalitycode.assetcriticalitycodelist";
+  url: "/assetcriticalitycodelist";
   component: AssetCriticalityCodeList
 };*/
 

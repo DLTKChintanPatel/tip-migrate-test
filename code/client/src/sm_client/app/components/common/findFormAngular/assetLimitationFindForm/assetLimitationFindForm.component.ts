@@ -20,7 +20,7 @@ import { AssetLimitationResponseDTO } from 'src/sm_client/app/common/dataservice
         CommonModule,
         FindFormButtonRowComponent,
         FormsModule,
-        FindFormComponent;
+        FindFormComponent,
         FindFormGridComponent
     ]
 })

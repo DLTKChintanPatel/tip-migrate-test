@@ -6,9 +6,9 @@
 /*
 import {AssetCategory} from './assetCategory.component';
 
-  name: "app.codemaintenance.assetcategory",
-  url: "/assetcategory",
-  component: AssetCategory;
+  name: "app.codemaintenance.assetcategory";
+  url: "/assetcategory";
+  component: AssetCategory,
   abstract: true
 };*/
 

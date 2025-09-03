@@ -33,7 +33,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     templateUrl: './sfeDashboard.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })
@@ -741,7 +741,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
 
     showLoginFindFormModal() {
         let params = {
-            supplierSiteCodeMap: this.userData.supplierSiteCodeMap,
+            supplierSiteCodeMap: this.userData.supplierSiteCodeMap;
             supervisor         !: this.userData.loginId;
         };
         this.operatorAssignLoginIdFindForm.loadComponent().then((element) => {

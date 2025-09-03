@@ -65,7 +65,7 @@ type cureType = {
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule;
+        FormsModule,
         TipZoomMemoFormComponent
     ]
 })

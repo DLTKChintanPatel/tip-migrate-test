@@ -6,8 +6,8 @@
 /*
 import { ChLoginIdRelationComponent } from './chLoginIdRelation.component';
 
-  name: "app.approvalgroup.approvalgroupformview.chloginidrelation",
-  url: "/chloginidrelation",
+  name: "app.approvalgroup.approvalgroupformview.chloginidrelation";
+  url: "/chloginidrelation";
   component: ChLoginIdRelationComponent
 };*/
 

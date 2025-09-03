@@ -10,7 +10,7 @@ import {Fracas} from './fracas.component';
 
 @NgModule({
     imports: [
-        CommonModule;
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         FracasQueryModule,

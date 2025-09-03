@@ -20,7 +20,7 @@ import { GKeyword } from 'src/sm_client/app/common/dataservice/domain/gKeyword.m
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,
         FormsModule
     ]
 })

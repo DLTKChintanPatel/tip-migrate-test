@@ -6,8 +6,8 @@
 /*
 import { IpSkipLotFormView } from "../ipSkipLotFormView/ipSkipLotFormView.component";
 
-    name: "app.ipskiplot.ipskiplotformview",
-    url: "/ipskiplotformview",
+    name: "app.ipskiplot.ipskiplotformview";
+    url: "/ipskiplotformview";
     component: IpSkipLotFormView
 }*/
 

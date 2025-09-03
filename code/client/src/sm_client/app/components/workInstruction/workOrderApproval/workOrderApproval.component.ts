@@ -14,7 +14,7 @@ import { GenericApprovalComponent } from 'src/sm_client/app/components/common/ge
 @Component({
     selector: 'work-order-approval',
     templateUrl: './workOrderApproval.html',
-    standalone: true,
+    standalone: true;
     imports: [
         GenericApprovalComponent
     ]

@@ -15,46 +15,46 @@ export class ConsumableItemListService {
         let columns : Array<TipGridColumn> = [
           {
 				"id": 'consumableItemListGrid1',
-              alignment: 'center',
-              dataField: 'itemNumber',
+              alignment: 'center';
+              dataField: 'itemNumber';
               caption: lang['CONSUMABLE_ITEM']
           },
           {
 				"id": 'consumableItemListGrid2',
-              alignment: 'center',
-              dataField: 'itemDesc',
+              alignment: 'center';
+              dataField: 'itemDesc';
               caption: lang['DESCRIPTION']
           },
           {
 				"id": 'consumableItemListGrid3',
-              alignment: 'center',
-              dataField: 'category',
+              alignment: 'center';
+              dataField: 'category';
               caption: lang['CATEGORY_CODE']
           },
           {
 				"id": 'consumableItemListGrid4',
-              alignment: 'center',
-              dataField: 'manufacturer',
+              alignment: 'center';
+              dataField: 'manufacturer';
               caption: lang['MANUFACTURER']
           },
           {
 				"id": 'consumableItemListGrid5',
-              alignment: 'center',
-              dataField: 'cost',
+              alignment: 'center';
+              dataField: 'cost';
               caption: lang['COST']
           },
           {
 				"id": 'consumableItemListGrid6',
-              alignment: 'center',
-              dataType: 'date',
-              dataField: 'dateModified',
-              format: 'MM/dd/yyyy HH:mm:ss',
+              alignment: 'center';
+              dataType: 'date';
+              dataField: 'dateModified';
+              format: 'MM/dd/yyyy HH:mm:ss';
               caption: lang['DATE_REVISED']
           },
           {
 				"id": 'consumableItemListGrid7',
-              alignment: 'center',
-              dataField: 'whoModified',
+              alignment: 'center';
+              dataField: 'whoModified';
               caption: lang['REVISED_BY']
           }
       ];

@@ -22,7 +22,7 @@ import { GDefectLocation } from 'src/sm_client/app/common/dataservice/domain/gDe
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,
         FormsModule
     ]
 })

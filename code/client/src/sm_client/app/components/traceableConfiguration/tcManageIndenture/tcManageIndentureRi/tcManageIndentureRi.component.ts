@@ -15,9 +15,9 @@ import {RiRecord} from "src/sm_client/app/common/dataservice/domain/riRecord.mod
 @Component({
     selector: 'tc-manage-indenture-ri',
     templateUrl: './tcManageIndentureRi.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 

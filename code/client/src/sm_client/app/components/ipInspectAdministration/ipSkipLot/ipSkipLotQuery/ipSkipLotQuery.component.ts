@@ -24,7 +24,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     templateUrl: './ipSkipLotQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipDateFieldModule,        DxCheckBoxModule,        FormsModule
     ]    
 })

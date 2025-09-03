@@ -6,8 +6,8 @@
 /*
 import { PassOrFailCodeRelationComponent } from './passOrFailCodeRelation.component';
 
-  name: "app.amtype.amtyperelations.passorfailcoderelation",
-  url: "/passorfailcoderelation",
+  name: "app.amtype.amtyperelations.passorfailcoderelation";
+  url: "/passorfailcoderelation";
   component: PassOrFailCodeRelationComponent
 };*/
 

@@ -6,8 +6,8 @@
 /*
 import {SampleMethodFormView} from './sampleMethodFormView.component';
 
-  name: "app.codemaintenance.samplemethod.samplemethodformview",
-  url: "/samplemethodformview",
+  name: "app.codemaintenance.samplemethod.samplemethodformview";
+  url: "/samplemethodformview";
   component: SampleMethodFormView
 };*/
 

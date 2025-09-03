@@ -100,7 +100,7 @@ export interface NonconformanceListDto  {
 @Component({
     selector: 'ip-inspect-result',
     templateUrl: './ipInspectResult.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule,
@@ -113,7 +113,7 @@ export interface NonconformanceListDto  {
         MemoTextFindFormComponent,
         TipZoomMemoFormComponent,
         TipAuditTrailComponent,
-        TipUidFormComponent;
+        TipUidFormComponent,
         SpcPastResultsDetailsStandaloneComponent
     ]
 })
@@ -2453,7 +2453,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     doDownload () {
         this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             this.tipDownloadFileComponent.downloadFileFromServer({method!: "POST";
-            name: 'ip/downloadCSV',
+            name: 'ip/downloadCSV';
             fields: { 'data': JSON.stringify(this.prepParamsForReport()) }});
         });
     }
@@ -3036,23 +3036,23 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             let attachListToCombine: AttachmentRequestDTO[] = [];
             if(this.inspectionData.ipTypeObj.critInstToNc === 'T') {
                 let attachment = {
-                    attachmentGrp: criterion.attachmentGrp ? criterion.attachmentGrp : 0,
-                    businessUnit: criterion.businessUnit ? criterion.businessUnit : "",
+                    attachmentGrp: criterion.attachmentGrp ? criterion.attachmentGrp : 0;
+                    businessUnit: criterion.businessUnit ? criterion.businessUnit : "";
                     moduleType: "IP"
                 };
                 attachListToCombine.push(attachment);
             }
             if(this.inspectionData.ipTypeObj.critRmrkToNc === 'T') {
                 let attachment = {
-                    attachmentGrp: criterion.resultAttachmentGrp ? criterion.resultAttachmentGrp : 0,
-                    businessUnit: criterion.businessUnit ? criterion.businessUnit : "",
+                    attachmentGrp: criterion.resultAttachmentGrp ? criterion.resultAttachmentGrp : 0;
+                    businessUnit: criterion.businessUnit ? criterion.businessUnit : "";
                     moduleType: "IP"
                 }
                 attachListToCombine.push(attachment);
             }
             let list: CombineAttachmentRequestDTO = {
                 attachListToCombine: attachListToCombine;
-                destBusinessUnit: criterion.businessUnit,
+                destBusinessUnit: criterion.businessUnit;
                 destModuleType: "NC"
             }
             allAttachListToCombine.push(list);

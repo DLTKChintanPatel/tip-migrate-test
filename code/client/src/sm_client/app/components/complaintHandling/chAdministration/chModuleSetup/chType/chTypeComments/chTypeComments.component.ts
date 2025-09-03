@@ -24,7 +24,7 @@ import { ChTypeCommentsService } from "./chTypeComments.service";
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule;
+        FormsModule,
         TipAttachmentBarComponent
     ]    
 })

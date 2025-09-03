@@ -25,7 +25,7 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent;
+        GridComponent,
         FormsModule
     ]
 })
@@ -35,6 +35,7 @@ export class FmeProcessReportTypeList extends FmeProcessReportTypeCommonControll
     angularDataService: AngularDataService;
     navigationService: NavigationService;
     vari: any[];
+
     gridListConfig: TipGridConfig<any>;
     gridListContainer: string;
     gridListGenericName: string;

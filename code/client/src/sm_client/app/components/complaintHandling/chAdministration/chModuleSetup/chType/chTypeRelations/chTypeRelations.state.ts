@@ -6,9 +6,9 @@
 /*
 import { ChTypeRelationsComponent } from "./chTypeRelations.component";
 
-    name: 'app.chtype.chtyperelations',
-    url: '/chtyperelations',
-    component: ChTypeRelationsComponent;
+    name: 'app.chtype.chtyperelations';
+    url: '/chtyperelations';
+    component: ChTypeRelationsComponent,
     abstract: true
 }*/
 

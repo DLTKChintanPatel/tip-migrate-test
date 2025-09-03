@@ -35,7 +35,7 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         FormsModule,
-        GridComponent;
+        GridComponent,
         StandardDispositionFindFormComponent
     ]    
 })

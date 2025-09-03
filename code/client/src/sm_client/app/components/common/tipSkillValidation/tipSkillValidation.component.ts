@@ -29,7 +29,7 @@ const USER = new WeakMap();
         FormsModule,
         GridComponent,
         TipAttachmentBarComponent,
-        TipTwoPaneFormComponent;
+        TipTwoPaneFormComponent,
         TipInfoDrilldownComponent
     ]
 })
@@ -443,7 +443,7 @@ export type SkillValidationParams = {
 
 type SkillLevelValidationResponse = {
     validation: boolean;
-    overrideComments?: string;
-    attachmentGrp?: number;
+    overrideComments?: string,
+    attachmentGrp?: number,
     whoApproved?: string
 }// Missing CommonModule export

@@ -83,7 +83,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipTwoPaneFormModule,
         TipAttributeDirectivesModule,
         ProcedureCodeFindFormModule,
-        NcTypeListModalModule;
+        NcTypeListModalModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         AssetNumberFindFormModule,

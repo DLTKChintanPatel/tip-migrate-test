@@ -18,7 +18,7 @@ import { OptionsService } from "./options.service";
     templateUrl: "./options.html",
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

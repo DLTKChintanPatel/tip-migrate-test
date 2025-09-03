@@ -18,9 +18,9 @@ import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
 @Component({
   selector: 'tip-condition-format',
   templateUrl: './tip-condition-format.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],})
 export class TipConditionFormatComponent implements AfterViewInit {
@@ -537,7 +537,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
     formatGridRows<T>(e: RowPreparedEvent<T>, getterMap: Map<string, Function>, conditionalFormatMapKey: string)  {
         let formattingConditions = this.conditionFormatListComponent.getFormattingConditions();
         let styleApplied = {
-          background: "",
+          background: "";
           textColor: ""
         };
         let conditionalFormatMap = CONDITIONAL_FORMAT_COLUMN_MAP.get(conditionalFormatMapKey);

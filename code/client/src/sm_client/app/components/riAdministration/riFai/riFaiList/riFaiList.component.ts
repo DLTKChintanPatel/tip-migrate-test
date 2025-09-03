@@ -18,7 +18,7 @@ import { RiFaiListService } from './riFaiList.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         GridComponent
     ]
 })

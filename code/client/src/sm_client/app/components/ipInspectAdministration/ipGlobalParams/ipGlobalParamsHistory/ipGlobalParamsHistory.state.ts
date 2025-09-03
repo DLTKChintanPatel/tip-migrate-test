@@ -6,8 +6,8 @@
 /*
 import { IpGlobalParamsHistory } from "./ipGlobalParamsHistory.component";
 
-    name: "app.ipglobalparams.ipglobalparamshistory",
-    url: "/ipglobalparamshistory",
+    name: "app.ipglobalparams.ipglobalparamshistory";
+    url: "/ipglobalparamshistory";
     component: IpGlobalParamsHistory
   };*/
 

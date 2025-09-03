@@ -21,7 +21,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         ReassigneeFindFormComponent,
-        FormsModule;
+        FormsModule,
         LoginIdFindFormComponent
     ]    
   })

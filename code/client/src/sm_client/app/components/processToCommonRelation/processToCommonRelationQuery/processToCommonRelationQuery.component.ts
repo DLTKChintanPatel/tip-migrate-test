@@ -17,7 +17,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 @Component({
 	selector: 'process-to-common-relation-query',
 	templateUrl: './processToCommonRelationQuery.html',
-    standalone: true,
+    standalone: true;
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
     })
 export class ProcessToCommonRelationQuery extends BaseComponentController {

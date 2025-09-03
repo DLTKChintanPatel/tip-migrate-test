@@ -21,7 +21,7 @@ import { GProcessCode } from "src/sm_client/app/common/dataservice/domain/gProce
         CommonModule,
         FindFormButtonRowComponent,
         FormsModule,
-        FindFormComponent;
+        FindFormComponent,
         FindFormGridComponent
     ]
 })

@@ -6,9 +6,9 @@
 /*
 import { SourceListComponent } from "./sourceList.component";
 
-  name: "app.sourceinspection.sourcelist",
-  url: "/sourcelist",
-  component: SourceListComponent;
+  name: "app.sourceinspection.sourcelist";
+  url: "/sourcelist";
+  component: SourceListComponent,
   params: { data: null }
 };*/
 

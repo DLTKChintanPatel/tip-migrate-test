@@ -85,8 +85,8 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
         AP.set( this, {} );
         this.active = true;
         this.queryData = {
-            factoryCode: "",
-            factoryDesc: "",
+            factoryCode: "";
+            factoryDesc: "";
             appliesToAm: null;
             appliesToIp: null;
             appliesToRi: null;
@@ -96,8 +96,8 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
             usingChildren: false
         };
         this.userData = {
-            factoryCode: "",
-            factoryDesc: "",
+            factoryCode: "";
+            factoryDesc: "";
             appliesToAm: null;
             appliesToIp: null;
             appliesToRi: null;

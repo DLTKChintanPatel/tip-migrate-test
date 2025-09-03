@@ -173,13 +173,13 @@ export class PartGroupToCommonRelationDomain extends EventQueueService<PartGroup
 
     clearQueryData(){
         this.queryData = {
-            partGroup: "",
-            partGroupDesc: "",
+            partGroup: "";
+            partGroupDesc: "";
             usingChildren: false
         };
         this.userData = {
-            partGroup: "",
-            partGroupDesc: "",
+            partGroup: "";
+            partGroupDesc: "";
             usingChildren: false
         };
     }

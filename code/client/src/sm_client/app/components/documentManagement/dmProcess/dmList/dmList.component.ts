@@ -27,7 +27,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 
 @Component({
     templateUrl: './dmList.html',
-    standalone: true,
+    standalone: true;
     imports: [TipPivotGridComponent, QueryBuilderComponent, GridComponent],
     selector: 'dm-list'
 })

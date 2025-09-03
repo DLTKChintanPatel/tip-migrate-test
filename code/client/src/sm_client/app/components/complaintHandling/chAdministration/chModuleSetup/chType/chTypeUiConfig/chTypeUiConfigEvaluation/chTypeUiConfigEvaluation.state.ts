@@ -6,8 +6,8 @@
 /*
 import { ChEvaluationComponent } from "src/sm_client/app/components/complaintHandling/chEvaluation/chEvaluation.component";
 
-  name: "app.chtype.chtypeuiconfig.evaluation",
-  url: "/evaluation",
+  name: "app.chtype.chtypeuiconfig.evaluation";
+  url: "/evaluation";
   component: ChEvaluationComponent
 };*/
 

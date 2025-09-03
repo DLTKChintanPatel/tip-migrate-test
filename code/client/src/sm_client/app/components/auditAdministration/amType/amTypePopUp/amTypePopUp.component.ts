@@ -16,7 +16,7 @@ import { TIP_POPUP_IDS } from 'src/sm_client/app/components/common/enums-angular
     templateUrl: './amTypePopUp.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })
@@ -41,7 +41,7 @@ export class AmTypePopUpComponent extends AmTypeCommonController implements OnIn
     clickPreviewPopUp(isRequired?: String) {
         this.tipPopupComponent.loadComponent().then((element) => {
             let params: any = {
-                popupId: TIP_POPUP_IDS.AM_MARINE_LOCATION_POPUP,
+                popupId: TIP_POPUP_IDS.AM_MARINE_LOCATION_POPUP;
                 screenIsViewOnly: true;
                 isPreview: true;
                 isRequired:         (isRequired === 'T') ? true !: false;

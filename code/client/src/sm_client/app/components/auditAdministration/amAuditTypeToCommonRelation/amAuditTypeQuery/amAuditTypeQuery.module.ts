@@ -18,7 +18,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/co
         FormsModule,
         TipTrimSpaceModule,
         GenericCodeMaintenanceQueryModule,
-        GenericCodeMaintenanceQueryButtonRowModule;
+        GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

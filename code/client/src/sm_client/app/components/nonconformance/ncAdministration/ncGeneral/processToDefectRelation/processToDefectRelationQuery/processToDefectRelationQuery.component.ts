@@ -25,7 +25,7 @@ import { FormsModule } from '@angular/forms';
         GenericCodeMaintenanceComponent,
         FormsModule,
         GenericCodeMaintenanceQueryComponent,
-        ProcessFindFormComponent;
+        ProcessFindFormComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
   })

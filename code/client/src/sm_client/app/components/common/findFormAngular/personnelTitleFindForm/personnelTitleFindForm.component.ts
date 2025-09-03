@@ -20,7 +20,7 @@ import { AcPersonnelTitle } from 'src/sm_client/app/common/dataservice/domain/ac
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,
         FormsModule
     ]
 })

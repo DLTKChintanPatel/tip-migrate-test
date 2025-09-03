@@ -16,7 +16,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
         CommonModule,
         FormsModule,
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent;
+        GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
     ]
     

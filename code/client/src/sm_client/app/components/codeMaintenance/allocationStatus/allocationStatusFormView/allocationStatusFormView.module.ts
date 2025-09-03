@@ -20,7 +20,7 @@ import { DxTextBoxModule } from 'devextreme-angular';
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
         GridModule,
-        DxTextBoxModule;
+        DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         AllocationStatusFormView

@@ -34,7 +34,7 @@ import { FormsModule } from '@angular/forms';
         CommonModule,
         FormsModule,
         GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent;
+    GenericCodeMaintenanceFormViewComponent,
         GridComponent
     ]
 })
@@ -417,7 +417,7 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
         let params: RiSampleLevelSaveUpdateRequestDTO = {
             riMaster: recordCopy;
             isCreatingRiMaster: false;
-            riSampleLevelList: [ relationCopy ],
+            riSampleLevelList: [ relationCopy ];
             businessUnit: this.domain.record.businessUnit
         };
         params.riSampleLevelList[0].rStatus = "I";

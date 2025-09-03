@@ -26,7 +26,7 @@ import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/
     templateUrl: './gridView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 export class GridView extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{

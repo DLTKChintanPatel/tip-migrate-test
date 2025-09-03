@@ -22,9 +22,9 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 @Component({
 	selector: 'ri-maintenance-traceable-codes',
 	templateUrl: './riMaintenanceTraceableCodes.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],  })
 export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit  {

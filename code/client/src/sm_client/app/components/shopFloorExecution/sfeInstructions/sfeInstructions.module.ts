@@ -28,7 +28,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipQaUiModule,
         TipAttributeDirectivesModule,
         DxHtmlEditorModule,
-        TipZoomZoomImageModule;
+        TipZoomZoomImageModule,
         // SpecInstComponentModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([

@@ -18,7 +18,7 @@ export type TipAttachmentFileRef = {
   standalone: true
 })
 export class TipAttachmentBarFileInsertComponent implements OnInit {
-  @Input() settings: TipAttachmentSettings,
+  @Input() settings: TipAttachmentSettings;
   @Input() vari: any;
   @Input() attachments: ExtendedTipAttachment[];
   

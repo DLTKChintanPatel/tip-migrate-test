@@ -9,7 +9,7 @@ import {ExportClassificationFormViewModule} from './exportClassificationFormView
 
 @NgModule({
     imports: [
-        CommonModule;
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         ExportClassificationQueryModule,
         ExportClassificationListModule,

@@ -13,7 +13,7 @@ import { RskTypeActivationService } from './rskTypeActivation.svc';
 	templateUrl: './rskTypeActivation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

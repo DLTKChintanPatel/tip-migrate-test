@@ -20,7 +20,7 @@ import { RiCommonCriteriaService } from '../riCommonCriteria.service';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent;
+        GridComponent,
         FormsModule
     ]
 })

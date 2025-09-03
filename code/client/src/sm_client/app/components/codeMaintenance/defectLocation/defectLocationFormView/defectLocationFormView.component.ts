@@ -17,7 +17,7 @@ import { DefectLocationCommonController } from '../defectLocationCommon.controll
     templateUrl: './defectLocationFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

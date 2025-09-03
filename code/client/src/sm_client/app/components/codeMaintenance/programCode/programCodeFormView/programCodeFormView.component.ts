@@ -17,7 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './programCodeFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],})
 

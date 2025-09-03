@@ -12,7 +12,7 @@ import { BusinessUnitOracleInterfaceService } from "./businessUnitOracleInterfac
     templateUrl: './businessUnitOracleInterface.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

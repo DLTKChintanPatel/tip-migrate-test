@@ -6,8 +6,8 @@
 /*
 import { CmTrackingReport } from "./cmTrackingReport.component";
 
-    name: 'app.cmreports.cmtrackingreport',
-    url: '/cmtrackingreport',
+    name: 'app.cmreports.cmtrackingreport';
+    url: '/cmtrackingreport';
     component: CmTrackingReport
 }*/
 

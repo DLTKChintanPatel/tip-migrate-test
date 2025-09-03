@@ -57,7 +57,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DmApprovalsModule,
         DmWhereUsedModule,
         DmActionHistoryModule,
-        TipNavigationBarModule;
+        TipNavigationBarModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

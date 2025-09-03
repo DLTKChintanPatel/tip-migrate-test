@@ -4,7 +4,7 @@ import { DmType } from './dmType.component';
 
 export const dmTypeRoute: Route = {
   path: 'dmtype',
-  component: DmType;
+  component: DmType,
   children: [] // Abstract state converted to parent route with children
 };
 

@@ -6,8 +6,8 @@
 /*
 import { CmTypeRelTaskPlanTemplateComponent } from './cmTypeRelTaskPlanTemplate.component';
 
-  name: "app.cmtype.cmtyperelations.cmtypereltaskplantemplate",
-  url: "/cmtypereltaskplantemplate",
+  name: "app.cmtype.cmtyperelations.cmtypereltaskplantemplate";
+  url: "/cmtypereltaskplantemplate";
   component: CmTypeRelTaskPlanTemplateComponent
 };*/
 

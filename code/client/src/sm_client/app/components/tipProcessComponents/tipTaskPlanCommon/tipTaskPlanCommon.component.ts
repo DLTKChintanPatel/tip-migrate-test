@@ -47,7 +47,7 @@ export class TipTaskPlanCommonComponent {
     emitModlaClosedEvent (reason: string, okClicked: boolean): void {
         this.cleanUp();
         this.onReasonDateExtendedModalClosed.emit({
-            reason: reason,
+            reason: reason;
             okClicked: okClicked
         });
     }

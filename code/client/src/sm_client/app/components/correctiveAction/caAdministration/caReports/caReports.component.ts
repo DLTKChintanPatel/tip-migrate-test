@@ -18,7 +18,7 @@ import {CaReportsCommonController} from "./caReportsCommon.controller";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
   })

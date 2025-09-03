@@ -6,8 +6,8 @@
 /*
 import { ChTypeRelProductGroupComponent } from './ChTypeRelProductGroup.component';
 
-  name: "app.chtype.chtyperelations.chtyperelproductgroup",
-  url: "/chtyperelproductgroup",
+  name: "app.chtype.chtyperelations.chtyperelproductgroup";
+  url: "/chtyperelproductgroup";
   component: ChTypeRelProductGroupComponent
 };*/
 

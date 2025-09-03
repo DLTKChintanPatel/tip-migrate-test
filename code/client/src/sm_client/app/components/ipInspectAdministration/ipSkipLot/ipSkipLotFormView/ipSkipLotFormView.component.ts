@@ -34,7 +34,7 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
     templateUrl: './ipSkipLotFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

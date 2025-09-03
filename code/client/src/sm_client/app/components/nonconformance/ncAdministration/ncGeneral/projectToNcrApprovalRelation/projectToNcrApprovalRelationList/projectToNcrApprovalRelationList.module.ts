@@ -12,7 +12,7 @@ import { ProjectToNcrApprovalRelationList } from "./projectToNcrApprovalRelation
 
 @NgModule({
     imports: [
-        GenericCodeMaintenanceListModule;
+        GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         ProjectToNcrApprovalRelationList

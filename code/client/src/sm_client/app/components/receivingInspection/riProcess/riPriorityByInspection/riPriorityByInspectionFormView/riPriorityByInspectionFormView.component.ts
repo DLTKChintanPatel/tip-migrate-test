@@ -21,7 +21,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule;
+    CommonModule,
   ]
 })
 export class RiPriorityByInspectionFormView extends BaseComponentController {
@@ -60,8 +60,8 @@ export class RiPriorityByInspectionFormView extends BaseComponentController {
 
     saveData() {
         let params : RiRecordPriorityUpdateRequestDTO = {
-            risn: this.record.risn,
-            businessUnit: this.record.businessUnit,
+            risn: this.record.risn;
+            businessUnit: this.record.businessUnit;
             inspPriority: this.record.inspPriority
         };
         this.riPriorityByInspectionFormViewService.updateRiRecordPriority(params).subscribe(data => {

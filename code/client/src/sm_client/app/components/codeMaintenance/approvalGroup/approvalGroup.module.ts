@@ -22,7 +22,7 @@ import { ApprovalGroupSupplierAccessModule } from './approvalGroupSupplierAccess
         ApprovalGroupFormViewModule,
         ApprovalGroupListModule,
         ApprovalGroupQueryModule,
-        ApprovalGroupSupplierAccessModule;
+        ApprovalGroupSupplierAccessModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

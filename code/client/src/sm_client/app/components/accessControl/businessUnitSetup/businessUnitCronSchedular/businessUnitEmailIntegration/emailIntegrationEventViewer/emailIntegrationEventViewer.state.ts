@@ -6,8 +6,8 @@
 /*
 import { EmailIntegrationEventViewerComponent } from "./emailIntegrationEventViewer.component";
 
-    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration.emailintegrationeventviewer',
-    url: '/emailintegrationeventviewer',
+    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration.emailintegrationeventviewer';
+    url: '/emailintegrationeventviewer';
     component: EmailIntegrationEventViewerComponent
 }*/
 

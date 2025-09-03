@@ -51,7 +51,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         ProcessFindFormComponent,
         WorkCenterFindFormComponent,
         ProgramFindFormComponent,
-        PartCriticalityFindFormComponent;
+        PartCriticalityFindFormComponent,
         ProductGroupFindFormComponent
     ]
 })
@@ -130,111 +130,111 @@ export class NonconformanceFindFormComponent implements OnInit {
         // Add grid columns here
         let columns: TipGridColumn[] = [
             {
-                alignment: 'center',
-                dataField: 'ncnumber',
+                alignment: 'center';
+                dataField: 'ncnumber';
                 caption: this.lang.NC_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'ncPn',
+                alignment: 'center';
+                dataField: 'ncPn';
                 caption: this.lang.PART_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'ncRecNum',
+                alignment: 'center';
+                dataField: 'ncRecNum';
                 caption: this.lang.RECEIVER_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'workOrder',
+                alignment: 'center';
+                dataField: 'workOrder';
                 caption: this.lang.WORK_ORDER
             },
             {
-                alignment: 'center',
-                dataField: 'ncSupplier',
+                alignment: 'center';
+                dataField: 'ncSupplier';
                 caption: this.lang.SUPPLIER
             },
             {
-                alignment: 'center',
-                dataField: 'ncSummary',
+                alignment: 'center';
+                dataField: 'ncSummary';
                 caption: this.lang.SUMMARY
             },
             {
-                alignment: 'center',
-                dataField: 'ncCommodity',
+                alignment: 'center';
+                dataField: 'ncCommodity';
                 caption: this.lang.COMMODITY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'ncFactoryCode',
+                alignment: 'center';
+                dataField: 'ncFactoryCode';
                 caption: this.lang.FACTORY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'ncLocation',
+                alignment: 'center';
+                dataField: 'ncLocation';
                 caption: this.lang.LOCATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'customerNumber',
+                alignment: 'center';
+                dataField: 'customerNumber';
                 caption: this.lang.CUSTOMER_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'processCode',
+                alignment: 'center';
+                dataField: 'processCode';
                 caption: this.lang.PROCESS_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'workCenter',
+                alignment: 'center';
+                dataField: 'workCenter';
                 caption: this.lang.WORK_CENTER
             },
             {
-                alignment: 'center',
-                dataField: 'workCenterDesc',
+                alignment: 'center';
+                dataField: 'workCenterDesc';
                 caption: this.lang.WORK_CENTER_DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'ncDateCreat',
-                dataType: 'date',
+                alignment: 'center';
+                dataField: 'ncDateCreat';
+                dataType: 'date';
                 caption: this.lang.DATE_CREATED
             },
             {
-                alignment: 'center',
-                dataField: 'ncDateCls',
-                dataType: 'date',
+                alignment: 'center';
+                dataField: 'ncDateCls';
+                dataType: 'date';
                 caption: this.lang.DATE_CLOSED
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: 'date',
+                alignment: 'center';
+                dataField: 'dateModified';
+                dataType: 'date';
                 caption: this.lang.DATE_MODIFIED
             },
             {
-                alignment: 'center',
-                dataField: 'ncProject',
+                alignment: 'center';
+                dataField: 'ncProject';
                 caption: this.lang.PROJECT
             },
             {
-                alignment: 'center',
-                dataField: 'ncProgramcode',
+                alignment: 'center';
+                dataField: 'ncProgramcode';
                 caption: this.lang.PROGRAM_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'ncPartCriticality',
+                alignment: 'center';
+                dataField: 'ncPartCriticality';
                 caption: this.lang.PART_CRITICALITY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'productGroup',
+                alignment: 'center';
+                dataField: 'productGroup';
                 caption: this.lang.PRODUCT_GROUP
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: this.lang.BUSINESS_UNIT
             }
     ];
@@ -284,28 +284,28 @@ export class NonconformanceFindFormComponent implements OnInit {
         }
 
         let params : FindFormNCRequestDTO = {
-            ncNumber: this.findFormData.ncNumber,
-            partNumber: this.findFormData.partNumber,
-            receiverNumber: this.findFormData.receiverNumber,
-            workOrder: this.findFormData.workOrder,
-            supplier: this.findFormData.supplierNumber,
-            summary: this.findFormData.summary,
-            commodityCode: this.findFormData.commodityCode,
-            factoryCode: this.findFormData.factoryCode,
-            locationCode: this.findFormData.locationCode,
-            customer: this.findFormData.customer,
-            processCode: this.findFormData.processCode,
-            workCenter: this.findFormData.workCenter,
+            ncNumber: this.findFormData.ncNumber;
+            partNumber: this.findFormData.partNumber;
+            receiverNumber: this.findFormData.receiverNumber;
+            workOrder: this.findFormData.workOrder;
+            supplier: this.findFormData.supplierNumber;
+            summary: this.findFormData.summary;
+            commodityCode: this.findFormData.commodityCode;
+            factoryCode: this.findFormData.factoryCode;
+            locationCode: this.findFormData.locationCode;
+            customer: this.findFormData.customer;
+            processCode: this.findFormData.processCode;
+            workCenter: this.findFormData.workCenter;
             dateCreatedFrom: this.findFormData.dateCreatedFrom ? this.angularDataService.dateToFrmtDate(this.findFormData.dateCreatedFrom) : undefined,
             dateCreatedTo: this.findFormData.dateCreatedTo ? this.angularDataService.dateToFrmtDate(this.findFormData.dateCreatedTo) : undefined,
             dateClosedFrom: this.findFormData.dateClosedFrom ? this.angularDataService.dateToFrmtDate(this.findFormData.dateClosedFrom) : undefined,
             dateClosedTo: this.findFormData.dateClosedTo ? this.angularDataService.dateToFrmtDate(this.findFormData.dateClosedTo) : undefined,
             dateModifiedFrom: this.findFormData.dateModifiedFrom ? this.angularDataService.dateToFrmtDate(this.findFormData.dateModifiedFrom) : undefined,
             dateModifiedTo: this.findFormData.dateModifiedTo ? this.angularDataService.dateToFrmtDate(this.findFormData.dateModifiedTo) : undefined,
-            project: this.findFormData.project,
-            programCode: this.findFormData.programCode,
-            partCriticalityCode: this.findFormData.partCriticalityCode,
-            productGroup: this.findFormData.productGroup,
+            project: this.findFormData.project;
+            programCode: this.findFormData.programCode;
+            partCriticalityCode: this.findFormData.partCriticalityCode;
+            productGroup: this.findFormData.productGroup;
             businessUnit: this.angularDataService.getUser().getUserData().businessUnit,
             workCenterDesc: this.findFormData.workCenterDesc
         };

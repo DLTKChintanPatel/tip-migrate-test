@@ -2985,7 +2985,7 @@ export class IpInspectCommonController extends BaseComponentController {
 
     openLocationFind () {
         let params = {
-            moduleType: 'IP',
+            moduleType: 'IP';
             contract: this.newRec.contract? this.newRec.contract: null
         };
 
@@ -3274,7 +3274,7 @@ export class IpInspectCommonController extends BaseComponentController {
 
     openOperationFind () {
         this.operationFindFormParams = {
-            appliesTo: ["APPLIES_TO_IP"],
+            appliesTo: ["APPLIES_TO_IP"];
             filterOpcodeFindForm: this.myType?.filterOpcodeFindForm === 'T'? 'T'!: null;
             workOrder: this.newRec.workOrder
         };
@@ -4229,7 +4229,7 @@ export class IpInspectCommonController extends BaseComponentController {
         this.domain.eventScope = lodash.get(element, "dataSource.eventScope", null);
         this.domain.infoDrillDown.loadComponent().then(element => {
             element.showInfoDrilldown(this.vari[0].STARTED_BY, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
                 drilldownValue: this.domain.eventScope == "ipCreateModal" ? 
                                 this.newRec.startedBy !:  ;
                                 this.domain.inspectDetails.ipRec.startedBy,
@@ -4242,7 +4242,7 @@ export class IpInspectCommonController extends BaseComponentController {
         this.domain.eventScope = lodash.get(element, "dataSource.eventScope", null);
         this.domain.infoDrillDown.loadComponent().then(element => {
             element.showInfoDrilldown(this.vari[0].WORK_SUPERVISOR, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
                 drilldownValue: this.domain.eventScope == "ipCreateModal" ? 
                                 this.newRec.workSupervisor !:  ;
                                 this.domain.inspectDetails.ipRec.workSupervisor,

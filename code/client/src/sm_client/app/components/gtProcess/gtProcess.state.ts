@@ -6,12 +6,12 @@
 /*
 import {GtProcess} from './gtProcess.component';
 
-  name: "app.gtprocess",
-  url: "/gtprocess",
+  name: "app.gtprocess";
+  url: "/gtprocess";
   params: {
     "accessType": null
   },
-  component: GtProcess;
+  component: GtProcess,
   abstract: true
 };*/
 

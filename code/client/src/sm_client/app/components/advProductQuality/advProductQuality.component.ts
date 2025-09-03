@@ -61,7 +61,7 @@ type ProcessReportOption = {
         FormsModule,
         TipDownloadFileComponent,
         TipAuditTrailComponent,
-        ApqSubscriptionComponent;
+        ApqSubscriptionComponent,
         TipAttachmentBarComponent
     ]    
 })
@@ -167,7 +167,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     drilldownAssignedTo() {
         this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
                     drilldownValue: this.domain.getApqRecord().apqWhoResp,
                     businessUnit: this.userData.businessUnit
                 });
@@ -180,7 +180,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         }
         this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(this.vari[0].REVISED_BY, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
                     drilldownValue: this.domain.getApqRecord().whoModified,
                     businessUnit: this.userData.businessUnit
                 });
@@ -619,7 +619,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                     this.nextTaskAfterApprovalGroupFindFormClickOk = "PROCESS";
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.getApqRecord().apqSupplier, this.domain.getApqRecord().siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                     this.reassignFindFormSettings = {
-                        fromModule: "SINGLE_LOGIN_OR_APPROVAL_GROUP",
+                        fromModule: "SINGLE_LOGIN_OR_APPROVAL_GROUP";
                         approvalOnly: false;
                         supplierRestObj
                     }
@@ -806,7 +806,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                     this.reassignmentSiteCode = apqRecord.siteCode; 
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(apqRecord.apqSupplier, apqRecord.siteCode, true, true, true);
                     this.reassignFindFormSettings = {
-                        fromModule: "APQ",
+                        fromModule: "APQ";
                         parentType: apqType;
                         showCCLoginFld: this.domain.apqPwadmin.allowReassignEmailCc == 'T'
                     }

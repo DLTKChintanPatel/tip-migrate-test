@@ -11,7 +11,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
   templateUrl: './tipModelNumberInfoForm.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

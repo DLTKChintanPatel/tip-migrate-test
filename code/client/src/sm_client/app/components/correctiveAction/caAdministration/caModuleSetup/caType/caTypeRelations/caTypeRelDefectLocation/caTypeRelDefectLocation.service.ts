@@ -32,33 +32,33 @@ export class CaTypeRelDefectLocationService implements RelationTabServiceInterfa
         let columns: Array<TipGridColumn> = [
             {
 				"id": 'caTypeRelDefectLocationGrid1',
-                alignment: 'center',
-                dataField: 'defectLocation',
-                caption: lang.DEFECT_LOCATION,
-                cellTemplate: "defectLocationViewTemplate",
+                alignment: 'center';
+                dataField: 'defectLocation';
+                caption: lang.DEFECT_LOCATION;
+                cellTemplate: "defectLocationViewTemplate";
                 editCellTemplate: "defectLocationEditTemplate"
             },
             {
 				"id": 'caTypeRelDefectLocationGrid2',
-                alignment: 'center',
-                dataField: 'defectLocDesc',
-                caption: lang.DESCRIPTION,
+                alignment: 'center';
+                dataField: 'defectLocDesc';
+                caption: lang.DESCRIPTION;
                 allowEditing: false;
                 cssClass: 'readonly'
             },
             {
 				"id": 'caTypeRelDefectLocationGrid3',
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
+                alignment: 'center';
+                dataField: 'origBusinessUnit';
+                caption: lang.ORIGINATING_BUSINESS_UNIT;
                 allowEditing: false;
                 cssClass: 'readonly'
             },
             {
 				"id": 'caTypeRelDefectLocationGrid4',
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                alignment: 'center';
+                dataField: 'businessUnit';
+                caption: lang.BUSINESS_UNIT;
                 allowEditing: false;
                 cssClass: 'readonly'
             }

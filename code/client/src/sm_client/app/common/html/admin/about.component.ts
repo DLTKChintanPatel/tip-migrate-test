@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 @Component({
     selector: 'about',
     templateUrl: './about.html',
-    standalone: true,
+    standalone: true;
     imports: [CommonModule]
 })
 export class AboutComponent {

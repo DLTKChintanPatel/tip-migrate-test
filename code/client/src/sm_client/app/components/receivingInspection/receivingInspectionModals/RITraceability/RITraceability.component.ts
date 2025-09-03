@@ -27,7 +27,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,        
-        GridComponent;
+        GridComponent,        
         FormsModule
     ]
 })

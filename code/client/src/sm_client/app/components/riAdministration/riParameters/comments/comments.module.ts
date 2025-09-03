@@ -20,7 +20,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         TipAttributeDirectivesModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
-        TipZoomMemoFormModule;
+        TipZoomMemoFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

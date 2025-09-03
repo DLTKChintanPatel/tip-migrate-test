@@ -20,7 +20,7 @@ import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,
         FormsModule
     ]})
 

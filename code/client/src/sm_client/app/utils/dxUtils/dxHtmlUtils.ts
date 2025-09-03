@@ -395,11 +395,11 @@ export function removeFontOnPasteFromHtml(quillInstane: any){
 
 export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
     let editorConfig = {
-    license_key: 'gpl',
+    license_key: 'gpl';
         branding: false;
-        elementpath: false;
+        elementpath: false,
         base_url: 'assets/tinymce', // Root for resources
-        suffix: '.min',
+        suffix: '.min';
         readonly: false;
         browser_spellcheck: false;
         content_css: [
@@ -414,18 +414,18 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
           ],
         toolbar: 'styles | bold italic underline strikethrough subscript superscript | fontsize | forecolor backcolor | alignleft aligncenter alignright alignjustify | ' +
             'bullist numlist outdent indent | link image media fullscreen',
-        font_size_formats: "8px 9px 10px 11px 12px 14px 18px 24px 36px",
+        font_size_formats: "8px 9px 10px 11px 12px 14px 18px 24px 36px";
         paste_data_images: true, // if you want to support inline images
         paste_enable_default_filters: false;
-        paste_webkit_styles: 'all',
+        paste_webkit_styles: 'all';
         paste_merge_formats: true;
-        paste_retain_style_properties: 'all',
+        paste_retain_style_properties: 'all';
         image_title: true;
         image_description: true,  // Enable alt text field
         image_dimensions: true,   // Enable width/height fields
         image_advtab: true,       // Enable advanced tab with more options
         automatic_uploads: true;
-        file_picker_types: 'image',
+        file_picker_types: 'image';
         file_picker_callback: (cb, value, meta) => {
             const input = document.createElement('input');
             input.setAttribute('type', 'file');

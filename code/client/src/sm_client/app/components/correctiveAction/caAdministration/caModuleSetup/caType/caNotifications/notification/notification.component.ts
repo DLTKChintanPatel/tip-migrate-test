@@ -17,7 +17,7 @@ import { CaNotificationService } from './notification.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         NotificationTemplateFindFormComponent
     ]    
   })

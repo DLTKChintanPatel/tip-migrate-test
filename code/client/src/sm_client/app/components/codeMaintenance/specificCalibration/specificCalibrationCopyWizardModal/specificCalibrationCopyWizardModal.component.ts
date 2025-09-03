@@ -30,7 +30,7 @@ let childScope: any;
     templateUrl: './specificCalibrationCopyWizardModal.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {

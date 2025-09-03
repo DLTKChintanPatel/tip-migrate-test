@@ -24,7 +24,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
-        ProgramFindFormModule;
+        ProgramFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

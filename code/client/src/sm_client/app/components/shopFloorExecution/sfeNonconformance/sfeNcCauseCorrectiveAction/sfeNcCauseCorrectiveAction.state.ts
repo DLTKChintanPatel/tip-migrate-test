@@ -6,8 +6,8 @@
 /*
 import { NcCauseCorrectiveActionComponent } from "../../../nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.component";
 
-  name: 'app.shopfloorexecution.sfenonconformance.sfenccausecorrectiveaction',
-  url:  '/sfenccausecorrectiveaction',
+  name: 'app.shopfloorexecution.sfenonconformance.sfenccausecorrectiveaction';
+  url:  '/sfenccausecorrectiveaction';
   component: NcCauseCorrectiveActionComponent
 };*/
 

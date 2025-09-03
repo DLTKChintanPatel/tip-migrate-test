@@ -11,7 +11,7 @@ import { WhyPopUpAuditModule } from '../5WhyPopupAudit/5whyAuditTrail.module';
         CommonModule,
         FormsModule,
         DxHtmlEditorModule,
-        WhyPopUpAuditModule;
+        WhyPopUpAuditModule,
         RouterModule.forChild([])  // Modal component - no routing needed
     ],
     declarations: [

@@ -23,7 +23,7 @@ import { SaveWarehouseRecordRequestDTO } from "src/sm_client/app/common/dataserv
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule;
+        FormsModule,
         LocationFindFormComponent
     ],})
 

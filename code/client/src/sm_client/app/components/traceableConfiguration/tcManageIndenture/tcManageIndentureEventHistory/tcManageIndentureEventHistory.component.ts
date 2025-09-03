@@ -32,11 +32,11 @@ export type TcEventHistoryDTO = {
 @Component({
     selector: 'tc-manage-indenture-event-history',
     templateUrl: './tcManageIndentureEventHistory.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         LogEventsViewEventComponent
     ],})
 export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {

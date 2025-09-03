@@ -22,7 +22,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     standalone: true,
     imports: [
     GenericCodeMaintenanceListComponent,
-    FormsModule;
+    FormsModule,
     DxCheckBoxModule
   ]
     
@@ -84,15 +84,15 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
     populateUserLicenseUsageCountObject() {
         this.userCountObjects = [
             {
-                fieldSetName: this.vari[0].TIPQA_LICENSE_USAGE,
+                fieldSetName: this.vari[0].TIPQA_LICENSE_USAGE;
                 userCntObj: {}
             },
             {
-                fieldSetName: this.vari[0].TIPSFE_LICENSE_USAGE,
+                fieldSetName: this.vari[0].TIPSFE_LICENSE_USAGE;
                 userCntObj: {}
             },
             {
-                fieldSetName: this.vari[0].READONLY_LICENSE_USAGE,
+                fieldSetName: this.vari[0].READONLY_LICENSE_USAGE;
                 userCntObj: {}
             }
     ];

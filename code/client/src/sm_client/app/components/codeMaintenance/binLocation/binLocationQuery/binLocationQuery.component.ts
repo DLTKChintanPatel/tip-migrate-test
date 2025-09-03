@@ -17,7 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 	templateUrl: './binLocationQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })

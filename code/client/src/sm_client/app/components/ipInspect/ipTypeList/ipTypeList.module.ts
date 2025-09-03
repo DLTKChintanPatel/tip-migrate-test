@@ -17,7 +17,7 @@ import {GridModule} from "src/sm_client/app/components/tipBasicComponents/grid/g
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         GridModule,

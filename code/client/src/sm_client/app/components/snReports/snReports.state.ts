@@ -6,9 +6,9 @@
 /*
 import {SnReports} from './snReports.component';
 
-  name: "app.snreports",
-  url: "/snreports",
-  component: SnReports;
+  name: "app.snreports";
+  url: "/snreports";
+  component: SnReports,
   abstract: true
 };*/
 

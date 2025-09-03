@@ -20,7 +20,7 @@ import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/cod
 	templateUrl: './genericCodeMaintenanceList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],  })
 export class GenericCodeMaintenanceListComponent extends GenericCodeMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {

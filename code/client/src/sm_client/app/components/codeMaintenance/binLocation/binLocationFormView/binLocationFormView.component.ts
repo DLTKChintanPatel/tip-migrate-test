@@ -19,7 +19,7 @@ import * as lodash from 'lodash';
 	templateUrl: './binLocationFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })
@@ -104,9 +104,9 @@ export class BinLocationFormView extends BinLocationCommonController implements 
 
     getNewBinLocationRecord() {
         return {
-            businessUnit: this.userData.businessUnit,
-            RStatus: 'A',
-            binLocationCode: "",
+            businessUnit: this.userData.businessUnit;
+            RStatus: 'A';
+            binLocationCode: "";
             binLocationCodeDesc: ""
         }
     }

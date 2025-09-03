@@ -6,8 +6,8 @@
 /*
 import {BinLocationQuery} from './binLocationQuery.component';
 
-  name: "app.codemaintenance.binlocation.binlocationquery",
-  url: "/binlocationquery",
+  name: "app.codemaintenance.binlocation.binlocationquery";
+  url: "/binlocationquery";
   component: BinLocationQuery
 };*/
 

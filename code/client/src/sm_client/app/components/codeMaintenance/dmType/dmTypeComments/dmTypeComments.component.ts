@@ -19,7 +19,7 @@ import { DmTypeService } from '../dmType.service';
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule;
+        FormsModule,
         TipAttachmentBarComponent
     ]
 })

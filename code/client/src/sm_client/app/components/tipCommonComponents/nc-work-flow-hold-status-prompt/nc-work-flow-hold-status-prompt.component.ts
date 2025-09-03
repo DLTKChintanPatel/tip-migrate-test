@@ -14,7 +14,7 @@ import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBa
   templateUrl: './nc-work-flow-hold-status-prompt.component.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

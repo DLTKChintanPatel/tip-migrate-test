@@ -6,8 +6,8 @@
 /*
 import { GageRRSummary } from "./gageRRSummary.component";
 
-    name: 'app.gagerr.gagerranalysis.gagerrsummary',
-    url: '/gagerrsummary',
+    name: 'app.gagerr.gagerranalysis.gagerrsummary';
+    url: '/gagerrsummary';
     component: GageRRSummary
 }*/
 

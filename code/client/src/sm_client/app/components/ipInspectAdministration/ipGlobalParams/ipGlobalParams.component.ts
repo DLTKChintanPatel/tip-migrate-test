@@ -15,7 +15,7 @@ import { DownloadModuleTypeSettingsComponent } from "../../downloadModuleTypeSet
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule;
+        FormsModule,
         DownloadModuleTypeSettingsComponent
     ]    
 })

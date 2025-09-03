@@ -23,7 +23,7 @@ import { dateToFrmtDate } from '../../../../../../utils/dateUtils';
     templateUrl: './acSecurityGroupSprTypeRel.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

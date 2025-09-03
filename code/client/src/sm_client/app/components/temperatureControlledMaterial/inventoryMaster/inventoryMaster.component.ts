@@ -58,7 +58,7 @@ interface TcmInventoryRequalificationType extends TcmInventoryRequalification {
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        TipAuditTrailComponent;
+        TipAuditTrailComponent,
         LoginIdFindFormComponent
     ]    
 })

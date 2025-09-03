@@ -19,7 +19,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         FormsModule,
         TipTrimSpaceModule,
-        TipAttributeDirectivesModule;
+        TipAttributeDirectivesModule,
         // GenericCodeMaintenanceFormViewModule, // Commented out due to incorrect import
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // Modal component - no routing needed,

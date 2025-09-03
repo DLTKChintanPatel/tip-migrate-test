@@ -18,20 +18,20 @@ export class AmCommodityCodeListService {
         let columns: Array<TipGridColumn> = [
             {
 				"id": 'amCommodityCodeListGrid1',
-                alignment: 'center',
-                dataField: 'commRefNum',
+                alignment: 'center';
+                dataField: 'commRefNum';
                 caption: lang['COMMODITY_CODE']
             }, 
             {
 				"id": 'amCommodityCodeListGrid2',
-                alignment: 'center',
-                dataField: 'commDesc',
+                alignment: 'center';
+                dataField: 'commDesc';
                 caption: lang['DESCRIPTION']
             }, 
             {
 				"id": 'amCommodityCodeListGrid3',
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: lang['BUSINESS_UNIT']
             }
         ];

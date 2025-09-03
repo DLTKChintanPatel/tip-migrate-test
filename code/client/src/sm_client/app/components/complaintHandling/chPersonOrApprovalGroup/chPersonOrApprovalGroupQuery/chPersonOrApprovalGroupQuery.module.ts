@@ -26,7 +26,7 @@ import { LoginIdFindFormModule } from "src/sm_client/app/components/common/findF
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
-        LoginIdFindFormModule;
+        LoginIdFindFormModule,
         // DepartmentFindFormModule, // TODO: Fix missing module
         // MIGRATION: Angular Router will be configured separately
         RouterModule,

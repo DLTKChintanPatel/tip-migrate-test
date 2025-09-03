@@ -6,8 +6,8 @@
 /*
 import { SpecificCalibrationDetailComponent } from "./specificCalibrationDetail.component";
 
-    name: 'app.specificcalibration.specificcalibrationdetail',
-    url: '/specificcalibrationdetail',
+    name: 'app.specificcalibration.specificcalibrationdetail';
+    url: '/specificcalibrationdetail';
     component: SpecificCalibrationDetailComponent
 }*/
 

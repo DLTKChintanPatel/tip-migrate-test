@@ -6,9 +6,9 @@
 /*
 import {NcEscalation} from './ncEscalation.component';
 
-  name: "app.ncescalation",
-  url: "/ncescalation",
-  component: NcEscalation;
+  name: "app.ncescalation";
+  url: "/ncescalation";
+  component: NcEscalation,
   abstract: true
 };*/
 

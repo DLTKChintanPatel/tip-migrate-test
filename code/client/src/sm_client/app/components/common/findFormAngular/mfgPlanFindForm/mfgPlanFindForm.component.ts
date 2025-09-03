@@ -21,7 +21,7 @@ import { ManufacturingPlanListRequestDTO } from "src/sm_client/app/common/datase
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,
         FormsModule
     ]
 })

@@ -21,7 +21,7 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
     templateUrl: './viewDpmResultsIpRecord.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

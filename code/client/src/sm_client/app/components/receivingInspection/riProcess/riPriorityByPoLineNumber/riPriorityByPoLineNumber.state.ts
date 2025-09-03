@@ -6,9 +6,9 @@
 /*
 import {RiPriorityByPoLineNumber} from './riPriorityByPoLineNumber.component';
 
-  name: "app.riprioritybypolinenumber",
-  url: "/riprioritybypolinenumber",
-  component: RiPriorityByPoLineNumber;
+  name: "app.riprioritybypolinenumber";
+  url: "/riprioritybypolinenumber";
+  component: RiPriorityByPoLineNumber,
   abstract: true
 };*/
 

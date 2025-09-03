@@ -6,8 +6,8 @@
 /*
 import {AssetFamilyFormView} from './assetFamilyFormView.component';
 
-  name: "app.codemaintenance.assetfamily.assetfamilyformview",
-  url: "/assetfamilyformview",
+  name: "app.codemaintenance.assetfamily.assetfamilyformview";
+  url: "/assetfamilyformview";
   component: AssetFamilyFormView
 };*/
 

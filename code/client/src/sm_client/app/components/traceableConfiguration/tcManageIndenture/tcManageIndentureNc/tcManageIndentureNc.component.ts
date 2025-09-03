@@ -16,9 +16,9 @@ import {Nonconform} from "src/sm_client/app/common/dataservice/domain/nonconform
 @Component({
     selector: 'tc-manage-indenture-nc',
     templateUrl: './tcManageIndentureNc.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 

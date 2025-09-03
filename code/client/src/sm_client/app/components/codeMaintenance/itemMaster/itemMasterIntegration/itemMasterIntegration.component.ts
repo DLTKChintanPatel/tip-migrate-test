@@ -29,7 +29,7 @@ type tcmOverConsumptionValidationType = {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         DesignAuthorityFindFormComponent
     ]
 })

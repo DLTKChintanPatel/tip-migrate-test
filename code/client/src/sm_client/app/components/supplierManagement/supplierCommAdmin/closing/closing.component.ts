@@ -13,7 +13,7 @@ import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.cont
     templateUrl: './closing.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxHtmlEditorModule,        FormsModule
     ],})
 export class Closing extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {

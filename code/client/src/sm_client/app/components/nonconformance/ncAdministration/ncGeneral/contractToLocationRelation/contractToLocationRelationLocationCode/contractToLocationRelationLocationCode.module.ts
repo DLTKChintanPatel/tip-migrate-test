@@ -18,7 +18,7 @@ import { DxTextBoxModule } from 'devextreme-angular';
         LocationFindFormModule,
         GridModule,
         CommonModule,
-        DxTextBoxModule;
+        DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ContractToLocationRelationLocationCode

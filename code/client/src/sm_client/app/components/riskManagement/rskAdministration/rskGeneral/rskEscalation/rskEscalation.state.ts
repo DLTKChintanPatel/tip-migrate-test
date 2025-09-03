@@ -6,9 +6,9 @@
 /*
 import {RskEscalation} from './rskEscalation.component';
 
-  name: "app.rskescalation",
-  url: "/rskescalation",
-  component: RskEscalation;
+  name: "app.rskescalation";
+  url: "/rskescalation";
+  component: RskEscalation,
   abstract: true
 };*/
 

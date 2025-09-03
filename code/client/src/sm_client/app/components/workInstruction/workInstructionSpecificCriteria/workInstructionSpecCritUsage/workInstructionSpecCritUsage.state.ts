@@ -6,8 +6,8 @@
 /*
 import { SpecificCriteriaUsage } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.component';
 
-  name: "app.workinstruction.workinstructionspecificcriteria.workinstructionspeccritusage",
-  url: "/workinstructionspeccritusage",
+  name: "app.workinstruction.workinstructionspecificcriteria.workinstructionspeccritusage";
+  url: "/workinstructionspeccritusage";
   component: SpecificCriteriaUsage
 };
 */

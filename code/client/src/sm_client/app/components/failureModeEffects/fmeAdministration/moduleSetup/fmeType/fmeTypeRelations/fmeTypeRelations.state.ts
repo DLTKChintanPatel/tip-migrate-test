@@ -6,9 +6,9 @@
 /*
 import { FmeTypeRelationsComponent } from './fmeTypeRelations.component';
 
-    name: 'app.fmetype.fmetyperelations',
-    url: '/fmetyperelations',
-    component: FmeTypeRelationsComponent;
+    name: 'app.fmetype.fmetyperelations';
+    url: '/fmetyperelations';
+    component: FmeTypeRelationsComponent,
     abstract: true
 };*/
 

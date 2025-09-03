@@ -6,8 +6,8 @@
 /*
 import {Integration} from './integration.component';
 
-  name: "app.riparameters.integration",
-  url: '/integration',
+  name: "app.riparameters.integration";
+  url: '/integration';
   component: Integration
 };*/
 

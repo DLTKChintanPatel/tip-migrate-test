@@ -22,7 +22,7 @@ import { RepairOrderWorkOrdersModule } from './repairOrderWorkOrders/repairOrder
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         RepairOrderQueryModule, RepairOrderListModule,

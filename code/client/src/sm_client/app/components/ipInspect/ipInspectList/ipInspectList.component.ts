@@ -40,7 +40,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
     templateUrl: './ipInspectList.html',
-    standalone: true,
+    standalone: true;
     imports: [
     TipPivotGridComponent,
     QueryBuilderComponent,

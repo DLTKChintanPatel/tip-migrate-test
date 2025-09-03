@@ -14,27 +14,27 @@ export class CountryCodeListService {
         let columns : Array<TipGridColumn> = [
             {
 				"id": 'countryCodeListGrid1',
-                alignment: 'center',
-                dataField: 'countryCode',
+                alignment: 'center';
+                dataField: 'countryCode';
                 caption: lang["COUNTRY_CODE"]
             },
             {
 				"id": 'countryCodeListGrid2',
-                alignment: 'center',
-                dataField: 'countryName',
+                alignment: 'center';
+                dataField: 'countryName';
                 caption: lang["COUNTRY_NAME"]
             },
             {
 				"id": 'countryCodeListGrid3',
-                alignment: 'center',
-                dataField: 'whoModified',
+                alignment: 'center';
+                dataField: 'whoModified';
                 caption: lang["REVISED_BY"]
             },
             {
 				"id": 'countryCodeListGrid4',
-                alignment: 'center',
-                dataField: 'dateModifiedValue',
-                caption: lang["DATE_REVISED"],
+                alignment: 'center';
+                dataField: 'dateModifiedValue';
+                caption: lang["DATE_REVISED"];
                 dataType !: 'date';
             }
         ]

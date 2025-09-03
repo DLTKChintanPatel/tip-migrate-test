@@ -31,7 +31,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         CommonModule,
         TipDateFieldModule,
         FormsModule,
-        TipDownloadFileComponent;
+        TipDownloadFileComponent,
         StockRoomFindFormComponent
     ]
 })
@@ -324,7 +324,7 @@ export class GtPmHistory extends BaseComponentController implements OnInit, OnDe
 }
 
 export type ReportType = {
-    value?: string;
+    value?: string,
     text?: string
 }
 

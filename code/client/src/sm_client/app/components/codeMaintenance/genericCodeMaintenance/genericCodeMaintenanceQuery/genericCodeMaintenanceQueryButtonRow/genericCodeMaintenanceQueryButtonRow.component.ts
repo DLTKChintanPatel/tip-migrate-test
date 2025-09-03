@@ -16,7 +16,7 @@ import { GenericCodeMaintenanceCommonController } from '../../genericCodeMainten
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule;
+        DxCheckBoxModule,
         FormsModule
     ]
 })

@@ -13,7 +13,7 @@ import { ApqTrackingReportModule } from './apqTrackingReport/apqTrackingReport.m
 @NgModule({
     imports: [
         CommonModule,
-        ApqTrackingReportModule;
+        ApqTrackingReportModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

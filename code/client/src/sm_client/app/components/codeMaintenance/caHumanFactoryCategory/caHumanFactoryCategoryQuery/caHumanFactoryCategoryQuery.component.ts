@@ -41,7 +41,7 @@ export class CaHumanFactoryCategoryQuery extends BaseComponentController {
 
     queryData() {
         let params: CaHumanFactoryCategoryListRequestDTO = {
-            humanFactorCategory: this.domain.userData.humanFactorCategory,
+            humanFactorCategory: this.domain.userData.humanFactorCategory;
             businessUnit: this.userData.businessUnit
         };
 

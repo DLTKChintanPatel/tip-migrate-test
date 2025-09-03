@@ -21,7 +21,7 @@ import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseC
         CommonModule,
         FormsModule,
         FindFormComponent,
-        FindFormGridComponent;
+        FindFormGridComponent,
         FindFormButtonRowComponent
     ]
 })
@@ -67,33 +67,33 @@ export class CauseCodeFindFormComponent implements OnInit {
         // Add grid columns here
         let columns: TipGridColumn[] = [
             {
-                alignment: 'center',
-                dataField: 'causeCode',
+                alignment: 'center';
+                dataField: 'causeCode';
                 caption: this.lang.CAUSE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'causeLongDesc',
+                alignment: 'center';
+                dataField: 'causeLongDesc';
                 caption: this.lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: this.lang.BUSINESS_UNIT
             },
             {
-                alignment: 'center',
-                dataField: 'chargeV',
+                alignment: 'center';
+                dataField: 'chargeV';
                 caption: this.lang.CHARGE_SUPPLIER_WITH_FAILURE
             },
             {
-                alignment: 'center',
-                dataField: 'resetSkipLot',
+                alignment: 'center';
+                dataField: 'resetSkipLot';
                 caption: this.lang.RESET_RI_SKIP_LOT_VALUES
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToSampling',
+                alignment: 'center';
+                dataField: 'appliesToSampling';
                 caption: this.lang.APPLIES_TO_AUTO
             }
     ];
@@ -111,9 +111,9 @@ export class CauseCodeFindFormComponent implements OnInit {
 
         this.gridInfo.gridData = [];
         let params : FindFormCauseCodeRequestDTO = {
-            causeCode: this.findFormData.causeCode,
-            causeLongDesc: this.findFormData.description,
-            moduleType: this.moduleType,
+            causeCode: this.findFormData.causeCode;
+            causeLongDesc: this.findFormData.description;
+            moduleType: this.moduleType;
             businessUnit: this.userData.businessUnit
         };
 

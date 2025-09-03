@@ -12,7 +12,7 @@ import { RiParametersService } from '../riParameters.service';
     templateUrl: './activation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

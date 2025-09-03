@@ -21,7 +21,7 @@ export const ncFailureLevelPopup: TipPopupUiElement = {
             dataSource;
             dataSourceName,
             isReadOnly,
-            isRequired: self.isRequired,
+            isRequired: self.isRequired;
             changeFunc: self.dataModified.bind(self),
             openPartNumberFindForm: self.openPartNumberFindForm.bind(self),
             openDefectCodeFindForm: self.openDefectCodeFindForm.bind(self),

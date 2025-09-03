@@ -15,7 +15,7 @@ import { GtTypeService } from '../gtType.service';
     templateUrl: './gtTypeEscalation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],  })
 export class GtTypeEscalation extends GtTypeCommonController implements OnInit, OnDestroy {

@@ -36,7 +36,7 @@ import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZo
         ReassigneeFindFormModule,
         TipZoomMemoFormModule,
         DxTextBoxModule,
-        DxHtmlEditorModule;
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

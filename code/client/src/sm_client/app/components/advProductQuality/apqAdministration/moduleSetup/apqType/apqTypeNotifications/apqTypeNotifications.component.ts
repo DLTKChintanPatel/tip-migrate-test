@@ -15,7 +15,7 @@ import ApqTypeCommonController from '../apqTypeCommonController';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
   })

@@ -30,7 +30,7 @@ import { CommonModule } from '@angular/common';
     TipTreeListComponent,
     TipDateFieldModule,
     FormsModule,
-    CommonModule;
+    CommonModule,
     StockRoomFindFormComponent
   ]
     

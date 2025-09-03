@@ -55,15 +55,15 @@ interface IMInventoryTransactionRecord extends IMInventoryTransactionRecordDTO {
 
 type CurrentRecordType = {
     inventoryItemNumber: string;
-    inventoryStatus: string;
-    toolNum: string;
-    workOrder: string;
-    storageType: string;
-    partNumber: string;
-    stockRoomLocation: string;
-    locationCode: string;
-    transactionType: string;
-    inventoryOutStatus: string;
+    inventoryStatus:     string;
+    toolNum:             string;
+    workOrder:           string;
+    storageType:         string;
+    partNumber:          string;
+    stockRoomLocation:   string;
+    locationCode:        string;
+    transactionType:     string;
+    inventoryOutStatus:  string;
     allocationStatus:    string;
 }
 
@@ -79,7 +79,7 @@ type CurrentRecordType = {
         TipDownloadFileComponent,
         WorkOrderFindFormComponent,
         InventoryItemNumberFindFormComponent,
-        AssetNumberFindFormComponent;
+        AssetNumberFindFormComponent,
         TransactionInAndOutWarningComponent
     ]    
 })

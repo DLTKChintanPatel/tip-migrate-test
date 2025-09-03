@@ -16,7 +16,7 @@ import { TmPersonnelClassDomain } from '../tmPersonnelClass.domain';
 	templateUrl: './tmPersonnelClassQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]    
   })

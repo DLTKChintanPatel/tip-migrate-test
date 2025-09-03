@@ -6,8 +6,8 @@
 /*
 import { DmLoginIdRelationComponent } from './dmLoginIdRelation.component';
 
-  name: "app.approvalgroup.approvalgroupformview.dmloginidrelation",
-  url: "/dmloginidrelation",
+  name: "app.approvalgroup.approvalgroupformview.dmloginidrelation";
+  url: "/dmloginidrelation";
   component: DmLoginIdRelationComponent
 };*/
 

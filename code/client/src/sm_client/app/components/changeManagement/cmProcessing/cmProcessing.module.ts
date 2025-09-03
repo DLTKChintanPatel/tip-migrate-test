@@ -45,7 +45,7 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
         NonconformanceFindFormModule,
         CorrectiveActionFindFormModule,
         ComplaintFindFormModule,
-        ChangeManagementFindFormModule;
+        ChangeManagementFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

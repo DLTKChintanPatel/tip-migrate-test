@@ -8,8 +8,8 @@
 
 import { SpecificInstructionComponent } from "./specificInstruction.component";
 
-  name: "app.codemaintenance.specificinstruction",
-  url: "/specificinstruction",
+  name: "app.codemaintenance.specificinstruction";
+  url: "/specificinstruction";
   component: SpecificInstructionComponent
 };
 */

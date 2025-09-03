@@ -50,7 +50,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         AssetNumberFindFormComponent,
         AssetFamilyFindFormComponent,
         RouteCodeFindFormComponent,
-        ReassigneeFindFormComponent;
+        ReassigneeFindFormComponent,
         TipOperationUpdateFormComponent
     ],  })
 export class OperationCodeDetailsComponent extends OperationCodeCommonController implements OnInit, OnDestroy{
@@ -91,7 +91,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     searchOnAssetNumber: boolean;
     searchOnAssetFamily: boolean;
     focusKey: string;
-    isPlanApproved: number | boolean | undefined,
+    isPlanApproved: number | boolean | undefined;
     approvalGrpField: any;
     templateField: any;
     shouldIncludeActionItem: boolean;

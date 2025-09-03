@@ -18,7 +18,7 @@ import { GPlanningTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ],  })
 

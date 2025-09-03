@@ -24,7 +24,7 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent;
+        GridComponent,
         FormsModule
     ]})
 export class SnProcessReportTypeList extends SnProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -33,6 +33,7 @@ export class SnProcessReportTypeList extends SnProcessReportTypeCommonController
     angularDataService: AngularDataService;
     navigationService: NavigationService;
     vari: any[];
+
     gridListConfig: TipGridConfig<any>;
     gridListContainer: string;
     gridListGenericName: string;

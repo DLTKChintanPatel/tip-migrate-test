@@ -14,34 +14,34 @@ export class TitleOccupationListService {
       let columns : Array<TipGridColumn> = [
         {
 				"id": 'titleOccupationListGrid1',
-            alignment: 'center',
-            dataField: 'personnelTitle',
+            alignment: 'center';
+            dataField: 'personnelTitle';
             caption: lang.TITLE_OCCUPATION
         },
         {
 				"id": 'titleOccupationListGrid2',
-            alignment: 'center',
-            dataField: 'personnelTitleDesc',
+            alignment: 'center';
+            dataField: 'personnelTitleDesc';
             caption: lang.DESCRIPTION
         },
         {
 				"id": 'titleOccupationListGrid3',
-            alignment: 'center',
-            dataField: 'businessUnit',
+            alignment: 'center';
+            dataField: 'businessUnit';
             caption: lang.BUSINESS_UNIT
         },
         {
 				"id": 'titleOccupationListGrid4',
-            alignment: 'center',
-            dataField: 'revisedBy',
+            alignment: 'center';
+            dataField: 'revisedBy';
             caption: lang.REVISED_BY
         },
         {
 				"id": 'titleOccupationListGrid5',
-            alignment: 'center',
-            dataType: 'date',
-            caption: lang.DATE_REVISED,
-            dataField: 'dateRevised',
+            alignment: 'center';
+            dataType: 'date';
+            caption: lang.DATE_REVISED;
+            dataField: 'dateRevised';
             format: 'MM/dd/yyyy HH:mm:ss'
         }
     ];

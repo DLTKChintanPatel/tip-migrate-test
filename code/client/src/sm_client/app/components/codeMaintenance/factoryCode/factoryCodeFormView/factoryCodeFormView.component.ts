@@ -19,7 +19,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './factoryCodeFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })
@@ -53,12 +53,12 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
 
         if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                appliesToAm: 'F',
-                appliesToIp: 'F',
-                appliesToRi: 'F',
-                appliesToNc: 'F',
-                appliesToCa: 'F',
+                businessUnit: this.userData.businessUnit;
+                appliesToAm: 'F';
+                appliesToIp: 'F';
+                appliesToRi: 'F';
+                appliesToNc: 'F';
+                appliesToCa: 'F';
                 appliesToDm: 'F'
             };
         }
@@ -92,12 +92,12 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
         this.subscribeToEventQueueService(this.domain, 'CREATE_FACTORY_CODE_RECORD', () => {
             this.record = [];
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
+                businessUnit: this.userData.businessUnit;
+                appliesToAm: 'T';
+                appliesToIp: 'T';
+                appliesToRi: 'T';
+                appliesToNc: 'T';
+                appliesToCa: 'T';
                 appliesToDm: 'T'
             };
         })
@@ -109,9 +109,9 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
 
     saveData(record) {
         let params: FactoryCodeUpdateRequestDTO = {
-            isNew: this.domain.newRecord,
+            isNew: this.domain.newRecord;
             factoryRecord: record;
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             isReactivating: false
         };
 

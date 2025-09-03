@@ -128,15 +128,15 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
 
     getNewRecord(userData: any) {
         return {
-            businessUnit: userData.businessUnit,
+            businessUnit: userData.businessUnit;
             appliesToDM:              this.fromModule == 'DM' ? 'T' !: 'F';
-            appliesToCM: 'F',
-            taskPlanCompletion: "P",
-            revisedBy: userData.loginId,
+            appliesToCM: 'F';
+            taskPlanCompletion: "P";
+            revisedBy: userData.loginId;
             appliesToAPQ:             this.fromModule == 'APQ' ? 'T' !: 'F';
-            header: 'F',
-            riskAssesmentRequired: 'F',
-            alwScheduleStatImpactApq: 'F',
+            header: 'F';
+            riskAssesmentRequired: 'F';
+            alwScheduleStatImpactApq: 'F';
             taskApprovalRequired: 'F'
         };
     }

@@ -22,12 +22,12 @@ let parentScope = {};
 @Component({
     selector: 'sfe-routing-mass-update-work-order',
     templateUrl: './massUpdateWorkOrder.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         TipAttachmentBarComponent
     ],  })
 export class MassUpdateWorkOrderComponent implements OnInit{

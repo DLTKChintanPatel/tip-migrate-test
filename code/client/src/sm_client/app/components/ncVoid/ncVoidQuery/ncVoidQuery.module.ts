@@ -35,7 +35,7 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
         ReassigneeFindFormModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
-        GenericCodeMaintenanceQueryButtonRowModule;
+        GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         NcVoidQuery

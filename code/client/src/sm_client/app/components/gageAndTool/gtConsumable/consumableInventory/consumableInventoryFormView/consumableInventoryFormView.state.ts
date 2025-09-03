@@ -6,8 +6,8 @@
 /*
 import {ConsumableInventoryFormView} from './consumableInventoryFormView.component';
 
-  name: "app.consumableinventory.consumableinventoryformview",
-  url: "/consumableinventoryformview",
+  name: "app.consumableinventory.consumableinventoryformview";
+  url: "/consumableinventoryformview";
   component: ConsumableInventoryFormView
 };*/
 

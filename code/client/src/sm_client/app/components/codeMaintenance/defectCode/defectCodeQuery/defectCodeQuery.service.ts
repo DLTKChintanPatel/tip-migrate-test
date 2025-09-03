@@ -9,6 +9,7 @@ import { DefectCodeFindFormRequestDTO } from 'src/sm_client/app/common/dataservi
 })
 export class DefectCodeQueryService {
     angularDataService: AngularDataService;
+
     constructor ( angularDataService: AngularDataService ) {
         this.angularDataService = angularDataService;
     }

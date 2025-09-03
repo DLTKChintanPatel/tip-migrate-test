@@ -23,7 +23,7 @@ import { CommonModule } from '@angular/common';
         DxTextBoxModule,
         GridModule,
         LoginIdFindFormModule,
-        CommonModule;
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // Modal component - no routing needed,
         ProjectToPlanApprovalRelationFormView

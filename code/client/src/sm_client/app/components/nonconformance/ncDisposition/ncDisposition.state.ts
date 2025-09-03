@@ -6,9 +6,9 @@
 /*
 import { NcDispositionComponent } from "./ncDisposition.component";
 
-  name: "app.nonconformance.ncdisposition",
-  url: "/ncdisposition",
-  component: NcDispositionComponent;
+  name: "app.nonconformance.ncdisposition";
+  url: "/ncdisposition";
+  component: NcDispositionComponent,
   params: {
     "reverse":       false,
     "currentNumber": null,

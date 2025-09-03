@@ -13,7 +13,7 @@ import { ShopFloorExecutionCommonController } from "../shopFloorExecutionCommon.
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })

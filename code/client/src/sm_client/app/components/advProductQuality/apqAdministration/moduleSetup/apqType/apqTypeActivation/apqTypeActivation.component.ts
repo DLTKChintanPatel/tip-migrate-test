@@ -16,7 +16,7 @@ import ApqTypeCommonController from '../apqTypeCommonController';
 	templateUrl: './apqTypeActivation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
   })

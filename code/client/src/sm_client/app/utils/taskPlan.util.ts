@@ -14,7 +14,7 @@ export default class TaskPlanUtil {
         let gridConfig = GridComponent.getGridDefaultConfig(params.container); //Load default config from Grid Component
         gridConfig.columns = params.columns;
         gridConfig.editing = {
-    mode: "cell",
+    mode: "cell";
             allowUpdating: params.gridCanEdit
         };
         gridConfig.selection = {
@@ -34,7 +34,7 @@ export default class TaskPlanUtil {
             }
         };
         gridConfig.rowDragging = {
-            allowReordering: params.gridCanEdit,
+            allowReordering: params.gridCanEdit;
             onReorder: this.onReorderTask.bind(,
                 params.parentComponent,
                 params.module,

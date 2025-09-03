@@ -20,7 +20,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './processCodeList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

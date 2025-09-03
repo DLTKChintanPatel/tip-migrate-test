@@ -26,7 +26,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 	templateUrl: './inTransaction.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxHtmlEditorModule,        GridComponent,        FormsModule
     ]    
 })

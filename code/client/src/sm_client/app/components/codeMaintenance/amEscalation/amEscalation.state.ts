@@ -6,9 +6,9 @@
 /*
 import {AmEscalation} from './amEscalation.component';
 
-  name: "app.amescalation",
-  url: "/amescalation",
-  component: AmEscalation;
+  name: "app.amescalation";
+  url: "/amescalation";
+  component: AmEscalation,
   abstract: true
 };*/
 

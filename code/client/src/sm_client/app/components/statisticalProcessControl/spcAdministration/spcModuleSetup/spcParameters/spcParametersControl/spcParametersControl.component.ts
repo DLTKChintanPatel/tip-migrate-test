@@ -15,7 +15,7 @@ import {
     templateUrl: './spcParametersControl.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

@@ -18,7 +18,7 @@ import {NcProcessReportTypeRequestDTO} from "src/sm_client/app/common/dataservic
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
   })

@@ -26,7 +26,7 @@ import { AuditAdministrationComponent  } from './auditAdministration.component';
         AuditScheduleCalendarReportModule,
         AmToCaRelationReportModule,
         AmTypeModule,
-        AmCommodityToCommonRealtionModule;
+        AmCommodityToCommonRealtionModule,
         AuditAdministrationComponent]
 })
 class AuditAdministrationModule { }

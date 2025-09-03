@@ -25,7 +25,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         GridModule,
         DmNumberFindFormModule,
         TipAttributeDirectivesModule,
-        TipAuditTrailModule;
+        TipAuditTrailModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

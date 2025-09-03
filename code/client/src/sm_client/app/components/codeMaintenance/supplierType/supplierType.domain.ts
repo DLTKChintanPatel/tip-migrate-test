@@ -50,7 +50,7 @@ export class SupplierTypeDomain extends EventQueueService<SupplierTypeDomainEven
         this.queryData = {
             active: true;
             usingChildren: false;
-            vendorType: "",
+            vendorType: "";
             vendorTypeDesc: ""
         };
         this.recordEdited = false;
@@ -160,7 +160,7 @@ export class SupplierTypeDomain extends EventQueueService<SupplierTypeDomainEven
         this.queryData = {
             active: true;
             usingChildren !: false;
-            vendorType: "",
+            vendorType: "";
             vendorTypeDesc: ""
         };
     }

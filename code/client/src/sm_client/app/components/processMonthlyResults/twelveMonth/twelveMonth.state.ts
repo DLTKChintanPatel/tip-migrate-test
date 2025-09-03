@@ -6,8 +6,8 @@
 /*
 import {TwelveMonth} from "./twelveMonth.component";
 
-    name: "app.processmonthlyresults.twelvemonth",
-    url: "/twelvemonth",
+    name: "app.processmonthlyresults.twelvemonth";
+    url: "/twelvemonth";
     component: TwelveMonth
 };
 */

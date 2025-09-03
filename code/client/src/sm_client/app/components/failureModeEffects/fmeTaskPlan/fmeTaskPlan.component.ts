@@ -53,7 +53,7 @@ import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/ti
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         TipZoomMemoFormComponent
     ]
 })

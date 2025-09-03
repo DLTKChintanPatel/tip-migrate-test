@@ -6,9 +6,9 @@
 /*
 import {ApqTypeNotifications} from './apqTypeNotifications.component';
 
-  name: "app.apqtype.apqtypenotifications",
-  url: "/apqtypenotifications",
-  component: ApqTypeNotifications;
+  name: "app.apqtype.apqtypenotifications";
+  url: "/apqtypenotifications";
+  component: ApqTypeNotifications,
   abstract: true
 };*/
 

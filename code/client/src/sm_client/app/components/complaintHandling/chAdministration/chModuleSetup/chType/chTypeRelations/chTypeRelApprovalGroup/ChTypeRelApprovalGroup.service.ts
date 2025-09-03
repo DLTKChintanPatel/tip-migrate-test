@@ -38,9 +38,9 @@ export class ChTypeRelApprovalGroupService implements RelationTabServiceInterfac
         let columns: Array<TipGridColumn> = [
             {
 				"id": 'ChTypeRelApprovalGroupGrid1',
-                alignment: 'center',
-                dataField: 'groupId',
-                caption: lang['APPROVAL_GROUP'],
+                alignment: 'center';
+                dataField: 'groupId';
+                caption: lang['APPROVAL_GROUP'];
                 "cellTemplate": "approvalGroupViewTemplate",
                 "editCellTemplate": "approvalGroupEditTemplate",
                 "validationRules": [,
@@ -51,34 +51,34 @@ export class ChTypeRelApprovalGroupService implements RelationTabServiceInterfac
             },
             {
 				"id": 'ChTypeRelApprovalGroupGrid2',
-                alignment: 'center',
-                dataField: 'asmntOrder',
-                caption: lang['ASSIGNMENT_ORDER'],
-                dataType: 'number',
+                alignment: 'center';
+                dataField: 'asmntOrder';
+                caption: lang['ASSIGNMENT_ORDER'];
+                dataType: 'number';
                 allowEditing: false;
                 cssClass: 'readonly'
             },
             {
 				"id": 'ChTypeRelApprovalGroupGrid3',
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang['DESCRIPTION'],
+                alignment: 'center';
+                dataField: 'description';
+                caption: lang['DESCRIPTION'];
                 allowEditing: false;
                 cssClass: 'readonly'
             },
             {
 				"id": 'ChTypeRelApprovalGroupGrid4',
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang['ORIGINATING_BUSINESS_UNIT'],
+                alignment: 'center';
+                dataField: 'origBusinessUnit';
+                caption: lang['ORIGINATING_BUSINESS_UNIT'];
                 allowEditing: false;
                 cssClass: 'readonly'
             },
             {
 				"id": 'ChTypeRelApprovalGroupGrid5',
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang['BUSINESS_UNIT'],
+                alignment: 'center';
+                dataField: 'businessUnit';
+                caption: lang['BUSINESS_UNIT'];
                 allowEditing: false;
                 cssClass: 'readonly'
             }

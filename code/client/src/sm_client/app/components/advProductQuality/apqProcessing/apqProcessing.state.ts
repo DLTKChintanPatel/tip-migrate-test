@@ -6,8 +6,8 @@
 /*
 import { ApqProcessingComponent } from './apqProcessing.component';
 
-  name: "app.advproductquality.apqprocessing",
-  url: "/apqprocessing",
+  name: "app.advproductquality.apqprocessing";
+  url: "/apqprocessing";
   component: ApqProcessingComponent
 };*/
 

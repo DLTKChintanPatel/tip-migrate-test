@@ -20,7 +20,7 @@ import { TmTrainingType } from 'src/sm_client/app/common/dataservice/domain/tmTr
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,
         FormsModule
     ]
 })

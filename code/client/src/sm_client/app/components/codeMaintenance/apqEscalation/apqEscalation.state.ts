@@ -6,9 +6,9 @@
 /*
 import {ApqEscalation} from './apqEscalation.component';
 
-  name: "app.apqescalation",
-  url: "/apqescalation",
-  component: ApqEscalation;
+  name: "app.apqescalation";
+  url: "/apqescalation";
+  component: ApqEscalation,
   abstract: true
 };*/
 

@@ -27,7 +27,7 @@ import { CommonModule } from '@angular/common';
 	imports: [
 		CommonModule,
 		TipZoomMemoFormComponent,
-		FormsModule;
+		FormsModule,
 		DxHtmlEditorModule
 	]
 })

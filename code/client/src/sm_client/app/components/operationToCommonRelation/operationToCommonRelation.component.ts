@@ -16,7 +16,7 @@ import { NavigationService } from '../../services/navigation.service';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
 })

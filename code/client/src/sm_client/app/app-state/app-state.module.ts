@@ -17,7 +17,7 @@ import { AppStateComponent } from "./app-state.component";
 @NgModule({
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         AppStateComponent // REVERTED: Follow Angular 18 pattern exactly - components may have been auto-converted
         ],
     exports: [

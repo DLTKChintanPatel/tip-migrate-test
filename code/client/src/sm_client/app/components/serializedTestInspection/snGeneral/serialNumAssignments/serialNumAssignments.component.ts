@@ -32,7 +32,7 @@ import { SerialNumAssignmentsCommonController } from "./serialNumAssignmentsComm
         DxHtmlEditorModule,
         FormsModule,
         TipAttachmentBarComponent,
-        PartNumberFindFormComponent;
+        PartNumberFindFormComponent,
         WorkOrderFindFormComponent
     ]
 })

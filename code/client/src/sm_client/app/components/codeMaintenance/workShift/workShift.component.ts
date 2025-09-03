@@ -19,7 +19,7 @@ import {WorkShiftUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dt
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })

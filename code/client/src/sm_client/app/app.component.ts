@@ -59,7 +59,7 @@ import { RouterModule } from '@angular/router';
         TipDownloadFileComponent,
         MotdPopUp,
         TipSfeMultiOpClockComponent,
-        BusinessUnitComponent;
+        BusinessUnitComponent,
         DxLoadPanelModule
     ]
 })

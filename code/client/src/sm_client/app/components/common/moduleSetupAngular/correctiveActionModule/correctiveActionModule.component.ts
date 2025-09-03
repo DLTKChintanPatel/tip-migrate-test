@@ -55,7 +55,7 @@ export interface caPwadminEXtended extends Omit<CaPwadmin, caPwadminBooleanKeys>
     templateUrl: './correctiveActionModule.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })

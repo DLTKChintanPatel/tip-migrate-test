@@ -4,7 +4,7 @@ import { EndUsePartModel } from './endUsePartModel.component';
 
 export const endUsePartModelRoute: Route = {
   path: 'endusepartmodel',
-  component: EndUsePartModel;
+  component: EndUsePartModel,
   children: [] // Abstract state converted to parent route with children
 };
 

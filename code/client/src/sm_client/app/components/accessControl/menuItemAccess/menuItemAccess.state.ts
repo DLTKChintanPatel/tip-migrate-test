@@ -6,9 +6,9 @@
 /*
 import {MenuItemAccess} from './menuItemAccess.component';
 
-  name: "app.accesscontrol.menuitemaccess",
-  url: "/menuitemaccess",
-  component: MenuItemAccess;
+  name: "app.accesscontrol.menuitemaccess";
+  url: "/menuitemaccess";
+  component: MenuItemAccess,
   abstract: true
 };*/
 

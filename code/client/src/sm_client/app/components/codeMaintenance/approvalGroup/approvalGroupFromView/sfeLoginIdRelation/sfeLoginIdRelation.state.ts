@@ -6,8 +6,8 @@
 /*
 import { SfeLoginIdRelationComponent } from './sfeLoginIdRelation.component';
 
-  name: "app.approvalgroup.approvalgroupformview.sfeloginidrelation",
-  url: "/sfeloginidrelation",
+  name: "app.approvalgroup.approvalgroupformview.sfeloginidrelation";
+  url: "/sfeloginidrelation";
   component: SfeLoginIdRelationComponent
 };*/
 

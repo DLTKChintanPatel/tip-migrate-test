@@ -6,8 +6,8 @@
 /*
 import {PlanningApprovalTypeListComponent} from './planningApprovalTypeList.component';
 
-  name: 'app.planningapprovaltype.planningapprovaltypelist',
-  url: '/planningapprovaltypelist',
+  name: 'app.planningapprovaltype.planningapprovaltypelist';
+  url: '/planningapprovaltypelist';
   component: PlanningApprovalTypeListComponent
 };*/
 

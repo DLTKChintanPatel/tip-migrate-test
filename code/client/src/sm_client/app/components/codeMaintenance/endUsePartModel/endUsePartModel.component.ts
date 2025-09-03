@@ -20,7 +20,7 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ],  })
 export class EndUsePartModel extends EndUsePartModelCommonController implements OnInit, OnDestroy, AfterViewInit {

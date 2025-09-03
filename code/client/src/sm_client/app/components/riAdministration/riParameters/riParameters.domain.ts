@@ -159,8 +159,8 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
 export type AllRiParametersServiceTypes = RiParametersService | ActivationService | CodeusageService | CommentsService |  CriteriaService |  DefaultService |  IntegrationService | ReportSetupService | RevisionHistoryService | GeneralService | AutomaticSamplingService | SkipLotService | ValidationService;
 
 export interface ExtendedRiSetup extends RiSetup  {
-    commentsText?: string;
-    pageHeaderText?: string;
+    commentsText?: string,
+    pageHeaderText?: string,
     pageFooterText?: string
 };
 

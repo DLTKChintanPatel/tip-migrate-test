@@ -51,13 +51,13 @@ export class EventLocationDomain extends EventQueueService<EventLocationDomainEv
         this.queryData = {
             active: true;
             usingChildren: false;
-            eventLocation: "",
+            eventLocation: "";
             eventLocDesc: ""
         };
         this.userData = {
             active: true;
             usingChildren: false;
-            eventLocation: "",
+            eventLocation: "";
             eventLocDesc: ""
         };
         this.recordEdited = false;
@@ -166,13 +166,13 @@ export class EventLocationDomain extends EventQueueService<EventLocationDomainEv
         this.queryData = {
             active: true;
             usingChildren !: false;
-            eventLocation: "",
+            eventLocation: "";
             eventLocDesc: ""
         };
         this.userData = {
             active: true;
             usingChildren !: false;
-            eventLocation: "",
+            eventLocation: "";
             eventLocDesc: ""
         };
     }

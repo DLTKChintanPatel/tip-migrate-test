@@ -8,8 +8,8 @@ import { StatisticalProcessControlComponent } from "./statisticalProcessControl.
 
 export const statisticalProcessControlState = {
     abstract: true;
-    name: "app.statisticalprocesscontrol",
-    url: "/statisticalprocesscontrol",
+    name: "app.statisticalprocesscontrol";
+    url: "/statisticalprocesscontrol";
     component: StatisticalProcessControlComponent
   };*/
 

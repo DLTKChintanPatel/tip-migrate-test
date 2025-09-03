@@ -6,8 +6,8 @@
 /*
 import { RiCommodityQuery } from "./riCommodityQuery.component";
 
-  name: "app.ricommoditytocommonrelation.ricommodityquery",
-  url: "/ricommodityquery",
+  name: "app.ricommoditytocommonrelation.ricommodityquery";
+  url: "/ricommodityquery";
   component: RiCommodityQuery
 };*/
 

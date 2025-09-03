@@ -15,9 +15,9 @@ import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain"
 @Component({
     selector: 'tc-manage-indenture-dm',
     templateUrl: './tcManageIndentureDm.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 

@@ -6,8 +6,8 @@
 /*
 import {GlobalProductParametersActivationComponent} from './globalProductParametersActivation.component';
 
-    name: "app.accesscontrol.globalproductparameters.globalproductparametersactivation",
-    url: "/globalproductparametersactivation",
+    name: "app.accesscontrol.globalproductparameters.globalproductparametersactivation";
+    url: "/globalproductparametersactivation";
     component: GlobalProductParametersActivationComponent
 };*/
 

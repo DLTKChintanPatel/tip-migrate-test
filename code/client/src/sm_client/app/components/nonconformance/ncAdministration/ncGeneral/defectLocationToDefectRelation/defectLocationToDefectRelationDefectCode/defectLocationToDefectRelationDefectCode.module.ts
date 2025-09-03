@@ -18,7 +18,7 @@ import { CommonModule } from '@angular/common';
         GridModule,
         DefectCodeFindFormModule,
         DxTextBoxModule,
-        CommonModule;
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DefectLocationToDefectRelationDefectCode

@@ -6,8 +6,8 @@
 /*
 import { RskIdentificationComponent } from "./rskIdentification.component";
 
-    name: "app.riskmanagement.rskidentification",
-    url: "/rskidentification",
+    name: "app.riskmanagement.rskidentification";
+    url: "/rskidentification";
     component: RskIdentificationComponent
   };*/
 

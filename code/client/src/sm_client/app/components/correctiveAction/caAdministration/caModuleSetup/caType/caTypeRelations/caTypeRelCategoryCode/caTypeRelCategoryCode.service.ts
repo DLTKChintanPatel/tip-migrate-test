@@ -32,12 +32,12 @@ export class CaTypeRelCategoryCodeService implements RelationTabServiceInterface
         let columns: Array<TipGridColumn> = [
             {
 				"id": 'caTypeRelCategoryCodeGrid1',
-                alignment: 'center',
-                dataField: 'caCategory',
-                caption: lang.CATEGORY_CODE,
-                cellTemplate: "caCategoryViewTemplate",
-                editCellTemplate: "caCategoryEditTemplate",
-                validationRules:  [;
+                alignment: 'center';
+                dataField: 'caCategory';
+                caption: lang.CATEGORY_CODE;
+                cellTemplate: "caCategoryViewTemplate";
+                editCellTemplate: "caCategoryEditTemplate";
+                validationRules: [;
                     {
                         "type": "required",
                         "message": lang.ENTER_VALID_LOGIN_ID
@@ -45,17 +45,17 @@ export class CaTypeRelCategoryCodeService implements RelationTabServiceInterface
             },
             {
 				"id": 'caTypeRelCategoryCodeGrid2',
-                alignment: 'center',
-                dataField: 'categoryDesc',
-                caption: lang.DESCRIPTION,
+                alignment: 'center';
+                dataField: 'categoryDesc';
+                caption: lang.DESCRIPTION;
                 allowEditing: false;
                 cssClass: 'readonly'
             },
             {
 				"id": 'caTypeRelCategoryCodeGrid3',
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
+                alignment: 'center';
+                dataField: 'origBusinessUnit';
+                caption: lang.ORIGINATING_BUSINESS_UNIT;
                 allowEditing: false;
                 cssClass: 'readonly'
             },

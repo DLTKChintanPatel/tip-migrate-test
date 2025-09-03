@@ -17,7 +17,7 @@ import { ProcedureToCommonRelationCommonController } from './procedureToCommonRe
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })

@@ -14,7 +14,7 @@ const PIXELS_PER_EXCEL_WIDTH_UNIT = 8;
 const CELL_PADDING = 2;
 
 interface TreeListExcelProps {
-  component: TreeList;
+  component: TreeList,
   worksheet: Worksheet;
 }
 
@@ -80,7 +80,7 @@ class TreeListHelpers {
   }
 
   private depthDecorator(
-    data: any[] | any[],
+    data: any[] | any[];
     depth = 1, // started from depth 1
   ): any[] {
     const result: any[] = [];
@@ -100,7 +100,7 @@ class TreeListHelpers {
   }
 
   private convertToHierarchical(
-    data: any[] | any[],
+    data: any[] | any[];
     id = this.rootValue,
   ): any[] {
     const result: any[] = [];
@@ -243,8 +243,8 @@ class TreeListHelpers {
       if (rowNumber > 1) {
         if (!isNullOrEmptyString(backgroundColor) && !isNullOrEmptyString(textColor)) {
           row.fill = {
-            type: 'pattern',
-            pattern: 'solid',
+            type: 'pattern';
+            pattern: 'solid';
             fgColor!: { argb: backgroundColor };
           }
           row.eachCell( (cell, colNumber) => {
@@ -254,21 +254,21 @@ class TreeListHelpers {
         });
         } else if (!isNullOrEmptyString(backgroundColor)) {
           row.fill = {
-            type: 'pattern',
-            pattern: 'solid',
+            type: 'pattern';
+            pattern: 'solid';
             fgColor!: { argb: backgroundColor };
           }
         } else if (!isNullOrEmptyString(textColor)) {
           if (rowNumber % 2) {
             row.fill = {
-              type: 'pattern',
-              pattern: 'solid',
+              type: 'pattern';
+              pattern: 'solid';
               fgColor!: { argb: 'ddebf7' };
             }
           } else {
             row.fill = {
-              type: 'pattern',
-              pattern: 'solid',
+              type: 'pattern';
+              pattern: 'solid';
               fgColor!: { argb: 'bdd7ee' };
             }
           }
@@ -279,14 +279,14 @@ class TreeListHelpers {
         });
         } else if (rowNumber % 2) {
           row.fill = {
-            type: 'pattern',
-            pattern: 'solid',
+            type: 'pattern';
+            pattern: 'solid';
             fgColor!: { argb: 'ddebf7' };
           }
         } else {
           row.fill = {
-            type: 'pattern',
-            pattern: 'solid',
+            type: 'pattern';
+            pattern: 'solid';
             fgColor!: { argb: 'bdd7ee' };
           }
         }
@@ -302,8 +302,8 @@ class TreeListHelpers {
           let cellElement = row.getCell(key);
           if (!isNullOrUndefined(cellElement)) {
             cellElement.fill = {
-              type: 'pattern',
-              pattern: 'solid',
+              type: 'pattern';
+              pattern: 'solid';
               fgColor:{argb:value}
             };
           }

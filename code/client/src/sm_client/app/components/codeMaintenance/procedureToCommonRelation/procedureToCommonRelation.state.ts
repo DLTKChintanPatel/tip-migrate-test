@@ -4,7 +4,7 @@ import { ProcedureToCommonRelation } from './procedureToCommonRelation.component
 
 export const procedureToCommonRelationRoute: Route = {
   path: 'proceduretocommonrelation',
-  component: ProcedureToCommonRelation;
+  component: ProcedureToCommonRelation,
   children: [] // Abstract state converted to parent route with children
 };
 

@@ -27,7 +27,7 @@ import { DmTypeService } from '../dmType.service';
     templateUrl: './dmTypeApprovalGroup.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

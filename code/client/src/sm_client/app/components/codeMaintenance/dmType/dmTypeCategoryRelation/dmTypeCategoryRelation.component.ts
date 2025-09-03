@@ -29,7 +29,7 @@ import { DmTypeService } from '../dmType.service';
     templateUrl: './dmTypeCategoryRelation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

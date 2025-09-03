@@ -6,8 +6,8 @@
 /*
 import { FmeTypeRelCaTypeComponent } from './fmeTypeRelCaType.component';
 
-  name: "app.fmetype.fmetyperelations.fmetyperelcatype",
-  url: "/fmetyperelcatype",
+  name: "app.fmetype.fmetyperelations.fmetyperelcatype";
+  url: "/fmetyperelcatype";
   component: FmeTypeRelCaTypeComponent
 };*/
 

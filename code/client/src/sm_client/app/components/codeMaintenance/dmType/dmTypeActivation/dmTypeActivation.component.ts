@@ -22,14 +22,14 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     templateUrl: './dmTypeActivation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipDateFieldModule,        FormsModule
     ],  })
 export class DmTypeActivation extends DmTypeCommonController implements OnInit, OnDestroy {
 	frequencyNumberStatus: boolean;
 	frequencyTypeList: BasicDropdownElement[];
 	allowTypeList: BasicDropdownElement[];
-	revisionDate: Date | string,
+	revisionDate: Date | string;
 	templateFindFormDataField: string;
 	screenIsViewOnly: boolean;
     thisContext: DmTypeActivation = this;

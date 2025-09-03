@@ -15,7 +15,7 @@ import { FormsModule } from "@angular/forms";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
     imports: [
-        CommonModule;
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         GridModule, FormsModule,

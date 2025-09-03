@@ -6,9 +6,9 @@
 /*
 import {RiParameters} from './riParameters.component';
 
-  name: "app.riparameters",
-  url: "/riparameters",
-  component: RiParameters;
+  name: "app.riparameters";
+  url: "/riparameters";
+  component: RiParameters,
   abstract: true
 };*/
 

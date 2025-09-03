@@ -36,7 +36,7 @@ import { GDashboardConfigWebQuery } from "src/sm_client/app/common/dataservice/u
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent;
+        GridComponent,        
         FormsModule
     ]
 })
@@ -248,7 +248,7 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         gridConfig.columns = this.dataManagerService.getDataManagerGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.editing =  {
-            mode: 'row',
+            mode: 'row';
             allowUpdating: true;
             allowDeleting: true;
             allowAdding: false

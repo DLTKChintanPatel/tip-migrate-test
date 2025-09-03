@@ -21,7 +21,7 @@ import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/fi
     imports: [
         CommonModule,
         FormsModule,
-        LoginIdFindFormModule;
+        LoginIdFindFormModule,
         SkillLevelFindFormModule
     ]    
 })

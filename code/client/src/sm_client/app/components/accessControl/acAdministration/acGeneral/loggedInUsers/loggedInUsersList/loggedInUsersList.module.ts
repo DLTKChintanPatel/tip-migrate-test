@@ -17,7 +17,7 @@ import { CommonModule } from '@angular/common';
         GenericCodeMaintenanceListModule,
         FormsModule,
         CommonModule,
-        DxCheckBoxModule;
+        DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

@@ -10,7 +10,7 @@ import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
 	templateUrl: './globalProductParametersPasswordRequirements.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

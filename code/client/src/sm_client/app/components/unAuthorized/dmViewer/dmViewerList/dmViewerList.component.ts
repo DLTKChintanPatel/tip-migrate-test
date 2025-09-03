@@ -9,10 +9,10 @@ import BaseComponentController from '../../../baseComponent.controller';
 
 @Component({
     selector: 'dm-viewer-list',
-    template: '<div>Document Viewer List</div>',
+    template: '<div>Document Viewer List</div>';
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

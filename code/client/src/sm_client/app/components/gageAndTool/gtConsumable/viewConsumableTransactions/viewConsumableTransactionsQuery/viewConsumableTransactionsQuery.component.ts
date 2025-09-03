@@ -33,7 +33,7 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     GenericCodeMaintenanceQueryComponent,
     TipDateFieldComponent,
     WorkOrderFindFormComponent,
-    ConsumableInventoryFindFormComponent;
+    ConsumableInventoryFindFormComponent,
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
     

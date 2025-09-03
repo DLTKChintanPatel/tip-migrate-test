@@ -23,7 +23,7 @@ import { GCategory } from 'src/sm_client/app/common/dataservice/domain/GCategory
         DxCheckBoxModule,
         FormsModule,
         FindFormComponent,
-        FindFormGridComponent;
+        FindFormGridComponent,
         FindFormButtonRowComponent
     ]
 })
@@ -71,28 +71,28 @@ export class CategoryCodeFindFormComponent implements OnInit {
         // Add grid columns here
         let columns: TipGridColumn[] = [
             {
-                alignment: 'center',
-                dataField: 'category',
+                alignment: 'center';
+                dataField: 'category';
                 caption: this.lang.CATEGORY
             },
             {
-                alignment: 'center',
-                dataField: 'categoryDesc',
+                alignment: 'center';
+                dataField: 'categoryDesc';
                 caption: this.lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: this.lang.BUSINESS_UNIT
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToCa',
+                alignment: 'center';
+                dataField: 'appliesToCa';
                 caption: this.lang.APPLIES_TO_CA
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToApq',
+                alignment: 'center';
+                dataField: 'appliesToApq';
                 caption: this.lang.APPLIES_TO_APQ
             }
         ];
@@ -108,10 +108,10 @@ export class CategoryCodeFindFormComponent implements OnInit {
 
         this.gridInfo.gridData = [];
         let params : MDCategoryCodeQueryRequestDTO = {
-            category: this.findFormData.categoryCode || null,
-            categoryDesc: this.findFormData.categoryCodeDesc || null,
-            businessUnit: this.userData.businessUnit,
-            RStatus: 'A',
+            category: this.findFormData.categoryCode || null;
+            categoryDesc: this.findFormData.categoryCodeDesc || null;
+            businessUnit: this.userData.businessUnit;
+            RStatus: 'A';
             appliesToCa:      this.findFormData.appliesToCa != null ? (this.findFormData.appliesToCa ? "T" !: "F") : this.findFormData.appliesToCa;
             appliesToApq:     this.findFormData.appliesToApq != null ? (this.findFormData.appliesToApq ? "T" !: "F") : this.findFormData.appliesToApq;
         };

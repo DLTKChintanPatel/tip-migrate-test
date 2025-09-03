@@ -19,7 +19,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 	templateUrl: './tmPersonnelTypeFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })
@@ -86,9 +86,9 @@ export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController imp
 
     getNewTmPersonnelTypeRecord() {
         return {
-            businessUnit: this.userData.businessUnit,
-            RStatus: 'A',
-            personnelType: "",
+            businessUnit: this.userData.businessUnit;
+            RStatus: 'A';
+            personnelType: "";
             personnelTypeDesc: ""
         }
     }

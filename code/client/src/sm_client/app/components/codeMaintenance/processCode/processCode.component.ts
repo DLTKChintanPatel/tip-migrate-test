@@ -18,7 +18,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })
@@ -89,8 +89,8 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
     deleteSegment() {
         let params = {
             isNew: false;
-            processRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit,
+            processRecord: this.domain.currentSelectedRecord;
+            businessUnit: this.userData.businessUnit;
             isReactivating: false
         };
         params.processRecord.rstatus = "I";
@@ -115,8 +115,8 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
                         isNew: false;
-                        processRecord: this.domain.currentSelectedRecord,
-                        businessUnit: this.userData.businessUnit,
+                        processRecord: this.domain.currentSelectedRecord;
+                        businessUnit: this.userData.businessUnit;
                         isReactivating: true
                     };
                     params.processRecord.RStatus = "A";

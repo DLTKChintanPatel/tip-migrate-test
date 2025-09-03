@@ -18,7 +18,7 @@ import { IpGlobalParamsCommentsService } from "./ipGlobalParamsComments.service"
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule;
+        FormsModule,
         TipAttachmentBarComponent
     ]    
 })

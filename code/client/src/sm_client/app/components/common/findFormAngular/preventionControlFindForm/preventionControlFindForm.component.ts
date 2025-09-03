@@ -20,7 +20,7 @@ import { FmePreventionControl } from 'src/sm_client/app/common/dataservice/domai
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,        
         FormsModule
     ]
 })

@@ -67,7 +67,7 @@ import { isNullOrEmptyString, objectIsEmpty } from 'src/sm_client/app/utils/obje
         TipInfoDrilldownComponent,
         TipLinkedNcCreationPromptComponent,
         MemoTextFindFormComponent,
-        TipUiSortableComponent;
+        TipUiSortableComponent,
         TipQaUiLabelComponent
     ]
 })

@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent;
+        GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
     ]
   })
@@ -76,7 +76,7 @@ export class MdTaskCode extends BaseComponentController implements OnInit, OnDes
                 ...this.domain.currentSelectedRecord,
                 rstatus: 'A'
             },
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             isNew: false;
             isReactivating: isReactivating
         };

@@ -6,8 +6,8 @@
 /*
 import {ProcessToCommonRelationQuery} from './processToCommonRelationQuery.component';
 
-  name: "app.processtocommonrelation.processtocommonrelationquery",
-  url: "/processtocommonrelationquery",
+  name: "app.processtocommonrelation.processtocommonrelationquery";
+  url: "/processtocommonrelationquery";
   component: ProcessToCommonRelationQuery
 };*/
 

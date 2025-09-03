@@ -6,8 +6,8 @@
 /*
 import { NcTypeSetupCodeUsageForce } from './ncTypeSetupCodeUsageForce.component';
 
-  name: "app.nctypesetup.nctypesetupcodeusage.force",
-  url: "/force",
+  name: "app.nctypesetup.nctypesetupcodeusage.force";
+  url: "/force";
   component: NcTypeSetupCodeUsageForce
 };*/
 

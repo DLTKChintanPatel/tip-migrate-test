@@ -21,7 +21,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent;
+    GenericCodeMaintenanceTabsComponent,
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })

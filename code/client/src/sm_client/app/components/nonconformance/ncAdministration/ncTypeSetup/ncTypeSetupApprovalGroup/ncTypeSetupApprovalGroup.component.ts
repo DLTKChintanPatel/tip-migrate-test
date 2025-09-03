@@ -33,7 +33,7 @@ import { TipTwoPaneFormComponent } from "src/sm_client/app/components/common/tip
         ReassigneeFindFormComponent,
         GridComponent,
         FormsModule,
-        TipTwoPaneFormComponent;
+        TipTwoPaneFormComponent,
         LocationFindFormComponent
     ]    
 })

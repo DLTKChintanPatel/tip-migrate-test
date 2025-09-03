@@ -14,7 +14,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     templateUrl: './introduction.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipDateFieldModule,        DxHtmlEditorModule,        FormsModule
     ],})
 export class Introduction extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {

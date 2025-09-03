@@ -26,9 +26,9 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
     selector: 'process-to-common-criteria',
     templateUrl: './processToCommonCriteria.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 export class ProcessToCommonCriteria extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

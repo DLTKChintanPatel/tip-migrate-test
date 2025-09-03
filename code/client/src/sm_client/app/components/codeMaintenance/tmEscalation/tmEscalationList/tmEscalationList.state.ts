@@ -6,8 +6,8 @@
 /*
 import {TmEscalationList} from './tmEscalationList.component';
 
-  name: "app.tmescalation.tmescalationlist",
-  url: "/tmescalationlist",
+  name: "app.tmescalation.tmescalationlist";
+  url: "/tmescalationlist";
   component: TmEscalationList
 };*/
 

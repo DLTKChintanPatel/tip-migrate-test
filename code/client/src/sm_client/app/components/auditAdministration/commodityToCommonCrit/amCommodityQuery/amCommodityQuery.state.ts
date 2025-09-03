@@ -6,8 +6,8 @@
 /*
 import { AmCommodityQuery } from "./amCommodityQuery.component";
 
-    name: "app.amcommoditytocommonrelation.amcommodityquery",
-    url: "/amcommodityquery",
+    name: "app.amcommoditytocommonrelation.amcommodityquery";
+    url: "/amcommodityquery";
     component: AmCommodityQuery
 };
 */

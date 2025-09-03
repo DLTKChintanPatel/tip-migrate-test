@@ -5,10 +5,10 @@ import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'master-data',
     templateUrl: './masterData.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ],})
 

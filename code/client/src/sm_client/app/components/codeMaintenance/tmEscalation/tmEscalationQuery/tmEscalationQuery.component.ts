@@ -29,7 +29,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     TipDateFieldModule,
     FormsModule,
     GenericCodeMaintenanceQueryComponent,
-    LoginIdFindFormComponent;
+    LoginIdFindFormComponent,
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
@@ -66,10 +66,10 @@ export class TmEscalationQuery extends BaseComponentController implements OnInit
 
     queryData(){
         let params = {
-            skillLevel: this.domain.userData.skillLevel,
-            loginid: this.domain.userData.loginId,
-            nextEscDateFrom: this.domain.userData.nextEscDateFrom,
-            nextEscDateTo: this.domain.userData.nextEscDateTo,
+            skillLevel: this.domain.userData.skillLevel;
+            loginid: this.domain.userData.loginId;
+            nextEscDateFrom: this.domain.userData.nextEscDateFrom;
+            nextEscDateTo: this.domain.userData.nextEscDateTo;
             businessUnit: this.userData.businessUnit
         };
         this.tmEscalationQueryService.getTmEscalationList(params).subscribe( data => {

@@ -6,8 +6,8 @@
 /*
 import {ProcessToDefectRelationQuery} from './processToDefectRelationQuery.component';
 
-  name: "app.processtodefectrelation.processtodefectrelationquery",
-  url: "/processtodefectrelationquery",
+  name: "app.processtodefectrelation.processtodefectrelationquery";
+  url: "/processtodefectrelationquery";
   component: ProcessToDefectRelationQuery
 };*/
 

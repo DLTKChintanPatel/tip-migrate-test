@@ -20,7 +20,7 @@ import { DesignAuthorityListRequestDTO } from "src/sm_client/app/common/dataserv
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,
         FormsModule
     ]
 })

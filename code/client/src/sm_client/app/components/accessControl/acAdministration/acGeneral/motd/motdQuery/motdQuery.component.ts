@@ -19,7 +19,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule;
+        DxCheckBoxModule,        FormsModule,
         TipDateFieldModule
     ]    
 })

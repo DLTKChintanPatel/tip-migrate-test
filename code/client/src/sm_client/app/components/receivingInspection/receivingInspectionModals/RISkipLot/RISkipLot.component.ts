@@ -30,7 +30,7 @@ import { RITraceability } from '../RITraceability/RITraceability.component';
     imports: [
         CommonModule,
         FormsModule,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         TipUiSortableComponent
     ]
 })

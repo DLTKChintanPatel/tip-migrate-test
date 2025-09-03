@@ -74,7 +74,7 @@ let inputElem = null;
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        MemoTextFindFormComponent;
+        MemoTextFindFormComponent,
         TipSkillLevelOverrideComponent
     ]
 })
@@ -423,7 +423,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     loadFindings() {
         let params: FindingCodeListRequestDTO = {
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             RStatus: "A"
         };
         return this.receivingInspectionCriteriaService.listFindingCodes(params).subscribe(data => {
@@ -440,7 +440,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     loadActionCodes() {
         let params: ActionCodeListRequestDTO = {
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             RStatus: "A"
         };
         return this.receivingInspectionCriteriaService.listActionCodes(params).subscribe(data => {
@@ -563,7 +563,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     loadFirstArticle() {
         this.loadingFirstArticle = true;
         let params: RICriteriaAuxRequestDTO = {
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             risn: this.domain.currentSelectedRI.risn
         };
         this.receivingInspectionCriteriaService.riGetRiFirstArticle(params).subscribe(data => {
@@ -584,7 +584,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.loading = true;
         this.loadingFirstArticle = true;
         let params: RICriteriaRequestDTO = {
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             risn: this.domain.currentSelectedRI.risn
         };
         this.receivingInspectionCriteriaService.getRiCriteriaList(params).subscribe(data => {
@@ -1374,7 +1374,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     modifyBlankCriteria() {
         let params: RIBlankCritModRequestDTO = {
-            riResultPk: this.domain.selectedCriteria.riResultPk,
+            riResultPk: this.domain.selectedCriteria.riResultPk;
             businessUnit: this.userData.businessUnit
         };
         if (this.insertCriteriaObj.blankDescription) {
@@ -2345,7 +2345,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         let rows = this.dataGrid.getGridInstance().getSelectedRowsData();
         this.critCodeDesc = rows[0].critDesc;
         let params: GetCustomDataCalcRunTimeDataRequestDTO = {
-            riNumResultPk: rows[0].riNumResultPk,
+            riNumResultPk: rows[0].riNumResultPk;
             businessUnit: rows[0].businessUnit
         };
         this.receivingInspectionCriteriaService.getRiCustomDataCalcRunTimeData(params).subscribe(data => {
@@ -2689,8 +2689,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         
                 if (!riRecord || !riRecord.risn) {
             console.log('🔧 [ERROR] saveMultiRow cannot proceed - no riRecord data available', {
-                hasInspectionData: !!this.inspectionData?.riRecord,
-                hasDomainData: !!this.domain.riIdentRec?.riRecord,
+                hasInspectionData: !!this.inspectionData?.riRecord;
+                hasDomainData: !!this.domain.riIdentRec?.riRecord;
                 timestamp: new Date().toISOString();
             });
             return false;
@@ -3275,12 +3275,12 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             let prevRow = this.domain.originalCriteriaGridData?.find(row => row.riResultPk == savedRow.riResultPk);
             if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
                 this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
-                    attachmentGrp: savedRow.resultAttachmentGrp,
-                    moduleType: this.resultsCommentsAttachment.settings.moduleType,
-                    businessUnit: this.resultsCommentsAttachment.settings.businessUnit,
-                    partAssetNum: this.domain.currentSelectedRI.partNumber,
-                    critTaskSerial: savedRow.critCode,
+                    prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0;
+                    attachmentGrp: savedRow.resultAttachmentGrp;
+                    moduleType: this.resultsCommentsAttachment.settings.moduleType;
+                    businessUnit: this.resultsCommentsAttachment.settings.businessUnit;
+                    partAssetNum: this.domain.currentSelectedRI.partNumber;
+                    critTaskSerial: savedRow.critCode;
                     seqSuppNum: this.domain.currentSelectedRI.risn?.toString(),
                     attachBarName:  "Result";
                 });
@@ -3288,9 +3288,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             // Add dto for Skill Override attchments
             if (!prevRow || savedRow.overrideAttachmentGrp != prevRow.overrideAttachmentGrp) {
                 this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp:  0;
-                    attachmentGrp: savedRow.overrideAttachmentGrp,
-                    moduleType: this.resultsCommentsAttachment.settings.moduleType,
+                    prevAttachGrp: 0;
+                    attachmentGrp: savedRow.overrideAttachmentGrp;
+                    moduleType: this.resultsCommentsAttachment.settings.moduleType;
                     businessUnit: this.resultsCommentsAttachment.settings.businessUnit
                 });
             }

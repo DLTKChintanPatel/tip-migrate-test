@@ -6,8 +6,8 @@
 /*
 import { RiFaiQuery } from "./riFaiQuery.component";
 
-    name: "app.rifai.rifaiquery",
-    url: "/rifaiquery",
+    name: "app.rifai.rifaiquery";
+    url: "/rifaiquery";
     component: RiFaiQuery
 };*/
 

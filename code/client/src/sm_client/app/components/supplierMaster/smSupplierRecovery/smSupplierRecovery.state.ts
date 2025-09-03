@@ -6,9 +6,9 @@
 /*
 import { SupplierRecoveryComponent } from "../../supplierManagement/supplierRecovery/supplierRecovery.component";
 
-  name: "app.suppliermaster.smsupplierrecovery",
-  url: "/smsupplierrecovery",
-  component: SupplierRecoveryComponent;
+  name: "app.suppliermaster.smsupplierrecovery";
+  url: "/smsupplierrecovery";
+  component: SupplierRecoveryComponent,
   params: {
     "menuAccessKey": "SRtsSupplierRecovery7"
   }

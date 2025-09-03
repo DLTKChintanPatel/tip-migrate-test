@@ -4,7 +4,7 @@ import { DesignAuthority } from './designAuthority.component';
 
 export const designAuthorityRoute: Route = {
   path: 'designauthority',
-  component: DesignAuthority;
+  component: DesignAuthority,
   children: [] // Abstract state converted to parent route with children
 };
 

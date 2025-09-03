@@ -12,7 +12,7 @@ import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
     templateUrl: './fmeTypeValidation.html' ,
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

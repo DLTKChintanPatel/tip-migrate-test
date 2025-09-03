@@ -35,7 +35,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
         WorkCenterFindFormComponent,
         RouteCodeFindFormComponent,
         TipDownloadFileComponent,
-        RouterLink;
+        RouterLink,
         DxCheckBoxModule
     ]
 })
@@ -217,8 +217,8 @@ export class WorkOrderTraveller extends BaseComponentController implements OnIni
     downloadReport (): void {
         hideModal('#processReport');
         let downloadParams: DownloadAttachmentHttpParams = {
-    name: 'workOrderTravelerReport',
-            method: "PUT",
+    name: 'workOrderTravelerReport';
+            method: "PUT";
             fields: this.prepParamsForReport();
         }
         this.tipDownloadFileComponent.downloadFileFromServer(downloadParams);

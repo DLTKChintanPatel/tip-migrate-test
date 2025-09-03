@@ -76,13 +76,13 @@ export class DepartmentDomain extends EventQueueService<DepartmentDomainEventTyp
         this.active = true;
         this.includeChild = false;
         this.queryData = {
-            deptNumber: "",
-            deptCode: "",
+            deptNumber: "";
+            deptCode: "";
             deptName: ""
         };
         this.userData = {
-            deptNumber: "",
-            deptCode: "",
+            deptNumber: "";
+            deptCode: "";
             deptName: ""
         };
         this.recordEdited = false;

@@ -32,7 +32,7 @@ import { CritAssetUsageEntryModule } from "src/sm_client/app/components/common/f
         CommonModule,
         FormsModule,
         TipTrimSpaceModule,
-        TipAttributeDirectivesModule;
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TipSkillLevelOverrideModule, AssetNumberFindFormModule,

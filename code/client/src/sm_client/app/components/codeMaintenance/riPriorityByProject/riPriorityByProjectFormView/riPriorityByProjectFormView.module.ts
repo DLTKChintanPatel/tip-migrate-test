@@ -21,7 +21,7 @@ import { CommonModule } from '@angular/common';
         CommonModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
-        ProjectFindFormModule;
+        ProjectFindFormModule,
         // TipDateFieldModule, - commented out due to wrong import path
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // Modal component - no routing needed,

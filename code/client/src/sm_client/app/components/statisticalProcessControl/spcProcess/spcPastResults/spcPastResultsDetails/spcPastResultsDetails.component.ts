@@ -26,7 +26,7 @@ let standaloneController:any = null;
     standalone: true,
     imports: [
         CommonModule,
-        DxChartModule;
+        DxChartModule,
         FormsModule
     ]    
 })

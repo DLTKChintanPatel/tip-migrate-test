@@ -36,7 +36,7 @@ import { MdManufacturingPlanCommonController } from '../mdManufacturingPlanCommo
     imports: [
         CommonModule,
         DxHtmlEditorModule,        DxCheckBoxModule,        GridComponent,        FormsModule,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         ReassigneeFindFormComponent
     ],})
 export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy{
@@ -73,8 +73,8 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     gaApprovalsGridConfig: any;
     @ViewChild('gaApprovalsGridComponent') gaApprovalsGridComponent: GridComponent;
     gaApprovalsGridHelper: GridHelper;
-    gaRowData: any[] & Promise<any[]>,
-    selectedRowData: any[] & Promise<any[]>,
+    gaRowData: any[] & Promise<any[]>;
+    selectedRowData: any[] & Promise<any[]>;
     messageDialogBoxService: MessageDialogBoxService;
     addApprovalGrp: boolean;
     currentSelectedIndex: number;

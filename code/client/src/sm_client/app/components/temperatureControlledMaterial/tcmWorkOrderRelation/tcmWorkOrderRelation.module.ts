@@ -20,7 +20,7 @@ import { WorkOrderFindFormModule } from "src/sm_client/app/components/common/fin
         FormsModule,
         TipTrimSpaceModule,
         TipDownloadFileModule,
-        WorkOrderFindFormModule;
+        WorkOrderFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

@@ -6,8 +6,8 @@
 /*
 import {GtProcessPmResult} from './gtProcessPmResult.component';
 
-  name: "app.gtprocess.gtprocesspmresult",
-  url: "/gtprocesspmresult",
+  name: "app.gtprocess.gtprocesspmresult";
+  url: "/gtprocesspmresult";
   component: GtProcessPmResult
 };*/
 

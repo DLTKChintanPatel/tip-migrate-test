@@ -41,7 +41,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
         DxCheckBoxModule,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         WorkOrderFindFormComponent
     ],  })
 export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy {

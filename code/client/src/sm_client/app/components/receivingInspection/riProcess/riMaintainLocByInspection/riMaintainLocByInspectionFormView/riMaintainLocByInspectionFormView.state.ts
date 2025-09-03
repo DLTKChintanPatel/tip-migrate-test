@@ -6,8 +6,8 @@
 /*
 import {RiMaintainLocByInspectionFormView} from './riMaintainLocByInspectionFormView.component';
 
-  name: "app.rimaintainlocbyinspection.rimaintainlocbyinspectionformview",
-  url: "/rimaintainlocbyinspectionformview",
+  name: "app.rimaintainlocbyinspection.rimaintainlocbyinspectionformview";
+  url: "/rimaintainlocbyinspectionformview";
   component: RiMaintainLocByInspectionFormView
 };*/
 

@@ -6,9 +6,9 @@
 /*
 import {FirstPassYield} from './firstPassYield.component';
 
-  name: "app.firstpassyield",
-  url: "/firstpassyield",
-  component: FirstPassYield;
+  name: "app.firstpassyield";
+  url: "/firstpassyield";
+  component: FirstPassYield,
   abstract: false
 };*/
 

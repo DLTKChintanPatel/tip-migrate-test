@@ -24,7 +24,7 @@ import {CaProcessReportRequestDTO} from "src/sm_client/app/common/dataservice/dt
 	templateUrl: './caProcessReportTypeList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
   })
@@ -34,6 +34,7 @@ export class CaProcessReportTypeList extends CaProcessReportTypeCommonController
     angularDataService: AngularDataService;
     navigationService: NavigationService;
     vari: any[];
+
     gridListConfig: TipGridConfig<any>;
     gridListContainer: string;
     gridListGenericName: string;

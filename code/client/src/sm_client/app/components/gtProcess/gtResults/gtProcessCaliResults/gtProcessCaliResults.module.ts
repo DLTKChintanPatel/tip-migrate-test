@@ -34,7 +34,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
-        TipDownloadFileModule;
+        TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ReassigneeFindFormModule, TipInfoDrilldownModule,

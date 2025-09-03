@@ -6,8 +6,8 @@
 /*
 import {StandardTextQuery} from './standardTextQuery.component';
 
-  name: "app.codemaintenance.standardtext.standardtextquery",
-  url: "/standardtextquery",
+  name: "app.codemaintenance.standardtext.standardtextquery";
+  url: "/standardtextquery";
   component: StandardTextQuery
 };*/
 

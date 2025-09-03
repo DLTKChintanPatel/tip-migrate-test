@@ -41,7 +41,7 @@ import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
 @Component({
     selector: 'work-order-step-relation',
     templateUrl: './workOrderStepRelation.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,        GridComponent,        FormsModule,
@@ -53,7 +53,7 @@ import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
         WorkCenterFindFormComponent,
         DepartmentFindFormComponent,
         RouteCodeFindFormComponent,
-        WorkOrderFindFormComponent;
+        WorkOrderFindFormComponent,
         TipAttachmentBarComponent
     ]
 })
@@ -2589,10 +2589,10 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             let prevOpStep = this.initOpStepListGridData?.find(opStep => opStep.gworkOrderOperStepsPk == savedOpStep.gworkOrderOperStepsPk);
             if (!prevOpStep || savedOpStep.stepOrderAttachmentGrp != prevOpStep.stepOrderAttachmentGrp) {
                 this.stepOrderAttachComponent.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevOpStep ? prevOpStep.stepOrderAttachmentGrp : 0,
-                    attachmentGrp: savedOpStep.stepOrderAttachmentGrp,
-                    moduleType: this.stepOrderAttachComponent.settings.moduleType,
-                    businessUnit: this.stepOrderAttachComponent.settings.businessUnit,
+                    prevAttachGrp: prevOpStep ? prevOpStep.stepOrderAttachmentGrp : 0;
+                    attachmentGrp: savedOpStep.stepOrderAttachmentGrp;
+                    moduleType: this.stepOrderAttachComponent.settings.moduleType;
+                    businessUnit: this.stepOrderAttachComponent.settings.businessUnit;
                     planNumber: savedOpStep.planNumber?.toString(),
                     planRevision: savedOpStep.planRevision?.toString(),
                     operationCode: savedOpStep.operationCode;

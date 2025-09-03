@@ -6,9 +6,9 @@
 /*
 import { PlanningApprovalTypeComponent } from "./planningApprovalType.component";
 
-  name: 'app.planningapprovaltype',
-  url: '/planningapprovaltype',
-  component: PlanningApprovalTypeComponent;
+  name: 'app.planningapprovaltype';
+  url: '/planningapprovaltype';
+  component: PlanningApprovalTypeComponent,
   abstract: true
 };*/
 

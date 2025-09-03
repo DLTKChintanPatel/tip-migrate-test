@@ -48,7 +48,7 @@ import { SrCategoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/s
         DataSegmentFindFormComponent,
         LoginIdFindFormComponent,
         TipInfoDrilldownComponent,
-        TipQaUiComponent;
+        TipQaUiComponent,
         TipAttachmentBarComponent
     ]
     

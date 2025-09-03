@@ -4,7 +4,7 @@ import { FailureMode } from './failureMode.component';
 
 export const failureModeRoute: Route = {
   path: 'failuremode',
-  component: FailureMode;
+  component: FailureMode,
   children: [] // Abstract state converted to parent route with children
 };
 

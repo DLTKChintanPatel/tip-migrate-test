@@ -6,9 +6,9 @@
 /*
 import { CmTypeRelationsComponent } from './cmTypeRelations.component';
 
-  name: "app.cmtype.cmtyperelations",
-  url: "/cmtyperelations",
-  component: CmTypeRelationsComponent;
+  name: "app.cmtype.cmtyperelations";
+  url: "/cmtyperelations";
+  component: CmTypeRelationsComponent,
   abstract: true
 };*/
 

@@ -23,7 +23,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
     templateUrl: './spcPastResultsDetailsStandalone.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxChartModule,        FormsModule
     ]    
 })
@@ -1108,7 +1108,7 @@ export type StandaloneSpcPastResultDetailParams = {
     "machine":       string,
     "businessUnit":  string,
     "workCenter"?:    string,
-    "operationCode"?: string;
+    "operationCode"?: string,
     "critSn"?:        any[],
     "workOrder"?:  string
 }

@@ -17,7 +17,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     templateUrl: './amTypeActivation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

@@ -24,9 +24,9 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 @Component({
     selector: 'maintainence',
     templateUrl: './maintainence.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 export class MaintainenceComponent extends ConfigurationInterfaceCommonController implements OnInit, AfterViewInit, OnDestroy {

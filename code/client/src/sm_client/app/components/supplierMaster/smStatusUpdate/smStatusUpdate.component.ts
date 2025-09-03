@@ -36,7 +36,7 @@ import * as lodash from 'lodash';
         FormsModule,
         GridComponent,
         TipInfoDrilldownComponent,
-        DataSegmentFindFormComponent;
+        DataSegmentFindFormComponent,
         TipAttachmentBarComponent
     ]
 })

@@ -65,25 +65,25 @@ export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes
         AP.set(this, {});
         this.active = true;
         this.queryData = {
-            manufacturer: '',
-            manufacturerDesc: '',
-            city: '',
-            state: '',
-            zip: '',
-            country: '',
-            issuingAgencyCode: '',
-            enterpriseIdentifier: '',
+            manufacturer: '';
+            manufacturerDesc: '';
+            city: '';
+            state: '';
+            zip: '';
+            country: '';
+            issuingAgencyCode: '';
+            enterpriseIdentifier: '';
             usingChildren: false
         };
         this.userData = {
-            manufacturer: '',
-            manufacturerDesc: '',
-            city: '',
-            state: '',
-            zip: '',
-            country: '',
-            issuingAgencyCode: '',
-            enterpriseIdentifier: '',
+            manufacturer: '';
+            manufacturerDesc: '';
+            city: '';
+            state: '';
+            zip: '';
+            country: '';
+            issuingAgencyCode: '';
+            enterpriseIdentifier: '';
             usingChildren: false
         };
         this.recordEdited = false;

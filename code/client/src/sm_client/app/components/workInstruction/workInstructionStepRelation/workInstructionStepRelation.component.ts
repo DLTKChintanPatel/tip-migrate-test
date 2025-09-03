@@ -15,12 +15,12 @@ import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/object
 @Component({
     selector: 'work-instruction-step-relation',
     templateUrl: './workInstructionStepRelation.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,        GridComponent,        RouterOutlet,
         RouterLink,
-        AngularSplitModule;
+        AngularSplitModule,
         GridModule
     ]
 })

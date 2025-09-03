@@ -22,7 +22,7 @@ import { FactoryCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservic
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })
@@ -102,8 +102,8 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
     deleteSegment() {
         let params: FactoryCodeUpdateRequestDTO = {
             isNew: false;
-            factoryRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit,
+            factoryRecord: this.domain.currentSelectedRecord;
+            businessUnit: this.userData.businessUnit;
             isReactivating: false
         };
         params.factoryRecord.RStatus = "I";
@@ -128,8 +128,8 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params: FactoryCodeUpdateRequestDTO = {
                         isNew: false;
-                        factoryRecord: this.domain.currentSelectedRecord,
-                        businessUnit: this.userData.businessUnit,
+                        factoryRecord: this.domain.currentSelectedRecord;
+                        businessUnit: this.userData.businessUnit;
                         isReactivating: true
                     };
                     params.factoryRecord.RStatus = "A";

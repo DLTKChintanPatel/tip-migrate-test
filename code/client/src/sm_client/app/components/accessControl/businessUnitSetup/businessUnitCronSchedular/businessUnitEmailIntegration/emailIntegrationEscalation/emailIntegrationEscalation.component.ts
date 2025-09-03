@@ -14,7 +14,7 @@ import { EmailIntegrationEscalationCommonController } from "./emailIntegrationEs
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
 })

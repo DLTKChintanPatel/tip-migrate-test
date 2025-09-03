@@ -14,7 +14,7 @@ import { BusinessUnitLaborDataSyncCommonController } from "./businessUnitLaborDa
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
 })

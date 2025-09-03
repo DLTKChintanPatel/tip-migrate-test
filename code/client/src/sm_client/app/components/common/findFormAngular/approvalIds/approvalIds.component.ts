@@ -20,7 +20,7 @@ import { GApprGroups } from 'src/sm_client/app/common/dataservice/domain/gApprGr
         CommonModule,
         FormsModule,
         FindFormComponent,
-        FindFormGridComponent;
+        FindFormGridComponent,
         FindFormButtonRowComponent
     ]
 })

@@ -21,7 +21,7 @@ import { GtTypeUiConfigGtMasterPropertyRecordModule } from './gtTypeUiConfigGtMa
     imports: [
         CommonModule,
         FormsModule,
-        LanguageOptionsModule;
+        LanguageOptionsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         GtTypeUiConfigGtMasterCalibrationModule, GtTypeUiConfigGtMasterIdentificationModule,

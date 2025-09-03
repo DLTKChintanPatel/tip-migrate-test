@@ -50,7 +50,7 @@ export interface amPwadminExtended extends Omit<AmPwadmin, amPwadminKeys> {
     templateUrl: './auditManagementModule.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })

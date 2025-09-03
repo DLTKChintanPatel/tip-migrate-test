@@ -24,7 +24,7 @@ import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseReq
     templateUrl: './ipGlobalParamsHistory.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

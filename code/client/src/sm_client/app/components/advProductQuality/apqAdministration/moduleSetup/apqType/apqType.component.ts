@@ -25,7 +25,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule;
+        FormsModule,
         TipAttachmentBarComponent
     ]    
   })
@@ -35,8 +35,9 @@ export class ApqType extends ApqTypeCommonController implements OnInit, OnDestro
     navigationService: NavigationService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    useHistory: boolean | null,
+    useHistory: boolean | null;
     domain: ApqTypeDomain;
+
     constructor(apqTypeService: ApqTypeService, apqTypeDomain: ApqTypeDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("apqType", apqTypeService, apqTypeDomain, navigationService, tipSharedService);
         this.domain = apqTypeDomain;

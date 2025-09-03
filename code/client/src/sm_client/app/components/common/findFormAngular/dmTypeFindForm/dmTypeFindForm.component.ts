@@ -20,7 +20,7 @@ import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,
         FormsModule
     ]
 })

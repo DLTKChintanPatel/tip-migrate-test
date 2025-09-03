@@ -18,7 +18,7 @@ import { WorkInstructionSpecificInstructionsListModule } from "./workOrderStepSp
       CommonModule,
       FormsModule,
       WorkInstructionSpecificInstructionsDataModule,
-      WorkInstructionSpecificInstructionsListModule;
+      WorkInstructionSpecificInstructionsListModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

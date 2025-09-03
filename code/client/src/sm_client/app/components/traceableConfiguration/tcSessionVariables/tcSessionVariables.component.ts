@@ -12,9 +12,9 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 @Component({
 	selector: 'tc-session-variables',
     templateUrl: './tcSessionVariables.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],  })
 export class TcSessionVariables extends BaseComponentController implements OnInit, OnDestroy {

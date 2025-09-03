@@ -89,7 +89,7 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 @Component({
     selector: 'dmParentDocument',
     templateUrl: './dmParentDocument.html',
-    standalone: true,
+    standalone: true;
     imports: [
         TipTreeListComponent,
     FormsModule,
@@ -114,7 +114,7 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     DataSegmentFindFormComponent,
     TipLinkedNcCreationPromptComponent,
     TipDownloadFileComponent,
-    FileFormComponent;
+    FileFormComponent,
         TipAttachmentBarComponent
     ]
 })
@@ -538,9 +538,9 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         if(self.domain.dmData?.dmType?.useLocationFactoryRel=='T'){
             if(!isNullOrEmptyString(self.domain.dmData.dmRecord.factoryCode) && !isNullOrEmptyString(self.domain.dmData.dmRecord.location)){
                 let params: LocationCodeListRequestDTO = {
-                    locateCode: self.domain.dmData.dmRecord.location,
-                    appliesToDm: 'T',
-                    businessUnit: self.userData.businessUnit,
+                    locateCode: self.domain.dmData.dmRecord.location;
+                    appliesToDm: 'T';
+                    businessUnit: self.userData.businessUnit;
                     queryLbu: false
                 }
                 self.dmParentDocumentService.getLocationFactoryRelList(params).subscribe(data => {
@@ -579,7 +579,7 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     openOwnerFind(): void {
         let supplierRestObj: any = this.getSupplieRestObj();
         this.domain.reassignFindFormSettings = {
-            fromModule: "DM_OWNER",
+            fromModule: "DM_OWNER";
             parentType: null;
             showCCLoginFld: false;
             supplierRestObj: supplierRestObj;

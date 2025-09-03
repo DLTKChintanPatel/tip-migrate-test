@@ -25,7 +25,7 @@ import { CalculateSrService } from "./calculateSr.service";
     templateUrl: "./calculateSr.html",
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 

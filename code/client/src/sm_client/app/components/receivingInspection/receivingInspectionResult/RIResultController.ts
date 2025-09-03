@@ -1690,16 +1690,16 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             let attachListToCombine: AttachmentRequestDTO[] = [];
             if(this.domain.riSetup.critInstToNc == 'T') {
                 let attachment = {
-                    attachmentGrp: criterion.instAttachmentGrp ? criterion.instAttachmentGrp : 0,
-                    businessUnit: criterion.originatingBusinessUnit ? criterion.originatingBusinessUnit : "",
+                    attachmentGrp: criterion.instAttachmentGrp ? criterion.instAttachmentGrp : 0;
+                    businessUnit: criterion.originatingBusinessUnit ? criterion.originatingBusinessUnit : "";
                     moduleType: "RI"
                 };
                 attachListToCombine.push(attachment);
             }
             if(this.domain.riSetup.critRmrkToNc == 'T') {
                 let attachment = {
-                    attachmentGrp: criterion.resultAttachmentGrp ? criterion.resultAttachmentGrp : 0,
-                    businessUnit: criterion.businessUnit ? criterion.businessUnit : "",
+                    attachmentGrp: criterion.resultAttachmentGrp ? criterion.resultAttachmentGrp : 0;
+                    businessUnit: criterion.businessUnit ? criterion.businessUnit : "";
                     moduleType: "RI"
                 }
                 attachListToCombine.push(attachment);
@@ -1707,7 +1707,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             if(!listNullOrEmpty(attachListToCombine)) {
                 let list: CombineAttachmentRequestDTO = {
                     attachListToCombine: attachListToCombine;
-                    destBusinessUnit: criterion.businessUnit,
+                    destBusinessUnit: criterion.businessUnit;
                     destModuleType: "NC"
                 }
                 allAttachListToCombine.push(list);

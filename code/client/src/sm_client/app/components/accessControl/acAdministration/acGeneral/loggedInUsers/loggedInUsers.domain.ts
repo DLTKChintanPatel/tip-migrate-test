@@ -53,13 +53,13 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
     getCustomTabSettings() : CustomTabInfoListSettings {
         return [
             {
-                name: CODE_MAINTENANCE_TABS.LIST,
-                url: 'list',
+                name: CODE_MAINTENANCE_TABS.LIST;
+                url: 'list';
                 title: 'LICENSE_DETAILS'
             },
             {
-                name: CODE_MAINTENANCE_TABS.CHART,
-                url: 'chart',
+                name: CODE_MAINTENANCE_TABS.CHART;
+                url: 'chart';
                 title: 'CHART'
             }]
     }

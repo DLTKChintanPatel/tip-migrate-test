@@ -6,8 +6,8 @@
 /*
 import {TmJobTypeQuery} from './tmJobTypeQuery.component';
 
-  name: "app.trainingmanagement.tmjobtype.tmjobtypequery",
-  url: "/tmjobtypequery",
+  name: "app.trainingmanagement.tmjobtype.tmjobtypequery";
+  url: "/tmjobtypequery";
   component: TmJobTypeQuery
 };*/
 

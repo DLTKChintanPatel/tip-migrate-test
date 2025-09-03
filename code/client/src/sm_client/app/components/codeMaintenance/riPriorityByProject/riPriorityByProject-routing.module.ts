@@ -20,7 +20,7 @@ import { RiPriorityByProjectFormView } from './riPriorityByProjectFormView/riPri
 const routes: Routes = [
   {
     path: '',
-    component: RiPriorityByProject;
+    component: RiPriorityByProject,
     children: [
       {
         path: '',
@@ -29,25 +29,25 @@ const routes: Routes = [
       },
       {
         path: 'query',
-        component: RiPriorityByProjectQuery;
+        component: RiPriorityByProjectQuery,
         data: { 
-          title: 'RI Priority By Project Query',
+          title: 'RI Priority By Project Query';
           breadcrumb: 'Query'
         }
       },
       {
         path: 'list',
-        component: RiPriorityByProjectList;
+        component: RiPriorityByProjectList,
         data: { 
-          title: 'RI Priority By Project List',
+          title: 'RI Priority By Project List';
           breadcrumb: 'List'
         }
       },
       {
         path: 'form',
-        component: RiPriorityByProjectFormView;
+        component: RiPriorityByProjectFormView,
         data: { 
-          title: 'RI Priority By Project Form',
+          title: 'RI Priority By Project Form';
           breadcrumb: 'Form'
         }
       }

@@ -6,8 +6,8 @@
 /*
 import {CaVoidQuery} from './caVoidQuery.component';
 
-  name: "app.cavoid.cavoidquery",
-  url: "/cavoidquery",
+  name: "app.cavoid.cavoidquery";
+  url: "/cavoidquery";
   component: CaVoidQuery
 };*/
 

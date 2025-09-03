@@ -23,7 +23,7 @@ import { CommonCalibrationComponent  } from './commonCalibration.component';
         CommonCalibrationDetailModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule;
+        GenericCodeMaintenanceTabsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

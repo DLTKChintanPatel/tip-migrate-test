@@ -26,7 +26,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         GridModule,
         DxTextBoxModule,
         TipAttachmentBarModule,
-        TipDateFieldModule;
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DxHtmlEditorModule,

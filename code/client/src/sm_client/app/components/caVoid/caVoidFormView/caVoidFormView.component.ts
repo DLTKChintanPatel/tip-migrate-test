@@ -28,7 +28,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
     TipQaUiComponent,
-    TipAttachmentBarComponent;
+    TipAttachmentBarComponent,
     DxHtmlEditorModule
   ]
     
@@ -144,13 +144,13 @@ export class CaVoidFormView extends BaseComponentController implements OnInit, O
     getVoidAttachmentSetting() {
         this.commentsAttachSettings = {
             isViewOnly: false;
-            moduleType: "CA",
+            moduleType: "CA";
             canInsertAttachment: false;
-            maxAttachmentSize:  0;
+            maxAttachmentSize: 0;
             allowProprietary: false;
             canShowProprietary: false;
-            businessUnit: "",
-            attachmentGrp:  0;
+            businessUnit: "";
+            attachmentGrp: 0;
             viewingDoc: false
         };
         this.setupAttachBars(this.commentsAttachSettings);

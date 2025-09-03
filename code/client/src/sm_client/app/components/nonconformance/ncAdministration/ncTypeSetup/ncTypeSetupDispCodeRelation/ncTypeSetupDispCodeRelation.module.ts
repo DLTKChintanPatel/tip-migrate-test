@@ -21,7 +21,7 @@ import { DispositionCodeFindFormModule } from "src/sm_client/app/components/comm
         FormsModule,
         DevExtremeModule,
         GridModule,
-        DispositionCodeFindFormModule;
+        DispositionCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         NcTypeSetupDispCodeRelation

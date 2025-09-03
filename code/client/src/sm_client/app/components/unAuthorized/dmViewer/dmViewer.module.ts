@@ -15,7 +15,7 @@ import { UnauthorizedDocumentViewerQueryModule } from './dmViewer.component';
 
 @NgModule({
   imports: [
-    CommonModule;
+    CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
     UnauthorizedDocumentViewerQueryModule,

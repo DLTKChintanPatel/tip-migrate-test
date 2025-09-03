@@ -20,7 +20,7 @@ import { DmCategory } from 'src/sm_client/app/common/dataservice/domain/dmCatego
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,
         FormsModule
     ]
 })

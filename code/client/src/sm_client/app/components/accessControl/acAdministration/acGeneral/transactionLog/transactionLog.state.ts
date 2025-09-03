@@ -6,9 +6,9 @@
 /*
 import {TransactionLog} from './transactionLog.component';
 
-  name: "app.accesscontrol.transactionlog",
-  url: "/transactionlog",
-  component: TransactionLog;
+  name: "app.accesscontrol.transactionlog";
+  url: "/transactionlog";
+  component: TransactionLog,
   abstract: true
 };*/
 

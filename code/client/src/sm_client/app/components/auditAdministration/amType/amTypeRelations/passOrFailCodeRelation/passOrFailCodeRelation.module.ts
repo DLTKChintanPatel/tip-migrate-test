@@ -19,7 +19,7 @@ import { PassOrFailCodeRelationComponent  } from './passOrFailCodeRelation.compo
         CommonModule,
         FormsModule,
         GridModule,
-        DevExtremeModule;
+        DevExtremeModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         PassOrFailCodeRelationComponent

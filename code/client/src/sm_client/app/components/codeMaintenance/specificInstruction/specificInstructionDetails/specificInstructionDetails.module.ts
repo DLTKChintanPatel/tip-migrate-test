@@ -26,7 +26,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         CommonModule,
         FormsModule,
         TipTrimSpaceModule,
-        GridModule;
+        GridModule,
         //child modules
         TipAttachmentBarModule,
         FindFormModule,

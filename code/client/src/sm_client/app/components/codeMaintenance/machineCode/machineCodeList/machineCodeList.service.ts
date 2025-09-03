@@ -15,32 +15,32 @@ export class MachineCodeListService {
         let columns: Array<TipGridColumn> = [
             {
 				"id": 'machineCodeListGrid1',
-                alignment: 'center',
-                dataField: 'machine',
+                alignment: 'center';
+                dataField: 'machine';
                 caption: lang['MACHINE']
             },
             {
 				"id": 'machineCodeListGrid2',
-                alignment: 'center',
-                dataField: 'machineDesc',
+                alignment: 'center';
+                dataField: 'machineDesc';
                 caption: lang['DESCRIPTION']
             },
             {
 				"id": 'machineCodeListGrid3',
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: lang['BUSINESS_UNIT']
             },
             {
 				"id": 'machineCodeListGrid4',
-                alignment: 'center',
-                dataField: 'revisedBy',
+                alignment: 'center';
+                dataField: 'revisedBy';
                 caption: lang['REVISED_BY']
             },
             {
 				"id": 'machineCodeListGrid5',
-                alignment: 'center',
-                dataField: 'dateRevised',
+                alignment: 'center';
+                dataField: 'dateRevised';
                 caption: lang['DATE_REVISED']
             }
         ];

@@ -6,8 +6,8 @@
 /*
 import {ViewDpmResultsQuery} from './viewDpmResultsQuery.component';
 
-  name: "app.viewdpmresults.viewdpmresultsquery",
-  url: "/viewdpmresultsquery",
+  name: "app.viewdpmresults.viewdpmresultsquery";
+  url: "/viewdpmresultsquery";
   component: ViewDpmResultsQuery
 };*/
 

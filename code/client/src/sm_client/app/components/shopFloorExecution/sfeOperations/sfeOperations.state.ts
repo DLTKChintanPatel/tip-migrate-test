@@ -6,8 +6,8 @@
 /*
 import { SfeOperationsComponent } from "./sfeOperations.component";
 
-  name: "app.shopfloorexecution.sfeoperations",
-  url: '/sfeoperations',
+  name: "app.shopfloorexecution.sfeoperations";
+  url: '/sfeoperations';
   component: SfeOperationsComponent
 };*/
 

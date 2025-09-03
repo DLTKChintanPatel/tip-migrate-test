@@ -8,8 +8,8 @@
 
 import { SpcPastResultsListComponent } from "./spcPastResultsList.component";
 
-  name: "app.statisticalprocesscontrol.spcpastresults.spcpastresultslist",
-  url: "/spcpastresultslist",
+  name: "app.statisticalprocesscontrol.spcpastresults.spcpastresultslist";
+  url: "/spcpastresultslist";
   component: SpcPastResultsListComponent
 };
 */

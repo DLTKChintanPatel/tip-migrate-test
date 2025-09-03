@@ -52,7 +52,7 @@ type selectType = {
         DxHtmlEditorModule,
         DxCheckBoxModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         TipAttachmentBarComponent
     ],})
 export class DefaultCalibrationDetail extends DefaultCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {

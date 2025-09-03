@@ -23,7 +23,7 @@ import { CommonModule } from '@angular/common';
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
         DxCheckBoxModule,
-        CommonModule;
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         AssetClassificationFormView

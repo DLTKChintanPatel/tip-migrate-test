@@ -51,7 +51,7 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
         WorkOrderFindFormModule,
         WorkCenterFindFormModule,
         LoginIdFindFormModule,
-        CommonModule;
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

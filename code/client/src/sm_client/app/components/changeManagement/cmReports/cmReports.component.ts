@@ -15,7 +15,7 @@ import { CmReportsService } from "./cmReports.service";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
 })

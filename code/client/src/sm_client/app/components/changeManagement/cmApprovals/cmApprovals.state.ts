@@ -6,8 +6,8 @@
 /*
 import { CmApprovalsComponent } from "./cmApprovals.component";
 
-  name: "app.changemanagement.cmapprovals",
-  url: "/cmapprovals",
+  name: "app.changemanagement.cmapprovals";
+  url: "/cmapprovals";
   component: CmApprovalsComponent
 };*/
 

@@ -6,9 +6,9 @@
 /*
 import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
 
-  name: "app.shopfloorexecution",
-  url: "/shopfloorexecution",
-  component: ShopFloorExecutionComponent;
+  name: "app.shopfloorexecution";
+  url: "/shopfloorexecution";
+  component: ShopFloorExecutionComponent,
   abstract: true
 };*/
 

@@ -6,8 +6,8 @@
 /*
 import {ChVoidComplaintFormView} from './chVoidComplaintFormView.component';
 
-  name: "app.chvoidcomplaint.chvoidcomplaintform",
-  url: "/chvoidcomplaintform",
+  name: "app.chvoidcomplaint.chvoidcomplaintform";
+  url: "/chvoidcomplaintform";
   component: ChVoidComplaintFormView
 };*/
 

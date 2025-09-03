@@ -17,7 +17,7 @@ import { NcTypeSetupCodeUsageGeneralModule } from "./ncTypeSetupCodeUsageGeneral
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         NcTypeSetupCodeUsageForceModule,

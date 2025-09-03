@@ -6,9 +6,9 @@
 /*
 import {CharManagement} from './charManagement.component';
 
-  name: "app.charmanagement",
-  url: "/charmanagement",
-  component: CharManagement;
+  name: "app.charmanagement";
+  url: "/charmanagement";
+  component: CharManagement,
   abstract: true;
   "params":   {
     "accessType": null,

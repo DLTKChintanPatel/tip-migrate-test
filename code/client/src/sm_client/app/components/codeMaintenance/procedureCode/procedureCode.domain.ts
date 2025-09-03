@@ -169,10 +169,10 @@ export class ProcedureCodeDomain extends EventQueueService<ProcedureCodeDomainEv
 }
 
 type ProcedurecodeQuery = {
-    active?: boolean;
-    usingChildren?: boolean;
-    commRefNum?: string;
-    commDesc?: string;
-    appliesToCalibration?: boolean;
+    active?: boolean,
+    usingChildren?: boolean,
+    commRefNum?: string,
+    commDesc?: string,
+    appliesToCalibration?: boolean,
     appliesToPm?: boolean
 }

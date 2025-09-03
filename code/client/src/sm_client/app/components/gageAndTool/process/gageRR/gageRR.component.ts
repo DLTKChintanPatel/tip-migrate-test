@@ -42,7 +42,7 @@ import { Router } from '@angular/router';
     CustomerFindFormComponent,
     AssetNumberFindFormComponent,
     AssetFamilyFindFormComponent,
-    PartNumberFindFormComponent;
+    PartNumberFindFormComponent,
     TipDownloadFileComponent
   ]
     
@@ -256,8 +256,8 @@ export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
     downloadReport() {
         if (this.validateRequestData()) {
             this.tipDownloadFileComponent.downloadFileFromServer({
-                method: "POST",
-                name: 'gt/getGtRRAnalysisReport',
+                method: "POST";
+                name: 'gt/getGtRRAnalysisReport';
                 fields: this.prepParamsForReport();
             });
         }

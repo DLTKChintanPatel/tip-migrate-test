@@ -14,7 +14,7 @@ import {WorkOrderTypeQuery} from './workOrderTypeQuery.component';
         TipTrimSpaceModule,
         DxCheckBoxModule,
         CommonModule,
-        TipAttributeDirectivesModule;
+        TipAttributeDirectivesModule,
         WorkOrderTypeQuery]
 })
 class WorkOrderTypeQueryModule { }

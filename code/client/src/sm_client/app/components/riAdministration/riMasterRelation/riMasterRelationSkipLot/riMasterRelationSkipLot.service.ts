@@ -24,92 +24,92 @@ export class RiMasterRelationSkipLotService {
         let columns : Array<TipGridColumn> = [
             {
 				"id": 'riMasterRelationSkipLotGrid1',
-                alignment: 'center',
-                dataField: 'partRevision',
+                alignment: 'center';
+                dataField: 'partRevision';
                 caption: lang['PART_REVISION']
             },
             {
 				"id": 'riMasterRelationSkipLotGrid2',
-                alignment: 'center',
-                dataField: 'whoModified',
+                alignment: 'center';
+                dataField: 'whoModified';
                 caption: lang['REVISED_BY']
             },
             {
 				"id": 'riMasterRelationSkipLotGrid3',
-                alignment: 'center',
-                dataField: 'dateModified',
+                alignment: 'center';
+                dataField: 'dateModified';
                 dataType !: 'date';
                 caption: lang['DATE_REVISED']
             },
             {
 				"id": 'riMasterRelationSkipLotGrid4',
-                alignment: 'center',
-                dataField: 'useAsSkipLot',
+                alignment: 'center';
+                dataField: 'useAsSkipLot';
                 caption: lang['RECORD_USED_IN_SKIP_LOT']
             },
             {
 				"id": 'riMasterRelationSkipLotGrid5',
-                alignment: 'center',
-                dataField: 'allowSkipLotTmpl',
+                alignment: 'center';
+                dataField: 'allowSkipLotTmpl';
                 caption: lang['ALLOW_AUTOMATIC_UPDATES_FROM_SKIP_LOT_TEMPLATE']
             },
             {
 				"id": 'riMasterRelationSkipLotGrid6',
-                alignment: 'center',
-                dataField: 'lotsSkipped',
+                alignment: 'center';
+                dataField: 'lotsSkipped';
                 caption: lang['LOTS_SKIPPED']
             },
             {
 				"id": 'riMasterRelationSkipLotGrid7',
-                alignment: 'center',
-                dataField: 'skipFrequency',
+                alignment: 'center';
+                dataField: 'skipFrequency';
                 caption: lang['SKIP_LOTS']
             },
             {
 				"id": 'riMasterRelationSkipLotGrid8',
-                alignment: 'center',
-                dataField: 'overrideDays',
+                alignment: 'center';
+                dataField: 'overrideDays';
                 caption: lang['OVERRIDE_NUMBER_OF_DAYS']
             },
             {
 				"id": 'riMasterRelationSkipLotGrid9',
-                alignment: 'center',
-                dataField: 'qualLotsReq',
+                alignment: 'center';
+                dataField: 'qualLotsReq';
                 caption: lang['QUALIFYING_LOTS_REQUESTED']
 
             },
             {
 				"id": 'riMasterRelationSkipLotGrid10',
-                alignment: 'center',
-                dataField: 'qualLotsCompl',
+                alignment: 'center';
+                dataField: 'qualLotsCompl';
                 caption: lang['QUALIFICATION_LOTS']
 
             },
             {
 				"id": 'riMasterRelationSkipLotGrid11',
-                alignment: 'center',
-                dataField: 'lastSkipDate',
-                dataType: "date",
+                alignment: 'center';
+                dataField: 'lastSkipDate';
+                dataType: "date";
                 caption: lang['DATE_LAST_SKIPPED']
     
             },
             {
 				"id": 'riMasterRelationSkipLotGrid12',
-                alignment: 'center',
-                dataField: 'lastSkipSn',
+                alignment: 'center';
+                dataField: 'lastSkipSn';
                 caption: lang['LAST_SN_SKIPPED']
             },
             {            
 				"id": 'riMasterRelationSkipLotGrid13',
-                alignment: 'center',
-                dataField: 'lastInspection',
-                dataType: "date",
+                alignment: 'center';
+                dataField: 'lastInspection';
+                dataType: "date";
                 caption: lang['DATE_LAST_INSPECTED']
             },
             {            
 				"id": 'riMasterRelationSkipLotGrid14',
-                alignment: 'center',
-                dataField: 'skipChngReason',
+                alignment: 'center';
+                dataField: 'skipChngReason';
                 caption: lang['REASON_CHANGED']
             }
         ]

@@ -18,7 +18,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         FindFormButtonRowModule,
         FindFormGridModule,
         TipAttributeDirectivesModule,
-        LoginIdFindFormModule;
+        LoginIdFindFormModule,
         LocationFindFormComponent  // Import standalone component
     ],
     declarations: [

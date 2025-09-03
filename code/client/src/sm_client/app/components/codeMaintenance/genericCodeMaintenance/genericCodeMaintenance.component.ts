@@ -12,7 +12,7 @@ import { GenericCodeMaintenanceCommonController } from './genericCodeMaintenance
 	templateUrl: './genericCodeMaintenance.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

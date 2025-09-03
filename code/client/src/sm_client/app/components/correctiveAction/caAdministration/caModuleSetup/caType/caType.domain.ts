@@ -34,16 +34,16 @@ export class CaTypeDomain extends EventQueueService<CaTypeDomainEventTypes, any>
     isCommentsUpdated: boolean;
     comments: string;
     currentRecordIndex: number;
-    currentSelectedRecord: CaType | CaTypeHist | any,
-    currentSelectedRecordOriginalData: CaType | CaTypeHist,
-    caTypeGridOriginalData: CaType[] | CaTypeHist[] | any,
-    caTypeGridData: CaType[] | CaTypeHist[] | any,
-    caTypeGridResults: CaType[] | CaTypeHist[],
+    currentSelectedRecord: CaType | CaTypeHist | any;
+    currentSelectedRecordOriginalData: CaType | CaTypeHist;
+    caTypeGridOriginalData: CaType[] | CaTypeHist[] | any;
+    caTypeGridData: CaType[] | CaTypeHist[] | any;
+    caTypeGridResults: CaType[] | CaTypeHist[];
     savedCurrentRecordIndex: number;
-    savedCurrentSelectedRecord: CaType | CaTypeHist,
-    savedCaTypeGridOriginalData: CaType[] | CaTypeHist[],
-    savedCaTypeGridData: CaType[] | CaTypeHist[],
-    savedCaTypeGridResults: CaType[] | CaTypeHist[],
+    savedCurrentSelectedRecord: CaType | CaTypeHist;
+    savedCaTypeGridOriginalData: CaType[] | CaTypeHist[];
+    savedCaTypeGridData: CaType[] | CaTypeHist[];
+    savedCaTypeGridResults: CaType[] | CaTypeHist[];
     showHistory: boolean;
     mapSource: any;
     timeOfDayWarn: boolean;

@@ -29,7 +29,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipTrimSpaceModule,
         ContractFindFormModule,
         ProjectFindFormModule,
-        TipAttributeDirectivesModule;
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

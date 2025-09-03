@@ -20,7 +20,7 @@ import * as lodash from 'lodash';
     templateUrl: './globalProductParametersHistory.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

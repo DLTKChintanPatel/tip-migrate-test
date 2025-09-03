@@ -35,7 +35,7 @@ import { PartNumberFindFormModule } from "src/sm_client/app/components/common/fi
         LoginIdFindFormModule,
         PartNumberFindFormModule,
         ManufacturerFindFormModule,
-        PartFamilyFindFormModule;
+        PartFamilyFindFormModule,
         // SupplierFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([

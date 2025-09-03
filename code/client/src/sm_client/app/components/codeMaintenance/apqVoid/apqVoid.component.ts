@@ -22,7 +22,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })

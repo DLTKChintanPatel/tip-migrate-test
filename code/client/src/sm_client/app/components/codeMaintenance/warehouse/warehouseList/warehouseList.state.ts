@@ -6,8 +6,8 @@
 /*
 import { WarehouseList } from "./warehouseList.component";
 
-    name: 'app.codemaintenance.warehouse.warehouselist',
-    url: '/warehouselist',
+    name: 'app.codemaintenance.warehouse.warehouselist';
+    url: '/warehouselist';
     component: WarehouseList
 }*/
 

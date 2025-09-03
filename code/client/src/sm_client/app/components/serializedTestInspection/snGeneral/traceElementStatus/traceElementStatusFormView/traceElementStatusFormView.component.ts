@@ -44,7 +44,7 @@ import { CommonModule } from '@angular/common';
     OperationFindFormComponent,
     FactoryFindFormComponent,
     LocationFindFormComponent,
-    WorkCenterFindFormComponent;
+    WorkCenterFindFormComponent,
     GridComponent
   ]
 })

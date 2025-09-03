@@ -27,7 +27,7 @@ import { CharManagementService } from '../charManagement.service';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent;
+        GridComponent,
         FormsModule
     ]
 })

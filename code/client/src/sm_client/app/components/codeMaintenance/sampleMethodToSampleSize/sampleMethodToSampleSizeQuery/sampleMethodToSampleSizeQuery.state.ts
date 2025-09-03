@@ -6,8 +6,8 @@
 /*
 import { SampleMethodToSampleSizeQuery } from "./sampleMethodToSampleSizeQuery.component";
 
-    name: "app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizequery",
-    url: "/samplemethodtosamplesizequery",
+    name: "app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizequery";
+    url: "/samplemethodtosamplesizequery";
     component: SampleMethodToSampleSizeQuery
 }*/
 

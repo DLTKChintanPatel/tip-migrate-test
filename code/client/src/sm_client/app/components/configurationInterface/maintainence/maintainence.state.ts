@@ -6,8 +6,8 @@
 /*
 import { MaintainenceComponent } from "./maintainence.component";
 
-    name: 'app.configurationinterface.maintainence',
-    url: '/maintainence',
+    name: 'app.configurationinterface.maintainence';
+    url: '/maintainence';
     component: MaintainenceComponent
  
 }

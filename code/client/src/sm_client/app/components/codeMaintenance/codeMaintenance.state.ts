@@ -4,7 +4,7 @@ import { CodeMaintenanceComponent } from './codeMaintenance.component';
 
 export const codeMaintenanceRoute: Route = {
   path: 'codemaintenance',
-  component: CodeMaintenanceComponent;
+  component: CodeMaintenanceComponent,
   children: [] // Abstract state converted to parent route with children
 };
 

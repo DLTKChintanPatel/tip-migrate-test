@@ -4,7 +4,7 @@ import { DmVoidDocument } from './dmVoidDocument.component';
 
 export const dmVoidDocumentRoute: Route = {
   path: 'dmvoiddocument',
-  component: DmVoidDocument;
+  component: DmVoidDocument,
   children: [] // Abstract state converted to parent route with children
 };
 

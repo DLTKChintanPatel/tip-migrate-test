@@ -31,7 +31,7 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
     DxTextBoxModule,
-    GridComponent;
+    GridComponent,
     SkillLevelFindFormComponent
   ]
     
@@ -57,7 +57,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
     recordUpdated: boolean;
     targetInput: TmJobCodeToSkillLevelRelationDetailsDTO;
     mapSource: DataSource<TmJobCodeToSkillLevelRelationDetailsDTO, TmJobCodeToSkillLevelRelationDetailsDTO>;
-    tmJobToSkillRowData: TmJobCodeToSkillLevelRelationDetailsDTO[] & Promise<any[]>,
+    tmJobToSkillRowData: TmJobCodeToSkillLevelRelationDetailsDTO[] & Promise<any[]>;
     moduleType: string;
     multipleRecordsInsert: boolean;
 

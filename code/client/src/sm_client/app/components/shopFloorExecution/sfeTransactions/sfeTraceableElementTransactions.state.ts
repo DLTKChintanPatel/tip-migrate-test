@@ -6,9 +6,9 @@
 /*
 import { TraceableElementTransactions } from "../../serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactions.component";
 
-  name: "app.shopfloorexecution.sfetransactions",
-  url: "/sfetransactions",
-  component: TraceableElementTransactions;
+  name: "app.shopfloorexecution.sfetransactions";
+  url: "/sfetransactions";
+  component: TraceableElementTransactions,
   abstract: true
 };*/
 

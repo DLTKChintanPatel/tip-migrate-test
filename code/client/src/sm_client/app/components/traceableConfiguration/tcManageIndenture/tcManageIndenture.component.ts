@@ -48,7 +48,7 @@ export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
 @Component({
     selector: 'tc-manage-indenture',
     templateUrl: './tcManageIndenture.html',
-    standalone: true,
+    standalone: true;
     imports: [
         TipTreeListComponent,
     FormsModule,
@@ -58,7 +58,7 @@ export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
     DxCheckBoxModule,
     TipNodeViewComponent,
     TipConditionFormatComponent,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         TipDownloadFileComponent
     ]
 })

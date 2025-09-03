@@ -6,8 +6,8 @@
 /*
 import { ApqTypeRelTaskPlanTemplate } from './apqTypeRelTaskPlanTemplate.component';
 
-  name: "app.apqtype.apqtyperelations.apqtypereltaskplantemplate",
-  url: "/apqtypereltaskplantemplate",
+  name: "app.apqtype.apqtyperelations.apqtypereltaskplantemplate";
+  url: "/apqtypereltaskplantemplate";
   component: ApqTypeRelTaskPlanTemplate
 };*/
 

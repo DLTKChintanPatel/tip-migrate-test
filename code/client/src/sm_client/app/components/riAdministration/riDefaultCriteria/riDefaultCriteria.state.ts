@@ -6,8 +6,8 @@
 /*
 import {RiDefaultCriteria} from './riDefaultCriteria.component';
 
-  name: "app.ridefaultcriteria",
-  url: "/ridefaultcriteria",
+  name: "app.ridefaultcriteria";
+  url: "/ridefaultcriteria";
   component: RiDefaultCriteria
 };*/
 

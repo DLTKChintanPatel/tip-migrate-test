@@ -6,8 +6,8 @@
 /*
 import {QualitativeIndicatorList} from './qualitativeIndicatorList.component';
 
-  name: "app.codemaintenance.qualitativeindicator.qualitativeindicatorlist",
-  url: "/qualitativeindicatorlist",
+  name: "app.codemaintenance.qualitativeindicator.qualitativeindicatorlist";
+  url: "/qualitativeindicatorlist";
   component: QualitativeIndicatorList
 };*/
 

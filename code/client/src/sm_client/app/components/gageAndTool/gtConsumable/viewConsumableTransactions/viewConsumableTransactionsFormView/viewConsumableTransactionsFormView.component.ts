@@ -22,7 +22,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
-    FormsModule;
+    FormsModule,
     DxHtmlEditorModule
   ]
     
@@ -90,9 +90,9 @@ export class ViewConsumableTransactionsFormView extends BaseComponentController 
         this.commentsText = "";
         if (this.record) {
             let params : MemoRequestDTO = {
-                moduleType: "GT",
-                rStatus: "A",
-                mtsn: this.record.commentsMtsn,
+                moduleType: "GT";
+                rStatus: "A";
+                mtsn: this.record.commentsMtsn;
                 businessUnit: this.record.businessUnit
             };
             if(!this.isNullOrEmpty(params.mtsn)) {

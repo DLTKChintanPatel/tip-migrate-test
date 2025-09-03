@@ -22,7 +22,7 @@ import { GetInspToLotQtyListRequestDTO } from "src/sm_client/app/common/dataserv
     templateUrl: './inspectionlevellotqtyrel.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

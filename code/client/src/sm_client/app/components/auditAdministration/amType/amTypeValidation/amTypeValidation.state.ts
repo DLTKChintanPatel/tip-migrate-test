@@ -6,8 +6,8 @@
 /*
 import { AmTypeValidationComponent } from "./amTypeValidation.component";
 
-    name: 'app.amtype.amtypevalidation',
-    url: '/amtypevalidation',
+    name: 'app.amtype.amtypevalidation';
+    url: '/amtypevalidation';
     component: AmTypeValidationComponent
 }*/
 

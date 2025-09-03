@@ -30,7 +30,7 @@ import { DxChartModule } from 'devextreme-angular/ui/chart';
         CommonModule,
         FormsModule,
         TipInfoDrilldownComponent,
-        DxChartModule;
+        DxChartModule,
         TipUiSortableComponent
     ]
 })

@@ -16,10 +16,10 @@ import { DxTreeListModule } from 'devextreme-angular/ui/tree-list';
   selector: 'tip-tree-list',
   templateUrl: './tip-tree-list.component.html',
   styleUrls: ['./tip-tree-list.component.scss'],
-  standalone: true,
+  standalone: true;
   imports: [
     CommonModule,
-    DxTreeListModule;
+    DxTreeListModule,
     TipListCommonConfigComponent
   ]
 })

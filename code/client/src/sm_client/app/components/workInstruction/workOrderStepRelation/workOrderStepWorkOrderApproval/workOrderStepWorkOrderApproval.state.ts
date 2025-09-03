@@ -6,9 +6,9 @@
 /*
 import { WorkOrderApprovalComponent } from '../../workOrderApproval/workOrderApproval.component';
 
-  name: "app.workinstruction.workordersteprelation.workorderworkorderapproval",
-  url: "/workorderstepworkorderapproval",
-  component: WorkOrderApprovalComponent;
+  name: "app.workinstruction.workordersteprelation.workorderworkorderapproval";
+  url: "/workorderstepworkorderapproval";
+  component: WorkOrderApprovalComponent,
   abstract: true
 };
 */

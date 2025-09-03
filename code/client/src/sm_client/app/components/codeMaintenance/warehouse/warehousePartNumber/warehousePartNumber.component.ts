@@ -26,7 +26,7 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
     templateUrl: './warehousePartNumber.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        GridComponent,        FormsModule
     ],})
 

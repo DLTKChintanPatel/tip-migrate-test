@@ -22,7 +22,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        LoginIdFindFormModule;
+        LoginIdFindFormModule,
         // TipInfoDrilldownModule, // MIGRATION: Module disabled during Angular 20 upgrade
         GenericCodeMaintenanceFormViewModule,
         TipDateFieldModule,

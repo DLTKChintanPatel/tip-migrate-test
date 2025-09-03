@@ -6,8 +6,8 @@
 /*
 import { CaTypeRelDefectLocation } from "./caTypeRelDefectLocation.component";
 
-  name: "app.catype.catyperelations.catypereldefectlocation",
-  url: "/catypereldefectlocation",
+  name: "app.catype.catyperelations.catypereldefectlocation";
+  url: "/catypereldefectlocation";
   component: CaTypeRelDefectLocation
 };*/
 

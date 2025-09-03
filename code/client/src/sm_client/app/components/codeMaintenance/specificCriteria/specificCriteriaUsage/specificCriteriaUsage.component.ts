@@ -83,7 +83,7 @@ export class SpecificCriteriaUsage extends SpecificCriteriaCommonController impl
         let gridConfig = GridComponent.getGridDefaultConfig(this.specificCriteriaUsageGridContainer);
         gridConfig.columns = this.specificCriteriaUsageService.getSpecificCriteriaUsageGridColumns( this.vari[0] );
         gridConfig.editing = {
-            mode: 'cell',
+            mode: 'cell';
             allowUpdating: false
         };
         gridConfig.stateStoring = this.specificCriteriaUsageGridHelper.initGridStateStoring();

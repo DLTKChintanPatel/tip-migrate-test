@@ -18,7 +18,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './fracasQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })
@@ -51,8 +51,8 @@ export class FracasQuery extends FracasCommonController implements OnInit, OnDes
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.userData = {
-            fracasIdentifier: "",
-            description: "",
+            fracasIdentifier: "";
+            description: "";
             usingChildren: false
         };
         this.domain.active = true;

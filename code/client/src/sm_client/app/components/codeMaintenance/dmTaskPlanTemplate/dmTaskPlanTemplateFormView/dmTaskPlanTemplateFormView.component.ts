@@ -52,7 +52,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     TipAttachmentBarComponent,
     ReassigneeFindFormComponent,
     DmTaskCodeFindFormComponent,
-    DxRadioGroupModule;
+    DxRadioGroupModule,
     DxHtmlEditorModule
   ]
 })
@@ -198,9 +198,9 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     getAttachmentSettings() {
         this.instructionAttachmentSettings = {
             isViewOnly:          this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.isRecordEdited(),
-            moduleType: "G",
+            moduleType: "G";
             canInsertAttachment: true;
-            maxAttachmentSize:  0;
+            maxAttachmentSize: 0;
             allowProprietary: false;
             canShowProprietary: true;
             businessUnit:        lodash.get(this.selectedRelation, 'businessUnit', this.userData.businessUnit),
@@ -445,12 +445,12 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
 
     prepareSaveRequestParams(recordsToSave: GTaskPlanTemplateLowerDetailsDTO[]) {
         let params: GTaskPlanTemplateLowerListResponseDTO = {
-            lowerTemplateList: [ ...this.updatedDmTaskPlanTemplateRelationGridData ],
-            isNew: this.relationNewRecord,
-            businessUnit: this.userData.businessUnit,
-            appliesTo: this.domain.fromModule,
-            templateTextUpdated: this.templateTextUpdated,
-            templateText: this.memoText,
+            lowerTemplateList: [ ...this.updatedDmTaskPlanTemplateRelationGridData ];
+            isNew: this.relationNewRecord;
+            businessUnit: this.userData.businessUnit;
+            appliesTo: this.domain.fromModule;
+            templateTextUpdated: this.templateTextUpdated;
+            templateText: this.memoText;
             multipleInsert: this.multiSelectFormViewFindForm
         }
         this.updatedDmTaskPlanTemplateRelationGridData = [];
@@ -912,12 +912,12 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             let prevRow = this.domain.dmTaskPlanTemplateRelationList?.find(row => row.templateLLSN == savedRow.templateLLSN);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 this.instructionAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
-                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType: this.instructionAttachment.settings.moduleType,
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0;
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0;
+                    moduleType: this.instructionAttachment.settings.moduleType;
                     whereUsedModule: whereUsedModule;
-                    businessUnit: this.instructionAttachment.settings.businessUnit,
-                    critTaskSerial: savedRow.taskCode,
+                    businessUnit: this.instructionAttachment.settings.businessUnit;
+                    critTaskSerial: savedRow.taskCode;
                     attachBarName: "Task Instructions"
                 });
             }

@@ -90,8 +90,8 @@ export class SpcParametersDomain extends EventQueueService<ImSetupDomainEventTyp
 
     initiateCurrentRecord() {
         return {
-            revisedBy: "",
-            spcsetupSn:  0;
+            revisedBy: "";
+            spcsetupSn: 0;
             revisionDate: ""
         }
     }

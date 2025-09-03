@@ -21,7 +21,7 @@ import { RouterModule } from '@angular/router';
     GenericCodeMaintenanceTabsComponent,
     FormsModule,
     CommonModule,
-    RouterModule;
+    RouterModule,
   ]
 })
 export class SupplierCommAdmin extends SupplierCommAdminCommonController implements OnInit, OnDestroy {

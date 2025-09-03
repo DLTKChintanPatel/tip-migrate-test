@@ -20,7 +20,7 @@ import { ChSource } from 'src/sm_client/app/common/dataservice/domain/chSource.m
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,
         FormsModule
     ]
 })

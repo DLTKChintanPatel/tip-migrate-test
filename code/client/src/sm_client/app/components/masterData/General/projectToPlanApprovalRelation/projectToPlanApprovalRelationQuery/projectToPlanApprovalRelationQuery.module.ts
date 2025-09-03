@@ -26,7 +26,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         GenericCodeMaintenanceQueryButtonRowModule,
         ProjectFindFormModule,
         ContractFindFormModule,
-        LoginIdFindFormModule;
+        LoginIdFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

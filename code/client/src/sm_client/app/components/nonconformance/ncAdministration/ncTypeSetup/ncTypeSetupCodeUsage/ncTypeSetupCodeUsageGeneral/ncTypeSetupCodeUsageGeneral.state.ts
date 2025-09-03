@@ -6,8 +6,8 @@
 /*
 import { NcTypeSetupCodeUsageGeneral } from './ncTypeSetupCodeUsageGeneral.component';
 
-  name: "app.nctypesetup.nctypesetupcodeusage.general",
-  url: "/general",
+  name: "app.nctypesetup.nctypesetupcodeusage.general";
+  url: "/general";
   component: NcTypeSetupCodeUsageGeneral
 };*/
 

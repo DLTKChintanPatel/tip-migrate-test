@@ -6,8 +6,8 @@
 /*
 import { ChActionHistoryComponent } from "./chActionHistory.component";
 
-    name: 'app.complainthandling.chactionhistory',
-    url: '/chactionhistory',
+    name: 'app.complainthandling.chactionhistory';
+    url: '/chactionhistory';
     component: ChActionHistoryComponent
 }*/
 

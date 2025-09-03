@@ -6,9 +6,9 @@
 /*
 import { NcIdentificationComponent } from "./ncIdentification.component";
 
-  name: "app.nonconformance.ncidentification",
-  url: "/ncidentification",
-  component: NcIdentificationComponent;
+  name: "app.nonconformance.ncidentification";
+  url: "/ncidentification";
+  component: NcIdentificationComponent,
   params: {
     "ncType":               null,   //Used on create of new NC
     "ncsn":                 null,

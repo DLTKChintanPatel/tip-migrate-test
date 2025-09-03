@@ -21,7 +21,7 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
     templateUrl: './tcmWorkOrderRelationList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]     
 })

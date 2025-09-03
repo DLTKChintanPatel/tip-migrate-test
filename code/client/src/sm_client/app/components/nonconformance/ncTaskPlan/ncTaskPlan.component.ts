@@ -54,7 +54,7 @@ import { TaskPlanEmailRequestDTO } from "src/sm_client/app/common/dataservice/dt
         TipZoomMemoFormComponent,        
         TipAttachmentBarComponent,        
         DxHtmlEditorModule,        
-        FormsModule;
+        FormsModule,
         GridComponent
     ]    
 })
@@ -352,13 +352,13 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     getTaskPlanGridConfig(): TipGridConfig<NcTaskPlanExtended> {
         const params: TaskPlanUtilParamsType<NcTaskPlanComponent> = {
 			parentComponent: this;
-			module: "NC",
-			container: this.ncTaskPlanGridContainer,
-			gridCanEdit: this.gridCanEdit,
+			module: "NC";
+			container: this.ncTaskPlanGridContainer;
+			gridCanEdit: this.gridCanEdit;
 			columns: this.ncTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.ncPwAdmin,
                 this.userData.loginId, this.ncRecord),
-			taskPlanGridDataName: "ncTaskPlanGridData",
-			taskPlanGridName: "ncTaskPlanGrid",
+			taskPlanGridDataName: "ncTaskPlanGridData";
+			taskPlanGridName: "ncTaskPlanGrid";
 			gridHelper: this.ncTaskPlanGridHelper
 		}
 		//Load default config for Task Plan Grid Component
@@ -1742,8 +1742,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 		if (key) {
 			datagrid.byKey(key).then(data => {
                 this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
-					drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-					drilldownValue: data.assignTo,
+					drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+					drilldownValue: data.assignTo;
 					businessUnit: data.businessUnit
 				});
             });
@@ -1842,31 +1842,31 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.ncTaskPlanPk == savedRow.ncTaskPlanPk);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 let tempObjForDmWhereDTO = {
-                    moduleType: this.taskInsAttachment.settings.moduleType,
-                    businessUnit: this.taskInsAttachment.settings.businessUnit,
-                    partAssetNum: this.domain.ncData.ncPn,
-                    critTaskSerial: savedRow.taskCode,
+                    moduleType: this.taskInsAttachment.settings.moduleType;
+                    businessUnit: this.taskInsAttachment.settings.businessUnit;
+                    partAssetNum: this.domain.ncData.ncPn;
+                    critTaskSerial: savedRow.taskCode;
                     seqSuppNum: this.ncRecord.ncsn.toString(),
                     attachBarName: "Disposition Task Instructions"
                 };
                 this.taskInsAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
-                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0;
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0;
                     ...tempObjForDmWhereDTO
                 });
             }
             if (!prevRow || savedRow.attachGrpResult != prevRow.attachGrpResult) {
                 let tempObjForDmWhereDTO = {
-                    moduleType: this.resultsAttachment.settings.moduleType,
-                    businessUnit: this.resultsAttachment.settings.businessUnit,
-                    partAssetNum: this.domain.ncData.ncPn,
-                    critTaskSerial: savedRow.taskCode,
+                    moduleType: this.resultsAttachment.settings.moduleType;
+                    businessUnit: this.resultsAttachment.settings.businessUnit;
+                    partAssetNum: this.domain.ncData.ncPn;
+                    critTaskSerial: savedRow.taskCode;
                     seqSuppNum: this.ncRecord.ncsn.toString(),
                     attachBarName: "Task Plan Results"
                 };
                 this.resultsAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpResult : 0,
-                    attachmentGrp: savedRow.attachGrpResult ?? 0,
+                    prevAttachGrp: prevRow ? prevRow.attachGrpResult : 0;
+                    attachmentGrp: savedRow.attachGrpResult ?? 0;
                     ...tempObjForDmWhereDTO
                 });
             }

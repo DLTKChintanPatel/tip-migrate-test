@@ -17,7 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './riskAssessmentLevelFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],  })
 export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {

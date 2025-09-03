@@ -21,7 +21,7 @@ import { ScheduleModule } from './schedule/schedule.module';
         AgentLogModule,
         ScheduleModule,
         OptionsModule,
-        MaintenanceModule;
+        MaintenanceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

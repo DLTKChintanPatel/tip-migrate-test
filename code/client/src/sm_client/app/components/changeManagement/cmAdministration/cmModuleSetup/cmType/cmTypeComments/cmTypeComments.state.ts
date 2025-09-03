@@ -6,8 +6,8 @@
 /*
 import { CmTypeCommentsComponent } from "./cmTypeComments.component";
 
-  name: "app.cmtype.cmtypecomments",
-  url: "/cmtypecomments",
+  name: "app.cmtype.cmtypecomments";
+  url: "/cmtypecomments";
   component: CmTypeCommentsComponent
 };*/
 

@@ -6,8 +6,8 @@
 /*
 import {AllocationStatusList} from './allocationStatusList.component';
 
-  name: "app.codemaintenance.allocationstatus.allocationstatuslist",
-  url: "/allocationstatuslist",
+  name: "app.codemaintenance.allocationstatus.allocationstatuslist";
+  url: "/allocationstatuslist";
   component: AllocationStatusList
 };*/
 

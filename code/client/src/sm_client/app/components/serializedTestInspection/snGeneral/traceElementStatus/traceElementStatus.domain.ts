@@ -155,9 +155,9 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
 
     clearQueryData(){
         this.queryData = {
-            serialNumber: "",
-            partNumber: "",
-            workOrder: "",
+            serialNumber: "";
+            partNumber: "";
+            workOrder: "";
             partRevision: null;
             lastOperation: null;
             stepOrder: null;
@@ -165,34 +165,34 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
             insp: undefined;
             manuf: undefined;
             osp: undefined;
-            passOrFail: "",
-            nextOperation: "",
-            nextOpStepOrder: "",
-            nextOpSubStepOrder: "",
-            factoryCode: "",
-            locationCode: "",
-            operator: "",
+            passOrFail: "";
+            nextOperation: "";
+            nextOpStepOrder: "";
+            nextOpSubStepOrder: "";
+            factoryCode: "";
+            locationCode: "";
+            operator: "";
             dateOfOperationFrom: null;
             dateOfOperationTo: null;
-            ncSeqNumber: "",
-            workCenter: "",
-            engineering: "F",
-            manufacturing: "F",
-            phatom: "F",
-            dateCode: "",
-            lotCode: "",
-            heatCode: "",
-            traceCode: "",
-            project: "",
-            routeTempUsed: "",
+            ncSeqNumber: "";
+            workCenter: "";
+            engineering: "F";
+            manufacturing: "F";
+            phatom: "F";
+            dateCode: "";
+            lotCode: "";
+            heatCode: "";
+            traceCode: "";
+            project: "";
+            routeTempUsed: "";
             routeTempRev: null;
-            planner: "",
+            planner: "";
             dateReleasedFrom: null;
             dateReleasedTo: null;
             dateCompSchedFrom: null;
             dateCompSchedTo: null;
-            workOrderStatus: "",
-            priority: "",
+            workOrderStatus: "";
+            priority: "";
             nextWorkCenter: ""
         };
     }

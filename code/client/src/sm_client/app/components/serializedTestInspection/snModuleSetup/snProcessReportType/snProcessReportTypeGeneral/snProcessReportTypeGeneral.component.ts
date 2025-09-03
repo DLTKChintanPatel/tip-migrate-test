@@ -15,7 +15,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
     templateUrl: './snProcessReportTypeGeneral.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

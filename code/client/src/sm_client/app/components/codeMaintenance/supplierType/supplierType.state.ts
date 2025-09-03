@@ -6,9 +6,9 @@
 /*
 import {SupplierType} from './supplierType.component';
 
-  name: "app.codemaintenance.suppliertype",
-  url: "/suppliertype",
-  component: SupplierType;
+  name: "app.codemaintenance.suppliertype";
+  url: "/suppliertype";
+  component: SupplierType,
   abstract: true
 };*/
 

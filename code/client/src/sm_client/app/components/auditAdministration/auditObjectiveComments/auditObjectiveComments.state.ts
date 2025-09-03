@@ -6,9 +6,9 @@
 /*
 import {AuditObjectiveComments} from './auditObjectiveComments.component';
 
-  name: "app.auditobjectivecomments",
-  url: "/auditobjectivecomments",
-  component: AuditObjectiveComments;
+  name: "app.auditobjectivecomments";
+  url: "/auditobjectivecomments";
+  component: AuditObjectiveComments,
   abstract: true
 };*/
 

@@ -34,7 +34,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     templateUrl: './chLoginIdRelation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

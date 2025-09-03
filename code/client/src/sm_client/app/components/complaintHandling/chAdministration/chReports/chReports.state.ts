@@ -7,9 +7,9 @@
 'use strict';
 import { ChReports } from "./chReports.component";
 
-  name: "app.chreports",
-  url: "/chreports",
-  component: ChReports;
+  name: "app.chreports";
+  url: "/chreports";
+  component: ChReports,
   abstract: true
 };*/
 

@@ -17,7 +17,7 @@ import { FormsModule } from '@angular/forms';
     selector: 'tip-attachment-bar-dm-insert',
     templateUrl: './tip-attachment-bar-dm-insert.component.html',
     styleUrls: ['./tip-attachment-bar-dm-insert.component.scss'],
-  standalone: true,
+  standalone: true;
   imports: [CommonModule, FormsModule, DmDocumentFindFormComponent]
 })
 export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
@@ -30,8 +30,8 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
     }
     @ViewChild('pageInputModal') pageInputModal: TemplateRef<any>;
 
-    pageNumber: number | null,
-    currentSelectedDm: DMDocumentDTO | null,
+    pageNumber: number | null;
+    currentSelectedDm: DMDocumentDTO | null;
     linkingDmTemplate: boolean;
     userData: any;
     modalRef: BsModalRef;
@@ -103,7 +103,7 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
     getPage() {
         this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
         this.modalRef = this.bsModalService.show(this.pageInputModal, {
-            class: "modal-sm",
+            class: "modal-sm";
             keyboard: true;
             ignoreBackdropClick: true;
             animated: false
@@ -124,7 +124,7 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
             if (data.attachmentGrp != null && data.attachmentGrp > 0) {
                 let extendedAttachment: ExtendedTipAttachment = {
                     ...params,
-                    filenameShort: params.filename,
+                    filenameShort: params.filename;
                     index: 0
                 }
                 extendedAttachment.attachmentGrp = data.attachmentGrp;

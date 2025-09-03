@@ -41,7 +41,7 @@ export class FailureModeQuery extends BaseComponentController {
 
     queryData() {
         let params: FailureModeListRequestDTO = {
-            failureMode: this.domain.userData.failureMode,
+            failureMode: this.domain.userData.failureMode;
             businessUnit: this.userData.businessUnit
         };
 

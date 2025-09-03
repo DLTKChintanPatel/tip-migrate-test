@@ -6,8 +6,8 @@
 /*
 import {AssetLimitationFormView} from './assetLimitationFormView.component';
 
-  name: "app.codemaintenance.assetlimitation.assetlimitationformview",
-  url: "/assetlimitationformview",
+  name: "app.codemaintenance.assetlimitation.assetlimitationformview";
+  url: "/assetlimitationformview";
   component: AssetLimitationFormView
 };*/
 

@@ -4,7 +4,7 @@ import { KeyWord } from './keyWord.component';
 
 export const keyWordRoute: Route = {
   path: 'keyword',
-  component: KeyWord;
+  component: KeyWord,
   children: array // Abstract state converted to parent route with children
 };
 

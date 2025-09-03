@@ -23,7 +23,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,
         FormsModule
     ]
 })

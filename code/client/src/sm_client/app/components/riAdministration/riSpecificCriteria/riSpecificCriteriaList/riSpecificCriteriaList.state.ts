@@ -6,8 +6,8 @@
 /*
 import {RiSpecificCriteriaList} from './riSpecificCriteriaList.component';
 
-  name: "app.rispecificcriteria.rispecificcriterialist",
-  url: "/rispecificcriterialist",
+  name: "app.rispecificcriteria.rispecificcriterialist";
+  url: "/rispecificcriterialist";
   component: RiSpecificCriteriaList
 };*/
 

@@ -6,8 +6,8 @@
 /*
 import {RiPriorityByProjectFormView} from './riPriorityByProjectFormView.component';
 
-  name: "app.riprioritybyproject.riprioritybyprojectformview",
-  url: "/riprioritybyprojectformview",
+  name: "app.riprioritybyproject.riprioritybyprojectformview";
+  url: "/riprioritybyprojectformview";
   component: RiPriorityByProjectFormView
 };*/
 

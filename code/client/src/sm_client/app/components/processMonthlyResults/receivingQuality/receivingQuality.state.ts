@@ -6,8 +6,8 @@
 /*
 import {ReceivingQuality} from "./receivingQuality.component";
 
-    name: "app.processmonthlyresults.receivingquality",
-    url: "/receivingquality",
+    name: "app.processmonthlyresults.receivingquality";
+    url: "/receivingquality";
     component: ReceivingQuality
 };
 */

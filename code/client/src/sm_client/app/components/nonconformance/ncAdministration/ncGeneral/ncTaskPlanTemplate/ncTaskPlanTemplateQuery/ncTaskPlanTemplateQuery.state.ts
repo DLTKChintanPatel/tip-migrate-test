@@ -6,8 +6,8 @@
 /*
 import {NcTaskPlanTemplateQuery} from './ncTaskPlanTemplateQuery.component';
 
-  name: "app.nctaskplantemplate.nctaskplantemplatequery",
-  url: "/nctaskplantemplatequery",
+  name: "app.nctaskplantemplate.nctaskplantemplatequery";
+  url: "/nctaskplantemplatequery";
   component: NcTaskPlanTemplateQuery
 };*/
 

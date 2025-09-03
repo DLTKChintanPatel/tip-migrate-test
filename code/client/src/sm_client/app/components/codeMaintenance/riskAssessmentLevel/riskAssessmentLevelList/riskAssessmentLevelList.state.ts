@@ -6,8 +6,8 @@
 /*
 import { RiskAssessmentLevelList } from './riskAssessmentLevelList.component';
 
-  name: "app.mdriskassessmentlevel.mdriskassessmentlevellist",
-  url: "/mdriskassessmentlevellist",
+  name: "app.mdriskassessmentlevel.mdriskassessmentlevellist";
+  url: "/mdriskassessmentlevellist";
   component: RiskAssessmentLevelList
 };*/
 

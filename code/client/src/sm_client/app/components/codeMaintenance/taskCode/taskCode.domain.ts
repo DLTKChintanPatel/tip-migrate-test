@@ -140,8 +140,8 @@ export class TaskCodeDomain extends EventQueueService<TaskCodeDomainEventTypes, 
 interface Query {
     active?: boolean; 
     usingChildren?: boolean;
-    taskCode?: string;
-    taskDesc?: string;
+    taskCode?: string,
+    taskDesc?: string,
     skillLevel?: string
 }
 

@@ -32,7 +32,7 @@ type currentMetaType = {
         RouterModule,
         FormsModule,
         TipDownloadFileComponent,
-        WorkOrderFindFormComponent;
+        WorkOrderFindFormComponent,
         GridComponent
     ]    
 })

@@ -6,9 +6,9 @@
 /*
 import {IpLotCertificationLetter} from './ipLotCertificationLetter.component';
 
-  name: "app.iplotcertificationletter",
-  url: "/iplotcertificationletter",
-  component: IpLotCertificationLetter;
+  name: "app.iplotcertificationletter";
+  url: "/iplotcertificationletter";
+  component: IpLotCertificationLetter,
   abstract: false
 };*/
 

@@ -17,7 +17,7 @@ import {ImSetup} from './imSetup.component';
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ActivationModule,

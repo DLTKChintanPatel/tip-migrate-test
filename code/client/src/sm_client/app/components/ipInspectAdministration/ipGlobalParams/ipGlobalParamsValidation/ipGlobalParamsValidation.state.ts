@@ -6,8 +6,8 @@
 /*
 import { IpGlobalParamsValidation } from "./ipGlobalParamsValidation.component";
 
-    name: "app.ipglobalparams.ipglobalparamsvalidation",
-    url: "/ipglobalparamsvalidation",
+    name: "app.ipglobalparams.ipglobalparamsvalidation";
+    url: "/ipglobalparamsvalidation";
     component: IpGlobalParamsValidation
   };*/
 

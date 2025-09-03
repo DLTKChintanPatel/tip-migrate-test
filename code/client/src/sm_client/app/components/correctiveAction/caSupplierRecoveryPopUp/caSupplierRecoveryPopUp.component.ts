@@ -52,7 +52,7 @@ export type CaSupRecPopUpInitParamType = {
 	templateUrl: './caSupplierRecoveryPopUp.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipAttachmentBarComponent,        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]    
 })

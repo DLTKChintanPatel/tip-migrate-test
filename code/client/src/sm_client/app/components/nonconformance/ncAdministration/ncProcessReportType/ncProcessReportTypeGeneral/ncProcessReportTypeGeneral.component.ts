@@ -15,7 +15,7 @@ import {NcProcessReportTypeCommonController} from "../ncProcessReportTypeCommon.
     templateUrl: './ncProcessReportTypeGeneral.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

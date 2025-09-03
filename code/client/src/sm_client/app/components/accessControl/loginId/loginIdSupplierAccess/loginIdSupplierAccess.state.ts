@@ -7,8 +7,8 @@
 'use strict';
 import { loginIdSupplierAccessComponent } from "./loginIdSupplierAccess.component";
 
-  name: "app.accesscontrol.loginid.loginidsupplieraccess",
-  url: "/loginidsupplieraccess",
+  name: "app.accesscontrol.loginid.loginidsupplieraccess";
+  url: "/loginidsupplieraccess";
   component: loginIdSupplierAccessComponent
 };*/
 

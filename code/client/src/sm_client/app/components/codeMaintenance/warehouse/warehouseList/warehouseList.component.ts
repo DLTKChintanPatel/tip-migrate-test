@@ -20,7 +20,7 @@ import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehou
     templateUrl: './warehouseList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 

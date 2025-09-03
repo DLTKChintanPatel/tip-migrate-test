@@ -35,7 +35,7 @@ import { PersonnelIdFindFormModule } from 'src/sm_client/app/components/common/f
         SkillLevelFindFormComponent,
         PersonnelIdFindFormComponent,
         LoginIdFindFormComponent,
-        TipDateFieldModule;
+        TipDateFieldModule,
     ]
 })
 export class TmSkillsExpiration extends TmReportsCommonController implements OnInit, OnDestroy {

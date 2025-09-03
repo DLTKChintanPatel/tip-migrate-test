@@ -28,7 +28,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 	templateUrl: './endUsePartModelLoginIdRelation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

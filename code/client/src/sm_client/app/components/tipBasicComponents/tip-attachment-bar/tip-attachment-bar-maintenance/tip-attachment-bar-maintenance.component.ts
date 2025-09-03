@@ -19,14 +19,14 @@ export type TipAttachmentMaintenanceType = "insert" | "remove" | "linkUrl" | "li
   selector: 'tip-attachment-bar-maintenance',
   templateUrl: './tip-attachment-bar-maintenance.component.html',
   styleUrls: ['./tip-attachment-bar-maintenance.component.scss'],
-  standalone: true,
+  standalone: true;
   imports: [
     CommonModule,
     FormsModule,
     DxPopoverModule,
     TipAttachmentBarLinkUrlComponent,
     TipAttachmentBarFileInsertComponent,
-    TipAttachmentBarDmInsertComponent;
+    TipAttachmentBarDmInsertComponent,
   ]
 })
 export class TipAttachmentBarMaintenanceComponent implements OnInit {
@@ -51,8 +51,8 @@ export class TipAttachmentBarMaintenanceComponent implements OnInit {
   constructor(angularDataService: AngularDataService, private attachmentService: TipAttachmentBarService) {
     this.maintenanceType = "";
     this.popOverPosition = {
-      my: 'left top',
-      at: 'left bottom',
+      my: 'left top';
+      at: 'left bottom';
       collision: 'fit flip'
     }
     if (angularDataService.getUser()) {

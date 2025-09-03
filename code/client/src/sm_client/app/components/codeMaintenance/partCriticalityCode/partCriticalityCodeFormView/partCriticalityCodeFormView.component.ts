@@ -19,7 +19,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './partCriticalityCodeFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })
@@ -117,8 +117,8 @@ export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonContro
         }
         let params : PartCriticalityUpdateRequestDTO = {
             partCriticality!: { ...this.record };
-            businessUnit: this.record.businessUnit,
-            isNew: this.domain.newRecord,
+            businessUnit: this.record.businessUnit;
+            isNew: this.domain.newRecord;
             isReactivating: false
         };
 

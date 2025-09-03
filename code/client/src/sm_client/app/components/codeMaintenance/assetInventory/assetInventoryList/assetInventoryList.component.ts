@@ -29,7 +29,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 	templateUrl: './assetInventoryList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipDateFieldModule,        GridComponent,        FormsModule
     ]
 })

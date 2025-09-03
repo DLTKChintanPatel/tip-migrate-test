@@ -40,7 +40,7 @@ import { CommonModule } from '@angular/common';
     ReassigneeFindFormComponent,
     CommodityFindFormComponent,
     SupplierFindFormComponent,
-    ReceiverFindFormComponent;
+    ReceiverFindFormComponent,
     NonconformanceFindFormComponent
   ]
     

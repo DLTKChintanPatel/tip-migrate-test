@@ -17,7 +17,7 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
     templateUrl: './trainingManagementModule.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })
@@ -56,8 +56,8 @@ export class TrainingManagementModuleComponent {
 
     initializeData() {
         let params: ModuleSetupRequestDTO = {
-            securityGroup: this.securityGroup,
-            businessUnit: this.userData.businessUnit,
+            securityGroup: this.securityGroup;
+            businessUnit: this.userData.businessUnit;
             moduleType: this.selectedModule
         }
         return firstValueFrom(this.trainingManagementModuleService.getModuleSetupData(params)).then(data => {

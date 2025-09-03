@@ -6,8 +6,8 @@
 /*
 import {RiCommodityCodeList} from './riCommodityCodeList.component';
 
-  name: "app.ricommoditytocommonrelation.ricommoditycodelist",
-  url: "/ricommoditycodelist",
+  name: "app.ricommoditytocommonrelation.ricommoditycodelist";
+  url: "/ricommoditycodelist";
   component: RiCommodityCodeList
 };*/
 

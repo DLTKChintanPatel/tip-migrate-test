@@ -16,7 +16,7 @@ import { Enums } from '../enums-angular';
   templateUrl: './tipRiTraceSelect.html',
     standalone: true,
     imports: [CommonModule,
-        FormsModule;
+        FormsModule,
         GridComponent]
 })
 export class TipRiTraceSelectComponent implements OnInit, AfterViewInit {

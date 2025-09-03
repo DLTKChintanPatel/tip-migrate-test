@@ -18,11 +18,11 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 @Component({
 	selector: 'device-approval',
     templateUrl: './deviceApproval.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         ItemMasterControlFindFormComponent
     ],})
 export class DeviceApproval extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit {

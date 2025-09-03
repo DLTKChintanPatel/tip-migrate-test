@@ -48,7 +48,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         LocationFindFormComponent,
         SupplierFindFormComponent,
         ProgramFindFormComponent,
-        CustomerFindFormComponent;
+        CustomerFindFormComponent,
         StockRoomFindFormComponent
     ],})
 export class AssetTransactionQueryComponent extends BaseComponentController implements OnInit, OnDestroy {

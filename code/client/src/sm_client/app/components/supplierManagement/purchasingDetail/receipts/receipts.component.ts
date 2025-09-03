@@ -19,7 +19,7 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
     templateUrl: './receipts.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 

@@ -30,7 +30,7 @@ import { RiFaiQueryModule } from "./riFaiQuery/riFaiQuery.module";
         TipAuditTrailModule,
         RiFaiQueryModule,
         RiFaiListModule,
-        RiFaiInspectModule;
+        RiFaiInspectModule,
         // TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([

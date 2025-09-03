@@ -24,7 +24,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule;
+    CommonModule,
   ]
 })
 export class CountryCodeFormView extends BaseComponentController {

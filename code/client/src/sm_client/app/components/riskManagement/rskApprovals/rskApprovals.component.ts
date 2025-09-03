@@ -44,7 +44,7 @@ interface RskApprovalsData extends RskData {
     templateUrl: './rskApprovals.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]    
 })

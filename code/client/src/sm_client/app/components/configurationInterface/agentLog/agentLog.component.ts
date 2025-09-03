@@ -24,9 +24,9 @@ import { LoadOptions } from "devextreme/data";
 @Component({
     selector: 'agentLog',
     templateUrl: './agentLog.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 export class AgentLogComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {

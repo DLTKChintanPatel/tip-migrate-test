@@ -13,7 +13,7 @@ interface IdBookmark {
     forward?: boolean;
 }
 interface IndexBookmark {
-    name: string;
+    name: string,
     index: number;
 }
 interface PathBookmark {
@@ -103,18 +103,18 @@ declare class EventDispatcher<T extends {}> {
 }
 type UndoLevelType = 'fragmented' | 'complete';
 interface BaseUndoLevel {
-    type: UndoLevelType;
+    type: UndoLevelType,
     bookmark: Bookmark | null,
     beforeBookmark: Bookmark | null;
 }
 interface FragmentedUndoLevel extends BaseUndoLevel {
     type: 'fragmented',
-    fragments: string[];
+    fragments: string[],
     content: '';
 }
 interface CompleteUndoLevel extends BaseUndoLevel {
     type: 'complete',
-    fragments: null;
+    fragments: null,
     content: string;
 }
 type NewUndoLevel = CompleteUndoLevel | FragmentedUndoLevel;
@@ -122,8 +122,8 @@ type UndoLevel = NewUndoLevel & {
     bookmark: Bookmark;
 };
 interface UndoManager {
-    data: UndoLevel[];
-    typing: boolean;
+    data: UndoLevel[],
+    typing: boolean,
     add: (level?: Partial<UndoLevel>, event?: EditorEvent<any>) => UndoLevel | null;
     dispatchChange: () => void,
     beforeChange: () => void,
@@ -171,7 +171,7 @@ interface Attribute {
     validValues?: Record<string, {}>;
 }
 interface DefaultAttribute {
-    name: string;
+    name: string,
     value: string;
 }
 interface AttributePattern extends Attribute {
@@ -207,7 +207,7 @@ interface CustomElementSpec {
     padEmpty?: boolean;
 }
 interface Schema {
-    type: SchemaType;
+    type: SchemaType,
     children: Record<string, SchemaMap>;
     elements: Record<string, SchemaElement>;
     getValidStyles: () => Record<string, string[]> | undefined;
@@ -237,7 +237,7 @@ interface Schema {
     addValidChildren: (validChildren: any) => void;
 }
 type Attributes$1 = Array<{
-    name: string;
+    name: string,
     value: string;
 }> & {
     map: Record<string, string>;
@@ -249,7 +249,7 @@ interface AstNodeConstructor {
 }
 declare class AstNode {
     static create(name: string, attrs?: Record<string, string>): AstNode;
-    name: string;
+    name: string,
     type: number;
     attributes?: Attributes$1;
     value?: string;
@@ -279,8 +279,8 @@ declare class AstNode {
 type Content = string | AstNode;
 type ContentFormat = 'raw' | 'text' | 'html' | 'tree';
 interface GetContentArgs {
-    format: ContentFormat;
-    get: boolean;
+    format: ContentFormat,
+    get: boolean,
     getInner: boolean;
     no_events?: boolean;
     save?: boolean;
@@ -288,8 +288,8 @@ interface GetContentArgs {
     [key: string]: any;
 }
 interface SetContentArgs {
-    format: string;
-    set: boolean;
+    format: string,
+    set: boolean,
     content: Content;
     no_events?: boolean;
     no_selection?: boolean;
@@ -310,7 +310,7 @@ interface BlobInfoData {
     id?: string;
     name?: string;
     filename?: string;
-    blob: Blob;
+    blob: Blob,
     base64: string;
     blobUri?: string;
     uri?: string;
@@ -338,7 +338,7 @@ interface BlobCache {
     destroy: () => void;
 }
 interface BlobInfoImagePair {
-    image: HTMLImageElement;
+    image: HTMLImageElement,
     blobInfo: BlobInfo;
 }
 declare class NodeChange {
@@ -364,7 +364,7 @@ type Decorator = (uid: string, data: DecoratorData) => {
     classes?: string[];
 };
 type AnnotationListener = (state: boolean, name: string, data?: {
-    uid: string;
+    uid: string,
     nodes: any[];
 }) => void;
 type AnnotationListenerApi = AnnotationListener;
@@ -435,8 +435,8 @@ interface UploadFailure {
 type ProgressFn = (percent: number) => void;
 type UploadHandler = (blobInfo: BlobInfo, progress: ProgressFn) => Promise<string>;
 interface UploadResult$2 {
-    url: string;
-    blobInfo: BlobInfo;
+    url: string,
+    blobInfo: BlobInfo,
     status: boolean;
     error?: UploadFailure;
 }
@@ -488,7 +488,7 @@ type RawDynamicPatternsLookup = (ctx: DynamicPatternContext) => RawPattern[];
 interface AlertBannerSpec {
     type: 'alertbanner',
     level: 'info' | 'warn' | 'error' | 'success',
-    text: string;
+    text: string,
     icon: string;
     url?: string;
 }
@@ -503,7 +503,7 @@ interface ButtonSpec {
     buttonType?: 'primary' | 'secondary' | 'toolbar';
 }
 interface FormComponentSpec {
-    type: string;
+    type: string,
     name: string;
 }
 interface FormComponentWithLabelSpec extends FormComponentSpec {
@@ -518,8 +518,8 @@ interface CollectionSpec extends FormComponentWithLabelSpec {
     type: 'collection';
 }
 interface CollectionItem {
-    value: string;
-    text: string;
+    value: string,
+    text: string,
     icon: string;
 }
 interface ColorInputSpec extends FormComponentWithLabelSpec {
@@ -543,7 +543,7 @@ interface CustomEditorOldSpec extends FormComponentSpec {
 interface CustomEditorNewSpec extends FormComponentSpec {
     type: 'customeditor';
     tag?: string;
-    scriptId: string;
+    scriptId: string,
     scriptUrl: string;
     onFocus?: (e: HTMLElement) => void;
     settings?: any;
@@ -554,7 +554,7 @@ interface DropZoneSpec extends FormComponentWithLabelSpec {
 }
 interface GridSpec {
     type: 'grid',
-    columns: number;
+    columns: number,
     items: BodyComponentSpec[];
 }
 interface HtmlPanelSpec {
@@ -585,17 +585,17 @@ interface InputSpec extends FormComponentWithLabelSpec {
 type Alignment = 'start' | 'center' | 'end';
 interface LabelSpec {
     type: 'label',
-    label: string;
+    label: string,
     items: BodyComponentSpec[];
     align?: Alignment;
     for?: string;
 }
 interface ListBoxSingleItemSpec {
-    text: string;
+    text: string,
     value: string;
 }
 interface ListBoxNestedItemSpec {
-    text: string;
+    text: string,
     items: ListBoxItemSpec[];
 }
 type ListBoxItemSpec = ListBoxNestedItemSpec | ListBoxSingleItemSpec;
@@ -610,7 +610,7 @@ interface PanelSpec {
     items: BodyComponentSpec[];
 }
 interface SelectBoxItemSpec {
-    text: string;
+    text: string,
     value: string;
 }
 interface SelectBoxSpec extends FormComponentWithLabelSpec {
@@ -632,7 +632,7 @@ interface SliderSpec extends FormComponentSpec {
 }
 interface TableSpec {
     type: 'table',
-    header: string[];
+    header: string[],
     cells: string[][];
 }
 interface TextAreaSpec extends FormComponentWithLabelSpec {
@@ -662,7 +662,7 @@ interface ToolbarButtonSpec extends BaseToolbarButtonSpec<ToolbarButtonInstanceA
 interface ToolbarButtonInstanceApi extends BaseToolbarButtonInstanceApi {
 }
 interface ToolbarGroupSetting {
-    name: string;
+    name: string,
     items: string[];
 }
 type ToolbarConfig = string | ToolbarGroupSetting[];
@@ -741,7 +741,7 @@ interface ContextMenuApi {
 }
 interface FancyActionArgsMap {
     'inserttable': {
-        numRows: number;
+        numRows: number,
         numColumns: number;
     };
     'colorswatch': {
@@ -880,13 +880,13 @@ interface TreeSpec {
     onLeafAction?: (id: Id) => void;
     defaultExpandedIds?: Id[];
     onToggleExpand?: (expandedIds: Id[], { expanded, node }: {
-        expanded: boolean;
+        expanded: boolean,
         node: Id;
     }) => void;
     defaultSelectedId?: Id;
 }
 interface BaseTreeItemSpec {
-    title: string;
+    title: string,
     id: Id;
     menu?: ToolbarMenuButtonSpec;
 }
@@ -905,7 +905,7 @@ interface UrlInputSpec extends FormComponentWithLabelSpec {
     picker_text?: string;
 }
 interface UrlInputData {
-    value: string;
+    value: string,
     meta: {
         text?: string;
     };
@@ -949,7 +949,7 @@ interface DialogFooterToggleButtonSpec extends BaseDialogFooterButtonSpec {
 type DialogFooterButtonSpec = DialogFooterNormalButtonSpec | DialogFooterMenuButtonSpec | DialogFooterToggleButtonSpec;
 interface TabSpec {
     name?: string;
-    title: string;
+    title: string,
     items: BodyComponentSpec[];
 }
 interface TabPanelSpec {
@@ -978,7 +978,7 @@ interface DialogChangeDetails<T> {
     name: keyof T;
 }
 interface DialogTabChangeDetails {
-    newTabName: string;
+    newTabName: string,
     oldTabName: string;
 }
 type DialogActionHandler<T extends DialogData> = (api: DialogInstanceApi<T>, details: DialogActionDetails) => void;
@@ -1023,7 +1023,7 @@ interface UrlDialogFooterButtonSpec extends DialogFooterNormalButtonSpec {
     type: 'cancel' | 'custom';
 }
 interface UrlDialogSpec {
-    title: string;
+    title: string,
     url: string;
     height?: number;
     width?: number;
@@ -1239,7 +1239,7 @@ interface BaseButtonSpec<Api extends ViewButtonApi> {
     onAction: (api: Api) => void;
 }
 interface ViewNormalButtonSpec extends BaseButtonSpec<ViewButtonApi> {
-    text: string;
+    text: string,
     type: 'button';
 }
 interface ViewToggleButtonSpec extends BaseButtonSpec<ViewToggleButtonApi> {
@@ -1303,9 +1303,9 @@ interface AutocompleterEventArgs {
     readonly lookupData: AutocompleteLookupData[];
 }
 interface RangeLikeObject {
-    startContainer: Node;
-    startOffset: number;
-    endContainer: Node;
+    startContainer: Node,
+    startOffset: number,
+    endContainer: Node,
     endOffset: number;
 }
 type ApplyFormat = BlockFormat | InlineFormat | SelectorFormat;
@@ -1339,7 +1339,7 @@ interface Inline {
     inline: string;
 }
 interface Selector {
-    selector: string,
+    selector: string;
     inherit?: boolean;
 }
 interface CommonFormat<T> extends BaseFormat<T> {
@@ -1369,7 +1369,7 @@ interface RemoveInlineFormat extends Inline, CommonRemoveFormat<RemoveInlineForm
 interface RemoveSelectorFormat extends Selector, CommonRemoveFormat<RemoveSelectorFormat> {
 }
 interface Filter<C extends Function> {
-    name: string;
+    name: string,
     callbacks: C[];
 }
 interface ParserArgs {
@@ -1410,7 +1410,7 @@ interface DomParserSettings {
     validate?: boolean;
 }
 interface DomParser {
-    schema: Schema;
+    schema: Schema,
     addAttributeFilter: (name: string, callback: ParserFilterCallback) => void;
     getAttributeFilters: () => ParserFilter[],
     removeAttributeFilter: (name: string, callback?: ParserFilterCallback) => void;
@@ -1442,7 +1442,7 @@ interface EditorUiApi {
     isEnabled: () => boolean;
 }
 interface EditorUi extends EditorUiApi {
-    registry: Registry;
+    registry: Registry,
     styleSheetLoader: StyleSheetLoader;
 }
 type Ui_d_Registry = Registry;
@@ -1472,7 +1472,7 @@ interface WindowManager {
     close: () => void;
 }
 interface ExecCommandEvent {
-    command: string;
+    command: string,
     ui: boolean;
     value?: any;
 }
@@ -1496,7 +1496,7 @@ interface NewBlockEvent {
     newBlock: Element;
 }
 interface NodeChangeEvent {
-    element: Element;
+    element: Element,
     parents: Node[];
     selectionChange?: boolean;
     initial?: boolean;
@@ -1507,9 +1507,9 @@ interface FormatEvent {
     node?: Node | RangeLikeObject | null;
 }
 interface ObjectResizeEvent {
-    target: HTMLElement;
-    width: number;
-    height: number;
+    target: HTMLElement,
+    width: number,
+    height: number,
     origin: string;
 }
 interface ObjectSelectedEvent {
@@ -1517,23 +1517,23 @@ interface ObjectSelectedEvent {
     targetClone?: Node;
 }
 interface ScrollIntoViewEvent {
-    elm: HTMLElement;
+    elm: HTMLElement,
     alignToTop: boolean | undefined;
 }
 interface SetSelectionRangeEvent {
-    range: Range;
+    range: Range,
     forward: boolean | undefined;
 }
 interface ShowCaretEvent {
-    target: Node;
-    direction: number;
+    target: Node,
+    direction: number,
     before: boolean;
 }
 interface SwitchModeEvent {
     mode: string;
 }
 interface ChangeEvent {
-    level: UndoLevel;
+    level: UndoLevel,
     lastLevel: UndoLevel | undefined;
 }
 interface AddUndoEvent extends ChangeEvent {
@@ -1652,7 +1652,7 @@ interface EditorEventMap extends Omit<NativeEventMap, 'blur' | 'focus'> {
     'SaveContent': SaveContentEvent;
     'RawSaveContent': SaveContentEvent;
     'LoadContent': {
-        load: boolean;
+        load: boolean,
         element: HTMLElement;
     };
     'PreviewFormats': {};
@@ -1764,12 +1764,12 @@ interface Separator {
     title: string;
 }
 interface FormatReference {
-    title: string;
+    title: string,
     format: string;
     icon?: string;
 }
 interface NestedFormatting {
-    title: string;
+    title: string,
     items: Array<FormatReference | StyleFormat>;
 }
 interface CommonStyleFormat {
@@ -1790,7 +1790,7 @@ interface ContentLanguage {
     readonly customCode?: string;
 }
 type ThemeInitFunc = (editor: Editor, elm: HTMLElement) => {
-    editorContainer: HTMLElement;
+    editorContainer: HTMLElement,
     iframeContainer: HTMLElement;
     height?: number;
     iframeHeight?: number;
@@ -1800,10 +1800,10 @@ type SetupCallback = (editor: Editor) => void;
 type FilePickerCallback = (callback: (value: string, meta?: Record<string, any>) => void, value: string, meta: Record<string, any>) => void;
 type FilePickerValidationStatus = 'valid' | 'unknown' | 'invalid' | 'none';
 type FilePickerValidationCallback = (info: {
-    type: string;
+    type: string,
     url: string;
 }, callback: (validation: {
-    status: FilePickerValidationStatus;
+    status: FilePickerValidationStatus,
     message: string;
 }) => void) => void;
 type PastePreProcessFn = (editor: Editor, args: PastePreProcessEvent) => void;
@@ -1931,7 +1931,7 @@ interface BaseEditorOptions {
     max_height?: number;
     max_width?: number;
     menu?: Record<string, {
-        title: string;
+        title: string,
         items: string;
     }>;
     menubar?: boolean | string;
@@ -2035,91 +2035,91 @@ interface RawEditorOptions extends BaseEditorOptions {
 }
 interface NormalizedEditorOptions extends BaseEditorOptions {
     external_plugins: Record<string, string>;
-    forced_plugins: string[];
+    forced_plugins: string[],
     plugins: string[];
 }
 interface EditorOptions extends NormalizedEditorOptions {
-    a11y_advanced_options: boolean;
-    allow_unsafe_link_target: boolean;
-    anchor_bottom: string;
-    anchor_top: string;
-    automatic_uploads: boolean;
-    block_formats: string;
-    body_class: string;
-    body_id: string;
-    br_newline_selector: string;
-    color_map: string[];
-    color_cols: number;
-    color_cols_foreground: number;
-    color_cols_background: number;
-    color_default_background: string;
-    color_default_foreground: string;
-    content_css: string[];
-    contextmenu: string[];
-    convert_unsafe_embeds: boolean;
-    custom_colors: boolean;
-    default_font_stack: string[];
-    document_base_url: string;
-    init_content_sync: boolean;
-    draggable_modal: boolean;
-    editable_class: string;
-    editable_root: boolean;
-    font_css: string[];
-    font_family_formats: string;
-    font_size_classes: string;
-    font_size_formats: string;
-    font_size_input_default_unit: string;
-    font_size_legacy_values: string;
-    font_size_style_values: string;
-    forced_root_block: string;
+    a11y_advanced_options: boolean,
+    allow_unsafe_link_target: boolean,
+    anchor_bottom: string,
+    anchor_top: string,
+    automatic_uploads: boolean,
+    block_formats: string,
+    body_class: string,
+    body_id: string,
+    br_newline_selector: string,
+    color_map: string[],
+    color_cols: number,
+    color_cols_foreground: number,
+    color_cols_background: number,
+    color_default_background: string,
+    color_default_foreground: string,
+    content_css: string[],
+    contextmenu: string[],
+    convert_unsafe_embeds: boolean,
+    custom_colors: boolean,
+    default_font_stack: string[],
+    document_base_url: string,
+    init_content_sync: boolean,
+    draggable_modal: boolean,
+    editable_class: string,
+    editable_root: boolean,
+    font_css: string[],
+    font_family_formats: string,
+    font_size_classes: string,
+    font_size_formats: string,
+    font_size_input_default_unit: string,
+    font_size_legacy_values: string,
+    font_size_style_values: string,
+    forced_root_block: string,
     forced_root_block_attrs: Record<string, string>;
-    format_noneditable_selector: string;
+    format_noneditable_selector: string,
     height: number | string,
-    highlight_on_focus: boolean;
+    highlight_on_focus: boolean,
     iframe_attrs: Record<string, string>;
-    images_file_types: string;
-    images_upload_base_path: string;
-    images_upload_credentials: boolean;
-    images_upload_url: string;
-    indent_use_margin: boolean;
-    indentation: string;
-    inline: boolean;
-    inline_boundaries_selector: string;
-    language: string;
-    language_load: boolean;
-    language_url: string;
-    line_height_formats: string;
+    images_file_types: string,
+    images_upload_base_path: string,
+    images_upload_credentials: boolean,
+    images_upload_url: string,
+    indent_use_margin: boolean,
+    indentation: string,
+    inline: boolean,
+    inline_boundaries_selector: string,
+    language: string,
+    language_load: boolean,
+    language_url: string,
+    line_height_formats: string,
     menu: Record<string, {
-        title: string;
+        title: string,
         items: string;
     }>;
     menubar: boolean | string,
-    model: string;
-    newdocument_content: string;
-    no_newline_selector: string;
-    noneditable_class: string;
-    noneditable_regexp: RegExp[];
-    object_resizing: string;
-    pad_empty_with_br: boolean;
-    paste_as_text: boolean;
-    preview_styles: string;
-    promotion: boolean;
-    readonly: boolean;
-    removed_menuitems: string;
-    sandbox_iframes: boolean;
-    sandbox_iframes_exclusions: string[];
+    model: string,
+    newdocument_content: string,
+    no_newline_selector: string,
+    noneditable_class: string,
+    noneditable_regexp: RegExp[],
+    object_resizing: string,
+    pad_empty_with_br: boolean,
+    paste_as_text: boolean,
+    preview_styles: string,
+    promotion: boolean,
+    readonly: boolean,
+    removed_menuitems: string,
+    sandbox_iframes: boolean,
+    sandbox_iframes_exclusions: string[],
     toolbar: boolean | string | string[] | Array<ToolbarGroup>,
     toolbar_groups: Record<string, GroupToolbarButtonSpec>;
-    toolbar_location: ToolbarLocation;
-    toolbar_mode: ToolbarMode;
-    toolbar_persist: boolean;
-    toolbar_sticky: boolean;
-    toolbar_sticky_offset: number;
-    text_patterns: Pattern[];
-    text_patterns_lookup: DynamicPatternsLookup;
-    visual: boolean;
-    visual_anchor_class: string;
-    visual_table_class: string;
+    toolbar_location: ToolbarLocation,
+    toolbar_mode: ToolbarMode,
+    toolbar_persist: boolean,
+    toolbar_sticky: boolean,
+    toolbar_sticky_offset: number,
+    text_patterns: Pattern[],
+    text_patterns_lookup: DynamicPatternsLookup,
+    visual: boolean,
+    visual_anchor_class: string,
+    visual_table_class: string,
     width: number | string,
     xss_sanitization: boolean;
 }
@@ -2139,12 +2139,12 @@ type EventUtilsEvent<T> = NormalizedEvent<T> & {
     metaKey: boolean;
 };
 interface Callback$1<T> {
-    func: EventUtilsCallback<T>;
+    func: EventUtilsCallback<T>,
     scope: any;
 }
 interface CallbackList<T> extends Array<Callback$1<T>> {
     fakeName: string | false,
-    capture: boolean;
+    capture: boolean,
     nativeHandler: EventListener;
 }
 interface EventUtilsConstructor {
@@ -2154,7 +2154,7 @@ interface EventUtilsConstructor {
 }
 declare class EventUtils {
     static Event: EventUtils;
-    domLoaded: boolean;
+    domLoaded: boolean,
     events: Record<number, Record<string, CallbackList<any>>>;
     private readonly expando;
     private hasFocusIn;
@@ -2173,21 +2173,21 @@ declare class EventUtils {
     private executeHandlers;
 }
 interface SetAttribEvent {
-    attrElm: HTMLElement;
-    attrName: string;
+    attrElm: HTMLElement,
+    attrName: string,
     attrValue: string | boolean | number | null;
 }
 interface DOMUtilsSettings {
-    schema: Schema;
-    url_converter: URLConverter;
-    url_converter_scope: any;
-    ownEvents: boolean;
-    keep_values: boolean;
-    update_styles: boolean;
+    schema: Schema,
+    url_converter: URLConverter,
+    url_converter_scope: any,
+    ownEvents: boolean,
+    keep_values: boolean,
+    update_styles: boolean,
     root_element: HTMLElement | null,
-    collect: boolean;
+    collect: boolean,
     onSetAttrib: (event: SetAttribEvent) => void,
-    contentCssCors: boolean;
+    contentCssCors: boolean,
     referrerPolicy: ReferrerPolicy;
 }
 type Target = Node | Window;
@@ -2201,17 +2201,17 @@ type BoundEvent = [
 type Callback<K extends string> = EventUtilsCallback<MappedEvent<HTMLElementEventMap, K>>;
 type RunResult<T, R> = T extends Array<any> ? R[] : false | R;
 interface DOMUtils {
-    doc: Document;
-    settings: Partial<DOMUtilsSettings>;
-    win: Window;
+    doc: Document,
+    settings: Partial<DOMUtilsSettings>,
+    win: Window,
     files: Record<string, boolean>;
-    stdMode: boolean;
-    boxModel: boolean;
-    styleSheetLoader: StyleSheetLoader;
-    boundEvents: BoundEvent[];
-    styles: Styles;
-    schema: Schema;
-    events: EventUtils;
+    stdMode: boolean,
+    boxModel: boolean,
+    styleSheetLoader: StyleSheetLoader,
+    boundEvents: BoundEvent[],
+    styles: Styles,
+    schema: Schema,
+    events: EventUtils,
     root: Node | null,
     isBlock: {
         (node: Node | null): node is HTMLElement;
@@ -2222,7 +2222,7 @@ interface DOMUtils {
     getViewPort: (argWin?: Window) => GeomRect,
     getRect: (elm: string | HTMLElement) => GeomRect,
     getSize: (elm: string | HTMLElement) => {
-        w: number;
+        w: number,
         h: number;
     };
     getParent: {
@@ -2272,7 +2272,7 @@ interface DOMUtils {
     getAttrib: (elm: string | Element | null, name: string, defaultVal?: string) => string;
     getAttribs: (elm: string | Element) => NamedNodeMap | Attr[],
     getPos: (elm: string | Element, rootElm?: Node) => {
-        x: number;
+        x: number,
         y: number;
     };
     parseStyle: (cssText: string) => Record<string, string>;
@@ -2332,11 +2332,11 @@ interface DOMUtils {
     dumpRng: (r: Range) => string;
 }
 interface ClientRect {
-    left: number;
-    top: number;
-    bottom: number;
-    right: number;
-    width: number;
+    left: number,
+    top: number,
+    bottom: number,
+    right: number,
+    width: number,
     height: number;
 }
 interface BookmarkManager {
@@ -2359,7 +2359,7 @@ interface WriterSettings {
     indent_before?: string;
 }
 type Attributes = Array<{
-    name: string;
+    name: string,
     value: string;
 }>;
 interface Writer {
@@ -2386,7 +2386,7 @@ interface DomSerializerSettings extends DomParserSettings, WriterSettings, Schem
     url_converter_scope?: {};
 }
 interface DomSerializerImpl {
-    schema: Schema;
+    schema: Schema,
     addNodeFilter: (name: string, callback: ParserFilterCallback) => void;
     addAttributeFilter: (name: string, callback: ParserFilterCallback) => void;
     getNodeFilters: () => ParserFilter[],
@@ -2407,12 +2407,12 @@ interface DomSerializerImpl {
 interface DomSerializer extends DomSerializerImpl {
 }
 interface EditorSelection {
-    bookmarkManager: BookmarkManager;
-    controlSelection: ControlSelection;
-    dom: DOMUtils;
-    win: Window;
-    serializer: DomSerializer;
-    editor: Editor;
+    bookmarkManager: BookmarkManager,
+    controlSelection: ControlSelection,
+    dom: DOMUtils,
+    win: Window,
+    serializer: DomSerializer,
+    editor: Editor,
     collapse: (toStart?: boolean) => void,
     setCursorLocation: {
         (node: Node, offset: number): void;
@@ -2441,12 +2441,12 @@ interface EditorSelection {
     getSelectedBlocks: (startElm?: Element, endElm?: Element) => Element[];
     normalize: () => Range,
     selectorChanged: (selector: string, callback: (active: boolean, args: {
-        node: Node;
+        node: Node,
         selector: String,
         parents: Node[];
     }) => void) => EditorSelection;
     selectorChangedWithUnbind: (selector: string, callback: (active: boolean, args: {
-        node: Node;
+        node: Node,
         selector: String,
         parents: Node[];
     }) => void) => {
@@ -2532,7 +2532,7 @@ interface URIConstructor {
         pathname?: string;
     }) => string;
     parseDataUri: (uri: string) => {
-        type: string;
+        type: string,
         data: string;
     };
 }
@@ -2548,12 +2548,12 @@ declare class URI {
     };
     static isDomSafe(uri: string, context?: string, options?: SafeUriOptions): boolean;
     static getDocumentBaseUrl(loc: {
-        protocol: string;
+        protocol: string,
         host?: string;
         href?: string;
         pathname?: string;
     }): string;
-    source: string;
+    source: string,
     protocol: string | undefined,
     authority: string | undefined,
     userInfo: string | undefined,
@@ -2563,7 +2563,7 @@ declare class URI {
     port: string | undefined,
     relative: string | undefined,
     path: string,
-    directory: string;
+    directory: string,
     file: string | undefined,
     query: string | undefined,
     anchor: string | undefined,
@@ -2578,15 +2578,15 @@ declare class URI {
     getURI(noProtoHost?: boolean): string;
 }
 interface EditorManager extends Observable<EditorManagerEventMap> {
-    defaultOptions: RawEditorOptions;
-    majorVersion: string;
-    minorVersion: string;
-    releaseDate: string;
+    defaultOptions: RawEditorOptions,
+    majorVersion: string,
+    minorVersion: string,
+    releaseDate: string,
     activeEditor: Editor | null,
     focusedEditor: Editor | null,
-    baseURI: URI;
-    baseURL: string;
-    documentBaseURL: string;
+    baseURI: URI,
+    baseURL: string,
+    documentBaseURL: string,
     i18n: I18n,
     suffix: string;
     add(this: EditorManager, editor: Editor): Editor;
@@ -2612,11 +2612,11 @@ interface EditorObservable extends Observable<EditorEventMap> {
     unbindAllNativeEvents(this: Editor): void;
 }
 interface ProcessorSuccess<T> {
-    valid: true;
+    valid: true,
     value: T;
 }
 interface ProcessorError {
-    valid: false;
+    valid: false,
     message: string;
 }
 type SimpleProcessor = (value: unknown) => boolean;
@@ -2668,14 +2668,14 @@ interface Options {
     debug: () => void;
 }
 interface UploadResult$1 {
-    element: HTMLImageElement;
-    status: boolean;
-    blobInfo: BlobInfo;
-    uploadUri: string;
+    element: HTMLImageElement,
+    status: boolean,
+    blobInfo: BlobInfo,
+    uploadUri: string,
     removed: boolean;
 }
 interface EditorUpload {
-    blobCache: BlobCache;
+    blobCache: BlobCache,
     addFilter: (filter: (img: HTMLImageElement) => boolean) => void,
     uploadImages: () => Promise<UploadResult$1[]>,
     uploadImagesAuto: () => Promise<UploadResult$1[]>,
@@ -2683,8 +2683,8 @@ interface EditorUpload {
     destroy: () => void;
 }
 type FormatChangeCallback = (state: boolean, data: {
-    node: Node;
-    format: string;
+    node: Node,
+    format: string,
     parents: Element[];
 }) => void;
 interface FormatRegistry {
@@ -2730,7 +2730,7 @@ interface Model {
 type ModelManager = AddOnManager<Model>;
 interface Plugin {
     getMetadata?: () => {
-        name: string;
+        name: string,
         url: string;
     };
     init?: (editor: Editor, url: string) => void;
@@ -2781,70 +2781,70 @@ interface EditorConstructor {
     new (id: string, options: RawEditorOptions, editorManager: EditorManager): Editor;
 }
 declare class Editor implements EditorObservable {
-    documentBaseUrl: string;
-    baseUri: URI;
-    id: string;
+    documentBaseUrl: string,
+    baseUri: URI,
+    id: string,
     plugins: Record<string, Plugin>;
-    documentBaseURI: URI;
-    baseURI: URI;
-    contentCSS: string[];
-    contentStyles: string[];
-    ui: EditorUi;
-    mode: EditorMode;
-    options: Options;
-    editorUpload: EditorUpload;
-    shortcuts: Shortcuts;
+    documentBaseURI: URI,
+    baseURI: URI,
+    contentCSS: string[],
+    contentStyles: string[],
+    ui: EditorUi,
+    mode: EditorMode,
+    options: Options,
+    editorUpload: EditorUpload,
+    shortcuts: Shortcuts,
     loadedCSS: Record<string, any>;
-    editorCommands: EditorCommands;
-    suffix: string;
-    editorManager: EditorManager;
-    hidden: boolean;
-    inline: boolean;
-    hasVisual: boolean;
-    isNotDirty: boolean;
-    annotator: Annotator;
+    editorCommands: EditorCommands,
+    suffix: string,
+    editorManager: EditorManager,
+    hidden: boolean,
+    inline: boolean,
+    hasVisual: boolean,
+    isNotDirty: boolean,
+    annotator: Annotator,
     bodyElement: HTMLElement | undefined,
-    bookmark: any;
-    composing: boolean;
-    container: HTMLElement;
-    contentAreaContainer: HTMLElement;
-    contentDocument: Document;
-    contentWindow: Window;
+    bookmark: any,
+    composing: boolean,
+    container: HTMLElement,
+    contentAreaContainer: HTMLElement,
+    contentDocument: Document,
+    contentWindow: Window,
     delegates: Record<string, EventUtilsCallback<any>> | undefined;
-    destroyed: boolean;
-    dom: DOMUtils;
-    editorContainer: HTMLElement;
+    destroyed: boolean,
+    dom: DOMUtils,
+    editorContainer: HTMLElement,
     eventRoot: Element | undefined,
-    formatter: Formatter;
+    formatter: Formatter,
     formElement: HTMLElement | undefined,
     formEventDelegate: ((e: Event) => void) | undefined,
-    hasHiddenInput: boolean;
+    hasHiddenInput: boolean,
     iframeElement: HTMLIFrameElement | null,
     iframeHTML: string | undefined,
-    initialized: boolean;
-    notificationManager: NotificationManager;
-    orgDisplay: string;
+    initialized: boolean,
+    notificationManager: NotificationManager,
+    orgDisplay: string,
     orgVisibility: string | undefined,
-    parser: DomParser;
-    quirks: Quirks;
-    readonly: boolean;
-    removed: boolean;
-    schema: Schema;
-    selection: EditorSelection;
-    serializer: DomSerializer;
-    startContent: string;
-    targetElm: HTMLElement;
-    theme: Theme;
-    model: Model;
-    undoManager: UndoManager;
-    windowManager: WindowManager;
+    parser: DomParser,
+    quirks: Quirks,
+    readonly: boolean,
+    removed: boolean,
+    schema: Schema,
+    selection: EditorSelection,
+    serializer: DomSerializer,
+    startContent: string,
+    targetElm: HTMLElement,
+    theme: Theme,
+    model: Model,
+    undoManager: UndoManager,
+    windowManager: WindowManager,
     _beforeUnload: (() => void) | undefined,
     _eventDispatcher: EventDispatcher<NativeEventMap> | undefined,
-    _nodeChangeDispatcher: NodeChange;
-    _pendingNativeEvents: string[];
-    _selectionOverrides: SelectionOverrides;
-    _skinLoaded: boolean;
-    _editableRoot: boolean;
+    _nodeChangeDispatcher: NodeChange,
+    _pendingNativeEvents: string[],
+    _selectionOverrides: SelectionOverrides,
+    _skinLoaded: boolean,
+    _editableRoot: boolean,
     bindPendingEventDelegates: EditorObservable['bindPendingEventDelegates'],
     toggleNativeEvent: EditorObservable['toggleNativeEvent'],
     unbindAllNativeEvents: EditorObservable['unbindAllNativeEvents'],
@@ -2912,14 +2912,14 @@ declare class Editor implements EditorObservable {
     _scanForImages(): Promise<BlobInfoImagePair[]>;
 }
 interface UrlObject {
-    prefix: string;
-    resource: string;
+    prefix: string,
+    resource: string,
     suffix: string;
 }
 type WaitState = 'added' | 'loaded';
 type AddOnConstructor<T> = (editor: Editor, url: string) => T;
 interface AddOnManager<T> {
-    items: AddOnConstructor<T>[];
+    items: AddOnConstructor<T>[],
     urls: Record<string, string>;
     lookup: Record<string, {
         instance: AddOnConstructor<T>;
@@ -2969,7 +2969,7 @@ declare class ScriptLoader {
 }
 type TextProcessCallback = (node: Text, offset: number, text: string) => number;
 interface Spot {
-    container: Text;
+    container: Text,
     offset: number;
 }
 interface TextSeeker {
@@ -2992,19 +2992,19 @@ declare class DomTreeWalker {
     private findPreviousNode;
 }
 interface Version {
-    major: number;
+    major: number,
     minor: number;
 }
 interface Env {
-    transparentSrc: string;
-    documentMode: number;
-    cacheSuffix: any;
-    container: any;
-    canHaveCSP: boolean;
-    windowsPhone: boolean;
+    transparentSrc: string,
+    documentMode: number,
+    cacheSuffix: any,
+    container: any,
+    canHaveCSP: boolean,
+    windowsPhone: boolean,
     browser: {
         current: string | undefined,
-        version: Version;
+        version: Version,
         isEdge: () => boolean,
         isChromium: () => boolean,
         isIE: () => boolean,
@@ -3014,7 +3014,7 @@ interface Env {
     };
     os: {
         current: string | undefined,
-        version: Version;
+        version: Version,
         isWindows: () => boolean,
         isiOS: () => boolean,
         isAndroid: () => boolean,
@@ -3128,32 +3128,32 @@ interface Tools {
     _addCacheSuffix: (url: string) => string;
 }
 interface KeyboardLikeEvent {
-    shiftKey: boolean;
-    ctrlKey: boolean;
-    altKey: boolean;
+    shiftKey: boolean,
+    ctrlKey: boolean,
+    altKey: boolean,
     metaKey: boolean;
 }
 interface VK {
-    BACKSPACE: number;
-    DELETE: number;
-    DOWN: number;
-    ENTER: number;
-    ESC: number;
-    LEFT: number;
-    RIGHT: number;
-    SPACEBAR: number;
-    TAB: number;
-    UP: number;
-    PAGE_UP: number;
-    PAGE_DOWN: number;
-    END: number;
-    HOME: number;
+    BACKSPACE: number,
+    DELETE: number,
+    DOWN: number,
+    ENTER: number,
+    ESC: number,
+    LEFT: number,
+    RIGHT: number,
+    SPACEBAR: number,
+    TAB: number,
+    UP: number,
+    PAGE_UP: number,
+    PAGE_DOWN: number,
+    END: number,
+    HOME: number,
     modifierPressed: (e: KeyboardLikeEvent) => boolean,
     metaKeyPressed: (e: KeyboardLikeEvent) => boolean;
 }
 interface DOMUtilsNamespace {
     (doc: Document, settings: Partial<DOMUtilsSettings>): DOMUtils;
-    DOM: DOMUtils;
+    DOM: DOMUtils,
     nodeIndex: (node: Node, normalized?: boolean) => number;
 }
 interface RangeUtilsNamespace {
@@ -3166,10 +3166,10 @@ interface RangeUtilsNamespace {
 interface AddOnManagerNamespace {
     <T>(): AddOnManager<T>;
     language: string | undefined,
-    languageLoad: boolean;
-    baseURL: string;
-    PluginManager: PluginManager;
-    ThemeManager: ThemeManager;
+    languageLoad: boolean,
+    baseURL: string,
+    PluginManager: PluginManager,
+    ThemeManager: ThemeManager,
     ModelManager: ModelManager;
 }
 interface BookmarkManagerNamespace {
@@ -3181,60 +3181,60 @@ interface TinyMCE extends EditorManager {
         Rect: Rect;
     };
     util: {
-        Delay: Delay;
-        Tools: Tools;
-        VK: VK;
-        URI: URIConstructor;
-        EventDispatcher: EventDispatcherConstructor<any>;
-        Observable: Observable<any>;
+        Delay: Delay,
+        Tools: Tools,
+        VK: VK,
+        URI: URIConstructor,
+        EventDispatcher: EventDispatcherConstructor<any>,
+        Observable: Observable<any>,
         I18n: I18n,
-        LocalStorage: Storage;
+        LocalStorage: Storage,
         ImageUploader: ImageUploader;
     };
     dom: {
-        EventUtils: EventUtilsConstructor;
-        TreeWalker: DomTreeWalkerConstructor;
+        EventUtils: EventUtilsConstructor,
+        TreeWalker: DomTreeWalkerConstructor,
         TextSeeker: (dom: DOMUtils, isBlockBoundary?: (node: Node) => boolean) => TextSeeker;
-        DOMUtils: DOMUtilsNamespace;
-        ScriptLoader: ScriptLoaderConstructor;
-        RangeUtils: RangeUtilsNamespace;
+        DOMUtils: DOMUtilsNamespace,
+        ScriptLoader: ScriptLoaderConstructor,
+        RangeUtils: RangeUtilsNamespace,
         Serializer: (settings: DomSerializerSettings, editor?: Editor) => DomSerializer;
         ControlSelection: (selection: EditorSelection, editor: Editor) => ControlSelection;
-        BookmarkManager: BookmarkManagerNamespace;
+        BookmarkManager: BookmarkManagerNamespace,
         Selection: (dom: DOMUtils, win: Window, serializer: DomSerializer, editor: Editor) => EditorSelection;
         StyleSheetLoader: (documentOrShadowRoot: Document | ShadowRoot, settings: StyleSheetLoaderSettings) => StyleSheetLoader;
         Event: EventUtils;
     };
     html: {
         Styles: (settings?: StylesSettings, schema?: Schema) => Styles;
-        Entities: Entities;
-        Node: AstNodeConstructor;
+        Entities: Entities,
+        Node: AstNodeConstructor,
         Schema: (settings?: SchemaSettings) => Schema,
         DomParser: (settings?: DomParserSettings, schema?: Schema) => DomParser;
         Writer: (settings?: WriterSettings) => Writer,
         Serializer: (settings?: HtmlSerializerSettings, schema?: Schema) => HtmlSerializer;
     };
-    AddOnManager: AddOnManagerNamespace;
+    AddOnManager: AddOnManagerNamespace,
     Annotator: (editor: Editor) => Annotator,
-    Editor: EditorConstructor;
-    EditorCommands: EditorCommandsConstructor;
-    EditorManager: EditorManager;
-    EditorObservable: EditorObservable;
-    Env: Env;
-    FocusManager: FocusManager;
+    Editor: EditorConstructor,
+    EditorCommands: EditorCommandsConstructor,
+    EditorManager: EditorManager,
+    EditorObservable: EditorObservable,
+    Env: Env,
+    FocusManager: FocusManager,
     Formatter: (editor: Editor) => Formatter,
     NotificationManager: (editor: Editor) => NotificationManager,
-    Shortcuts: ShortcutsConstructor;
+    Shortcuts: ShortcutsConstructor,
     UndoManager: (editor: Editor) => UndoManager,
     WindowManager: (editor: Editor) => WindowManager,
-    DOM: DOMUtils;
-    ScriptLoader: ScriptLoader;
-    PluginManager: PluginManager;
-    ThemeManager: ThemeManager;
-    ModelManager: ModelManager;
-    IconManager: IconManager;
-    Resource: Resource;
-    FakeClipboard: FakeClipboard;
+    DOM: DOMUtils,
+    ScriptLoader: ScriptLoader,
+    PluginManager: PluginManager,
+    ThemeManager: ThemeManager,
+    ModelManager: ModelManager,
+    IconManager: IconManager,
+    Resource: Resource,
+    FakeClipboard: FakeClipboard,
     trim: Tools['trim'],
     isArray: Tools['isArray'],
     is: Tools['is'],

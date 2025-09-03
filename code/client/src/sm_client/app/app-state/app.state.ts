@@ -6,7 +6,7 @@ import { AppStateComponent } from "./app-state.component";
 
 export const appRoute: Route = {
     path: "app",
-    component: AppStateComponent;
+    component: AppStateComponent,
     children: [] // Root route with child routes
 };
 

@@ -23,7 +23,7 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         LoginIdFindFormModule,
-        ReassigneeFindFormModule;
+        ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

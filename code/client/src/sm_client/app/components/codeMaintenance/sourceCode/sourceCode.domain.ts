@@ -50,7 +50,7 @@ export class SourceCodeDomain extends EventQueueService<SourceCodeDomainEventTyp
         this.queryData = {
             active: true;
             usingChildren: false;
-            sourceCode: "",
+            sourceCode: "";
             sourceDesc: ""
         };
         this.recordEdited = false;
@@ -160,7 +160,7 @@ export class SourceCodeDomain extends EventQueueService<SourceCodeDomainEventTyp
         this.queryData = {
             active: true;
             usingChildren !: false;
-            sourceCode: "",
+            sourceCode: "";
             sourceDesc: ""
         };
     }

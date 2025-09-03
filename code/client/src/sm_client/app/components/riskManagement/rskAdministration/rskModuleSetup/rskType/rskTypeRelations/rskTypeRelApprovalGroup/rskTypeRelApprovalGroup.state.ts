@@ -6,8 +6,8 @@
 /*
 import { RskTypeRelApprovalGroup } from './rskTypeRelApprovalGroup.component';
 
-  name: "app.rsktype.rsktyperelations.rsktyperelapprovalgroup",
-  url: "/rsktyperelapprovalgroup",
+  name: "app.rsktype.rsktyperelations.rsktyperelapprovalgroup";
+  url: "/rsktyperelapprovalgroup";
   component: RskTypeRelApprovalGroup
 };*/
 

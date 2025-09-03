@@ -32,7 +32,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         PartNumberFindFormComponent,
         TipDateFieldModule,
         DxCheckBoxModule,
-        FormsModule;
+        FormsModule,
         PartCriticalityFindFormComponent
     ]    
     

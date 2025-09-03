@@ -16,7 +16,7 @@ import { CmTypeNotificationService } from "./cmTypeNotification.svc";
 	templateUrl: './cmTypeNotification.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

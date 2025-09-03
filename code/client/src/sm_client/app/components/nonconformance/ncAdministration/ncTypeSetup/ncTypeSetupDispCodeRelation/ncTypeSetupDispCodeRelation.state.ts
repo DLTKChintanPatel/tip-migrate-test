@@ -6,8 +6,8 @@
 /*
 import { NcTypeSetupDispCodeRelation } from './ncTypeSetupDispCodeRelation.component';
 
-  name: "app.nctypesetup.nctypesetupdispcoderelation",
-  url: "/nctypesetupdispcoderelation",
+  name: "app.nctypesetup.nctypesetupdispcoderelation";
+  url: "/nctypesetupdispcoderelation";
   component: NcTypeSetupDispCodeRelation
 };*/
 

@@ -21,7 +21,7 @@ import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepar
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,
         FormsModule
     ]
 })

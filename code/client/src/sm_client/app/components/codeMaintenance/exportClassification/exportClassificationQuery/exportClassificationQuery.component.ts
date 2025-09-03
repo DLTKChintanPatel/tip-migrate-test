@@ -17,7 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './exportClassificationQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })
@@ -54,7 +54,7 @@ export class ExportClassificationQuery extends ExportClassificationCommonControl
     clearQuery() {
         // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.userData = {
-            exportClassification: "",
+            exportClassification: "";
             exportClassificationDesc: ""
         };
         this.domain.active = true;

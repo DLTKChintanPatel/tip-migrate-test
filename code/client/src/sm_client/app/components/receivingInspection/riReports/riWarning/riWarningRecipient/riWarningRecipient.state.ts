@@ -6,8 +6,8 @@
 /*
 import { RiWarningRecipient } from "./riWarningRecipient.component";
 
-    name: 'app.riwarning.riwarningrecipient',
-    url: '/riwarningrecipient',
+    name: 'app.riwarning.riwarningrecipient';
+    url: '/riwarningrecipient';
     component: RiWarningRecipient
 }*/
 

@@ -17,7 +17,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
     templateUrl: './automaticSampling.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

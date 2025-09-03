@@ -16,21 +16,21 @@ import { DomainInterface } from "../../interfaces/domain.interface";
 export type APQDomainEvents = "CREATE_APQ" | "SAVE_APQ" | "APQ_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS" | "RECORD_REFRESHED";
 
 export type ApqProcessHeaderInfo = {
-    apqnumber?: string;
-    apqStatus?: string;
-    apqWhoResp?: string;
-    apqsn?: number;
-    apqRev?: string;
-    revision?: number;
-    whoModified?: string;
-    dateModified?: string;
-    apqSupplier?: string;
-    siteCode?: string;
-    businessUnit?: string;
-    apqPn?: string;
-    partDescription?: string;
-    dueDate?: string;
-    apqExtension?: string;
+    apqnumber?: string,
+    apqStatus?: string,
+    apqWhoResp?: string,
+    apqsn?: number,
+    apqRev?: string,
+    revision?: number,
+    whoModified?: string,
+    dateModified?: string,
+    apqSupplier?: string,
+    siteCode?: string,
+    businessUnit?: string,
+    apqPn?: string,
+    partDescription?: string,
+    dueDate?: string,
+    apqExtension?: string,
     hasTaskPlan?: boolean,
     taskPlanData?: ApqTaskPlan[]
 }
@@ -56,7 +56,7 @@ export interface ExtendedApqRecord extends Omit<ApqRecord, ApqDateTypeKeys>, Apq
 }
 
 export type RecordSubscriptions = {
-    topicSn?: number;
+    topicSn?: number,
     scope?: any
 }
 

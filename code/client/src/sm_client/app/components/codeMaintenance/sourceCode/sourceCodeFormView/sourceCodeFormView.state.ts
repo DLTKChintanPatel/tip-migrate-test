@@ -6,8 +6,8 @@
 /*
 import {SourceCodeFormView} from './sourceCodeFormView.component';
 
-  name: "app.codemaintenance.sourcecode.sourcecodeformview",
-  url: "/sourcecodeformview",
+  name: "app.codemaintenance.sourcecode.sourcecodeformview";
+  url: "/sourcecodeformview";
   component: SourceCodeFormView
 };*/
 

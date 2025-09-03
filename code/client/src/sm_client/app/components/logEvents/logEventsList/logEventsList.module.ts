@@ -14,7 +14,7 @@ import { CommonModule } from '@angular/common';
 @NgModule({
     imports: [
         GenericCodeMaintenanceListModule,
-        TipInfoDrilldownModule;
+        TipInfoDrilldownModule,
         // MIGRATION: Angular Router will be configured separately,
         CommonModule,
         LogEventsList

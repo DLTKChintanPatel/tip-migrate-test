@@ -14,7 +14,7 @@ import { GageRRDomain } from "../../gageRR.domain";
     templateUrl: './gageRRSummary.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

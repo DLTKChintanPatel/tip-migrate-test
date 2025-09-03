@@ -36,7 +36,7 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
         TipUiSortableComponent,
         TipAdminUiDrawerComponent,
         DataSegmentFindFormComponent,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         TipQaUiComponent
     ]
 })
@@ -45,7 +45,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     ratingSummary: TipQaUiElement[] = [];
     ratingGoals: TipQaUiElement[] = [];
     lookUp: any;
-    orignalSmRecord: GVendorResultDTO & SupplierListResultDTOExt,
+    orignalSmRecord: GVendorResultDTO & SupplierListResultDTOExt;
     userCanEdit: boolean;
     smCurrentRatingViewOnly: boolean;
     receiving: boolean;

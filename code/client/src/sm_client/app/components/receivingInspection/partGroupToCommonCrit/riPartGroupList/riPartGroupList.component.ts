@@ -20,7 +20,7 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
     templateUrl: './riPartGroupList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

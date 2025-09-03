@@ -13,7 +13,7 @@ import {getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteF
     templateUrl: './header.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxHtmlEditorModule,        FormsModule
     ],})
 export class Header extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {

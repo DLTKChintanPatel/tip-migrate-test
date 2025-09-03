@@ -26,7 +26,7 @@ import * as lodash from 'lodash';
 	templateUrl: './tmJobTypeList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
   })

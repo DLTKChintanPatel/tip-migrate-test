@@ -51,7 +51,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DxHtmlEditorModule,
         FormsModule,
         SkillLevelFindFormComponent,
-        PersonnelIdFindFormModule;
+        PersonnelIdFindFormModule,
         TipAttributeDirectivesModule
     ]    
 })

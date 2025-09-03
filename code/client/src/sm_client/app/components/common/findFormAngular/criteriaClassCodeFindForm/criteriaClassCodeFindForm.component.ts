@@ -21,7 +21,7 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,        
         FormsModule
     ]
 })

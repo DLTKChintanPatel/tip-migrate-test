@@ -74,7 +74,7 @@ import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperati
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        DxHtmlEditorModule,        DxCheckBoxModule,        GridComponent,        FormsModule;
+        TipAttachmentBarComponent,        DxHtmlEditorModule,        DxCheckBoxModule,        GridComponent,        FormsModule,
         TipDownloadFileComponent
     ],    styleUrls: ['./testInspectCreate.css']
 })
@@ -92,7 +92,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     shopToolsGridData: SFEToolUsageDTO[];
     shopToolsAdded: SFEToolUsageDTO[];
     shopToolsDeleted: SFEToolUsageDTO[];
-    dataObject: any & SfeTestInspCreateSetup,
+    dataObject: any & SfeTestInspCreateSetup;
     partNumberMRUValues: any;
     workOrderMRUValues: any;
     supplierMRUValues: any;
@@ -122,7 +122,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     BOMPartRevList: ComponentPartFromBOMDTO[];
     tiBomRefDesSubmitFn: string;
     tiBomPartRevisionSubmitFn: string;
-    tiRefDesRowSelected: string | boolean,
+    tiRefDesRowSelected: string | boolean;
     tiPartRevSelected: string;
     fromGridRefDes: string;
     fromGridPartRev: string;
@@ -1318,7 +1318,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     printLabel() {
         this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), MESSAGE_DIALOG_BOX.OK).then(() => {
             this.tipDownloadFileComponent.downloadFileFromServer({method!: "POST";
-                name: 'sn/downloadCSV',
+                name: 'sn/downloadCSV';
                 fields: { 'data': JSON.stringify(this.prepParamsForReport()) }});
 
         });
@@ -2619,14 +2619,14 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     async copyAttachmentsFromOperation(businessUnit: string, attachmentGrpTemplate: number): Promise<void> {
         const copyAttachmentsDTO: AttachmentCopyRequestDTO = {
             copyFromAttachmentDTO: {
-                moduleType: 'G',
-                rStatus: 'A',
+                moduleType: 'G';
+                rStatus: 'A';
                 businessUnit: businessUnit;
                 attachmentGrpTemplate: attachmentGrpTemplate
-            };
+            },
             copyToAttachmentDTO:   {
-                moduleType: 'SN',
-                businessUnit: this.userData.businessUnit,
+                moduleType: 'SN';
+                businessUnit: this.userData.businessUnit;
                 attachmentGrp: this.dataObject.resultAttachmentGrp
             }
         };

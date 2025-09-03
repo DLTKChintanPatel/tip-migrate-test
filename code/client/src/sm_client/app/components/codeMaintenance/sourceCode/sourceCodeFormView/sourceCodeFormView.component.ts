@@ -21,7 +21,7 @@ import { CommonModule } from '@angular/common';
     imports: [
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceFormViewComponent,
-        FormsModule;
+        FormsModule,
         CommonModule
     ]
 })

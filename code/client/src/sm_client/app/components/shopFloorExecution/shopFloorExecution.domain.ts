@@ -346,9 +346,9 @@ export class ShopFloorExecutionDomain extends EventQueueService<DmDomainEvents,a
     copyOfSelectedTimeLapseBatchRec: SfeTimeLapseBatchSelectListRecordDTO;
     sfeGroupListingGridConfig: TipGridConfig<OperationStepBatchDTO>;
     multipleOperationClockOnWarningGridData: SfeClockSubDTO[];
-    materialExpirViewOverrideGridData: DataSegmentSupOverride[] | MaterialExpirSupOverride[],
+    materialExpirViewOverrideGridData: DataSegmentSupOverride[] | MaterialExpirSupOverride[];
     viewOverrideAttachSettings: TipAttachmentSettings;
-    currentSelectedViewOverrideRecord: DataSegmentSupOverride | MaterialExpirSupOverride,
+    currentSelectedViewOverrideRecord: DataSegmentSupOverride | MaterialExpirSupOverride;
     disableTraceabilityAndShopData: boolean;
     firstPaneVisible: boolean;
     secondPaneVisible: boolean;

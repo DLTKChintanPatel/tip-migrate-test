@@ -20,7 +20,7 @@ import { GWorkOrders } from 'src/sm_client/app/common/dataservice/domain/gWorkOr
 	templateUrl: './repairOrderWorkOrders.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

@@ -13,7 +13,7 @@ import { AmTypeCriteriaService } from './amTypeCriteria.service';
     templateUrl: './amTypeCriteria.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

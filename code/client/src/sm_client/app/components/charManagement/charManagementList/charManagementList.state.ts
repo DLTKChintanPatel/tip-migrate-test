@@ -6,8 +6,8 @@
 /*
 import {CharManagementList} from './charManagementList.component';
 
-  name: "app.charmanagement.charmanagementlist",
-  url: "/charmanagementlist",
+  name: "app.charmanagement.charmanagementlist";
+  url: "/charmanagementlist";
   component: CharManagementList
 };*/
 

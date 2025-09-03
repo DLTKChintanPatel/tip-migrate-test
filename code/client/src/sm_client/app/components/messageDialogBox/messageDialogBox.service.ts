@@ -30,7 +30,7 @@ export default class MessageDialogBoxService {
                 modalMode: modalMode;
                 modalHeader: modalHeader;
                 isHtmlMessage: isHtmlMessage;
-                vari: this.vari,
+                vari: this.vari;
                 preserveSpace: preserveSpace
             };
 

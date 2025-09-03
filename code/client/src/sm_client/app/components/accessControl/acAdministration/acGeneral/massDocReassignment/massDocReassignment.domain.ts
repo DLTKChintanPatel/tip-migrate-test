@@ -50,13 +50,13 @@ export class MassDocReassignmentDomain extends EventQueueService<MassDocReassign
     getCustomTabSettings() : CustomTabInfoListSettings {
         return [
             {
-                name: CODE_MAINTENANCE_TABS.QUERY,
-                url: 'query',
+                name: CODE_MAINTENANCE_TABS.QUERY;
+                url: 'query';
                 title: 'QUERY'
             },
             {
-                name: CODE_MAINTENANCE_TABS.LIST,
-                url: 'list',
+                name: CODE_MAINTENANCE_TABS.LIST;
+                url: 'list';
                 title: 'LIST'
             }
         ]

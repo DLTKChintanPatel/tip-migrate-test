@@ -6,8 +6,8 @@
 /*
 import { SnParamsValidation } from "./snParamsValidation.component";
 
-    name: "app.snparams.snparamsvalidation",
-    url: "/snparamsvalidation",
+    name: "app.snparams.snparamsvalidation";
+    url: "/snparamsvalidation";
     component: SnParamsValidation
 };*/
 

@@ -26,7 +26,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 @Component({
     selector: 'mtbf-reporting',
     templateUrl: './mtbfReporting.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         TipDateFieldModule,
@@ -36,7 +36,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         ModelNumberFindFormComponent,
         ProductGroupFindFormComponent,
         CommodityFindFormComponent,
-        PartCriticalityFindFormComponent;
+        PartCriticalityFindFormComponent,
         PartNumberFindFormComponent
     ],})
 export class MtbfReporting extends SnReportsCommonController implements OnInit, OnDestroy {

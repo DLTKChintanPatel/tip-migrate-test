@@ -22,7 +22,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         TipAttributeDirectivesModule
     ]
 })

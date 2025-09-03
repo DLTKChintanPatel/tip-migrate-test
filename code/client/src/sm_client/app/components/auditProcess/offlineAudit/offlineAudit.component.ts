@@ -20,9 +20,9 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 @Component({
     selector: 'offline-audit',
     templateUrl: './offlineAudit.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],})
 export class OfflineAuditComponent extends AuditProcessCommonController implements OnInit, OnDestroy {

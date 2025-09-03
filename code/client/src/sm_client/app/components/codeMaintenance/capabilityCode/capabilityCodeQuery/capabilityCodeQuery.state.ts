@@ -6,8 +6,8 @@
 /*
 import {CapabilityCodeQuery} from './capabilityCodeQuery.component';
 
-  name: "app.codemaintenance.capabilitycode.capabilitycodequery",
-  url: "/capabilitycodequery",
+  name: "app.codemaintenance.capabilitycode.capabilitycodequery";
+  url: "/capabilitycodequery";
   component: CapabilityCodeQuery
 };*/
 

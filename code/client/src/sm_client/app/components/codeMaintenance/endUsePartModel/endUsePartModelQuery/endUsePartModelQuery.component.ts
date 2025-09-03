@@ -19,7 +19,7 @@ import * as lodash from 'lodash';
 	templateUrl: './endUsePartModelQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })

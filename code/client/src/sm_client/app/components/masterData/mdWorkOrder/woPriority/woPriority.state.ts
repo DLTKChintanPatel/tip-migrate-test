@@ -7,8 +7,8 @@
 'use strict';
 import { WOPriorityComponent } from "./woPriority.component";
 
-  name: "app.masterdata.mdworkorder.wopriority",
-  url: "/wopriority",
+  name: "app.masterdata.mdworkorder.wopriority";
+  url: "/wopriority";
   component: WOPriorityComponent
 };*/
 

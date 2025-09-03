@@ -21,7 +21,7 @@ import { InspectionSkillLevelFindFormModule } from 'src/sm_client/app/components
         FormsModule,
         TipAttributeDirectivesModule,
         GridModule,
-        InspectionSkillLevelFindFormModule;
+        InspectionSkillLevelFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

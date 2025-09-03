@@ -43,8 +43,8 @@ export class FederalSupplyClassificationQuery extends BaseComponentController {
 
     queryData() {
         let params: GtFedSupplyClassRequestDTO = {
-            fedSupplyClass: this.domain.userData.fedSupplyClass,
-            fedSupplyClassDesc: this.domain.userData.fedSupplyClassDesc,
+            fedSupplyClass: this.domain.userData.fedSupplyClass;
+            fedSupplyClassDesc: this.domain.userData.fedSupplyClassDesc;
             businessUnit: this.userData.businessUnit
         };
 

@@ -30,7 +30,7 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,
-    DxTextBoxModule;
+    DxTextBoxModule,
     GridComponent
   ]
 })

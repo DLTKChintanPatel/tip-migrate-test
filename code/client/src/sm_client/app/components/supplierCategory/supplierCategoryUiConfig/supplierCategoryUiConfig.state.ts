@@ -6,9 +6,9 @@
 /*
 import { SupplierCategoryUiConfigComponent } from "./supplierCategoryUiConfig.component";
 
-    name: "app.suppliercategory.suppliercategoryuiconfig",
-    url: "/suppliercategoryuiconfig",
-    component: SupplierCategoryUiConfigComponent;
+    name: "app.suppliercategory.suppliercategoryuiconfig";
+    url: "/suppliercategoryuiconfig";
+    component: SupplierCategoryUiConfigComponent,
     abstract: true
   };*/
 

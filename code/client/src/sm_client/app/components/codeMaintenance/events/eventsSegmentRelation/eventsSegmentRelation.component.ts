@@ -26,7 +26,7 @@ import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/a
     templateUrl: './eventsSegmentRelation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 export class EventsSegmentRelationComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {

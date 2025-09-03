@@ -19,7 +19,7 @@ import { GtTypeService } from '../gtType.service';
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule;
+        FormsModule,
         TipAttachmentBarComponent
     ],  })
 export class GtTypeComments extends GtTypeCommonController implements OnInit, OnDestroy, AfterViewInit {

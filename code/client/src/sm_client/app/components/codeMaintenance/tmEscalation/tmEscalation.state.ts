@@ -6,9 +6,9 @@
 /*
 import {TmEscalation} from './tmEscalation.component';
 
-  name: "app.tmescalation",
-  url: "/tmescalation",
-  component: TmEscalation;
+  name: "app.tmescalation";
+  url: "/tmescalation";
+  component: TmEscalation,
   abstract: true
 };*/
 

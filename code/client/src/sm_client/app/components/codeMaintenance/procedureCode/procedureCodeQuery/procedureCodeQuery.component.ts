@@ -25,7 +25,7 @@ import { CommonModule } from '@angular/common';
         GenericCodeMaintenanceComponent,
         FormsModule,
         DxCheckBoxModule,
-        GenericCodeMaintenanceQueryComponent;
+        GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
 })

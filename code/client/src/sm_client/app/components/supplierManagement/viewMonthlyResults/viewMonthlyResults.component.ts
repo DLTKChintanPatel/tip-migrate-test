@@ -17,7 +17,7 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ],})
 

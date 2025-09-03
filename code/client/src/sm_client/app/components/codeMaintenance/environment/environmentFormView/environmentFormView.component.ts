@@ -74,7 +74,7 @@ export class EnvironmentFormView extends BaseComponentController implements OnIn
                     ...this.record,
                     rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
                 },
-                isNew: this.domain.newRecord,
+                isNew: this.domain.newRecord;
                 businessUnit: this.userData.businessUnit
             };
     

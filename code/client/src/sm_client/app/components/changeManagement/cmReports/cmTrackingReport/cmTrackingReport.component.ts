@@ -75,7 +75,7 @@ import { TipProcessSubscriptionComponent } from "src/sm_client/app/components/ti
         CommonModule,
         TipDateFieldModule,
         FormsModule,
-        TipProcessSubscriptionComponent;
+        TipProcessSubscriptionComponent,
         TipDownloadFileComponent
     ]    
 })

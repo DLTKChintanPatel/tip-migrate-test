@@ -6,8 +6,8 @@
 /*
 import {AmSpecificCriteriaFormView} from './amSpecificCriteriaFormView.component';
 
-  name: "app.amspecificcriteria.amspecificcriteriaformview",
-  url: "/amspecificcriteriaformview",
+  name: "app.amspecificcriteria.amspecificcriteriaformview";
+  url: "/amspecificcriteriaformview";
   component: AmSpecificCriteriaFormView
 };*/
 

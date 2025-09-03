@@ -23,7 +23,7 @@ import { WorkInstructionStepSpecificCriteriaModule } from "./workInstructionStep
         WorkInstructionStepSpecificInstructionsModule,
         WorkInstructionStepSpecificCriteriaModule,
         GridModule,
-        AngularSplitModule;
+        AngularSplitModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         WorkInstructionStepRelationComponent

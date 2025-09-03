@@ -36,7 +36,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
     standalone: true,
     imports: [
         CommonModule,
-        TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule;
+        TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule,
         TipAttachmentBarComponent
     ]    
 })
@@ -1329,8 +1329,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	drilldownRevisedBy (): void {
         if (this.caRecord && this.caLineItem) {
 			this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.revisedBy,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: this.caLineItem.revisedBy;
 				businessUnit: this.caRecord.businessUnit
 			});
         }
@@ -1339,8 +1339,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
     drilldownTeamRecognizedBy (): void {
         if (this.caRecord && this.caLineItem) {
 			this.showInfoDrillDown(this.vari[0].RECOGNITION_PERFORMED_BY, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.teamRecognizedBy,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: this.caLineItem.teamRecognizedBy;
 				businessUnit: this.caRecord.businessUnit
 			});
         }
@@ -1349,8 +1349,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
     drilldownEffectVerifiedBy (): void {
         if (this.caRecord) {
 			this.showInfoDrillDown(this.vari[0].EFFECTIVENESS_VERIFIED_BY, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.effectVerifiedBy,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: this.caLineItem.effectVerifiedBy;
 				businessUnit: this.caRecord.businessUnit
 			});
         }
@@ -1455,16 +1455,16 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				let prevLine = this.caDataCopy.caClosure?.find(row => row.calineClsPk == savedLine.calineClsPk);
 				if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
 					let tempObjForDmWhereDTO = {
-						moduleType: clsAttachment.settings.moduleType,
-						businessUnit: clsAttachment.settings.businessUnit,
+						moduleType: clsAttachment.settings.moduleType;
+						businessUnit: clsAttachment.settings.businessUnit;
 						partAssetNum: this.domain.getCaRecord().caPn,
 						critTaskSerial: null;
 						seqSuppNum: this.domain.getCaRecord().casn.toString(),
 						attachBarName: "Closure Comments"
 					};
 					clsAttachment.settings.dmWhereUsedDTOList.push({
-						prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
-						attachmentGrp: savedLine.attachmentGrp ?? 0,
+						prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0;
+						attachmentGrp: savedLine.attachmentGrp ?? 0;
 						...tempObjForDmWhereDTO
 					});
 					dmAttachmentBarComponents.push(clsAttachment);

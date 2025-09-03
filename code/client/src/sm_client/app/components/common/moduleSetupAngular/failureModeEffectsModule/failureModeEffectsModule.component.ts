@@ -49,7 +49,7 @@ export interface fmePwadminExtended extends Omit<FmePwadmin, fmePwadminBooleanKe
     templateUrl: './failureModeEffectsModule.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })

@@ -6,9 +6,9 @@
 /*
 import {ContractToProgramRelation} from './contractToProgramRelation.component';
 
-  name: "app.contracttoprogramrelation",
-  url: "/contracttoprogramrelation",
-  component: ContractToProgramRelation;
+  name: "app.contracttoprogramrelation";
+  url: "/contracttoprogramrelation";
+  component: ContractToProgramRelation,
   abstract: true
 };*/
 

@@ -31,7 +31,7 @@ interface DefectCodeToSave extends GDefectCodes {
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule;
+        GridComponent,        FormsModule,
         DefectCodeFindFormComponent
     ]    
 })

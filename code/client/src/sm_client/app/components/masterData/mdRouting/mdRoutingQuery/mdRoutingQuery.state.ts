@@ -8,9 +8,9 @@
 
 import { MdRoutingQueryComponent } from "./mdRoutingQuery.component";
 
-  name: "app.masterdata.mdrouting.mdroutingquery",
-  url: "/mdroutingquery",
-  component: MdRoutingQueryComponent;
+  name: "app.masterdata.mdrouting.mdroutingquery";
+  url: "/mdroutingquery";
+  component: MdRoutingQueryComponent,
   params:   {
 	"accessType": null,
 	"module":     null

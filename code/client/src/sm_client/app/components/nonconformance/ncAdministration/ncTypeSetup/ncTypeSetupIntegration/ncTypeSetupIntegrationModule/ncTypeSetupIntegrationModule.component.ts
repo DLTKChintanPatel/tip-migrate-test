@@ -14,7 +14,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 	templateUrl: './ncTypeSetupIntegrationModule.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
   })

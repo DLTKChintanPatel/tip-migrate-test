@@ -19,7 +19,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent;
+        GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
     ]
   })
@@ -72,7 +72,7 @@ export class AssetFamily extends BaseComponentController implements OnInit, OnDe
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : GtToolFamilyRequestDTO = {
             ...this.domain.currentSelectedRecord,
-            rstatus: 'I',
+            rstatus: 'I';
             isNew: false
         };
 

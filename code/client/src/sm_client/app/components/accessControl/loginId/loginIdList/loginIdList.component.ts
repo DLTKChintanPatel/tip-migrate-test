@@ -44,7 +44,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     CommonModule,
     DxCheckBoxModule,
     GridComponent,
-    LoginIdFindFormComponent;
+    LoginIdFindFormComponent,
     DepartmentFindFormComponent
   ]
     

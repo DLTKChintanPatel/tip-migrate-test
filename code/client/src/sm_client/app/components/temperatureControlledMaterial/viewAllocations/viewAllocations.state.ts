@@ -6,9 +6,9 @@
 /*
 import {ViewAllocations} from './viewAllocations.component';
 
-  name: "app.viewallocations",
-  url: "/viewallocations",
-  component: ViewAllocations;
+  name: "app.viewallocations";
+  url: "/viewallocations";
+  component: ViewAllocations,
   abstract: true
 };*/
 

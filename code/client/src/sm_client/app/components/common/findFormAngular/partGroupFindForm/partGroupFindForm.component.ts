@@ -20,7 +20,7 @@ import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGro
         CommonModule,
         FormsModule,
         FindFormComponent,
-        FindFormGridComponent;
+        FindFormGridComponent,
         FindFormButtonRowComponent
     ]
 })

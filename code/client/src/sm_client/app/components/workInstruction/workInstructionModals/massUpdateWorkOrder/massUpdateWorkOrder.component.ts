@@ -38,12 +38,12 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 @Component({
     selector: 'mass-update-work-order',
     templateUrl: './massUpdateWorkOrder.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        TipAttachmentBarModule,
         DxHtmlEditorModule,
-        GridModule;
+        GridModule,
         TipAttachmentBarComponent
     ]
   })
@@ -71,7 +71,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     workOrder: string;
     lowerGridData: WoOpStepResultDTO[];
     currentStep: WoOpStepResultDTO;
-    currentStepSn: number | null,
+    currentStepSn: number | null;
     changeEventMassUpdateData: ChangeEventMassUpdateDTO;
     upperGridData: any;
     currentWorkOrder: GWorkOrders;

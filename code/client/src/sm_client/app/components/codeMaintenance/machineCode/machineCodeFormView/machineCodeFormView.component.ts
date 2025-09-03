@@ -16,7 +16,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './machineCodeFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })
@@ -102,7 +102,7 @@ export class MachineCodeFormView extends MachineCodeCommonController implements 
         }
         let params = {
             spcMachine: { ...this.record };
-            isNew: this.domain.newRecord,
+            isNew: this.domain.newRecord;
             businessUnit: this.record.businessUnit
         };
 

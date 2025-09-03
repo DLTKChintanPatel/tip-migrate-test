@@ -20,7 +20,7 @@ import { NotificationTemplateFindFormModule } from "src/sm_client/app/components
         CommonModule,
         FormsModule,
         TipTrimSpaceModule,
-        TipAttributeDirectivesModule;
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         NotificationTemplateFindFormModule,

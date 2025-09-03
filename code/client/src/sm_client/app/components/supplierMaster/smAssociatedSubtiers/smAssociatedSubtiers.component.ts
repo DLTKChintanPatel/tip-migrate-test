@@ -26,7 +26,7 @@ import dxDataGrid, { ContentReadyEvent, SelectionChangedEvent } from 'devextreme
     templateUrl: './smAssociatedSubtiers.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

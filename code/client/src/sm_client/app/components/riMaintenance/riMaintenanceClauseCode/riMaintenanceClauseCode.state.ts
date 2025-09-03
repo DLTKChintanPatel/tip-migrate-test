@@ -6,8 +6,8 @@
 /*
 import { RiMaintenanceClauseCodeComponent } from "./riMaintenanceClauseCode.component";
 
-  name: "app.rimaintenance.rimaintenanceclausecode",
-  url: "/rimaintenanceclausecode",
+  name: "app.rimaintenance.rimaintenanceclausecode";
+  url: "/rimaintenanceclausecode";
   component: RiMaintenanceClauseCodeComponent
  
 };*/

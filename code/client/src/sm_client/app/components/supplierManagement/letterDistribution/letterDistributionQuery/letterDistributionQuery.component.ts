@@ -26,7 +26,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         CommonModule,
         DxCheckBoxModule,
         GenericCodeMaintenanceQueryComponent,
-        GenericCodeMaintenanceQueryButtonRowComponent;
+        GenericCodeMaintenanceQueryButtonRowComponent,
         SupplierFindFormComponent
     ]
 })

@@ -17,7 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './acSecurityGroupSecurityView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })
@@ -29,6 +29,7 @@ export class AcSecurityGroupSecurityViewComponent extends BaseComponentControlle
     messageDialogBoxService: MessageDialogBoxService;
     acSecurityGroupComponent: AcSecurityGroupComponent;
     navigationService: NavigationService;
+
     constructor(acSecurityGroupSecurityViewService : AcSecurityGroupSecurityViewService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService,  acSecurityGroupComponent: AcSecurityGroupComponent){
         super("acSecurityGroupSecurityView", angularDataService, navigationService, acSecurityGroupDomain,  tipSharedService);
   

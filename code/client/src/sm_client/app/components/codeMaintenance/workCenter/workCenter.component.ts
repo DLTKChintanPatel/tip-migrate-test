@@ -16,7 +16,7 @@ import { WorkCenterCommonController } from './workCenterCommon.controller';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ],  })
 export class WorkCenter extends WorkCenterCommonController implements OnInit, OnDestroy {

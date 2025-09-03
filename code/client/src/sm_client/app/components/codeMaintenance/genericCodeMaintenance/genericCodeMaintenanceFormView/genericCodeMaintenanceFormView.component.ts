@@ -16,7 +16,7 @@ import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.servic
     templateUrl: './genericCodeMaintenanceFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

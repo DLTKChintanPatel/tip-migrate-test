@@ -55,7 +55,7 @@ interface IMInventoryTransactionExtendedDTO extends IMInventoryTransactionRecord
         FormsModule,
         WorkOrderFindFormComponent,
         InventoryItemNumberFindFormComponent,
-        MaterialExpirationWarningMessagesComponent;
+        MaterialExpirationWarningMessagesComponent,
         TransactionInAndOutWarningComponent
     ]    
 })

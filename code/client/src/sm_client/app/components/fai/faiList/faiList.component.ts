@@ -22,7 +22,7 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 	templateUrl: './faiList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 
@@ -32,6 +32,7 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
     gridContainer: string;
     faiListGridName: string;
     gridDataSource: TipGridDataSource<FaiDTO>;
+    
     @ViewChild(GridComponent) faiListGrid: GridComponent;
 
     constructor(public faiListService: FaiListService, public domain: FaiDomain, public faiService: FaiService, public tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router) {

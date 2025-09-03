@@ -4,7 +4,7 @@ import { GtTypeUiConfigComponent } from './gtTypeUiConfig.component';
 
 export const gtTypeUiConfigRoute: Route = {
   path: 'gttypeuiconfig',
-  component: GtTypeUiConfigComponent;
+  component: GtTypeUiConfigComponent,
   children: [] // Abstract state converted to parent route with children
 };
 

@@ -37,7 +37,7 @@ import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMast
     templateUrl: './RIInitiation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })
@@ -181,7 +181,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             console.log("🟢 [RIInitiation] Setting isInitiationStarted = true at line 176", {
                 timestamp: new Date().toISOString(),
                 component: "RIInitiation.validateInitialization",
-                isInitiationStarted: this.domain.isInitiationStarted,
+                isInitiationStarted: this.domain.isInitiationStarted;
                 stackTrace: new Error().stack
             });
             if (data.message) {
@@ -310,7 +310,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 
                 console.log("🔧 [Initiation] Saving transact data before criteria loading", {
                     serialCount: hasSerialNumber ? serialList.filter(item => item.beginningSn).length !: 0;
-                    totalTransactCount: serialList.length,
+                    totalTransactCount: serialList.length;
                     timestamp: new Date().toISOString();
                 });
                 
@@ -326,8 +326,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                     this.domain.initiationRecordsSavedLocally = false;
                     
                     console.log("✅ [Initiation] Transact data saved successfully before criteria loading", {
-                        savedCount: res.transactList ? res.transactList.length : 0,
-                        reinspectionFlag: !!res.yes,
+                        savedCount: res.transactList ? res.transactList.length : 0;
+                        reinspectionFlag: !!res.yes;
                         timestamp: new Date().toISOString();
                     });
                     resolve();
@@ -1088,8 +1088,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             console.log("⚠️ [RIInitiation] Modal hide event triggered", {
                 timestamp: new Date().toISOString(),
                 modalId: modalId;
-                okOrCancelClicked: this.okOrCancelClickedInInitiationModal,
-                isInitiationStarted: this.domain.isInitiationStarted,
+                okOrCancelClicked: this.okOrCancelClickedInInitiationModal;
+                isInitiationStarted: this.domain.isInitiationStarted;
                 willCallCancelChanges: !this.okOrCancelClickedInInitiationModal && !this.domain.isInitiationStarted
             });
             

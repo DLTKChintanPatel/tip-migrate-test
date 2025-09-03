@@ -13,7 +13,7 @@ import { CmTypeVoidRevisionReassignService } from "./cmTypeVoidRevisionReassign.
 	templateUrl: './cmTypeVoidRevisionReassign.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

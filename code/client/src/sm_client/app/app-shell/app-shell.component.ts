@@ -21,7 +21,7 @@ import { RouterOutlet } from '@angular/router';
     </div>
   `,
   styleUrls: ['./app-shell.component.scss'],
-  standalone: true,
+  standalone: true;
   imports: [RouterOutlet]
 })
 export class AppShellComponent implements OnInit {

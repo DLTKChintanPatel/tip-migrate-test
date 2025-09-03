@@ -18,7 +18,7 @@ import { DefectCodeFindFormRequestDTO } from 'src/sm_client/app/common/dataservi
 	templateUrl: './defectCodeQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ],  })
 export class DefectCodeQuery extends DefectCodeCommonController implements OnInit, OnDestroy {

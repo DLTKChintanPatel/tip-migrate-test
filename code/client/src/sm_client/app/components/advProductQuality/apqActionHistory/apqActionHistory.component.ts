@@ -34,7 +34,7 @@ import { ApqActionHistoryService } from "./apqActionHistory.svc";
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         TipInfoDrilldownComponent
     ]
 })

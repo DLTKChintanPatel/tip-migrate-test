@@ -25,7 +25,7 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         LanguageOptionsComponent
     ]
 })

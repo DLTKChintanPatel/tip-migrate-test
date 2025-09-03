@@ -6,8 +6,8 @@
 /*
 import {ChProcessReportTypeBodyAndClosing} from "./chProcessReportTypeBodyAndClosing.component";
 
-    name: "app.chprocessreporttype.chprocessreporttypebodyandclosing",
-    url: "/chprocessreporttypebodyandclosing",
+    name: "app.chprocessreporttype.chprocessreporttypebodyandclosing";
+    url: "/chprocessreporttypebodyandclosing";
     component: ChProcessReportTypeBodyAndClosing
 };*/
 

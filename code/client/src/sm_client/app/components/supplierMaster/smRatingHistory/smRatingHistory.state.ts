@@ -6,8 +6,8 @@
 /*
 import { SmRatingHistoryComponent } from "./smRatingHistory.components";
 
-    name: "app.suppliermaster.smratinghistory",
-    url: "/smratinghistory",
+    name: "app.suppliermaster.smratinghistory";
+    url: "/smratinghistory";
     component: SmRatingHistoryComponent
   };*/
 

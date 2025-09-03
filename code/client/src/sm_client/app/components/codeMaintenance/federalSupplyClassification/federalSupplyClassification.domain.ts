@@ -164,12 +164,12 @@ export class FederalSupplyClassificationDomain extends EventQueueService<Federal
     clearQueryData(){
         this.queryData = {
             active: true;
-            fedSupplyClass: "",
+            fedSupplyClass: "";
             fedSupplyClassDesc: ""
         };
         this.userData = {
             active: true;
-            fedSupplyClass: "",
+            fedSupplyClass: "";
             fedSupplyClassDesc: ""
         };
     }
@@ -177,8 +177,8 @@ export class FederalSupplyClassificationDomain extends EventQueueService<Federal
 }
 
 type FederalSupplyClassificationQueryType = {
-    active?: boolean;
-    fedSupplyClass?: string;
-    fedSupplyClassDesc?: string;
+    active?: boolean,
+    fedSupplyClass?: string,
+    fedSupplyClassDesc?: string,
     usingChildren?: boolean
 }

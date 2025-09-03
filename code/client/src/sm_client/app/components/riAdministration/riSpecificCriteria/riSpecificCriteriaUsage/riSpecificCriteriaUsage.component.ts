@@ -64,8 +64,8 @@ export class RiSpecificCriteriaUsage extends RiSpecificCriteriaCommonController 
         let critRecordCopy = lodash.cloneDeep(record);
         if (critRecordCopy && critRecordCopy.critSn > 0) {
             let params: RiCriteriaUsageListRequestDTO = {
-                businessUnit: critRecordCopy.businessUnit,
-                critSn: critRecordCopy.critSn,
+                businessUnit: critRecordCopy.businessUnit;
+                critSn: critRecordCopy.critSn;
                 critCode: critRecordCopy.critCode
             };
             this.riSpecificCriteriaUsageService.getRiCriteriaUsageList(params).subscribe(data =>{
@@ -83,7 +83,7 @@ export class RiSpecificCriteriaUsage extends RiSpecificCriteriaCommonController 
         let gridConfig = GridComponent.getGridDefaultConfig(this.riSpecificCriteriaUsageGridContainer);
         gridConfig.columns = this.riSpecificCriteriaUsageService.getRiSpecificCriteriaUsageGridColumns( this.vari[0] );
         gridConfig.editing = {
-            mode: 'cell',
+            mode: 'cell';
             allowUpdating: false
         };
         gridConfig.stateStoring = this.riSpecificCriteriaUsageGridHelper.initGridStateStoring();

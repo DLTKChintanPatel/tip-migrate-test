@@ -60,7 +60,7 @@ import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/d
         TipAdminUiDrawerComponent,
         DataSegmentFindFormComponent,
         TipQaUiComponent,
-        ReassigneeFindFormComponent;
+        ReassigneeFindFormComponent,
         Ca6mPopUpComponent,
         CaSupplierRecoveryPopUpComponent
     ]    
@@ -1698,7 +1698,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                         this.isCreateApprovalGroup = data.isCreateApprovalGroup;
                         let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.caRecord.caSupplier, this.caRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
 						this.reassignFindFormSettings = {
-                            fromModule: "CA_APPROVALS",
+                            fromModule: "CA_APPROVALS";
                             approvalOnly: false;
                             selectionModeMultiple: false;
                             supplierRestObj: supplierRestObj
@@ -2247,8 +2247,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	drilldownRevisedBy(): void {
 		if (this.caRecord && this.caLineItem) {
 			this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.revisedBy,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: this.caLineItem.revisedBy;
 				businessUnit: this.caRecord.businessUnit
 			});
 		}
@@ -2257,8 +2257,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     drilldownRcaPerformedBy (): void {
         if (this.caRecord && this.caLineItem) {
 			this.showInfoDrillDown(this.vari[0].RCA_PERFORMED_BY, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.rcaPerformedBy,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: this.caLineItem.rcaPerformedBy;
 				businessUnit: this.caRecord.businessUnit
 			});
         }
@@ -2267,8 +2267,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     drilldownPcaPerformedBy (): void {
         if (this.caRecord && this.caLineItem) {
 			this.showInfoDrillDown(this.vari[0].PCA_PERFORMED_BY, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.rcaPerformedBy,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: this.caLineItem.rcaPerformedBy;
 				businessUnit: this.caRecord.businessUnit
 			});
         }
@@ -2277,8 +2277,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     drilldownContainPerformedBy(): void {
 		if (this.caRecord && this.caLineItem) {
 			this.showInfoDrillDown(this.vari[0].CONTAINMENT_PERFORMED_BY, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.containPerformedBy,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: this.caLineItem.containPerformedBy;
 				businessUnit: this.caLineItem.businessUnit
 			});
 		}
@@ -2610,9 +2610,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                 this.caSupplierRecoveryPopupCodes = data.documentTypeList;
                 this.caSupplierRecoveryPopUpLoaded = true;
                 let popUpParam: CaSupRecPopUpInitParamType = {
-                    caSupplierRecoveryPopupCodes: this.caSupplierRecoveryPopupCodes,
-                    caLineItem: this.caLineItem,
-                    caRecord: this.caRecord,
+                    caSupplierRecoveryPopupCodes: this.caSupplierRecoveryPopupCodes;
+                    caLineItem: this.caLineItem;
+                    caRecord: this.caRecord;
                     isStatusViewOnly: this.isStatusViewOnly || !this.caRecord || this.caRecord.caStatus !== 'WCA'
                 }
                 this.caSupplierRecoveryPopUpComponent.showCaSupplierRecoveryPopUp(popUpParam);
@@ -2782,37 +2782,37 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             let prevLine = this.caDataCopy.calineCaCo?.find(row => row.calineCaCoPk == savedLine.calineCaCoPk);
             if (causeAttachment && (!prevLine || savedLine.attachGrpCause != prevLine.attachGrpCause)) {
                 causeAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevLine ? prevLine.attachGrpCause : 0,
-                    attachmentGrp: savedLine.attachGrpCause ?? 0,
-                    moduleType: causeAttachment.settings.moduleType,
-                    businessUnit: causeAttachment.settings.businessUnit,
+                    prevAttachGrp: prevLine ? prevLine.attachGrpCause : 0;
+                    attachmentGrp: savedLine.attachGrpCause ?? 0;
+                    moduleType: causeAttachment.settings.moduleType;
+                    businessUnit: causeAttachment.settings.businessUnit;
                     ...causeAttachment.settings.additionalDmWhereUsedData
                 });
             }
             if (correctiveAttachment && (!prevLine || savedLine.attachGrpCa != prevLine.attachGrpCa)) {
                 correctiveAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevLine ? prevLine.attachGrpCa : 0,
-                    attachmentGrp: savedLine.attachGrpCa ?? 0,
-                    moduleType: correctiveAttachment.settings.moduleType,
-                    businessUnit: correctiveAttachment.settings.businessUnit,
+                    prevAttachGrp: prevLine ? prevLine.attachGrpCa : 0;
+                    attachmentGrp: savedLine.attachGrpCa ?? 0;
+                    moduleType: correctiveAttachment.settings.moduleType;
+                    businessUnit: correctiveAttachment.settings.businessUnit;
                     ...correctiveAttachment.settings.additionalDmWhereUsedData
                 });
             }
             if (preventiveAttachment && (!prevLine || savedLine.attachGrpPa != prevLine.attachGrpPa)) {
                 preventiveAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevLine ? prevLine.attachGrpPa : 0,
-                    attachmentGrp: savedLine.attachGrpPa ?? 0,
-                    moduleType: preventiveAttachment.settings.moduleType,
-                    businessUnit: preventiveAttachment.settings.businessUnit,
+                    prevAttachGrp: prevLine ? prevLine.attachGrpPa : 0;
+                    attachmentGrp: savedLine.attachGrpPa ?? 0;
+                    moduleType: preventiveAttachment.settings.moduleType;
+                    businessUnit: preventiveAttachment.settings.businessUnit;
                     ...preventiveAttachment.settings.additionalDmWhereUsedData
                 });
             }
             if (containmentAttachment && (!prevLine || savedLine.containAttachmentGrp != prevLine.containAttachmentGrp)) {
                 containmentAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevLine ? prevLine.containAttachmentGrp : 0,
-                    attachmentGrp: savedLine.containAttachmentGrp ?? 0,
-                    moduleType: containmentAttachment.settings.moduleType,
-                    businessUnit: containmentAttachment.settings.businessUnit,
+                    prevAttachGrp: prevLine ? prevLine.containAttachmentGrp : 0;
+                    attachmentGrp: savedLine.containAttachmentGrp ?? 0;
+                    moduleType: containmentAttachment.settings.moduleType;
+                    businessUnit: containmentAttachment.settings.businessUnit;
                     ...containmentAttachment.settings.additionalDmWhereUsedData
                 });
             }

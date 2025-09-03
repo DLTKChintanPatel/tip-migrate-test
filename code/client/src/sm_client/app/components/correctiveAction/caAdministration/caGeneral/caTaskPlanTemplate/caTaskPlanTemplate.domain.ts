@@ -165,13 +165,13 @@ export class CaTaskPlanTemplateDomain extends EventQueueService<CaTaskPlanTempla
         this.queryData = {
             active: true;
             usingChildren: false;
-            templateName: '',
+            templateName: '';
             templateDesc: ''
         };
         this.userData = {
             active: true;
             usingChildren: false;
-            templateName: '',
+            templateName: '';
             templateDesc: ''
         };
     }

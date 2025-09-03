@@ -20,7 +20,7 @@ import { CommonModule } from '@angular/common';
     imports: [
         CommonModule,
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent;
+        GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
   ]
   })

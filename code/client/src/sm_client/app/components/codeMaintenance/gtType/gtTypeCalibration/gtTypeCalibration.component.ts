@@ -14,7 +14,7 @@ import { GtTypeService } from '../gtType.service';
     templateUrl: './gtTypeCalibration.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxHtmlEditorModule,        FormsModule
     ],  })
 export class GtTypeCalibration extends  GtTypeCommonController implements OnInit, OnDestroy {

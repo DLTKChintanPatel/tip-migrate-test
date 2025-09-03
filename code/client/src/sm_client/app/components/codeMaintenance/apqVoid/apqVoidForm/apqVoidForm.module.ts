@@ -23,7 +23,7 @@ import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/t
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         CommonModule,
-        TipQaUiModule;
+        TipQaUiModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

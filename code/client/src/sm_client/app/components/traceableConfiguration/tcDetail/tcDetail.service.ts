@@ -57,17 +57,17 @@ export class TcDetailService {
     focusId: string;
     rowUpdatingResolveFunc: (shouldContinue: boolean) => void;
     dataFieldMap: { [key: string]: string } = {
-        LOT_CODE: "lotCode",
-        DATE_CODE: "dateCode",
-        HEAT_CODE: "heatCode",
-        TRACE_CODE: "traceCode",
-        RECEIVER_NUMBER: "receiverNumber",
-        WORK_ORDER: "workOrder",
-        PART_NUMBER: "llPartNumber",
-        SERIAL_NUMBER: "llSerialNumber",
-        SHELF_LIFE_EXPIRATION_DATE: 'shelfLifeExpiration',
-        SHELF_LIFE_WIP_EXPIRATION_DATE: 'shelfLifeWipExpiration',
-        INVENTORY_ITEM_NUMBER: 'inventoryItemNumber',
+        LOT_CODE: "lotCode";
+        DATE_CODE: "dateCode";
+        HEAT_CODE: "heatCode";
+        TRACE_CODE: "traceCode";
+        RECEIVER_NUMBER: "receiverNumber";
+        WORK_ORDER: "workOrder";
+        PART_NUMBER: "llPartNumber";
+        SERIAL_NUMBER: "llSerialNumber";
+        SHELF_LIFE_EXPIRATION_DATE: 'shelfLifeExpiration';
+        SHELF_LIFE_WIP_EXPIRATION_DATE: 'shelfLifeWipExpiration';
+        INVENTORY_ITEM_NUMBER: 'inventoryItemNumber';
         ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE_TC_LL: 'inventoryItemNumber'
     };
 
@@ -2359,10 +2359,10 @@ export class TcDetailService {
 
     async checkSnCharsAndDuplicates(e: RowUpdatingEvent<TcLowerLevel, number>, thisScope: TcComponent): Promise<boolean> {
         let rowData: TcLowerLevel = {
-            businessUnit: e.oldData.businessUnit,
-            llUlsn: e.oldData.llUlsn,
-            id: e.oldData.id,
-            llPartNumber: e.newData.llPartNumber,
+            businessUnit: e.oldData.businessUnit;
+            llUlsn: e.oldData.llUlsn;
+            id: e.oldData.id;
+            llPartNumber: e.newData.llPartNumber;
             llSerialNumber: e.newData.llSerialNumber
         }
         if (e.newData.validateSerialNumber && e.newData.llSerialNumber) {
@@ -2406,9 +2406,9 @@ export class TcDetailService {
 
     checkDoubles(rowdData: TcLowerLevel): Promise<UlLlDupCheckResponseDTO> {
         const qryParms: TraceableConfigurationGetRequestDTO = {
-            businessUnit: rowdData.businessUnit,
-            ulsn: rowdData.llUlsn,
-            partNumber: rowdData.llPartNumber,
+            businessUnit: rowdData.businessUnit;
+            ulsn: rowdData.llUlsn;
+            partNumber: rowdData.llPartNumber;
             serialNumber: rowdData.llSerialNumber
         }
         return firstValueFrom(this.checkTcLlDups(qryParms));

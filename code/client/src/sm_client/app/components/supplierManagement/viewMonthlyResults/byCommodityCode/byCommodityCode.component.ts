@@ -19,7 +19,7 @@ import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supp
     templateUrl: './byCommodityCode.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 export class ByCommodityCode extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{

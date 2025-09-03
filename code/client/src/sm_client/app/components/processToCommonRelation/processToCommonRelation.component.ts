@@ -15,10 +15,10 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 @Component({
 	selector: 'process-to-common-relation',
     templateUrl: './processToCommonRelation.html',
-    standalone: true,
+    standalone: true;
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent;
+    GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent
   ]
   })

@@ -187,15 +187,15 @@ export class ChPersonOrApprovalGroupDomain extends EventQueueService<ChPersonOrA
 }
 
 type PersonType = {
-    loginId?: string;
-    deptNum?: string;
-    firstName?: string;
-    lastName?: string;
+    loginId?: string,
+    deptNum?: string,
+    firstName?: string,
+    lastName?: string,
     orderBy?: string
 }
 
 type ApprovalGroupType = {
-    approvalGroup?: string;
+    approvalGroup?: string,
     description?: string
 }
 

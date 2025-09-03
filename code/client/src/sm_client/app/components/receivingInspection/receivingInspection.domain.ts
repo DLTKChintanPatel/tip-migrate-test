@@ -334,8 +334,8 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.isInitiationCanceled = this.isInitiationStarted || this.isPendingInitialization;
         console.log("🔴 [Domain] RESETTING isInitiationStarted = false in cancelChanges()", {
             timestamp: new Date().toISOString(),
-            method: "cancelChanges",
-            previousValue: this.isInitiationStarted,
+            method: "cancelChanges";
+            previousValue: this.isInitiationStarted;
             stackTrace: new Error().stack
         });
         this.isInitiationStarted = false;
@@ -473,8 +473,8 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     clearRiInitiateFlags(): void {
         console.log("🔴 [Domain] RESETTING isInitiationStarted = false in clearRiInitiateFlags()", {
             timestamp: new Date().toISOString(),
-            method: "clearRiInitiateFlags",
-            previousValue: this.isInitiationStarted,
+            method: "clearRiInitiateFlags";
+            previousValue: this.isInitiationStarted;
             stackTrace: new Error().stack
         });
         this.isInitiationStarted = false;

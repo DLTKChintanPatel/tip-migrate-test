@@ -25,7 +25,7 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         DownloadModuleTypeSettingsComponent
     ]    
 })

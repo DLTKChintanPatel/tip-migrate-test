@@ -46,7 +46,7 @@ import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto
         CommonModule,
         PartNumberFindFormComponent,
         TipInfoDrilldownComponent,
-        GridComponent;
+        GridComponent,
         FormsModule
     ]    
 })

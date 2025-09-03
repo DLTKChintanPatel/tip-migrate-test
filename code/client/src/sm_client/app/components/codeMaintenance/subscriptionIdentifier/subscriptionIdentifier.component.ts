@@ -17,7 +17,7 @@ import { SubscriptionIdentifierCommonController } from './subscriptionIdentifier
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })

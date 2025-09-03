@@ -6,8 +6,8 @@
 /*
 import {IpMasterRelationSampling} from './ipMasterRelationSampling.component';
 
-  name: "app.ipmasterrelation.ipmasterrelationsampling",
-  url: "/ipmasterrelationsampling",
+  name: "app.ipmasterrelation.ipmasterrelationsampling";
+  url: "/ipmasterrelationsampling";
   component: IpMasterRelationSampling
 };*/
 

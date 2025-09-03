@@ -17,7 +17,7 @@ import { Enums, MESSAGE_DIALOG_BOX } from "../../enums-angular";
     templateUrl: './statisticalProcessControlModule.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })
@@ -50,8 +50,8 @@ export class StatisticalProcessControlModuleComponent {
 
     initializeData() {
         let params: ModuleSetupRequestDTO = {
-            securityGroup: this.securityGroup,
-            businessUnit: this.userData.businessUnit,
+            securityGroup: this.securityGroup;
+            businessUnit: this.userData.businessUnit;
             moduleType: this.selectedModule
         }
         return firstValueFrom(this.statisticalProcessControlModuleService.getModuleSetupData(params)).then(data => {

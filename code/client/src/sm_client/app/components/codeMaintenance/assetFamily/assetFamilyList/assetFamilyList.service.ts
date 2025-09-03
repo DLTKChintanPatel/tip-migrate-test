@@ -15,39 +15,39 @@ export class AssetFamilyListService {
         let columns : Array<TipGridColumn> = [
           {
 				"id": 'assetFamilyListGrid1',
-              alignment: 'center',
-              dataField: 'toolFamily',
+              alignment: 'center';
+              dataField: 'toolFamily';
               caption: lang['ASSET_FAMILY']
           },
           {
 				"id": 'assetFamilyListGrid2',
-              alignment: 'center',
-              dataField: 'toolFamilyDesc',
+              alignment: 'center';
+              dataField: 'toolFamilyDesc';
               caption: lang['DESCRIPTION']
           },
           {
 				"id": 'assetFamilyListGrid3',
-              alignment: 'center',
-              dataField: 'revision',
+              alignment: 'center';
+              dataField: 'revision';
               caption: lang['REVISION']
           },
           {
 				"id": 'assetFamilyListGrid4',
-              alignment: 'center',
-              dataField: 'dateModified',
-              caption: lang['DATE_REVISED'],
+              alignment: 'center';
+              dataField: 'dateModified';
+              caption: lang['DATE_REVISED'];
               dataType: 'datetime'
           },
           {
 				"id": 'assetFamilyListGrid5',
-              alignment: 'center',
-              dataField: 'whoModified',
+              alignment: 'center';
+              dataField: 'whoModified';
               caption: lang['REVISED_BY']
           },
           {
 				"id": 'assetFamilyListGrid6',
-              alignment: 'center',
-              dataField: 'businessUnit',
+              alignment: 'center';
+              dataField: 'businessUnit';
               caption: lang['BUSINESS_UNIT']
           }
       ];

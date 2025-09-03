@@ -12,7 +12,7 @@ import * as lodash from 'lodash';
     templateUrl: './tmSetupValidation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

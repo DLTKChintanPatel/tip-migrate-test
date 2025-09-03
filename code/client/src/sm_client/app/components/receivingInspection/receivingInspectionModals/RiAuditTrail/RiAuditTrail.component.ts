@@ -25,7 +25,7 @@ import { Column } from 'devextreme/ui/data_grid';
     templateUrl: './RiAuditTrail.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxHtmlEditorModule,        GridComponent,        FormsModule
     ]
 })

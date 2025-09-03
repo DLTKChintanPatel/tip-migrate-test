@@ -6,9 +6,9 @@
 /*
 import { IpGlobalParams } from "./ipGlobalParams.component";
 
-    name: "app.ipglobalparams",
-    url: "/ipglobalparams",
-    component: IpGlobalParams;
+    name: "app.ipglobalparams";
+    url: "/ipglobalparams";
+    component: IpGlobalParams,
     abstract: true
   };*/
 

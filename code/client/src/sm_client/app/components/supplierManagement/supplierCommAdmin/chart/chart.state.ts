@@ -6,8 +6,8 @@
 /*
 import {Chart} from './chart.component';
 
-    name: "app.suppliermanagement.suppliercommadmin.chart",
-    url: "/chart",
+    name: "app.suppliermanagement.suppliercommadmin.chart";
+    url: "/chart";
     component: Chart
 };*/
 

@@ -26,9 +26,9 @@ type TipCameraBarState = {
   selector: 'tip-attachment-bar-camera',
   templateUrl: './tip-attachment-bar-camera.component.html',
   styleUrls: ['./tip-attachment-bar-camera.component.scss'],
-  standalone: true,
+  standalone: true;
   imports: [
-    CommonModule;
+    CommonModule,
     FormsModule
   ]
 })
@@ -235,7 +235,7 @@ export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
   openModal() {
     this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
     this.modalRef = this.bsModalService.show(this.cameraModal, {
-      class: "modal-md camera-modal-dialog",
+      class: "modal-md camera-modal-dialog";
       keyboard: true;
       ignoreBackdropClick: true;
       animated: false

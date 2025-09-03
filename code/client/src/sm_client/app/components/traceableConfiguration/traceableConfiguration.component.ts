@@ -11,11 +11,11 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
 @Component({
 	selector: 'traceable-configuration',
     templateUrl: './traceableConfiguration.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule;
+        FormsModule,
         TipDownloadFileComponent
     ],  })
 export class TraceableConfiguration extends TraceableConfigurationCommonController implements OnInit,OnDestroy,AfterViewInit {

@@ -79,7 +79,7 @@ type ProcessReportOption = {
         TipAuditTrailComponent,
         TipInfoDrilldownComponent,
         GridComponent,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         TipEmailReportComponent
     ]    
 })
@@ -95,7 +95,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
 	documentReversalCaStatus: string;
 	documentReversalCommentModel: string;
 	documentReversalAskComments: boolean;
-	caStatus: string | null,
+	caStatus: string | null;
 	casn: number;
 	canumber: string;
 	caWhoResp: string;
@@ -172,7 +172,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.processReport = {
             useEmail: false;
             headerImage: true;
-            reportOption: "selectedCurCa",
+            reportOption: "selectedCurCa";
             printRelatedAttachments: false;
             businessUnit: this.userData.businessUnit
         };
@@ -452,7 +452,7 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                         this.isCreateApprovalGroup = data.isCreateApprovalGroup;
                         let supplierRestObj = this.getRestrictSupplierParamInfoObj(selectedListRow.caSupplier, selectedListRow.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         this.reassignFindFormSettings = {
-                            fromModule: "CA_APPROVALS",
+                            fromModule: "CA_APPROVALS";
                             approvalOnly: false;
                             selectionModeMultiple: false;
                             supplierRestObj: supplierRestObj
@@ -596,8 +596,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                     this.reassignmentSupplier = this.caRecord.caSupplier;
                     this.reassignmentSiteCode = this.caRecord.siteCode; 
                     this.reassignFindFormSettings = {
-                        fromModule: "CA",
-                        parentType: this.caType,
+                        fromModule: "CA";
+                        parentType: this.caType;
                         showCCLoginFld: this.domain.getCaPwadmin().allowReassignEmailCc == 'T'
                     }
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.caRecord.caSupplier, this.caRecord.siteCode, true, true, true);
@@ -617,8 +617,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                drilldownValue: this.domain.headerInfo?.caWhoResp,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                drilldownValue: this.domain.headerInfo?.caWhoResp;
                 businessUnit: this.userData.businessUnit
             });
         }, 0);
@@ -628,8 +628,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.findFormLoaded.infoDrillDown = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                drilldownValue: this.domain.headerInfo.caWhoResp,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                drilldownValue: this.domain.headerInfo.caWhoResp;
                 businessUnit: this.userData.businessUnit
             });
         }, 0);

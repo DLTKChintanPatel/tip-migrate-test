@@ -18,7 +18,7 @@ import { WorkCenterFormViewService } from './workCenterFormView.service';
     templateUrl: './workCenterFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],  })
 export class WorkCenterFormView extends WorkCenterCommonController implements OnInit, OnDestroy {

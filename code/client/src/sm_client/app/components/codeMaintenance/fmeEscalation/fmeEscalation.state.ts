@@ -4,7 +4,7 @@ import { FmeEscalation } from './fmeEscalation.component';
 
 export const fmeEscalationRoute: Route = {
   path: 'fmeescalation',
-  component: FmeEscalation;
+  component: FmeEscalation,
   children: [] // Abstract state converted to parent route with children
 };
 

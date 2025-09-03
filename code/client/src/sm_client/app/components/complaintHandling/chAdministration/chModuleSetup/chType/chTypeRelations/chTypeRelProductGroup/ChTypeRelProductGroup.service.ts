@@ -38,9 +38,9 @@ export class ChTypeRelProductGroupService implements RelationTabServiceInterface
         let columns: Array<TipGridColumn> = [
             {
 				"id": 'ChTypeRelProductGroupGrid1',
-                alignment: 'center',
-                dataField: 'productGroup',
-                caption: lang['PRODUCT_GROUP'],
+                alignment: 'center';
+                dataField: 'productGroup';
+                caption: lang['PRODUCT_GROUP'];
                 "cellTemplate": "productGroupViewTemplate",
                 "editCellTemplate": "productGroupEditTemplate",
                 "validationRules": [,
@@ -51,25 +51,25 @@ export class ChTypeRelProductGroupService implements RelationTabServiceInterface
             },
             {
 				"id": 'ChTypeRelProductGroupGrid2',
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang['DESCRIPTION'],
+                alignment: 'center';
+                dataField: 'description';
+                caption: lang['DESCRIPTION'];
                 allowEditing: false;
                 cssClass: 'readonly'
             },
             {
 				"id": 'ChTypeRelProductGroupGrid3',
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang['ORIGINATING_BUSINESS_UNIT'],
+                alignment: 'center';
+                dataField: 'origBusinessUnit';
+                caption: lang['ORIGINATING_BUSINESS_UNIT'];
                 allowEditing: false;
                 cssClass: 'readonly'
             },
             {
 				"id": 'ChTypeRelProductGroupGrid4',
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang['BUSINESS_UNIT'],
+                alignment: 'center';
+                dataField: 'businessUnit';
+                caption: lang['BUSINESS_UNIT'];
                 allowEditing: false;
                 cssClass: 'readonly'
             }

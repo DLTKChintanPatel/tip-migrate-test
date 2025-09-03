@@ -41,7 +41,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         LoginIdFindFormModule,
         ProductSubGroupFindFormModule,
         TipAttributeDirectivesModule,
-        TipDateFieldModule;
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         WorkOrderComponent

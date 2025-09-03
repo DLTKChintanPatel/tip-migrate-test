@@ -19,7 +19,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
     templateUrl: './spcPastResultsList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

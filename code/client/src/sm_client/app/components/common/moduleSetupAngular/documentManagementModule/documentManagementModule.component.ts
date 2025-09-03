@@ -55,7 +55,7 @@ export interface dmPwadminExtended extends Omit<DmPwadmin, dmPwadminBooleanKeys>
     templateUrl: './documentManagementModule.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })

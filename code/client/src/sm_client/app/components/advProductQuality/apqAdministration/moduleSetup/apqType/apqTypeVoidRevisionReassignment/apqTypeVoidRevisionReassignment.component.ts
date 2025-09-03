@@ -16,7 +16,7 @@ import ApqTypeCommonController from '../apqTypeCommonController';
 	templateUrl: './apqTypeVoidRevisionReassignment.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
   })

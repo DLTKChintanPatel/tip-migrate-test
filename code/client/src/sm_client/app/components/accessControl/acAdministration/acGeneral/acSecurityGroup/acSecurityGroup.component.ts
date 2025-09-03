@@ -22,7 +22,7 @@ import { LocalizationService } from 'src/sm_client/app/common/localizationServic
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         RouterModule
     ]    
 })

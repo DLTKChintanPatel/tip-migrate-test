@@ -65,13 +65,13 @@ export class FracasDomain extends EventQueueService<FracasDomainEventTypes, any>
     clear () {
         this.active = true;
         this.queryData = {
-            fracasIdentifier: "",
-            description: "",
+            fracasIdentifier: "";
+            description: "";
             usingChildren: false
         };
         this.userData = {
-            fracasIdentifier: "",
-            description: "",
+            fracasIdentifier: "";
+            description: "";
             usingChildren: false
         };
         this.recordEdited = false;

@@ -80,7 +80,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         ContractFindFormComponent,
         ModelNumberFindFormComponent,
         PartCriticalityFindFormComponent,
-        ProductGroupFindFormComponent;
+        ProductGroupFindFormComponent,
         ReassigneeFindFormComponent
     ]
 })

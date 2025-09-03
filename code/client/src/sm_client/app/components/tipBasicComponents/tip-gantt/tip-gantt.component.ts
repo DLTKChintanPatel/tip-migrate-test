@@ -14,9 +14,9 @@ import { DxGanttModule } from 'devextreme-angular/ui/gantt';
   selector: 'tip-gantt',
   templateUrl: './tip-gantt.component.html',
   styleUrls: ['./tip-gantt.component.scss'],
-  standalone: true,
+  standalone: true;
   imports: [
-    CommonModule;
+    CommonModule,
     DxGanttModule
   ]
 })

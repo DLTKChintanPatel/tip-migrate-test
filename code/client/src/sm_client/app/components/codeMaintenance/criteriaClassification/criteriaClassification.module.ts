@@ -17,7 +17,7 @@ import { CriteriaClassificationQueryModule } from './criteriaClassificationQuery
 
 @NgModule({
     imports: [
-        CommonModule;
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         CriteriaClassificationFormViewModule, CriteriaClassificationListModule,

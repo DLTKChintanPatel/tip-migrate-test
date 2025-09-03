@@ -21,7 +21,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [
         GenericCodeMaintenanceComponent, 
         FormsModule, 
-        GenericCodeMaintenanceQueryComponent;
+        GenericCodeMaintenanceQueryComponent,
     GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class SupplierTypeQuery extends BaseComponentController {

@@ -18,7 +18,7 @@ import { SkillRelationRecord } from 'src/sm_client/app/common/dataservice/dto/sk
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         GridComponent
     ]
 })

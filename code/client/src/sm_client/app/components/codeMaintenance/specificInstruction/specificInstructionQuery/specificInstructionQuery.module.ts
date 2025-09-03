@@ -24,7 +24,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CommonModule,
         FormsModule,
         TipTrimSpaceModule,
-        GridModule;
+        GridModule,
         //child modules
         DxCheckBoxModule,
         FindFormModule,

@@ -6,8 +6,8 @@
 /*
 import { FmeTypeListComponent } from "./fmeTypeList.component";
 
-    name: 'app.fmetype.fmetypelist',
-    url: '/fmetypelist',
+    name: 'app.fmetype.fmetypelist';
+    url: '/fmetypelist';
     component: FmeTypeListComponent
 }*/
 

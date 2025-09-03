@@ -14,7 +14,7 @@ import { BusinessUnitPoDetailCommonController } from "./businessUnitPoDetailComm
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
 })

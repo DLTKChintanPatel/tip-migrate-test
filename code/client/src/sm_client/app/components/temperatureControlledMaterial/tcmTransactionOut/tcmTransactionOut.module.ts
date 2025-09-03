@@ -24,7 +24,7 @@ import { TransactionInAndOutWarningModule } from "src/sm_client/app/components/c
         FormsModule,
         TipTrimSpaceModule,
         GridModule,
-        TipDownloadFileModule;
+        TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         WorkOrderFindFormModule,

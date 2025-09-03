@@ -30,7 +30,7 @@ import { ChProductSubgroup } from 'src/sm_client/app/common/dataservice/domain/c
     templateUrl: './ChTypeRelProductSubGroup.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

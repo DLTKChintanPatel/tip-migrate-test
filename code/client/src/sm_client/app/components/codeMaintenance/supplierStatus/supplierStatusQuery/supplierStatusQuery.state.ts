@@ -6,8 +6,8 @@
 /*
 import {SupplierStatusQuery} from './supplierStatusQuery.component';
 
-  name: "app.codemaintenance.supplierstatus.supplierstatusquery",
-  url: "/supplierstatusquery",
+  name: "app.codemaintenance.supplierstatus.supplierstatusquery";
+  url: "/supplierstatusquery";
   component: SupplierStatusQuery
 };*/
 

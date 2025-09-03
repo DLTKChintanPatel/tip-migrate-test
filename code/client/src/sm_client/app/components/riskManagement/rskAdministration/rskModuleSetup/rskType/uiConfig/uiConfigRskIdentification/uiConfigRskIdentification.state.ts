@@ -6,8 +6,8 @@
 /*
 import { RskIdentificationComponent } from "src/sm_client/app/components/riskManagement/rskIdentification/rskIdentification.component";
 
-  name: "app.rsktype.rsktypeuiconfig.rskidentification",
-  url: "/rskidentification",
+  name: "app.rsktype.rsktypeuiconfig.rskidentification";
+  url: "/rskidentification";
   component: RskIdentificationComponent
 };
 */

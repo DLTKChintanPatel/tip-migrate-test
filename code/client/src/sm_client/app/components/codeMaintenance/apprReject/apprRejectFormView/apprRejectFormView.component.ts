@@ -19,7 +19,7 @@ import { GApprReject } from 'src/sm_client/app/common/dataservice/domain/gApprRe
 	templateUrl: './apprRejectFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],})
 

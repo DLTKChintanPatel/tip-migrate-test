@@ -27,7 +27,7 @@ import { UserData } from 'src/sm_client/app/common/user/user';
         DxCheckBoxModule,
         FormsModule,
         FindFormComponent,
-        FindFormGridComponent;
+        FindFormGridComponent,
         FindFormButtonRowComponent
     ]
 })

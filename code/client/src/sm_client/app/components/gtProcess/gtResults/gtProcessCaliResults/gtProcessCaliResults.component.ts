@@ -64,14 +64,14 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 @Component({
     selector: 'gt-process-cali-results',
     templateUrl: './gtProcessCaliResults.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         DxHtmlEditorModule,
         FormsModule,
         TipDownloadFileComponent,
         GridComponent,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         StandardTextFindFormComponent
     ]
 })
@@ -1704,8 +1704,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     downloadGtCertificate(): void {
         let params: DownloadAttachmentHttpParams = {
-            name: 'gt/gtCertificationLetter',
-            method: 'POST',
+            name: 'gt/gtCertificationLetter';
+            method: 'POST';
             fields: this.prepParamsForCertReport();
         }
         this.tipDownloadFileComponent.downloadFileFromServer(params);
@@ -1713,8 +1713,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     downloadCsvLabel(): void {
         let params: DownloadAttachmentHttpParams = {
-            name: 'gt/downloadGtCalCSV',
-            method: 'POST',
+            name: 'gt/downloadGtCalCSV';
+            method: 'POST';
             fields: JSON.stringify(this.prepParamsForCsv())
         }
         this.tipDownloadFileComponent.downloadFileFromServer(params);
@@ -1722,8 +1722,8 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
 
     printCsvLabel(): void {
         let params: DownloadAttachmentHttpParams = {
-            name: 'gt/getLabel',
-            method: 'POST',
+            name: 'gt/getLabel';
+            method: 'POST';
             fields: this.prepParamsForReport();
         }
         this.tipDownloadFileComponent.downloadFileFromServer(params);

@@ -17,7 +17,7 @@ import { CaTypeValidationService } from './validation.service';
 	templateUrl: './validation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]    
   })

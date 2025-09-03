@@ -21,7 +21,7 @@ import { RskTypeCommentsService } from "./rskTypeComments.svc";
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        FormsModule;
+        DxHtmlEditorModule,        FormsModule,
         TipAttachmentBarComponent
     ]    
 })

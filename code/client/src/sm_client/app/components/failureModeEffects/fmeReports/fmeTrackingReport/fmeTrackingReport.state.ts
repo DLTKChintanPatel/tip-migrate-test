@@ -6,8 +6,8 @@
 /*
 import {FmeTrackingReport} from './fmeTrackingReport.component';
 
-  name: "app.fmereports.fmetrackingreport",
-  url: "/fmetrackingreport",
+  name: "app.fmereports.fmetrackingreport";
+  url: "/fmetrackingreport";
   component: FmeTrackingReport
 };*/
 

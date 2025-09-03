@@ -51,23 +51,23 @@ export class ChLetterTypeDomain extends EventQueueService<ChLetterTypeDomainEven
     getTabSettings() {
         return [
             {
-                title: 'LIST',
-                url: 'list',
+                title: 'LIST';
+                url: 'list';
                 name: 'list'
             },
             {
-                title: 'GENERAL',
-                url: 'general',
+                title: 'GENERAL';
+                url: 'general';
                 name: 'general'
             },
             {
-                title: 'INTRODUCTION',
-                url: 'introduction',
+                title: 'INTRODUCTION';
+                url: 'introduction';
                 name: 'introduction'
             },
             {
-                title: 'CLOSING',
-                url: 'closing',
+                title: 'CLOSING';
+                url: 'closing';
                 name: 'closing'
             }]
     }

@@ -30,11 +30,11 @@ import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
 @Component({
     selector: 'md-routing-op-step',
     templateUrl: './mdRoutingOpStep.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         MassUpdateWorkOrderComponent
     ],})
 export class MdRoutingOpStepComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
@@ -569,13 +569,13 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             $.each( columns, function ( index, col ) {
                 if ( col.dataField === 'launchExternalType' ) {
                     col.lookup = {
-                        dataSource:  [;
+                        dataSource: [;
                             { "key": 'N', "value": 'N' },
                             { "key": 'I', "value": 'I' },
                             { "key": 'S', "value": 'S' },
                             { "key": 'P', "value": 'P' }
                         ],
-                        valueExpr: 'key',
+                        valueExpr: 'key';
                         displayExpr: 'value'
                     };
                 }

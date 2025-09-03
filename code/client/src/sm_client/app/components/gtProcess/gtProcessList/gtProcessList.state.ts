@@ -6,8 +6,8 @@
 /*
 import { GtProcessListComponent } from "./gtProcessList.component";
 
-  name: "app.gtprocess.gtprocesslist",
-  url: "/gtprocesslist",
+  name: "app.gtprocess.gtprocesslist";
+  url: "/gtprocesslist";
   component: GtProcessListComponent
 };*/
 

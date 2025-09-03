@@ -27,7 +27,7 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule;
+        FormsModule,
         TipAttachmentBarComponent
     ]    
   })
@@ -36,7 +36,7 @@ export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, 
     navigationService: NavigationService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    useHistory: boolean | null,
+    useHistory: boolean | null;
     domain: NcTypeSetupDomain;
     typeHist: NcTypeHistDTO;
 

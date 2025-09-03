@@ -6,9 +6,9 @@
 /*
 import { RiMaintenanceIdentification } from "./riMaintenanceIdentification.component";
 
-  name: "app.rimaintenance.rimaintenanceidentification",
-  url: "/rimaintenanceidentification",
-  component: RiMaintenanceIdentification;
+  name: "app.rimaintenance.rimaintenanceidentification";
+  url: "/rimaintenanceidentification";
+  component: RiMaintenanceIdentification,
   params: {
     "createNewRecord":  false,
     "createInspOrigin": null,

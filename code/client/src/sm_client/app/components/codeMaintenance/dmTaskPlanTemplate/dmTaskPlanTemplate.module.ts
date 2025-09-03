@@ -18,7 +18,7 @@ import { DmTaskPlanTemplateQueryModule } from './dmTaskPlanTemplateQuery/dmTaskP
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DmTaskPlanTemplateQueryModule,

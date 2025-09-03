@@ -29,7 +29,7 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
     templateUrl: './ChTypeRelCaType.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

@@ -6,8 +6,8 @@
 /*
 import { CaLoginIdRelationComponent } from './caLoginIdRelation.component';
 
-  name: "app.approvalgroup.approvalgroupformview.caloginidrelation",
-  url: "/caloginidrelation",
+  name: "app.approvalgroup.approvalgroupformview.caloginidrelation";
+  url: "/caloginidrelation";
   component: CaLoginIdRelationComponent
 };*/
 

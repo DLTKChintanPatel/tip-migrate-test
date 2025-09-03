@@ -7,8 +7,8 @@
 'use strict';
 import { WOPickListComponent } from "./woPickList.component";
 
-  name: "app.masterdata.mdworkorder.wopicklist",
-  url: "/wopicklist",
+  name: "app.masterdata.mdworkorder.wopicklist";
+  url: "/wopicklist";
   component: WOPickListComponent
 };*/
 

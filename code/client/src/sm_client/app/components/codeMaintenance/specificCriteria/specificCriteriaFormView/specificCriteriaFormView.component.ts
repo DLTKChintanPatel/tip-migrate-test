@@ -326,23 +326,23 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     getAttachmentSettings() {
         this.visibleAttachmentSettings = {
             isViewOnly:             this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || this.domain.record.businessUnit != this.userData.businessUnit,
-            moduleType: "IP",
+            moduleType: "IP";
             canInsertAttachment: false;
-            maxAttachmentSize:  0;
+            maxAttachmentSize: 0;
             allowProprietary: false;
             canShowProprietary: false;
             businessUnit:           lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:          lodash.get(this.domain.record, 'attachmentGrpViewable', 0),
             viewingDoc: false;
-            maxNumberOfAttachments:  1;
+            maxNumberOfAttachments: 1;
             allowedFileTypes:       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ],
             insertFileOnly: true
         };
         this.instructionAttachSettings = {
             isViewOnly:          this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || this.domain.record.businessUnit != this.userData.businessUnit,
-            moduleType: "IP",
+            moduleType: "IP";
             canInsertAttachment: false;
-            maxAttachmentSize:  0;
+            maxAttachmentSize: 0;
             allowProprietary: false;
             canShowProprietary: false;
             businessUnit:        lodash.get(this.domain.record, 'businessUnit', ''),
@@ -351,9 +351,9 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         };
         this.dmTemplateAttachSettings = {
             isViewOnly:          this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || this.domain.record.businessUnit != this.userData.businessUnit,
-            moduleType: "IP",
+            moduleType: "IP";
             canInsertAttachment: true;
-            maxAttachmentSize:  0;
+            maxAttachmentSize: 0;
             allowProprietary: false;
             canShowProprietary: false;
             businessUnit:        lodash.get(this.domain.record, 'businessUnit', ''),
@@ -364,13 +364,13 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         };
         this.auditTextAttachSettings = {
             isViewOnly: true;
-            moduleType: "IP",
+            moduleType: "IP";
             canInsertAttachment: false;
-            maxAttachmentSize:  0;
+            maxAttachmentSize: 0;
             allowProprietary: false;
             canShowProprietary: false;
-            businessUnit: '',
-            attachmentGrp:  0;
+            businessUnit: '';
+            attachmentGrp: 0;
             viewingDoc: false
         };
         this.setupAttachBars(this.instructionAttachSettings);
@@ -1210,7 +1210,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         this.toolNumberBtnDisable.save = false;
         this.toolNumberBtnDisable.cancel = false;
         this.selectedRequiredTool = {
-            assetName: "",
+            assetName: "";
             assetType: ""
         };
         // let datagrid = this.requiredToolDataGrid.getGridInstance();
@@ -1330,23 +1330,23 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
 
     createNewCustomElement() {
         this.domain.segmentRecord = {
-            guiElementsPk:  0;
-            businessUnit: this.userData.businessUnit,
-            screenName: "PIS",
-            elementType: "customDataCalculation",
-            label: this.domain.record.critCode + " - " + this.domain.record.critSn,
-            mruCapable: 'F',
-            appliesToOperation: 'F',
-            appliesToAM: 'F',
-            appliesToDM: 'F',
-            appliesToGT: 'F',
-            appliesToSN: 'F',
-            appliesToCA: 'F',
-            appliesToNC: 'F',
-            appliesToCH: 'F',
-            appliesToRI: 'F',
-            appliesToIP: 'T',
-            appliesToSR: "F",
+            guiElementsPk: 0;
+            businessUnit: this.userData.businessUnit;
+            screenName: "PIS";
+            elementType: "customDataCalculation";
+            label: this.domain.record.critCode + " - " + this.domain.record.critSn;
+            mruCapable: 'F';
+            appliesToOperation: 'F';
+            appliesToAM: 'F';
+            appliesToDM: 'F';
+            appliesToGT: 'F';
+            appliesToSN: 'F';
+            appliesToCA: 'F';
+            appliesToNC: 'F';
+            appliesToCH: 'F';
+            appliesToRI: 'F';
+            appliesToIP: 'T';
+            appliesToSR: "F";
             dataCaptureLevel: 'O'
         };
     }

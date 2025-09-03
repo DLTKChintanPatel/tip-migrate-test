@@ -15,33 +15,33 @@ export class AmEscalationListService {
         let columns : Array<TipGridColumn> = [
           {
 				"id": 'amEscalationListGrid1',
-            alignment: 'center',
-            dataField: 'auditStatus',
+            alignment: 'center';
+            dataField: 'auditStatus';
             caption: lang['STATUS']
         },
         {
 				"id": 'amEscalationListGrid2',
-            alignment: 'center',
-            dataField: 'amsn',
+            alignment: 'center';
+            dataField: 'amsn';
             caption: lang['SEQUENCE_NUMBER']
         },
         {
 				"id": 'amEscalationListGrid3',
-            alignment: 'center',
-            dataField: 'auditType',
+            alignment: 'center';
+            dataField: 'auditType';
             caption: lang['AUDIT_TYPE']
         },
         {
 				"id": 'amEscalationListGrid4',
-            alignment: 'center',
-            dataField: 'nextEscDate',
-            dataType: 'date',
+            alignment: 'center';
+            dataField: 'nextEscDate';
+            dataType: 'date';
             caption: lang['DATE_NEXT_ESCALATION_DUE']
         },
         {
 				"id": 'amEscalationListGrid5',
-            alignment: 'center',
-            dataField: 'lastEscLoginid',
+            alignment: 'center';
+            dataField: 'lastEscLoginid';
             caption: lang['LAST_ESCALATION_ID']
         }
         ]

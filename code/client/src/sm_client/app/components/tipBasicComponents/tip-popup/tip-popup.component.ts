@@ -38,7 +38,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 @Component({
     selector: 'tip-popup',
     templateUrl: './tip-popup.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,
@@ -49,7 +49,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         FactoryFindFormComponent,
         DefectCodeFindFormComponent,
         CauseCodeFindFormComponent,
-        PartNumberFindFormComponent;
+        PartNumberFindFormComponent,
         TipInfoDrilldownComponent
     ],})
 export class TipPopupComponent implements OnInit, AfterViewInit {
@@ -199,7 +199,7 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
 
     prepareParamsForOkFunction() {
         let popupParams: TipPopupRequestResponseDTO = {
-            popupId: this.popupId,
+            popupId: this.popupId;
             moduleType: this.moduleType
         };
         let params = lodash.cloneDeep(this.currentPopupData);

@@ -35,7 +35,7 @@ import { CommonModule } from '@angular/common';
     CommonModule,
     PartNumberFindFormComponent,
     PartGroupFindFormComponent,
-    OperationFindFormComponent;
+    OperationFindFormComponent,
     GenericCodeMaintenanceQueryComponent
   ]
   })

@@ -15,58 +15,58 @@ export class RiPriorityByProjectListService {
         let columns : Array<TipGridColumn> = [
           {
 				"id": 'riPriorityByProjectListGrid1',
-            alignment: 'center',
-            dataField: 'inspPriority',
+            alignment: 'center';
+            dataField: 'inspPriority';
             caption: lang['PRIORITY']
         },
         {
 				"id": 'riPriorityByProjectListGrid2',
-            alignment: 'center',
-            dataField: 'project',
+            alignment: 'center';
+            dataField: 'project';
             caption: lang['PROJECT']
         },
         {
 				"id": 'riPriorityByProjectListGrid3',
-            alignment: 'center',
-            dataField: 'clearDate',
+            alignment: 'center';
+            dataField: 'clearDate';
             caption: lang['DATE_PRIORITY_ENDS']
         },
         {
 				"id": 'riPriorityByProjectListGrid4',
-            alignment: 'center',
-            dataField: 'dateAdded',
+            alignment: 'center';
+            dataField: 'dateAdded';
             dataType !: 'date';
             caption: lang['DATE_ADDED_TO_SYSTEM']
         },
         {
 				"id": 'riPriorityByProjectListGrid5',
-            alignment: 'center',
-            dataField: 'addedBy',
+            alignment: 'center';
+            dataField: 'addedBy';
             caption: lang['ADDED_BY']
         },
         {
 				"id": 'riPriorityByProjectListGrid6',
-            alignment: 'center',
-            dataField: 'addedByName',
+            alignment: 'center';
+            dataField: 'addedByName';
             caption: lang['ADDED_BY_NAME']
         },
         {
 				"id": 'riPriorityByProjectListGrid7',
-            alignment: 'center',
-            dataField: 'editDate',
+            alignment: 'center';
+            dataField: 'editDate';
             dataType !: 'date';
             caption: lang['DATE_REVISED']
         },
         {
 				"id": 'riPriorityByProjectListGrid8',
-            alignment: 'center',
-            dataField: 'editBy',
+            alignment: 'center';
+            dataField: 'editBy';
             caption: lang['REVISED_BY']
         },
         {
 				"id": 'riPriorityByProjectListGrid9',
-            alignment: 'center',
-            dataField: 'editByName',
+            alignment: 'center';
+            dataField: 'editByName';
             caption: lang['REVISED_BY_NAME']
         }
         ]

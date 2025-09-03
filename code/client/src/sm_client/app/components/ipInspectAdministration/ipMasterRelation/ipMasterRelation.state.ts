@@ -6,9 +6,9 @@
 /*
 import {IpMasterRelation} from './ipMasterRelation.component';
 
-  name: "app.ipmasterrelation",
-  url: "/ipmasterrelation",
-  component: IpMasterRelation;
+  name: "app.ipmasterrelation";
+  url: "/ipmasterrelation";
+  component: IpMasterRelation,
   abstract: true
 };*/
 

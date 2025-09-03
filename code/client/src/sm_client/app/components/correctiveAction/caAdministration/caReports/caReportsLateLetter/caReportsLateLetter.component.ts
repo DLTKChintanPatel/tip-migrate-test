@@ -31,7 +31,7 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
     imports: [
         CommonModule,
         ReassigneeFindFormComponent,
-        FormsModule;
+        FormsModule,
         TipDownloadFileComponent
     ]    
   })

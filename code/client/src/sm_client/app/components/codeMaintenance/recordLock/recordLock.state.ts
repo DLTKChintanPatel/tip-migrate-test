@@ -6,9 +6,9 @@
 /*
 import { RecordLock } from './recordLock.component';
 
-    name: 'app.codemaintenance.recordlock',
-    url: '/recordlock',
-    component: RecordLock;
+    name: 'app.codemaintenance.recordlock';
+    url: '/recordlock';
+    component: RecordLock,
     abstract: true
 };*/
 

@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
     imports: [
         CommonModule,
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent;
+        GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
   ]
   })
@@ -75,12 +75,12 @@ export class StockRoomLocation extends BaseComponentController implements OnInit
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : GtLocationRequestDTO= {
             isNew: false;
-            businessUnit: this.userData.businessUnit,
-            rstatus: "A",
-            location: this.domain.currentSelectedRecord.location,
-            locationDesc: this.domain.currentSelectedRecord.locationDesc,
-            stockRoom: this.domain.currentSelectedRecord.stockRoom,
-            gtype: this.domain.currentSelectedRecord.gtype,
+            businessUnit: this.userData.businessUnit;
+            rstatus: "A";
+            location: this.domain.currentSelectedRecord.location;
+            locationDesc: this.domain.currentSelectedRecord.locationDesc;
+            stockRoom: this.domain.currentSelectedRecord.stockRoom;
+            gtype: this.domain.currentSelectedRecord.gtype;
             gtLocationPk: this.domain.currentSelectedRecord.gtLocationPk || 0
 
         };

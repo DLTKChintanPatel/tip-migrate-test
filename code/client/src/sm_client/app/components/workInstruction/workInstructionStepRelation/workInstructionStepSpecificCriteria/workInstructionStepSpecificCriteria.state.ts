@@ -12,9 +12,9 @@
 // import { SpecificCriteriaUsage } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteriaUsage/specificCriteriaUsage.component';
 import { SpecificCriteria } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteria.component';
 
-  name: "app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria",
-  url: "/workinstructionstepspecificcriteria",
-  component: SpecificCriteria;
+  name: "app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria";
+  url: "/workinstructionstepspecificcriteria";
+  component: SpecificCriteria,
   abstract: true
 };
 */

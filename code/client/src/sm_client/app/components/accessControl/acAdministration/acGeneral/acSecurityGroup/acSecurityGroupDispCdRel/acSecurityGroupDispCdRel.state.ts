@@ -8,8 +8,8 @@
 
 import { AcSecurityGroupDispCdRelComponent } from "./acSecurityGroupDispCdRel.component";
 
-  name: "app.accesscontrol.acsecuritygroup.acsecuritygroupdispcdrel",
-  url: "/acsecuritygroupdispcdrel",
+  name: "app.accesscontrol.acsecuritygroup.acsecuritygroupdispcdrel";
+  url: "/acsecuritygroupdispcdrel";
   component: AcSecurityGroupDispCdRelComponent
 };*/
 

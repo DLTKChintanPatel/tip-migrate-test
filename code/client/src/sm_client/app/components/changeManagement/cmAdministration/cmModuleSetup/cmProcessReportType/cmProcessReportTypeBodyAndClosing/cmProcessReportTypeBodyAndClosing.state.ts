@@ -6,8 +6,8 @@
 /*
 import {CmProcessReportTypeBodyAndClosing} from "./cmProcessReportTypeBodyAndClosing.component";
 
-    name: "app.cmprocessreporttype.cmprocessreporttypebodyandclosing",
-    url: "/cmprocessreporttypebodyandclosing",
+    name: "app.cmprocessreporttype.cmprocessreporttypebodyandclosing";
+    url: "/cmprocessreporttypebodyandclosing";
     component: CmProcessReportTypeBodyAndClosing
 };*/
 

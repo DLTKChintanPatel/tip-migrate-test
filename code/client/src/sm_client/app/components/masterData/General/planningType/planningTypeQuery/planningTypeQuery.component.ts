@@ -19,7 +19,7 @@ import { PlanningTypeCommonController } from '../planningTypeCommon.controller';
 	templateUrl: './planningTypeQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ],  })
 

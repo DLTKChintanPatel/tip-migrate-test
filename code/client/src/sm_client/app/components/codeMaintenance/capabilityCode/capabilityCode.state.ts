@@ -6,9 +6,9 @@
 /*
 import {CapabilityCode} from './capabilityCode.component';
 
-  name: "app.codemaintenance.capabilitycode",
-  url: "/capabilitycode",
-  component: CapabilityCode;
+  name: "app.codemaintenance.capabilitycode";
+  url: "/capabilitycode";
+  component: CapabilityCode,
   abstract: true
 };*/
 

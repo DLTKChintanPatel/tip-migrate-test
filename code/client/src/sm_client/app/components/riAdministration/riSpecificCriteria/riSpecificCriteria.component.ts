@@ -51,7 +51,7 @@ let inputElem = null;
         GridComponent,
         PartNumberFindFormComponent,
         CustomerFindFormComponent,
-        SupplierFindFormComponent;
+        SupplierFindFormComponent,
         ManufacturerFindFormComponent
     ]
   })
@@ -174,7 +174,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     getRiPwAdmin () {
         if (!this.domain.riPwadmin || !this.domain.riPwadmin.riPwadminPk) {
             let params: pwAdminRequestDTO = {
-                loginId: this.userData.loginId,
+                loginId: this.userData.loginId;
                 businessUnit: this.userData.businessUnit
             };
             this.riSpecificCriteriaService.getRiPwAdmin(params).subscribe( data => {
@@ -246,8 +246,8 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
         this.convertDataForServer(recordCopy);
         let params: SaveDeleteRiSpecCritRequestDTO = {
             critRecord: recordCopy;
-            businessUnit: this.userData.businessUnit,
-            isDeleting: !isReactivating,
+            businessUnit: this.userData.businessUnit;
+            isDeleting: !isReactivating;
             isReactivating: isReactivating
         };
         this.riSpecificCriteriaService.saveRiCriteriaRecord(params).subscribe(data => {
@@ -424,7 +424,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     validateNewCritEntries() {
         this.mergeNewHeaderWithSelectedCritRows();
         let params: ValidateRiSpecCritRequestDTO = {
-            riCritList: this.selectedCritCopyFromList,
+            riCritList: this.selectedCritCopyFromList;
             businessUnit: this.userData.businessUnit
         };
         this.riSpecificCriteriaService.validateRiSpecCritList(params).subscribe(data =>{
@@ -572,7 +572,7 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
             supplier = this.domain.newHeaderObj.supplier;
         }
         let params: SupplierNameRequestDTO = {
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             supplier: supplier
         }
         this.riSpecificCriteriaService.getSupplierName(params).subscribe(data => {

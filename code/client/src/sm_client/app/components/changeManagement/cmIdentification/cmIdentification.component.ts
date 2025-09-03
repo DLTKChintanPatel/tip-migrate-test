@@ -70,7 +70,7 @@ type CmTypeFieldConfigs = { lockField: string; validationField: string; required
         TipInfoDrilldownComponent,
         DataSegmentFindFormComponent,
         TipAdminUiDrawerComponent,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         TipQaUiComponent
     ]
 })

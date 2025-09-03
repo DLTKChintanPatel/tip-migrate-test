@@ -27,7 +27,7 @@ import { RiMasterRelationSkipLot } from './riMasterRelationSkipLot.component';
         DxCheckBoxModule,
         CommonModule,
         GridModule,
-        TipDateFieldModule;
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TipInfoDrilldownModule,

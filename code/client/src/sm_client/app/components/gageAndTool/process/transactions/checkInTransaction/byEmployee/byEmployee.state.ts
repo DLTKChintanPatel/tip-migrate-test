@@ -6,8 +6,8 @@
 /*
 import { CheckInTransactionByEmployeeComponent } from "./byEmployee.component";
 
-    name: 'app.gtcheckintransaction.transferinbyemployee',
-    url: '/transferinbyemployee',
+    name: 'app.gtcheckintransaction.transferinbyemployee';
+    url: '/transferinbyemployee';
     component: CheckInTransactionByEmployeeComponent
 }*/
 

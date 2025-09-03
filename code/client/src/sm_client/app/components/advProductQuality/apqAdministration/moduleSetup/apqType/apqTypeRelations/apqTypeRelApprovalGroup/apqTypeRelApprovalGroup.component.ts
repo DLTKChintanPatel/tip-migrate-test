@@ -28,7 +28,7 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
         CommonModule,
         GridComponent,
         FormsModule,
-        LocationFindFormComponent;
+        LocationFindFormComponent,
         ReassigneeFindFormComponent
     ]    
 })

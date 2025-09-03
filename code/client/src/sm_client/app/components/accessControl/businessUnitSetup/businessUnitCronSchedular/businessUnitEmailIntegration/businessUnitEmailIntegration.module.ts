@@ -19,7 +19,7 @@ import { EmailIntegrationSmtpConfigurationModule } from './emailIntegrationSmtpC
         FormsModule,
         EmailIntegrationEscalationModule,
         EmailIntegrationEventViewerModule,
-        EmailIntegrationSmtpConfigurationModule;
+        EmailIntegrationSmtpConfigurationModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
             {
@@ -30,4 +30,4 @@ import { EmailIntegrationSmtpConfigurationModule } from './emailIntegrationSmtpC
         // BusinessUnitEmailIntegrationComponent removed - standalone components don't need wrapper modules
     ]
 })
-export class BusinessUnitEmailIntegrationModule {},
+export class BusinessUnitEmailIntegrationModule {};

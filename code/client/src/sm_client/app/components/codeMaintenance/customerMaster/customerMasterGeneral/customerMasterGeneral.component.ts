@@ -20,7 +20,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     templateUrl: './customerMasterGeneral.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipDateFieldModule,        FormsModule
     ]
 })
@@ -28,6 +28,7 @@ export class CustomerMasterGeneral extends CustomerMasterCommonController implem
     domain: CustomerMasterDomain;
     messageDialogBoxService: MessageDialogBoxService;
     customerMasterGeneralService: CustomerMasterGeneralService;
+
     copyGeneralData: GCustomer;
     generalDataObj: GCustomer;
     accessType: string;

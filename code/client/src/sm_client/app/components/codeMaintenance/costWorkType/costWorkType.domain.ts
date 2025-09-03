@@ -56,12 +56,12 @@ export class CostWorkTypeDomain extends EventQueueService<CostWorkTypeDomainEven
     clear () {
         this.queryData = {
             active: true;
-            costWorkType: "",
+            costWorkType: "";
             costWorkTypeDesc: ""
         };
         this.userData = {
             active: true;
-            costWorkType: "",
+            costWorkType: "";
             costWorkTypeDesc: ""
         };
         this.recordEdited = false;
@@ -168,12 +168,12 @@ export class CostWorkTypeDomain extends EventQueueService<CostWorkTypeDomainEven
     clearQueryData(){
         this.queryData = {
             active: true;
-            costWorkType: "",
+            costWorkType: "";
             costWorkTypeDesc: ""
         };
         this.userData = {
             active: true;
-            costWorkType: "",
+            costWorkType: "";
             costWorkTypeDesc: ""
         };
     }

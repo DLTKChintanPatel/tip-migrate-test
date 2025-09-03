@@ -6,8 +6,8 @@
 /*
 import { OperationCodeDefectRelationComponent } from "src/sm_client/app/components/codeMaintenance/operationCode/operationCodeDefectRelation/operationCodeDefectRelation.component";
 
-  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedefectcoderelation",
-  url: "/mdmanufacturingplanoperationcodedefectcoderelation",
+  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedefectcoderelation";
+  url: "/mdmanufacturingplanoperationcodedefectcoderelation";
   component: OperationCodeDefectRelationComponent
 };*/
 

@@ -13,7 +13,7 @@ import { IpGlobalParamsAutoSamplingService } from "./ipGlobalParamsAutoSampling.
     templateUrl: './ipGlobalParamsAutoSampling.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

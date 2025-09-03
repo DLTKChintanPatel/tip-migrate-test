@@ -6,8 +6,8 @@
 /*
 import {PlanningTypeFormView} from './planningTypeFormView.component';
 
-  name: "app.masterdata.planningtype.planningtypeformview",
-  url: "/planningtypeformview",
+  name: "app.masterdata.planningtype.planningtypeformview";
+  url: "/planningtypeformview";
   component: PlanningTypeFormView
 };*/
 

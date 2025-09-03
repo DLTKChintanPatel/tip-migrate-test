@@ -6,8 +6,8 @@
 /*
 import {TmSkillClassificationList} from './tmSkillClassificationList.component';
 
-  name: "app.codemaintenance.tmskillclassification.tmskillclassificationlist",
-  url: "/tmskillclassificationlist",
+  name: "app.codemaintenance.tmskillclassification.tmskillclassificationlist";
+  url: "/tmskillclassificationlist";
   component: TmSkillClassificationList
 };*/
 

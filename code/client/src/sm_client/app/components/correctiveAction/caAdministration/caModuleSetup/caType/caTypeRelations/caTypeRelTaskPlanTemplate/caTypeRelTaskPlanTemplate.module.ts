@@ -19,7 +19,7 @@ import { CaTaskPlanTemplateFindFormModule } from 'src/sm_client/app/components/c
         FormsModule,
         DevExtremeModule,
         GridModule,
-        CaTaskPlanTemplateFindFormModule;
+        CaTaskPlanTemplateFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

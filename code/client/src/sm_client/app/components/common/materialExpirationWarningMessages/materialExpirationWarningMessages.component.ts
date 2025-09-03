@@ -13,7 +13,7 @@ import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/g
     templateUrl: './materialExpirationWarningMessages.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

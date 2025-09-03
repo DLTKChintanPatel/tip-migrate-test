@@ -24,7 +24,7 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         GridComponent
     ]
 })

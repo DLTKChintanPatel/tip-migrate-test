@@ -35,7 +35,7 @@ import { TipOperationUpdateFormComponent } from 'src/sm_client/app/components/co
         RouterModule,
         DxCheckBoxModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         TipOperationUpdateFormComponent
     ],  })
 export class OperationCodeComponent extends  BaseComponentController implements OnInit, OnDestroy {

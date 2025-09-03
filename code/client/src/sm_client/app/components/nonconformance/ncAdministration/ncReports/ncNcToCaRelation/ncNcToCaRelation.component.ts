@@ -27,7 +27,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
         TipDownloadFileComponent,
         FormsModule,
         PartNumberFindFormComponent,
-        LocationFindFormComponent;
+        LocationFindFormComponent,
         ProcessFindFormComponent
     ]    
   })

@@ -13,7 +13,7 @@ import { DmNotificationTemplate } from "./dmNotificationTemplate.component";
 
 @NgModule({
     imports: [
-        GenericNotificationTemplateModule;
+        GenericNotificationTemplateModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         DmNotificationTemplate

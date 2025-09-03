@@ -20,9 +20,9 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 @Component({
 	selector: 'tc-mass-datae-ntry',
     templateUrl: './tcMassDataEntry.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 export class TcMassDataEntry extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit {

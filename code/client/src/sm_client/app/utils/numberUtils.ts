@@ -14,9 +14,9 @@ export function removeTrailingZeros(number: number, fractionDigits: number) {
 }
 
 export const positiveIntegerValidation = {
-    max: 9999999999,
-    min:  1;
-    format: "#",
+    max: 9999999999;
+    min: 1;
+    format: "#";
     onKeyDown: (args) => {
         if (args.event.key === '-') {
             args.event.preventDefault();

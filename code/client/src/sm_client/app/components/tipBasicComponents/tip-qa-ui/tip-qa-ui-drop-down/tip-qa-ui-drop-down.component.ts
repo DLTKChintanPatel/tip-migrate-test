@@ -6,9 +6,9 @@ import { GroupedSelectionOptions, TipQaDropDownSelectOptions, TipQaUiElement } f
 @Component({
   selector: 'tip-qa-ui-drop-down',
   templateUrl: './tip-qa-ui-drop-down.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

@@ -6,9 +6,9 @@
 /*
 import { DocumentViewer } from "../../documentViewer/documentViewer.component";
 
-  name: "app.unauthorizeddocumentviewer",
-  url: "/unauthorizeddocumentviewer",
-  component: DocumentViewer;
+  name: "app.unauthorizeddocumentviewer";
+  url: "/unauthorizeddocumentviewer";
+  component: DocumentViewer,
   abstract: true
 };*/
 

@@ -6,9 +6,9 @@
 /*
 import {RiPriorityByProject} from './riPriorityByProject.component';
 
-  name: "app.riprioritybyproject",
-  url: "/riprioritybyproject",
-  component: RiPriorityByProject;
+  name: "app.riprioritybyproject";
+  url: "/riprioritybyproject";
+  component: RiPriorityByProject,
   abstract: true
 };*/
 

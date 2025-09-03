@@ -45,7 +45,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         FormsModule,
         TipAttachmentBarComponent,
         PartNumberFindFormComponent,
-        StandardTextFindFormComponent;
+        StandardTextFindFormComponent,
         TipZoomMemoFormComponent
     ],})
 
@@ -1312,14 +1312,14 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
         if(this.dmWhereUsedValueChanged && faiScopeAttach) {
             let req: DmWhereUsedRequestDTO = {
                 dmWhereUsedDTOList: [{
-                    prevAttachGrp: this.prevAttachGrp,
-                    attachmentGrp: this.domain.currentRecord.faiScopeAttachGrp,
-                    moduleType: faiScopeAttach.settings.moduleType,
-                    businessUnit: faiScopeAttach.settings.businessUnit,
+                    prevAttachGrp: this.prevAttachGrp;
+                    attachmentGrp: this.domain.currentRecord.faiScopeAttachGrp;
+                    moduleType: faiScopeAttach.settings.moduleType;
+                    businessUnit: faiScopeAttach.settings.businessUnit;
                     paramTypeCode: null;
-                    partAssetNum: this.domain.currentRecord.partNumber,
+                    partAssetNum: this.domain.currentRecord.partNumber;
                     critTaskSerial: null;
-                    attachBarName: "Scope of First Article Inspection",
+                    attachBarName: "Scope of First Article Inspection";
                     seqSuppNum: this.domain.currentRecord.ipsn? this.domain.currentRecord.ipsn.toString(): null,
                     whereUsedModule: "IP" 
                 }]

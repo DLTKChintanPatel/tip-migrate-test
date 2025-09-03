@@ -6,8 +6,8 @@
 /*
 import {Comments} from './comments.component';
 
-    name: "app.imsetup.comments",
-    url: "/comments",
+    name: "app.imsetup.comments";
+    url: "/comments";
     component: Comments
 };*/
 

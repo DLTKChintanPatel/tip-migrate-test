@@ -29,7 +29,7 @@ import { GtProcessPmResultsModule } from './gtResults/gtProcessPmResults/gtProce
         CommonModule,
         TipEmailReportModule,
         GridModule,
-        TipDownloadFileModule;
+        TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         GtProcessIdentModule, GtProcessToolCriteriaModule,

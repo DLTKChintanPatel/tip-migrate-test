@@ -21,7 +21,7 @@ import { FormsModule } from '@angular/forms';
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
-    FormsModule;
+    FormsModule,
     PartGroupFindFormComponent
   ]
 })
@@ -64,7 +64,7 @@ export class RiSkipLotGeneralFormView extends BaseComponentController implements
             riSkipLotTmplRecord: {
                 ...this.record
             },
-            isNew: this.domain.newRecord,
+            isNew: this.domain.newRecord;
             businessUnit: this.userData.businessUnit
         };
 

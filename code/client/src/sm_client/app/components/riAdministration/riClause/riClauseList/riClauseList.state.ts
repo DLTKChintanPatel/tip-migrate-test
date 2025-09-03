@@ -6,8 +6,8 @@
 /*
 import {RiClauseList} from './riClauseList.component';
 
-  name: "app.riclause.riclauselist",
-  url: "/riclauselist",
+  name: "app.riclause.riclauselist";
+  url: "/riclauselist";
   component: RiClauseList
 };*/
 

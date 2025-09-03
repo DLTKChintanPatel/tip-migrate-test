@@ -39,7 +39,7 @@ import { Router } from '@angular/router';
 @Component({
     selector: 'gt-process-list',
     templateUrl: './gtProcessList.html',
-    standalone: true,
+    standalone: true;
     imports: [QueryBuilderComponent, FormsModule, GridComponent]
 })
 

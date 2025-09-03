@@ -31,7 +31,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         GridComponent
     ],})
 export class ProgramToNotificationRelationFormViewComponent extends ProgramToNotificationRelationCommonController implements OnInit, OnDestroy, AfterViewInit {

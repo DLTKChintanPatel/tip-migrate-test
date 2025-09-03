@@ -17,7 +17,7 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 	templateUrl: './genericCodeMaintenanceHeaderButtonRow.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],  })
 export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {

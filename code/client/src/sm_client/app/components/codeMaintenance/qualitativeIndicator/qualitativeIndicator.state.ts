@@ -6,9 +6,9 @@
 /*
 import {QualitativeIndicator} from './qualitativeIndicator.component';
 
-  name: "app.codemaintenance.qualitativeindicator",
-  url: "/qualitativeindicator",
-  component: QualitativeIndicator;
+  name: "app.codemaintenance.qualitativeindicator";
+  url: "/qualitativeindicator";
+  component: QualitativeIndicator,
   abstract: true
 };*/
 

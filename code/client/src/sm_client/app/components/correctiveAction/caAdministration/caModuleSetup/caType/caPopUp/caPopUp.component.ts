@@ -42,7 +42,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     FormsModule,
     CommonModule,
     TipAttachmentBarComponent,
-    GridComponent;
+    GridComponent,
     Popup5WhyComponent,
     DxHtmlEditorModule
   ]

@@ -6,9 +6,9 @@
 /*
 import { IpTypeParams } from './ipTypeParams.component';
 
-  name: "app.iptypeparams",
-  url: "/iptypeparams",
-  component: IpTypeParams;
+  name: "app.iptypeparams";
+  url: "/iptypeparams";
+  component: IpTypeParams,
   abstract: true
 };*/
 

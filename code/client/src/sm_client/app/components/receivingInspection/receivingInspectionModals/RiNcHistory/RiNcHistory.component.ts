@@ -21,7 +21,7 @@ import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconfo
     templateUrl: './RiNcHistory.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

@@ -21,7 +21,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         TipTrimSpaceModule,
         GridModule,
         DxHtmlEditorModule,
-        TipAttributeDirectivesModule;
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         InTransaction]

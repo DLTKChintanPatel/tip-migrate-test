@@ -34,7 +34,7 @@ import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/fi
 @Component({
     selector: 'md-routing-query',
     templateUrl: './mdRoutingQuery.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         TipDateFieldModule,
@@ -45,7 +45,7 @@ import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/fi
         WorkCenterFindFormModule,
         DepartmentFindFormModule,
         ProcessFindFormModule,
-        AssetNumberFindFormModule;
+        AssetNumberFindFormModule,
         SkillLevelFindFormModule
     ],})
 export class MdRoutingQueryComponent extends MdRoutingCommonController implements OnInit, OnDestroy  {

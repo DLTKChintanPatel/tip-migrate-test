@@ -18,7 +18,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './workOrderTypeQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })
@@ -57,7 +57,7 @@ export class WorkOrderTypeQuery extends WorkOrderTypeCommonController implements
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.userData = {
             usingChildren: false;
-            workOrderType: "",
+            workOrderType: "";
             workOrderTypeDesc: ""
         };
         this.domain.active = true;

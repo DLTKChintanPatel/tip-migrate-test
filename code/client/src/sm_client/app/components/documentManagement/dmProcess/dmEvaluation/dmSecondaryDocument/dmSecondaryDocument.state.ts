@@ -6,8 +6,8 @@
 /*
 import { DmSecondaryDocumentComponent } from './dmSecondaryDocument.component';
 
-  name: "app.documentmanagement.dmprocess.dmevaluation.dmsecondarydocument",
-  url: "/dmsecondarydocument",
+  name: "app.documentmanagement.dmprocess.dmevaluation.dmsecondarydocument";
+  url: "/dmsecondarydocument";
   component: DmSecondaryDocumentComponent
 };
 */

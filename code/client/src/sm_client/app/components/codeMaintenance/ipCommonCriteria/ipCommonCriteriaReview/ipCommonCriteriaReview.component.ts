@@ -20,7 +20,7 @@ import { IpCommonCriteriaReviewService } from "./ipCommonCriteriaReview.service"
     templateUrl: './ipCommonCriteriaReview.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxHtmlEditorModule,        FormsModule
     ]
 })

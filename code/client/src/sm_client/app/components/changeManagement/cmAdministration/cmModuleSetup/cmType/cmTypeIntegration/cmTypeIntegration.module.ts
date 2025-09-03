@@ -20,7 +20,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         TipAttributeDirectivesModule,
         CmTypeIntegrationIntegrationModule,
-        CmTypeModuleIntegrationModule;
+        CmTypeModuleIntegrationModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         CmTypeIntegrationComponent

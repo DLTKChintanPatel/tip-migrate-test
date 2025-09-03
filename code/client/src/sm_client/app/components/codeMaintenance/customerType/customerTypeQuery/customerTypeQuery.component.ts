@@ -19,7 +19,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './customerTypeQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })
@@ -59,7 +59,7 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
         this.domain.userData = {
             active: true;
             usingChildren: false;
-            customerType: "",
+            customerType: "";
             customerTypeDesc: ""
         };
     }
@@ -67,10 +67,10 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params : CustomerTypeListRequestDTO= {
-            customerType: this.domain.userData.customerType,
-            customerTypeDesc: this.domain.userData.customerTypeDesc,
+            customerType: this.domain.userData.customerType;
+            customerTypeDesc: this.domain.userData.customerTypeDesc;
             rStatus:          this.domain.userData.active == true ? "A" !: "I";
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             queryLbu: this.domain.userData.usingChildren
         };
         this.customerTypeQueryService.getCustomerTypeList(params).subscribe(data => {

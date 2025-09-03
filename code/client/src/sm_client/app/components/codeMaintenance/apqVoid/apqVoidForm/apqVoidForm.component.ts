@@ -29,7 +29,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         CommonModule,
         DxHtmlEditorModule,
         FormsModule,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         TipQaUiComponent
     ],  })
 
@@ -82,8 +82,8 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
     loadApqType(): void {
         let params: ApqTypeRequestDTO = {
-            type: this.domain.currentSelectedRecord.apqType,
-            typeRev: this.domain.currentSelectedRecord.typeRev,
+            type: this.domain.currentSelectedRecord.apqType;
+            typeRev: this.domain.currentSelectedRecord.typeRev;
             businessUnit: this.domain.currentSelectedRecord.businessUnit
         }
 

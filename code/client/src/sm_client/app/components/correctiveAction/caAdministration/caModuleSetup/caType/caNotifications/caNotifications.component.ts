@@ -18,7 +18,7 @@ import { CaTypeNotificationsService } from './caNotifications.service';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
   })

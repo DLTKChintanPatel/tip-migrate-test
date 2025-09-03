@@ -35,7 +35,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceTabsComponent,
     CommonModule,
-    GridComponent;
+    GridComponent,
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
 })

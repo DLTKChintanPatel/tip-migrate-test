@@ -18,7 +18,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         TipAttributeDirectivesModule,
         FormsModule,
         TipTrimSpaceModule,
-        DxCheckBoxModule;
+        DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

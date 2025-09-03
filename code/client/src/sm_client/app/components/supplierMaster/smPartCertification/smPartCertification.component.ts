@@ -46,7 +46,7 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_cli
         PartNumberFindFormComponent,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
-        GridComponent;
+        GridComponent,
         FormsModule
     ]    
 })
@@ -735,17 +735,17 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
             let prevRow = this.smPartCertificationGridDataCopy?.find(row => row.srPnCertPk == savedRow.srPnCertPk);
             let additionalDmWhereUsedData : AdditionalDmWhereUsedData = {
                 paramTypeCode: null;
-                partAssetNum: savedRow.partNumber,
+                partAssetNum: savedRow.partNumber;
                 critTaskSerial: null;
-                attachBarName: "Part Certification Comments",
+                attachBarName: "Part Certification Comments";
                 seqSuppNum: this.domain.currentSupplier.supplier
             }
             if (!prevRow || savedRow.pnCertAttachmentGrp != prevRow.pnCertAttachmentGrp) {
                 this.commentAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.pnCertAttachmentGrp : 0,
-                    attachmentGrp: savedRow.pnCertAttachmentGrp,
-                    moduleType: this.commentAttachment.settings.moduleType,
-                    businessUnit: this.commentAttachment.settings.businessUnit,
+                    prevAttachGrp: prevRow ? prevRow.pnCertAttachmentGrp : 0;
+                    attachmentGrp: savedRow.pnCertAttachmentGrp;
+                    moduleType: this.commentAttachment.settings.moduleType;
+                    businessUnit: this.commentAttachment.settings.businessUnit;
                     ...additionalDmWhereUsedData
                 });
             }

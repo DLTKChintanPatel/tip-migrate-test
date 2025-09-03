@@ -18,7 +18,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         GridModule, DxTextBoxModule,

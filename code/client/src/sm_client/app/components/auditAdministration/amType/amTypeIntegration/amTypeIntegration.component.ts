@@ -16,7 +16,7 @@ import { AmTypeIntegrationService } from './amTypeIntegration.service';
     templateUrl: './amTypeIntegration.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

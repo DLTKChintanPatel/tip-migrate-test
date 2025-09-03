@@ -16,7 +16,7 @@ import {SupplierCaTransaction} from "src/sm_client/app/common/dataservice/domain
     templateUrl: './pmrCorrectiveAction.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

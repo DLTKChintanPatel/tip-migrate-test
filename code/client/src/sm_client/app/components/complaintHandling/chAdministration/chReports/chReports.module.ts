@@ -24,7 +24,7 @@ import { ChToNcRelationModule } from './chToNcRelation/chToNcRelation.module';
         ChListingModule,
         ChParetoModule,
         ChToCaRelationModule,
-        ChToNcRelationModule;
+        ChToNcRelationModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ChReports

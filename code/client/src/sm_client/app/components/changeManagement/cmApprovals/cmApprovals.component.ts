@@ -46,7 +46,7 @@ interface CmApprovalsData extends CmData {
     templateUrl: './cmApprovals.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]    
 })

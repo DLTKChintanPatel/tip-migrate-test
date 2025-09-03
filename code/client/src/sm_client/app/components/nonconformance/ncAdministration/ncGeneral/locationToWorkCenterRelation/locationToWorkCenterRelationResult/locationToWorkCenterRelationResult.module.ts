@@ -20,7 +20,7 @@ import { DxTextBoxModule } from 'devextreme-angular';
         FormsModule,
         GridModule,
         DxTextBoxModule,
-        WorkCenterFindFormModule;
+        WorkCenterFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

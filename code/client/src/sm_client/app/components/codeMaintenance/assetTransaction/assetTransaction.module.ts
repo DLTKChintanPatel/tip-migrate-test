@@ -21,7 +21,7 @@ import { AssetTransactionQueryModule } from './assetTransactionQuery/assetTransa
         CommonModule,
         FormsModule,
         GridModule,
-        FindFormModule;
+        FindFormModule,
         //child modules
         AssetTransactionQueryModule,
         AssetTransactionGridviewModule,

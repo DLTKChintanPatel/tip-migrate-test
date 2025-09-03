@@ -63,7 +63,7 @@ export interface ipPwadminExtended extends Omit<IpPwadmin, ipPwadminBooleanKeys>
     templateUrl: './inProcessInspectionModule.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })

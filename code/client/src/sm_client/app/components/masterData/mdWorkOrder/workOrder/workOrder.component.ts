@@ -48,7 +48,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         ProductSubGroupFindFormComponent,
         CustomerFindFormComponent,
         RouteCodeFindFormComponent,
-        LoginIdFindFormComponent;
+        LoginIdFindFormComponent,
         TipInfoDrilldownComponent
     ],})
 export class WorkOrderComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {

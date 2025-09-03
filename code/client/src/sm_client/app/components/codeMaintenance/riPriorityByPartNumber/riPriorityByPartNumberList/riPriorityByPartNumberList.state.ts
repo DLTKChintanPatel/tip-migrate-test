@@ -6,8 +6,8 @@
 /*
 import {RiPriorityByPartNumberList} from './riPriorityByPartNumberList.component';
 
-  name: "app.riprioritybypartnumber.riprioritybypartnumberlist",
-  url: "/riprioritybypartnumberlist",
+  name: "app.riprioritybypartnumber.riprioritybypartnumberlist";
+  url: "/riprioritybypartnumberlist";
   component: RiPriorityByPartNumberList
 };*/
 

@@ -40,7 +40,7 @@ export class DetectionControlQuery extends BaseComponentController {
 
     queryData() {
         let params: DetectionControlListRequestDTO = {
-            detectionControl: this.domain.userData.detectionControl,
+            detectionControl: this.domain.userData.detectionControl;
             businessUnit: this.userData.businessUnit
         };
 

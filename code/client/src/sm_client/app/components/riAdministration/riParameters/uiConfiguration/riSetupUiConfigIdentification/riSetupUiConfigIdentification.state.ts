@@ -6,8 +6,8 @@
 /*
 import { ReceivingInspectionIdentification } from "src/sm_client/app/components/receivingInspection/receivingInspectionIdentification/receivingInspectionIdentification.component";
 
-  name: "app.riparameters.uiconfiguration.identification",
-  url: "/identification",
+  name: "app.riparameters.uiconfiguration.identification";
+  url: "/identification";
   component: ReceivingInspectionIdentification
 };*/
 

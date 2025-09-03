@@ -17,7 +17,7 @@ import { NcTypeSetupCommonController } from '../ncTypeSetupCommonController';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule;
+        FormsModule,
         LanguageOptionsComponent
     ]    
   })

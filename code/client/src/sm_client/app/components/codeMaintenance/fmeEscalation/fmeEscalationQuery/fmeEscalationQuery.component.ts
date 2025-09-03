@@ -31,7 +31,7 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
     FormsModule,
     CommonModule,
     GenericCodeMaintenanceQueryComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent;
+    GenericCodeMaintenanceQueryButtonRowComponent,
     TipInfoDrilldownComponent
   ]
   })

@@ -6,9 +6,9 @@
 /*
 import { IpTypeParamsUiConfig } from './ipTypeParamsUiConfig.component';
 
-  name: "app.iptypeparams.iptypeparamsuiconfig",
-  url: "/iptypeparamsuiconfig",
-  component: IpTypeParamsUiConfig;
+  name: "app.iptypeparams.iptypeparamsuiconfig";
+  url: "/iptypeparamsuiconfig";
+  component: IpTypeParamsUiConfig,
   abstract: true
 };*/
 

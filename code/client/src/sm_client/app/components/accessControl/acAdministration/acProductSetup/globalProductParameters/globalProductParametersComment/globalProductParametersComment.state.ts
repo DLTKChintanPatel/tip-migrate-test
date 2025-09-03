@@ -6,8 +6,8 @@
 /*
 import {GlobalProductParametersCommentComponent} from './globalProductParametersComment.component';
 
-    name: "app.accesscontrol.globalproductparameters.globalproductparameterscomment",
-    url: "/globalproductparameterscomment",
+    name: "app.accesscontrol.globalproductparameters.globalproductparameterscomment";
+    url: "/globalproductparameterscomment";
     component: GlobalProductParametersCommentComponent
 };*/
 

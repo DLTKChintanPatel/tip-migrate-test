@@ -20,7 +20,7 @@ import { FmeFailureMode } from 'src/sm_client/app/common/dataservice/domain/fmeF
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,        
         FormsModule
     ]
 })

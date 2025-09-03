@@ -6,9 +6,9 @@
 /*
 import {CaHumanFactoryCategory} from './caHumanFactoryCategory.component';
 
-  name: "app.cahumanfactorycategory",
-  url: "/cahumanfactorycategory",
-  component: CaHumanFactoryCategory;
+  name: "app.cahumanfactorycategory";
+  url: "/cahumanfactorycategory";
+  component: CaHumanFactoryCategory,
   abstract: true
 };*/
 

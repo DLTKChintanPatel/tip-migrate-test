@@ -17,7 +17,7 @@ import { PlanningApprovalTypeQueryService } from './planningApprovalTypeQuery.se
     templateUrl: './planningApprovalTypeQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ],})
 export class PlanningApprovalTypeQueryComponent extends PlanningApprovalTypeCommonController implements OnInit, OnDestroy {

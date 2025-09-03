@@ -20,57 +20,57 @@ export class TmPersonnelToSkillRelationListService {
 
     getListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [{
-    alignment: 'center',
-            dataField: 'loginId',
-            dataType: 'string',
+    alignment: 'center';
+            dataField: 'loginId';
+            dataType: 'string';
             caption: lang['LOGIN_ID']
         },
         {
-            alignment: 'center',
-            dataField: 'personnelId',
-            dataType: 'string',
+            alignment: 'center';
+            dataField: 'personnelId';
+            dataType: 'string';
             caption: lang['PERSONNEL_ID']
         },
         {
-            alignment: 'center',
-            dataField: 'firstname',
-            dataType: 'string',
+            alignment: 'center';
+            dataField: 'firstname';
+            dataType: 'string';
             caption: lang['FIRST_NAME']
         },
         {
-            alignment: 'center',
-            dataField: 'lastname',
-            dataType: 'string',
+            alignment: 'center';
+            dataField: 'lastname';
+            dataType: 'string';
             caption: lang['LAST_NAME']
         },
         {
-            alignment: 'center',
-            dataField: 'deptNum',
-            dataType: 'string',
+            alignment: 'center';
+            dataField: 'deptNum';
+            dataType: 'string';
             caption: lang['DEPARTMENT_NUMBER']
         },
         {
-            alignment: 'center',
-            dataField: 'inspStampId',
-            dataType: 'string',
+            alignment: 'center';
+            dataField: 'inspStampId';
+            dataType: 'string';
             caption: lang['INSPECTION_STAMP']
         },
         {
-            alignment: 'center',
-            dataField: 'supervisor',
-            dataType: 'string',
+            alignment: 'center';
+            dataField: 'supervisor';
+            dataType: 'string';
             caption: lang['SUPERVISOR']
         },
         {
-            alignment: 'center',
-            dataField: 'businessUnit',
-            dataType: 'string',
+            alignment: 'center';
+            dataField: 'businessUnit';
+            dataType: 'string';
             caption: lang['BUSINESS_UNIT']
         },
         {
-            alignment: 'center',
-            dataField: 'rStatus',
-            dataType: 'string',
+            alignment: 'center';
+            dataField: 'rStatus';
+            dataType: 'string';
             caption: lang['ACTIVE']
         }
         ];

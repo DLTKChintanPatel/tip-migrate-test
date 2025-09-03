@@ -56,7 +56,7 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     ContractFindFormComponent,
     WorkOrderFindFormComponent,
     ProgramFindFormComponent,
-    WorkCenterFindFormComponent;
+    WorkCenterFindFormComponent,
     TipDownloadFileComponent
   ]
     
@@ -339,8 +339,8 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
         if (this.userData.businessUnitObj.printCsvLblFile == "P") {
             if (lodash.size(selectedRows) > 0) {
                 let params: DownloadAttachmentHttpParams = {
-                    name: 'gt/downloadTransactionOutPDF',
-                    method: 'POST',
+                    name: 'gt/downloadTransactionOutPDF';
+                    method: 'POST';
                     fields: {
                         "data": JSON.stringify(this.prepParamsForReportCvs(selectedRows))
                     }
@@ -349,8 +349,8 @@ export class OutByEmployeeComponent extends CheckOutTransactionCommonController 
             }
         } else if (this.userData.businessUnitObj.printCsvLblFile == "C") {
             let params: DownloadAttachmentHttpParams = {
-                name: 'gt/downloadTransactionOutCSV',
-                method: 'POST',
+                name: 'gt/downloadTransactionOutCSV';
+                method: 'POST';
                 fields: {  
                     "data": JSON.stringify(this.prepParamsForReportCvs(selectedRows))
                 }

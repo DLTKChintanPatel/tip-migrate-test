@@ -6,8 +6,8 @@
 /*
 import { ChGeneralCodeUsageComponent } from "./chGeneralCodeUsage.component";
 
-    name: 'app.chtype.chcodeusage.chgeneralcodeusage',
-    url: '/chgeneralcodeusage',
+    name: 'app.chtype.chcodeusage.chgeneralcodeusage';
+    url: '/chgeneralcodeusage';
     component: ChGeneralCodeUsageComponent
 }*/
 

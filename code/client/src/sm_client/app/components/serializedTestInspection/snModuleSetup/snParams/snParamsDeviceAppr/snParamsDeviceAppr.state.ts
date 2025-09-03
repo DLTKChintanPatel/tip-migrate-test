@@ -6,8 +6,8 @@
 /*
 import { SnParamsDeviceAppr } from "./snParamsDeviceAppr.component";
 
-    name: "app.snparams.snparamsdeviceappr",
-    url: "/snparamsdeviceappr",
+    name: "app.snparams.snparamsdeviceappr";
+    url: "/snparamsdeviceappr";
     component: SnParamsDeviceAppr
 };*/
 

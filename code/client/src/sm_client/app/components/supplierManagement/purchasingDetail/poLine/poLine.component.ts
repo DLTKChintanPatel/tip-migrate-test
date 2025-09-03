@@ -39,7 +39,7 @@ import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/
         CommonModule,
         GridComponent,
         FormsModule,
-        ClauseIdFindFormComponent;
+        ClauseIdFindFormComponent,
         RouteCodeFindFormComponent
     ],})
 export class PoLine extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{

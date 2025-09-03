@@ -11,7 +11,7 @@ import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/object
   templateUrl: './findForm.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

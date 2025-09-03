@@ -49,7 +49,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         LocationFindFormComponent,
         WorkCenterFindFormComponent,
         ReassigneeFindFormComponent,
-        ProjectFindFormComponent;
+        ProjectFindFormComponent,
         RouteCodeFindFormComponent
     ]
 })

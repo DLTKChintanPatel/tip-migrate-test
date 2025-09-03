@@ -6,8 +6,8 @@
 /*
 import {StockRoomLocationQuery} from './stockRoomLocationQuery.component';
 
-  name: "app.codemaintenance.stockroomlocation.stockroomlocationquery",
-  url: "/stockroomlocationquery",
+  name: "app.codemaintenance.stockroomlocation.stockroomlocationquery";
+  url: "/stockroomlocationquery";
   component: StockRoomLocationQuery
 };*/
 

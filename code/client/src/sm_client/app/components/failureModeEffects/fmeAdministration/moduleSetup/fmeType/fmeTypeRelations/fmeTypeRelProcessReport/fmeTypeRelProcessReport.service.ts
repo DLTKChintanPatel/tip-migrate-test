@@ -40,9 +40,9 @@ export class FmeTypeRelProcessReportService implements RelationTabServiceInterfa
         let columns: Array<TipGridColumn> = [
             {
 				"id": 'fmeTypeRelProcessReportGrid1',
-                alignment: 'center',
-                dataField: 'fmeRptType',
-                caption: lang['REPORT_SETUP_TYPE'],
+                alignment: 'center';
+                dataField: 'fmeRptType';
+                caption: lang['REPORT_SETUP_TYPE'];
                 lookup:    {
                     dataSource: (options) => {
                         let dataSourceConfiguration = {
@@ -50,36 +50,36 @@ export class FmeTypeRelProcessReportService implements RelationTabServiceInterfa
                         };
                         return dataSourceConfiguration;
                     },
-                    valueExpr: 'fmeRptType',
+                    valueExpr: 'fmeRptType';
                     displayExpr: 'fmeRptType'
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang['DATE_REVISED'],
-                dataType: 'date',
+                alignment: 'center';
+                dataField: 'dateModified';
+                caption: lang['DATE_REVISED'];
+                dataType: 'date';
                 allowEditing: false;
                 cssClass: 'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang['REVISED_BY'],
+                alignment: 'center';
+                dataField: 'whoModified';
+                caption: lang['REVISED_BY'];
                 allowEditing: false;
                 cssClass: 'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang['BUSINESS_UNIT'],
+                alignment: 'center';
+                dataField: 'businessUnit';
+                caption: lang['BUSINESS_UNIT'];
                 allowEditing: false;
                 cssClass: 'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang['ORIGINATING_BUSINESS_UNIT'],
+                alignment: 'center';
+                dataField: 'origBusinessUnit';
+                caption: lang['ORIGINATING_BUSINESS_UNIT'];
                 allowEditing: false;
                 cssClass: 'readonly'
             }

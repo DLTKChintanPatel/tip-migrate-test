@@ -4,7 +4,7 @@ import { ExportLicense } from './exportLicense.component';
 
 export const exportLicenseRoute: Route = {
   path: 'exportlicense',
-  component: ExportLicense;
+  component: ExportLicense,
   children: [] // Abstract state converted to parent route with children
 };
 

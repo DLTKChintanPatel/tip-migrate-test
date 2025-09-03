@@ -6,8 +6,8 @@
 /*
 import { CaFollowUpComponent } from "../../../../../caFollowUp/caFollowUp.component";
 
-  name: "app.catype.catypeuiconfig.cafollowup",
-  url: "/cafollowup",
+  name: "app.catype.catypeuiconfig.cafollowup";
+  url: "/cafollowup";
   component: CaFollowUpComponent
 };*/
 

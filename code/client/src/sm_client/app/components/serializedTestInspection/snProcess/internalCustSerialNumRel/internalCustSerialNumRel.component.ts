@@ -20,7 +20,7 @@ import { MODULE_NAME } from 'src/sm_client/app/components/common/enums-angular';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule;
+        FormsModule,
         TipAttachmentBarComponent
     ]
 })

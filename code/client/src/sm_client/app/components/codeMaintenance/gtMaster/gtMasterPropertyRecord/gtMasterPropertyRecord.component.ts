@@ -42,7 +42,7 @@ import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponent
         TipQaUiComponent,
         ContractFindFormComponent,
         CustomerFindFormComponent,
-        DepartmentFindFormComponent;
+        DepartmentFindFormComponent,
         DataSegmentFindFormComponent
     ]
 })

@@ -56,13 +56,13 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
         this.queryData = {
             active: true;
             usingChildren: false;
-            project: "",
+            project: "";
             projectDesc: ""
         };
         this.userData = {
             active: true;
             usingChildren: false;
-            project: "",
+            project: "";
             projectDesc: ""
         };
         this.recordEdited = false;
@@ -171,13 +171,13 @@ export class ProjectToProgramRelationDomain extends EventQueueService<ProjectToP
         this.queryData = {
             active: true;
             usingChildren !: false;
-            project: "",
+            project: "";
             projectDesc: ""
         };
         this.userData = {
             active: true;
             usingChildren !: false;
-            project: "",
+            project: "";
             projectDesc: ""
         };
     }

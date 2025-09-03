@@ -22,7 +22,7 @@ import * as lodash from 'lodash';
     templateUrl: './chLetterTypeList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })
@@ -102,7 +102,7 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
 
     loadData() {
         let params : BaseRequestDTO = {
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             queryLbu:     this.showChildBUCheckBox();
         };
         this.chLetterTypeListService.getChLetterTypeList(params).subscribe(data => {

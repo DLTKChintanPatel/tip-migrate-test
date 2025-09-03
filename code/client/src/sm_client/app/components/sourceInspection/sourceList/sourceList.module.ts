@@ -23,7 +23,7 @@ import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicCompone
         GridModule,
         PoNumberFindFormModule,
         TipPivotGridModule,
-        QueryBuilderModule;
+        QueryBuilderModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

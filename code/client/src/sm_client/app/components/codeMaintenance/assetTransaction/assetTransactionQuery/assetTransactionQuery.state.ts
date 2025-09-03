@@ -8,8 +8,8 @@
 
 import { AssetTransactionQueryComponent } from "./assetTransactionQuery.component";
 
-  name: "app.assettransaction.assettransactionquery",
-  url: "/assettransaction/assettransactionquery",
+  name: "app.assettransaction.assettransactionquery";
+  url: "/assettransaction/assettransactionquery";
   component: AssetTransactionQueryComponent
 };
 */

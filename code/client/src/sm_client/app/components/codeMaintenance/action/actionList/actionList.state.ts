@@ -6,8 +6,8 @@
 /*
 import {ActionList} from './actionList.component';
 
-  name: "app.codemaintenance.action.actionlist",
-  url: "/actionlist",
+  name: "app.codemaintenance.action.actionlist";
+  url: "/actionlist";
   component: ActionList
 };*/
 

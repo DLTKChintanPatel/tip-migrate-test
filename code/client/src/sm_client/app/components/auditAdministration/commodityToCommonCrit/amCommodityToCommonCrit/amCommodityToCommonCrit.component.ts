@@ -30,7 +30,7 @@ import { AmCommodityToCommonCritService } from './amCommodityToCommonCrit.servic
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         CommonCriteriaFindFormComponent
     ]
 })

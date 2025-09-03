@@ -6,8 +6,8 @@
 /*
 import { PartGroupToCommonCritFormView } from "./amPartGroupToCommonCrit.component";
 
-  name: "app.ampartgrouptocommonrelation.ampartgrouptocommoncrit",
-  url: "/ampartgrouptocommoncrit",
+  name: "app.ampartgrouptocommonrelation.ampartgrouptocommoncrit";
+  url: "/ampartgrouptocommoncrit";
   component: PartGroupToCommonCritFormView
 };*/
 

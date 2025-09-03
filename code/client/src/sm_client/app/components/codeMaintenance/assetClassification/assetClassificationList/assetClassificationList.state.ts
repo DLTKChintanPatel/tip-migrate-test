@@ -6,8 +6,8 @@
 /*
 import {AssetClassificationList} from './assetClassificationList.component';
 
-  name: "app.codemaintenance.assetclassification.assetclassificationlist",
-  url: "/assetclassificationlist",
+  name: "app.codemaintenance.assetclassification.assetclassificationlist";
+  url: "/assetclassificationlist";
   component: AssetClassificationList
 };*/
 

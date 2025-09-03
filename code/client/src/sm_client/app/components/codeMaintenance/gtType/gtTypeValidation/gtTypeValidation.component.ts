@@ -13,7 +13,7 @@ import { GtTypeService } from '../gtType.service';
     templateUrl: './gtTypeValidation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],  })
 export class GtTypeValidation extends GtTypeCommonController implements OnInit, OnDestroy  {

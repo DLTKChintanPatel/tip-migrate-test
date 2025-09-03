@@ -27,7 +27,7 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
     templateUrl: './loginIdProgramCodeAccess.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

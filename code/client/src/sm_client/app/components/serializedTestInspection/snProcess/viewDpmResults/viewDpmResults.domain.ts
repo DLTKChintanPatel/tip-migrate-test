@@ -161,9 +161,9 @@ export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomain
 
     clearQueryData(){
         this.queryData = {
-            partNumber: "",
-            partGrp: "",
-            operationCode: "",
+            partNumber: "";
+            partGrp: "";
+            operationCode: "";
             opportunities: null;
             defects: null;
             onePointDpm: null;
@@ -175,9 +175,9 @@ export class ViewDpmResultsDomain extends EventQueueService<ViewDpmResultsDomain
             appliesToSn: true
         };
         this.userData = {
-            partNumber: "",
-            partGrp: "",
-            operationCode: "",
+            partNumber: "";
+            partGrp: "";
+            operationCode: "";
             opportunities: null;
             defects: null;
             onePointDpm: null;

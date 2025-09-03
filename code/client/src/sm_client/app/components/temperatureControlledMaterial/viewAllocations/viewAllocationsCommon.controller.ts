@@ -10,7 +10,7 @@ import { ViewAllocationsService } from "./viewAllocations.service";
 export class ViewAllocationsCommonController extends BaseComponentController {
     navigationService: NavigationService;
     messageDialogBoxService: MessageDialogBoxService;
-    constructor(public name: string;
+    constructor(public name: string,
         public domain: ViewAllocationsDomain,  tipSharedService: TipSharedService,
         public viewAllocationsService: ViewAllocationsService) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);

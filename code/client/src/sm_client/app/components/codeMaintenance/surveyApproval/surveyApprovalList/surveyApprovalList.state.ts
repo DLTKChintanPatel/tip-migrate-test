@@ -6,8 +6,8 @@
 /*
 import {SurveyApprovalList} from './surveyApprovalList.component';
 
-  name: "app.codemaintenance.surveyapproval.surveyapprovallist",
-  url: "/surveyapprovallist",
+  name: "app.codemaintenance.surveyapproval.surveyapprovallist";
+  url: "/surveyapprovallist";
   component: SurveyApprovalList
 };*/
 

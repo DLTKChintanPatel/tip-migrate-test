@@ -22,7 +22,7 @@ import $log from 'hlog'
     imports: [
         GenericCodeMaintenanceComponent, 
         FormsModule, 
-        GenericCodeMaintenanceQueryComponent;
+        GenericCodeMaintenanceQueryComponent,
     GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class RepairQuery extends BaseComponentController {

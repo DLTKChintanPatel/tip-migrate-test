@@ -6,8 +6,8 @@
 /*
 import {ApqEscalationFormView} from './apqEscalationFormView.component';
 
-  name: "app.apqescalation.apqescalationresult",
-  url: "/apqescalationresult",
+  name: "app.apqescalation.apqescalationresult";
+  url: "/apqescalationresult";
   component: ApqEscalationFormView
 };*/
 

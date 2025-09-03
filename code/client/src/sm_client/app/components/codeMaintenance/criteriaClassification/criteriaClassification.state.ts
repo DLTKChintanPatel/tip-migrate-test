@@ -4,7 +4,7 @@ import { CriteriaClassification } from './criteriaClassification.component';
 
 export const criteriaClassificationRoute: Route = {
   path: 'criteriaclassification',
-  component: CriteriaClassification;
+  component: CriteriaClassification,
   children: [] // Abstract state converted to parent route with children
 };
 

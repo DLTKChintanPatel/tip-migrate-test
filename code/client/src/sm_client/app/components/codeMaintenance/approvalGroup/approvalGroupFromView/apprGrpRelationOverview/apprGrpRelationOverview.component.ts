@@ -17,7 +17,7 @@ import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/a
     templateUrl: './apprGrpRelationOverview.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

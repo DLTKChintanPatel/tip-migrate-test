@@ -56,7 +56,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         ProjectFindFormComponent,
         ReceiverFindFormComponent,
         SupplierFindFormComponent,
-        WorkCenterFindFormComponent;
+        WorkCenterFindFormComponent,
         WorkOrderFindFormComponent
     ]    
   })

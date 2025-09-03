@@ -15,12 +15,12 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { ApqProcessHeaderInfo } from '../../../advProductQuality.domain';
 
 export interface ApqGanttTask extends TipGanttTask {
-    schedule?: string;
-    scheduleStatus?: string;
-    dateCompleted?: string;
-    dateExtended?: string;
-    daysRequired?: number;
-    dateActionDue?: string;
+    schedule?: string,
+    scheduleStatus?: string,
+    dateCompleted?: string,
+    dateExtended?: string,
+    daysRequired?: number,
+    dateActionDue?: string,
     dontAddSpike?: boolean
 }
 
@@ -32,7 +32,7 @@ export interface ApqGanttTask extends TipGanttTask {
         CommonModule,
         FormsModule,
         DxCheckBoxModule,
-        TipGanttComponent;
+        TipGanttComponent,
         TipDateFieldModule
     ]
 })
@@ -203,9 +203,9 @@ export class ApqRiskStatusGanttChartComponent {
         ganttTaskList.forEach((task) => {
             if (task.parentId == 0) {
                 stripLines.push({
-                    title: task.title,
-                    start: task.start,
-                    end: task.end,
+                    title: task.title;
+                    start: task.start;
+                    end: task.end;
                     cssClass: "progress-line"
                 });
             }

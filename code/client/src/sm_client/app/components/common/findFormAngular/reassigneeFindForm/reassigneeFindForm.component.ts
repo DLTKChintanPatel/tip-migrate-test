@@ -36,7 +36,7 @@ import { UserData } from 'src/sm_client/app/common/user/user';
         FindFormButtonRowComponent,
         TipInfoDrilldownComponent,
         ApprovalIdsComponent,
-        CommodityFindFormComponent;
+        CommodityFindFormComponent,
         ModelNumberFindFormComponent
     ]
 })

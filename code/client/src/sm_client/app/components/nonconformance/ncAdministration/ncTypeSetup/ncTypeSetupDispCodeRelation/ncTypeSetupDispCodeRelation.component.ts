@@ -27,7 +27,7 @@ import { CreateUpdateDeleteNcTypeToDispCodeRequestDTO } from 'src/sm_client/app/
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         DispositionCodeFindFormComponent
     ]    
 })

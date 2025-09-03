@@ -4,7 +4,7 @@ import { DataSegment } from './dataSegment.component';
 
 export const dataSegmentRoute: Route = {
   path: 'datasegment',
-  component: DataSegment;
+  component: DataSegment,
   children: [] // Abstract state converted to parent route with children
 };
 

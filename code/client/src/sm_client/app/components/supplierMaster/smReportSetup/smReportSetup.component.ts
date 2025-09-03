@@ -32,13 +32,13 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
 export interface VendorReportSetupResponseDTOExtended extends VendorReportSetupResponseDTO {
-    defaultInternalContact2?: string;
-    defaultInternalContact1?: string;
-    RStatus?: string;
+    defaultInternalContact2?: string,
+    defaultInternalContact1?: string,
+    RStatus?: string,
     smStatus?: string
     alertUseRateOptions?: any,
-    isSmUpdating?: string;
-    isSmCreating?: string;
+    isSmUpdating?: string,
+    isSmCreating?: string,
     isCommentsRevised?: string
 }
 
@@ -49,7 +49,7 @@ export interface VendorReportSetupResponseDTOExtended extends VendorReportSetupR
     imports: [
         CommonModule,
         TipUiSortableComponent,        
-        FormsModule;
+        FormsModule,
         TipAttachmentBarComponent
     ]
     

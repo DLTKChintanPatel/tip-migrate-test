@@ -6,9 +6,9 @@ import { TipQaUiElement } from '../tip-qa-ui.types';
 @Component({
   selector: 'validation-setup',
   templateUrl: './validation-setup.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],})
 

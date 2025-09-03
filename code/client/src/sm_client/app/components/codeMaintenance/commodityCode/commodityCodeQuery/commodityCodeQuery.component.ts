@@ -29,7 +29,7 @@ import { CommonModule } from '@angular/common';
     FormsModule,
     CommonModule,
     GenericCodeMaintenanceQueryComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent;
+    GenericCodeMaintenanceQueryButtonRowComponent,
     LoginIdFindFormComponent
   ]
   })

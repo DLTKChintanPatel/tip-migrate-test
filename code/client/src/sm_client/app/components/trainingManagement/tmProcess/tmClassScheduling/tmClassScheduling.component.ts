@@ -32,7 +32,7 @@ import { TmPersonnelMasterQueryListRequestDTO } from 'src/sm_client/app/common/d
     templateUrl: './tmClassScheduling.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipAttachmentBarComponent,        RouterModule,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]    
 })

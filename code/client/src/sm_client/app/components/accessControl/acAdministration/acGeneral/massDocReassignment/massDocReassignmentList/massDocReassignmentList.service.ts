@@ -19,44 +19,44 @@ export class MassDocReassignmentListService {
         let columns: Array<TipGridColumn> = [
             {
                 "id": 'massDocReassignmentListGrid1',
-                alignment: 'center',
-                dataField: 'module',
+                alignment: 'center';
+                dataField: 'module';
                 caption: lang['MODULE']
             },
             {
                 "id": 'massDocReassignmentListGrid2',
-                alignment: 'center',
-                dataField: 'sequence',
+                alignment: 'center';
+                dataField: 'sequence';
                 caption: lang['SEQUENCE']
             },
             {
                 "id": 'massDocReassignmentListGrid3',
-                alignment: 'center',
-                dataField: 'assigned',
+                alignment: 'center';
+                dataField: 'assigned';
                 caption: lang['ASSIGNED_TO']
             },
             {
                 "id": 'massDocReassignmentListGrid4',
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: lang['BUSINESS_UNIT']
             },
             {
                 "id": 'massDocReassignmentListGrid5',
-                alignment: 'center',
-                dataField: 'author',
+                alignment: 'center';
+                dataField: 'author';
                 caption: lang['AUTHOR']
             },
             {
                 "id": 'massDocReassignmentListGrid6',
-                alignment: 'center',
-                dataField: 'loginId',
+                alignment: 'center';
+                dataField: 'loginId';
                 caption: lang['LOGIN_ID']
             },
             {
                 "id": 'massDocReassignmentListGrid7',
-                alignment: 'center',
-                dataField: 'supervisor',
+                alignment: 'center';
+                dataField: 'supervisor';
                 caption: lang['SUPERVISOR']
             }];
         return columns;

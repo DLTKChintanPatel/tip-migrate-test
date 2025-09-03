@@ -28,7 +28,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         FormsModule,
-        SkillLevelFindFormComponent;
+        SkillLevelFindFormComponent,
         PersonnelIdFindFormComponent
     ]     
 })

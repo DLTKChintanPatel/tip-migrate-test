@@ -6,8 +6,8 @@
 /*
 import { CaTaskPlanTemplateFormView } from "./caTaskPlanTemplateFormView.component";
 
-  name: "app.cataskplantemplate.cataskplantemplateformview",
-  url: "/cataskplantemplateformview",
+  name: "app.cataskplantemplate.cataskplantemplateformview";
+  url: "/cataskplantemplateformview";
   component: CaTaskPlanTemplateFormView
 };*/
 

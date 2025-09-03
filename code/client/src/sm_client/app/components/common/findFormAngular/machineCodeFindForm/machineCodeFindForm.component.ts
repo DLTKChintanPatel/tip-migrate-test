@@ -20,7 +20,7 @@ import { SpcMachineListRequestDTO } from "src/sm_client/app/common/dataservice/d
         CommonModule,
         FormsModule,
         FindFormComponent,
-        FindFormGridComponent;
+        FindFormGridComponent,
         FindFormButtonRowComponent
     ]
 })

@@ -22,7 +22,7 @@ import { SampleMethodToSampleSizeQueryService } from './sampleMethodToSampleSize
     templateUrl: './sampleMethodToSampleSizeQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })

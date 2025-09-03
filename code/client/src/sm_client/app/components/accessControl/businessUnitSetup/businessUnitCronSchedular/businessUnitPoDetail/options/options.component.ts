@@ -21,7 +21,7 @@ const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         DxCheckBoxModule
     ]    
 })

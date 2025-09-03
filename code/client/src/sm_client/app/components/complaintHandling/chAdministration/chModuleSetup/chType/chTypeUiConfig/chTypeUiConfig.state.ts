@@ -6,9 +6,9 @@
 /*
 import { ChTypeUiConfigComponent } from "./chTypeUiConfig.component";
 
-  name: "app.chtype.chtypeuiconfig",
-  url: "/chtypeuiconfig",
-  component: ChTypeUiConfigComponent;
+  name: "app.chtype.chtypeuiconfig";
+  url: "/chtypeuiconfig";
+  component: ChTypeUiConfigComponent,
   abstract: true
 };*/
 

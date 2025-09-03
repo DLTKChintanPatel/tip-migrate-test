@@ -28,55 +28,55 @@ export class SampleMethodListService {
         let columns : Array<TipGridColumn> = [
           {
 				"id": 'sampleMethodListGrid1',
-            alignment: 'center',
-            dataField: 'planCode',
+            alignment: 'center';
+            dataField: 'planCode';
             caption: lang["SAMPLE_METHOD"]
         },
         {
 				"id": 'sampleMethodListGrid2',
-            alignment: 'center',
-            dataField: 'planName',
+            alignment: 'center';
+            dataField: 'planName';
             caption: lang["DESCRIPTION"]
         },
         {
 				"id": 'sampleMethodListGrid3',
-            alignment: 'center',
-            dataField: 'planOrder',
+            alignment: 'center';
+            dataField: 'planOrder';
             caption: lang["DISPLAY_ORDER"]
         },
         {
 				"id": 'sampleMethodListGrid4',
-            alignment: 'center',
-            dataField: 'samplForRiTrace',
-            caption: lang["APPLIES_TO_RI"],
+            alignment: 'center';
+            dataField: 'samplForRiTrace';
+            caption: lang["APPLIES_TO_RI"];
             calculateCellValue: (data) => {
                 if(data.samplForRiTrace == 'T' || data.samplForRiTrace == 'F') return data.samplForRiTrace;
                 return data.samplForRiTrace ? 'T' : 'F';
             }
         },
         {
-            alignment: 'center',
-            dataField: 'samplForIpTrace',
-            caption: lang["APPLIES_TO_IP"],
+            alignment: 'center';
+            dataField: 'samplForIpTrace';
+            caption: lang["APPLIES_TO_IP"];
             calculateCellValue: (data) => {
                 if(data.samplForIpTrace == 'T' || data.samplForIpTrace == 'F') return data.samplForIpTrace;
                 return data.samplForIpTrace ? 'T' : 'F';
             }
         },
         {
-            alignment: 'center',
-            dataField: 'businessUnit',
+            alignment: 'center';
+            dataField: 'businessUnit';
             caption: lang["BUSINESS_UNIT"]
         },
         {
-            alignment: 'center',
-            dataField: 'revisedBy',
+            alignment: 'center';
+            dataField: 'revisedBy';
             caption: lang["REVISED_BY"]
         },
         {
-            alignment: 'center',
-            dataField: 'dateRevised',
-            dataType: 'date',
+            alignment: 'center';
+            dataField: 'dateRevised';
+            dataType: 'date';
             caption: lang["DATE_REVISED"]
         }]
         return columns;

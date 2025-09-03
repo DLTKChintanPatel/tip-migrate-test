@@ -206,8 +206,8 @@ export class DefectToFactoryRelationDomain extends EventQueueService<DefectToFac
 }
 
 type defectToFactoryRelationQuery = {
-    defectCode?: string;
-    defLongDesc?: string;
+    defectCode?: string,
+    defLongDesc?: string,
     active?: boolean,
     usingChildren?: boolean
 }

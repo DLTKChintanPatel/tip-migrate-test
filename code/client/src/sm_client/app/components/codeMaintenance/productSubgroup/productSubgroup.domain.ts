@@ -75,12 +75,12 @@ export class ProductSubgroupDomain extends EventQueueService<ProductSubgroupDoma
         this.active = true;
         this.queryData = {
             usingChildren: false;
-            productSubgroup: "",
+            productSubgroup: "";
             productSubgroupDesc: ""
         };
         this.userData = {
             usingChildren: false;
-            productSubgroup: "",
+            productSubgroup: "";
             productSubgroupDesc: ""
         };
         this.recordEdited = false;

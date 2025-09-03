@@ -37,7 +37,7 @@ import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/commo
     imports: [
         CommonModule,
         FormsModule,
-        TipUiSortableComponent;
+        TipUiSortableComponent,
         TipZoomMemoFormComponent
     ]
 })
@@ -155,11 +155,11 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     getCalibrateCateogoryObjectArray(): TipQaDropDownSelectOptions[] {
         return [
             {
-                id: 'I',
+                id: 'I';
                 name: 'I'
             },
             {
-                id: 'E',
+                id: 'E';
                 name: 'E'
             }
         ];
@@ -168,11 +168,11 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     getPassFailListObjectArray(): TipQaDropDownSelectOptions[] {
         return [
             {
-                id: 'P',
+                id: 'P';
                 name: 'P'
             },
             {
-                id: 'F',
+                id: 'F';
                 name: 'F'
             }
         ];
@@ -181,19 +181,19 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     getFreqTypeListObjectArray(): TipQaDropDownSelectOptions[] {
         return [
             {
-                id: 'Days',
+                id: 'Days';
                 name: 'Days'
             },
             {
-                id: 'Weeks',
+                id: 'Weeks';
                 name: 'Weeks'
             },
             {
-                id: 'Months',
+                id: 'Months';
                 name: 'Months'
             },
             {
-                id: 'Uses',
+                id: 'Uses';
                 name: 'Uses'
             }
         ];

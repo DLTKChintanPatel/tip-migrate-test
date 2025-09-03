@@ -6,8 +6,8 @@
 /*
 import {ApqVoidQuery} from './apqVoidQuery.component';
 
-  name: "app.apqvoid.apqvoidquery",
-  url: "/apqvoidquery",
+  name: "app.apqvoid.apqvoidquery";
+  url: "/apqvoidquery";
   component: ApqVoidQuery
 };*/
 

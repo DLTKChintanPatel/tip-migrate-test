@@ -6,8 +6,8 @@
 /*
 import {TcManageIndentureIpComponent} from "./tcManageIndentureIp.component";
 
-    name: "app.traceableconfiguration.tcmanageindenture.tcmanageindentureip",
-    url: "/tcmanageindentureip",
+    name: "app.traceableconfiguration.tcmanageindenture.tcmanageindentureip";
+    url: "/tcmanageindentureip";
     component: TcManageIndentureIpComponent
 }*/
 

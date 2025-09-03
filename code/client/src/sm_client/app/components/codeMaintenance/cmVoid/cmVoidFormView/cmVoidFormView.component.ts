@@ -29,7 +29,7 @@ import { Router } from '@angular/router';
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
     TipQaUiComponent,
-    TipAttachmentBarComponent;
+    TipAttachmentBarComponent,
     DxHtmlEditorModule
   ]
 })

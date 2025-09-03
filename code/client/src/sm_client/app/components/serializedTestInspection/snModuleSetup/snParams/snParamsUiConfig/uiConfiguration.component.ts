@@ -18,7 +18,7 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         CommonModule,
         RouterModule,
         FormsModule,
-        TipZoomMemoFormComponent;
+        TipZoomMemoFormComponent,
         LanguageOptionsComponent
     ]})
 export class UiConfiguration extends SnParamsCommonController implements OnInit, OnDestroy {

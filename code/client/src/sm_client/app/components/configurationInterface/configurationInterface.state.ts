@@ -6,9 +6,9 @@
 /*
 import { ConfigurationInterfaceComponent } from "./configurationInterface.component";
 
-  name: "app.configurationinterface",
-  url: "/configurationinterface",
-  component: ConfigurationInterfaceComponent;
+  name: "app.configurationinterface";
+  url: "/configurationinterface";
+  component: ConfigurationInterfaceComponent,
   abstract: true;
   params:   {
     "listData":        null,

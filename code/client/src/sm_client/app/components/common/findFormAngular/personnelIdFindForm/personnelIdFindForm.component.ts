@@ -22,7 +22,7 @@ import { PersonnelIdResponseDTO } from 'src/sm_client/app/common/dataservice/dto
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,        
         FormsModule
     ]
 })

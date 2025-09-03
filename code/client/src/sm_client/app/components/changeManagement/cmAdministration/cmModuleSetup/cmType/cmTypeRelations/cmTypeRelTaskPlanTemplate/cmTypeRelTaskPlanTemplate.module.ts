@@ -20,7 +20,7 @@ import { TaskPlanTemplateFindFormModule } from 'src/sm_client/app/components/com
         FormsModule,
         GridModule,
         DxTextBoxModule,
-        TaskPlanTemplateFindFormModule;
+        TaskPlanTemplateFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         CmTypeRelTaskPlanTemplateComponent

@@ -61,13 +61,13 @@ export class SampleAdjustDomain extends EventQueueService<SampleAdjustDomainEven
         this.queryData = {
             active: true;
             usingChildren: false;
-            businessUnit: this.businessUnit,
+            businessUnit: this.businessUnit;
             sampleType: "AUTO"
         };
         this.userData = {
             active: true;
             usingChildren: false;
-            businessUnit: this.businessUnit,
+            businessUnit: this.businessUnit;
             sampleType: "AUTO"
         };
         this.recordEdited = false;
@@ -180,13 +180,13 @@ export class SampleAdjustDomain extends EventQueueService<SampleAdjustDomainEven
         this.queryData = {
             active: true;
             usingChildren !: false;
-            sampleType: "AUTO",
+            sampleType: "AUTO";
             businessUnit: this.businessUnit
         };
         this.userData = {
             active: true;
             usingChildren !: false;
-            sampleType: "AUTO",
+            sampleType: "AUTO";
             businessUnit: this.businessUnit
         };
     }

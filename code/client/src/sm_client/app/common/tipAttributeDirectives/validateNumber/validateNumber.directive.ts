@@ -8,7 +8,7 @@ import { AngularDataService } from "../../dataservice/angularDataService.service
     standalone: true
 })
 export class ValidateNumber{
-  vari: any,
+  vari: any;
   @Input() min: string;
   @Input() max: string;
 

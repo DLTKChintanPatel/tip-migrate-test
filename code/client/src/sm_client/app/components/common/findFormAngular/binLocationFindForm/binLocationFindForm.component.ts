@@ -20,7 +20,7 @@ import { BinLocationDTO } from 'src/sm_client/app/common/dataservice/domain/binL
         CommonModule,
         FormsModule,
         FindFormComponent,
-        FindFormGridComponent;
+        FindFormGridComponent,
         FindFormButtonRowComponent
     ]
 })
@@ -61,13 +61,13 @@ export class BinLocationFindFormComponent implements OnInit {
     getGridColumns() {
         let columns : TipGridColumn[]= [
             {
-                alignment: 'center',
-                dataField: 'binLocationCode',
+                alignment: 'center';
+                dataField: 'binLocationCode';
                 caption: this.lang.BIN_LOCATION
             },
             {
-                alignment: 'center',
-                dataField: 'binLocationCodeDesc',
+                alignment: 'center';
+                dataField: 'binLocationCodeDesc';
                 caption: this.lang.DESCRIPTION
             }
 
@@ -79,8 +79,8 @@ export class BinLocationFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params : BinLocationDTO = {
-            binLocationCode: this.findFormData.binLocationCode,
-            binLocationCodeDesc: this.findFormData.binLocationCodeDesc,
+            binLocationCode: this.findFormData.binLocationCode;
+            binLocationCodeDesc: this.findFormData.binLocationCodeDesc;
             locationCode: ""
         };
         this.angularDataService.findBinLocList( params ).subscribe( data =>{

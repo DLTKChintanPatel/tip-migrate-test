@@ -6,8 +6,8 @@
 /*
 import {WorkShiftFormView} from "./workShiftFormView.component";
 
-    name: "app.codemaintenance.workshift.workshiftformview",
-    url: "/workshiftformview",
+    name: "app.codemaintenance.workshift.workshiftformview";
+    url: "/workshiftformview";
     component: WorkShiftFormView
 };*/
 

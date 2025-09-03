@@ -6,8 +6,8 @@
 /*
 import {NcVoidFormView} from './ncVoidFormView.component';
 
-  name: "app.ncvoid.ncvoidform",
-  url: "/ncvoidform",
+  name: "app.ncvoid.ncvoidform";
+  url: "/ncvoidform";
   component: NcVoidFormView
 };*/
 

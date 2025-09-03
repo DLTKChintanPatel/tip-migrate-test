@@ -13,7 +13,7 @@ import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBa
   templateUrl: './tipSfeIncompleteOperation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

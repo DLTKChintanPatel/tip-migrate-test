@@ -51,13 +51,13 @@ export class CapabilityCodeDomain extends EventQueueService<CapabilityCodeDomain
         this.queryData = {
             active: true;
             usingChildren: false;
-            statusCode: "",
+            statusCode: "";
             statusDesc: ""
         };
         this.userData = {
             active: true;
             usingChildren: false;
-            statusCode: "",
+            statusCode: "";
             statusDesc: ""
         };
         this.recordEdited = false;
@@ -166,13 +166,13 @@ export class CapabilityCodeDomain extends EventQueueService<CapabilityCodeDomain
         this.queryData = {
             active: true;
             usingChildren !: false;
-            statusCode: "",
+            statusCode: "";
             statusDesc: ""
         };
         this.userData = {
             active: true;
             usingChildren !: false;
-            statusCode: "",
+            statusCode: "";
             statusDesc: ""
         };
     }

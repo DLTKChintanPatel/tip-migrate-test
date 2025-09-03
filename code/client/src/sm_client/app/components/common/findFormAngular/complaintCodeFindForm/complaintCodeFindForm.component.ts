@@ -19,7 +19,7 @@ import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,
         FormsModule
     ]
 })

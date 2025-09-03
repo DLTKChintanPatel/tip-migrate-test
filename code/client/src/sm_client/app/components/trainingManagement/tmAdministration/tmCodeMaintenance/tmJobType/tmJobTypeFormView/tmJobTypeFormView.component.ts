@@ -17,7 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 	templateUrl: './tmJobTypeFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
   })
@@ -89,9 +89,9 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 
     getNewTmJobCodeRecord(): TmJobCode {
         return {
-            businessUnit: this.userData.businessUnit,
-            RStatus: 'A',
-            jobCode: "",
+            businessUnit: this.userData.businessUnit;
+            RStatus: 'A';
+            jobCode: "";
             jobCodeDesc: ""
         }
     }

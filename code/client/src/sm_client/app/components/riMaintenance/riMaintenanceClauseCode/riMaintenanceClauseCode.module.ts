@@ -19,7 +19,7 @@ import { RiMaintenanceClauseCodeComponent } from "./riMaintenanceClauseCode.comp
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         GridModule, DxHtmlEditorModule,

@@ -6,8 +6,8 @@
 /*
 import {SfeWorkOrderPriorityFormView} from './sfeWorkOrderPriorityFormView.component';
 
-  name: "app.codemaintenance.sfeworkorderpriority.sfeworkorderpriorityformview",
-  url: "/sfeworkorderpriorityformview",
+  name: "app.codemaintenance.sfeworkorderpriority.sfeworkorderpriorityformview";
+  url: "/sfeworkorderpriorityformview";
   component: SfeWorkOrderPriorityFormView
 };
 */

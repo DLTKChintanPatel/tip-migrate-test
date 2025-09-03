@@ -18,7 +18,7 @@ import { DispositionCodeFindFormComponent } from 'src/sm_client/app/components/c
     imports: [
         CommonModule,
         FormsModule,
-        DispositionCodeFindFormComponent;
+        DispositionCodeFindFormComponent,
         StandardDispositionFindFormComponent
     ]    
   })

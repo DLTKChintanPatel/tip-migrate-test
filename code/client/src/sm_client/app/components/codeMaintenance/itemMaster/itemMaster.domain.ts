@@ -29,10 +29,10 @@ export type CustomerMasterDomainEventTypes = DomainEventTypes
     | 'RELOAD_ITEM_MASTER_LIST';
 
 type HeaderDataType = {
-    partNumber?: string;
-    partDesc?: string;
-    manufacturingPlanRequired?: string;
-    planningApprovalType?: string;
+    partNumber?: string,
+    partDesc?: string,
+    manufacturingPlanRequired?: string,
+    planningApprovalType?: string,
     planningApprovalTypeList?: string[]
 }
 

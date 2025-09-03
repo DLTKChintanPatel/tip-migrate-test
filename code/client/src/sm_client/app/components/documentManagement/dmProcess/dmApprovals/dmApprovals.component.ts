@@ -40,12 +40,12 @@ export type changeApprType = {
 @Component({
     selector: 'dm-approvals',
     templateUrl: './dmApprovals.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         TipAttachmentBarComponent
     ]
 })
@@ -265,7 +265,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     addRequirement(): void {
         this.addApprovalGrp = true;
         this.domain.reassignFindFormSettings = {
-            fromModule: "DM_APPROVALS",
+            fromModule: "DM_APPROVALS";
             context: this
         }
         this.domain.reassignFindForm.loadComponent().then(element => {

@@ -76,12 +76,12 @@ export class WorkOrderTypeDomain extends EventQueueService<WorkOrderTypeEventTyp
         this.active = true;
         this.queryData = {
             usingChildren: false;
-            workOrderType: "",
+            workOrderType: "";
             workOrderTypeDesc: ""
         };
         this.userData = {
             usingChildren: false;
-            workOrderType: "",
+            workOrderType: "";
             workOrderTypeDesc: ""
         };
         this.recordEdited = false;

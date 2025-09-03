@@ -6,8 +6,8 @@
 /*
 import {Bodytext} from './bodytext.component';
 
-    name: "app.suppliermanagement.suppliercommadmin.bodytext",
-    url: "/bodytext",
+    name: "app.suppliermanagement.suppliercommadmin.bodytext";
+    url: "/bodytext";
     component: Bodytext
 };*/
 

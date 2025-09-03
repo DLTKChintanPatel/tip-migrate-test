@@ -28,7 +28,7 @@ import { CommonModule } from '@angular/common';
         FormsModule, 
         GenericCodeMaintenanceQueryComponent, 
         GenericCodeMaintenanceQueryButtonRowComponent,
-        CountryCodeFindFormComponent;
+        CountryCodeFindFormComponent,
         TipInfoDrilldownComponent
     ]
 })
@@ -53,8 +53,8 @@ export class CountryCodeQuery extends BaseComponentController {
 
     queryData() {
         let params: CountryCodeQueryRequestDTO = {
-            countryCode: this.domain.userData.countryCode,
-            countryName: this.domain.userData.countryName,
+            countryCode: this.domain.userData.countryCode;
+            countryName: this.domain.userData.countryName;
             rstatus: this.domain.userData.rstatus
         };
 

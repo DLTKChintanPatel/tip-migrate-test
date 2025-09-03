@@ -6,9 +6,9 @@
 /*
 import {NcVoid} from './ncVoid.component';
 
-  name: "app.ncvoid",
-  url: "/ncvoid",
-  component: NcVoid;
+  name: "app.ncvoid";
+  url: "/ncvoid";
+  component: NcVoid,
   abstract: true
 };*/
 

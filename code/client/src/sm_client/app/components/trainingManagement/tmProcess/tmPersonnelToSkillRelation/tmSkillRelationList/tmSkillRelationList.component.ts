@@ -52,7 +52,7 @@ export interface FrequencyObject {
         TipDateFieldModule,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         SkillLevelFindFormComponent
     ]    
 })

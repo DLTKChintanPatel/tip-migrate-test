@@ -6,9 +6,9 @@
 /*
 import { CorrectiveActionComponent } from "./correctiveAction.component";
 
-  name: "app.correctiveaction",
-  url: "/correctiveaction",
-  component: CorrectiveActionComponent;
+  name: "app.correctiveaction";
+  url: "/correctiveaction";
+  component: CorrectiveActionComponent,
   abstract: true
 };*/
 

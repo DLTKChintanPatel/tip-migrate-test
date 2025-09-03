@@ -6,9 +6,9 @@
 /*
 import { SmStatusUpdateComponent } from "./smStatusUpdate.component";
 
-  name: "app.suppliermaster.smstatusupdate",
-  url: "/smstatusupdate",
-  component: SmStatusUpdateComponent;
+  name: "app.suppliermaster.smstatusupdate";
+  url: "/smstatusupdate";
+  component: SmStatusUpdateComponent,
   params: {
     "data" : null
   }

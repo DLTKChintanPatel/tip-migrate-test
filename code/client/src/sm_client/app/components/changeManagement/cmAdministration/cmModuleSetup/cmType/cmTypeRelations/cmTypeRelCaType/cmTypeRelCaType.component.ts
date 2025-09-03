@@ -25,7 +25,7 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     templateUrl: './cmTypeRelCaType.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

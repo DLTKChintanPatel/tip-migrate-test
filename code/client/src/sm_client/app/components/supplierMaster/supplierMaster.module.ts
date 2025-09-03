@@ -60,7 +60,7 @@ import { SupplierMasterAuditTrailModule } from "./supplierMasterAuditTrail/Suppl
         SmAssociatedDocumentsModule,
         SmAssociatedSubtiersModule,
         SmRatingHistoryModule,
-        SupplierMasterAuditTrailModule;
+        SupplierMasterAuditTrailModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

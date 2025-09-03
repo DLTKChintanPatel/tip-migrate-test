@@ -24,7 +24,7 @@ import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleType
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         DownloadModuleTypeSettingsComponent
     ]
 })

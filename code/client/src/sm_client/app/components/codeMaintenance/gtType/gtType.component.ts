@@ -26,7 +26,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule;
+        FormsModule,
         TipAttachmentBarComponent
     ],  })
 export class GtType extends GtTypeCommonController implements OnInit, OnDestroy {
@@ -83,7 +83,7 @@ export class GtType extends GtTypeCommonController implements OnInit, OnDestroy 
 
     getToolFamilyList() {
         let params: GtToolFamilyRequestDTO = {
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             rstatus: "A"
         };
         this.gtTypeService.getToolFamilyList(params).subscribe( data => {

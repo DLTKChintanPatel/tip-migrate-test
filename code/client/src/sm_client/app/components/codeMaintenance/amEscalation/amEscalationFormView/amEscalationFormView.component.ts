@@ -26,7 +26,7 @@ import { FormsModule } from '@angular/forms';
     GenericCodeMaintenanceFormViewComponent,
     LoginIdFindFormModule,
     TipDateFieldModule,
-    FormsModule;
+    FormsModule,
     LoginIdFindFormComponent
   ]
 })

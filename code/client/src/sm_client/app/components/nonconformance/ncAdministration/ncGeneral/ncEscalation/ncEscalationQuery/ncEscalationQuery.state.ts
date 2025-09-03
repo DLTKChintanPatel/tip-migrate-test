@@ -6,8 +6,8 @@
 /*
 import {NcEscalationQuery} from './ncEscalationQuery.component';
 
-  name: "app.ncescalation.ncescalationquery",
-  url: "/ncescalationquery",
+  name: "app.ncescalation.ncescalationquery";
+  url: "/ncescalationquery";
   component: NcEscalationQuery
 };*/
 

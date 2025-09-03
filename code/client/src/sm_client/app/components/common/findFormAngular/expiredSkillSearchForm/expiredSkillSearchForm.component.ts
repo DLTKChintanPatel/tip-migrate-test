@@ -19,7 +19,7 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
     imports: [
         CommonModule,
         FindFormComponent,
-        FindFormGridComponent;
+        FindFormGridComponent,
         FindFormButtonRowComponent,        FormsModule
     ]
 })

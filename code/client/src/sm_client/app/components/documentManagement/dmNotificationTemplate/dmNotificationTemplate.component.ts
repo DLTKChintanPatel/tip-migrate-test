@@ -10,10 +10,10 @@ import { GenericNotificationTemplate } from "src/sm_client/app/components/codeMa
 @Component({
     selector: 'dm-notification-template',
 	templateUrl: './dmNotificationTemplate.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         GenericNotificationTemplate
     ],})
 export class DmNotificationTemplate extends BaseComponentController implements OnInit, OnDestroy {

@@ -30,12 +30,12 @@ export type TipGridDxTemplates = {
 @Component({
 	selector: 'tip-grid',
 	templateUrl: './grid.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule,
         DxDataGridModule,
-        DxButtonModule;
+        DxButtonModule,
         TipListCommonConfigComponent
     ],})
 export class GridComponent implements OnInit, OnChanges {
@@ -431,8 +431,8 @@ export class GridComponent implements OnInit, OnChanges {
 				setTimeout(() => {
 					const row: TipPaginatedGridRowMetaData = {
 						rowKey: this.currentGridState.pageData.get(0)[0][this.currentGridState.rowKeyProperty],
-						rowIndex:  0;
-						pageIndex:  0;
+						rowIndex: 0;
+						pageIndex: 0;
 						rowData: this.currentGridState.pageData.get(0)[0]
 					}
 					this.selectGridPageRows([row], false, false, true);
@@ -471,9 +471,9 @@ export class GridComponent implements OnInit, OnChanges {
             // standard gridDoubleClick doesn't work, as we need both single & double click.
             // the only difference is whether or not we navigate to the new page
 			const rowMetaData: TipPaginatedGridRowMetaData = {
-				rowKey: e.key,
+				rowKey: e.key;
 				rowIndex: this.getCurrentPageRowIndexesByRowKeys([e.key])[0],
-				pageIndex: this.currentGridState.currentPageIndex,
+				pageIndex: this.currentGridState.currentPageIndex;
 				rowData: e.data
 			}
 
@@ -581,9 +581,9 @@ export class GridComponent implements OnInit, OnChanges {
 			}
 			const recordToBeSelected = pageData.get(deletedRow.pageIndex)[newRowIndex];
 			const recMetaData: TipPaginatedGridRowMetaData = {
-				rowKey: recordToBeSelected[this.currentGridState.rowKeyProperty],
+				rowKey: recordToBeSelected[this.currentGridState.rowKeyProperty];
 				rowData: recordToBeSelected;
-				pageIndex: deletedRow.pageIndex,
+				pageIndex: deletedRow.pageIndex;
 				rowIndex: newRowIndex
 			}
 			
@@ -635,8 +635,8 @@ export class GridComponent implements OnInit, OnChanges {
 			if (!exists) {
 				const rowIndex = this.currentGridState.pageData.get(newSelectedRow.pageIndex).findIndex(row => row[this.currentGridState.rowKeyProperty] === newSelectedRow.rowKey);
 				allSelectedRows.push({ 
-					rowKey: newSelectedRow.rowKey,
-					pageIndex: newSelectedRow.pageIndex,
+					rowKey: newSelectedRow.rowKey;
+					pageIndex: newSelectedRow.pageIndex;
 					rowIndex: rowIndex;
 					rowData: this.currentGridState.pageData.get(newSelectedRow.pageIndex)[rowIndex]
             	});
@@ -663,9 +663,9 @@ export class GridComponent implements OnInit, OnChanges {
 		this.currentGridState.selectedHeaderRowIndex = selectedRow.rowIndex; 
 		this.currentGridState.selectedHeaderRowPageIndex = selectedRow.pageIndex;
 		this.currentGridState.selectedHeaderRow = { 
-			rowKey: selectedRow.rowKey,
-			pageIndex: selectedRow.pageIndex,
-			rowIndex: selectedRow.rowIndex,
+			rowKey: selectedRow.rowKey;
+			pageIndex: selectedRow.pageIndex;
+			rowIndex: selectedRow.rowIndex;
 			rowData: selectedRow.rowData 
 		};
 

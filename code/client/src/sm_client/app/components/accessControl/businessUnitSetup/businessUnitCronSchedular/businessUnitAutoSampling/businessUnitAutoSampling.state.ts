@@ -6,9 +6,9 @@
 /*
 import { BusinessUnitAutoSamplingComponent } from "./businessUnitAutoSampling.component";
 
-    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitautosampling',
-    url: '/businessunitautosampling',
-    component: BusinessUnitAutoSamplingComponent;
+    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitautosampling';
+    url: '/businessunitautosampling';
+    component: BusinessUnitAutoSamplingComponent,
     abstract: true
 }*/
 

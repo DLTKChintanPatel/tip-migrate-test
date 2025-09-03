@@ -21,7 +21,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 	templateUrl: './ncTypeSetupComments.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        FormsModule
     ]    
   })

@@ -13,7 +13,7 @@ import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/c
 
 @NgModule({
     imports: [
-        GenericCodeMaintenanceListModule;
+        GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         ContractToLocationRelationList

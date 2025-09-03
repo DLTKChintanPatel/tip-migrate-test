@@ -6,8 +6,8 @@
 /*
 import { SpecificCriteriaReview } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteriaReview/specificCriteriaReview.component';
 
-  name: "app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritreview",
-  url: "/workorderstepspeccritreview",
+  name: "app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritreview";
+  url: "/workorderstepspeccritreview";
   component: SpecificCriteriaReview
 };
 

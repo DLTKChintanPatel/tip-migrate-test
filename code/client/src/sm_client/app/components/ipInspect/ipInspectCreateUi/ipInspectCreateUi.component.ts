@@ -21,10 +21,10 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 @Component({
     selector: 'ip-inspect-create-ui',
     templateUrl: './ipInspectCreateUi.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         TipZoomMemoFormComponent
     ],})
 export class IpInspectCreateUi extends IpInspectCommonController implements OnInit, OnDestroy {

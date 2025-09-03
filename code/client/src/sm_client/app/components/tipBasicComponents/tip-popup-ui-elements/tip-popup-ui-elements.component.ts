@@ -16,13 +16,13 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 @Component({
   selector: 'tip-popup-ui-elements',
   templateUrl: './tip-popup-ui-elements.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         TipDateFieldModule,
         DxHtmlEditorModule,
         FormsModule,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         TipAttributeDirectivesModule
     ],})
 

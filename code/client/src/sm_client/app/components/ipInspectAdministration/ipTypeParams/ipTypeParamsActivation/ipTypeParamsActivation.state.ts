@@ -6,8 +6,8 @@
 /*
 import { IpTypeParamsActivation } from './iptypeParamsActivation.component';
 
-  name: "app.iptypeparams.iptypeparamsactivation",
-  url: "/iptypeparamsactivation",
+  name: "app.iptypeparams.iptypeparamsactivation";
+  url: "/iptypeparamsactivation";
   component: IpTypeParamsActivation
 };*/
 

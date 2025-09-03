@@ -7,8 +7,8 @@
 'use strict';
 import { TcSessionVariables } from "./tcSessionVariables.component";
 
-  name: "app.tcsessionvariables",
-  url: "/tcsessionvariables",
+  name: "app.tcsessionvariables";
+  url: "/tcsessionvariables";
   component: TcSessionVariables
 };*/
 

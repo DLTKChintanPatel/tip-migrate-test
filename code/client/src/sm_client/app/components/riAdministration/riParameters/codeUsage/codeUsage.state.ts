@@ -6,8 +6,8 @@
 /*
 import {Codeusage} from './codeusage.component';
 
-  name: "app.riparameters.codeusage",
-  url: "/codeusage",
+  name: "app.riparameters.codeusage";
+  url: "/codeusage";
   component: Codeusage
 };*/
 

@@ -27,7 +27,7 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
     DxTextBoxModule,
-    GridComponent;
+    GridComponent,
     CountryCodeFindFormComponent
   ]
 })

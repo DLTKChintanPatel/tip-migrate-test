@@ -19,7 +19,7 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })

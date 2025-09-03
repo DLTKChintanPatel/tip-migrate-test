@@ -6,9 +6,9 @@
 /*
 import { NcTypeSetupCodeUsage } from './ncTypeSetupCodeUsage.component';
 
-  name: "app.nctypesetup.nctypesetupcodeusage",
-  url: "/nctypesetup/nctypesetupcodeusage",
-  component: NcTypeSetupCodeUsage;
+  name: "app.nctypesetup.nctypesetupcodeusage";
+  url: "/nctypesetup/nctypesetupcodeusage";
+  component: NcTypeSetupCodeUsage,
   abstract: true
 };*/
 

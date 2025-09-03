@@ -15,7 +15,7 @@ import { KeyValueDTO } from 'src/sm_client/app/common/dataservice/dto/keyValueDT
   templateUrl: './tipInfoDrilldown.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

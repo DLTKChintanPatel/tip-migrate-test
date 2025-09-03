@@ -35,7 +35,7 @@ import { Router } from '@angular/router';
         CommonModule,
         FormsModule,
         TipPivotGridComponent,
-        QueryBuilderComponent;
+        QueryBuilderComponent,
         GridComponent
     ]
 })

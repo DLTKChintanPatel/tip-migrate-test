@@ -6,8 +6,8 @@
 /*
 import { SfeTestInspectListComponent } from "./sfeTestInspectList.component";
 
-  name: "app.shopfloorexecution.sfetestinspect.sfetestinspectlist",
-  url: "/sfetestinspectlist",
+  name: "app.shopfloorexecution.sfetestinspect.sfetestinspectlist";
+  url: "/sfetestinspectlist";
   component: SfeTestInspectListComponent
 };*/
 

@@ -17,7 +17,7 @@ import { PlanningApprovalTypeCommonController } from "./planningApprovalTypeComm
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ],})
 export class PlanningApprovalTypeComponent extends PlanningApprovalTypeCommonController  implements OnInit, OnDestroy {

@@ -43,7 +43,7 @@ interface ExtendedGtPreventMaintenance extends GtPreventMaintenance {
         FormsModule,
         SupplierFindFormComponent,
         ProcedureCodeFindFormComponent,
-        MaintenanceDetailsComponent;
+        MaintenanceDetailsComponent,
         TipDownloadFileComponent
     ]
 })

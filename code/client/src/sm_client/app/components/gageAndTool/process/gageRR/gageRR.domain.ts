@@ -137,13 +137,13 @@ export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any>
     getTabSettings() {
         return [
             {
-                title: 'QUERY',
-                url: 'query',
+                title: 'QUERY';
+                url: 'query';
                 name: 'query'
             },
             {
-                title: 'LIST',
-                url: 'list',
+                title: 'LIST';
+                url: 'list';
                 name: 'list'
             }]
     }

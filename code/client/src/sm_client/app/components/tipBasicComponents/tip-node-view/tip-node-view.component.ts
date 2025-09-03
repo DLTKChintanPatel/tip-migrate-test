@@ -31,7 +31,7 @@ export type IconClickEvent = {
   standalone: true
 })
 export class TipNodeViewComponent{
-	@Input() data: TipChartNode,
+	@Input() data: TipChartNode;
 	@Output() nodeClicked = new EventEmitter<NodeClickEvent>();
 	@Output() iconClicked = new EventEmitter<IconClickEvent>();
 	@ViewChild("chartContainer") chartContainer: ElementRef;

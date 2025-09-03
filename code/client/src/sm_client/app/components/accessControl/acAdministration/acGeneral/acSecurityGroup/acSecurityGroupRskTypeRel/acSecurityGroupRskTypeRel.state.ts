@@ -8,8 +8,8 @@
 
 import { AcSecurityGroupRskTypeRelComponent } from "./acSecurityGroupRskTypeRel.component";
 
-  name: "app.accesscontrol.acsecuritygroup.acsecuritygrouprsktyperel",
-  url: "/acsecuritygrouprsktyperel",
+  name: "app.accesscontrol.acsecuritygroup.acsecuritygrouprsktyperel";
+  url: "/acsecuritygrouprsktyperel";
   component: AcSecurityGroupRskTypeRelComponent
 };*/
 

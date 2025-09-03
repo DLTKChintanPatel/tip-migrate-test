@@ -6,9 +6,9 @@
 /*
 import {ConsumableItem} from './consumableItem.component';
 
-  name: "app.consumableitem",
-  url: "/consumableitem",
-  component: ConsumableItem;
+  name: "app.consumableitem";
+  url: "/consumableitem";
+  component: ConsumableItem,
   abstract: true
 };*/
 

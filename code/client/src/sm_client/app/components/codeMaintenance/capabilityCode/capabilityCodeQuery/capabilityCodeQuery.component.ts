@@ -41,8 +41,8 @@ export class CapabilityCodeQuery extends BaseComponentController {
 
     queryData() {
         let params: CapabilityCodesListRequestDTO = {
-            statusCode: this.domain.userData.statusCode,
-            statusDesc: this.domain.userData.statusDesc,
+            statusCode: this.domain.userData.statusCode;
+            statusDesc: this.domain.userData.statusDesc;
             businessUnit: this.userData.businessUnit
         };
 

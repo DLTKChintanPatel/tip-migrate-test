@@ -13,9 +13,9 @@ type AllowedTypes = 'date' | 'datetime'
   selector: 'tip-date-field',
   templateUrl: './tip-date-field.component.html',
   styleUrls: ['./tip-date-field.component.scss'],
-  standalone: true,
+  standalone: true;
   imports: [
-    CommonModule;
+    CommonModule,
     DxDateBoxModule
   ]
 })

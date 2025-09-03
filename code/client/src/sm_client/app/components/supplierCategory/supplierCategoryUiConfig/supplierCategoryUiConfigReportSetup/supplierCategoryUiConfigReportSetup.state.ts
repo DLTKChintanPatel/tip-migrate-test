@@ -8,8 +8,8 @@ import { SmCurrentRatingComponent } from "../../../supplierMaster/smCurrentRatin
 import { SmGeneralComponent } from "../../../supplierMaster/smGeneral/smGeneral.component";
 import { SmReportSetupComponent } from "../../../supplierMaster/smReportSetup/smReportSetup.component";
 
-    name: "app.suppliercategory.suppliercategoryuiconfig.reportsetup",
-    url: "/reportsetup",
+    name: "app.suppliercategory.suppliercategoryuiconfig.reportsetup";
+    url: "/reportsetup";
     component: SmReportSetupComponent
   };
 */

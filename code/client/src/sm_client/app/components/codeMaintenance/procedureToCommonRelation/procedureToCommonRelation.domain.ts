@@ -53,13 +53,13 @@ export class ProcedureToCommonRelationDomain extends EventQueueService<Procedure
 
     clear () {
         this.queryData = {
-            commRefNum: '',
-            commDesc: '',
+            commRefNum: '';
+            commDesc: '';
             usingChildren: false
         };
         this.userData = {
-            commRefNum: '',
-            commDesc: '',
+            commRefNum: '';
+            commDesc: '';
             usingChildren: false
         };
         this.recordEdited = false;
@@ -166,13 +166,13 @@ export class ProcedureToCommonRelationDomain extends EventQueueService<Procedure
 
     clearQueryData(){
         this.queryData = {
-            commRefNum: '',
-            commDesc: '',
+            commRefNum: '';
+            commDesc: '';
             usingChildren: false
         };
         this.userData = {
-            commRefNum: '',
-            commDesc: '',
+            commRefNum: '';
+            commDesc: '';
             usingChildren: false
         };
     }

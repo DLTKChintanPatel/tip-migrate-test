@@ -6,8 +6,8 @@
 /*
 import {ReorderPoint} from './reorderPoint.component';
 
-  name: "app.codemaintenance.reorderpoint",
-  url: "/reorderpoint",
+  name: "app.codemaintenance.reorderpoint";
+  url: "/reorderpoint";
   component: ReorderPoint
 };*/
 

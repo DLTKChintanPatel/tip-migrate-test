@@ -16,7 +16,7 @@ import { IpCommonCriteriaController } from "./ipCommonCriteriaController";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })

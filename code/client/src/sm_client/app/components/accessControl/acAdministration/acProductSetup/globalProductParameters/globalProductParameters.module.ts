@@ -22,7 +22,7 @@ import { GlobalProductParametersDmViewerListModule } from "./globalProductParame
     GlobalProductParametersHistoryModule,
     GlobalProductParametersCompanySetupModule,
     GlobalProductParametersPasswordRequirementsModule,
-    GlobalProductParametersDmViewerListModule;
+    GlobalProductParametersDmViewerListModule,
     // MIGRATION: Angular Router will be configured separately
     RouterModule.forChild([
   {

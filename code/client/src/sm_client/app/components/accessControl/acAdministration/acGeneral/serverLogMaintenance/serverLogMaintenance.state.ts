@@ -6,8 +6,8 @@
 /*
 import { ServerLogMaintenance } from "./serverLogMaintenance.component";
 
-    name: 'app.accesscontrol.serverlogmaintenance',
-    url: '/serverlogmaintenance',
+    name: 'app.accesscontrol.serverlogmaintenance';
+    url: '/serverlogmaintenance';
     component: ServerLogMaintenance
 }*/
 

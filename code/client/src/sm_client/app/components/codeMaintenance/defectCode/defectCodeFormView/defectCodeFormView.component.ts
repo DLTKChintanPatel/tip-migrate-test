@@ -18,7 +18,7 @@ import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice
     templateUrl: './defectCodeFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

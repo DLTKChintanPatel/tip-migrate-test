@@ -70,9 +70,9 @@ export class SupplierStatusDomain extends EventQueueService<SupplierStatusDomain
         this.queryData = {
             active: true;
             usingChildren: false;
-            statusCode: "",
-            supplierStatus: "",
-            statusDesc: "",
+            statusCode: "";
+            supplierStatus: "";
+            statusDesc: "";
             appliesToSupplier: null;
             appliesToPart: null;
             appliesToCommodity: null
@@ -80,9 +80,9 @@ export class SupplierStatusDomain extends EventQueueService<SupplierStatusDomain
         this.userData = {
             active: true;
             usingChildren: false;
-            statusCode: "",
-            supplierStatus: "",
-            statusDesc: "",
+            statusCode: "";
+            supplierStatus: "";
+            statusDesc: "";
             appliesToSupplier: null;
             appliesToPart: null;
             appliesToCommodity: null
@@ -194,9 +194,9 @@ export class SupplierStatusDomain extends EventQueueService<SupplierStatusDomain
         this.queryData = {
             active: true;
             usingChildren !: false;
-            statusCode: "",
-            supplierStatus: "",
-            statusDesc: "",
+            statusCode: "";
+            supplierStatus: "";
+            statusDesc: "";
             appliesToSupplier: null;
             appliesToPart: null;
             appliesToCommodity: null

@@ -37,7 +37,7 @@ interface DisabledState {
     imports: [CommonModule,
         FormsModule,
         GridComponent,
-        ReassigneeFindFormComponent;
+        ReassigneeFindFormComponent,
         NotificationTemplateFindFormComponent],})
 export class PlanningApprovalTypeFormViewComponent extends PlanningApprovalTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
 	@ViewChild(GridComponent) dataGrid: GridComponent;

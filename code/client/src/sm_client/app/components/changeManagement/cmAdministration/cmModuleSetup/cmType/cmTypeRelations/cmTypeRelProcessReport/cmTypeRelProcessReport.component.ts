@@ -26,7 +26,7 @@ import { CmProcessReportListResponseDTO } from 'src/sm_client/app/common/dataser
     templateUrl: './cmTypeRelProcessReport.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

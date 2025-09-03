@@ -10,6 +10,7 @@ import { BinLocationDomain } from './binLocation.domain'
 export class BinLocationCommonController extends BaseComponentController {
 
     domain: BinLocationDomain;
+
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, binLocationDomain: BinLocationDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, binLocationDomain, tipSharedService);
         this.domain = binLocationDomain;

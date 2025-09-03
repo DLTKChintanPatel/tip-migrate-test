@@ -19,7 +19,7 @@ import {AcExportClassificationSaveRequestDTO} from "src/sm_client/app/common/dat
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })

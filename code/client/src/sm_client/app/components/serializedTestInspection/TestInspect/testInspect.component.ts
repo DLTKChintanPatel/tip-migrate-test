@@ -13,7 +13,7 @@ import { TestInspectCommonController } from "./testInspectCommon.controller";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })

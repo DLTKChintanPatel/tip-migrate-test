@@ -176,7 +176,7 @@ export class ProjectToNcrApprovalRelationDomain extends EventQueueService<Projec
 type ProjectToNcrApprovalRelationQueryType = {
     active?: boolean,
     usingChildren?: boolean,
-    project?: string;
-    contract?: string;
+    project?: string,
+    contract?: string,
     priorityRating?: string
 }

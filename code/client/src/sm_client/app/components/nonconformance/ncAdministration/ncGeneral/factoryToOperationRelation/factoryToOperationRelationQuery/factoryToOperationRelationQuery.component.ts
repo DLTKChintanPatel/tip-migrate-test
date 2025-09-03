@@ -21,7 +21,7 @@ import { FormsModule } from '@angular/forms';
     imports: [
         FormsModule,
         GenericCodeMaintenanceQueryComponent,
-        FactoryFindFormComponent;
+        FactoryFindFormComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
   })
@@ -58,9 +58,9 @@ export class FactoryToOperationRelationQuery extends BaseComponentController imp
 
     queryData(){
         let params : FactoryListRequestDTO = {
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             factoryCode: this.domain.userData.factoryCode ? this.domain.userData.factoryCode.toUpperCase() : "",
-            factoryDesc: this.domain.userData.factoryDesc ? this.domain.userData.factoryDesc : "",
+            factoryDesc: this.domain.userData.factoryDesc ? this.domain.userData.factoryDesc : "";
             queryLbu: this.domain.userData.usingChildren
         };
         this.factoryToOperationRelationQueryService.getNcFactoryList(params).subscribe(data => {

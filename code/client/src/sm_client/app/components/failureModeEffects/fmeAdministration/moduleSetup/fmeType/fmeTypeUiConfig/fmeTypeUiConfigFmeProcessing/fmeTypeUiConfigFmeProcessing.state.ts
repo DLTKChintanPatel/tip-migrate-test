@@ -6,8 +6,8 @@
 /*
 import { FmeProcessingComponent } from "src/sm_client/app/components/failureModeEffects/fmeProcessing/fmeProcessing.component";
 
-  name: "app.fmetype.fmetypeuiconfig.fmeprocessing",
-  url: "/fmeprocessing",
+  name: "app.fmetype.fmetypeuiconfig.fmeprocessing";
+  url: "/fmeprocessing";
   component: FmeProcessingComponent
 };*/
 

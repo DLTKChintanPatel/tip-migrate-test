@@ -27,7 +27,7 @@ import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/object
         CommonModule,
         DxHtmlEditorModule,
         FormsModule,
-        FindFormComponent;
+        FindFormComponent,
         FindFormGridComponent
     ]
 })

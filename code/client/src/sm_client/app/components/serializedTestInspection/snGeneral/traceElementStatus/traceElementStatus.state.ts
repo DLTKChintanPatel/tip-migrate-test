@@ -6,9 +6,9 @@
 /*
 import {TraceElementStatus} from './traceElementStatus.component';
 
-  name: "app.traceelementstatus",
-  url: "/traceelementstatus",
-  component: TraceElementStatus;
+  name: "app.traceelementstatus";
+  url: "/traceelementstatus";
+  component: TraceElementStatus,
   abstract: true
 };*/
 

@@ -6,9 +6,9 @@
 /*
 import { TmPersonnelMasterComponent } from "./tmPersonnelMaster.component";
 
-  name: "app.trainingmanagement.tmpersonnelmaster",
-  url: "/tmpersonnelmaster",
-  component: TmPersonnelMasterComponent;
+  name: "app.trainingmanagement.tmpersonnelmaster";
+  url: "/tmpersonnelmaster";
+  component: TmPersonnelMasterComponent,
   abstract: true
 };*/
 

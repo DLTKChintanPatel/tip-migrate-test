@@ -21,7 +21,7 @@ import { GSamplePlans } from 'src/sm_client/app/common/dataservice/domain/GSampl
     templateUrl: './sampleMethodToSampleSizeList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

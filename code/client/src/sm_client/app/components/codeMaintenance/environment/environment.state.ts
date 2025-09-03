@@ -4,7 +4,7 @@ import { Environment } from './environment.component';
 
 export const environmentRoute: Route = {
   path: 'environment',
-  component: Environment;
+  component: Environment,
   children: [] // Abstract state converted to parent route with children
 };
 

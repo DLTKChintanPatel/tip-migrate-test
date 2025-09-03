@@ -55,12 +55,12 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
     clear () {
         this.queryData = {
             active: true;
-            humanFactorCategory: "",
+            humanFactorCategory: "";
             humanFactorCategoryDesc: ""
         };
         this.userData = {
             active: true;
-            humanFactorCategory: "",
+            humanFactorCategory: "";
             humanFactorCategoryDesc: ""
         };
         this.recordEdited = false;
@@ -167,12 +167,12 @@ export class CaHumanFactoryCategoryDomain extends EventQueueService<CaHumanFacto
     clearQueryData(){
         this.queryData = {
             active: true;
-            humanFactorCategory: "",
+            humanFactorCategory: "";
             humanFactorCategoryDesc: ""
         };
         this.userData = {
             active: true;
-            humanFactorCategory: "",
+            humanFactorCategory: "";
             humanFactorCategoryDesc: ""
         };
     }

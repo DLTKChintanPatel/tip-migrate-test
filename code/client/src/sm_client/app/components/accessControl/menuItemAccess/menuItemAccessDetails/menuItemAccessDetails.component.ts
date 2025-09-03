@@ -51,7 +51,7 @@ export interface ExtendedAcMenuItemDTO extends AcMenuItemDTO {
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         TipDownloadFileComponent
     ]    
   })

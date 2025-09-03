@@ -71,7 +71,7 @@ interface TraceSerialGridRecod extends ChSerialMaster {
         TipZoomMemoFormComponent,        
         GridComponent,        
         FormsModule,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         TipTwoPaneFormComponent
     ]
 })
@@ -109,7 +109,7 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     paUpdatedComments: string[];
     isTraceByNone: boolean;
     isTraceBySerial !: boolean | string;
-    isTraceByLotDateHeat: boolean | string,
+    isTraceByLotDateHeat: boolean | string;
     serialMasterList: ChSerialMaster[];
     chTypeObject: ChType;
     sortableOptionsCriticalView !: TipUiSortableOptions;
@@ -2631,32 +2631,32 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     drilldownAuthor(): void {
         this.showInfoDrillDown(this.vari[0].AUTHOR, {
-            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
-            drilldownValue: this.chRecord.chAuthor,
+            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO;
+            drilldownValue: this.chRecord.chAuthor;
             businessUnit: this.chRecord.businessUnit
         });
     }
 
     drilldownSupervisor() {
         this.showInfoDrillDown(this.vari[0].WORK_SUPERVISOR, {
-            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-            drilldownValue: this.chRecord.workSupervisor,
+            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+            drilldownValue: this.chRecord.workSupervisor;
             businessUnit: this.chRecord.businessUnit
         });
     }
 
     drilldownBuyer() {
         this.showInfoDrillDown(this.vari[0].PART_BUYER, {
-            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.BUYER,
-            drilldownValue: this.chRecord.ncBuyer,
+            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.BUYER;
+            drilldownValue: this.chRecord.ncBuyer;
             businessUnit: this.chRecord.businessUnit
         });
     }
 
     drilldownPlanner() {
         this.showInfoDrillDown(this.vari[0].PART_PLANNER, {
-            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.PLANNER,
-            drilldownValue: this.chRecord.planner,
+            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.PLANNER;
+            drilldownValue: this.chRecord.planner;
             businessUnit: this.chRecord.businessUnit
         });
     }

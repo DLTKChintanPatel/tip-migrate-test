@@ -6,8 +6,8 @@
 /*
 import {ApprRejectQuery} from './apprRejectQuery.component';
 
-  name: "app.codemaintenance.apprreject.apprrejectquery",
-  url: "/apprrejectquery",
+  name: "app.codemaintenance.apprreject.apprrejectquery";
+  url: "/apprrejectquery";
   component: ApprRejectQuery
 };*/
 

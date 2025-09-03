@@ -22,10 +22,10 @@ import {TraceableIndenturedTreeView} from "src/sm_client/app/common/dataservice/
 @Component({
     selector: 'tc-manage-indenture-config',
     templateUrl: './tcManageIndentureConfig.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         TipAttachmentBarComponent
     ],})
 

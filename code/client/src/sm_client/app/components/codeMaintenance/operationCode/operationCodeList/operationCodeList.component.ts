@@ -29,7 +29,7 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
     templateUrl: './operationCodeList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],  })
 export class OperationCodeListComponent extends BaseComponentController implements OnInit, OnDestroy {

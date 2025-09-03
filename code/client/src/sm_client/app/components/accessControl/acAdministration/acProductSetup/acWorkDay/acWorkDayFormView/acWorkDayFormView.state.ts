@@ -6,8 +6,8 @@
 /*
 import {AcWorkDayFormView} from './acWorkDayFormView.component';
 
-  name: "app.accesscontrol.acworkday.acworkdayformview",
-  url: "/acworkdayformview",
+  name: "app.accesscontrol.acworkday.acworkdayformview";
+  url: "/acworkdayformview";
   component: AcWorkDayFormView
 };*/
 

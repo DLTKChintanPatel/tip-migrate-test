@@ -30,7 +30,7 @@ import {firstValueFrom} from "../../../../utils/observableUtils";
     templateUrl: './eventsPartNumberRelation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 export class EventsPartNumberRelationComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {

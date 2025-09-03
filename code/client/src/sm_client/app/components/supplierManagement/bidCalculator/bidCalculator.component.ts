@@ -33,7 +33,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
         FormsModule,
         DxTextBoxModule,
         TipDownloadFileComponent,
-        PartNumberFindFormComponent;
+        PartNumberFindFormComponent,
         SupplierFindFormComponent
     ],})
 export class BidCalculatorComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {

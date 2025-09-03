@@ -24,7 +24,7 @@ import { TipTaskPlanCommonModule } from 'src/sm_client/app/components/tipProcess
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TipZoomMemoFormModule,

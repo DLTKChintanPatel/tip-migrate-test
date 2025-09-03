@@ -24,7 +24,7 @@ import { TipTwoPaneFormComponent } from 'src/sm_client/app/components/common/tip
         FindFormButtonRowComponent,        
         FormsModule,
         FindFormTextAttachmentComponent,
-        TipTwoPaneFormComponent;
+        TipTwoPaneFormComponent,
         FindFormGridComponent
     ]
 })

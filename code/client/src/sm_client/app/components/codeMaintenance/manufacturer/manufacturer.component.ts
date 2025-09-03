@@ -19,7 +19,7 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })
@@ -151,7 +151,7 @@ export class Manufacturer extends ManufacturerCommonController implements OnInit
                 ...this.domain.currentSelectedRecord;
                 RStatus: reactivate ? 'A' : 'I'
             },
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             isNew: false
         };
 

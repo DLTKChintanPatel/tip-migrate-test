@@ -38,7 +38,7 @@ type ProcessReportOption = {
         FormsModule,
         TipAuditTrailComponent,
         TipDownloadFileComponent,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         TipEmailReportComponent
     ]
 })

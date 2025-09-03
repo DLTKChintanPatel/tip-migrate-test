@@ -24,7 +24,7 @@ import { caTypeUiConfigCaFollowUpModule } from "./uiConfigCaFollowUp/uiConfigCaF
         caTypeUiConfigCaIdentificationModule,
         caTypeUiConfigCaDiscrepancyModule,
         caTypeUiConfigCaCorrectiveActionModule,
-        caTypeUiConfigCaFollowUpModule;
+        caTypeUiConfigCaFollowUpModule,
         // caTypeUiConfigCaClosureModule removed - was empty class, not real NgModule
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([

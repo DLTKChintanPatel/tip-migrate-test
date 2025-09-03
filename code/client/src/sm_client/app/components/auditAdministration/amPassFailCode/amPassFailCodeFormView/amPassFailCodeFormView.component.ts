@@ -19,7 +19,7 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     GenericCodeMaintenanceFormViewComponent,
-    FormsModule;
+    FormsModule,
     CommonModule
   ]
 })

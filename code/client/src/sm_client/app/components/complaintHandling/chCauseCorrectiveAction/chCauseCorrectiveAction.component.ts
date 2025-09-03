@@ -56,7 +56,7 @@ export interface ChCcaExtendedDTO extends ChCca {
     standalone: true,
     imports: [
         CommonModule,
-        TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule;
+        TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule,
         TipAttachmentBarComponent
     ]    
 })
@@ -412,8 +412,8 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             return;
         }
         this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
-            drilldownValue: this.chLineItem.whoModified,
+            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO;
+            drilldownValue: this.chLineItem.whoModified;
             businessUnit: this.chLineItem.businessUnit
         });
     }
@@ -1611,30 +1611,30 @@ export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonCon
             let prevLine = this.chDataCopy.causeCorrectiveActions?.find(row => row.chCcaPk == savedLine.chCcaPk);
             if (causeAttachment && (!prevLine || savedLine.attachGrpCause != prevLine.attachGrpCause)) {
                 causeAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevLine ? prevLine.attachGrpCause : 0,
-                    attachmentGrp: savedLine.attachGrpCause ?? 0,
-                    moduleType: causeAttachment.settings.moduleType,
-                    businessUnit: causeAttachment.settings.businessUnit,
+                    prevAttachGrp: prevLine ? prevLine.attachGrpCause : 0;
+                    attachmentGrp: savedLine.attachGrpCause ?? 0;
+                    moduleType: causeAttachment.settings.moduleType;
+                    businessUnit: causeAttachment.settings.businessUnit;
                     seqSuppNum: savedLine.chsn?.toString(),
                     attachBarName: "Cause Description"
                 });
             }
             if (correctiveAttachment && (!prevLine || savedLine.attachGrpCorr != prevLine.attachGrpCorr)) {
                 correctiveAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevLine ? prevLine.attachGrpCorr : 0,
-                    attachmentGrp: savedLine.attachGrpCorr ?? 0,
-                    moduleType: correctiveAttachment.settings.moduleType,
-                    businessUnit: correctiveAttachment.settings.businessUnit,
+                    prevAttachGrp: prevLine ? prevLine.attachGrpCorr : 0;
+                    attachmentGrp: savedLine.attachGrpCorr ?? 0;
+                    moduleType: correctiveAttachment.settings.moduleType;
+                    businessUnit: correctiveAttachment.settings.businessUnit;
                     seqSuppNum: savedLine.chsn?.toString(),
                     attachBarName: "Corrective Action Description"
                 });
             }
             if (preventiveAttachment && (!prevLine || savedLine.attachGrpPrev != prevLine.attachGrpPrev)) {
                 preventiveAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevLine ? prevLine.attachGrpPrev : 0,
-                    attachmentGrp: savedLine.attachGrpPrev ?? 0,
-                    moduleType: preventiveAttachment.settings.moduleType,
-                    businessUnit: preventiveAttachment.settings.businessUnit,
+                    prevAttachGrp: prevLine ? prevLine.attachGrpPrev : 0;
+                    attachmentGrp: savedLine.attachGrpPrev ?? 0;
+                    moduleType: preventiveAttachment.settings.moduleType;
+                    businessUnit: preventiveAttachment.settings.businessUnit;
                     seqSuppNum: savedLine.chsn?.toString(),
                     attachBarName: "Preventive Action Description"
                 });

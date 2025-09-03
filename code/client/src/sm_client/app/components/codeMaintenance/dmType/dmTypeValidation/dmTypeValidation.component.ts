@@ -13,7 +13,7 @@ import { DmTypeService } from '../dmType.service';
     templateUrl: './dmTypeValidation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],  })
 export class DmTypeValidation extends DmTypeCommonController implements OnInit, OnDestroy  {

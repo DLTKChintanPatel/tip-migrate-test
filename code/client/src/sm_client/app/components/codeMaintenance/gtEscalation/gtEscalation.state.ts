@@ -4,7 +4,7 @@ import { GtEscalation } from './gtEscalation.component';
 
 export const gtEscalationRoute: Route = {
   path: 'gtescalation',
-  component: GtEscalation;
+  component: GtEscalation,
   children: [] // Abstract state converted to parent route with children
 };
 

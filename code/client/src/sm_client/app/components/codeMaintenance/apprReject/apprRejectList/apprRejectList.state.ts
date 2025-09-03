@@ -6,8 +6,8 @@
 /*
 import {ApprRejectList} from './apprRejectList.component';
 
-  name: "app.codemaintenance.apprreject.apprrejectlist",
-  url: "/apprrejectlist",
+  name: "app.codemaintenance.apprreject.apprrejectlist";
+  url: "/apprrejectlist";
   component: ApprRejectList
 }*/
 

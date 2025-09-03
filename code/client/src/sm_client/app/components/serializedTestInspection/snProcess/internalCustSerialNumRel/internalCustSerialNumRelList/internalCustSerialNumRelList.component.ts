@@ -20,7 +20,7 @@ import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNum
     templateUrl: './internalCustSerialNumRelList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

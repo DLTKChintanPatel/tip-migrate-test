@@ -19,7 +19,7 @@ import { ScheduleModule } from './schedule/schedule.module';
         FormsModule,
         AgentLogModule,
         ScheduleModule,
-        OptionsModule;
+        OptionsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

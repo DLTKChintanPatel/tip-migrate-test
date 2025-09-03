@@ -25,7 +25,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         TipInfoDrilldownModule,
         ReassigneeFindFormModule,
         DxHtmlEditorModule,
-        TipAttachmentBarModule;
+        TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

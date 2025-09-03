@@ -14,7 +14,7 @@ import { LazyLoadedChildHelper } from './../../../../../../../sharedTools/LazyLo
     templateUrl: './fmeNotification.html' ,
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

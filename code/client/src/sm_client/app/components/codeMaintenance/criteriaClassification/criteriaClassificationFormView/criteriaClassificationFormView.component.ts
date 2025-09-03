@@ -19,7 +19,7 @@ import * as lodash from 'lodash'
 	templateUrl: './criteriaClassificationFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

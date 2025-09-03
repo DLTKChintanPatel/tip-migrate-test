@@ -10,7 +10,7 @@ import { SafeHtml } from "@angular/platform-browser";
     templateUrl: "./specInstWithNoDataSegment.html",
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

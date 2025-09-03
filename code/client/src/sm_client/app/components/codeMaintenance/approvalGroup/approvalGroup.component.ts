@@ -13,7 +13,7 @@ import { ApprovalGroupCommonController } from "./approvalGroupCommon.controller"
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })

@@ -12,7 +12,7 @@ import {ExportClassificationFormView} from './exportClassificationFormView.compo
         FormsModule,
         TipTrimSpaceModule,
         CommonModule,
-        TipAttributeDirectivesModule;
+        TipAttributeDirectivesModule,
         ExportClassificationFormView]
 })
 class ExportClassificationFormViewModule { }

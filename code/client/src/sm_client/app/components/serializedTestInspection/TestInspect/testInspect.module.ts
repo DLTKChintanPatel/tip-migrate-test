@@ -16,7 +16,7 @@ import { TestInspectCreateModule } from "./testInspectCreate/testInspectCreate.m
     imports: [
         CommonModule,
         FormsModule,
-        TestInspectCreateModule;
+        TestInspectCreateModule,
         // TestInspectionNcCreateModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([

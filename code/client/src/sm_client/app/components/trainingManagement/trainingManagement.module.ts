@@ -23,7 +23,7 @@ import { TrainingManagementComponent } from './trainingManagement.component';
         TmCourseTemplateModule,
         TmPersonnelMasterModule,
         TmSetupModule,
-        TmClassSchedulingModule;
+        TmClassSchedulingModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TrainingManagementComponent

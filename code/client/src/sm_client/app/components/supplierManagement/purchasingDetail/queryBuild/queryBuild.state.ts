@@ -6,8 +6,8 @@
 /*
 import { QueryBuild } from "./queryBuild.component";
 
-    name: 'app.suppliermanagement.purchasingdetail.querybuild',
-    url: '/querybuild',
+    name: 'app.suppliermanagement.purchasingdetail.querybuild';
+    url: '/querybuild';
     component: QueryBuild
 }*/
 

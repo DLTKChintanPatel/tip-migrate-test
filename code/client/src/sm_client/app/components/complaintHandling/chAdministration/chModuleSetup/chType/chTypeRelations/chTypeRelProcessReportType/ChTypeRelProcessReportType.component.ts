@@ -28,7 +28,7 @@ import { ChTypeToProcessReportTypeDeleteRequestDTO } from 'src/sm_client/app/com
     templateUrl: './ChTypeRelProcessReportType.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

@@ -27,7 +27,7 @@ import {Column} from "devextreme/ui/data_grid";
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent;
+        GridComponent,
         FormsModule
     ]
 })

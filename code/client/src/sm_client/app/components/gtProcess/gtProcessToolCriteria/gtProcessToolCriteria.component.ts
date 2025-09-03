@@ -51,7 +51,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 @Component({
 	selector: 'gt-process-query',
 	templateUrl: './gtProcessToolCriteria.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         DxHtmlEditorModule,
@@ -64,7 +64,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         AssetNumberFindFormComponent,
         TipSkillValidationComponent,
         TipSkillLevelOverrideComponent,
-        TipAuditTrailComponent;
+        TipAuditTrailComponent,
         CritAssetUsageEntryComponent
     ],  })
 export class GtProcessToolCriteria extends GtProcessCommonController implements OnInit, OnDestroy {
@@ -1255,7 +1255,7 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         } 
 
         let memoRequest: MemoRequestDTO = {
-            moduleType: "GT",
+            moduleType: "GT";
             message: overrideComments;
             businessUnit: this.domain.gtSelectRow.businessUnit
 
@@ -1792,13 +1792,13 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
             let prevRow = this.domain.toolCriteriaOrg?.find(row => row.gtCalResultPk == savedRow.gtCalResultPk);
             if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
                 this.resultRemarksAttachmentBar.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
-                    attachmentGrp: savedRow.resultAttachmentGrp,
-                    moduleType: this.resultRemarksAttachmentBar.settings.moduleType,
-                    businessUnit: this.resultRemarksAttachmentBar.settings.businessUnit,
-                    attachBarName: "Result",
-                    critTaskSerial: savedRow.critCode,
-                    partAssetNum: this.domain.gtSelectRow.toolNum,
+                    prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0;
+                    attachmentGrp: savedRow.resultAttachmentGrp;
+                    moduleType: this.resultRemarksAttachmentBar.settings.moduleType;
+                    businessUnit: this.resultRemarksAttachmentBar.settings.businessUnit;
+                    attachBarName: "Result";
+                    critTaskSerial: savedRow.critCode;
+                    partAssetNum: this.domain.gtSelectRow.toolNum;
                     seqSuppNum: this.domain.gtSelectRow.gtsn
                 });
             }

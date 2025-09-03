@@ -7,9 +7,9 @@
 'use strict';
 import { MdWorkOrderComponent } from "./mdWorkOrder.component";
 
-  name: "app.masterdata.mdworkorder",
-  url: "/mdworkorder",
-  component: MdWorkOrderComponent;
+  name: "app.masterdata.mdworkorder";
+  url: "/mdworkorder";
+  component: MdWorkOrderComponent,
   abstract: true;
   params: {
     accessType: null

@@ -6,8 +6,8 @@
 /*
 import { RskTypeVoidRevisionReassignmentComponent } from "./rskTypeVoidRevisionReassignment.component";
 
-  name: "app.rsktype.rsktypevoidrevisionreassignment",
-  url: "/rsktypevoidrevisionreassignment",
+  name: "app.rsktype.rsktypevoidrevisionreassignment";
+  url: "/rsktypevoidrevisionreassignment";
   component: RskTypeVoidRevisionReassignmentComponent
 };*/
 

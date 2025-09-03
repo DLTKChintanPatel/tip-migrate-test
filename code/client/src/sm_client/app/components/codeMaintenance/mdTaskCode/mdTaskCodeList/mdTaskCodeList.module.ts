@@ -16,7 +16,7 @@ import { DxRadioGroupModule } from 'devextreme-angular';
 @NgModule({
     imports: [
         GenericCodeMaintenanceListModule,
-        DxRadioGroupModule;
+        DxRadioGroupModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         MdTaskCodeList

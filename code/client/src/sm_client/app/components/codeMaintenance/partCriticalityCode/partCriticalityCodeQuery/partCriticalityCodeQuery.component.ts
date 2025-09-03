@@ -20,7 +20,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './partCriticalityCodeQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })
@@ -68,10 +68,10 @@ export class PartCriticalityCodeQuery extends PartCriticalityCodeCommonControlle
 
     query() {
         let params : PartCriticalityCodeListRequestDTO = {
-            partCriticalityCode: this.domain.query.partCriticalityCode,
-            partCriticalityDesc: this.domain.query.partCriticalityDesc,
+            partCriticalityCode: this.domain.query.partCriticalityCode;
+            partCriticalityDesc: this.domain.query.partCriticalityDesc;
             RStatus:             this.domain.query.active == true ? "A" !: "I";
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             queryLbu: this.domain.query.usingChildren
         };
         this.partCriticalityCodeQueryService.listPartCriticalities( params ).subscribe(data => {

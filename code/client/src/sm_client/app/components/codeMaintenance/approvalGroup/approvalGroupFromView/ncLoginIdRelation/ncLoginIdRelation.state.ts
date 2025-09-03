@@ -6,8 +6,8 @@
 /*
 import { NcLoginIdRelationComponent } from './ncLoginIdRelation.component';
 
-  name: "app.approvalgroup.approvalgroupformview.ncloginidrelation",
-  url: "/ncloginidrelation",
+  name: "app.approvalgroup.approvalgroupformview.ncloginidrelation";
+  url: "/ncloginidrelation";
   component: NcLoginIdRelationComponent
 };*/
 

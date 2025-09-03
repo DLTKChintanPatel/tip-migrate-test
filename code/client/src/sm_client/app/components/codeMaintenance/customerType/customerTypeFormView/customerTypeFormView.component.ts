@@ -20,7 +20,7 @@ import { CustomerTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataservi
     templateUrl: "./customerTypeFormView.html",
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })
@@ -115,7 +115,7 @@ export class CustomerTypeFormView extends CustomerTypeCommonController implement
                 ...this.record,
                 rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
             },
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             isNew: this.domain.newRecord
         };
 

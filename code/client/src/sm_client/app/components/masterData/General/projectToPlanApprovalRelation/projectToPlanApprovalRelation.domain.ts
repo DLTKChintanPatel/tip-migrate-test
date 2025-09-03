@@ -53,17 +53,17 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
         this.queryData = {
             active: true;
             usingChildren: false;
-            project: "",
-            contract: "",
-            priorityRating: "",
+            project: "";
+            contract: "";
+            priorityRating: "";
             loginId: ""
         };
         this.userData = {
             active: true;
             usingChildren: false;
-            project: "",
-            contract: "",
-            priorityRating: "",
+            project: "";
+            contract: "";
+            priorityRating: "";
             loginId: ""
         };
         this.recordEdited = false;
@@ -172,17 +172,17 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
         this.queryData = {
             active: true;
             usingChildren !: false;
-            project: "",
-            contract: "",
-            priorityRating: "",
+            project: "";
+            contract: "";
+            priorityRating: "";
             loginId: ""
         };
         this.userData = {
             active: true;
             usingChildren !: false;
-            project: "",
-            contract: "",
-            priorityRating: "",
+            project: "";
+            contract: "";
+            priorityRating: "";
             loginId: ""
         };
     }

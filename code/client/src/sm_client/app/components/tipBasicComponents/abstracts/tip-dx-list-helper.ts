@@ -34,7 +34,7 @@ export class TipDxListHelper {
     selectBoxInstance: dxSelectBox;
     securityGroups: any;
     selectedLayoutConfig: any;
-    instance: dxDataGrid | dxTreeList | dxPivotGrid,
+    instance: dxDataGrid | dxTreeList | dxPivotGrid;
     warningMessage: string;
     selectedGridColumnsWithOriginalOrder: any;
     

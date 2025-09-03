@@ -37,8 +37,8 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
         this.specificCriteriaService = specificCriteriaService;
         this.dateTypes = ['dateRevised', 'dateApproved', 'dateCompleted', 'critDate', 'dateExpires'];
         this.lookupObj = {
-            partNumber: "PART_NUMBER",
-            operationCode: "OPERATION_CODE",
+            partNumber: "PART_NUMBER";
+            operationCode: "OPERATION_CODE";
             processCode: "PROCESS_CODE"
         };
         this.domain.disableCopyHeader = true;

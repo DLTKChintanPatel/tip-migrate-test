@@ -21,7 +21,7 @@ import { WorkCenterListService } from './workCenterList.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         GridComponent
     ]
 })

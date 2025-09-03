@@ -14,7 +14,7 @@ import { FindFormTextAttachmentModule } from '../genericFindForm/findFormTextAtt
         CommonModule,
         FindFormButtonRowModule,
         FindFormGridModule,
-        FindFormTextAttachmentModule;
+        FindFormTextAttachmentModule,
         CaStdTextsFindFormComponent  // Import standalone component
     ],
     declarations: [

@@ -16,7 +16,7 @@ import { TmJobTypeDomain } from '../tmJobType.domain';
 	templateUrl: './tmJobTypeQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]    
   })

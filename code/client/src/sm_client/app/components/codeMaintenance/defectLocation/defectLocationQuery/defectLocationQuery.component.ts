@@ -20,7 +20,7 @@ import { triStateCheckBoxToggled, prepareCheckboxParams } from '../../../../../.
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule;
+        DxCheckBoxModule,
         FormsModule
     ]
 })

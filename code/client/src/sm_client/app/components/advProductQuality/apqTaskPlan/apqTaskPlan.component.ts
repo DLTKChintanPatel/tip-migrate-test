@@ -64,7 +64,7 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
         TipAttachmentBarComponent,
         ReassigneeFindFormComponent,
         DmTaskCodeFindFormComponent,
-        TipInfoDrilldownComponent;
+        TipInfoDrilldownComponent,
         TipZoomMemoFormComponent
     ]
 })
@@ -264,12 +264,12 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     getApqTaskPlanGridConfig () {
         const params: TaskPlanUtilParamsType<ApqTaskPlanComponent> = {
 			parentComponent: this;
-			module: "APQ",
-			container: this.apqTaskCodeGridContainer,
-			gridCanEdit: this.gridCanEdit,
+			module: "APQ";
+			container: this.apqTaskCodeGridContainer;
+			gridCanEdit: this.gridCanEdit;
 			columns: this.apqTaskPlanService.getApqTaskPlanGridColumns(this, this.domain.apqData.apqType),
-			taskPlanGridDataName: "apqTaskPlanGridData",
-			taskPlanGridName: "apqTaskPlanGrid",
+			taskPlanGridDataName: "apqTaskPlanGridData";
+			taskPlanGridName: "apqTaskPlanGrid";
 			gridHelper: this.apqTaskPlanGridHelper
 		}
 		//Load default config for Task Plan Grid Component
@@ -1628,25 +1628,25 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.apqTaskPlanPk == savedRow.apqTaskPlanPk);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 this.taskDescriptionAttachmentComponent.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
-                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType: this.taskDescriptionAttachmentComponent.settings.moduleType,
-                    businessUnit: this.taskDescriptionAttachmentComponent.settings.businessUnit,
-                    partAssetNum: this.apqRecord.apqPn,
-                    critTaskSerial: savedRow.taskCode,
-                    attachBarName: "Task Description",
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0;
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0;
+                    moduleType: this.taskDescriptionAttachmentComponent.settings.moduleType;
+                    businessUnit: this.taskDescriptionAttachmentComponent.settings.businessUnit;
+                    partAssetNum: this.apqRecord.apqPn;
+                    critTaskSerial: savedRow.taskCode;
+                    attachBarName: "Task Description";
                     seqSuppNum:     this.apqRecord.apqsn?.toString();
                 });
             }
             if (!prevRow || savedRow.attachGrpResult != prevRow.attachGrpResult) {
                 this.taskResultAttachmentComponent.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpResult : 0,
-                    attachmentGrp: savedRow.attachGrpResult ?? 0,
-                    moduleType: this.taskResultAttachmentComponent.settings.moduleType,
-                    businessUnit: this.taskResultAttachmentComponent.settings.businessUnit,
-                    partAssetNum: this.apqRecord.apqPn,
-                    critTaskSerial: savedRow.taskCode,
-                    attachBarName: "Results/Action Taken",
+                    prevAttachGrp: prevRow ? prevRow.attachGrpResult : 0;
+                    attachmentGrp: savedRow.attachGrpResult ?? 0;
+                    moduleType: this.taskResultAttachmentComponent.settings.moduleType;
+                    businessUnit: this.taskResultAttachmentComponent.settings.businessUnit;
+                    partAssetNum: this.apqRecord.apqPn;
+                    critTaskSerial: savedRow.taskCode;
+                    attachBarName: "Results/Action Taken";
                     seqSuppNum:     this.apqRecord.apqsn?.toString();
                 });
             }

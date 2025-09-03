@@ -20,7 +20,7 @@ import { GtToolClass } from 'src/sm_client/app/common/dataservice/domain/gtToolC
         CommonModule,
         FormsModule,
         FindFormComponent,
-        FindFormGridComponent;
+        FindFormGridComponent,
         FindFormButtonRowComponent
     ]
 })

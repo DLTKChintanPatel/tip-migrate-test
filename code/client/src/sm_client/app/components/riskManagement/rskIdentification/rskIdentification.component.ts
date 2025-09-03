@@ -71,7 +71,7 @@ interface RskIdentificationRskRecord extends ExtendedRskRecord {
         SupplierFindFormComponent,
         TipInfoDrilldownComponent,
         TipAdminUiDrawerComponent,
-        TipQaUiComponent;
+        TipQaUiComponent,
         TipZoomMemoFormComponent
     ]
 })

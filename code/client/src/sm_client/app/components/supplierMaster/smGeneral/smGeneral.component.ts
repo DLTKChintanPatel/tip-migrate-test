@@ -63,7 +63,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
         SupplierFindFormComponent,
         DataSegmentFindFormComponent,
         TipInfoDrilldownComponent,
-        TipQaUiComponent;
+        TipQaUiComponent,
         TipAttachmentBarComponent
     ]
 })

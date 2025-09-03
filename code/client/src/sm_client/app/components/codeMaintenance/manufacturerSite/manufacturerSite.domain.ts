@@ -50,7 +50,7 @@ export class ManufacturerSiteDomain extends EventQueueService<ManufacturerSiteDo
         this.queryData = {
             active: true;
             usingChildren: false;
-            manufactureSite: "",
+            manufactureSite: "";
             manufactureSiteDesc: ""
         };
         this.recordEdited = false;
@@ -160,7 +160,7 @@ export class ManufacturerSiteDomain extends EventQueueService<ManufacturerSiteDo
         this.queryData = {
             active: true;
             usingChildren !: false;
-            manufactureSite: "",
+            manufactureSite: "";
             manufactureSiteDesc: ""
         };
     }

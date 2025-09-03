@@ -24,7 +24,7 @@ import { GetActiveTypeListRequestDTO } from "src/sm_client/app/common/dataservic
     templateUrl: './acSecurityGroupCmTypeRel.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

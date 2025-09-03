@@ -41,8 +41,8 @@ export class EnvironmentQuery extends BaseComponentController {
 
     queryData() {
         let params: EnvironmentListRequestDTO = {
-            environment: this.domain.userData.environment,
-            environmentDesc: this.domain.userData.environmentDesc,
+            environment: this.domain.userData.environment;
+            environmentDesc: this.domain.userData.environmentDesc;
             businessUnit: this.userData.businessUnit
         };
 

@@ -20,7 +20,7 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
   })

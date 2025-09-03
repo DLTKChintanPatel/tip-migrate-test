@@ -19,7 +19,7 @@ import {ComplaintCodeListRequestDTO} from "src/sm_client/app/common/dataservice/
     templateUrl: './complaintCodeQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })
@@ -69,7 +69,7 @@ export class ComplaintCodeQuery extends ComplaintCodeCommonController implements
             complaintCode !: this.domain.userData.complaintCode;
             complaintDesc !: this.domain.userData.complaintDesc;
             rStatus :       this.domain.active == true ? "A" !: "I";
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             queryLbu: this.domain.userData.usingChildren
         };
         this.complaintCodeQueryService.getComplaintCodeList( params ).subscribe( data => {

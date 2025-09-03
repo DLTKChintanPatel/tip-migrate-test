@@ -6,8 +6,8 @@
 /*
 import { TcManageIndentureEventHistoryComponent } from "./tcManageIndentureEventHistory.component";
 
-    name: "app.traceableconfiguration.tcmanageindenture.tcmanageindentureeventhistory",
-    url: "/tcmanageindentureeventhistory",
+    name: "app.traceableconfiguration.tcmanageindenture.tcmanageindentureeventhistory";
+    url: "/tcmanageindentureeventhistory";
     component: TcManageIndentureEventHistoryComponent
 }*/
 

@@ -6,8 +6,8 @@
 /*
 import {OutTransaction} from './outTransaction.component';
 
-  name: "app.consumabletransaction.outtransaction",
-  url: "/outtransaction",
+  name: "app.consumabletransaction.outtransaction";
+  url: "/outtransaction";
   component: OutTransaction
 };*/
 

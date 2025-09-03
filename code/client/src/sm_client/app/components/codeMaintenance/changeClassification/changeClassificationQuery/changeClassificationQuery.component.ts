@@ -41,8 +41,8 @@ export class ChangeClassificationQuery extends BaseComponentController {
 
     queryData() {
         let params: ChangeClassificationListRequestDTO = {
-            changeClassification: this.domain.userData.changeClassification,
-            changeClassificationDesc: this.domain.userData.changeClassificationDesc,
+            changeClassification: this.domain.userData.changeClassification;
+            changeClassificationDesc: this.domain.userData.changeClassificationDesc;
             businessUnit: this.userData.businessUnit
         };
 

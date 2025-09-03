@@ -6,9 +6,9 @@
 /*
 import {ViewDpmResults} from './viewDpmResults.component';
 
-  name: "app.viewdpmresults",
-  url: "/viewdpmresults",
-  component: ViewDpmResults;
+  name: "app.viewdpmresults";
+  url: "/viewdpmresults";
+  component: ViewDpmResults,
   abstract: true
 };*/
 

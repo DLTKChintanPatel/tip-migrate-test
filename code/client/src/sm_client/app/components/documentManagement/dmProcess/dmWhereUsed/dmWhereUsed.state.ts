@@ -6,8 +6,8 @@
 /*
 import { DmWhereUsedComponent } from './dmWhereUsed.component';
 
-  name: "app.documentmanagement.dmprocess.dmwhereused",
-  url: "/dmwhereused",
+  name: "app.documentmanagement.dmprocess.dmwhereused";
+  url: "/dmwhereused";
   component: DmWhereUsedComponent
 };*/
 

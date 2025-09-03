@@ -63,7 +63,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         SupplierFindFormComponent,
         ReassigneeFindFormComponent,
         DefectCodeFindFormComponent,
-        AssetNumberFindFormComponent;
+        AssetNumberFindFormComponent,
         NonconformanceFindFormComponent
     ]
 })

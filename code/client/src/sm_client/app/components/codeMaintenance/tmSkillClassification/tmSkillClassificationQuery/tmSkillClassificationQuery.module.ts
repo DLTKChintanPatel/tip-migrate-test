@@ -21,7 +21,7 @@ import { GenericCodeMaintenanceQueryModule } from "../../genericCodeMaintenance/
         FormsModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,
-        GenericCodeMaintenanceQueryModule;
+        GenericCodeMaintenanceQueryModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TmSkillClassificationQuery

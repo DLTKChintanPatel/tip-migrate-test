@@ -16,7 +16,7 @@ import { FmePwadmin } from 'src/sm_client/app/common/dataservice/domain/fmePwadm
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         TipProcessSubscriptionComponent
     ]
 })

@@ -27,7 +27,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
         CommonModule,
         RouterModule,
         FormsModule,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         AssetNumberFindFormComponent
     ],})
 

@@ -29,7 +29,7 @@ import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefec
     imports: [
         CommonModule,
         GridComponent,        
-        FormsModule;
+        FormsModule,
         DefectCodeFindFormComponent
     ]
 })
@@ -281,10 +281,10 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
                 exists = this.isNewDefectCodeAlreadyExists(recordsToSave[i].defectCode);
                 if (!exists) {
                     var FactoryDefectRel: GFctryDfctRel = {
-                        gfctryDfctRelPk: recordsToSave[i].gfctryDfctRelPk ? recordsToSave[i].gfctryDfctRelPk : 0,
-                        factoryCode: this.domain.currentSelectedRecord.factoryCode,
-                        defectCode: recordsToSave[i].defectCode,
-                        businessUnit: this.userData.businessUnit,
+                        gfctryDfctRelPk: recordsToSave[i].gfctryDfctRelPk ? recordsToSave[i].gfctryDfctRelPk : 0;
+                        factoryCode: this.domain.currentSelectedRecord.factoryCode;
+                        defectCode: recordsToSave[i].defectCode;
+                        businessUnit: this.userData.businessUnit;
                         origBusinessUnit: recordsToSave[i].businessUnit
                     };
                     params.gFctryDfctRel.push(FactoryDefectRel);

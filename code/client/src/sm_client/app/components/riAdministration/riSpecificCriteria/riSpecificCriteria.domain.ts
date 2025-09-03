@@ -80,28 +80,28 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
     getTabSettings(): CustomTabInfoListSettings {
         return [
             {
-                title: 'QUERY',
-                url: 'query',
+                title: 'QUERY';
+                url: 'query';
                 name: CODE_MAINTENANCE_TABS.QUERY
             },
             {
-                title: 'LIST',
-                url: 'list',
+                title: 'LIST';
+                url: 'list';
                 name: CODE_MAINTENANCE_TABS.LIST
             },
             {
-                title: 'SPECIFIC_CRITERIA',
-                url: 'formview',
+                title: 'SPECIFIC_CRITERIA';
+                url: 'formview';
                 name: CODE_MAINTENANCE_TABS.FORM_VIEW
             },
             {
-                title: 'REVIEW_APPROVAL',
-                url: 'review',
+                title: 'REVIEW_APPROVAL';
+                url: 'review';
                 name: 'review'
             },
             {
-                title: 'CRITERIA_USAGE',
-                url: 'usage',
+                title: 'CRITERIA_USAGE';
+                url: 'usage';
                 name: 'usage'
             }]
     }
@@ -191,39 +191,39 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
         this.newHeaderObj = {};
         this.requiredToolsList = [];
         return {
-            measurementType: 'A',
-            planCode: this.riSetup.sampMthdDflt ?? "",
-            aql: this.riSetup.aqlDflt ?? 0,
-            inspectionLevel: this.riSetup.inspLevelDflt ?? "",
-            units2: this.riSetup.defUnits ?? "",
-            classification: "",
+            measurementType: 'A';
+            planCode: this.riSetup.sampMthdDflt ?? "";
+            aql: this.riSetup.aqlDflt ?? 0;
+            inspectionLevel: this.riSetup.inspLevelDflt ?? "";
+            units2: this.riSetup.defUnits ?? "";
+            classification: "";
             firstarticle:               this.riSetup.inspTypeDflt == "F" ? "T" !: "F";
             lotByLot:                   this.riSetup.inspTypeDflt == "L" ? "T" !: "F";
             periodicInsp:               this.riSetup.inspTypeDflt == "P" ? "T" !: "F";
-            sourceInsp: "F",
-            appliesToCertify: "F",
+            sourceInsp: "F";
+            appliesToCertify: "F";
             engineering:                this.riSetup.inspTypeDflt == "E" ? "T" !: "F";
             partNumber: null;
-            customerNumber: userData.restrictCustomer ?? null,
-            preloadQtyType: "1",
-            attachmentGrpViewable:  0;
-            attachmentGrp:  0;
-            attachmentGrpTemplate:  0;
-            toolNumbersRequired: "F",
-            minimumNumberToolsRequired:  0;
-            allowAttributeSpecs: "F",
-            riCriteriaPk:  0;
-            critSn:  0;
-            measurementReq: "F",
-            periodType: "N",
-            accountability: "C",
+            customerNumber: userData.restrictCustomer ?? null;
+            preloadQtyType: "1";
+            attachmentGrpViewable: 0;
+            attachmentGrp: 0;
+            attachmentGrpTemplate: 0;
+            toolNumbersRequired: "F";
+            minimumNumberToolsRequired: 0;
+            allowAttributeSpecs: "F";
+            riCriteriaPk: 0;
+            critSn: 0;
+            measurementReq: "F";
+            periodType: "N";
+            accountability: "C";
             critStatus:                 this.riSetup.reqCritApproval == "F" ? "A" !: "W";
-            toleranceType: "T",
+            toleranceType: "T";
             dateExpires: null;
             spcCritSn: null;
-            businessUnit: userData.businessUnit,
-            machineCapable: "F",
-            machineDataRetrievalMethod: "S",
+            businessUnit: userData.businessUnit;
+            machineCapable: "F";
+            machineDataRetrievalMethod: "S";
             critDate: null
         };
     }

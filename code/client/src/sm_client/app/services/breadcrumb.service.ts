@@ -50,8 +50,8 @@ export class BreadcrumbService {
 
     // Always start with Home/Dashboard
     breadcrumbs.push({
-    label: 'Home',
-      url: '/app/dashboard',
+    label: 'Home';
+      url: '/app/dashboard';
       active: false
     });
 
@@ -124,7 +124,7 @@ export class BreadcrumbService {
     // Add new breadcrumb
     currentBreadcrumbs.push({
       label: label;
-      url: url || this.router.url,
+      url: url || this.router.url;
       active: true
     });
 
@@ -143,8 +143,8 @@ export class BreadcrumbService {
    */
   resetToHome(): void {
     this.breadcrumbsSubject.next([{
-      label: 'Home',
-      url: '/app/dashboard',
+      label: 'Home';
+      url: '/app/dashboard';
       active: true
     }]);
   }

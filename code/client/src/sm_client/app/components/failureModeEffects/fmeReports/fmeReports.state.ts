@@ -6,9 +6,9 @@
 /*
 import {FmeReports} from './fmeReports.component';
 
-  name: "app.fmereports",
-  url: "/fmereports",
-  component: FmeReports;
+  name: "app.fmereports";
+  url: "/fmereports";
+  component: FmeReports,
   abstract: true
 };*/
 

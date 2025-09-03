@@ -30,7 +30,7 @@ import { Router } from '@angular/router';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceTabsComponent,
     TipDateFieldModule,
-    FormsModule;
+    FormsModule,
     CommonModule
   ]
     

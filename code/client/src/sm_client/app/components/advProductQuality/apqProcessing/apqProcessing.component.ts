@@ -53,7 +53,7 @@ interface ApqProcessingRecord extends ExtendedApqRecord {
         TipZoomMemoFormComponent,
         ReassigneeFindFormComponent,
         TipInfoDrilldownComponent,
-        DataSegmentFindFormComponent;
+        DataSegmentFindFormComponent,
         TipAttachmentBarComponent
     ]
 })

@@ -23,7 +23,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         CommonModule,
         FormsModule,
         NotificationTemplateFindFormComponent,
-        LoginIdFindFormComponent;
+        LoginIdFindFormComponent,
         ReassigneeFindFormComponent
     ]    
 })

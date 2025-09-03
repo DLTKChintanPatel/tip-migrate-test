@@ -27,7 +27,7 @@ import { IpCommCrit } from 'src/sm_client/app/common/dataservice/domain/ipCommCr
         CommonModule,
         FindFormButtonRowComponent,
         FormsModule,
-        FindFormComponent;
+        FindFormComponent,
         FindFormGridComponent
     ]
 })

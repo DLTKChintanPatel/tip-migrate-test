@@ -21,7 +21,7 @@ import {CaProcessReportRequestDTO} from "src/sm_client/app/common/dataservice/dt
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
   })
@@ -34,6 +34,7 @@ export class CaProcessReportType extends CaProcessReportTypeCommonController imp
     navigationService: NavigationService;
 
     booleanFields: string[];
+
     constructor(caProcessReportTypeService: CaProcessReportTypeService, angularDataService: AngularDataService,
                 caProcessReportTypeDomain: CaProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 navigationService : NavigationService, tipSharedService: TipSharedService) {

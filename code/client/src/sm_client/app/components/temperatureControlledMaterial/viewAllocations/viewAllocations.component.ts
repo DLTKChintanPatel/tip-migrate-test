@@ -24,7 +24,7 @@ import { ViewAllocationsCommonController } from './viewAllocationsCommon.control
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
   })

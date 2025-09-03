@@ -254,7 +254,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         };
         gridConfig.selection = {
             //mode: this.domain.getCaPwadmin().alwProcessRptPrint == 'T' ? 'multiple' : 'single'
-            mode: 'multiple',
+            mode: 'multiple';
             allowSelectAll: true;
             showCheckBoxesMode: 'always'
         };

@@ -23,7 +23,7 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule;
+        FormsModule,
         TipAttachmentBarComponent
     ]    
   })

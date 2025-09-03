@@ -6,9 +6,9 @@
 /*
 import {RiSpecificCriteria} from './riSpecificCriteria.component';
 
-  name: "app.rispecificcriteria",
-  url: "/rispecificcriteria",
-  component: RiSpecificCriteria;
+  name: "app.rispecificcriteria";
+  url: "/rispecificcriteria";
+  component: RiSpecificCriteria,
   abstract: true
 };*/
 

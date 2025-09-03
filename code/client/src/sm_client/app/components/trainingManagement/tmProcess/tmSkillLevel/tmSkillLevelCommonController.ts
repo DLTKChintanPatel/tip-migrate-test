@@ -117,7 +117,7 @@ export class TmSkillLevelCommonController extends BaseComponentController {
                             this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
                         } else if (params.isDeleting || params.isReactivating || this.domain.retryDeletionAfterValidationFailure) {
                             let deleteOrReactivateEventPayload: DeleteOrReactivateEventPayload = {
-    isReactivating: params.isReactivating,
+    isReactivating: params.isReactivating;
                                 isDeleting: params.isDeleting
                             };
                             

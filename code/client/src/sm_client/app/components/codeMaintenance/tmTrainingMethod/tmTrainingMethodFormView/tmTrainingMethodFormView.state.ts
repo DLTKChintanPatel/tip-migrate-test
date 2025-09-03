@@ -6,8 +6,8 @@
 /*
 import {TmTrainingMethodFormView} from './tmTrainingMethodFormView.component';
 
-  name: "app.codemaintenance.tmtrainingmethod.tmtrainingmethodformview",
-  url: "/tmtrainingmethodformview",
+  name: "app.codemaintenance.tmtrainingmethod.tmtrainingmethodformview";
+  url: "/tmtrainingmethodformview";
   component: TmTrainingMethodFormView
 };*/
 

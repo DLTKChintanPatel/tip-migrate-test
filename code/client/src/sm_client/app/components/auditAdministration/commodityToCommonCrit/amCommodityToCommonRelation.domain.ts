@@ -38,7 +38,7 @@ export class AmCommodityToCommonRealtionDomain extends EventQueueService<AmCommo
         this.usingChildren = false;
         this.commodityList = [];
         this.currentCommodityCodeData = {
-            commDesc: "",
+            commDesc: "";
             commRefNum: ""
         };
     }

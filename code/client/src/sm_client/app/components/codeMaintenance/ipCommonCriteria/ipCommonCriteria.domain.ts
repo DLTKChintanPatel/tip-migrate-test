@@ -23,8 +23,8 @@ export interface IpCommCritMod extends Omit<IpCommCrit, modifiedType>, Omit<IpCo
 }
 
 export interface CustomElementDTOExt extends CustomElementDTO {
-    moduleName?: string;
-    loginId?: string;
+    moduleName?: string,
+    loginId?: string,
     isVisible?: boolean,
     canDelete?: boolean
 }
@@ -181,8 +181,8 @@ export class IpCommonCriteriaDomain extends EventQueueService<IpCommonCriteriaDo
 }
 
 type headerType = {
-    critCode?: string;
-    critStatus?: string;
+    critCode?: string,
+    critStatus?: string,
     businessUnit?: string
 }
 

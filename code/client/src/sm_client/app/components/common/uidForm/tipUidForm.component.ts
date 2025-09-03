@@ -31,7 +31,7 @@ var parentScope:any = {};
         GridComponent,
         FormsModule,
         TipDownloadFileComponent,
-        CustomerFindFormComponent;
+        CustomerFindFormComponent,
         SupplierFindFormComponent
     ]
 })

@@ -7,9 +7,9 @@
 'use strict';
 import { TaskCode } from './taskCode.component'
 
-  name: "app.codemaintenance.taskcode",
-  url: "/taskcode",
-  component: TaskCode;
+  name: "app.codemaintenance.taskcode";
+  url: "/taskcode";
+  component: TaskCode,
   abstract: true
 };*/
 

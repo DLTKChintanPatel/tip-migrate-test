@@ -19,52 +19,52 @@ export class TcmWorkOrderRelationListService {
 
     getListGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [{
-                alignment: 'center',
-                dataField: 'parentWorkOrder',
-                caption: lang["PARENT_WORK_ORDER"],
+                alignment: 'center';
+                dataField: 'parentWorkOrder';
+                caption: lang["PARENT_WORK_ORDER"];
                 allowEditing: false
-            };
+            },
             {
-                alignment: 'center',
-                dataField: 'childWorkOrder',
+                alignment: 'center';
+                dataField: 'childWorkOrder';
                 caption: lang["CHILD_WORK_ORDER"]
             },
             {
-                alignment: 'center',
-                dataField: 'desc',
+                alignment: 'center';
+                dataField: 'desc';
                 caption: lang["DESCRIPTION"]
             },
             {
-                alignment: 'center',
-                dataField: 'partNumber',
+                alignment: 'center';
+                dataField: 'partNumber';
                 caption: lang["PART_NUMBER"]
             },
             {
-                alignment: 'center',
-                dataField: 'orderQuantity',
+                alignment: 'center';
+                dataField: 'orderQuantity';
                 caption: lang["ORDER_QUANTITY"]
             },
             {
-                alignment: 'center',
-                dataField: 'dateReleased',
-                dataType: 'date',
+                alignment: 'center';
+                dataField: 'dateReleased';
+                dataType: 'date';
                 caption: lang["DATE_RELEASED"]
             },
             {
-                alignment: 'center',
-                dataType: 'date',
-                dataField: 'dateScheduled',
+                alignment: 'center';
+                dataType: 'date';
+                dataField: 'dateScheduled';
                 caption: lang["DATE_SCHEDULED"]
             },
             {
-                alignment: 'center',
-                dataField: 'revisedAt',
-                caption: lang["DATE_REVISED"],
+                alignment: 'center';
+                dataField: 'revisedAt';
+                caption: lang["DATE_REVISED"];
                 dataType: 'date'
             },
             {
-                alignment: 'center',
-                dataField: 'revisedBy',
+                alignment: 'center';
+                dataField: 'revisedBy';
                 caption: lang["REVISED_BY"]
             }
         ];

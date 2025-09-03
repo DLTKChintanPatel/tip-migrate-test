@@ -77,28 +77,28 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
     getTabSettings(): CustomTabInfoListSettings {
         return [
             {
-                title: 'QUERY',
-                url: 'query',
+                title: 'QUERY';
+                url: 'query';
                 name: CODE_MAINTENANCE_TABS.QUERY
             },
             {
-                title: 'LIST',
-                url: 'list',
+                title: 'LIST';
+                url: 'list';
                 name: CODE_MAINTENANCE_TABS.LIST
             },
             {
-                title: 'SKIP_LOT',
-                url: 'skiplot',
+                title: 'SKIP_LOT';
+                url: 'skiplot';
                 name: 'skipLot'
             },
             {
-                title: 'FIRST_RECEIPT',
-                url: 'firstreceipt',
+                title: 'FIRST_RECEIPT';
+                url: 'firstreceipt';
                 name: 'firstReceipt'
             },
             {
-                title: 'SAMPLING',
-                url: 'sampling',
+                title: 'SAMPLING';
+                url: 'sampling';
                 name: 'sampling'
             }
         ]
@@ -189,22 +189,22 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
             isSkipLotModified: false;
             isFirstReceiptModified: false;
             isSamplingModified: false;
-            rstatus: "A",
+            rstatus: "A";
             partRevision:           this.newRecordNavigationState == "app.rimasterrelation.rimasterrelationsampling"
                                         ? this.riSetup.substPartRev
                                         !: null;
-            partNumber: "",
-            manufacturer: "",
-            supplier: "",
-            siteCode: "",
-            partFamily: "",
-            businessUnit: userData.businessUnit,
-            riMasterPk:  0;
-            useAsFirstRcpt: "F",
+            partNumber: "";
+            manufacturer: "";
+            supplier: "";
+            siteCode: "";
+            partFamily: "";
+            businessUnit: userData.businessUnit;
+            riMasterPk: 0;
+            useAsFirstRcpt: "F";
             firstDate: null;
-            forceFOnNextR: "F",
-            useAsSkipLot: "T",
-            allowSkipLotTmpl: "T",
+            forceFOnNextR: "F";
+            useAsSkipLot: "T";
+            allowSkipLotTmpl: "T";
             qualLotsReq: 1
         };
     }

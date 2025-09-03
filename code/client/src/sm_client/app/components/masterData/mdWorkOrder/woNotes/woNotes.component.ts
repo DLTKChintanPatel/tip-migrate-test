@@ -17,10 +17,10 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 @Component({
     selector: 'work-order-notes',
     templateUrl: './woNotes.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         TipAttachmentBarComponent
     ],})
 export class WONotesComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {

@@ -4,7 +4,7 @@ import { DmTaskPlanTemplate } from './dmTaskPlanTemplate.component';
 
 export const dmTaskPlanTemplateRoute: Route = {
   path: 'dmtaskplantemplate',
-  component: DmTaskPlanTemplate;
+  component: DmTaskPlanTemplate,
   children: [] // Abstract state converted to parent route with children
 };
 

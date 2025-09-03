@@ -58,7 +58,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 @Component({
     selector: 'dmProcess',
     templateUrl: './dmProcess.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,        DxHtmlEditorModule,        FormsModule,
@@ -72,7 +72,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         ReceiverFindFormComponent,
         DmSubscriptionComponent,
         TipNavigationBarComponent,
-        LoginIdFindFormModule;
+        LoginIdFindFormModule,
         TipAttachmentBarComponent
     ],})
 export class DmProcessComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -992,7 +992,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             this.reassignFindFormField = "owner";
             let supplierRestObj: any = this.getSupplieRestObj();
             this.domain.reassignFindFormSettings = {
-                fromModule: "DM_OWNER",
+                fromModule: "DM_OWNER";
                 context: this
             }
             this.domain.reassignFindForm.loadComponent().then(element => {
@@ -1552,8 +1552,8 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.reassignFindFormField = "assignee";
         let supplierRestObj: any = this.getSupplieRestObj();
         this.domain.reassignFindFormSettings = {
-            fromModule: "DM",
-            parentType: "DM",
+            fromModule: "DM";
+            parentType: "DM";
             showCCLoginFld: false;
             supplierRestObj: supplierRestObj;
             context: this.thisContext
@@ -1668,8 +1668,8 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     
     drilldownAssignedTo(): void {
         this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
-            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-            drilldownValue: this.domain.dmData.dmRecord.whoResp,
+            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+            drilldownValue: this.domain.dmData.dmRecord.whoResp;
             businessUnit: this.userData.businessUnit
         });
     }

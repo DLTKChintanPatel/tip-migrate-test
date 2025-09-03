@@ -102,9 +102,9 @@ export class MassDocReassignmentList extends BaseComponentController implements 
         let selectedRowDataList = this.domain.dataGrid.getGridInstance().getSelectedRowsData();
         let params : MassDocumentReassignmentUpdateRequestDTO = {
             docList: selectedRowDataList;
-            newAssignedTo: this.domain.newAssignedTo,
-            newAuthor: this.domain.newAuthor,
-            newSupervisor: this.domain.newSupervisor,
+            newAssignedTo: this.domain.newAssignedTo;
+            newAuthor: this.domain.newAuthor;
+            newSupervisor: this.domain.newSupervisor;
             businessUnit: this.userData.businessUnit
         };
         let self = this;

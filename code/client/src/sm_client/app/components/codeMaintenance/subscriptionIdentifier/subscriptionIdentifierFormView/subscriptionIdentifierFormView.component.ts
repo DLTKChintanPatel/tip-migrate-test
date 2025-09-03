@@ -21,7 +21,7 @@ import { dateToFrmtDateDetailedWithoutAmPm } from '../../../../utils/dateUtils';
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule;
+        DxCheckBoxModule,
         FormsModule
     ]
 })
@@ -90,8 +90,8 @@ export class SubscriptionIdentifierFormView extends SubscriptionIdentifierCommon
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
         let newSubscriptionIdentifierRecord: GSubscriptionIdent = {
-            businessUnit: this.domain.newRecord ? this.userData.businessUnit : null,
-            tipDefault: "F",
+            businessUnit: this.domain.newRecord ? this.userData.businessUnit : null;
+            tipDefault: "F";
             subscriptionIdent: null;
             subscriptionDesc: null;
             revisedBy: null;

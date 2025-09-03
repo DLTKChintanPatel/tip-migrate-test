@@ -6,8 +6,8 @@
 /*
 import {ActionQuery} from './actionQuery.component';
 
-  name: "app.codemaintenance.action.actionquery",
-  url: "/actionquery",
+  name: "app.codemaintenance.action.actionquery";
+  url: "/actionquery";
   component: ActionQuery
 };*/
 

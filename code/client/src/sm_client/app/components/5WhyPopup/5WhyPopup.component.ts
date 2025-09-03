@@ -23,7 +23,7 @@ import { WhyPopUpAuditComponent } from '../5WhyPopupAudit/5whyAuditTrail.compone
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         DxHtmlEditorModule
     ]    
 })
@@ -35,7 +35,7 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     angularDataService: AngularDataService;
     userData: any;
     name: string;
-    popup5WhyData: Common5WhyPopupResponseDTO,
+    popup5WhyData: Common5WhyPopupResponseDTO;
     screenIsViewOnly: boolean = false;
     @ViewChild('5WhyHTMLEditor1') fiveWhyHTMLEditor1: DxHtmlEditorComponent;
     @ViewChild('5WhyHTMLEditor2') fiveWhyHTMLEditor2: DxHtmlEditorComponent;
@@ -109,31 +109,31 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
 
     prepareParamsFor5WhyOkFunction() {
         return {
-            businessUnit: this.record.businessUnit,
-            module5WhyPopupPk: this.popup5WhyData.module5WhyPopupPk ? this.popup5WhyData.module5WhyPopupPk : 0,
-            moduleType: this.moduleType,
-            letter: this.letter,
-            modulesn: this.moduleSn,
-            letterOrd: this.letterOrd,
-            rstatus: "A",
-            rootCauseMtsn: this.popup5WhyData.rootCauseMtsn ? this.popup5WhyData.rootCauseMtsn : 0,
-            why1Mtsn: this.popup5WhyData.why1Mtsn ? this.popup5WhyData.why1Mtsn : 0,
-            why2Mtsn: this.popup5WhyData.why2Mtsn ? this.popup5WhyData.why2Mtsn : 0,
-            why3Mtsn: this.popup5WhyData.why3Mtsn ? this.popup5WhyData.why3Mtsn : 0,
-            why4Mtsn: this.popup5WhyData.why4Mtsn ? this.popup5WhyData.why4Mtsn : 0,
-            why5Mtsn: this.popup5WhyData.why5Mtsn ? this.popup5WhyData.why5Mtsn : 0,
-            fiveWhyText1: this.popup5WhyData.fiveWhyText1 ? this.popup5WhyData.fiveWhyText1: null,
-            fiveWhyText2: this.popup5WhyData.fiveWhyText2 ? this.popup5WhyData.fiveWhyText2: null,
-            fiveWhyText3: this.popup5WhyData.fiveWhyText3 ? this.popup5WhyData.fiveWhyText3: null,
-            fiveWhyText4: this.popup5WhyData.fiveWhyText4 ? this.popup5WhyData.fiveWhyText4: null,
-            fiveWhyText5: this.popup5WhyData.fiveWhyText5 ? this.popup5WhyData.fiveWhyText5: null,
-            rootCauseText: this.popup5WhyData.rootCauseText ? this.popup5WhyData.rootCauseText: null,
-            revision: this.popup5WhyData.revision,
-            fiveWhyText1Revised: this.popup5WhyData.fiveWhyText1Revised ? this.popup5WhyData.fiveWhyText1Revised: null,
-            fiveWhyText2Revised: this.popup5WhyData.fiveWhyText2Revised ? this.popup5WhyData.fiveWhyText2Revised: null,
-            fiveWhyText3Revised: this.popup5WhyData.fiveWhyText3Revised ? this.popup5WhyData.fiveWhyText3Revised: null,
-            fiveWhyText4Revised: this.popup5WhyData.fiveWhyText4Revised ? this.popup5WhyData.fiveWhyText4Revised: null,
-            fiveWhyText5Revised: this.popup5WhyData.fiveWhyText5Revised ? this.popup5WhyData.fiveWhyText5Revised: null,
+            businessUnit: this.record.businessUnit;
+            module5WhyPopupPk: this.popup5WhyData.module5WhyPopupPk ? this.popup5WhyData.module5WhyPopupPk : 0;
+            moduleType: this.moduleType;
+            letter: this.letter;
+            modulesn: this.moduleSn;
+            letterOrd: this.letterOrd;
+            rstatus: "A";
+            rootCauseMtsn: this.popup5WhyData.rootCauseMtsn ? this.popup5WhyData.rootCauseMtsn : 0;
+            why1Mtsn: this.popup5WhyData.why1Mtsn ? this.popup5WhyData.why1Mtsn : 0;
+            why2Mtsn: this.popup5WhyData.why2Mtsn ? this.popup5WhyData.why2Mtsn : 0;
+            why3Mtsn: this.popup5WhyData.why3Mtsn ? this.popup5WhyData.why3Mtsn : 0;
+            why4Mtsn: this.popup5WhyData.why4Mtsn ? this.popup5WhyData.why4Mtsn : 0;
+            why5Mtsn: this.popup5WhyData.why5Mtsn ? this.popup5WhyData.why5Mtsn : 0;
+            fiveWhyText1: this.popup5WhyData.fiveWhyText1 ? this.popup5WhyData.fiveWhyText1: null;
+            fiveWhyText2: this.popup5WhyData.fiveWhyText2 ? this.popup5WhyData.fiveWhyText2: null;
+            fiveWhyText3: this.popup5WhyData.fiveWhyText3 ? this.popup5WhyData.fiveWhyText3: null;
+            fiveWhyText4: this.popup5WhyData.fiveWhyText4 ? this.popup5WhyData.fiveWhyText4: null;
+            fiveWhyText5: this.popup5WhyData.fiveWhyText5 ? this.popup5WhyData.fiveWhyText5: null;
+            rootCauseText: this.popup5WhyData.rootCauseText ? this.popup5WhyData.rootCauseText: null;
+            revision: this.popup5WhyData.revision;
+            fiveWhyText1Revised: this.popup5WhyData.fiveWhyText1Revised ? this.popup5WhyData.fiveWhyText1Revised: null;
+            fiveWhyText2Revised: this.popup5WhyData.fiveWhyText2Revised ? this.popup5WhyData.fiveWhyText2Revised: null;
+            fiveWhyText3Revised: this.popup5WhyData.fiveWhyText3Revised ? this.popup5WhyData.fiveWhyText3Revised: null;
+            fiveWhyText4Revised: this.popup5WhyData.fiveWhyText4Revised ? this.popup5WhyData.fiveWhyText4Revised: null;
+            fiveWhyText5Revised: this.popup5WhyData.fiveWhyText5Revised ? this.popup5WhyData.fiveWhyText5Revised: null;
             rootCauseTextRevised: this.popup5WhyData.rootCauseTextRevised ? this.popup5WhyData.rootCauseTextRevised: null
         };
     }

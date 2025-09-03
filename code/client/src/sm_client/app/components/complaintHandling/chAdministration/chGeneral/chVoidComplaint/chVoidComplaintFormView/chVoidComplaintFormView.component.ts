@@ -28,7 +28,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
-    CommonModule;
+    CommonModule,
     TipAttachmentBarComponent
   ]
     
@@ -83,9 +83,9 @@ export class ChVoidComplaintFormView extends BaseComponentController {
 
     voidComplaint() {
         let params : VoidChIdentificationStatusRequestDTO = {
-            chsn: this.domain.currentSelectedRecord.chsn,
-            commentText: this.domain.currentSelectedRecord.voidComment,
-            attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp,
+            chsn: this.domain.currentSelectedRecord.chsn;
+            commentText: this.domain.currentSelectedRecord.voidComment;
+            attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp;
             businessUnit: this.userData.businessUnit
         };
         this.chVoidComplaintFormViewService.chVoidChIdentificationStatus(params).subscribe(data => {
@@ -125,13 +125,13 @@ export class ChVoidComplaintFormView extends BaseComponentController {
     getVoidAttachmentSetting() {
         this.commentsAttachSettings = {
             isViewOnly: false;
-            moduleType: "CH",
+            moduleType: "CH";
             canInsertAttachment: false;
-            maxAttachmentSize:  0;
+            maxAttachmentSize: 0;
             allowProprietary: false;
             canShowProprietary: false;
-            businessUnit: "",
-            attachmentGrp:  0;
+            businessUnit: "";
+            attachmentGrp: 0;
             viewingDoc: false
         };
         this.setupAttachBars(this.commentsAttachSettings);

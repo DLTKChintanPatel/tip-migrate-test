@@ -20,7 +20,7 @@ import { DesignAuthorityFindFormModule } from 'src/sm_client/app/components/comm
     imports: [
         FormsModule,
         TipTrimSpaceModule,
-        CommonModule;
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         CountryCodeFindFormModule, LocationFindFormModule,

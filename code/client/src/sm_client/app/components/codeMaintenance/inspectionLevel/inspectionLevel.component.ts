@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent;
+        GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
     ]
   })
@@ -80,7 +80,7 @@ export class InspectionLevel extends BaseComponentController implements OnInit, 
             inspectionLevel: {
                 ...this.domain.currentSelectedRecord
             },
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             isNew: false;
             isDeleting: true
         };

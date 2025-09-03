@@ -18,7 +18,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         CommonModule,
         FormsModule,
         DevExtremeModule,
-        GridModule;
+        GridModule,
         // CauseCodeFindFormModule removed - was empty class, not real NgModule
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([

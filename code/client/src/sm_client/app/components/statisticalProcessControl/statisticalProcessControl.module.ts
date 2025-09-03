@@ -14,7 +14,7 @@ import { StatisticalProcessControlComponent  } from './statisticalProcessControl
 @NgModule({
     imports: [
         SpcParametersModule,
-        SpcPastResultsModule;
+        SpcPastResultsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         StatisticalProcessControlComponent

@@ -49,7 +49,7 @@ import { FormsModule } from '@angular/forms';
         TipDownloadFileComponent,
         DxHtmlEditorModule,
         GridComponent,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         TipConditionFormatComponent
     ]
     
@@ -626,12 +626,12 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
                 let prevRow = this.domain.currentGridResults.find(row => row.imMaterialAllocationPk == savedRow.imMaterialAllocationPk);
                 if (prevRow && savedRow.attachmentGrp != prevRow.attachmentGrp) {
                     this.viewAllocMassUpdateAttachementComponent.settings.dmWhereUsedDTOList.push({
-                        attachmentGrp: savedRow.attachmentGrp ?? 0,
-                        prevAttachGrp: prevRow.attachmentGrp ?? 0,
-                        moduleType: this.viewAllocMassUpdateAttachementComponent.settings.moduleType,
-                        businessUnit: this.viewAllocMassUpdateAttachementComponent.settings.businessUnit,
-                        seqSuppNum: prevRow.inventoryItemNumber,
-                        partAssetNum: prevRow.partNumber,
+                        attachmentGrp: savedRow.attachmentGrp ?? 0;
+                        prevAttachGrp: prevRow.attachmentGrp ?? 0;
+                        moduleType: this.viewAllocMassUpdateAttachementComponent.settings.moduleType;
+                        businessUnit: this.viewAllocMassUpdateAttachementComponent.settings.businessUnit;
+                        seqSuppNum: prevRow.inventoryItemNumber;
+                        partAssetNum: prevRow.partNumber;
                         attachBarName: "Change Comments"
                     });
                 }

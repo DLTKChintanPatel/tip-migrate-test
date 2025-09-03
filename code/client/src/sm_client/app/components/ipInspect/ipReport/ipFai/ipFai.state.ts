@@ -6,9 +6,9 @@
 /*
 import {IpFai} from './ipFai.component';
 
-  name: "app.ipfai",
-  url: "/ipfai",
-  component: IpFai;
+  name: "app.ipfai";
+  url: "/ipfai";
+  component: IpFai,
   abstract: false
 };*/
 

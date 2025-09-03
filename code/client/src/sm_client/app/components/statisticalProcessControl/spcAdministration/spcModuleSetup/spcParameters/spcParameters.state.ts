@@ -6,9 +6,9 @@
 /*
 import {SpcParameters} from './spcParameters.component';
 
-    name: "app.statisticalprocesscontrol.spcparameters",
-    url: "/spcparameters",
-    component: SpcParameters;
+    name: "app.statisticalprocesscontrol.spcparameters";
+    url: "/spcparameters";
+    component: SpcParameters,
     abstract: true
 };
 */

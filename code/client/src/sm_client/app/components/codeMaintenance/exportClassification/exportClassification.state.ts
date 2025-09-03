@@ -4,7 +4,7 @@ import { ExportClassification } from './exportClassification.component';
 
 export const exportClassificationRoute: Route = {
   path: 'exportclassification',
-  component: ExportClassification;
+  component: ExportClassification,
   children: [] // Abstract state converted to parent route with children
 };
 

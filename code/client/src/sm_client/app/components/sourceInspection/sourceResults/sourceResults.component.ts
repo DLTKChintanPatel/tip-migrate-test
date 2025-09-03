@@ -55,7 +55,7 @@ const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICR
         DxChartModule,
         GridComponent,
         FormsModule,
-        ReassigneeFindFormComponent;
+        ReassigneeFindFormComponent,
         TipZoomMemoFormComponent
     ]
 })
@@ -2910,9 +2910,9 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
            let prevRow = this.originalSiCritGridData?.find(row => row.pk == savedRow.pk);
            if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
                this.resultsAttachment.settings.dmWhereUsedDTOList.push({
-                   prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
-                   attachmentGrp: savedRow.resultAttachmentGrp ?? 0,
-                   moduleType:    this.resultsAttachment.settings.moduleType,
+                   prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0;
+                   attachmentGrp: savedRow.resultAttachmentGrp ?? 0;
+                   moduleType:    this.resultsAttachment.settings.moduleType;
                    businessUnit:  this.resultsAttachment.settings.businessUnit
                });
            }

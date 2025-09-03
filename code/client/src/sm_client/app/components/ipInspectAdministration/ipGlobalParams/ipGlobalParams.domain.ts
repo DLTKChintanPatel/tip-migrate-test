@@ -98,6 +98,6 @@ type autoLevelType = {
 }
 
 type aqlType = {
-    aql?: number;
+    aql?: number,
     order?: number
 }

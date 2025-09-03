@@ -6,9 +6,9 @@
 /*
 import {SurveyApproval} from './surveyApproval.component';
 
-  name: "app.codemaintenance.surveyapproval",
-  url: "/surveyapproval",
-  component: SurveyApproval;
+  name: "app.codemaintenance.surveyapproval";
+  url: "/surveyapproval";
+  component: SurveyApproval,
   abstract: true
 };*/
 

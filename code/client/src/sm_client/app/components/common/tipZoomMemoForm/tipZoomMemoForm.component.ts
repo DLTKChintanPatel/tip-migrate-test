@@ -17,7 +17,7 @@ import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule;
+        DxHtmlEditorModule,        
         FormsModule
     ]
 })

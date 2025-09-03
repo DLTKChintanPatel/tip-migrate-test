@@ -14,7 +14,7 @@ import { ChLetterTypeGeneralService } from "./chLetterTypeGeneral.service";
     templateUrl: './chLetterTypeGeneral.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

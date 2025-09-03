@@ -28,7 +28,7 @@ import { DmTypeUiConfigModule } from './dmTypeUiConfig/dmTypeUiConfig.module';
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DmTypeVoidRevReassignModule, DmTypeValidationModule,

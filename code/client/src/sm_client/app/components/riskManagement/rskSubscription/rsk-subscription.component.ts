@@ -16,7 +16,7 @@ import { RskSubscriptionDataSource, RskSubscriptionParentInfo } from "./rsk-subs
     selector: "tip-rsk-subscription",
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         TipProcessSubscriptionComponent
     ]
     

@@ -21,7 +21,7 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
   })
@@ -34,6 +34,7 @@ export class CmProcessReportType extends CmProcessReportTypeCommonController imp
     navigationService: NavigationService;
 
     booleanFields: string[];
+
     constructor(cmProcessReportTypeService: CmProcessReportTypeService, angularDataService: AngularDataService,
         cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService : NavigationService, tipSharedService: TipSharedService) {

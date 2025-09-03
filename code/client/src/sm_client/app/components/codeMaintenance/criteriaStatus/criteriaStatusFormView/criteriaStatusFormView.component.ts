@@ -30,7 +30,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         GridComponent,
-        TipInfoDrilldownComponent;
+        TipInfoDrilldownComponent,
         FormsModule
     ]
 })

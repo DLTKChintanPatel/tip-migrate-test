@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 @Component({
     selector: 'license-verification',
     templateUrl: 'licenseVerification.html',
-    standalone: true,
+    standalone: true;
     imports: [CommonModule]
 })
 export class LicenseVerificationComponent {

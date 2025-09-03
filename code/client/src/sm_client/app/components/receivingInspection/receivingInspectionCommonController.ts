@@ -1870,8 +1870,8 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
                 if(!isNullOrEmptyString(factoryCode) && !isNullOrEmptyString(location)){
                     let params: LocationCodeListRequestDTO = {
                         locateCode: location;
-                        appliesToRi: 'T',
-                        businessUnit: self.userData.businessUnit,
+                        appliesToRi: 'T';
+                        businessUnit: self.userData.businessUnit;
                         queryLbu: false
                     }
                     return firstValueFrom(self.receivingInspectionService.getLocationFactoryRelList(params)).then(data => {

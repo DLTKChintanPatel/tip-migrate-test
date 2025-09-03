@@ -52,7 +52,7 @@ type ProcessReportOption = {
 @Component({
     selector: 'audit-process',
     templateUrl: './auditProcess.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,
@@ -61,7 +61,7 @@ type ProcessReportOption = {
         TipInfoDrilldownComponent,
         TipAuditTrailComponent,
         TipDownloadFileComponent,
-        TipEmailReportComponent;
+        TipEmailReportComponent,
         TipAttachmentBarComponent
     ],})
 export class AuditProcessComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
@@ -99,7 +99,7 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         this.processReport = {
             useEmail: false;
             headerImage: true;
-            reportOption: "selectedAm",
+            reportOption: "selectedAm";
             printRelatedAttachments: false;
             businessUnit: this.userData.businessUnit
         };

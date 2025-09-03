@@ -26,12 +26,12 @@ import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponent
 @Component({
 	selector: 'gt-process-list',
 	templateUrl: './gtProcessIdent.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule,
         TipAttachmentBarComponent,
-        TipQaUiComponent;
+        TipQaUiComponent,
         TipZoomMemoFormComponent
     ],  })
 export class GtProcessIdent extends GtProcessCommonController implements OnInit, OnDestroy {

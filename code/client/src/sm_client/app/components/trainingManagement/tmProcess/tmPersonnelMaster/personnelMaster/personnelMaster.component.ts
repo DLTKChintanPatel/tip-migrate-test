@@ -40,7 +40,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         LoginIdFindFormComponent,
         PersonnelClassFindFormComponent,
         PersonnelTypeFindFormComponent,
-        WorkCenterFindFormComponent;
+        WorkCenterFindFormComponent,
         TipInfoDrilldownComponent
     ]    
 })

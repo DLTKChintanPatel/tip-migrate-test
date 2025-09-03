@@ -57,7 +57,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         AlternatePartFindFormModule,
         ManufacturerFindFormModule,
         DxHtmlEditorModule,
-        TipAttachmentBarModule;
+        TipAttachmentBarModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

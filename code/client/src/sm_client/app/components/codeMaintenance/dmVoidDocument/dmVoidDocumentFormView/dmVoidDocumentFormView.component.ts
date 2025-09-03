@@ -25,7 +25,7 @@ import { FormsModule } from '@angular/forms';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    TipAttachmentBarComponent;
+    TipAttachmentBarComponent,
     TipInfoDrilldownComponent
   ]
 })
@@ -140,8 +140,8 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
             dmDocument: {
                 ...this.record
             },
-            businessUnit: this.userData.businessUnit,
-            commentText: this.commentText,
+            businessUnit: this.userData.businessUnit;
+            commentText: this.commentText;
             attachmentGrp: this.attachmentGrp
         };
         this.angularDataService.voidDocument(params).pipe(map(response => response.body)).subscribe(data => {
@@ -185,13 +185,13 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
     getVoidAttachmentSetting() {
         this.commentsAttachSettings = {
             isViewOnly: false;
-            moduleType: "DM",
+            moduleType: "DM";
             canInsertAttachment: false;
-            maxAttachmentSize:  0;
+            maxAttachmentSize: 0;
             allowProprietary: false;
             canShowProprietary: false;
-            businessUnit: "",
-            attachmentGrp:  0;
+            businessUnit: "";
+            attachmentGrp: 0;
             viewingDoc: false
         };
         this.setupAttachBars(this.commentsAttachSettings);

@@ -27,7 +27,7 @@ import { CommonModule } from '@angular/common';
         TipAttributeDirectivesModule,
         WarehouseFindFormModule,
         OperationFindFormModule,
-        CommonCriteriaFindFormModule;
+        CommonCriteriaFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         CommodityToCommonCriteria

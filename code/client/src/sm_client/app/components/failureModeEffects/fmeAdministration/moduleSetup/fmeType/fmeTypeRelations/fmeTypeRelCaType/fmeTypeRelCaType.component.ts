@@ -28,7 +28,7 @@ interface ExtendedFmeTypeCaTypeRel extends FmeTypeCaTypeRel {
     templateUrl: './fmeTypeRelCaType.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

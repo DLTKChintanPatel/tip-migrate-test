@@ -157,14 +157,14 @@ export class ProgramToPlanApprovalRelationDomain extends EventQueueService<Progr
     clearQueryData(){
         this.queryData = {
             usingChildren: false;
-            programCode: '',
-            programDesc: '',
+            programCode: '';
+            programDesc: '';
             loginId: ''
         };
         this.userData = {
             usingChildren: false;
-            programCode: '',
-            programDesc: '',
+            programCode: '';
+            programDesc: '';
             loginId: ''
         };
     }

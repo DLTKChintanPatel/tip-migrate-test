@@ -19,7 +19,7 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         DxCheckBoxModule,
         TipAttributeDirectivesModule,
         TipAttachmentBarModule,
-        DxHtmlEditorModule;
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         EndUsePartModelFormView

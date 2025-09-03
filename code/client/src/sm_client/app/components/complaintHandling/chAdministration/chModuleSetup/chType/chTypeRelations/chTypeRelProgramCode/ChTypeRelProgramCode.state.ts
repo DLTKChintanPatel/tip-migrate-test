@@ -6,8 +6,8 @@
 /*
 import { ChTypeRelProgramCodeComponent } from './ChTypeRelProgramCode.component';
 
-  name: "app.chtype.chtyperelations.chtyperelprogramcode",
-  url: "/chtyperelprogramcode",
+  name: "app.chtype.chtyperelations.chtyperelprogramcode";
+  url: "/chtyperelprogramcode";
   component: ChTypeRelProgramCodeComponent
 };*/
 

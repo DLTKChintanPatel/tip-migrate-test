@@ -18,7 +18,7 @@ import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
     templateUrl: './woSerialNumbers.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 export class WOSerialNumbersComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {

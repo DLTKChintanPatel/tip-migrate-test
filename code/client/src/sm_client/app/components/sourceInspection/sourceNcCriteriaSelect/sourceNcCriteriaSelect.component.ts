@@ -27,7 +27,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 	templateUrl: './sourceNcCriteriaSelect.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

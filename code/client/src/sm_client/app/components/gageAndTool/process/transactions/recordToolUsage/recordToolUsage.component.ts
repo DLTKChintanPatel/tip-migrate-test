@@ -35,7 +35,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
         FormsModule,
         WorkOrderFindFormComponent,
         AssetNumberFindFormComponent,
-        OperationFindFormComponent;
+        OperationFindFormComponent,
         StepOrderFindFormComponent
     ]    
 })

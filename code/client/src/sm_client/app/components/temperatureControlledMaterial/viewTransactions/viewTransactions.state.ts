@@ -6,9 +6,9 @@
 /*
 import { ViewTransactionsComponent } from './viewTransactions.component';
 
-    name: 'app.viewtransactions',
-    url: '/viewtransactions',
-    component: ViewTransactionsComponent;
+    name: 'app.viewtransactions';
+    url: '/viewtransactions';
+    component: ViewTransactionsComponent,
     abstract: true
 };*/
 

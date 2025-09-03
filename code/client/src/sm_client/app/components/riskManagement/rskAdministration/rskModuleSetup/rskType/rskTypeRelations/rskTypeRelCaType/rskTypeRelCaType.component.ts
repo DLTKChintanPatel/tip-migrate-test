@@ -30,7 +30,7 @@ interface ExtendedRskTypeCaTypeRel extends RskTypeCaTypeRel {
     templateUrl: './rskTypeRelCaType.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

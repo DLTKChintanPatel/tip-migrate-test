@@ -21,7 +21,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipTrimSpaceModule,
         NotificationTemplateFindFormModule,
         TipAttributeDirectivesModule,
-        OperationFindFormModule;
+        OperationFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

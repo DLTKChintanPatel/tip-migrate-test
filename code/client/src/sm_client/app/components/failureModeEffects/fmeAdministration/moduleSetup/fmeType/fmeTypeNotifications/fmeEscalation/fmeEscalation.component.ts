@@ -14,7 +14,7 @@ import { LazyLoadedChildHelper } from './../../../../../../../sharedTools/LazyLo
     templateUrl: './fmeEscalation.html' ,
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

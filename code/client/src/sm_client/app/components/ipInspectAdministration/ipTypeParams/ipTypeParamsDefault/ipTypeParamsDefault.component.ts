@@ -14,7 +14,7 @@ import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
 	templateUrl: './ipTypeParamsDefault.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
   })

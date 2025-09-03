@@ -6,8 +6,8 @@
 /*
 import { OutByEmployeeComponent } from "./outByEmployee.component";
 
-    name: 'app.gtcheckouttransaction.outbyemployee',
-    url: '/outbyemployee',
+    name: 'app.gtcheckouttransaction.outbyemployee';
+    url: '/outbyemployee';
     component: OutByEmployeeComponent
 }*/
 

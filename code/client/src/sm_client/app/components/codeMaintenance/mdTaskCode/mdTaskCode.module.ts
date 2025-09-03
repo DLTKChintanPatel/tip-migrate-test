@@ -21,7 +21,7 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
 
 @NgModule({
     imports: [
-        CommonModule;
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         MdTaskCodeQueryModule, MdTaskCodeListModule,

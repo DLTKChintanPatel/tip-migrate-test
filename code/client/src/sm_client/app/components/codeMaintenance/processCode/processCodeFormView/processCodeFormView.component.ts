@@ -18,7 +18,7 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
     templateUrl: './processCodeFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })
@@ -52,16 +52,16 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
 
         if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                appliesToAm: 'F',
-                appliesToIp: 'F',
-                appliesToRi: 'F',
-                appliesToNc: 'F',
-                appliesToCa: 'F',
-                appliesToDm: 'F',
-                appliesToSr: 'F',
-                appliesToNcCreate: "F",
-                appliesToNcIdent: "F",
+                businessUnit: this.userData.businessUnit;
+                appliesToAm: 'F';
+                appliesToIp: 'F';
+                appliesToRi: 'F';
+                appliesToNc: 'F';
+                appliesToCa: 'F';
+                appliesToDm: 'F';
+                appliesToSr: 'F';
+                appliesToNcCreate: "F";
+                appliesToNcIdent: "F";
                 customerApproval: "N/A"
             };
         }
@@ -133,13 +133,13 @@ export class ProcessCodeFormView extends ProcessCodeCommonController implements 
         this.subscribeToEventQueueService(this.domain, 'CREATE_DATA', () => {
             this.record = [];
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                appliesToAm: "F",
-                appliesToCa: "F",
-                appliesToIp: "F",
-                appliesToNcCreate: "F",
-                appliesToNcIdent: "F",
-                appliesToSr: "F",
+                businessUnit: this.userData.businessUnit;
+                appliesToAm: "F";
+                appliesToCa: "F";
+                appliesToIp: "F";
+                appliesToNcCreate: "F";
+                appliesToNcIdent: "F";
+                appliesToSr: "F";
                 customerApproval: "N/A"
             };
         });

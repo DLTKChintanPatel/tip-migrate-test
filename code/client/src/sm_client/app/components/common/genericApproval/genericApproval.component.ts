@@ -39,7 +39,7 @@ import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
     templateUrl: './genericApproval.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]
 })

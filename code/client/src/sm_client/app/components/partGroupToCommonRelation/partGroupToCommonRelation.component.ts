@@ -23,7 +23,7 @@ import { FormsModule } from '@angular/forms';
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent;
+    GenericCodeMaintenanceTabsComponent,
     FormsModule
   ]
     

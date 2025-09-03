@@ -7,7 +7,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 
 @NgModule({
     imports: [
-        FormsModule;
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately,
         GridModule,
         PmrCorrectiveAction

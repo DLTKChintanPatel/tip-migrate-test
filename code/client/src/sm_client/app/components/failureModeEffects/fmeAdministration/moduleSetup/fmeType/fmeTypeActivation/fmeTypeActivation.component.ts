@@ -12,7 +12,7 @@ import { FormsModule } from '@angular/forms';
     templateUrl: './fmeTypeActivation.html' ,
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })

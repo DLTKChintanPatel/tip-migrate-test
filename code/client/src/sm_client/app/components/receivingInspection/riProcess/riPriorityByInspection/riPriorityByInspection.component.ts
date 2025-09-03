@@ -20,7 +20,7 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceTabsComponent;
+    GenericCodeMaintenanceTabsComponent,
     CommonModule
   ]
   })

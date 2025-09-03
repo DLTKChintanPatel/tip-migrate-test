@@ -20,7 +20,7 @@ import { AssetStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto
         CommonModule,
         FindFormButtonRowComponent,
         FormsModule,
-        FindFormComponent;
+        FindFormComponent,
         FindFormGridComponent
     ]
 })

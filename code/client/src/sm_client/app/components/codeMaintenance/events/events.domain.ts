@@ -93,7 +93,7 @@ export class EventsDomain extends EventQueueService<EventsDomainEventTypes, any>
         this.queryData = {
             active: true;
             usingChildren: false;
-            eventType: "",
+            eventType: "";
             description: ""
         };
         this.recordEdited = false;
@@ -224,7 +224,7 @@ export class EventsDomain extends EventQueueService<EventsDomainEventTypes, any>
         this.queryData = {
             active: true;
             usingChildren !: false;
-            eventType: "",
+            eventType: "";
             description: ""
         };
     }

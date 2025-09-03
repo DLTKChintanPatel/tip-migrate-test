@@ -6,8 +6,8 @@
 /*
 import { NcTypeSetupIntegrationType } from './ncTypeSetupIntegrationType.component';
 
-  name: "app.nctypesetup.nctypesetupintegration.type",
-  url: "/type",
+  name: "app.nctypesetup.nctypesetupintegration.type";
+  url: "/type";
   component: NcTypeSetupIntegrationType
 };*/
 

@@ -35,7 +35,7 @@ import { TipInfoDrilldownComponent } from '../tipInfoDrilldown/tipInfoDrilldown.
         FormsModule,
         NonconformanceFindFormComponent,
         TipSfeIncompleteOperationComponent,
-        TipInfoDrilldownComponent;
+        TipInfoDrilldownComponent,
         TipTwoPaneFormComponent
     ]
 })

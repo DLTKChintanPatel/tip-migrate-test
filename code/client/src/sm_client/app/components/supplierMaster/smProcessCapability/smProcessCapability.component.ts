@@ -37,7 +37,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     templateUrl: './smProcessCapability.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]    
 })
@@ -596,17 +596,17 @@ export class SmProcessCapabilityComponent extends SupplierMasterCommonController
             let prevRow = this.smProcessCapabilityGridDataCopy?.find(row => row.srPCodesPk == savedRow.srPCodesPk);
             let additionalDmWhereUsedData: AdditionalDmWhereUsedData = {
                 paramTypeCode: null;
-                partAssetNum: savedRow.processCode,
+                partAssetNum: savedRow.processCode;
                 critTaskSerial: null;
-                attachBarName: "Process Capability Comments",
+                attachBarName: "Process Capability Comments";
                 seqSuppNum: this.domain.currentSupplier.supplier
             }
             if (!prevRow || savedRow.attachmentGrp != prevRow.attachmentGrp) {
                 this.commentAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachmentGrp : 0,
-                    attachmentGrp: savedRow.attachmentGrp,
-                    moduleType: this.commentAttachment.settings.moduleType,
-                    businessUnit: this.commentAttachment.settings.businessUnit,
+                    prevAttachGrp: prevRow ? prevRow.attachmentGrp : 0;
+                    attachmentGrp: savedRow.attachmentGrp;
+                    moduleType: this.commentAttachment.settings.moduleType;
+                    businessUnit: this.commentAttachment.settings.businessUnit;
                     ...additionalDmWhereUsedData
                 });
             }

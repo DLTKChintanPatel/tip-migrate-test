@@ -19,7 +19,7 @@ import { FmeReportsCommonController } from './fmeReportsCommon.controller';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })

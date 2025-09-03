@@ -16,7 +16,7 @@ import { RskTypeRelProcessReportModule } from "./rskTypeRelProcessReport/rskType
     imports: [
         RskTypeRelApprovalGroupModule,
         RskTypeRelPotentialAreasOfImpactModule,
-        RskTypeRelProcessReportModule;
+        RskTypeRelProcessReportModule,
         RskTypeRelationsComponent]
 })
 class RskTypeRelationsModule { }

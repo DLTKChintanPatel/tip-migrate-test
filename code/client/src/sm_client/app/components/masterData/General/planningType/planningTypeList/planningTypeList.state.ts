@@ -6,8 +6,8 @@
 /*
 import {PlanningTypeList} from './planningTypeList.component';
 
-  name: "app.masterdata.planningtype.planningtypelist",
-  url: "/planningtypelist",
+  name: "app.masterdata.planningtype.planningtypelist";
+  url: "/planningtypelist";
   component: PlanningTypeList
 };
 */

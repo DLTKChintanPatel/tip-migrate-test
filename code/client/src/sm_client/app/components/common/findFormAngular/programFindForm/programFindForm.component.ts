@@ -24,7 +24,7 @@ import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgr
         FindFormButtonRowComponent,
         DxCheckBoxModule,
         FormsModule,
-        FindFormComponent;
+        FindFormComponent,
         FindFormGridComponent
     ]
 })

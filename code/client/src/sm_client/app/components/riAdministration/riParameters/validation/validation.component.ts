@@ -15,7 +15,7 @@ import { RiParametersService } from '../riParameters.service';
     templateUrl: './validation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

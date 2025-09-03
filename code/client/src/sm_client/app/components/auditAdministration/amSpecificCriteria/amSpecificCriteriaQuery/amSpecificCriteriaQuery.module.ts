@@ -33,7 +33,7 @@ import { ProcessFindFormModule } from 'src/sm_client/app/components/common/findF
         LocationFindFormModule,
         SupplierFindFormModule,
         PartNumberFindFormModule,
-        ProcessFindFormModule;
+        ProcessFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         AmSpecificCriteriaQuery

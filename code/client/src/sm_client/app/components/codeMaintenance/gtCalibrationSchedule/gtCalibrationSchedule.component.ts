@@ -35,7 +35,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        FormsModule;
+        TipDateFieldModule,        FormsModule,
         TipDownloadFileComponent
     ],  })
 export class GtCalibrationSchedule extends BaseComponentController implements OnInit, OnDestroy {
@@ -342,7 +342,7 @@ export class GtCalibrationSchedule extends BaseComponentController implements On
 }
 
 export type ReportType = {
-    value?: string;
+    value?: string,
     text?: string
 }
 

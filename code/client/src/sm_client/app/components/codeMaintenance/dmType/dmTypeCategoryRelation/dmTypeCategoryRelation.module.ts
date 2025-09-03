@@ -20,7 +20,7 @@ import { DmCategoryFindFormModule } from 'src/sm_client/app/components/common/fi
         FormsModule,
         DevExtremeModule,
         GridModule,
-        DmCategoryFindFormModule;
+        DmCategoryFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

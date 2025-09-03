@@ -214,55 +214,55 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
         this.queryData = {
             active: true;
             usingChildren !: false;
-            rstatus: "T",
-            serialNumber: "",
-            dateCode: "",
-            lotCode: "",
-            heatCode: "",
-            traceCode: "",
-            partNumber: "",
-            workOrder: "",
-            prevWorkOrder: "",
-            workCenter: "",
-            factoryCode: "",
-            locationCode: "",
-            toolNumber: "",
+            rstatus: "T";
+            serialNumber: "";
+            dateCode: "";
+            lotCode: "";
+            heatCode: "";
+            traceCode: "";
+            partNumber: "";
+            workOrder: "";
+            prevWorkOrder: "";
+            workCenter: "";
+            factoryCode: "";
+            locationCode: "";
+            toolNumber: "";
             sequenceNumber: null;
-            operator: "",
+            operator: "";
             queueHours: null;
-            partRevision: "",
-            inspectionPartRevision: "",
-            operationCode: "",
+            partRevision: "";
+            inspectionPartRevision: "";
+            operationCode: "";
             stepOrder: null;
             subStepOrder: null;
             inspection: undefined;
             manuf: undefined;
             osp: undefined;
-            nextOperationCode: "",
+            nextOperationCode: "";
             nextOperationStepOrder: null;
             nextOperationSubStepOrder: null;
             dateOfOperationFrom: null;
             dateOfOperationTo: null;
-            ncNumber: "",
-            operatorResponsible: "",
-            defectCode: "",
-            referenceDesignator: "",
+            ncNumber: "";
+            operatorResponsible: "";
+            defectCode: "";
+            referenceDesignator: "";
             defectQuantity: null;
             component: "",
-            supplier: "",
-            siteCode: "",
-            project: "",
-            routingTempUsed: "",
+            supplier: "";
+            siteCode: "";
+            project: "";
+            routingTempUsed: "";
             routingTempRev: null;
-            planner: "",
+            planner: "";
             dateReleasedFrom: null;
             dateReleasedTo: null;
             dateCompletionScheduledFrom: null;
             dateCompletionScheduledTo: null;
-            workOrderStatus: "",
-            priority: "",
-            workShift: "",
-            groupNumber: "",
+            workOrderStatus: "";
+            priority: "";
+            workShift: "";
+            groupNumber: "";
             engineering: undefined;
             phantom: undefined;
             manufacturing: undefined;

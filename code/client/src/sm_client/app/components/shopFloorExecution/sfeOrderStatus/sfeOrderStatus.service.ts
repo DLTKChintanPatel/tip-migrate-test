@@ -18,60 +18,60 @@ export class SfeOrderStatusService {
     getIPInspectRecordDetailColumns(lang: Map<string, string>): TipGridColumn[]{
         let columns: TipGridColumn[] = [
             {
-                alignment: 'left',
-                dataField: 'serialNum',
+                alignment: 'left';
+                dataField: 'serialNum';
                 caption: lang["SERIAL_NUMBER"]
             },
             {
-                alignment: 'left',
-                dataField: 'operationCode',
+                alignment: 'left';
+                dataField: 'operationCode';
                 caption: lang["OPERATION"]
             },
             {
-                alignment: 'left',
-                dataField: 'stepOrder',
+                alignment: 'left';
+                dataField: 'stepOrder';
                 caption: lang["STEP_ORDER"]
             },
             {
-                alignment: 'left',
-                dataField: 'subStepOrder',
+                alignment: 'left';
+                dataField: 'subStepOrder';
                 caption: lang["SUB_STEP_ORDER"]
             },
             {
-                alignment: 'left',
-                dataField: 'ipsn',
+                alignment: 'left';
+                dataField: 'ipsn';
                 caption: lang["SEQUENCE_NUMBER"]
             },
             {
-                alignment: 'left',
-                dataField: 'inspStatus',
+                alignment: 'left';
+                dataField: 'inspStatus';
                 caption: lang["STATUS"]
             },
             {
-                alignment: 'left',
-                dataField: 'dateInsp',
+                alignment: 'left';
+                dataField: 'dateInsp';
                 dataType !: 'date';
                 caption: lang["DATE_STARTED"]
             },
             {
-                alignment: 'left',
-                dataField: 'startedBy',
+                alignment: 'left';
+                dataField: 'startedBy';
                 caption: lang["STARTED_BY"]
             },
             {
-                alignment: 'left',
-                dataField: 'dateCompleted',
+                alignment: 'left';
+                dataField: 'dateCompleted';
                 dataType !: 'date';
                 caption: lang["DATE_COMPLETED"]
             },
             {
-                alignment: 'left',
-                dataField: 'inspBy',
+                alignment: 'left';
+                dataField: 'inspBy';
                 caption: lang["COMPLETED_BY"]
             },
             {
-                alignment: 'center',
-                dataField: 'linkedNC',
+                alignment: 'center';
+                dataField: 'linkedNC';
                 caption: lang["LINKED_NC"]
             }
         ];
@@ -82,28 +82,28 @@ export class SfeOrderStatusService {
     getTestInspectRecordDetailColumns(lang: Map<string, string>): TipGridColumn[]{
         let columns: TipGridColumn[] = [
             {
-                alignment: 'left',
-                dataField: 'serialnum',
+                alignment: 'left';
+                dataField: 'serialnum';
                 caption: lang["SERIAL_NUMBER"]
             },
             {
-                alignment: 'left',
-                dataField: 'operation',
+                alignment: 'left';
+                dataField: 'operation';
                 caption: lang["OPERATION"]
             },
             {
-                alignment: 'left',
-                dataField: 'stepOrder',
+                alignment: 'left';
+                dataField: 'stepOrder';
                 caption: lang["STEP_ORDER"]
             },
             {
-                alignment: 'left',
-                dataField: 'stepOrderSub',
+                alignment: 'left';
+                dataField: 'stepOrderSub';
                 caption: lang["SUB_STEP_ORDER"]
             },
             {
-                alignment: 'left',
-                dataField: 'snsn',
+                alignment: 'left';
+                dataField: 'snsn';
                 caption: lang["SEQUENCE_NUMBER"]
             },
             //{
@@ -122,19 +122,19 @@ export class SfeOrderStatusService {
             //    caption: lang["AUTHOR"],
             //},
             {
-                alignment: 'left',
-                dataField: 'opdatetime',
+                alignment: 'left';
+                dataField: 'opdatetime';
                 dataType !: 'date';
                 caption: lang["DATE_COMPLETED"]
             },
             {
-                alignment: 'left',
-                dataField: 'operator',
+                alignment: 'left';
+                dataField: 'operator';
                 caption: lang["COMPLETED_BY"]
             },
             {
-                alignment: 'center',
-                dataField: 'linkedNC',
+                alignment: 'center';
+                dataField: 'linkedNC';
                 caption: lang["LINKED_NC"]
             }
         ];
@@ -145,18 +145,18 @@ export class SfeOrderStatusService {
     getNonconformanceColumns(lang: Map<string, string>): TipGridColumn[]{
         let columns: TipGridColumn[] = [
             {
-                alignment: 'left',
-                dataField: 'sn',
+                alignment: 'left';
+                dataField: 'sn';
                 caption: lang["SERIAL_NUMBER"]
             },
             {
-                alignment: 'left',
-                dataField: 'operationCode',
+                alignment: 'left';
+                dataField: 'operationCode';
                 caption: lang["OPERATION"]
             },
             {
-                alignment: 'left',
-                dataField: 'stepOrder',
+                alignment: 'left';
+                dataField: 'stepOrder';
                 caption: lang["STEP_ORDER"]
             },
             //{
@@ -165,18 +165,18 @@ export class SfeOrderStatusService {
             //    caption: lang["SUB_STEP_ORDER"],
             //},
             {
-                alignment: 'left',
-                dataField: 'ncnumber',
+                alignment: 'left';
+                dataField: 'ncnumber';
                 caption: lang["NC_NUMBER"]
             },
             {
-                alignment: 'left',
-                dataField: 'ncStatus',
+                alignment: 'left';
+                dataField: 'ncStatus';
                 caption: lang["STATUS"]
             },
             {
-                alignment: 'left',
-                dataField: 'ncDateCreat',
+                alignment: 'left';
+                dataField: 'ncDateCreat';
                 dataType !: 'date';
                 caption: lang["DATE_STARTED"]
             },
@@ -203,22 +203,22 @@ export class SfeOrderStatusService {
     getTraceableConfigurationColumns(lang: Map<string, string>): TipGridColumn[]{
         let columns: TipGridColumn[] = [
             {
-                dataField: 'ulSerialNumber',
+                dataField: 'ulSerialNumber';
                 caption: lang["SERIAL_NUMBER"]
             },
             {
-                dataField: 'isConfigComplete',
-                caption: lang["COMPLETED"],
-                dataType: 'boolean',
+                dataField: 'isConfigComplete';
+                caption: lang["COMPLETED"];
+                dataType: 'boolean';
                 calculateCellValue: function (data) {
                     let cellvalue = (data.isConfigComplete == 'T' || data.isConfigComplete == true)? true: false;
                     return cellvalue;
                 }
             },
             {
-                dataField: 'deviceApproved',
-                caption: lang["APPROVED"],
-                dataType: 'boolean',
+                dataField: 'deviceApproved';
+                caption: lang["APPROVED"];
+                dataType: 'boolean';
                 calculateCellValue: function (data) {
                     let cellvalue = (data.deviceApproved == 'T' || data.deviceApproved == true)? true: false;
                     return cellvalue;

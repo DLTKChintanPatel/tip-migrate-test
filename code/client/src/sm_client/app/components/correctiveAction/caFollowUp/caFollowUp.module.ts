@@ -36,7 +36,7 @@ import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZo
         DataSegmentFindFormModule,
         ReassigneeFindFormModule,
         TipZoomMemoFormModule,
-        DxTextBoxModule;
+        DxTextBoxModule,
         // Ca6mPopUpModule removed - module was deleted by Angular migration
         DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately

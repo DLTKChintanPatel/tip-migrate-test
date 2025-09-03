@@ -6,7 +6,7 @@ import {DepartmentList} from './departmentList.component';
 
 @NgModule({
     imports: [
-        GridModule;
+        GridModule,
         DepartmentList]
 })
 class DepartmentListModule { }

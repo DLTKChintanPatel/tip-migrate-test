@@ -104,7 +104,7 @@ export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
         TipZoomMemoFormComponent,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         AuditFindFormComponent
     ]    
 })
@@ -3671,8 +3671,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	drilldownSupervisor(): void {
 		if (this.caRecord) {
 			this.showInfoDrillDown(this.vari[0].WORK_SUPERVISOR, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caRecord.workSupervisor,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: this.caRecord.workSupervisor;
 				businessUnit: this.caRecord.businessUnit
 			});
 		}
@@ -3681,8 +3681,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	drilldownBuyer(): void {
 		if (this.caRecord) {
 			this.showInfoDrillDown(this.vari[0].PART_BUYER, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.BUYER,
-				drilldownValue: this.caRecord.caBuyer,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.BUYER;
+				drilldownValue: this.caRecord.caBuyer;
 				businessUnit: this.caRecord.businessUnit
 			});
 		}
@@ -3691,8 +3691,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	drilldownPlanner(): void {
 		if (this.caRecord) {
 			this.showInfoDrillDown(this.vari[0].PART_PLANNER, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.PLANNER,
-				drilldownValue: this.caRecord.planner,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.PLANNER;
+				drilldownValue: this.caRecord.planner;
 				businessUnit: this.caRecord.businessUnit
 			});
 		}
@@ -3701,8 +3701,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	drilldownCaInspector(): void {
 		if (this.caRecord) {
 			this.showInfoDrillDown(this.vari[0].AUTHOR, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caRecord.caInspector,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: this.caRecord.caInspector;
 				businessUnit: this.caRecord.businessUnit
 			});
 		}
@@ -3711,8 +3711,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	drilldownWhoModified(): void {
 		if (this.caRecord) {
 			this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caRecord.whoModified,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: this.caRecord.whoModified;
 				businessUnit: this.caRecord.businessUnit
 			});
 		}
@@ -5180,7 +5180,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     locationFactoryWorkCenterChanged(): void {
         if (this.caType.useLocationFactoryRel == "T" && !isNullOrEmptyString(this.caRecord.caFactoryCode) && !isNullOrEmptyString(this.caRecord.caLocation)) {
             let params: LocationCodeListRequestDTO = {
-                locateCode: this.caRecord.caLocation,
+                locateCode: this.caRecord.caLocation;
                 businessUnit: this.userData.businessUnit
             }
             this.caIdentificationService.getLocationFactoryRelList(params).subscribe(data => {
@@ -5198,7 +5198,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         }
         if (this.caType.useLocationWorkCenterRel == "T" && !isNullOrEmptyString(this.caRecord.workCenter) && !isNullOrEmptyString(this.caRecord.caLocation)) {
             let params: LocationCodeListRequestDTO = {
-                locateCode: this.caRecord.caLocation,
+                locateCode: this.caRecord.caLocation;
                 businessUnit: this.userData.businessUnit
             }
             this.caIdentificationService.getLocationWorkCenterRelList(params).subscribe(data => {
@@ -5220,14 +5220,14 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     updateDmWhereUsedList(caLineDList: CalineD[]): void {
 		let dmWhereUsedDTOList: DmWhereUsedDTO[] = caLineDList.map(caLineD => {
 			return {
-				attachmentGrp: caLineD.attachmentGrp ?? 0,
-				prevAttachGrp:  0;
-				moduleType: "CA",
-				businessUnit: this.userData.businessUnit,
+				attachmentGrp: caLineD.attachmentGrp ?? 0;
+				prevAttachGrp: 0;
+				moduleType: "CA";
+				businessUnit: this.userData.businessUnit;
 				partAssetNum: this.domain.getCaRecord().caPn,
 				critTaskSerial: null;
 				paramTypeCode: null;
-				attachBarName: "Discrepancy Description",
+				attachBarName: "Discrepancy Description";
 				seqSuppNum !: this.domain.getCaRecord().casn.toString();
 			  }
 		}).filter(att => att.attachmentGrp);

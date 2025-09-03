@@ -42,7 +42,7 @@ interface RskClosureApqRecord extends ExtendedRskRecord {
         TipQaUiComponent,
         TipInfoDrilldownComponent,
         DataSegmentFindFormComponent,
-        TipAdminUiDrawerComponent;
+        TipAdminUiDrawerComponent,
         TipZoomMemoFormComponent
     ]
 })

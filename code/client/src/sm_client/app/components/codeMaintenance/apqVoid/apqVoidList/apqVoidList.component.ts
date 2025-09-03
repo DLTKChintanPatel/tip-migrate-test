@@ -26,7 +26,7 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
 	templateUrl: './apqVoidList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],  })
 

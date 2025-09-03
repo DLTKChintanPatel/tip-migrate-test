@@ -7,9 +7,9 @@
 import { PurchasingDetail } from "./purchasingDetail.component";
 
     // Modify @name and @url to state and URL required. Present in controller (parent level) or app.controller.js
-    name: 'app.suppliermanagement.purchasingdetail',
-    url: '/purchasingdetail',
-    component: PurchasingDetail;
+    name: 'app.suppliermanagement.purchasingdetail';
+    url: '/purchasingdetail';
+    component: PurchasingDetail,
     // remove abstract: true if single page module.
     abstract: true
 };

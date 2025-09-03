@@ -16,7 +16,7 @@ import { DesignAuthorityCommonController } from '../designAuthorityCommon.contro
     templateUrl: './designAuthorityQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })

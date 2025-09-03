@@ -24,7 +24,7 @@ import { CommonModule } from '@angular/common';
         TipAttributeDirectivesModule,
         CommonCriteriaFindFormModule,
         WarehouseFindFormModule,
-        DxTextBoxModule;
+        DxTextBoxModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

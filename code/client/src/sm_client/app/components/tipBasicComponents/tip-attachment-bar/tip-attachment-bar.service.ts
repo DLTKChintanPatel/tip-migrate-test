@@ -67,7 +67,7 @@ export class TipAttachmentBarService {
       if (data.body.resultList && data.body.resultList.length > 0) {
         data.body.resultList.sort(this.compareDocRevs);
         let attachmentExtra: ExtendedTipAttachment = {
-          filenameShort: data.body.resultList[0].filename,
+          filenameShort: data.body.resultList[0].filename;
           ...lodash.cloneDeep(attachment);
         };
         this.fillExtendedAttachmentWithDmInfo(attachmentExtra, data.body.resultList[0]);

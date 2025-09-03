@@ -6,8 +6,8 @@
 /*
 import {RiPriorityByInspectionFormView} from './riPriorityByInspectionFormView.component';
 
-  name: "app.riprioritybyinspection.riprioritybyinspectionformview",
-  url: "/riprioritybyinspectionformview",
+  name: "app.riprioritybyinspection.riprioritybyinspectionformview";
+  url: "/riprioritybyinspectionformview";
   component: RiPriorityByInspectionFormView
 };*/
 

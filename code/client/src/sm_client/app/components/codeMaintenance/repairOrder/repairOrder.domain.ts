@@ -53,23 +53,23 @@ export class RepairOrderDomain extends EventQueueService<RepairOrderDomainEventT
     getTabSettings(): CustomTabInfoListSettings {
         return [
             {
-                title: 'QUERY',
-                url: 'query',
+                title: 'QUERY';
+                url: 'query';
                 name: CODE_MAINTENANCE_TABS.QUERY
             },
             {
-                title: 'LIST',
-                url: 'list',
+                title: 'LIST';
+                url: 'list';
                 name: CODE_MAINTENANCE_TABS.LIST
             },
             {
-                title: 'REPAIR_ORDER',
-                url: 'formview',
+                title: 'REPAIR_ORDER';
+                url: 'formview';
                 name: CODE_MAINTENANCE_TABS.FORM_VIEW
             },
             {
-                title: 'WORK_ORDERS',
-                url: 'workorders',
+                title: 'WORK_ORDERS';
+                url: 'workorders';
                 name: 'workorders'
             }]
     }
@@ -169,8 +169,8 @@ export class RepairOrderDomain extends EventQueueService<RepairOrderDomainEventT
 
     getNewRecord(userData: any): GRepairOrders {
         return {
-            businessUnit: userData.businessUnit,
-            RStatus: "A",
+            businessUnit: userData.businessUnit;
+            RStatus: "A";
             customerNumber: userData.restrictCustomer ? userData.restrictCustomer : ""
         };
     }

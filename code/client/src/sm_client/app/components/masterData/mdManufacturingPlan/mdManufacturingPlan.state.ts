@@ -8,8 +8,8 @@
 
 import { MdManufacturingPlanComponent } from "./mdManufacturingPlan.component";
 
-  name: "app.masterdata.mdmanufacturingplan",
-  url: "/mdmanufacturingplan",
+  name: "app.masterdata.mdmanufacturingplan";
+  url: "/mdmanufacturingplan";
   component: MdManufacturingPlanComponent
 };
 */

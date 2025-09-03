@@ -57,7 +57,7 @@ type ProcessReportOption = {
         TipAuditTrailComponent,
         TipAttachmentBarComponent,
         GridComponent,
-        TipInfoDrilldownComponent;
+        TipInfoDrilldownComponent,
         ReassigneeFindFormComponent
     ]
 })
@@ -667,7 +667,7 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
                 if (this.getRecordLockedInCurrentSession() == rskRecord.rsksn) {
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(rskRecord.rskSupplier, rskRecord.siteCode, true, true, true);
                     this.reassignFindFormSettings = {
-                        fromModule: "RSK",
+                        fromModule: "RSK";
                         parentType: rskType;
                         showCCLoginFld: true
                     }

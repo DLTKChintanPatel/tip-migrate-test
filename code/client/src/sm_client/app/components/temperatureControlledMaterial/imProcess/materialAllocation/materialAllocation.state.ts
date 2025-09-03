@@ -6,8 +6,8 @@
 /*
 import { MaterialAllocation } from "./materialAllocation.component";
 
-    name: 'app.materialallocation',
-    url: '/materialallocation',
+    name: 'app.materialallocation';
+    url: '/materialallocation';
     component: MaterialAllocation
 }
 */

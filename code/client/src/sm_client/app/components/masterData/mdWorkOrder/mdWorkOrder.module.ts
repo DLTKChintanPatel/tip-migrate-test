@@ -38,7 +38,7 @@ import { TipAuditTrailModule } from "../../tipProcessComponents/tip-audit-trail/
         WOSerialNumbersModule,
         WONotesModule,
         WOOpStepRelModule,
-        TipAuditTrailModule;
+        TipAuditTrailModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         MdWorkOrderComponent

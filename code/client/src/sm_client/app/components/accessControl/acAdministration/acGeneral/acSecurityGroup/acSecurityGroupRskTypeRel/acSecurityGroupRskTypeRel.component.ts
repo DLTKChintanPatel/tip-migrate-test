@@ -21,7 +21,7 @@ import { AcSecurityGroupRskTypeRelService } from "./acSecurityGroupRskTypeRel.se
     templateUrl: './acSecurityGroupRskTypeRel.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

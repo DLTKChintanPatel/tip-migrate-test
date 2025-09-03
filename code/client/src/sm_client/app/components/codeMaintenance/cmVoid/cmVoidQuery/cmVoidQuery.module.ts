@@ -28,7 +28,7 @@ import { PoNumberFindFormModule } from 'src/sm_client/app/components/common/find
         TipQaUiModule,
         PartNumberFindFormModule,
         PoNumberFindFormModule,
-        ChangeManagementFindFormModule;
+        ChangeManagementFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

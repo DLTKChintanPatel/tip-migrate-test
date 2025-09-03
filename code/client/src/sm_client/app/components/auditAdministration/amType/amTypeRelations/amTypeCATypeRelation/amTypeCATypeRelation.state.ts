@@ -6,8 +6,8 @@
 /*
 import { AmTypeCATypeRelationComponent } from './amTypeCATypeRelation.component';
 
-  name: "app.amtype.amtyperelations.amtypecatyperelation",
-  url: "/amtypecatyperelation",
+  name: "app.amtype.amtyperelations.amtypecatyperelation";
+  url: "/amtypecatyperelation";
   component: AmTypeCATypeRelationComponent
 };*/
 

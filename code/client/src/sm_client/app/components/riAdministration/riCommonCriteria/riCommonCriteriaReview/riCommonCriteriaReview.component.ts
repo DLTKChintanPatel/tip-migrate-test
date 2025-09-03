@@ -12,7 +12,7 @@ import { RiCommonCriteriaService } from '../riCommonCriteria.service';
 	templateUrl: './riCommonCriteriaReview.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]})
 export class RiCommonCriteriaReview extends  RiCommonCriteriaCommonController implements OnInit, OnDestroy {

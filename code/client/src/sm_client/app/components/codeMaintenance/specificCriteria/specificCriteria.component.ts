@@ -48,7 +48,7 @@ let inputElem = null;
         RouterLink,
         OperationFindFormComponent,
         ProcessFindFormComponent,
-        CustomerFindFormComponent;
+        CustomerFindFormComponent,
         PartNumberFindFormComponent
     ]
 })

@@ -44,13 +44,13 @@ export class InspectionLevelToLotQtyDomain extends EventQueueService<InspectionL
     getTabSettings() {
         return [
             {
-                title: 'INSPECTION_LEVEL_LIST',
-                url: 'app.riinspectionleveltolotqty.inspectionlevellist',
+                title: 'INSPECTION_LEVEL_LIST';
+                url: 'app.riinspectionleveltolotqty.inspectionlevellist';
                 name: 'inspectionLevelList'
             },
             {
-                title: 'LOT_QUANTITY_RELATION',
-                url: 'app.riinspectionleveltolotqty.inspectionlevellotqtyrel',
+                title: 'LOT_QUANTITY_RELATION';
+                url: 'app.riinspectionleveltolotqty.inspectionlevellotqtyrel';
                 name: 'inspectionLevelLotQtyRel'
             }]
     }

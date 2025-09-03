@@ -43,7 +43,7 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
     PartFamilyFindFormComponent,
     SupplierFindFormComponent,
     ManufacturerFindFormComponent,
-    LanguageOptionsComponent;
+    LanguageOptionsComponent,
     TipInfoDrilldownComponent
   ]
   })

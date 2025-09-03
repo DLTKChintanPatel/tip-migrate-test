@@ -4,7 +4,7 @@ import { MachineCode } from './machineCode.component';
 
 export const machineCodeRoute: Route = {
   path: 'machinecode',
-  component: MachineCode;
+  component: MachineCode,
   children: [] // Abstract state converted to parent route with children
 };
 

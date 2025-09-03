@@ -6,9 +6,9 @@
 /*
 import { ApqType } from './apqType.component';
 
-  name: "app.apqtype",
-  url: "/apqtype",
-  component: ApqType;
+  name: "app.apqtype";
+  url: "/apqtype";
+  component: ApqType,
   abstract: true
 };*/
 

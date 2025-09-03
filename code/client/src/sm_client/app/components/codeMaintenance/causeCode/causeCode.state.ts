@@ -6,9 +6,9 @@
 /*
 import {CauseCode} from './causeCode.component';
 
-  name: "app.codemaintenance.causecode",
-  url: "/causecode",
-  component: CauseCode;
+  name: "app.codemaintenance.causecode";
+  url: "/causecode";
+  component: CauseCode,
   abstract: true
 };*/
 

@@ -56,7 +56,7 @@ type TmSkillLevelTrainingGridRecord = TmSkillToProc | TmSkillToPrereqSkill | TmS
         FormsModule,
         SkillLevelFindFormComponent,
         TrainingTypeFindFormComponent,
-        SkillClassificationFindFormComponent;
+        SkillClassificationFindFormComponent,
         CourseTemplateFindFormComponent
     ]    
 })

@@ -4,7 +4,7 @@ import { ChVoidComplaintModule } from './chVoidComplaint/chVoidComplaint.module'
 
 @NgModule({
   imports: [
-    CommonModule;
+    CommonModule,
     ChVoidComplaintModule]
   
 })

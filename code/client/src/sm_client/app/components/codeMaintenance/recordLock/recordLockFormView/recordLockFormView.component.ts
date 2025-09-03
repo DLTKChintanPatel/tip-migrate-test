@@ -21,7 +21,7 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
     templateUrl: './recordLockFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })

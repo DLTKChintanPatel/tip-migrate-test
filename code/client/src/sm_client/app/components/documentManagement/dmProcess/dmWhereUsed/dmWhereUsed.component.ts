@@ -18,9 +18,9 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 @Component({
     selector: 'dm-where-used',
     templateUrl: './dmWhereUsed.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 export class DmWhereUsedComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -86,7 +86,7 @@ export class DmWhereUsedComponent extends DmProcessCommonController implements O
 
     drilldownRevisedBy(value): void {
         this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
+            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
             drilldownValue: value;
             businessUnit: this.userData.businessUnit
         });

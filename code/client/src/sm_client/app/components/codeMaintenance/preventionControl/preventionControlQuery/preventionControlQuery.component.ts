@@ -41,7 +41,7 @@ export class PreventionControlQuery extends BaseComponentController {
 
     queryData() {
         let params: PreventionControlListRequestDTO = {
-            preventionControl: this.domain.userData.preventionControl,
+            preventionControl: this.domain.userData.preventionControl;
             businessUnit: this.userData.businessUnit
         };
 

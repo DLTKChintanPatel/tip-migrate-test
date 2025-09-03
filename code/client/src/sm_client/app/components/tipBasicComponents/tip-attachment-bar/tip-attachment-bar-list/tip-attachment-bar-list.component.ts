@@ -16,9 +16,9 @@ type NameValue = {
   selector: 'tip-attachment-bar-list',
   templateUrl: './tip-attachment-bar-list.component.html',
   styleUrls: ['./tip-attachment-bar-list.component.scss'],
-  standalone: true,
+  standalone: true;
   imports: [
-    CommonModule;
+    CommonModule,
     DxPopoverModule
   ]
 })
@@ -40,8 +40,8 @@ export class TipAttachmentBarListComponent implements OnInit, OnDestroy {
 
   constructor(private bsModalService: BsModalService) {
     this.popOverPosition = {
-      my: 'left top',
-      at: 'left bottom',
+      my: 'left top';
+      at: 'left bottom';
       collision: 'fit flip'
     }
   }
@@ -86,7 +86,7 @@ export class TipAttachmentBarListComponent implements OnInit, OnDestroy {
 
     this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
     this.modalRef = this.bsModalService.show(this.dmInfo, {
-      class: "modal-md",
+      class: "modal-md";
       keyboard: true;
       ignoreBackdropClick: true;
       animated: false

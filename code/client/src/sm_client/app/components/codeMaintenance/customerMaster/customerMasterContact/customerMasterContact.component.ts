@@ -24,7 +24,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     templateUrl: './customerMasterContact.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

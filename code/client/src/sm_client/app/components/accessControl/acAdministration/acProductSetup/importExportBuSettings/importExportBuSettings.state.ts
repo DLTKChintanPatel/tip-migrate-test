@@ -6,8 +6,8 @@
 /*
 import { ImportExportBuSettingsComponent } from "./importExportBuSettings.component";
 
-    name: 'app.accesscontrol.importexportbusettings',
-    url: '/importexportbusettings',
+    name: 'app.accesscontrol.importexportbusettings';
+    url: '/importexportbusettings';
     component: ImportExportBuSettingsComponent
 }*/
 

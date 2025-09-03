@@ -29,7 +29,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,
-        FormsModule;
+        FormsModule,
         TipDownloadFileComponent
     ],  })
 export class GtOverdueAssets extends BaseComponentController implements OnInit, OnDestroy {
@@ -243,7 +243,7 @@ export class GtOverdueAssets extends BaseComponentController implements OnInit, 
 }
 
 export type ReportType = {
-    value?: string;
+    value?: string,
     text?: string
 }
 

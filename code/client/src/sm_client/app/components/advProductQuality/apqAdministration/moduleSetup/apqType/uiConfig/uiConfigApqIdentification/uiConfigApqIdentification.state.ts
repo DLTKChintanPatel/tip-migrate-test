@@ -6,8 +6,8 @@
 /*
 import { ApqIdentificationComponent } from 'src/sm_client/app/components/advProductQuality/apqIdentification/apqIdentification.component';
 
-  name: "app.apqtype.apqtypeuiconfig.apqidentification",
-  url: "/apqidentification",
+  name: "app.apqtype.apqtypeuiconfig.apqidentification";
+  url: "/apqidentification";
   component: ApqIdentificationComponent
 };*/
 

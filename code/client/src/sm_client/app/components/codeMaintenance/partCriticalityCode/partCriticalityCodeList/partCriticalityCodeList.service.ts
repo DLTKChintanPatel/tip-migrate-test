@@ -15,33 +15,33 @@ export class PartCriticalityCodeListService {
         let columns : Array<TipGridColumn> = [
             {
 				"id": 'partCriticalityCodeListGrid1',
-                alignment: 'center',
-                dataField: 'partCriticalityCode',
+                alignment: 'center';
+                dataField: 'partCriticalityCode';
                 caption: lang['PART_CRITICALITY']
             },
             {
 				"id": 'partCriticalityCodeListGrid2',
-                alignment: 'center',
-                dataField: 'partCriticalityDesc',
+                alignment: 'center';
+                dataField: 'partCriticalityDesc';
                 caption: lang['DESCRIPTION']
             },
             {
 				"id": 'partCriticalityCodeListGrid3',
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: lang['BUSINESS_UNIT']
             },
             {
 				"id": 'partCriticalityCodeListGrid4',
-                alignment: 'center',
-                dataField: 'revisedBy',
+                alignment: 'center';
+                dataField: 'revisedBy';
                 caption: lang['REVISED_BY']
             },
             {
 				"id": 'partCriticalityCodeListGrid5',
-                alignment: 'center',
-                dataType: 'date',
-                dataField: 'dateRevised',
+                alignment: 'center';
+                dataType: 'date';
+                dataField: 'dateRevised';
                 caption: lang['DATE_REVISED']
             }
         ]

@@ -25,7 +25,7 @@ import dxDataGrid from 'devextreme/ui/data_grid';
     templateUrl: './rskTypeRelProcessReport.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

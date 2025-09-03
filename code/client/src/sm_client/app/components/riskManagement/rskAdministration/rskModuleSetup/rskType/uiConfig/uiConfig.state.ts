@@ -6,9 +6,9 @@
 /*
 import { RskTypeUiConfigComponent } from "./uiConfig.component";
 
-  name: "app.rsktype.rsktypeuiconfig",
-  url: "/rsktypeuiconfig",
-  component: RskTypeUiConfigComponent;
+  name: "app.rsktype.rsktypeuiconfig";
+  url: "/rsktypeuiconfig";
+  component: RskTypeUiConfigComponent,
   abstract: true
 };*/
 

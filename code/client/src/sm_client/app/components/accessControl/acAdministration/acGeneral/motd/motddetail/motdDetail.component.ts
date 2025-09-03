@@ -27,7 +27,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         FormsModule,
         DxCheckBoxModule,
         DxHtmlEditorModule,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         TipDateFieldModule
     ]    
 })
@@ -579,7 +579,7 @@ export interface SelectionViewType {
         "isVisible":         boolean,
         "isReadOnly":        boolean,
         "dataSource":        { assetTypeStockRoomList: any[]; selectedAssetTypeStockRoomRel: any[]; appliesToGt: boolean; },
-        "dropdownSelection": string;
+        "dropdownSelection": string,
         "bindValue":         string,
         "allOpenEvent":      Function,
         "clearEvent":        Function,

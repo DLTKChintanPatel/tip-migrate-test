@@ -41,7 +41,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     CommonModule,
     TipAttachmentBarComponent,
     GridComponent,
-    DxHtmlEditorModule;
+    DxHtmlEditorModule,
     TipAttributeDirectivesModule
   ]
 })
@@ -142,10 +142,10 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
 
     getAttachmentSettings() {
         this.instructionAttachSettings = {
-            isViewOnly: this.readOnly,
-            moduleType: "AM",
+            isViewOnly: this.readOnly;
+            moduleType: "AM";
             canInsertAttachment: true;
-            maxAttachmentSize:  0;
+            maxAttachmentSize: 0;
             allowProprietary: false;
             canShowProprietary: true;
             businessUnit:        lodash.get(this.domain.record, 'businessUnit', ''),
@@ -153,10 +153,10 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
             viewingDoc: false
         };
         this.dmTemplateAttachSettings = {
-            isViewOnly: this.readOnly,
-            moduleType: "AM",
+            isViewOnly: this.readOnly;
+            moduleType: "AM";
             canInsertAttachment: true;
-            maxAttachmentSize:  0;
+            maxAttachmentSize: 0;
             allowProprietary: false;
             canShowProprietary: true;
             businessUnit:        lodash.get(this.domain.record, 'businessUnit', ''),
@@ -167,9 +167,9 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
         };
         this.auditTextHistAttachSettings = {
             isViewOnly: true;
-            moduleType: "AM",
+            moduleType: "AM";
             canInsertAttachment: true;
-            maxAttachmentSize:  0;
+            maxAttachmentSize: 0;
             allowProprietary: false;
             canShowProprietary: true;
             businessUnit:        lodash.get(this.domain.record, 'businessUnit', ''),

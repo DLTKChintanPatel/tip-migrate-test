@@ -25,7 +25,7 @@ import {dateToFrmtDateDetailedWithoutAmPm} from 'src/sm_client/app/utils/dateUti
     templateUrl: './eventsFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 export class EventsFormViewComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {

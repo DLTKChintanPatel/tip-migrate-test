@@ -6,8 +6,8 @@
 /*
 import {SampleMethodList} from './sampleMethodList.component';
 
-  name: "app.codemaintenance.samplemethod.samplemethodlist",
-  url: "/samplemethodlist",
+  name: "app.codemaintenance.samplemethod.samplemethodlist";
+  url: "/samplemethodlist";
   component: SampleMethodList
 };*/
 

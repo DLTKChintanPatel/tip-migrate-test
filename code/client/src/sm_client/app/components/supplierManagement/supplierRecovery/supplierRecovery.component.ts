@@ -42,7 +42,7 @@ import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasic
         FormsModule,
         TipAttachmentBarComponent,
         TipInfoDrilldownComponent,
-        CorrectiveActionFindFormComponent;
+        CorrectiveActionFindFormComponent,
         SupplierFindFormComponent
     ],})
 export class SupplierRecoveryComponent extends BaseComponentController implements OnInit, OnDestroy {

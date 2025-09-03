@@ -19,7 +19,7 @@ import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/
     templateUrl: './serialNumAssignmentsTransactions.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],    })
 export class SerialNumAssignmentsTransactions extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy, AfterViewInit {

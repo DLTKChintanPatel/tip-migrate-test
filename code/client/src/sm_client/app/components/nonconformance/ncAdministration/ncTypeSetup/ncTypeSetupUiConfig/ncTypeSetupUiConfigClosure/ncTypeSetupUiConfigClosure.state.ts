@@ -6,8 +6,8 @@
 /*
 import { NcClosureComponent } from 'src/sm_client/app/components/nonconformance/ncClosure/ncClosure.component';
 
-  name: "app.nctypesetup.nctypesetupuiconfig.closure",
-  url: "/closure",
+  name: "app.nctypesetup.nctypesetupuiconfig.closure";
+  url: "/closure";
   component: NcClosureComponent
 };*/
 

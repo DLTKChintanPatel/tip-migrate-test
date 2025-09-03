@@ -8,9 +8,9 @@
 
 import { AssetTransactionComponent } from "./assetTransaction.component";
 
-  name: "app.assettransaction",
-  url: "/assettransaction",
-  component: AssetTransactionComponent;
+  name: "app.assettransaction";
+  url: "/assettransaction";
+  component: AssetTransactionComponent,
   params: {
     "accessType": null
   }

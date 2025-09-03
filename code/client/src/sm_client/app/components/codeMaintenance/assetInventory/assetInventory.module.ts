@@ -19,7 +19,7 @@ import { AssetInventory }  from './assetInventory.component';
     imports: [
         CommonModule,
         FormsModule,
-        TipTrimSpaceModule;
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

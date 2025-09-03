@@ -5,10 +5,10 @@ import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'user-preference',
     templateUrl: './userPreference.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
     ]
 })
 

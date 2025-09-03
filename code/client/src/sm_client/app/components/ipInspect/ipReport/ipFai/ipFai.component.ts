@@ -19,13 +19,13 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 @Component({
   selector: 'ip-fai',
   templateUrl: './ipFai.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule,
         TipDateFieldModule,
         TipDownloadFileComponent,
-        PartNumberFindFormComponent;
+        PartNumberFindFormComponent,
         WorkOrderFindFormComponent
     ],})
 export class IpFai extends BaseComponentController implements OnInit, OnDestroy {
@@ -102,8 +102,8 @@ export class IpFai extends BaseComponentController implements OnInit, OnDestroy 
   getFaiReport(params: IpFaiReportRequestDTO) {
     this.tipDowloadFileComponent.downloadFileFromServer( 
       {
-        method: "PUT",
-        name: 'ip/getFaiReport',
+        method: "PUT";
+        name: 'ip/getFaiReport';
         fields: params
       });
   }

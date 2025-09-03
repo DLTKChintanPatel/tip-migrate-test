@@ -24,7 +24,7 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
         ViewDpmResultsFormViewModule,
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
-        GenericCodeMaintenanceTabsModule;
+        GenericCodeMaintenanceTabsModule,
         // ViewDpmResultsIpRecordModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([

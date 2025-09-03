@@ -33,7 +33,7 @@ import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPl
         FormsModule,
         GridComponent,
         OperationFindFormComponent,
-        WorkCenterFindFormComponent;
+        WorkCenterFindFormComponent,
         DepartmentFindFormComponent
     ],})
 export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{

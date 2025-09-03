@@ -13,7 +13,7 @@ import { PartCriticalityCode } from './partCriticalityCode.component';
 
 @NgModule({
     imports: [
-        CommonModule;
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         PartCriticalityCodeQueryModule,

@@ -67,7 +67,7 @@ import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components
 @Component({
 	selector: 'tc-detail',
     templateUrl: './tcDetail.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         TipDateFieldModule,
@@ -83,7 +83,7 @@ import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components
         OperationFindFormComponent,
         SerialAssignFindFormComponent,
         WorkOrderFindFormComponent,
-        ReceiverFindFormComponent;
+        ReceiverFindFormComponent,
         TipSfeIncompleteOperationComponent
     ],})
 export class TcDetail extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit{
@@ -6059,11 +6059,11 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 let prevLowerLevel = this.domain.tcLowerLevelListCopy?.find(row => row.llsn == savedLowerLevel.llsn);
                 if (!prevLowerLevel || savedLowerLevel.attachmentGrp != prevLowerLevel.attachmentGrp) {
                     lowerLevelAttachment.settings.dmWhereUsedDTOList.push({
-                        prevAttachGrp: prevLowerLevel ? prevLowerLevel.attachmentGrp : 0,
-                        attachmentGrp: savedLowerLevel.attachmentGrp,
-                        moduleType:    lowerLevelAttachment.settings.moduleType,
-                        businessUnit:  lowerLevelAttachment.settings.businessUnit,
-                        partAssetNum:  savedLowerLevel.llPartNumber,
+                        prevAttachGrp: prevLowerLevel ? prevLowerLevel.attachmentGrp : 0;
+                        attachmentGrp: savedLowerLevel.attachmentGrp;
+                        moduleType:    lowerLevelAttachment.settings.moduleType;
+                        businessUnit:  lowerLevelAttachment.settings.businessUnit;
+                        partAssetNum:  savedLowerLevel.llPartNumber;
                         attachBarName: "Lower Level Comments"
                     });
                 }

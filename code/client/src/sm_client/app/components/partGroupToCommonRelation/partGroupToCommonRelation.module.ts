@@ -22,7 +22,7 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
     imports: [
         CommonModule,
         FormsModule,
-        TipAttributeDirectivesModule;
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         PartGroupToCommonCritModule,

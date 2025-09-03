@@ -10,7 +10,7 @@ import { GenericNotificationTemplate } from './genericNotificationTemplate.compo
         FormsModule,
         TipTrimSpaceModule,
         CommonModule,
-        DxHtmlEditorModule;
+        DxHtmlEditorModule,
         GenericNotificationTemplate  // Import standalone component
     ],
     declarations: [

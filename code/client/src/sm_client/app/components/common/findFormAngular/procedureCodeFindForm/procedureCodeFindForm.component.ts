@@ -20,7 +20,7 @@ import { GtCommCodeReponseDTO } from 'src/sm_client/app/common/dataservice/dto/g
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,        
         FormsModule
     ]
 })

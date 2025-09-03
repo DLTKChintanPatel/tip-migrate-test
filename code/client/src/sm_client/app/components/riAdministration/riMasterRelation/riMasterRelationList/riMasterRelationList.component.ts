@@ -28,7 +28,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     GenericCodeMaintenanceListComponent,
     FormsModule,
     CommonModule,
-    DxCheckBoxModule;
+    DxCheckBoxModule,
   ]
   })
 export class RiMasterRelationList extends RiMasterRelationCommonController implements AfterViewInit {

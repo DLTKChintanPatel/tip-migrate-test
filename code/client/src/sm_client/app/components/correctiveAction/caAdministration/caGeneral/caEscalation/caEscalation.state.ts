@@ -6,9 +6,9 @@
 /*
 import {CaEscalation} from './caEscalation.component';
 
-  name: "app.caescalation",
-  url: "/caescalation",
-  component: CaEscalation;
+  name: "app.caescalation";
+  url: "/caescalation";
+  component: CaEscalation,
   abstract: true
 };*/
 

@@ -30,7 +30,7 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
     DxTextBoxModule,
-    GridComponent;
+    GridComponent,
     OperationFindFormComponent
   ]
     
@@ -115,8 +115,8 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
         this.domain.recordEdited = true;
         this.relationNewRecord = true;
         let params = {
-            origBusinessUnit: this.userData.businessUnit,
-            businessUnit: this.userData.businessUnit,
+            origBusinessUnit: this.userData.businessUnit;
+            businessUnit: this.userData.businessUnit;
             gfactoryOperationRelPk: 0
         };
         this.factoryToOperationRelationGridData.push(params);
@@ -138,8 +138,8 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
 
     deleteRelation() {
         let params : FactoryOperationRelDeleteRequest = {
-            gfactoryOperationRelPk: this.selectedRelation.gfactoryOperationRelPk,
-            factoryCode: this.domain.currentSelectedRecord.factoryCode,
+            gfactoryOperationRelPk: this.selectedRelation.gfactoryOperationRelPk;
+            factoryCode: this.domain.currentSelectedRecord.factoryCode;
             businessUnit:           this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
             queryLbu: this.domain.userData.usingChildren
         };
@@ -218,12 +218,12 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
                 }
                 if (!exists) {
                     var FactoryOperationRel = {
-                        gfactoryOperationRelPk: data[i].gfactoryOperationRelPk ? data[i].gfactoryOperationRelPk : 0,
-                        factoryCode: this.domain.currentSelectedRecord.factoryCode,
-                        operationCode: data[i].operationCode,
-                        whoModified: this.userData.loginId,
+                        gfactoryOperationRelPk: data[i].gfactoryOperationRelPk ? data[i].gfactoryOperationRelPk : 0;
+                        factoryCode: this.domain.currentSelectedRecord.factoryCode;
+                        operationCode: data[i].operationCode;
+                        whoModified: this.userData.loginId;
                         dateModified: this.getCurrentDate(),
-                        businessUnit: this.userData.businessUnit,
+                        businessUnit: this.userData.businessUnit;
                         origBusinessUnit: data[i].businessUnit
                     };
                     params.gFactoryOperationRel.push(FactoryOperationRel);
@@ -330,7 +330,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
     loadFactoryToOperationData() {
         let params : FactoryListRequestDTO = {
             businessUnit: this.userData.businessUnit == this.userData.masterBusinessUnit ? this.domain.currentSelectedRecord.businessUnit !: this.userData.businessUnit;
-            factoryCode: this.domain.currentSelectedRecord.factoryCode,
+            factoryCode: this.domain.currentSelectedRecord.factoryCode;
             queryLbu: this.domain.userData.usingChildren
         };
         this.factoryToOperationRelationOperationCodeService.getFactoryOperationData(params).subscribe(data => {

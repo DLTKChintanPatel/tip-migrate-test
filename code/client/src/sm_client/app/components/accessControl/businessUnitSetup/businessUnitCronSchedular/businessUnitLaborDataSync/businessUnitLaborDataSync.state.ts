@@ -6,9 +6,9 @@
 /*
 import { BusinessUnitLaborDataSyncComponent } from "./businessUnitLaborDataSync.component";
 
-    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitlabordatasync',
-    url: '/businessunitlabordatasync',
-    component: BusinessUnitLaborDataSyncComponent;
+    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitlabordatasync';
+    url: '/businessunitlabordatasync';
+    component: BusinessUnitLaborDataSyncComponent,
     abstract: true
     
 }*/

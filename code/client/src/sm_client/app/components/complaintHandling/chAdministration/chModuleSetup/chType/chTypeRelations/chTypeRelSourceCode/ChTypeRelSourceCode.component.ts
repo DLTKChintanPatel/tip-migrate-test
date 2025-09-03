@@ -32,7 +32,7 @@ import { ChSource } from 'src/sm_client/app/common/dataservice/domain/chSource.m
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         SourceCodeFindFormComponent
     ]    
 })

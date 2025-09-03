@@ -129,12 +129,12 @@ export class CharManagementQuery extends CharManagementCommonController implemen
 
 type QueryDropDownType = {
     uomTypeList?: {
-        id ?: string;
+        id ?: string,
         name?: string
     }[],
     siteCodeList?: string[],
     statusList?: {
-        id ?: string;
+        id ?: string,
         name?: string
     }[]
 }

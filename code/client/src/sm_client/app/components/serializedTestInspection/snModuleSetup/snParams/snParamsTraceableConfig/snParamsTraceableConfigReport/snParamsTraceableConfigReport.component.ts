@@ -17,7 +17,7 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     templateUrl: './snParamsTraceableConfigReport.html',
     standalone: true,
     imports: [CommonModule,
-        FormsModule;
+        FormsModule,
         GridComponent]
 })
 export class SnParamsTraceableConfigReport extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {

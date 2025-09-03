@@ -46,7 +46,7 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 @Component({
     selector: 'ip-inspect-ident',
     templateUrl: './ipInspectIdent.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,
@@ -66,7 +66,7 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
         WorkOrderFindFormComponent,
         WarehouseFindFormComponent,
         FactoryFindFormComponent,
-        LocationFindFormComponent;
+        LocationFindFormComponent,
         TipQaUiLabelComponent
     ],})
 export class IpInspectIdent  extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit{
@@ -1237,8 +1237,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     viewInfoDrilldown() {
         this.domain.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(this.vari[0].REVISED_BY, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: this.domain.inspectDetails.ipRec.whoModified,
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                    drilldownValue: this.domain.inspectDetails.ipRec.whoModified;
                     businessUnit: this.userData.businessUnit
                 });
             })

@@ -7,8 +7,8 @@
 'use strict';
 import { LoginIdProjectAccessComponent } from "./loginIdProjectAccess.component";
 
-  name: "app.accesscontrol.loginid.loginidprojectaccess",
-  url: "/loginidprojectaccess",
+  name: "app.accesscontrol.loginid.loginidprojectaccess";
+  url: "/loginidprojectaccess";
   component: LoginIdProjectAccessComponent
 };*/
 

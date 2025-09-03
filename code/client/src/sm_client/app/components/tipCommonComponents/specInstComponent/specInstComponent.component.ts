@@ -15,7 +15,7 @@ let specInstComponentScope: any;
     templateUrl: "./specInstComponent.html",
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

@@ -167,13 +167,13 @@ export class NcTaskPlanTemplateDomain extends EventQueueService<NcTaskPlanTempla
         this.queryData = {
             active: true;
             usingChildren: false;
-            templateName: '',
+            templateName: '';
             templateDesc: ''
         };
         this.userData = {
             active: true;
             usingChildren: false;
-            templateName: '',
+            templateName: '';
             templateDesc: ''
         };
     }

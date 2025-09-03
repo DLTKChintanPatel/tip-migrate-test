@@ -51,7 +51,7 @@ export class QualitativeIndicatorDomain extends EventQueueService<QualitativeInd
         this.queryData = {
             active: true;
             usingChildren: false;
-            qicCode: "",
+            qicCode: "";
             qicDesc: ""
 
         };
@@ -161,7 +161,7 @@ export class QualitativeIndicatorDomain extends EventQueueService<QualitativeInd
         this.queryData = {
             active: true;
             usingChildren !: false;
-            qicCode: "",
+            qicCode: "";
             qicDesc: ""
         };
     }

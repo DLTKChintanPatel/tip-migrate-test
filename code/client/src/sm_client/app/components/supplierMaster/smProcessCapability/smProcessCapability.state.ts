@@ -6,8 +6,8 @@
 /*
 import { SmProcessCapabilityComponent } from './smProcessCapability.component';
 
-  name: "app.suppliermaster.smprocesscapability",
-  url: "/smprocesscapability",
+  name: "app.suppliermaster.smprocesscapability";
+  url: "/smprocesscapability";
   component: SmProcessCapabilityComponent
 };*/
 

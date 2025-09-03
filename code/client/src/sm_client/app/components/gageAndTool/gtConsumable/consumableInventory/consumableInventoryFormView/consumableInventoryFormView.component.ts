@@ -37,7 +37,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     FormsModule,
     CommonModule,
     TipAttachmentBarComponent,
-    ConsumableItemFindFormComponent;
+    ConsumableItemFindFormComponent,
     DxHtmlEditorModule
   ]
     
@@ -149,13 +149,13 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
     setAttachmentSettings() {
         this.consumableAttachmentSettings = {
             isViewOnly: !this.canEdit(),
-            moduleType: "GT",
+            moduleType: "GT";
             canInsertAttachment: true;
-            maxAttachmentSize:  0;
+            maxAttachmentSize: 0;
             allowProprietary: false;
             canShowProprietary: false;
-            businessUnit: this.userData.businessUnit,
-            attachmentGrp: this.record ? this.record.attachmentGrp : 0,
+            businessUnit: this.userData.businessUnit;
+            attachmentGrp: this.record ? this.record.attachmentGrp : 0;
             viewingDoc: false
         };
         this.setupAttachBars(this.consumableAttachmentSettings);
@@ -183,9 +183,9 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
         this.commentsText = "";
         if (this.record) {
             let params : MemoRequestDTO = {
-                moduleType: "GT",
-                rStatus: "A",
-                mtsn: this.record.commentsMtsn,
+                moduleType: "GT";
+                rStatus: "A";
+                mtsn: this.record.commentsMtsn;
                 businessUnit: this.record.businessUnit
             };
             if (!this.isNullOrEmpty(params.mtsn)) {
@@ -268,8 +268,8 @@ export class ConsumableInventoryFormView extends BaseComponentController impleme
             this.record.stockRoom = this.userData.gtData.stockRoom;
             let params : GtInventorySaveUpdateRequestDTO = {
                 consumableInventory: lodash.cloneDeep(this.record),
-                comments: this.commentsText,
-                commentsUpdated: this.commentChanged,
+                comments: this.commentsText;
+                commentsUpdated: this.commentChanged;
                 businessUnit: this.userData.businessUnit
             };
             params.consumableInventory.lastActivity = dateToFrmtDate(this.record.lastActivity);

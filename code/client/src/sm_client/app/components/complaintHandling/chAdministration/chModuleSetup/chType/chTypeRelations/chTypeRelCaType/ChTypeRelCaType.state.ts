@@ -6,8 +6,8 @@
 /*
 import { ChTypeRelCaTypeComponent } from './ChTypeRelCaType.component';
 
-  name: "app.chtype.chtyperelations.chtyperelcatype",
-  url: "/chtyperelcatype",
+  name: "app.chtype.chtyperelations.chtyperelcatype";
+  url: "/chtyperelcatype";
   component: ChTypeRelCaTypeComponent
 };*/
 

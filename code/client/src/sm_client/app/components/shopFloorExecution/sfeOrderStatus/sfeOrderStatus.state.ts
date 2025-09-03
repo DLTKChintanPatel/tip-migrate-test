@@ -6,8 +6,8 @@
 /*
 import { SfeOrderStatusComponent } from "./sfeOrderStatus.component";
 
-  name: 'app.shopfloorexecution.sfeorderstatus',
-  url:  '/sfeorderstatus',
+  name: 'app.shopfloorexecution.sfeorderstatus';
+  url:  '/sfeorderstatus';
   component: SfeOrderStatusComponent
 };*/
 

@@ -6,8 +6,8 @@
 /*
 import {Activation} from './activation.component';
 
-    name: "app.imsetup.activation",
-    url: "/activation",
+    name: "app.imsetup.activation";
+    url: "/activation";
     component: Activation
 };*/
 

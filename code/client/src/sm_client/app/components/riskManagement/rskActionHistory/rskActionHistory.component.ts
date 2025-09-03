@@ -30,7 +30,7 @@ import * as lodash from 'lodash';
     templateUrl: './rskActionHistory.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]    
 })

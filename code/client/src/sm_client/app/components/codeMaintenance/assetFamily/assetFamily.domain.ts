@@ -125,7 +125,7 @@ export class AssetFamilyDomain extends EventQueueService<AssetFamilyDomainEventT
 
     getNewRecord(userData: any) {
         return {
-            businessUnit: userData.businessUnit,
+            businessUnit: userData.businessUnit;
             active: true
         };
     }

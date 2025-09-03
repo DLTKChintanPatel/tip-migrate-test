@@ -6,8 +6,8 @@
 /*
 import {ApqTypeList} from './apqTypeList.component';
 
-  name: "app.apqtype.apqtypelist",
-  url: "/apqtypelist",
+  name: "app.apqtype.apqtypelist";
+  url: "/apqtypelist";
   component: ApqTypeList
 };*/
 

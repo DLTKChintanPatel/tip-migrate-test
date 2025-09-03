@@ -33,7 +33,7 @@ import { CommonModule } from '@angular/common';
     PartNumberFindFormComponent,
     WorkOrderFindFormComponent,
     DataSegmentFindFormComponent,
-    LoginIdFindFormComponent;
+    LoginIdFindFormComponent,
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
 })

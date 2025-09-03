@@ -12,7 +12,7 @@ import { IpGlobalParamsDefaultService } from "./ipGlobalParamsDefault.service";
     templateUrl: './ipGlobalParamsDefault.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

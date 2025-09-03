@@ -6,8 +6,8 @@
 /*
 import { DmApprovals } from "./dmApprovals.component";
 
-    name: "app.documentmanagement.dmprocess.dmapprovals",
-    url: "/dmapprovals",
+    name: "app.documentmanagement.dmprocess.dmapprovals";
+    url: "/dmapprovals";
     component: DmApprovals
 };*/
 

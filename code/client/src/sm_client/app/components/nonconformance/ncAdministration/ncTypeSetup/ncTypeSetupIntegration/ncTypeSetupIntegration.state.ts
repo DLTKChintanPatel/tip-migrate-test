@@ -6,9 +6,9 @@
 /*
 import { NcTypeSetupIntegration } from './ncTypeSetupIntegration.component';
 
-  name: "app.nctypesetup.nctypesetupintegration",
-  url: "/nctypesetup/nctypesetupintegration",
-  component: NcTypeSetupIntegration;
+  name: "app.nctypesetup.nctypesetupintegration";
+  url: "/nctypesetup/nctypesetupintegration";
+  component: NcTypeSetupIntegration,
   abstract: true
 };*/
 

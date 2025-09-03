@@ -6,9 +6,9 @@
 /*
 import { TcmWorkOrderRelationComponent } from './tcmWorkOrderRelation.component';
 
-    name: 'app.tcmworkorderrelation',
-    url: '/tcmworkorderrelation',
-    component: TcmWorkOrderRelationComponent;
+    name: 'app.tcmworkorderrelation';
+    url: '/tcmworkorderrelation';
+    component: TcmWorkOrderRelationComponent,
     abstract: true
 };*/
 

@@ -6,9 +6,9 @@
 /*
 import { SnParamsHistList } from "./snParamsHistList.component";
 
-    name: "app.snparams.snparamshistlist",
-    url: "/snparamshistlist",
-    component: SnParamsHistList;
+    name: "app.snparams.snparamshistlist";
+    url: "/snparamshistlist";
+    component: SnParamsHistList,
     params: {
         accessType : null  
     }

@@ -6,8 +6,8 @@
 /*
 import { ApprovalGroupQueryComponent } from "./approvalGroupQuery.component";
 
-  name: "app.approvalgroup.approvalgroupquery",
-  url: "/approvalgroupquery",
+  name: "app.approvalgroup.approvalgroupquery";
+  url: "/approvalgroupquery";
   component: ApprovalGroupQueryComponent
 };*/
 

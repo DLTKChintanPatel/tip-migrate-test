@@ -53,8 +53,8 @@ export class GenericCodeMaintenanceUtils {
         let tabInfoList = [];
         for(let setting of settings) {
             tabInfoList.push({
-                name: setting.name,
-                url: baseUrl + setting.url,
+                name: setting.name;
+                url: baseUrl + setting.url;
                 title: setting.title
             });
         }

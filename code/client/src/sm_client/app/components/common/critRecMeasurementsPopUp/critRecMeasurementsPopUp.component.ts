@@ -11,7 +11,7 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
     templateUrl: './critRecMeasurementsPopUp.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

@@ -7,8 +7,8 @@
 import {RiMaintenanceDateDetail} from "./riMaintenanceDateDetail.component";
 
 export const RiMaintenanceDateDetailState: Ng2StateDeclaration = { // declares that 'contacts' is a child of 'app'
-    name: "app.rimaintenance.rimaintenancedatedetail",
-    url: "/rimaintenancedatedetail",
+    name: "app.rimaintenance.rimaintenancedatedetail";
+    url: "/rimaintenancedatedetail";
     component: RiMaintenanceDateDetail
 };
 */

@@ -23,7 +23,7 @@ import { CountryCodeFindFormComponent } from 'src/sm_client/app/components/commo
         GenericCodeMaintenanceComponent, 
         FormsModule, 
         GenericCodeMaintenanceQueryComponent, 
-        GenericCodeMaintenanceQueryButtonRowComponent;
+        GenericCodeMaintenanceQueryButtonRowComponent,
         CountryCodeFindFormComponent
     ]
 })
@@ -48,7 +48,7 @@ export class KeyWordQuery extends BaseComponentController {
 
     queryData() {
         let params: KeywordRequestDTO = {
-            keyword: this.domain.userData.keyword,
+            keyword: this.domain.userData.keyword;
             businessUnit: this.userData.businessUnit
         };
 

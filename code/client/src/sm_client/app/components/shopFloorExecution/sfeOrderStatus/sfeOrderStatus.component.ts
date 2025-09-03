@@ -23,7 +23,7 @@ import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
     templateUrl: './sfeOrderStatus.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

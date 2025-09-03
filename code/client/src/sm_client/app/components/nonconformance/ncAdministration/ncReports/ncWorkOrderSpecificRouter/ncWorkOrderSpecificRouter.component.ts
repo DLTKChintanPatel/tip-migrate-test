@@ -23,7 +23,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         WorkOrderFindFormComponent
     ]    
   })

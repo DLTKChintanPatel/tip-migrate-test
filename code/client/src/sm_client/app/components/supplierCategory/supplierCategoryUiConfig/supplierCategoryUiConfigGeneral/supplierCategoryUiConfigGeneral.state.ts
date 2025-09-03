@@ -7,8 +7,8 @@
 import { SmCurrentRatingComponent } from "../../../supplierMaster/smCurrentRating/smCurrentRating.component";
 import { SmGeneralComponent } from "../../../supplierMaster/smGeneral/smGeneral.component";
 
-    name: "app.suppliercategory.suppliercategoryuiconfig.general",
-    url: "/general",
+    name: "app.suppliercategory.suppliercategoryuiconfig.general";
+    url: "/general";
     component: SmGeneralComponent
   };
 */

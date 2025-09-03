@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 @Component({
     selector: 'session-timeout-and-logout',
     templateUrl: './sessionTimeoutAndLogout.html',
-    standalone: true,
+    standalone: true;
     imports: [CommonModule]
 })
 export class SessionTimeoutAndLogoutComponent {

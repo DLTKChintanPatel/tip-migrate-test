@@ -15,7 +15,7 @@ import {
     templateUrl: './globalProductParametersActivation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

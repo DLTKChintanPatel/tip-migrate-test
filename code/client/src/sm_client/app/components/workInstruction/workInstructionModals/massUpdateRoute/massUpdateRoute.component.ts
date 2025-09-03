@@ -22,11 +22,11 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 @Component({
     selector: 'mass-update-route',
     templateUrl: './massUpdateRoute.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        TipAttachmentBarModule,
-        DxHtmlEditorModule;
+        DxHtmlEditorModule,
         GridModule
     ]
   })
@@ -40,13 +40,13 @@ export class MassUpdateRouteController implements AfterViewInit {
     lowerGridContainer: string;
     lowerGridData: GRouteOperationStepsDetails[];
     currentStep: GRouteOperationStepsDetails;
-    currentStepSn: number | null,
+    currentStepSn: number | null;
     upperToLowerMap: any;
     vari: any;
     attachmentSettings: TipAttachmentSettings;
     instructionData: SFEInstructionDataResponseDTO;
-    specificInstructionText: string | undefined,
-    instructionToUpdate: string | undefined,
+    specificInstructionText: string | undefined;
+    instructionToUpdate: string | undefined;
     upperGridData: upperDataObject[];
     routeCodeList: upperDataObject[];
     currentRouteCode: upperDataObject;

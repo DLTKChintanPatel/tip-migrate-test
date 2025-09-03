@@ -6,8 +6,8 @@
 /*
 import {SupplierTypeFormView} from './supplierTypeFormView.component';
 
-  name: "app.codemaintenance.suppliertype.suppliertypeformview",
-  url: "/suppliertypeformview",
+  name: "app.codemaintenance.suppliertype.suppliertypeformview";
+  url: "/suppliertypeformview";
   component: SupplierTypeFormView
 };*/
 

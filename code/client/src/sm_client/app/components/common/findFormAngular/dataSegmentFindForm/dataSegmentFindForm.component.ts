@@ -24,7 +24,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
         FindFormComponent,
         FindFormGridComponent,
         FindFormButtonRowComponent,
-        DxCheckBoxModule;
+        DxCheckBoxModule,
         FormsModule
     ]
 })
@@ -40,8 +40,8 @@ export class DataSegmentFindFormComponent implements OnInit {
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     fromModule: Modules;
     disableAppliesToOperation: boolean;
-    forEventType: string | null,
-    forEventBusinessUnit: string | null,
+    forEventType: string | null;
+    forEventBusinessUnit: string | null;
     embeddedHtml: boolean;
     segmentTypeList: { id: string; name: any; }[];
     fromEmbeded: boolean;

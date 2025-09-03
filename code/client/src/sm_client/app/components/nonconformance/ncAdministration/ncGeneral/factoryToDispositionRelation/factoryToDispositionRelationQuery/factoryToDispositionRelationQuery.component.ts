@@ -20,7 +20,7 @@ import { FormsModule } from '@angular/forms';
         GenericCodeMaintenanceComponent,
         FormsModule,
         GenericCodeMaintenanceQueryComponent,
-        FactoryFindFormComponent;
+        FactoryFindFormComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
     ]    
 })

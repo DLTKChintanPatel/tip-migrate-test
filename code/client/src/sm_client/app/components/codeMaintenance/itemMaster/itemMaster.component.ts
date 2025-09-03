@@ -63,7 +63,7 @@ import { Subscription } from 'rxjs';
         GridComponent,
         FormsModule,
         TipAttachmentBarComponent,
-        TipInfoDrilldownComponent;
+        TipInfoDrilldownComponent,
         TipAuditTrailComponent
     ]
 })
@@ -916,9 +916,9 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
 
     showAuditTrails(): void {
         let customDataParams: AuditTrailCustomDataParams = {
-            moduleFk: this.uiConfig.acItemMasterUiConfigPk,
-            moduleRev: this.uiConfig.uiConfigRev,
-            moduleSn: this.domain.currentSelectedRecord.gitemMasterPk,
+            moduleFk: this.uiConfig.acItemMasterUiConfigPk;
+            moduleRev: this.uiConfig.uiConfigRev;
+            moduleSn: this.domain.currentSelectedRecord.gitemMasterPk;
             filterConditions: (elementData: ImCustomData, selectedAuditRecord: any) => {
                 return true;
             }

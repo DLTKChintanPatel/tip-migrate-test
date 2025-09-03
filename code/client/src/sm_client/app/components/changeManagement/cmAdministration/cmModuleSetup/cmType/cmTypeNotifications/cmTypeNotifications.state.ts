@@ -6,9 +6,9 @@
 /*
 import { CmTypeNotificationsComponent } from "./cmTypeNotifications.component";
 
-  name: "app.cmtype.cmtypenotifications",
-  url: "/cmtypenotifications",
-  component: CmTypeNotificationsComponent;
+  name: "app.cmtype.cmtypenotifications";
+  url: "/cmtypenotifications";
+  component: CmTypeNotificationsComponent,
   abstract: true
 };*/
 

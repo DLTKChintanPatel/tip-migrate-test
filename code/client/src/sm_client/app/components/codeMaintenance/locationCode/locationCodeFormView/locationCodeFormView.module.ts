@@ -23,7 +23,7 @@ import { CommonModule } from '@angular/common';
         LoginIdFindFormModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        GenericCodeMaintenanceFormViewModule;
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         LocationCodeFormView

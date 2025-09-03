@@ -21,7 +21,7 @@ import { FindFormGWorkOrderOperationStepsDTO } from 'src/sm_client/app/common/da
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,
         FormsModule
     ]
 })
@@ -66,28 +66,28 @@ export class StepOrderFindFormComponent implements OnInit {
         // Add grid columns here
         let columns: TipGridColumn[] = [
             {
-                alignment: 'center',
-                dataField: 'workOrder',
+                alignment: 'center';
+                dataField: 'workOrder';
                 caption: this.lang.WORK_ORDER
             },
             {
-                alignment: 'center',
-                dataField: 'routeRev',
+                alignment: 'center';
+                dataField: 'routeRev';
                 caption: this.lang.ROUTE_REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'operationCode',
+                alignment: 'center';
+                dataField: 'operationCode';
                 caption: this.lang.OPERATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'stepOrder',
+                alignment: 'center';
+                dataField: 'stepOrder';
                 caption: this.lang.STEP_ORDER
             },
             {
-                alignment: 'center',
-                dataField: 'stepOrderSub',
+                alignment: 'center';
+                dataField: 'stepOrderSub';
                 caption: this.lang.SUB_STEP_ORDER
             }
     ];
@@ -101,8 +101,8 @@ export class StepOrderFindFormComponent implements OnInit {
         let params : GetGWorkOrderOperationStepsListRequestDTO = {
             workOrder: workOrder;
             operationCode: operationCode;
-            businessUnit: this.userData.businessUnit,
-            fromWorkOrderHoldStep: additionalParams.fromWorkorderHoldStep,
+            businessUnit: this.userData.businessUnit;
+            fromWorkOrderHoldStep: additionalParams.fromWorkorderHoldStep;
             appliesToIp: additionalParams?.appliesToIp === true ? 'T' : additionalParams?.appliesToIp === false ? 'F' !: undefined;
             appliesToSn: additionalParams?.appliesToSn === true ? 'T' : additionalParams?.appliesToSn === false ? 'F' !: undefined;
             ...apliesToFilter
@@ -142,7 +142,7 @@ export class StepOrderFindFormComponent implements OnInit {
 
     showFindForm(workOrder?: any, operationCode?: any, apliesToFilter?: any, multiSelect?: boolean, fromWorkOrderHoldStep?: boolean) {
         let additionalParams = {
-            multipleSelection: multiSelect ? multiSelect : false,
+            multipleSelection: multiSelect ? multiSelect : false;
             fromWorkorderHoldStep: fromWorkOrderHoldStep ? fromWorkOrderHoldStep : false
         }
         this.clearFields();

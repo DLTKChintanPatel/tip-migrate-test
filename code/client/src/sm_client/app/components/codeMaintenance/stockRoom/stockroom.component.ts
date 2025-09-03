@@ -23,7 +23,7 @@ import { CommonModule } from '@angular/common';
     imports: [
         CommonModule,
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent;
+        GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
   ]
   })
@@ -76,10 +76,10 @@ export class Stockroom extends BaseComponentController implements OnInit, OnDest
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : GtStockRoomRequestDTO = {
             isNew: false;
-            businessUnit: this.userData.businessUnit,
-            stockRoom: this.domain.currentSelectedRecord.stockRoom,
-            stockRoomDesc: this.domain.currentSelectedRecord.stockRoomDesc,
-            rstatus: "I",
+            businessUnit: this.userData.businessUnit;
+            stockRoom: this.domain.currentSelectedRecord.stockRoom;
+            stockRoomDesc: this.domain.currentSelectedRecord.stockRoomDesc;
+            rstatus: "I";
             empNumScanOnly: "F"
         };
         if (isReactivating) {

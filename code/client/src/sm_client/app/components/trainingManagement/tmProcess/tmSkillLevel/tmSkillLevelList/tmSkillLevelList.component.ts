@@ -22,7 +22,7 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 	templateUrl: './tmSkillLevelList.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent;
+        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceListComponent
     ]
     

@@ -124,8 +124,8 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
     getNewRecord(userData: any) {
         this.standardTextUpdated = true;
         return {
-            whoModified: userData.loginId,
-            businessUnit: userData.businessUnit,
+            whoModified: userData.loginId;
+            businessUnit: userData.businessUnit;
             appliesToAmCriteriaValue: false;
             appliesToAmResultValue: false;
             appliesToChProductValue: false;

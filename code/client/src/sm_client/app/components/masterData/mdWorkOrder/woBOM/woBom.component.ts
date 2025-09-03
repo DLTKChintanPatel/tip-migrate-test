@@ -16,9 +16,9 @@ import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
 @Component({
     selector: 'work-order-bom',
     templateUrl: './woBom.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 export class WOBomComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {

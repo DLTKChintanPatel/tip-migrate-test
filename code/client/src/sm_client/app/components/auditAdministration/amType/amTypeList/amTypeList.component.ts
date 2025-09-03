@@ -26,7 +26,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         DownloadModuleTypeSettingsComponent
     ]
 })

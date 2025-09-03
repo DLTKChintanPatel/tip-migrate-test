@@ -6,9 +6,9 @@
 /*
 import { FmeListComponent } from "./fmeList.component";
 
-    name: 'app.failuremodeeffects.fmelist',
-    url: '/fmelist',
-    component: FmeListComponent;
+    name: 'app.failuremodeeffects.fmelist';
+    url: '/fmelist';
+    component: FmeListComponent,
     params:   {
         "data": null
     }

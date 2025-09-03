@@ -21,7 +21,7 @@ import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
         CommonModule,
         FindFormButtonRowComponent,
         FormsModule,
-        FindFormComponent;
+        FindFormComponent,
         FindFormGridComponent
     ]
 })
@@ -81,11 +81,11 @@ export class StockRoomLocFindFormComponent implements OnInit {
     findStockRoomLocationCodes() {
         this.gridInfo.gridData = [];
         let params : GtLocationRequestDTO = {
-            location: this.findFormData.location,
-            locationDesc: this.findFormData.locationDesc,
-            gtype: this.userData.gtData.gtype,
-            stockRoom: this.userData.gtData.stockRoom,
-            businessUnit: this.userData.businessUnit,
+            location: this.findFormData.location;
+            locationDesc: this.findFormData.locationDesc;
+            gtype: this.userData.gtData.gtype;
+            stockRoom: this.userData.gtData.stockRoom;
+            businessUnit: this.userData.businessUnit;
             rstatus: "A"
         };
 

@@ -90,7 +90,7 @@ export class MdManufacturingPlanDomain extends EventQueueService<MdManufacturing
     currentSelectedRoutingOperationStep: any;
     routingList: any[];
     isNew: boolean;
-    selectedRouting: GRouteCode | undefined,
+    selectedRouting: GRouteCode | undefined;
     selectedRoutingIndex: number;
     currentSelectedSpecificInstructionRecord: any;
     lockedSn: number;

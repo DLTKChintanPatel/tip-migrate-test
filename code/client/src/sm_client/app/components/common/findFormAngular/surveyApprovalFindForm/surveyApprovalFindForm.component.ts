@@ -20,7 +20,7 @@ import { GAppClass } from 'src/sm_client/app/common/dataservice/domain/gAppClass
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,
         FormsModule
     ]
 })

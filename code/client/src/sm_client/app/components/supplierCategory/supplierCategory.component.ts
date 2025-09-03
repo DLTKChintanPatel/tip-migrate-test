@@ -62,7 +62,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        LanguageOptionsComponent;
+        LanguageOptionsComponent,
         TipAttributeDirectivesModule
     ]
 })

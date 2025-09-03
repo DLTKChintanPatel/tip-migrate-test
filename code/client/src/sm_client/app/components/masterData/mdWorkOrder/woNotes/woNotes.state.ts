@@ -7,8 +7,8 @@
 'use strict';
 import { WONotesComponent } from "./woNotes.component";
 
-  name: "app.masterdata.mdworkorder.wonotes",
-  url: "/wonotes",
+  name: "app.masterdata.mdworkorder.wonotes";
+  url: "/wonotes";
   component: WONotesComponent
 };*/
 

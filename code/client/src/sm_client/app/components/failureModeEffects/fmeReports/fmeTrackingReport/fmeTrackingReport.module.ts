@@ -43,7 +43,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ModelNumberFindFormModule,
         PartCriticalityFindFormModule,
         ProductGroupFindFormModule,
-        ReassigneeFindFormModule;
+        ReassigneeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

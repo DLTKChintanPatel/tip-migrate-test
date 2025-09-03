@@ -16,7 +16,7 @@ import {SupplierRIQuality} from "src/sm_client/app/common/dataservice/domain/sup
     templateUrl: './receivingQuality.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

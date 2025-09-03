@@ -30,7 +30,7 @@ import { CommonModule } from '@angular/common';
     LoginIdFindFormModule,
     FormsModule,
     CommonModule,
-    ReassigneeFindFormComponent;
+    ReassigneeFindFormComponent,
     LoginIdFindFormComponent
   ]
     

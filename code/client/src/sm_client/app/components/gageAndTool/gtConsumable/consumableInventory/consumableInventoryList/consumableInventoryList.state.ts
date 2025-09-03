@@ -6,8 +6,8 @@
 /*
 import {ConsumableInventoryList} from './consumableInventoryList.component';
 
-  name: "app.consumableinventory.consumableinventorylist",
-  url: "/consumableinventorylist",
+  name: "app.consumableinventory.consumableinventorylist";
+  url: "/consumableinventorylist";
   component: ConsumableInventoryList
 };*/
 

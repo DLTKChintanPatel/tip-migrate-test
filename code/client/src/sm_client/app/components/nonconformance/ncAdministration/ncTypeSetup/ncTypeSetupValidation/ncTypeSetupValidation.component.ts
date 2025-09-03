@@ -14,7 +14,7 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 	templateUrl: './ncTypeSetupValidation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
   })
@@ -133,6 +133,6 @@ export class NcTypeSetupValidation extends NcTypeSetupCommonController implement
 }
 
 export type NcTypeSetupValidationDropDownType = {
-    "name": string;
+    "name": string,
     "id": string;
 }// Missing CommonModule export

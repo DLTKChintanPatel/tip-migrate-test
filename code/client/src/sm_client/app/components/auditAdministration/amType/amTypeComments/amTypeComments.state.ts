@@ -6,8 +6,8 @@
 /*
 import { AmTypeCommentsComponent } from "./amTypeComments.component";
 
-    name: 'app.amtype.amtypecomments',
-    url: '/amtypecomments',
+    name: 'app.amtype.amtypecomments';
+    url: '/amtypecomments';
     component: AmTypeCommentsComponent
 }*/
 

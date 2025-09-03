@@ -6,8 +6,8 @@
 /*
 import { NcTypeSetupActivationAutoAssign } from './ncTypeSetupActivationAutoAssign.component';
 
-  name: "app.nctypesetup.nctypesetupactivation.autoassign",
-  url: "/nctypesetup/nctypesetupactivation/autoassign",
+  name: "app.nctypesetup.nctypesetupactivation.autoassign";
+  url: "/nctypesetup/nctypesetupactivation/autoassign";
   component: NcTypeSetupActivationAutoAssign
 };*/
 

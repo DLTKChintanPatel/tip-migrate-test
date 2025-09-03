@@ -30,7 +30,7 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    TipDateFieldComponent;
+    TipDateFieldComponent,
     DxHtmlEditorModule
   ]
 })

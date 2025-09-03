@@ -23,7 +23,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule;
+    CommonModule,
   ]
 })
 export class InventoryStatusFormView extends BaseComponentController implements OnInit, OnDestroy {

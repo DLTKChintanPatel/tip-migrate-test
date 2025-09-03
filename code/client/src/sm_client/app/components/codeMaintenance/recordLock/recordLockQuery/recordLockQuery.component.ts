@@ -23,7 +23,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     templateUrl: './recordLockQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipDateFieldModule,        DxCheckBoxModule,        FormsModule
     ]
 })
@@ -93,15 +93,15 @@ export class RecordLockQuery extends RecordLockCommonController implements OnIni
         lockDateTo = lockDateTo ? (moment(new Date(lockDateTo)).add(1, 'days').subtract(1, 'second').toDate()) : null;
 
         let params : RecordLockQueryRequestDTO  = {
-            lockSn: this.domain.userData.lockSn,
-            lockValue: this.domain.userData.lockValue,
-            lockBy: this.domain.userData.lockBy,
+            lockSn: this.domain.userData.lockSn;
+            lockValue: this.domain.userData.lockValue;
+            lockBy: this.domain.userData.lockBy;
             lockDateFrom: lockDateFrom ? dateToFrmtDate(lockDateFrom) : null,
             lockDateTo: lockDateTo ? dateToFrmtDate(lockDateTo) : null,
-            moduleCode: this.domain.userData.moduleCode,
+            moduleCode: this.domain.userData.moduleCode;
             recordLocked:     this.domain.userData.recordLocked == undefined ? undefined !: (this.domain.userData.recordLocked ? 'T' : 'F');
             lockedForOffline: this.domain.userData.lockedForOffline == undefined ? undefined !: (this.domain.userData.lockedForOffline ? 'T' : 'F');
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             includeChildBU: this.domain.userData.includeChild
         };
 

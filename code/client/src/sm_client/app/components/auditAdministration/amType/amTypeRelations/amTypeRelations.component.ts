@@ -18,7 +18,7 @@ import { AmTypeRelationsService } from './amTypeRelations.service';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })

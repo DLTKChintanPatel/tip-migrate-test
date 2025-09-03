@@ -10,7 +10,7 @@ import { TipHelpModalService } from './tipHelpModal.service';
   templateUrl: './tipHelpModal.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

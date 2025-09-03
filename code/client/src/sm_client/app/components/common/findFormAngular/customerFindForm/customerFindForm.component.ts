@@ -20,7 +20,7 @@ import { FindFormCustomerResponseDTO } from 'src/sm_client/app/common/dataservic
         CommonModule,
         FormsModule,
         FindFormComponent,
-        FindFormGridComponent;
+        FindFormGridComponent,
         FindFormButtonRowComponent
     ]
 })

@@ -30,7 +30,7 @@ import { TipPopupModule } from "src/sm_client/app/components/tipBasicComponents/
         TipInfoDrilldownModule,
         TipAuditTrailModule,
         TipEmailReportModule,
-        TipDownloadFileModule;
+        TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         GridModule, AuditListModule,

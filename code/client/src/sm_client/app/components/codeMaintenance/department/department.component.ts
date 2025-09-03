@@ -18,7 +18,7 @@ import {SaveCodeMaintenanceDepartmentListRequestDTO} from "src/sm_client/app/com
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })

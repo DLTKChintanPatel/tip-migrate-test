@@ -20,7 +20,7 @@ import { GInspSkillLevel } from 'src/sm_client/app/common/dataservice/domain/gIn
         CommonModule,
         FormsModule,
         FindFormComponent,
-        FindFormGridComponent;
+        FindFormGridComponent,
         FindFormButtonRowComponent
     ]
 })

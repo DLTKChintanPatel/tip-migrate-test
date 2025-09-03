@@ -6,8 +6,8 @@
 /*
 import { RskLoginIdRelationComponent } from './rskLoginIdRelation.component';
 
-  name: "app.approvalgroup.approvalgroupformview.rskloginidrelation",
-  url: "/rskloginidrelation",
+  name: "app.approvalgroup.approvalgroupformview.rskloginidrelation";
+  url: "/rskloginidrelation";
   component: RskLoginIdRelationComponent
 };*/
 

@@ -17,7 +17,7 @@ import { DxHtmlEditorComponent } from 'devextreme-angular';
     templateUrl: './tmSetupComments.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        FormsModule
     ]    
 })

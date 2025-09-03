@@ -19,7 +19,7 @@ import { DxChartModule } from 'devextreme-angular/ui/chart';
     imports: [
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
-    DxRadioGroupModule;
+    DxRadioGroupModule,
     DxChartModule
   ]
     

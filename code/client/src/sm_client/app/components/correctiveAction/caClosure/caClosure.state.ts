@@ -6,8 +6,8 @@
 /*
 import { CaClosureComponent } from "./caClosure.component";
 
-  name: "app.correctiveaction.caclosure",
-  url: "/caclosure",
+  name: "app.correctiveaction.caclosure";
+  url: "/caclosure";
   component: CaClosureComponent
 };*/
 

@@ -26,7 +26,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     TipDateFieldModule,
     FormsModule,
     GenericCodeMaintenanceQueryComponent,
-    AssetNumberFindFormComponent;
+    AssetNumberFindFormComponent,
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })

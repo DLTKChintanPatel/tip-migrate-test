@@ -17,7 +17,7 @@ import { MdWorkOrderApprovalsComponent } from "./mdWorkOrderApprovals.component"
     imports: [
         CommonModule,
         FormsModule,
-        GenericApprovalModule;
+        GenericApprovalModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         MdWorkOrderApprovalsComponent

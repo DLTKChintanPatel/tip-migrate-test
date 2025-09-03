@@ -18,7 +18,7 @@ import {Enums} from '../enums-angular';
   templateUrl: './tipOperationUpdateForm.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

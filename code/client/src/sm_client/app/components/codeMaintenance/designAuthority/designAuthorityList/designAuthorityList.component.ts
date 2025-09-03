@@ -21,7 +21,7 @@ import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gD
     templateUrl: './designAuthorityList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

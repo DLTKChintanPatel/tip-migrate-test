@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule;
+    CommonModule,
   ]
 })
 export class FailureModeFormView extends BaseComponentController implements OnInit, OnDestroy {

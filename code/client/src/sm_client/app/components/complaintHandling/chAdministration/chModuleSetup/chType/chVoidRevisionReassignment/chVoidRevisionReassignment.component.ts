@@ -14,7 +14,7 @@ import { ChVoidRevisionReassignmentService } from './chVoidRevisionReassignment.
     templateUrl: './chVoidRevisionReassignment.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]    
 })

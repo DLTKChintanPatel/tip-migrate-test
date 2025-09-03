@@ -18,7 +18,7 @@ import { DxCheckBoxModule, DxHtmlEditorModule } from 'devextreme-angular';
         TipTrimSpaceModule,
         CommonModule,
         DxCheckBoxModule,
-        DxHtmlEditorModule;
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

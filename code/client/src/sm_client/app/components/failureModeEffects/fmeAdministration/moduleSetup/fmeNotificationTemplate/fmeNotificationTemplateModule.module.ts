@@ -8,7 +8,7 @@ import { RouterModule } from "@angular/router";
 // MIGRATION: State import disabled
 @NgModule({
     imports: [
-        GenericNotificationTemplateModule;
+        GenericNotificationTemplateModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule.forChild([
   {

@@ -169,7 +169,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     preventReload: boolean;
     currentBatchNumber: string;
     waitingBatchInfo: {"groupManagementInfo": OperationStepBatchDTO, "promise": Promise<void>}[];
-    machineDataRetrievalMethod: MachineRetrievalMethods | "",
+    machineDataRetrievalMethod: MachineRetrievalMethods | "";
     deviceId: string;
     testName: string;
     currentMachineElement: SfeTipQaUiElement;
@@ -254,7 +254,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     clockOnActive: boolean;
     materialExpirViewOverrideGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     viewOverrideAttachSettings: TipAttachmentSettings;
-    currentSelectedViewOverrideRecord: DataSegmentSupOverride | MaterialExpirSupOverride,
+    currentSelectedViewOverrideRecord: DataSegmentSupOverride | MaterialExpirSupOverride;
     materialExpirViewOverrideGridConfig: TipGridConfig<any>;
     customDataCalcGridHelper: Map<number, GridHelper>;
     invItemNumberGridHelper: Map<number, GridHelper>;
@@ -9217,8 +9217,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     getManufacturingPlan(rowData: any) {
         let scope = this.domain.parentScope;
         let params: ManufacturingPlanRequestDTO = {
-            planNumber: rowData.planNumber,
-            planRevision: rowData.planRevision,
+            planNumber: rowData.planNumber;
+            planRevision: rowData.planRevision;
             businessUnit: rowData.businessUnit
         }
         this.shopFloorExecutionService.getManufacturingPlan(params).subscribe(data => {

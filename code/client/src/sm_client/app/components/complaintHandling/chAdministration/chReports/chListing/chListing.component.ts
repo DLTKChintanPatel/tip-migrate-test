@@ -26,7 +26,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 	templateUrl: './chListing.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipDownloadFileComponent,        TipDateFieldModule,        FormsModule
     ]    
 })

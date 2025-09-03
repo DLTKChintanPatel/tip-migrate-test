@@ -16,10 +16,10 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
 @Component({
     selector: 'ip-lot-certification-letter',
     templateUrl: './ipLotCertificationLetter.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         TipDownloadFileComponent
     ],})
 
@@ -83,8 +83,8 @@ export class IpLotCertificationLetter extends BaseComponentController implements
         };
         this.tipDownloadReportComponent.downloadFileFromServer( 
             {
-              method: "PUT",
-              name: 'ip/getIpLotCertificationLetterReport',
+              method: "PUT";
+              name: 'ip/getIpLotCertificationLetterReport';
               fields: params
             });
     }

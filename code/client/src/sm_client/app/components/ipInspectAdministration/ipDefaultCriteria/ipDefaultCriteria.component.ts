@@ -34,7 +34,7 @@ import { TipTwoPaneFormComponent } from "src/sm_client/app/components/common/tip
         DxHtmlEditorModule,
         DxCheckBoxModule,
         FormsModule,
-        TipTwoPaneFormComponent;
+        TipTwoPaneFormComponent,
         DefectLocationFindFormComponent
     ]    
 })
@@ -938,11 +938,11 @@ export default class IpDefaultCriteria extends BaseComponentController implement
 }
 
 type aqlType = {
-    order?: number;
+    order?: number,
     aql?: string
 }
 
 type elementType = {
-    value?: string;
+    value?: string,
     label?: string
 }

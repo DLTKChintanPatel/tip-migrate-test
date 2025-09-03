@@ -31,7 +31,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,
-        FormsModule;
+        FormsModule,
         TipDownloadFileComponent
     ]})
 export class RiFaiReport extends BaseComponentController implements OnInit, OnDestroy{

@@ -54,7 +54,7 @@ const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICR
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        DxCheckBoxModule,        GridComponent,        FormsModule;
+        TipAttachmentBarComponent,        DxCheckBoxModule,        GridComponent,        FormsModule,
         TipDownloadFileComponent
     ]
 })
@@ -2354,7 +2354,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     printLabel() {
         this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), MESSAGE_DIALOG_BOX.OK).then(() => { 
             this.tipDownloadFileComponent.downloadFileFromServer({method!: "POST";
-                name: 'sn/downloadCSV',
+                name: 'sn/downloadCSV';
                 fields: { 'data': JSON.stringify(this.prepParamsForReport()) }});
 
         });

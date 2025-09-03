@@ -19,7 +19,7 @@ import { SubscriptionIdentifierQueryService } from './subscriptionIdentifierQuer
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule;
+        DxCheckBoxModule,
         FormsModule
     ]
 })
@@ -61,10 +61,10 @@ export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonCon
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            subscriptionIdent: this.domain.userData.subscriptionIdent,
-            subscriptionDesc: this.domain.userData.subscriptionDesc,
+            subscriptionIdent: this.domain.userData.subscriptionIdent;
+            subscriptionDesc: this.domain.userData.subscriptionDesc;
             rStatus: this.domain.active == true ? "A" !: "I";
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             includeChild: this.domain.userData.includeChild
         };
         this.subscriptionIdentifierQueryService.getSubscriptionIdentifierList(params)

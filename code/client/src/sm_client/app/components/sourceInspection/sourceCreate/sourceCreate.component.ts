@@ -43,7 +43,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ManufacturerFindFormComponent,
         SupplierFindFormComponent,
         PartNumberFindFormComponent,
-        TipInfoDrilldownComponent;
+        TipInfoDrilldownComponent,
         TipAttributeDirectivesModule
     ]
 })
@@ -60,7 +60,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
     siPoPartNumber: string;
     internalContact: string;
     disPartTraceBySerialNumber: boolean;
-    siScheduleDate: Date | any,
+    siScheduleDate: Date | any;
     minusQty: boolean;
     InspQtyError: boolean;
     inspQty: number;
@@ -97,7 +97,7 @@ export class SourceCreateComponent extends BaseComponentController implements On
     invalidPO: boolean;
     invalidPOLine: boolean;
     invalidInput: boolean;
-    siPartRecord: GItemMaster | ItemMasterDTO,
+    siPartRecord: GItemMaster | ItemMasterDTO;
     shipmentList: RiPoLineShipment[];
     createdQty: number;
     zeroQty: boolean;

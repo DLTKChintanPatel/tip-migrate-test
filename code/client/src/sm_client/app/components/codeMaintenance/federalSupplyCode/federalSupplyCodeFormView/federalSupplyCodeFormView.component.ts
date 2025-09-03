@@ -20,7 +20,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule;
+    CommonModule,
   ]
 })
 export class FederalSupplyCodeFormView extends BaseComponentController implements OnInit, OnDestroy {

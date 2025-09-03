@@ -24,7 +24,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,
-    LocationFindFormComponent;
+    LocationFindFormComponent,
     WarehouseFindFormComponent
   ]
 })

@@ -6,8 +6,8 @@
 /*
 import {CaReportsToNcRelation} from './caReportsToNcRelation.component';
 
-  name: "app.careports.careportstoncrelation",
-  url: "/careportstoncrelation",
+  name: "app.careports.careportstoncrelation";
+  url: "/careportstoncrelation";
   component: CaReportsToNcRelation
 };
 */

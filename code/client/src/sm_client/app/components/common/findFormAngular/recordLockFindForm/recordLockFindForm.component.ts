@@ -27,7 +27,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         FindFormGridComponent,
         TipDateFieldModule,
         FindFormButtonRowComponent,
-        DxCheckBoxModule;
+        DxCheckBoxModule,
         FormsModule
     ]
 })

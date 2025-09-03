@@ -33,7 +33,7 @@ import { TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComp
         FormsModule,
         DxHtmlEditorModule,
         GridComponent,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         TipInfoDrilldownComponent
     ]
 })

@@ -49,7 +49,7 @@ import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         DxCheckBoxModule,
-        GridComponent;
+        GridComponent,
         FormsModule
     ]
 })

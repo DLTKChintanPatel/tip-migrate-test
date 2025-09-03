@@ -6,9 +6,9 @@
 /*
 import {TmRoomSetup} from './tmRoomSetup.component';
 
-  name: "app.codemaintenance.tmroomsetup",
-  url: "/tmroomsetup",
-  component: TmRoomSetup;
+  name: "app.codemaintenance.tmroomsetup";
+  url: "/tmroomsetup";
+  component: TmRoomSetup,
   abstract: true
 };*/
 

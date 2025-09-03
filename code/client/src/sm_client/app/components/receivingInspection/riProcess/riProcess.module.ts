@@ -7,7 +7,7 @@ import { RiPriorityByPoLineNumberModule } from "./riPriorityByPoLineNumber/riPri
 @NgModule({
   imports: [
     CommonModule,
-    RiPriorityByPoLineNumberModule;
+    RiPriorityByPoLineNumberModule,
     // RiPriorityByInspectionModule
   ]
   

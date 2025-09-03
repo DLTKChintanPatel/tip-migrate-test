@@ -43,7 +43,7 @@ import { MdManufacturingPlanCommonController } from "../mdManufacturingPlanCommo
         DxCheckBoxModule,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         PartNumberFindFormComponent
     ],  })
 export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy {

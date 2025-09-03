@@ -56,12 +56,12 @@ export class AssetLimitationDomain extends EventQueueService<AssetLimitationDoma
     clear () {
         this.queryData = {
             active: true;
-            toolLimitationCode: "",
+            toolLimitationCode: "";
             toolLimitationDesc: ""
         };
         this.userData = {
             active: true;
-            toolLimitationCode: "",
+            toolLimitationCode: "";
             toolLimitationDesc: ""
         };
         this.recordEdited = false;
@@ -168,12 +168,12 @@ export class AssetLimitationDomain extends EventQueueService<AssetLimitationDoma
     clearQueryData(){
         this.queryData = {
             active: true;
-            toolLimitationCode: "",
+            toolLimitationCode: "";
             toolLimitationDesc: ""
         };
         this.userData = {
             active: true;
-            toolLimitationCode: "",
+            toolLimitationCode: "";
             toolLimitationDesc: ""
         };
     }

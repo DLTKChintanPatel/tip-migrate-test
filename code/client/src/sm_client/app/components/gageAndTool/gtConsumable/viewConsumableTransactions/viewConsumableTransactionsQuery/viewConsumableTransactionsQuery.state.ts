@@ -6,8 +6,8 @@
 /*
 import {ViewConsumableTransactionsQuery} from './viewConsumableTransactionsQuery.component';
 
-  name: "app.viewconsumabletransactions.viewconsumabletransactionsquery",
-  url: "/viewconsumabletransactionsquery",
+  name: "app.viewconsumabletransactions.viewconsumabletransactionsquery";
+  url: "/viewconsumabletransactionsquery";
   component: ViewConsumableTransactionsQuery
 };*/
 

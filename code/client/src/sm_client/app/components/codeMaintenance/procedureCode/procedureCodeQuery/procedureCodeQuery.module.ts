@@ -25,7 +25,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
-        DxCheckBoxModule;
+        DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

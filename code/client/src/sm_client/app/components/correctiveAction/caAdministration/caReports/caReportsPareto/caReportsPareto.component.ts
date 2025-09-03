@@ -42,7 +42,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         CommonModule,
         ReassigneeFindFormComponent,
         TipDateFieldModule,
-        FormsModule;
+        FormsModule,
         TipDownloadFileComponent
     ]    
   })

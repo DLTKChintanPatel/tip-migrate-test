@@ -6,8 +6,8 @@
 /*
 import { ChCauseCorrectiveActionComponent } from "src/sm_client/app/components/complaintHandling/chCauseCorrectiveAction/chCauseCorrectiveAction.component";
 
-  name: "app.chtype.chtypeuiconfig.causecorrectiveaction",
-  url: "/causecorrectiveaction",
+  name: "app.chtype.chtypeuiconfig.causecorrectiveaction";
+  url: "/causecorrectiveaction";
   component: ChCauseCorrectiveActionComponent
 };*/
 

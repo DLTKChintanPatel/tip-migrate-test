@@ -52,14 +52,14 @@ import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '
 @Component({
     selector: 'dm-task-plan',
     templateUrl: './dmTaskPlan.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         DxHtmlEditorModule,        FormsModule,
         GridComponent,
         TipAttachmentBarComponent,
         TipZoomMemoFormComponent,
-        DmTaskCodeFindFormComponent;
+        DmTaskCodeFindFormComponent,
         TipTaskPlanCommonComponent
     ],})
 export class DmTaskPlanComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -302,12 +302,12 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     getTaskPlanGridConfig() {
         const params: TaskPlanUtilParamsType<DmTaskPlanComponent> = {
 			parentComponent: this;
-			module: "DM",
-			container: this.dmTaskPlanGridContainer,
-			gridCanEdit: this.gridCanEdit,
+			module: "DM";
+			container: this.dmTaskPlanGridContainer;
+			gridCanEdit: this.gridCanEdit;
 			columns: this.dmTaskPlanService.getTaskPlanGridColumns(this.vari[0]),
-			taskPlanGridDataName: "dmTaskPlanGridData",
-			taskPlanGridName: "dmTaskPlanGrid",
+			taskPlanGridDataName: "dmTaskPlanGridData";
+			taskPlanGridName: "dmTaskPlanGrid";
 			gridHelper: this.dmTaskPlanGridHelper
 		}
 		//Load default config for Task Plan Grid Component
@@ -1183,7 +1183,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         this.gridKey = datagrid.getKeyByRowIndex(rowIndex);
         let supplierRestObj: any = this.getSupplieRestObj();
         this.domain.reassignFindFormSettings = {
-            fromModule: "LOGIN_OR_APPROVAL_GROUP",
+            fromModule: "LOGIN_OR_APPROVAL_GROUP";
             parentType: null;
             showCCLoginFld: false;
             supplierRestObj: supplierRestObj;
@@ -1276,25 +1276,25 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.tpsn == savedRow.tpsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 this.taskInsAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
-                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType: this.resultsAttachment.settings.moduleType,
-                    whereUsedModule: MODULE_NAME.DM,
-                    businessUnit: this.resultsAttachment.settings.businessUnit,
-                    critTaskSerial: savedRow.taskCode,
-                    attachBarName: "Disposition Task Instructions",
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0;
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0;
+                    moduleType: this.resultsAttachment.settings.moduleType;
+                    whereUsedModule: MODULE_NAME.DM;
+                    businessUnit: this.resultsAttachment.settings.businessUnit;
+                    critTaskSerial: savedRow.taskCode;
+                    attachBarName: "Disposition Task Instructions";
                     seqSuppNum:      this.domain.dmData.dmRecord.dmsn?.toString();
                 });
             }
             if (!prevRow || savedRow.attachGrpTaskResult != prevRow.attachGrpTaskResult) {
                 this.resultsAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskResult : 0,
-                    attachmentGrp: savedRow.attachGrpTaskResult ?? 0,
-                    moduleType: this.resultsAttachment.settings.moduleType,
-                    whereUsedModule: MODULE_NAME.DM,
-                    businessUnit: this.resultsAttachment.settings.businessUnit,
-                    critTaskSerial: savedRow.taskCode,
-                    attachBarName: "Task Plan Results",
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskResult : 0;
+                    attachmentGrp: savedRow.attachGrpTaskResult ?? 0;
+                    moduleType: this.resultsAttachment.settings.moduleType;
+                    whereUsedModule: MODULE_NAME.DM;
+                    businessUnit: this.resultsAttachment.settings.businessUnit;
+                    critTaskSerial: savedRow.taskCode;
+                    attachBarName: "Task Plan Results";
                     seqSuppNum:      this.domain.dmData.dmRecord.dmsn?.toString();
                 });
             }

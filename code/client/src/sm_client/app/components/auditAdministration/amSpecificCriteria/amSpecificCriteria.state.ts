@@ -6,9 +6,9 @@
 /*
 import {AmSpecificCriteria} from './amSpecificCriteria.component';
 
-  name: "app.amspecificcriteria",
-  url: "/amspecificcriteria",
-  component: AmSpecificCriteria;
+  name: "app.amspecificcriteria";
+  url: "/amspecificcriteria";
+  component: AmSpecificCriteria,
   abstract: true
 };*/
 

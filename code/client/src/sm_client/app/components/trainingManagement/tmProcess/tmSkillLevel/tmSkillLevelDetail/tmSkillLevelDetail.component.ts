@@ -27,7 +27,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
     templateUrl: './tmSkillLevelDetail.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        FormsModule
     ]    
 })

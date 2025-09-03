@@ -28,7 +28,7 @@ import { hideModal, showModal } from '../../utils/htmlComponentUtils';
 @Component({
 	selector: 'ri-maintenance',
 	templateUrl: './riMaintenance.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,
@@ -42,7 +42,7 @@ import { hideModal, showModal } from '../../utils/htmlComponentUtils';
         CommodityFindFormComponent,
         SupplierFindFormComponent,
         ManufacturerFindFormComponent,
-        CustomerFindFormComponent;
+        CustomerFindFormComponent,
         PartFamilyFindFormComponent
     ],  })
 export class RiMaintenanceComponent extends RiMaintenanceCommonController implements OnInit,OnDestroy, AfterViewInit  {

@@ -13,7 +13,7 @@ import { FindFormService } from '../findForm.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         GridComponent
     ]
 })

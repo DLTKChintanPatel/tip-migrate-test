@@ -6,8 +6,8 @@
 /*
 import { FmeApprovalsComponent } from "./fmeApprovals.component";
 
-  name: "app.failuremodeeffects.fmeapprovals",
-  url: "/fmeapprovals",
+  name: "app.failuremodeeffects.fmeapprovals";
+  url: "/fmeapprovals";
   component: FmeApprovalsComponent
 };*/
 

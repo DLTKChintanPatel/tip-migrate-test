@@ -20,8 +20,7 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,
-        FormsModule
+        GridComponent,        FormsModule
     ]    
 })
 export class ExportLicenseListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {

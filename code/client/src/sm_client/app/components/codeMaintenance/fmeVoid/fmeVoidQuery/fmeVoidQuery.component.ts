@@ -21,7 +21,7 @@ import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/
 	templateUrl: './fmeVoidQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

@@ -6,8 +6,8 @@
 /*
 import {RiLotCertificationLetter} from './riLotCertificationLetter.component';
 
-  name: "app.rilotcertificationletter",
-  url: "/rilotcertificationletter",
+  name: "app.rilotcertificationletter";
+  url: "/rilotcertificationletter";
   component: RiLotCertificationLetter
 };*/
 

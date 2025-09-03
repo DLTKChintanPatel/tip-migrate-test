@@ -6,9 +6,9 @@
 /*
 import {WorkOrderType} from "./workOrderType.component";
 
-    name: "app.codemaintenance.workordertype",
-    url: "/workordertype",
-    component: WorkOrderType;
+    name: "app.codemaintenance.workordertype";
+    url: "/workordertype";
+    component: WorkOrderType,
     abstract: true
 };*/
 

@@ -4,7 +4,7 @@ import { DefaultCalibration } from './defaultCalibration.component';
 
 export const defaultCalibrationRoute: Route = {
   path: 'defaultcalibration',
-  component: DefaultCalibration;
+  component: DefaultCalibration,
   children: [] // Abstract state converted to parent route with children
 };
 

@@ -29,7 +29,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
     TipQaUiComponent,
-    TipAttachmentBarComponent;
+    TipAttachmentBarComponent,
     DxHtmlEditorModule
   ]
     
@@ -84,8 +84,8 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
 
     async getNcType(currentVoidRecord) {
         let params : NcTypeRequestDTO = {
-            typeCode: currentVoidRecord.ncType,
-            typeRev: currentVoidRecord.ncTypeRev,
+            typeCode: currentVoidRecord.ncType;
+            typeRev: currentVoidRecord.ncTypeRev;
             businessUnit: currentVoidRecord.businessUnit
         };
 
@@ -465,13 +465,13 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
     setAttachmentSettings() {
         this.attachmentSettings = {
             isViewOnly: false;
-            moduleType: "NC",
+            moduleType: "NC";
             canInsertAttachment: false;
-            maxAttachmentSize:  0;
+            maxAttachmentSize: 0;
             allowProprietary: false;
             canShowProprietary: false;
-            businessUnit: "",
-            attachmentGrp:  0;
+            businessUnit: "";
+            attachmentGrp: 0;
             viewingDoc: false
         };
         this.setupAttachBars(this.attachmentSettings);

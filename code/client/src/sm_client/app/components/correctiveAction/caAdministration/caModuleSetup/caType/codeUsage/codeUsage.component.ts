@@ -36,7 +36,7 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        ProcessFindFormComponent;
+        ProcessFindFormComponent,
         TipDownloadFileComponent
     ]    
 })
@@ -55,7 +55,7 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 	fieldShowingStandardText: string;
 	currentRowIndex: number;
 	vari: any[];
-	standardTextModalValue: string | undefined,
+	standardTextModalValue: string | undefined;
 	standardTextAttachSettings: TipAttachmentSettings;
 	disStdTextElement: any;
 

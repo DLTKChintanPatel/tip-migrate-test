@@ -6,8 +6,8 @@
 /*
 import {ApqEscalationQuery} from './apqEscalationQuery.component';
 
-  name: "app.apqescalation.apqescalationquery",
-  url: "/apqescalationquery",
+  name: "app.apqescalation.apqescalationquery";
+  url: "/apqescalationquery";
   component: ApqEscalationQuery
 };*/
 

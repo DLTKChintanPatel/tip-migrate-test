@@ -27,7 +27,7 @@ import * as lodash from 'lodash';
 	templateUrl: './projectList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],  })
   export class ProjectList extends ProjectCommonController implements OnInit, OnDestroy {

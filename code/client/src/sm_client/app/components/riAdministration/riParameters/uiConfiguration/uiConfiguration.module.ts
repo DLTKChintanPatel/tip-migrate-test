@@ -19,7 +19,7 @@ import { RiSetupUiConfigTraceableResultModule } from './riSetupUiConfigTraceable
     imports: [
         CommonModule,
         FormsModule,
-        LanguageOptionsModule;
+        LanguageOptionsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         RiSetupUiConfigIdentificationModule,

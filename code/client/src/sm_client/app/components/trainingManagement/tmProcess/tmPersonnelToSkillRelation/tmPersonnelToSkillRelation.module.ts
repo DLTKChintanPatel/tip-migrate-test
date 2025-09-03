@@ -16,7 +16,7 @@ import { TmSkillRelationListModule } from './tmSkillRelationList/tmSkillRelation
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TmPersonnelToSkillRelationListModule,

@@ -14,7 +14,7 @@ import { AmCommodityQueryService } from "./amCommodityQuery.service";
     templateUrl: './amCommodityQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

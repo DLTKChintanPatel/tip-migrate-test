@@ -18,7 +18,7 @@ import { GenericCodeMaintenanceTabsModule } from "../genericCodeMaintenance/gene
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         AssetRepairQueryModule,

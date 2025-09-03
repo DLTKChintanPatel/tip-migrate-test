@@ -32,7 +32,7 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
         CommonModule,
         GridComponent,
         FormsModule,
-        TipInfoDrilldownComponent;
+        TipInfoDrilldownComponent,
         TipTwoPaneFormComponent
     ]    
 })

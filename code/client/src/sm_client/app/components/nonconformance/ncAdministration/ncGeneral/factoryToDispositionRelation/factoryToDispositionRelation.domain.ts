@@ -163,12 +163,12 @@ export class FactoryToDispositionRelationDomain extends EventQueueService<Factor
     clearQueryData(){
         this.queryData = {
             usingChildren: false;
-            factoryCode: '',
+            factoryCode: '';
             factoryDesc: ''
         };
         this.userData = {
             usingChildren: false;
-            factoryCode: '',
+            factoryCode: '';
             factoryDesc: ''
         };
     }

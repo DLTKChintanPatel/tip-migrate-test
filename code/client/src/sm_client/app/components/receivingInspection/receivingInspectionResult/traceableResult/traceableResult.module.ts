@@ -62,7 +62,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         SpcPastResultsStandaloneModule,
         TipInfoDrilldownModule,
         LinkedNcCreationPromptModule,
-        TipZoomMemoFormModule;
+        TipZoomMemoFormModule,
         // SpcPastResultsDetailsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([

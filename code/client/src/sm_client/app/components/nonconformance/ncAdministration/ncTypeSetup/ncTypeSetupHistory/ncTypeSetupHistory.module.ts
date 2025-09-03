@@ -17,7 +17,7 @@ import { GenericHistoryModule } from "../../../../tipTypeParameterComponents/gen
     imports: [
         CommonModule,
         FormsModule,
-        GenericHistoryModule;
+        GenericHistoryModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         NcTypeSetupHistory

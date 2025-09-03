@@ -6,9 +6,9 @@
 /*
 import {TitleOccupation} from './titleOccupation.component';
 
-  name: "app.codemaintenance.titleoccupation",
-  url: "/titleoccupation",
-  component: TitleOccupation;
+  name: "app.codemaintenance.titleoccupation";
+  url: "/titleoccupation";
+  component: TitleOccupation,
   abstract: true
 };*/
 

@@ -12,7 +12,7 @@ import { TaskCodeQueryModule } from './taskCodeQuery/taskCodeQuery.module';
 
 @NgModule({
     imports: [
-        CommonModule;
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         TaskCodeFormViewModule,

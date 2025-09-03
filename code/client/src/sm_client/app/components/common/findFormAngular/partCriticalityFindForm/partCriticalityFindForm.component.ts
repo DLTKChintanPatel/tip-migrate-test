@@ -21,7 +21,7 @@ import { FindFormPartCriticalityResponseDTO } from 'src/sm_client/app/common/dat
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,        
         FormsModule
     ]
 })
@@ -65,18 +65,18 @@ export class PartCriticalityFindFormComponent implements OnInit {
         // Add grid columns here
         let columns: TipGridColumn[] = [
             {
-                alignment: 'center',
-                dataField: 'partCriticalityCode',
+                alignment: 'center';
+                dataField: 'partCriticalityCode';
                 caption: this.lang.PART_CRITICALITY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'description',
+                alignment: 'center';
+                dataField: 'description';
                 caption: this.lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: this.lang.BUSINESS_UNIT
             }
         ];
@@ -88,9 +88,9 @@ export class PartCriticalityFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params : FindFormPartCriticalityRequestDTO = {
-            partCriticalityCode: this.findFormData.partCriticalityCode || null,
-            description: this.findFormData.description || null,
-            businessUnit: this.userData.businessUnit,
+            partCriticalityCode: this.findFormData.partCriticalityCode || null;
+            description: this.findFormData.description || null;
+            businessUnit: this.userData.businessUnit;
             rStatus: "A"
         };
 

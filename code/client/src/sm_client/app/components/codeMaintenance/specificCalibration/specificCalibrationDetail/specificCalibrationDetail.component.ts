@@ -48,7 +48,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,        FormsModule;
+        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,        FormsModule,
         TipAttachmentBarComponent
     ],})
 

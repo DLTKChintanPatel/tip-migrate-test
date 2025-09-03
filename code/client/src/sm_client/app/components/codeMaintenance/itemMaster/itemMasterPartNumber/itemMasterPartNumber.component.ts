@@ -93,7 +93,7 @@ type keyValueType = {
     imports: [
         CommonModule,
         FormsModule,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         TipZoomMemoFormComponent
     ]
 })
@@ -148,6 +148,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     intervalControlListGridResults: GItemMasterIntControl[];
     intervalControlListGridConfig: TipGridConfig<GItemMasterIntControl>;
     gridDataSource: TipGridDataSource<GItemMasterIntControl>;
+
     cureTypeArray: keyValueType[];
     itemTypeArray: keyValueType[];
     softwareTypeArray: keyValueType[];

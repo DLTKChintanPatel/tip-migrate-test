@@ -22,7 +22,7 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     templateUrl: './snParamsHistList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

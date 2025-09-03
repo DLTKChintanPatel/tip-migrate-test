@@ -16,14 +16,14 @@ import { DxPivotGridFieldChooserModule } from 'devextreme-angular/ui/pivot-grid-
   selector: 'tip-pivot-grid',
   templateUrl: './tip-pivot-grid.component.html',
   styleUrls: ['./tip-pivot-grid.component.scss'],
-  standalone: true,
+  standalone: true;
   imports: [
     CommonModule,
     DxButtonModule,
     DxSelectBoxModule,
     DxPivotGridModule,
     DxPivotGridFieldChooserModule,
-    DxChartModule;
+    DxChartModule,
     TipListCommonConfigComponent
   ]
 })

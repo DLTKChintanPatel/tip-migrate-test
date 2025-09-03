@@ -16,7 +16,7 @@ import { CmSubscriptionDataSource, CmSubscriptionParentInfo } from "./cm-subscri
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         TipProcessSubscriptionComponent
     ]
 })

@@ -9,6 +9,7 @@ import { CriteriaStatusListRequestDTO } from 'src/sm_client/app/common/dataservi
 })
 export class CriteriaStatusQueryService {
     angularDataService: AngularDataService;
+
     constructor ( angularDataService: AngularDataService ) {
         this.angularDataService = angularDataService;
     }

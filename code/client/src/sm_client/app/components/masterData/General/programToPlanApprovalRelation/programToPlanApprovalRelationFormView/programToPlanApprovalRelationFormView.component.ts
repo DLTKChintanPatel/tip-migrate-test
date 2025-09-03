@@ -35,7 +35,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         CommonModule,
         GridComponent,
         FormsModule,
-        GenericCodeMaintenanceQueryButtonRowComponent;
+        GenericCodeMaintenanceQueryButtonRowComponent,
         LoginIdFindFormComponent
     ],})
 export class ProgramToPlanApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
@@ -277,10 +277,10 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
                 exists = this.isNewLoginIdAlreadyExists(recordsToSave[i].loginid);
                 if (!exists) {
                     let loginIdRelation: GdProgramToLogin = {
-                        gdProgramToLoginPk: recordsToSave[i].gdProgramToLoginPk ? recordsToSave[i].gdProgramToLoginPk : 0,
-                        programCode: this.domain.currentSelectedRecord.programCode,
-                        loginid: recordsToSave[i].loginid,
-                        businessUnit: this.userData.businessUnit,
+                        gdProgramToLoginPk: recordsToSave[i].gdProgramToLoginPk ? recordsToSave[i].gdProgramToLoginPk : 0;
+                        programCode: this.domain.currentSelectedRecord.programCode;
+                        loginid: recordsToSave[i].loginid;
+                        businessUnit: this.userData.businessUnit;
                         origBusinessUnit: recordsToSave[i].businessUnit
                     };
                     params.gdProgramToLoginList.push(loginIdRelation);

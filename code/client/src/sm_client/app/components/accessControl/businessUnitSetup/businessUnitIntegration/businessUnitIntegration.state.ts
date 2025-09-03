@@ -6,8 +6,8 @@
 /*
 import { BusinessUnitIntegrationComponent } from "./businessUnitIntegration.component";
 
-    name: 'app.accesscontrol.businessunitsetup.businessunitintegration',
-    url: '/businessunitintegration',
+    name: 'app.accesscontrol.businessunitsetup.businessunitintegration';
+    url: '/businessunitintegration';
     component: BusinessUnitIntegrationComponent
 }*/
 

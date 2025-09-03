@@ -4,7 +4,7 @@ import { ProgramToNotificationRelationComponent } from './programToNotificationR
 
 export const programToNotificationRelationRoute: Route = {
   path: 'programtonotificationrelation',
-  component: ProgramToNotificationRelationComponent;
+  component: ProgramToNotificationRelationComponent,
   children: [] // Abstract state converted to parent route with children
 };
 

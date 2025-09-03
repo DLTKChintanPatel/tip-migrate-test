@@ -47,7 +47,7 @@ export type WoOpStepRelAuditParam = {
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule;
+        GridComponent,        FormsModule,
         TipAttachmentBarComponent
     ],})
 export class WOOpStepRelComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
@@ -332,8 +332,8 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
                         // then we can just merge these two operations to a single row like an update works. - ticket-2135279
                         let mergedStep: WoOpStepResultTextDTO = {
                             ...selectedStep,
-                            gworkOrderOperStepsPk: this.updatedOpSteps[i].gworkOrderOperStepsPk,
-                            stepSn: this.updatedOpSteps[i].stepSn,
+                            gworkOrderOperStepsPk: this.updatedOpSteps[i].gworkOrderOperStepsPk;
+                            stepSn: this.updatedOpSteps[i].stepSn;
                             groupId: this.updatedOpSteps[i].groupId
                         }
 
@@ -1055,10 +1055,10 @@ export class WOOpStepRelComponent extends MdWorkOrderCommonController implements
             let prevOpStep = this.opStepListGridDataCopy?.find(opStep => opStep.gworkOrderOperStepsPk == savedOpStep.gworkOrderOperStepsPk);
             if (!prevOpStep || savedOpStep.stepOrderAttachmentGrp != prevOpStep.stepOrderAttachmentGrp) {
                 this.stepOrderAttachComponent.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevOpStep ? prevOpStep.stepOrderAttachmentGrp : 0,
-                    attachmentGrp: savedOpStep.stepOrderAttachmentGrp,
-                    moduleType: this.stepOrderAttachComponent.settings.moduleType,
-                    businessUnit: this.stepOrderAttachComponent.settings.businessUnit,
+                    prevAttachGrp: prevOpStep ? prevOpStep.stepOrderAttachmentGrp : 0;
+                    attachmentGrp: savedOpStep.stepOrderAttachmentGrp;
+                    moduleType: this.stepOrderAttachComponent.settings.moduleType;
+                    businessUnit: this.stepOrderAttachComponent.settings.businessUnit;
                     operationCode: savedOpStep.operationCode
                 });
             }

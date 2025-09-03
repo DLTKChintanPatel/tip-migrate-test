@@ -24,28 +24,28 @@ export class ViewMonthlyResultsDomain extends EventQueueService<ViewMonthlyResul
     getTabSettings() {
         return [
             {
-                name: "vmrQueryBuild",
-                url: "app.suppliermanagement.viewmonthlyresults.vmrquerybuild",
+                name: "vmrQueryBuild";
+                url: "app.suppliermanagement.viewmonthlyresults.vmrquerybuild";
                 title: "QUERY"
             },
             {
-                name: "supplierGridView",
-                url: "app.suppliermanagement.viewmonthlyresults.suppliergridview",
+                name: "supplierGridView";
+                url: "app.suppliermanagement.viewmonthlyresults.suppliergridview";
                 title: "SUPPLIER_LIST"
             },
             {
-                name: "bySupplier",
-                url: "app.suppliermanagement.viewmonthlyresults.bysupplier",
+                name: "bySupplier";
+                url: "app.suppliermanagement.viewmonthlyresults.bysupplier";
                 title: "BY_SUPPLIER"
             },
             {
-                name: "byPartNumber",
-                url: "app.suppliermanagement.viewmonthlyresults.bypartnumber",
+                name: "byPartNumber";
+                url: "app.suppliermanagement.viewmonthlyresults.bypartnumber";
                 title: "BY_PART_NUMBER"
             },
             {
-                name: "byCommodityCode",
-                url: "app.suppliermanagement.viewmonthlyresults.bycommoditycode",
+                name: "byCommodityCode";
+                url: "app.suppliermanagement.viewmonthlyresults.bycommoditycode";
                 title: "BY_COMMODITY_CODE"
             }
          ];

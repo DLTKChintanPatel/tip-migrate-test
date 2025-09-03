@@ -13,7 +13,7 @@ import { RiParametersService } from '../../riParameters.service';
     templateUrl: './general.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

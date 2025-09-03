@@ -10,9 +10,9 @@ import BaseComponentController from '../../baseComponent.controller';
 @Component({
   selector: 'tip-find-form-save-query',
   templateUrl: './findFormSaveQuery.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

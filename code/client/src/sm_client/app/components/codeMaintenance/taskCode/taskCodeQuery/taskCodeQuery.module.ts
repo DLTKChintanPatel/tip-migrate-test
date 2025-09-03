@@ -20,7 +20,7 @@ import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/fi
         DxCheckBoxModule,
         CommonModule,
         SkillLevelFindFormModule,
-        TipAttributeDirectivesModule;
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TaskCodeQuery

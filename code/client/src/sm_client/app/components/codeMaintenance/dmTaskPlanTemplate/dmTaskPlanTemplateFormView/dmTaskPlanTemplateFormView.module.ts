@@ -31,7 +31,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         DmTaskCodeFindFormModule,
         ReassigneeFindFormModule,
         DxCheckBoxModule,
-        DxRadioGroupModule;
+        DxRadioGroupModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DmTaskPlanTemplateFormView

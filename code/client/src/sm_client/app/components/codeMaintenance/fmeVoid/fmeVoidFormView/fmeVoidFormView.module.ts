@@ -22,7 +22,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
         TipQaUiModule,
         TipAttachmentBarModule,
         CommonModule,
-        DxHtmlEditorModule;
+        DxHtmlEditorModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         FmeVoidFormView

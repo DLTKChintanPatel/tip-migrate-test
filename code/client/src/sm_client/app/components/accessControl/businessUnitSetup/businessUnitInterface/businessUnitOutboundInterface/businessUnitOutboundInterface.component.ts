@@ -13,7 +13,7 @@ import { BusinessUnitOutboundInterfaceService } from "./businessUnitOutboundInte
     templateUrl: './businessUnitOutboundInterface.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

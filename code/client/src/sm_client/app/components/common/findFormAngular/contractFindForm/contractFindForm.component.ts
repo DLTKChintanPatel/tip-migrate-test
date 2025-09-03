@@ -26,7 +26,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
         FindFormComponent,
         FindFormGridComponent,
         FindFormButtonRowComponent,
-        DxCheckBoxModule;
+        DxCheckBoxModule,
         FormsModule
     ]
 })

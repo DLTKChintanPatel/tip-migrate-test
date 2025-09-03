@@ -4,7 +4,7 @@ import { DmEscalation } from './dmEscalation.component';
 
 export const dmEscalationRoute: Route = {
   path: 'dmescalation',
-  component: DmEscalation;
+  component: DmEscalation,
   children: [] // Abstract state converted to parent route with children
 };
 

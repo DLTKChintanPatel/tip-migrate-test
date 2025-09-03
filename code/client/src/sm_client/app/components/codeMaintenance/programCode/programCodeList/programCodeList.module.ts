@@ -11,7 +11,7 @@ import {programCodeListRoute} from './programCodeList.state';
 
 @NgModule({
     imports: [
-        GridModule;
+        GridModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule.forChild([
   {

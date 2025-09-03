@@ -6,9 +6,9 @@
 /*
 import {AssetCriticalityCode} from './assetCriticalityCode.component';
 
-  name: "app.codemaintenance.assetcriticalitycode",
-  url: "/assetcriticalitycode",
-  component: AssetCriticalityCode;
+  name: "app.codemaintenance.assetcriticalitycode";
+  url: "/assetcriticalitycode";
+  component: AssetCriticalityCode,
   abstract: true
 };*/
 

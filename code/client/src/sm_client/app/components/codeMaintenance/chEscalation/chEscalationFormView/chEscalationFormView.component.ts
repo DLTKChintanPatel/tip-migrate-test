@@ -27,7 +27,7 @@ import { CommonModule } from '@angular/common';
     LoginIdFindFormModule,
     TipDateFieldModule,
     FormsModule,
-    CommonModule;
+    CommonModule,
     LoginIdFindFormComponent
   ]
 })

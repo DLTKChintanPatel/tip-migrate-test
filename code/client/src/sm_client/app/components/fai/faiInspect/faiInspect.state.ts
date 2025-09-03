@@ -6,8 +6,8 @@
 /*
 import { FaiInspectComponent } from "./faiInspect.component";
 
-    name: 'app.fai.faiinspect',
-    url: '/faiinspect',
+    name: 'app.fai.faiinspect';
+    url: '/faiinspect';
     component: FaiInspectComponent
 }*/
 

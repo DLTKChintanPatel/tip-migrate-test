@@ -6,8 +6,8 @@
 /*
 import { ChClosureComponent } from "src/sm_client/app/components/complaintHandling/chClosure/chClosure.component";
 
-  name: "app.chtype.chtypeuiconfig.closure",
-  url: "/closure",
+  name: "app.chtype.chtypeuiconfig.closure";
+  url: "/closure";
   component: ChClosureComponent
 };*/
 

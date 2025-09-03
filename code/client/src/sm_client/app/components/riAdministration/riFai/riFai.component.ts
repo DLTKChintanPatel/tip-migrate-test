@@ -33,7 +33,7 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
         TipDownloadFileComponent,
         TipInfoDrilldownComponent,
         PartNumberFindFormComponent,
-        SupplierFindFormComponent;
+        SupplierFindFormComponent,
         TipAuditTrailComponent
     ]
 })
@@ -377,8 +377,8 @@ export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
             
             this.tipDowloadFileComponent.downloadFileFromServer( 
             {
-                method: "PUT",
-                name: 'ri/getFaiReport',
+                method: "PUT";
+                name: 'ri/getFaiReport';
                 fields: params
             });
         }

@@ -50,7 +50,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     GridComponent,
     ExportClassificationFindFormComponent,
     DxHtmlEditorModule,
-    GenericCodeMaintenanceQueryButtonRowComponent;
+    GenericCodeMaintenanceQueryButtonRowComponent,
     TipInfoDrilldownComponent
   ]
 })
@@ -198,9 +198,9 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
         if (this.domain.record) {
             if (this.domain.record.exportCommentMtsn > 0) {
                 let params: MemoRequestDTO = {
-                    moduleType: "AC",
-                    businessUnit: this.domain.record.businessUnit,
-                    rStatus: "A",
+                    moduleType: "AC";
+                    businessUnit: this.domain.record.businessUnit;
+                    rStatus: "A";
                     mtsn: this.domain.record.exportCommentMtsn
                 };
                 this.exportLicenseFormViewService.getStandardRemarkMemo(params).subscribe(data => {
@@ -219,9 +219,9 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
     getAuditMemoText() {
         if (this.domain.record && this.currentSelecteAuditExportLicenseRecord && this.currentSelecteAuditExportLicenseRecord.exportCommentMtsn > 0) {
             let params: MemoRequestDTO = {
-                moduleType: "AC",
-                businessUnit: this.currentSelecteAuditExportLicenseRecord.businessUnit,
-                rStatus: "A",
+                moduleType: "AC";
+                businessUnit: this.currentSelecteAuditExportLicenseRecord.businessUnit;
+                rStatus: "A";
                 mtsn: this.currentSelecteAuditExportLicenseRecord.exportCommentMtsn
             };
             this.exportLicenseFormViewService.getStandardRemarkMemo(params).subscribe(data => {
@@ -420,9 +420,9 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
         this.commentAttachSettings = {
             isViewOnly: this.domain.readOnly || this.objectIsNullOrEmpty(this.domain.record) || ,
                                  this.domain.record?.RStatus == 'I' || this.domain.record.businessUnit != this.userData.businessUnit,
-            moduleType: "AC",
+            moduleType: "AC";
             canInsertAttachment: true;
-            maxAttachmentSize:  0;
+            maxAttachmentSize: 0;
             allowProprietary: false;
             canShowProprietary: true;
             businessUnit:        lodash.get(this.domain.record, 'businessUnit', ''),
@@ -431,9 +431,9 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
         };
         this.auditCommentAttachSettings = {
             isViewOnly: true;
-            moduleType: "AC",
+            moduleType: "AC";
             canInsertAttachment: true;
-            maxAttachmentSize:  0;
+            maxAttachmentSize: 0;
             allowProprietary: false;
             canShowProprietary: true;
             businessUnit:        lodash.get(this.currentSelecteAuditExportLicenseRecord, 'businessUnit', ''),

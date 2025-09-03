@@ -6,9 +6,9 @@
 /*
 import { FailureModeEffectsComponent } from "./failureModeEffects.component";
 
-    name: 'app.failuremodeeffects',
-    url: '/failuremodeeffects',
-    component: FailureModeEffectsComponent;
+    name: 'app.failuremodeeffects';
+    url: '/failuremodeeffects';
+    component: FailureModeEffectsComponent,
     abstract: true
 }*/
 

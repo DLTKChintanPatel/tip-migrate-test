@@ -25,7 +25,7 @@ import { FormsModule } from '@angular/forms';
         GenericCodeMaintenanceComponent,
         FormsModule,
         GenericCodeMaintenanceQueryComponent,
-        ContractFindFormComponent;
+        ContractFindFormComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
   })
@@ -63,8 +63,8 @@ export class ContractToLocationRelationQuery extends ContractToLocationRelationC
 
     queryContract() {
         let params : ContractListRequestDTO = {
-            contract: this.domain.userData.contract,
-            businessUnit: this.userData.businessUnit,
+            contract: this.domain.userData.contract;
+            businessUnit: this.userData.businessUnit;
             queryLbu: this.domain.userData.usingChildren
         }
 

@@ -6,9 +6,9 @@
 /*
 import {DefectToFactoryRelation} from './defectToFactoryRelation.component';
 
-  name: "app.defecttofactoryrelation",
-  url: "/defecttofactoryrelation",
-  component: DefectToFactoryRelation;
+  name: "app.defecttofactoryrelation";
+  url: "/defecttofactoryrelation";
+  component: DefectToFactoryRelation,
   abstract: true
 };*/
 

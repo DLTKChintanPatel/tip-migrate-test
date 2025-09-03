@@ -41,7 +41,7 @@ import {firstValueFrom} from "../../../../../utils/observableUtils";
         LocationFindFormComponent,
         ProjectFindFormComponent,
         ContractFindFormComponent,
-        CustomerFindFormComponent;
+        CustomerFindFormComponent,
         TipZoomMemoFormComponent
     ]
 })

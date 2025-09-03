@@ -44,7 +44,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         SupplierFindFormComponent,
         CustomerFindFormComponent,
         ManufacturerFindFormComponent,
-        LoginIdFindFormComponent;
+        LoginIdFindFormComponent,
         SkillLevelFindFormComponent
     ]
 })
@@ -171,7 +171,7 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
     validateSupplierAndGetSiteCodes () { 
         if (this.domain.userData.supplierNumber) {
             let params: SupplierNameRequestDTO = {
-                businessUnit: this.userData.businessUnit,
+                businessUnit: this.userData.businessUnit;
                 supplier: this.domain.userData.supplierNumber
             };
             this.riSpecificCriteriaQueryService.getSupplierName(params).subscribe(data => {

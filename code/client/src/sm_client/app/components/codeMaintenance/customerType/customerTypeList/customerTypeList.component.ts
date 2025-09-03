@@ -21,7 +21,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './customerTypeList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

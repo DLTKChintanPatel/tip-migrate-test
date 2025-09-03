@@ -6,8 +6,8 @@
 /*
 import { CmActionHistoryComponent } from "./cmActionHistory.component";
 
-    name: "app.changemanagement.cmactionhistory",
-    url: "/cmactionhistory",
+    name: "app.changemanagement.cmactionhistory";
+    url: "/cmactionhistory";
     component: CmActionHistoryComponent
   };*/
 

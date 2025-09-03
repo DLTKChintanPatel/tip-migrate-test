@@ -6,9 +6,9 @@
 /*
 import { UiConfiguration } from "./uiConfiguration.component";
 
-  name: "app.snparams.snparamsuiconfig",
-  url: "/snparamsuiconfig",
-  component: UiConfiguration;
+  name: "app.snparams.snparamsuiconfig";
+  url: "/snparamsuiconfig";
+  component: UiConfiguration,
   abstract: true
 };*/
 

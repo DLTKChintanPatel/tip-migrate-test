@@ -51,7 +51,7 @@ interface RskProcessingRecord extends ExtendedRskRecord {
         ReassigneeFindFormComponent,
         TipInfoDrilldownComponent,
         TipZoomMemoFormComponent,
-        TipAdminUiDrawerComponent;
+        TipAdminUiDrawerComponent,
         TipQaUiComponent
     ]    
 })

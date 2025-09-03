@@ -6,9 +6,9 @@
 /*
 import { NcActionHistoryComponent } from "./ncActionHistory.component";
 
-  name: "app.nonconformance.ncactionhistory",
-  url: "/ncactionhistory",
-  component: NcActionHistoryComponent;
+  name: "app.nonconformance.ncactionhistory";
+  url: "/ncactionhistory";
+  component: NcActionHistoryComponent,
   params: {
     "reverse":        false
   }

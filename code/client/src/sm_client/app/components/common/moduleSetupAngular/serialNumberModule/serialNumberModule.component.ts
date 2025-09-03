@@ -16,7 +16,7 @@ import { SerialNumberModuleService } from './serialNumberModule.service';
     templateUrl: './serialNumberModule.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })

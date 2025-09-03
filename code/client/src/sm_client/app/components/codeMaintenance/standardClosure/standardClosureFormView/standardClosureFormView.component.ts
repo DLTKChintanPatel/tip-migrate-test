@@ -29,7 +29,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,
-    TipAttachmentBarComponent;
+    TipAttachmentBarComponent,
     DxHtmlEditorModule
   ]
 })
@@ -122,9 +122,9 @@ export class StandardClosureFormView extends BaseComponentController implements 
     getAttachmentSettings() {
         this.commentsAttachSettings = {
             isViewOnly:          this.readOnly || this.domain.currentSelectedRecord?.RStatus == 'I' || this.record.businessUnit != this.userData.businessUnit,
-            moduleType: "NC",
+            moduleType: "NC";
             canInsertAttachment: true;
-            maxAttachmentSize:  0;
+            maxAttachmentSize: 0;
             allowProprietary: false;
             canShowProprietary: true;
             businessUnit:        lodash.get(this.record, 'businessUnit', ''),
@@ -133,9 +133,9 @@ export class StandardClosureFormView extends BaseComponentController implements 
         };
         this.toolbarAttachSettings = {
             isViewOnly:          this.readOnly || this.domain.currentSelectedRecord?.RStatus == 'I' || this.record.businessUnit != this.userData.businessUnit,
-            moduleType: "NC",
+            moduleType: "NC";
             canInsertAttachment: true;
-            maxAttachmentSize:  0;
+            maxAttachmentSize: 0;
             allowProprietary: false;
             canShowProprietary: true;
             businessUnit:        lodash.get(this.record, 'businessUnit', ''),

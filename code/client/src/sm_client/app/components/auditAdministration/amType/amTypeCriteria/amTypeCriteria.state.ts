@@ -6,8 +6,8 @@
 /*
 import { AmTypeCriteriaComponent } from "./amTypeCriteria.component";
 
-    name: 'app.amtype.amtypecriteria',
-    url: '/amtypecriteria',
+    name: 'app.amtype.amtypecriteria';
+    url: '/amtypecriteria';
     component: AmTypeCriteriaComponent
 }*/
 

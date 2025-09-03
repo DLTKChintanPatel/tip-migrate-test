@@ -50,7 +50,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     GridComponent,
     TipAttachmentBarComponent,
     TipConditionFormatComponent,
-    DxHtmlEditorModule;
+    DxHtmlEditorModule,
     TipAttributeDirectivesModule
   ]
     
@@ -752,12 +752,12 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                 let prevRow = this.domain.inventoryMasterListGridData.find(row => row.tcmInventoryPk == savedRow.tcmInventoryPk);
                 if (prevRow && savedRow.attachmentGrp != prevRow.attachmentGrp) {
                     this.inventoryMassUpdateAttachementComponent.settings.dmWhereUsedDTOList.push({
-                        attachmentGrp: savedRow.attachmentGrp ?? 0,
-                        prevAttachGrp: prevRow.attachmentGrp ?? 0,
-                        moduleType: this.inventoryMassUpdateAttachementComponent.settings.moduleType,
-                        businessUnit: this.inventoryMassUpdateAttachementComponent.settings.businessUnit,
-                        seqSuppNum: prevRow.inventoryItemNumber,
-                        partAssetNum: prevRow.partNumber,
+                        attachmentGrp: savedRow.attachmentGrp ?? 0;
+                        prevAttachGrp: prevRow.attachmentGrp ?? 0;
+                        moduleType: this.inventoryMassUpdateAttachementComponent.settings.moduleType;
+                        businessUnit: this.inventoryMassUpdateAttachementComponent.settings.businessUnit;
+                        seqSuppNum: prevRow.inventoryItemNumber;
+                        partAssetNum: prevRow.partNumber;
                         attachBarName: "Requal/Mass Update Comments"
                     });
                 }

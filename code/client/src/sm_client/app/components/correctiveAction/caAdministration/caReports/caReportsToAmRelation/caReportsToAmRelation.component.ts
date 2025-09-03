@@ -22,7 +22,7 @@ import {CaReportsToAmRelationService} from './caReportsToAmRelation.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         TipDownloadFileComponent
     ]    
   })

@@ -6,9 +6,9 @@
 /*
 import {SampleAdjust} from './sampleAdjust.component';
 
-  name: "app.codemaintenance.sampleadjust",
-  url: "/sampleadjust",
-  component: SampleAdjust;
+  name: "app.codemaintenance.sampleadjust";
+  url: "/sampleadjust";
+  component: SampleAdjust,
   abstract: true
 };*/
 

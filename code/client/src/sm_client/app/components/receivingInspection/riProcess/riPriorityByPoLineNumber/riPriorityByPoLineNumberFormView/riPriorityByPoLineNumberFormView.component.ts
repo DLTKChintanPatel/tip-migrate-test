@@ -26,7 +26,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
-    CommonModule;
+    CommonModule,
     PoNumberFindFormComponent
   ]
 })
@@ -131,7 +131,7 @@ export class RiPriorityByPoLineNumberFormView extends BaseComponentController {
     updateRiRecordsPrioritys() {
         let params: RiPriorityUpdateRequestDTO = {
             riPriorityRecord: this.copyAndConvertDataForServer(this.record),
-            loginId: this.userData.loginId,
+            loginId: this.userData.loginId;
             businessUnit: this.userData.businessUnit
         };
 

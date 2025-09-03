@@ -155,11 +155,11 @@ export class ProgramToNotificationRelationDomain extends EventQueueService<Progr
 
     clearQueryData(){
         this.queryData = {
-            programCode: '',
+            programCode: '';
             programDesc: ''
         };
         this.userData = {
-            programCode: '',
+            programCode: '';
             programDesc: ''
         };
     }

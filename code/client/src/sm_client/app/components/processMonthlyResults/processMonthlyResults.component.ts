@@ -24,7 +24,7 @@ import { RouterModule } from '@angular/router';
     CommonModule,
     RouterModule,
     SupplierFindFormComponent,
-    PartNumberFindFormComponent;
+    PartNumberFindFormComponent,
     CommodityFindFormComponent
   ]
 })

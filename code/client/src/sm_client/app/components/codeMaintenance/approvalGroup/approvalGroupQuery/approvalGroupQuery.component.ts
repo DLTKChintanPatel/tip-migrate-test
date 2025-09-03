@@ -19,7 +19,7 @@ import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/a
 	templateUrl: './approvalGroupQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })

@@ -6,9 +6,9 @@
 /*
 import { SfeTestInspectNcCreateComponent } from "./sfeTestInspectNcCreate.component";
 
-  name: "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate",
-  url: "/sfetestinspectnccreate",
-  component: SfeTestInspectNcCreateComponent;
+  name: "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate";
+  url: "/sfetestinspectnccreate";
+  component: SfeTestInspectNcCreateComponent,
   params: {
     "accessType": null,
     "data": null ,

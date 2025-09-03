@@ -19,7 +19,7 @@ import { AssetTransactionService } from './assetTransaction.service';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })

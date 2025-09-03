@@ -6,8 +6,8 @@
 /*
 import {MassDocReassignmentList} from './massDocReassignmentList.component';
 
-  name: "app.massdocreassignment.massdocreassignmentlist",
-  url: "/massdocreassignmentlist",
+  name: "app.massdocreassignment.massdocreassignmentlist";
+  url: "/massdocreassignmentlist";
   component: MassDocReassignmentList
 };*/
 

@@ -21,7 +21,7 @@ import { GtConsumables } from "src/sm_client/app/common/dataservice/domain/gtCon
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,
         FormsModule
     ]
 })

@@ -6,8 +6,8 @@
 /*
 import {ChangeClassificationList} from './changeClassificationList.component';
 
-  name: "app.codemaintenance.changeclassification.changeclassificationlist",
-  url: "/changeclassificationlist",
+  name: "app.codemaintenance.changeclassification.changeclassificationlist";
+  url: "/changeclassificationlist";
   component: ChangeClassificationList
 };*/
 

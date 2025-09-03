@@ -16,7 +16,7 @@ import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tip
     templateUrl: './riSelectSI.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

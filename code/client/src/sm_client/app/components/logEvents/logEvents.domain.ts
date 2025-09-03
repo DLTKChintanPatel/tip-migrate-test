@@ -108,20 +108,20 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     clear (): void {
         this.queryData = {
             active: true;
-            partNumber: "",
-            serialNumber: "",
-            workOrder: "",
-            eventType: "",
-            segment: "",
+            partNumber: "";
+            serialNumber: "";
+            workOrder: "";
+            eventType: "";
+            segment: "";
             segmentResult: ""
         };
         this.userData = {
             active: true;
-            partNumber: "",
-            serialNumber: "",
-            workOrder: "",
-            eventType: "",
-            segment: "",
+            partNumber: "";
+            serialNumber: "";
+            workOrder: "";
+            eventType: "";
+            segment: "";
             segmentResult: ""
         };
         this.recordEdited = false;
@@ -240,20 +240,20 @@ export class LogEventsDomain extends EventQueueService<LogEventsDomainEventTypes
     clearQueryData(){
         this.queryData = {
             active: true;
-            partNumber: "",
-            serialNumber: "",
-            workOrder: "",
-            eventType: "",
-            segment: "",
+            partNumber: "";
+            serialNumber: "";
+            workOrder: "";
+            eventType: "";
+            segment: "";
             segmentResult: ""
         };
         this.userData = {
             active: true;
-            partNumber: "",
-            serialNumber: "",
-            workOrder: "",
-            eventType: "",
-            segment: "",
+            partNumber: "";
+            serialNumber: "";
+            workOrder: "";
+            eventType: "";
+            segment: "";
             segmentResult: ""
         };
     }

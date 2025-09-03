@@ -17,7 +17,7 @@ import { DxTextBoxModule } from "devextreme-angular";
     imports: [
         GridModule,
         CommonModule,
-        DxTextBoxModule;
+        DxTextBoxModule,
         // DefectCodeFindFormModule, // MIGRATION: Module not exported
         // MIGRATION: Angular Router will be configured separately
         RouterModule,

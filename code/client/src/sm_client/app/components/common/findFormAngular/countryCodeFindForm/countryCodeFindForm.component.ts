@@ -20,7 +20,7 @@ import { GCountryCode } from 'src/sm_client/app/common/dataservice/domain/gCount
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,
         FormsModule
     ]
 })

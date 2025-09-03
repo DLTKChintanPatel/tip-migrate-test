@@ -6,8 +6,8 @@
 /*
 import {TmSkillsExpiration} from './tmSkillsExpiration.component';
 
-  name: "app.trainingmanagement.tmreports.skillsexpiration",
-  url: "/skillsexpiration",
+  name: "app.trainingmanagement.tmreports.skillsexpiration";
+  url: "/skillsexpiration";
   component: TmSkillsExpiration
 };*/
 

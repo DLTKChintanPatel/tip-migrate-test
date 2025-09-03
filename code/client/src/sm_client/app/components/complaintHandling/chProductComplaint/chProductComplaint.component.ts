@@ -136,7 +136,7 @@ export interface ChProductComplaintExtendedDTO extends Omit<ChProductComplaintDT
         TipAttachmentBarComponent,
         TipZoomMemoFormComponent,
         DxHtmlEditorModule,
-        GridComponent;
+        GridComponent,
         FormsModule
     ]    
 })
@@ -714,16 +714,16 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             return;
         }
         this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
-            drilldownValue: this.chProductComplaint.product.whoModified,
+            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO;
+            drilldownValue: this.chProductComplaint.product.whoModified;
             businessUnit: this.chProductComplaint.product.businessUnit
         });
     }
 
     drilldownSupervisor () {
         this.showInfoDrillDown(this.vari[0].WORK_SUPERVISOR, {
-            drilldownType: INFO_DRILLDOWN_TYPE.SUPERVISOR,
-            drilldownValue: this.chProductComplaint.product.workSupervisor,
+            drilldownType: INFO_DRILLDOWN_TYPE.SUPERVISOR;
+            drilldownValue: this.chProductComplaint.product.workSupervisor;
             businessUnit: this.chProductComplaint.product.businessUnit
         });
     }
@@ -4081,20 +4081,20 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             let prevLine = this.chDataCopy.chProductComplaint?.find(row => row.complaint.chComplaintPk == savedLine.complaint.chComplaintPk);
             if (commentAttachment && (!prevLine || savedLine.product.attachmentGrp != prevLine.product.attachmentGrp)) {
                 commentAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevLine ? prevLine.product.attachmentGrp : 0,
-                    attachmentGrp: savedLine.product.attachmentGrp ?? 0,
-                    moduleType: commentAttachment.settings.moduleType,
-                    businessUnit: commentAttachment.settings.businessUnit,
+                    prevAttachGrp: prevLine ? prevLine.product.attachmentGrp : 0;
+                    attachmentGrp: savedLine.product.attachmentGrp ?? 0;
+                    moduleType: commentAttachment.settings.moduleType;
+                    businessUnit: commentAttachment.settings.businessUnit;
                     seqSuppNum: this.chRecord.chsn?.toString(),
                     attachBarName: "Product/Complaint Comments"
                 });
             }
             if (problemAttachment && (!prevLine || savedLine.complaint.attachmentGrp != prevLine.complaint.attachmentGrp)) {
                 problemAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevLine ? prevLine.complaint.attachmentGrp : 0,
-                    attachmentGrp: savedLine.complaint.attachmentGrp ?? 0,
-                    moduleType: problemAttachment.settings.moduleType,
-                    businessUnit: problemAttachment.settings.businessUnit,
+                    prevAttachGrp: prevLine ? prevLine.complaint.attachmentGrp : 0;
+                    attachmentGrp: savedLine.complaint.attachmentGrp ?? 0;
+                    moduleType: problemAttachment.settings.moduleType;
+                    businessUnit: problemAttachment.settings.businessUnit;
                     seqSuppNum: this.chRecord.chsn?.toString(),
                     attachBarName: "Event / Problem Description"
                 });
@@ -4167,17 +4167,17 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     getNewChColsure(): ChClosure {
         return {
-            chsn: this.chRecord.chsn,
-            businessUnit: this.chRecord.businessUnit,
-            chLetter: this.chProductComplaint.product.chLetter,
-            lineQty: this.chProductComplaint.product.lineQty,
-            closeMtsn:  0;
-            attachmentGrp:  0;
-            popupComplete: 'F',
-            isPopupRevised: 'F',
-            isTextRevised: 'F',
-            isAttachmentRevised: 'F',
-            isLetterDeleted: 'F',
+            chsn: this.chRecord.chsn;
+            businessUnit: this.chRecord.businessUnit;
+            chLetter: this.chProductComplaint.product.chLetter;
+            lineQty: this.chProductComplaint.product.lineQty;
+            closeMtsn: 0;
+            attachmentGrp: 0;
+            popupComplete: 'F';
+            isPopupRevised: 'F';
+            isTextRevised: 'F';
+            isAttachmentRevised: 'F';
+            isLetterDeleted: 'F';
             customerNotified: 'F'
         };
     }

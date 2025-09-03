@@ -26,7 +26,7 @@ import { CommonModule } from '@angular/common';
         GenericCodeMaintenanceComponent, 
         FormsModule, 
         GenericCodeMaintenanceQueryComponent, 
-        GenericCodeMaintenanceQueryButtonRowComponent;
+        GenericCodeMaintenanceQueryButtonRowComponent, 
         LoginIdFindFormComponent
     ]
 })
@@ -51,8 +51,8 @@ export class ChangePriorityQuery extends BaseComponentController {
 
     queryData() {
         let params: ChangePriorityListRequestDTO = {
-            changePriority: this.domain.userData.changePriority,
-            changePriorityDesc: this.domain.userData.changePriorityDesc,
+            changePriority: this.domain.userData.changePriority;
+            changePriorityDesc: this.domain.userData.changePriorityDesc;
             businessUnit: this.userData.businessUnit
         };
 

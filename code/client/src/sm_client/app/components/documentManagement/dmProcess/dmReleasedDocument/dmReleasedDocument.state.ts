@@ -6,8 +6,8 @@
 /*
 import { DmReleasedDocumentComponent } from './dmReleasedDocument.component';
 
-  name: "app.documentmanagement.dmprocess.dmreleaseddocument",
-  url: "/dmreleaseddocument",
+  name: "app.documentmanagement.dmprocess.dmreleaseddocument";
+  url: "/dmreleaseddocument";
   component: DmReleasedDocumentComponent
 };*/
 

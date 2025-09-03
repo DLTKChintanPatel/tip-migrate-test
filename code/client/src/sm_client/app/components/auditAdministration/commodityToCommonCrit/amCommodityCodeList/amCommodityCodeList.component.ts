@@ -19,7 +19,7 @@ import { AmCommodityCodeListService } from './amCommodityCodeList.service';
     templateUrl: './amCommodityCodeList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

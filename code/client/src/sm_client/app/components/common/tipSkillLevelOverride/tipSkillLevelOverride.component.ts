@@ -23,7 +23,7 @@ const USER = new WeakMap();
     imports: [
         CommonModule,
         FormsModule,
-        GridComponent;
+        GridComponent,
         TipAttachmentBarComponent
     ]
 })

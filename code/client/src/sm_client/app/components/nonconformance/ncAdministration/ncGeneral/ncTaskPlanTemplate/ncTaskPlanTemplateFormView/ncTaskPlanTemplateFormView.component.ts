@@ -48,7 +48,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     DxTextBoxModule,
     GridComponent,
     TipAttachmentBarComponent,
-    ReassigneeFindFormComponent;
+    ReassigneeFindFormComponent,
     NcTaskCodeFindFormComponent
   ]
     
@@ -195,9 +195,9 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     getAttachmentSettings() {
         this.ncTaskCodeAttachmentSettings = {
             isViewOnly: this.readOnly || this.domain.isRecordEdited(),
-            moduleType: "NC",
+            moduleType: "NC";
             canInsertAttachment: true;
-            maxAttachmentSize:  0;
+            maxAttachmentSize: 0;
             allowProprietary: false;
             canShowProprietary: true;
             businessUnit:        lodash.get(this.selectedRelation, 'businessUnit', ''),
@@ -461,17 +461,17 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             if (recordToSave.taskCode) {
                 recordToSave.templateUlsn = this.record.templateUlsn;
                 const ncTaskCodeRelation: TaskPlanTemplateLowerDTO = {
-                    ncTaskPlanTemplateLowPk: recordToSave.ncTaskPlanTemplateLowPk ? recordToSave.ncTaskPlanTemplateLowPk : 0,
-                    templateUlsn: this.domain.currentSelectedRecord.templateUlsn,
-                    taskCode: recordToSave.taskCode,
-                    taskDesc: recordToSave.taskDesc,
-                    taskSequence: recordToSave.taskSequence || nextSeqNum++,
-                    preventPriorTaskEditSeq: recordToSave.preventPriorTaskEditSeq,
-                    taskPlanType: recordToSave.taskPlanType,
-                    businessUnit: recordToSave.businessUnit,
-                    assignTo: recordToSave.assignTo,
-                    attachGrpTaskPlan: recordToSave.attachGrpTaskPlan,
-                    memoText: recordToSave.memoText,
+                    ncTaskPlanTemplateLowPk: recordToSave.ncTaskPlanTemplateLowPk ? recordToSave.ncTaskPlanTemplateLowPk : 0;
+                    templateUlsn: this.domain.currentSelectedRecord.templateUlsn;
+                    taskCode: recordToSave.taskCode;
+                    taskDesc: recordToSave.taskDesc;
+                    taskSequence: recordToSave.taskSequence || nextSeqNum++;
+                    preventPriorTaskEditSeq: recordToSave.preventPriorTaskEditSeq;
+                    taskPlanType: recordToSave.taskPlanType;
+                    businessUnit: recordToSave.businessUnit;
+                    assignTo: recordToSave.assignTo;
+                    attachGrpTaskPlan: recordToSave.attachGrpTaskPlan;
+                    memoText: recordToSave.memoText;
                     skillLevel:                 recordToSave.skillLevel;
                 };
                 params.taskPlanTemplateLowerData.push(ncTaskCodeRelation);
@@ -802,11 +802,11 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
             let prevRow = this.domain.ncTaskPlanTemplateRelationList?.find(row => row.templateLlsn == savedRow.templateLlsn);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 this.ncTaskCodeAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
-                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType: this.ncTaskCodeAttachment.settings.moduleType,
-                    businessUnit: savedRow.businessUnit,
-                    critTaskSerial: savedRow.taskCode,
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0;
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0;
+                    moduleType: this.ncTaskCodeAttachment.settings.moduleType;
+                    businessUnit: savedRow.businessUnit;
+                    critTaskSerial: savedRow.taskCode;
                     attachBarName: "Corrective Action/Preventive Action Description"
                 });
             }

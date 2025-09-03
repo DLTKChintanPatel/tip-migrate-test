@@ -6,8 +6,8 @@
 /*
 import { CaTypeValidation } from "./validation.component";
 
-  name: "app.catype.validation",
-  url: "/validation",
+  name: "app.catype.validation";
+  url: "/validation";
   component: CaTypeValidation
 };*/
 

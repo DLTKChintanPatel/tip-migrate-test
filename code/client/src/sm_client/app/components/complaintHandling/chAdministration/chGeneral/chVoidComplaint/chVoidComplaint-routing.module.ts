@@ -20,7 +20,7 @@ import { ChVoidComplaintQuery } from './chVoidComplaintQuery/chVoidComplaintQuer
 const routes: Routes = [
   {
     path: '',
-    component: ChVoidComplaint;
+    component: ChVoidComplaint,
     children: [
       {
         path: '',
@@ -29,25 +29,25 @@ const routes: Routes = [
       },
       {
         path: 'form',
-        component: ChVoidComplaintFormView;
+        component: ChVoidComplaintFormView,
         data: { 
-          title: 'Void Complaint Form',
+          title: 'Void Complaint Form';
           breadcrumb: 'Form'
         }
       },
       {
         path: 'list',
-        component: ChVoidComplaintList;
+        component: ChVoidComplaintList,
         data: { 
-          title: 'Void Complaint List',
+          title: 'Void Complaint List';
           breadcrumb: 'List'
         }
       },
       {
         path: 'query',
-        component: ChVoidComplaintQuery;
+        component: ChVoidComplaintQuery,
         data: { 
-          title: 'Void Complaint Query',
+          title: 'Void Complaint Query';
           breadcrumb: 'Query'
         }
       }

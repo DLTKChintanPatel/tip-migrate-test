@@ -22,7 +22,7 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
         CommonModule,
         DxTextBoxModule,
         PartNumberFindFormModule,
-        GenericCodeMaintenanceFormViewModule;
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

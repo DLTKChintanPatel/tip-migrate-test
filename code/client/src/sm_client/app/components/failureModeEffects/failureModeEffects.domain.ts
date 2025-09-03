@@ -21,21 +21,21 @@ import { FmeRecord } from "src/sm_client/app/common/dataservice/domain/fmeRecord
 import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type FmeHeaderProcessInfo = {
-    fmenumber?: string;
-    fmeStatus?: string;
-    fmeWhoResp?: string;
-    fmesn?: number;
-    fmeRev?: string;
-    revision?: number;
-    whoModified?: string;
-    dateModified?: string;
-    fmeSupplier?: string;
-    siteCode?: string;
+    fmenumber?: string,
+    fmeStatus?: string,
+    fmeWhoResp?: string,
+    fmesn?: number,
+    fmeRev?: string,
+    revision?: number,
+    whoModified?: string,
+    dateModified?: string,
+    fmeSupplier?: string,
+    siteCode?: string,
     businessUnit?: string
 }
 
 export type subscriptionType = {
-    topic?: string;
+    topic?: string,
     scope?: any
 }
 

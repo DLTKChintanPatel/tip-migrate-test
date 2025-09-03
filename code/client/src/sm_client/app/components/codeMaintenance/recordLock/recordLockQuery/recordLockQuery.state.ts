@@ -6,8 +6,8 @@
 /*
 import { RecordLockQuery } from './recordLockQuery.component';
 
-    name: 'app.codemaintenance.recordlock.recordlockquery',
-    url: '/recordlockquery',
+    name: 'app.codemaintenance.recordlock.recordlockquery';
+    url: '/recordlockquery';
     component: RecordLockQuery
 }*/
 

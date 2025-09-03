@@ -6,8 +6,8 @@
 /*
 import {TraceElementStatusFormView} from './traceElementStatusFormView.component';
 
-  name: "app.traceelementstatus.traceelementstatusformview",
-  url: "/traceelementstatusformview",
+  name: "app.traceelementstatus.traceelementstatusformview";
+  url: "/traceelementstatusformview";
   component: TraceElementStatusFormView
 };*/
 

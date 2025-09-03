@@ -51,7 +51,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         TipAttachmentBarComponent,
         TipAdminUiDrawerComponent,
         SurveyApprovalFindFormComponent,
-        DataSegmentFindFormComponent;
+        DataSegmentFindFormComponent,
         TipQaUiComponent
     ]
 })

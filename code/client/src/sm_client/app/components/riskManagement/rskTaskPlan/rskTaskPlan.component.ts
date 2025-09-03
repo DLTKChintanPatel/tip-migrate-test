@@ -55,7 +55,7 @@ export interface LinkedCaCreationRskRecordType extends ExtendedRskRecord {
         CommonModule,
         DxHtmlEditorModule,        
         GridComponent,        
-        FormsModule;
+        FormsModule,
         TipZoomMemoFormComponent
     ]
 })

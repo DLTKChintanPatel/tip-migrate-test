@@ -18,7 +18,7 @@ import { WorkShiftListRequestDTO} from "src/sm_client/app/common/dataservice/dto
     templateUrl: './workShiftQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ],})
 
@@ -61,10 +61,10 @@ export class WorkShiftQuery extends WorkShiftCommonController implements OnInit,
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params: WorkShiftListRequestDTO = {
-            workShift: this.domain.userData.workShift,
-            workShiftDesc: this.domain.userData.workShiftDesc,
+            workShift: this.domain.userData.workShift;
+            workShiftDesc: this.domain.userData.workShiftDesc;
             rStatus: this.domain.active == true ? "A" !: "I";
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             includeChild: this.domain.userData.usingChildren
         };
         this.workShiftQueryService.getWorkShiftList(params)

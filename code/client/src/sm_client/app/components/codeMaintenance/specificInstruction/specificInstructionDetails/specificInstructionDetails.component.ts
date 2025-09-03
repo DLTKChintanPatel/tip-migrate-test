@@ -50,7 +50,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         TipOperationUpdateFormComponent,
         DataSegmentFindFormComponent,
         AssetFamilyFindFormComponent,
-        AssetNumberFindFormComponent;
+        AssetNumberFindFormComponent,
         EditorComponent
     ]
 })
@@ -102,7 +102,7 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     customRecordRev: any;
     enableCustomDataCaptureOriginal: boolean;
     enableCustomDataCapture: boolean;
-    whoModified: string | undefined,
+    whoModified: string | undefined;
     urlNavigateToList: string;
     assetTypePromtLabel: any;
     assetTypePromtHeader: any;
@@ -299,7 +299,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         }
         this.opCodeCustomDataCalcGridLoaded = false;
         this.inputObj = {
-            type: "input",
+            type: "input";
             lable: "text field"
         }
         this.initializeCustomVariable();

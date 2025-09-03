@@ -6,9 +6,9 @@
 /*
 import { RiskManagementComponent } from "./riskManagement.component";
 
-    name: "app.riskmanagement",
-    url: "/riskmanagement",
-    component: RiskManagementComponent;
+    name: "app.riskmanagement";
+    url: "/riskmanagement";
+    component: RiskManagementComponent,
     abstract: true
   };*/
 

@@ -30,7 +30,7 @@ import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgr
     templateUrl: './ChTypeRelProgramCode.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

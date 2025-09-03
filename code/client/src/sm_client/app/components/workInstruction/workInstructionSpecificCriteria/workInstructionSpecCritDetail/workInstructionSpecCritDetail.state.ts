@@ -6,8 +6,8 @@
 /*
 import { SpecificCriteriaFormView } from 'src/sm_client/app/components/codeMaintenance/specificCriteria/specificCriteriaFormView/specificCriteriaFormView.component';
 
-  name: "app.workinstruction.workinstructionspecificcriteria.workinstructionspeccritformview",
-  url: "/workinstructionspeccritformview",
+  name: "app.workinstruction.workinstructionspecificcriteria.workinstructionspeccritformview";
+  url: "/workinstructionspeccritformview";
   component: SpecificCriteriaFormView
 };*/
 

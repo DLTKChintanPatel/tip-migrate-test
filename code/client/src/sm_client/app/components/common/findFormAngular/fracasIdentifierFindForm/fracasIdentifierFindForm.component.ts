@@ -21,7 +21,7 @@ import {GFracasIdentifier} from "src/sm_client/app/common/dataservice/domain/gFr
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,        
         FormsModule
     ]
 })

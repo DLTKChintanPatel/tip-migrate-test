@@ -32,7 +32,7 @@ import { CommodityToCommonRelationService } from '../commodityToCommonRelation.s
         GridComponent,
         FormsModule,
         OperationFindFormComponent,
-        WarehouseFindFormComponent;
+        WarehouseFindFormComponent,
         CommonCriteriaFindFormComponent
     ]    
 })

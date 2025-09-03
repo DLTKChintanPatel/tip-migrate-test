@@ -6,8 +6,8 @@
 /*
 import { IpTypeParamsDefault } from './ipTypeParamsDefault.component';
 
-  name: "app.iptypeparams.iptypeparamsdefault",
-  url: "/iptypeparamsdefault",
+  name: "app.iptypeparams.iptypeparamsdefault";
+  url: "/iptypeparamsdefault";
   component: IpTypeParamsDefault
 };*/
 

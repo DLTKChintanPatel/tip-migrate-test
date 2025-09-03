@@ -7,8 +7,8 @@
 'use strict';
 import { TraceableBOMUpperListComponent } from "./traceableBOMUpperList.component";
 
-  name: "app.traceablebom.traceablebomupperlist",
-  url: "/traceablebomupperlist",
+  name: "app.traceablebom.traceablebomupperlist";
+  url: "/traceablebomupperlist";
   component: TraceableBOMUpperListComponent
 };*/
 

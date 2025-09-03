@@ -6,9 +6,9 @@
 /*
 import {ProjectToProgramRelation} from './projectToProgramRelation.component';
 
-  name: "app.projecttoprogramrelation",
-  url: "/projecttoprogramrelation",
-  component: ProjectToProgramRelation;
+  name: "app.projecttoprogramrelation";
+  url: "/projecttoprogramrelation";
+  component: ProjectToProgramRelation,
   abstract: true
 };*/
 

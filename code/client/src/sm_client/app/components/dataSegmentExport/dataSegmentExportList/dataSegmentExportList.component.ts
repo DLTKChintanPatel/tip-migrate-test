@@ -18,7 +18,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 @Component({
     selector: 'data-segment-export-list',
     templateUrl: './dataSegmentExportList.html',
-    standalone: true,
+    standalone: true;
     imports: [QueryBuilderComponent, GridComponent] 
 })
 

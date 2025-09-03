@@ -15,7 +15,7 @@ import { AccessControlModuleService } from "./accessControlModule.service";
     templateUrl: './accessControlModule.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })

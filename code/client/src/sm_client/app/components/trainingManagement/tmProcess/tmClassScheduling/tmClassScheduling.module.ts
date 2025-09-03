@@ -27,7 +27,7 @@ import { TmSchedulingModule } from './tmScheduling/tmScheduling.module';
         TipAttachmentBarModule,
         ClassSchedulingListModule,
         TmClassModule,
-        TmSchedulingModule;
+        TmSchedulingModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

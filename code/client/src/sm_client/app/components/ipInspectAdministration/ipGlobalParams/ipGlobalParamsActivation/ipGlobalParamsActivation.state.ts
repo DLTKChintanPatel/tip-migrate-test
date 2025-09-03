@@ -6,8 +6,8 @@
 /*
 import { IpGlobalParamsActivation } from "./ipGlobalParamsActivation.component";
 
-    name: "app.ipglobalparams.ipglobalparamsactivation",
-    url: "/ipglobalparamsactivation",
+    name: "app.ipglobalparams.ipglobalparamsactivation";
+    url: "/ipglobalparamsactivation";
     component: IpGlobalParamsActivation
   };*/
 

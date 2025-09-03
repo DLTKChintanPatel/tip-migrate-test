@@ -6,9 +6,9 @@
 /*
 import { WorkInstructionSpecificInstructionsComponent } from '../../workInstructionSpecificInstructions/workInstructionSpecificInstructions.component';
 
-  name: "app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions",
-  url: "/workinstructionstepspecificinstructions",
-  component: WorkInstructionSpecificInstructionsComponent;
+  name: "app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions";
+  url: "/workinstructionstepspecificinstructions";
+  component: WorkInstructionSpecificInstructionsComponent,
   abstract: true
 };
 */

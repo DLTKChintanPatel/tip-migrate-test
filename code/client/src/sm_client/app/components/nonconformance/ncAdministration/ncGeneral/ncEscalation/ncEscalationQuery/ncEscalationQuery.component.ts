@@ -32,7 +32,7 @@ import { Router } from '@angular/router';
         CommonModule,
         GenericCodeMaintenanceQueryComponent,
         TipDateFieldComponent,
-        NonconformanceFindFormComponent;
+        NonconformanceFindFormComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
     

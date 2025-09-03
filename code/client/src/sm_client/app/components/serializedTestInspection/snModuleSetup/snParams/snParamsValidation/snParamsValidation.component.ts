@@ -14,7 +14,7 @@ import { BasicDropdownElement } from 'src/sm_client/app/types/tipBasicTypes';
     templateUrl: './snParamsValidation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]})
 export class SnParamsValidation extends SnParamsCommonController implements OnInit, OnDestroy  {

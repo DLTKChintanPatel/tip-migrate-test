@@ -44,22 +44,22 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 type CustomDataType = {
-	identifier?: string;
+	identifier?: string,
 	displayOrder?: string | number,
-	finalChekbox?: string;
-	retrievalMethod?: string;
-	valueDesc?: string;
-	formula?: string;
+	finalChekbox?: string,
+	retrievalMethod?: string,
+	valueDesc?: string,
+	formula?: string,
 	testName?: string
 }
 
 type GeneratedElementType = {
-    label?: string;
+    label?: string,
     value?: string
 }
 
 type AqlType = {
-    order?: number;
+    order?: number,
     aql?: string
 }
 @Component({
@@ -72,7 +72,7 @@ type AqlType = {
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         TipAttributeDirectivesModule
     ]})
 export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit, CommonCriteriaValidationInterface<ExtendedRiCommCrit> {
@@ -90,7 +90,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 	dataLoading: boolean;
 	oldMethod: string;
 	oldClassification: string;
-	critDate: Date | string,
+	critDate: Date | string;
 	instructionMemoText: string;
 	isScreenReadOnly: boolean;
 	measurementReqDisable: boolean;

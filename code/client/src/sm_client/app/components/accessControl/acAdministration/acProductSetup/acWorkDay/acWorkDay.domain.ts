@@ -45,13 +45,13 @@ export class AcWorkDayDomain extends EventQueueService<AcWorkDayDomainEventTypes
     setTabSettings() {
         return [
             {
-                name: CODE_MAINTENANCE_TABS.LIST,
-                url: 'list',
+                name: CODE_MAINTENANCE_TABS.LIST;
+                url: 'list';
                 title: "LIST"
             },
             {
-                name: CODE_MAINTENANCE_TABS.FORM_VIEW,
-                url: 'formview',
+                name: CODE_MAINTENANCE_TABS.FORM_VIEW;
+                url: 'formview';
                 title: "FORM_VIEW"
             }
         ]

@@ -16,7 +16,7 @@ import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicCompone
 
 @NgModule({
     imports: [
-        CommonModule;
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         GridModule, QueryBuilderModule,

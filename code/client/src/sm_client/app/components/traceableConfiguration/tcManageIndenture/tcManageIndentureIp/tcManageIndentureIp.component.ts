@@ -16,9 +16,9 @@ import {IPInspectRecord} from "src/sm_client/app/common/dataservice/dto/iPInspec
 @Component({
     selector: 'tc-manage-indenture-ip',
     templateUrl: './tcManageIndentureIp.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 

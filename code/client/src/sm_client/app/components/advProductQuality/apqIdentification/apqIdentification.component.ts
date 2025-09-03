@@ -72,7 +72,7 @@ type ApqTypeValidationField = { lockField: string; validationField: string; requ
         ProgramFindFormComponent,
         CustomerFindFormComponent,
         LoginIdFindFormComponent,
-        SupplierFindFormComponent;
+        SupplierFindFormComponent,
         DataSegmentFindFormComponent
     ]
 })

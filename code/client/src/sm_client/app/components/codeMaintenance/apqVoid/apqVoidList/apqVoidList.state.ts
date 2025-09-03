@@ -6,8 +6,8 @@
 /*
 import {ApqVoidList} from './apqVoidList.component';
 
-  name: "app.apqvoid.apqvoidlist",
-  url: "/apqvoidlist",
+  name: "app.apqvoid.apqvoidlist";
+  url: "/apqvoidlist";
   component: ApqVoidList
 };
 */

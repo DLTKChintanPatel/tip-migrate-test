@@ -19,7 +19,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule;
+        FormsModule,
         CountryCodeFindFormComponent
     ]
 })
@@ -66,14 +66,14 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
     clearQuery() {
         // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.userData = {
-            manufacturer: '',
-            manufacturerDesc: '',
-            city: '',
-            state: '',
-            zip: '',
-            country: '',
-            issuingAgencyCode: '',
-            enterpriseIdentifier: '',
+            manufacturer: '';
+            manufacturerDesc: '';
+            city: '';
+            state: '';
+            zip: '';
+            country: '';
+            issuingAgencyCode: '';
+            enterpriseIdentifier: '';
             usingChildren: false
         };
         this.domain.active = true;
@@ -82,16 +82,16 @@ export class ManufacturerQuery extends ManufacturerCommonController implements O
     queryData() {
         // TODO: Fix hlog usage - $log.info('queryData');
         let params = {
-            manufacturer: this.domain.userData.manufacturer,
-            manufacturerDesc: this.domain.userData.manufacturerDesc,
-            city: this.domain.userData.city,
-            state: this.domain.userData.state,
-            zip: this.domain.userData.zip,
-            country: this.domain.userData.country,
-            issuingAgencyCode: this.domain.userData.issuingAgencyCode,
-            enterpriseIdentifier: this.domain.userData.enterpriseIdentifier,
+            manufacturer: this.domain.userData.manufacturer;
+            manufacturerDesc: this.domain.userData.manufacturerDesc;
+            city: this.domain.userData.city;
+            state: this.domain.userData.state;
+            zip: this.domain.userData.zip;
+            country: this.domain.userData.country;
+            issuingAgencyCode: this.domain.userData.issuingAgencyCode;
+            enterpriseIdentifier: this.domain.userData.enterpriseIdentifier;
             rStatus:              this.domain.active == true ? "A" !: "I";
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             queryLbu: this.domain.userData.usingChildren
         }
         this.manufacturerQueryService.getManufacturerList(params).subscribe(data => {

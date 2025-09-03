@@ -6,9 +6,9 @@
 /*
 import { IpInspectIdent } from "../../../ipInspect/ipInspectIdent/ipInspectIdent.component";
 
-  name: 'app.shopfloorexecution.sfeipinspect.sfeipinspectident',
-  url:  '/sfeipinspectident',
-  component: IpInspectIdent;
+  name: 'app.shopfloorexecution.sfeipinspect.sfeipinspectident';
+  url:  '/sfeipinspectident';
+  component: IpInspectIdent,
   params: {
       "ipsn": null,
       "stateToReturn": null,

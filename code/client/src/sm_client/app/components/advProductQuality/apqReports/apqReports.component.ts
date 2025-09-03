@@ -14,7 +14,7 @@ import { ApqReportsService } from "./apqReports.service";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
 })

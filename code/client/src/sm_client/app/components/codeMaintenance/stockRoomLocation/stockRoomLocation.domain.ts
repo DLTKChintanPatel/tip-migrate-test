@@ -122,7 +122,7 @@ export class StockRoomLocationDomain extends EventQueueService<StockRoomLocation
 
     getNewRecord(userData: any) {
         return {
-            businessUnit: userData.businessUnit,
+            businessUnit: userData.businessUnit;
             active: true
         };
     }

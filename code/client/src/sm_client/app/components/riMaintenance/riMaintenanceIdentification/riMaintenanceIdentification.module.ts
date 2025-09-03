@@ -41,7 +41,7 @@ import { RiAuditTrailModule } from "../../receivingInspection/receivingInspectio
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DxHtmlEditorModule, TipAttachmentBarModule,

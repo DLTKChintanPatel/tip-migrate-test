@@ -18,7 +18,7 @@ import { MDCategoryCodeCommonController } from './mdCategoryCodeCommon.controlle
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ],  })
   export class MDCategoryCode extends MDCategoryCodeCommonController implements OnInit, OnDestroy {

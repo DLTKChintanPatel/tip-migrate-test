@@ -6,9 +6,9 @@
 /*
 import { NcDiscrepancyComponent } from "../../../nonconformance/ncDiscrepancy/ncDiscrepancy.component";
 
-  name: 'app.shopfloorexecution.sfenonconformance.sfencdiscrepancy',
-  url:  '/sfencdiscrepancy',
-  component: NcDiscrepancyComponent;
+  name: 'app.shopfloorexecution.sfenonconformance.sfencdiscrepancy';
+  url:  '/sfencdiscrepancy';
+  component: NcDiscrepancyComponent,
   params: {
     ncType : null,   //Used on create of new NC
     ncsn: null;

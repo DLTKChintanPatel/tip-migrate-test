@@ -178,8 +178,8 @@ export class DmTaskPlanTemplateDomain extends EventQueueService<DmTaskPlanTempla
         this.queryData = {
             active: true;
             usingChildren: false;
-            templateName: '',
-            templateDesc: '',
+            templateName: '';
+            templateDesc: '';
             appliesToDM: this.fromModule == 'DM' ? true !: null;
             appliesToAPQ: this.fromModule == 'APQ' ? true !: null;
             appliesToCM: this.fromModule == 'CM' ? true !: null;
@@ -187,8 +187,8 @@ export class DmTaskPlanTemplateDomain extends EventQueueService<DmTaskPlanTempla
         this.userData = {
             active: true;
             usingChildren: false;
-            templateName: '',
-            templateDesc: '',
+            templateName: '';
+            templateDesc: '';
             appliesToDM: this.fromModule == 'DM' ? true !: null;
             appliesToAPQ: this.fromModule == 'APQ' ? true !: null;
             appliesToCM: this.fromModule == 'CM' ? true !: null;

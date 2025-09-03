@@ -19,7 +19,7 @@ import { DesignAuthorityUpdateRequestDTO } from 'src/sm_client/app/common/datase
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })

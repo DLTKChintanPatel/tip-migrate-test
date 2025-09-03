@@ -36,7 +36,7 @@ import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.servic
         OperationFindFormComponent,
         PartNumberFindFormComponent,
         PoNumberFindFormComponent,
-        ProcessFindFormComponent;
+        ProcessFindFormComponent,
         SupplierFindFormComponent
     ]
 })

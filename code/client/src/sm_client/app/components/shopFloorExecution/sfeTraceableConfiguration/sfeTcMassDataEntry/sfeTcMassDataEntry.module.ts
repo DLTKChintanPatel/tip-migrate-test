@@ -19,7 +19,7 @@ import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicCompon
         CommonModule,
         GridModule,
         TipUiSortableModule,
-        TipQaUiModule;
+        TipQaUiModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // No component found
     ]

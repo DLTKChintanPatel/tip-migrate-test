@@ -61,13 +61,13 @@ export class ChangeClassificationDomain extends EventQueueService<ChangeClassifi
         this.queryData = {
             active: true;
             usingChildren: false;
-            changeClassification: "",
+            changeClassification: "";
             changeClassificationDesc: ""
         };
         this.userData = {
             active: true;
             usingChildren: false;
-            changeClassification: "",
+            changeClassification: "";
             changeClassificationDesc: ""
         };
         this.recordEdited = false;
@@ -176,13 +176,13 @@ export class ChangeClassificationDomain extends EventQueueService<ChangeClassifi
         this.queryData = {
             active: true;
             usingChildren: false;
-            changeClassification: "",
+            changeClassification: "";
             changeClassificationDesc: ""
         };
         this.userData = {
             active: true;
             usingChildren: false;
-            changeClassification: "",
+            changeClassification: "";
             changeClassificationDesc: ""
         };
     }

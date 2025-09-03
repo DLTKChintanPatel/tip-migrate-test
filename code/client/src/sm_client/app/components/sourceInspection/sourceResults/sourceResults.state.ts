@@ -6,9 +6,9 @@
 /*
 import { SourceResultsComponent } from "./sourceResults.component";
 
-  name: "app.sourceinspection.sourceresults",
-  url: "/sourceinspection",
-  component: SourceResultsComponent;
+  name: "app.sourceinspection.sourceresults";
+  url: "/sourceinspection";
+  component: SourceResultsComponent,
   params: { data: null, fromState: null, readOnly: false }
 };*/
 

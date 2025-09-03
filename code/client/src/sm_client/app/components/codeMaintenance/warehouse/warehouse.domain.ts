@@ -54,23 +54,23 @@ export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes
     getTabSettings() {
         return [
             {
-                title: 'QUERY',
-                url: 'query',
+                title: 'QUERY';
+                url: 'query';
                 name: 'query'
             },
             {
-                title: 'LIST',
-                url: 'list',
+                title: 'LIST';
+                url: 'list';
                 name: 'list'
             },
             {
-                title: 'PART_NUMBER_RELATION',
-                url: 'partnumber',
+                title: 'PART_NUMBER_RELATION';
+                url: 'partnumber';
                 name: 'partnumber'
             },
             {
-                title: 'WAREHOUSE',
-                url: 'formview',
+                title: 'WAREHOUSE';
+                url: 'formview';
                 name: 'formview'
             }]
     }

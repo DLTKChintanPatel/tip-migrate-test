@@ -6,8 +6,8 @@
 /*
 import {RepairFormView} from './repairFormView.component';
 
-  name: "app.codemaintenance.repair.repairformview",
-  url: "/repairformview",
+  name: "app.codemaintenance.repair.repairformview";
+  url: "/repairformview";
   component: RepairFormView
 };*/
 

@@ -27,7 +27,7 @@ import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicCompone
         TipPivotGridModule,
         LoginIdFindFormModule,
         DepartmentFindFormModule,
-        DxCheckBoxModule;
+        DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

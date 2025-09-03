@@ -6,9 +6,9 @@
 /*
 import { CaActionHistoryComponent } from "./caActionHistory.component";
 
-  name: "app.correctiveaction.caactionhistory",
-  url: "/caactionhistory",
-  component: CaActionHistoryComponent;
+  name: "app.correctiveaction.caactionhistory";
+  url: "/caactionhistory";
+  component: CaActionHistoryComponent,
   params: {
     "reverse":        false
   }

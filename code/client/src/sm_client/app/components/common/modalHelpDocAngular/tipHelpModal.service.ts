@@ -119,10 +119,10 @@ export class TipHelpModalService {
 
         const currentInitialState = {
             modalName !: this.name;
-            fileHelpPage: this.fileHelpPage,
+            fileHelpPage: this.fileHelpPage;
             nameForFocus !: this.id;
-            userData: this.userData,
-            vari: this.vari,
+            userData: this.userData;
+            vari: this.vari;
             fileData: this.fileData
           };
 

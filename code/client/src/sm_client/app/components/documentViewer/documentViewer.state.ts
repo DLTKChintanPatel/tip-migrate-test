@@ -6,9 +6,9 @@
 /*
 import {DocumentViewer} from './documentViewer.component';
 
-  name: "app.documentviewer",
-  url: "/documentviewer",
-  component: DocumentViewer;
+  name: "app.documentviewer";
+  url: "/documentviewer";
+  component: DocumentViewer,
   abstract: true
 };*/
 

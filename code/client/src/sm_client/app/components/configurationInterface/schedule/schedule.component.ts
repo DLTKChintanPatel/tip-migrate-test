@@ -20,9 +20,9 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 @Component({
     selector: 'schedule',
     templateUrl: './schedule.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],})
 export class ScheduleComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {

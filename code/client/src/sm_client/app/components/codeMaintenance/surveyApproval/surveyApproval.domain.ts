@@ -51,7 +51,7 @@ export class SurveyApprovalDomain extends EventQueueService<SurveyApprovalDomain
         this.queryData = {
             active: true;
             usingChildren: false;
-            appClass: "",
+            appClass: "";
             appDescription: ""
         };
         this.recordEdited = false;
@@ -161,7 +161,7 @@ export class SurveyApprovalDomain extends EventQueueService<SurveyApprovalDomain
         this.queryData = {
             active: true;
             usingChildren !: false;
-            appClass: "",
+            appClass: "";
             appDescription: ""
         };
     }

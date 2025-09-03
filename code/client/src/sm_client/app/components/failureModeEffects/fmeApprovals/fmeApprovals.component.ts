@@ -47,7 +47,7 @@ interface FmeApprovalData extends FmeData {
         CommonModule,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
-        GridComponent;
+        GridComponent,
         FormsModule
     ]
 })

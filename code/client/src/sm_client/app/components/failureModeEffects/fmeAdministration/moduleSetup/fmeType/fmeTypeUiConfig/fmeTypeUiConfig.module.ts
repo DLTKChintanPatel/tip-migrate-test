@@ -17,7 +17,7 @@ import { FmeTypeUiConfigFmeProcessingModule } from './fmeTypeUiConfigFmeProcessi
     imports: [
         CommonModule,
         FormsModule,
-        LanguageOptionsModule;
+        LanguageOptionsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         FmeTypeUiConfigFmeIdentificationModule,

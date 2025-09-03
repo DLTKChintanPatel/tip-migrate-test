@@ -6,8 +6,8 @@
 /*
 import {Introduction} from './introduction.component';
 
-    name: "app.suppliermanagement.suppliercommadmin.introduction",
-    url: "/introduction",
+    name: "app.suppliermanagement.suppliercommadmin.introduction";
+    url: "/introduction";
     component: Introduction
 };*/
 

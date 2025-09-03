@@ -6,8 +6,8 @@
 /*
 import { RskTaskPlanComponent } from "./rskTaskPlan.component";
 
-  name: "app.riskmanagement.rsktaskplan",
-  url: "/rsktaskplan",
+  name: "app.riskmanagement.rsktaskplan";
+  url: "/rsktaskplan";
   component: RskTaskPlanComponent
 };*/
 

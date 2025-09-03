@@ -29,7 +29,7 @@ import { FormsModule } from '@angular/forms';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    TipAttachmentBarComponent;
+    TipAttachmentBarComponent,
     DxHtmlEditorModule
   ]
 })

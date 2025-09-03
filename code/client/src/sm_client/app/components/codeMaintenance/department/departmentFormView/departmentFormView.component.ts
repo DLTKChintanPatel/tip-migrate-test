@@ -15,7 +15,7 @@ import * as lodash from 'lodash';
     templateUrl: './departmentFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

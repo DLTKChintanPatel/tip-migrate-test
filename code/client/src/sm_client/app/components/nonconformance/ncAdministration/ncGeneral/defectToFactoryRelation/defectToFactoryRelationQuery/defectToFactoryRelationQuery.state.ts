@@ -6,8 +6,8 @@
 /*
 import {DefectToFactoryRelationQuery} from './defectToFactoryRelationQuery.component';
 
-  name: "app.defecttofactoryrelation.defecttofactoryrelationquery",
-  url: "/defecttofactoryrelationquery",
+  name: "app.defecttofactoryrelation.defecttofactoryrelationquery";
+  url: "/defecttofactoryrelationquery";
   component: DefectToFactoryRelationQuery
 };*/
 

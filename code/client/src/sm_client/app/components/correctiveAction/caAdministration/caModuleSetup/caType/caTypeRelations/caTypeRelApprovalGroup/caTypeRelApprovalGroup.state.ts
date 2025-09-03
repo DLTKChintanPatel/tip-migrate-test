@@ -6,8 +6,8 @@
 /*
 import { CaTypeRelApprovalGroup } from "./caTypeRelApprovalGroup.component";
 
-  name: "app.catype.catyperelations.catyperelapprovalgroup",
-  url: "/catyperelapprovalgroup",
+  name: "app.catype.catyperelations.catyperelapprovalgroup";
+  url: "/catyperelapprovalgroup";
   component: CaTypeRelApprovalGroup
 };*/
 

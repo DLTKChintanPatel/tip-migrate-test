@@ -207,7 +207,7 @@ export class ProgramToNcrApprovalRelationDomain extends EventQueueService<Progra
 type ProgramToNcrApprovalRelationQueryType = {
     active?: boolean,
     usingChildren?: boolean,
-    programCode?: string;
-    programDesc?: string;
+    programCode?: string,
+    programDesc?: string,
     useProgramMrbAppr?: boolean
 }

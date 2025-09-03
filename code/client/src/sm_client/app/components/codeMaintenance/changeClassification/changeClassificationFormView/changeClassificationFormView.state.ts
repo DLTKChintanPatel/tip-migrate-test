@@ -6,8 +6,8 @@
 /*
 import {ChangeClassificationFormView} from './changeClassificationFormView.component';
 
-  name: "app.codemaintenance.changeclassification.changeclassificationformview",
-  url: "/changeclassificationformview",
+  name: "app.codemaintenance.changeclassification.changeclassificationformview";
+  url: "/changeclassificationformview";
   component: ChangeClassificationFormView
 };*/
 

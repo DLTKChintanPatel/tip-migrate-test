@@ -13,7 +13,7 @@ import { CmTrackingReportModule } from './cmTrackingReport/cmTrackingReport.modu
 @NgModule({
     imports: [
         CommonModule,
-        CmTrackingReportModule;
+        CmTrackingReportModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

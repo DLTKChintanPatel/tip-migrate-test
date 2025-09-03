@@ -6,8 +6,8 @@
 /*
 import { Inspectionlevellotqtyrel } from "./inspectionlevellotqtyrel.component";
 
-    name: 'app.riinspectionleveltolotqty.inspectionlevellotqtyrel',
-    url: '/inspectionlevellotqtyrel',
+    name: 'app.riinspectionleveltolotqty.inspectionlevellotqtyrel';
+    url: '/inspectionlevellotqtyrel';
     component: Inspectionlevellotqtyrel
 }*/
 

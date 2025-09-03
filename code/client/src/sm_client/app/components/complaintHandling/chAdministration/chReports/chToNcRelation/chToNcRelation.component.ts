@@ -18,7 +18,7 @@ import { ChToRelationReportRequestDTO } from "src/sm_client/app/common/dataservi
 	templateUrl: './chToNcRelation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipDownloadFileComponent,        FormsModule
     ]    
 })

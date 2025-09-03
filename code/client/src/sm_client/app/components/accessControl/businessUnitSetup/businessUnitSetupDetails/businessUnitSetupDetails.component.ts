@@ -26,7 +26,7 @@ var inputElem = null;
     imports: [
         CommonModule,
         FormsModule,
-        DxHtmlEditorModule;
+        DxHtmlEditorModule,
         TipAttachmentBarComponent
     ]    
 })

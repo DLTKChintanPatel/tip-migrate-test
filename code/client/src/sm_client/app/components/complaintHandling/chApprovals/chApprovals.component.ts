@@ -53,7 +53,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './chApprovals.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]    
 })
@@ -476,8 +476,8 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         this.addApprovalGrp = true;
         this.domain.thisContext = this;
         this.domain.reassignFindFormSettings = {
-            fromModule: "CH_APPROVALS",
-            parentType: this.chTypeObject,
+            fromModule: "CH_APPROVALS";
+            parentType: this.chTypeObject;
             showCCLoginFld: this.domain.getPwadmin().allowReassignEmailCc == 'T'
         }
         this.domain.reassignFindFormComponent.loadComponent().then(reassignFindForm => {
@@ -1147,8 +1147,8 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         if (key) {
             datagrid.byKey(key).then(data => {
                 this.showInfoDrillDown(this.vari[0].APPROVED_BY, {
-                    drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: data.approvedby,
+                    drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                    drilldownValue: data.approvedby;
                     businessUnit: data.businessUnit
                 });
             });

@@ -55,7 +55,7 @@ import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
         GridComponent,
         FormsModule,
         TipZoomMemoFormComponent,
-        TipAdminUiDrawerComponent;
+        TipAdminUiDrawerComponent,
         DxLoadIndicatorModule
     ]
 })
@@ -150,9 +150,9 @@ export class CharManagementFormView extends CharManagementCommonController imple
     manualScanLabel: string;
     autoScanLabel: string;
     mappedHeaderList: {
-        "headerField": string;
+        "headerField": string,
         "headerValue": any,
-        "bubbleNo": number;
+        "bubbleNo": number,
         "mappedFieldRelPk": number
     }[];
     charManageDrawerView: TipQaUiElement[] = [];
@@ -201,7 +201,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     charDimEnabled: boolean;
     acceptEditLabel: string;
     headerToMap: string;
-    criteriaList: RiCriteria[] | IpCriteria[],
+    criteriaList: RiCriteria[] | IpCriteria[];
     isScreenReadOnly: boolean;
     critRecordList: any;
     segX: {
@@ -218,7 +218,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     critRecordEdited: boolean;
     currentCritRecord: any;
     currentBubbleRowIndex: number;
-    currentCriteriaModalScope: SpecificCriteriaFormView | RiSpecificCriteriaFormView,
+    currentCriteriaModalScope: SpecificCriteriaFormView | RiSpecificCriteriaFormView;
     criteriaModalOpened: boolean;
     drawingSegmentModified: boolean;
     ipCriteriaModalScope: SpecificCriteriaFormView;
@@ -237,7 +237,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     charMangementCritListGridHelper: GridHelper;
 
     renderContext: {
-        canvasContext: CanvasRenderingContext2D,
+        canvasContext: CanvasRenderingContext2D;
         viewport: any;
     };
 

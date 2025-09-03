@@ -6,8 +6,8 @@
 /*
 import { NonTraceableResult } from "src/sm_client/app/components/receivingInspection/receivingInspectionResult/nonTraceableResult/nonTraceableResult.component";
 
-  name: "app.riparameters.uiconfiguration.nontraceableresult",
-  url: "/nontraceableresult",
+  name: "app.riparameters.uiconfiguration.nontraceableresult";
+  url: "/nontraceableresult";
   component: NonTraceableResult
 };*/
 

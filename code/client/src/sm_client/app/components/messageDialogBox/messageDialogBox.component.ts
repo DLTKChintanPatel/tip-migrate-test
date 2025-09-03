@@ -12,7 +12,7 @@ import { TipSharedService } from "../../sharedTools/tipSharedService.service";
     templateUrl: './messageDialogBox.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

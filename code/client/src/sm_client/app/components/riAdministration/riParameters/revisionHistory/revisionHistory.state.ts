@@ -6,8 +6,8 @@
 /*
 import {RevisionHistory} from './revisionHistory.component';
 
-  name: "app.riparameters.revisionhistory",
-  url: "/revisionhistory",
+  name: "app.riparameters.revisionhistory";
+  url: "/revisionhistory";
   component: RevisionHistory
 };*/
 

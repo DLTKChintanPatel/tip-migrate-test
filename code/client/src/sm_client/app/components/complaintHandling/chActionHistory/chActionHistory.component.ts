@@ -37,7 +37,7 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
     imports: [
         CommonModule,
         FormsModule,
-        LanguageOptionsComponent;
+        LanguageOptionsComponent,
         GenericHistory
     ]    
 })
@@ -215,8 +215,8 @@ export class ChActionHistoryComponent extends ComplaintHandlingCommonController 
             datagrid.byKey(key).then(data => {
                 // this.domain.findFormLoaded.tipinfodrilldownform = true,
                 this.showInfoDrillDown(this.vari[0].ACTION_BY, {
-                    drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: data.actionBy,
+                    drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                    drilldownValue: data.actionBy;
                     businessUnit: data.businessUnit
                 });
             });

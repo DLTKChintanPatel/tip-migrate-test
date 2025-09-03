@@ -4,7 +4,7 @@ import { InspectionLevel } from './inspectionLevel.component';
 
 export const inspectionLevelRoute: Route = {
   path: 'inspectionlevel',
-  component: InspectionLevel;
+  component: InspectionLevel,
   children: [] // Abstract state converted to parent route with children
 };
 

@@ -6,8 +6,8 @@
 /*
 import { NcTypeSetupTaskPlanTemplate } from './ncTypeSetupTaskPlanTemplate.component';
 
-  name: "app.nctypesetup.nctypesetuptaskplantemplate",
-  url: "/taskplantemplate",
+  name: "app.nctypesetup.nctypesetuptaskplantemplate";
+  url: "/taskplantemplate";
   component: NcTypeSetupTaskPlanTemplate
 };*/
 

@@ -6,9 +6,9 @@
 /*
 import {ChangeClassification} from './changeClassification.component';
 
-  name: "app.codemaintenance.changeclassification",
-  url: "/changeclassification",
-  component: ChangeClassification;
+  name: "app.codemaintenance.changeclassification";
+  url: "/changeclassification";
+  component: ChangeClassification,
   abstract: true
 };*/
 

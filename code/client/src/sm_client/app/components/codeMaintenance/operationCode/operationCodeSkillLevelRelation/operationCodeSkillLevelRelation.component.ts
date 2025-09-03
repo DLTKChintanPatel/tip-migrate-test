@@ -34,7 +34,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
     imports: [
         CommonModule,
         GridComponent,        
-        FormsModule;
+        FormsModule,
         InspectionSkillLevelFindFormComponent
     ],  })
 export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {

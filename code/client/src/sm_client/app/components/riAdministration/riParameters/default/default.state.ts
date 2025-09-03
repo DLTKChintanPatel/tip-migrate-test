@@ -6,8 +6,8 @@
 /*
 import {Default} from './default.component';
 
-  name: "app.riparameters.default",
-  url: "/default",
+  name: "app.riparameters.default";
+  url: "/default";
   component: Default
 };*/
 

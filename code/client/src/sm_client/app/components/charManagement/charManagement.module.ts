@@ -27,7 +27,7 @@ import { ManufacturerFindFormModule } from 'src/sm_client/app/components/common/
 @NgModule({
     imports: [
         FormsModule,
-        CommonModule;
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         OperationFindFormModule,

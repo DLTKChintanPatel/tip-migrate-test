@@ -23,7 +23,7 @@ import { CleanUpEvents, StateTransitionInfo } from './../../../baseComponent.con
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule;
+        FormsModule,
         TipAttachmentBarComponent
     ]
 })

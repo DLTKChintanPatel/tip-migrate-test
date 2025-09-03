@@ -6,8 +6,8 @@
 /*
 import { AuditObjectiveCommentsList } from './auditObjectiveCommentsList.component';
 
-  name: "app.auditobjectivecomments.auditobjectivecommentslist",
-  url: "/auditobjectivecommentslist",
+  name: "app.auditobjectivecomments.auditobjectivecommentslist";
+  url: "/auditobjectivecommentslist";
   component: AuditObjectiveCommentsList
 };*/
 

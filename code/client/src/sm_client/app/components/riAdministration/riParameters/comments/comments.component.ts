@@ -26,7 +26,7 @@ import { RiParametersService } from '../riParameters.service';
         CommonModule,
         DxHtmlEditorModule,
         FormsModule,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         TipZoomMemoFormComponent
     ]
 })

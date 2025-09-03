@@ -13,7 +13,7 @@ import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
     templateUrl: './transactionInAndOutWarning.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

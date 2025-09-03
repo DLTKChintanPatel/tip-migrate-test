@@ -40,21 +40,21 @@ export interface RskData extends Omit<RiskManagementResponseDTO, "rskRecord"> {
 }
 
 export type RskProcessHeaderInfo = {
-    rsknumber?: string;
-    rskStatus?: string;
-    rskWhoResp?: string;
-    rsksn?: number;
-    rskRev?: string;
-    revision?: number;
-    whoModified?: string;
-    dateModified?: string;
-    rskSupplier?: string;
-    siteCode?: string;
-    businessUnit?: string;
-    rskPn?: string;
-    partDescription?: string;
-    dueDate?: string;
-    rskExtension?: string;
+    rsknumber?: string,
+    rskStatus?: string,
+    rskWhoResp?: string,
+    rsksn?: number,
+    rskRev?: string,
+    revision?: number,
+    whoModified?: string,
+    dateModified?: string,
+    rskSupplier?: string,
+    siteCode?: string,
+    businessUnit?: string,
+    rskPn?: string,
+    partDescription?: string,
+    dueDate?: string,
+    rskExtension?: string,
     hasTaskPlan?: boolean,
     taskPlanData?: RskTaskPlan[]
 }

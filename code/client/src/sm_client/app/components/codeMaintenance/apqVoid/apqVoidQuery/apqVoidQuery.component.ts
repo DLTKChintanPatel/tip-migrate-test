@@ -17,7 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 	templateUrl: './apqVoidQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],  })
   export class ApqVoidQuery extends ApqVoidCommonController implements OnInit, OnDestroy {

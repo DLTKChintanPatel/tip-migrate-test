@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 @Component({
     selector: 'clock-on-off-handler',
     templateUrl: './clockONOFFhandler.html',
-    standalone: true,
+    standalone: true;
     imports: [CommonModule]
 })
 export class ClockONOFFhandlerComponent {

@@ -6,8 +6,8 @@
 /*
 import { CaTypeList } from "./caTypeList.component";
 
-  name: "app.catype.catypelist",
-  url: "/catypelist",
+  name: "app.catype.catypelist";
+  url: "/catypelist";
   component: CaTypeList
 };*/
 

@@ -6,8 +6,8 @@
 /*
 import { SmSurveyResultsComponent } from "./smSurveyResults.component";
 
-    name: "app.suppliermaster.smsurveyresults",
-    url: "/smsurveyresults",
+    name: "app.suppliermaster.smsurveyresults";
+    url: "/smsurveyresults";
     component: SmSurveyResultsComponent
   };*/
 

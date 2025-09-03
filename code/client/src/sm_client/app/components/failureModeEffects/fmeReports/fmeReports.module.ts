@@ -11,7 +11,7 @@ import { FmeTrackingReportModule } from './fmeTrackingReport/fmeTrackingReport.m
 @NgModule({
     imports: [
         CommonModule,
-        FmeTrackingReportModule;
+        FmeTrackingReportModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

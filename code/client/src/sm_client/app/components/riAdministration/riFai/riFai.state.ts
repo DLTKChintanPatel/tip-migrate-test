@@ -6,9 +6,9 @@
 /*
 import { RiFai } from "./riFai.component";
 
-    name: "app.rifai",
-    url: "/rifai",
-    component: RiFai;
+    name: "app.rifai";
+    url: "/rifai";
+    component: RiFai,
     abstract: true
 };*/
 

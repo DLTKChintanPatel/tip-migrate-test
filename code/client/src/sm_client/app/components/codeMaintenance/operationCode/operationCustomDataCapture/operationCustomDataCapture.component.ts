@@ -55,7 +55,7 @@ import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/ap
         DataSegmentFindFormComponent,
         TipOperationUpdateFormComponent,
         AssetNumberFindFormComponent,
-        AssetFamilyFindFormComponent;
+        AssetFamilyFindFormComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent
     ],  })
 export class OperationCustomDataCaptureComponent extends OperationCodeCommonController implements OnInit, OnDestroy {

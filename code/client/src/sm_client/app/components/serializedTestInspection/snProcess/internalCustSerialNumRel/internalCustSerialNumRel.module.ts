@@ -18,7 +18,7 @@ import {InternalCustSerialNumRelListModule} from "./internalCustSerialNumRelList
     imports: [
         CommonModule,
         FormsModule,
-        TipAttributeDirectivesModule;
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         InternalCustSerialNumRelQueryModule,

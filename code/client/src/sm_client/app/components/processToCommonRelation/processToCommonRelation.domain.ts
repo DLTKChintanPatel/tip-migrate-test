@@ -180,13 +180,13 @@ export class ProcessToCommonRelationDomain extends EventQueueService<ProcessToCo
         this.queryData = {
             active: true;
             usingChildren: false;
-            process: "",
+            process: "";
             processDesc: ""
         };
         this.userData = {
             active: true;
             usingChildren: false;
-            process: "",
+            process: "";
             processDesc: ""
         };
     }

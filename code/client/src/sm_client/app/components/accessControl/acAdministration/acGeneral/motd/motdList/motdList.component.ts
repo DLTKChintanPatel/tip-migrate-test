@@ -17,7 +17,7 @@ import DataSource from 'devextreme/data/data_source';
     templateUrl: './motdlist.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

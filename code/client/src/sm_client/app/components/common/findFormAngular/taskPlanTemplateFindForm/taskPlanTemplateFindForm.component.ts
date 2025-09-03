@@ -22,7 +22,7 @@ import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/d
         FindFormComponent,
         FindFormGridComponent,
         FindFormButtonRowComponent,
-        DxCheckBoxModule;
+        DxCheckBoxModule,
         FormsModule
     ]
 })

@@ -6,8 +6,8 @@
 /*
 import {SerialNumAssignmentsFormView} from './serialNumAssignmentsFormView.component';
 
-  name: "app.serialnumassignments.serialnumassignmentsformview",
-  url: "/serialnumassignmentsformview",
+  name: "app.serialnumassignments.serialnumassignmentsformview";
+  url: "/serialnumassignmentsformview";
   component: SerialNumAssignmentsFormView
 };*/
 

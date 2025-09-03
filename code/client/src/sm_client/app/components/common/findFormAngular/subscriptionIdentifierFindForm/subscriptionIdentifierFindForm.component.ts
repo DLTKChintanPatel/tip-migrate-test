@@ -20,7 +20,7 @@ import { GSubscriptionIdent } from 'src/sm_client/app/common/dataservice/domain/
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,        
         FormsModule
     ]
 })

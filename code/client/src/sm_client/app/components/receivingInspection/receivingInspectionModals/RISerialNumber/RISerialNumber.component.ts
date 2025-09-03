@@ -22,7 +22,7 @@ import { TraceableElementDTO } from 'src/sm_client/app/common/dataservice/dto/tr
     templateUrl: './RISerialNumber.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

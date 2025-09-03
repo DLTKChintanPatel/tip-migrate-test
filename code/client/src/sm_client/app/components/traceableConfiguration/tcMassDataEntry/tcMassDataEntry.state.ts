@@ -7,8 +7,8 @@
 'use strict';
 import { TcMassDataEntry } from "./tcMassDataEntry.component";
 
-  name: "app.traceableconfiguration.tcmassdataentry",
-  url: "/tcmassdataentry",
+  name: "app.traceableconfiguration.tcmassdataentry";
+  url: "/tcmassdataentry";
   component: TcMassDataEntry 
 
 };*/

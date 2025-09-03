@@ -16,7 +16,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
     templateUrl: './riWarningSchedule.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]})
 export class RiWarningSchedule extends RiWarningCommonController implements OnInit, OnDestroy {

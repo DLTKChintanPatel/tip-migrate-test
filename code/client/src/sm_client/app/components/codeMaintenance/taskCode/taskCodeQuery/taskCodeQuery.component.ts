@@ -20,7 +20,7 @@ import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/fi
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule;
+        FormsModule,
         SkillLevelFindFormModule
     ]
 })

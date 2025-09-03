@@ -49,7 +49,7 @@ interface ApqApprovalData extends ApqData{
         CommonModule,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
-        GridComponent;
+        GridComponent,
         FormsModule
     ]
 })

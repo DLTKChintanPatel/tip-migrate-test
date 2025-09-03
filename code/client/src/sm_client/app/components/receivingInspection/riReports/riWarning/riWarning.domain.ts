@@ -45,13 +45,13 @@ export class RiWarningDomain extends EventQueueService<RiWarningDomainEventTypes
     getTabSettings() {
         return [
             {
-                title: 'SCHEDULE',
-                url: 'schedule',
+                title: 'SCHEDULE';
+                url: 'schedule';
                 name: 'schedule'
             },
             {
-                title: 'RECIPIENT',
-                url: 'recipient',
+                title: 'RECIPIENT';
+                url: 'recipient';
                 name: 'recipient'
             }]
     }

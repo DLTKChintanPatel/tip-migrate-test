@@ -6,8 +6,8 @@
 /*
 import { FmeTypeVoidRevisionReassignmentComponent } from "./fmeTypeVoidRevisionReassignment.component";
 
-    name: 'app.fmetype.fmetypevoidrevisionreassignment',
-    url: '/fmeTypeVoidrevisionreassignment',
+    name: 'app.fmetype.fmetypevoidrevisionreassignment';
+    url: '/fmeTypeVoidrevisionreassignment';
     component: FmeTypeVoidRevisionReassignmentComponent
 }*/
 

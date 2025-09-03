@@ -6,8 +6,8 @@
 /*
 import {AssetRepairQuery} from './assetRepairQuery.component';
 
-  name: "app.assetrepair.assetrepairquery",
-  url: "/assetrepairquery",
+  name: "app.assetrepair.assetrepairquery";
+  url: "/assetrepairquery";
   component: AssetRepairQuery
 };*/
 

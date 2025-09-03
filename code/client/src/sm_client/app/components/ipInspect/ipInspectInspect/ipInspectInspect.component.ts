@@ -53,7 +53,7 @@ var inputElem = null;
 @Component({
     selector: 'ip-inspect-inspect',
     templateUrl: './ipInspectInspect.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         DxHtmlEditorModule,
@@ -66,7 +66,7 @@ var inputElem = null;
         TipSkillLevelOverrideComponent,
         CommonCriteriaFindFormComponent,
         AssetNumberFindFormComponent,
-        TipCritRecMeasurementPopUpComponent;
+        TipCritRecMeasurementPopUpComponent,
         CritAssetUsageEntryComponent
     ],})
 export class IpInspectInspect extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -2177,8 +2177,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             datagrid.byKey( key ).then( data => {
                 this.infoDrillDown.loadComponent().then(component => {
                     component.showInfoDrilldown("IP", {
-                        drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                        drilldownValue: data.whoModified,
+                        drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                        drilldownValue: data.whoModified;
                         businessUnit: this.userData.businessUnit
                     } );
                 });
@@ -2193,8 +2193,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             datagrid.byKey( key ).then( data => {
                 this.infoDrillDown.loadComponent().then(component => {
                     component.showInfoDrilldown("IP", {
-                        drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                        drilldownValue: data.reviewedBy,
+                        drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                        drilldownValue: data.reviewedBy;
                         businessUnit: this.userData.businessUnit
                     } );
                 });
@@ -2209,8 +2209,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             datagrid.byKey( key ).then( data => {
                 this.infoDrillDown.loadComponent().then(component => {
                     component.showInfoDrilldown("IP", {
-                        drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                        drilldownValue: data.completedBy,
+                        drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                        drilldownValue: data.completedBy;
                         businessUnit: this.userData.businessUnit
                     } );
                 });
@@ -3552,28 +3552,28 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         for (let savedRow of this.domain.ipInspectInspectionGridData) {
             let prevRow = this.ipInspectInspectionGridDataCopy?.find(row => row.ipNumResultPk == savedRow.ipNumResultPk);
             let tmpDmWhereUsedDTO = {
-                moduleType: this.resultsCommentsAttachment.settings.moduleType,
-                businessUnit: this.resultsCommentsAttachment.settings.businessUnit,
-                partAssetNum: this.domain.ipSelectRow.partNumber,
-                critTaskSerial: savedRow.critCode,
+                moduleType: this.resultsCommentsAttachment.settings.moduleType;
+                businessUnit: this.resultsCommentsAttachment.settings.businessUnit;
+                partAssetNum: this.domain.ipSelectRow.partNumber;
+                critTaskSerial: savedRow.critCode;
                 seqSuppNum: this.domain.ipSelectRow.ipsn.toString(),
                 attachBarName: "Result Remarks"
             }
             if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
                 this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0,
-                    attachmentGrp: savedRow.resultAttachmentGrp,
-                    moduleType: this.resultsCommentsAttachment.settings.moduleType,
-                    businessUnit: this.resultsCommentsAttachment.settings.businessUnit,
+                    prevAttachGrp: prevRow ? prevRow.resultAttachmentGrp : 0;
+                    attachmentGrp: savedRow.resultAttachmentGrp;
+                    moduleType: this.resultsCommentsAttachment.settings.moduleType;
+                    businessUnit: this.resultsCommentsAttachment.settings.businessUnit;
                     ...tmpDmWhereUsedDTO
                 });
             }
             // Add dto for Skill Override attchments
             if (!prevRow || savedRow.overrideAttachmentGrp != prevRow.overrideAttachmentGrp) {
                 this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp:  0;
-                    attachmentGrp: savedRow.overrideAttachmentGrp,
-                    moduleType: this.resultsCommentsAttachment.settings.moduleType,
+                    prevAttachGrp: 0;
+                    attachmentGrp: savedRow.overrideAttachmentGrp;
+                    moduleType: this.resultsCommentsAttachment.settings.moduleType;
                     businessUnit: this.resultsCommentsAttachment.settings.businessUnit
                 });
             }

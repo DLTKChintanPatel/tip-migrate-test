@@ -71,7 +71,7 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
 
     async getLatestManufacturingPlan(isRefreshRecord = false) {
         let params: ManufacturingPlanRequestDTO = {
-            planNumber: this.domain.currentSelectedRecord.planNumber,
+            planNumber: this.domain.currentSelectedRecord.planNumber;
             businessUnit: this.domain.currentSelectedRecord.businessUnit
         }
         const response = await firstValueFrom(this.angularDataService.getLatestManufacturingPlan(params));

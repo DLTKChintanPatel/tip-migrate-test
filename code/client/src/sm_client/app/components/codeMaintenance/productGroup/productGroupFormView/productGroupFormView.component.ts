@@ -19,7 +19,7 @@ import * as lodash from 'lodash';
 	templateUrl: './productGroupFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })
@@ -96,9 +96,9 @@ export class ProductGroupFormView extends ProductGroupCommonController implement
 
     getNewProductGroupRecord() {
         return {
-            businessUnit: this.userData.businessUnit,
-            rstatus: 'A',
-            productGroup: "",
+            businessUnit: this.userData.businessUnit;
+            rstatus: 'A';
+            productGroup: "";
             productGroupDesc: ""
         }
     }

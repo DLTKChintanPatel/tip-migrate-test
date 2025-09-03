@@ -6,8 +6,8 @@
 /*
 import {CaLetter} from './caLetter.component';
 
-  name: "app.caletter",
-  url: "/caletter",
+  name: "app.caletter";
+  url: "/caletter";
   component: CaLetter
 };
 */

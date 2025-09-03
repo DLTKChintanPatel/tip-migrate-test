@@ -17,7 +17,7 @@ import { MaintenanceDetailsModule } from '../../../gageAndTool/common/maintenanc
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         GridModule,

@@ -20,7 +20,7 @@ import { GtToolCriticalityResponseDTO } from 'src/sm_client/app/common/dataservi
         CommonModule,
         FormsModule,
         FindFormComponent,
-        FindFormGridComponent;
+        FindFormGridComponent,
         FindFormButtonRowComponent
     ]
 })

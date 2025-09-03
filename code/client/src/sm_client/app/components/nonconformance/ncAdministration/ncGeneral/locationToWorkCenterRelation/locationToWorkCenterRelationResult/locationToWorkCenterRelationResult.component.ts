@@ -29,7 +29,7 @@ import { GLocationWorkCenterRel } from 'src/sm_client/app/common/dataservice/dom
     templateUrl: './locationToWorkCenterRelationResult.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

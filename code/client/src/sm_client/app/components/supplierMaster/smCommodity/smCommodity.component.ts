@@ -29,7 +29,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
     templateUrl: './smCommodity.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

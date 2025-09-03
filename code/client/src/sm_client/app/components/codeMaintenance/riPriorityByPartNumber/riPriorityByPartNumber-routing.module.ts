@@ -20,7 +20,7 @@ import { RiPriorityByPartNumberFormView } from './riPriorityByPartNumberFormView
 const routes: Routes = [
   {
     path: '',
-    component: RiPriorityByPartNumber;
+    component: RiPriorityByPartNumber,
     children: [
       {
         path: '',
@@ -29,25 +29,25 @@ const routes: Routes = [
       },
       {
         path: 'query',
-        component: RiPriorityByPartNumberQuery;
+        component: RiPriorityByPartNumberQuery,
         data: { 
-          title: 'RI Priority By Part Number Query',
+          title: 'RI Priority By Part Number Query';
           breadcrumb: 'Query'
         }
       },
       {
         path: 'list',
-        component: RiPriorityByPartNumberList;
+        component: RiPriorityByPartNumberList,
         data: { 
-          title: 'RI Priority By Part Number List',
+          title: 'RI Priority By Part Number List';
           breadcrumb: 'List'
         }
       },
       {
         path: 'form',
-        component: RiPriorityByPartNumberFormView;
+        component: RiPriorityByPartNumberFormView,
         data: { 
-          title: 'RI Priority By Part Number Form',
+          title: 'RI Priority By Part Number Form';
           breadcrumb: 'Form'
         }
       }

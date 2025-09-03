@@ -42,7 +42,7 @@ enum reportOptionEnum {
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule;
+        FormsModule,
         TipDownloadFileComponent
     ]    
 })
@@ -285,12 +285,12 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
         } else if (params.reportOption == reportOptionEnum.LIST_OF_ALL_SM) {
             const smDetailList = lodash.uniqBy(
                 this.smListForReport.map(s => ({
-                    supplier: s.supplier,
-                    supplierName: s.supplierName,
-                    supplierStatus: s.supplierStatus,
-                    siteCode: s.siteCode,
-                    quality3Month: s.quality3Month,
-                    delivery3Month: s.delivery3Month,
+                    supplier: s.supplier;
+                    supplierName: s.supplierName;
+                    supplierStatus: s.supplierStatus;
+                    siteCode: s.siteCode;
+                    quality3Month: s.quality3Month;
+                    delivery3Month: s.delivery3Month;
                     lastReceipt: s.lastReceipt
                 })),
                 item => JSON.stringify(item)

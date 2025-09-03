@@ -6,8 +6,8 @@
 /*
 import {IpInspectIdent} from 'src/sm_client/app/components/ipInspect/ipInspectIdent/ipInspectIdent.component';
 
-  name: "app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification",
-  url: "/ipinspectidentuiconfigidentification",
+  name: "app.iptypeparams.iptypeparamsuiconfig.ipinspectidentuiconfigidentification";
+  url: "/ipinspectidentuiconfigidentification";
   component: IpInspectIdent
 };*/
 

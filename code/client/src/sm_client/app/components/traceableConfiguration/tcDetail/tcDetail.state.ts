@@ -7,9 +7,9 @@
 'use strict';
 import { TcDetail } from "./tcDetail.component";
 
-  name: "app.traceableconfiguration.tcdetail",
-  url: "/tcdetail",
-  component: TcDetail;
+  name: "app.traceableconfiguration.tcdetail";
+  url: "/tcdetail";
+  component: TcDetail,
   params: {
     "serialNum":      null,
     "lotCode":        null,

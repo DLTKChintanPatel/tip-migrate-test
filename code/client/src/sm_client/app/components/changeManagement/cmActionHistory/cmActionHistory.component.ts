@@ -33,7 +33,7 @@ import { CmActionHistoryService } from "./cmActionHistory.svc";
         FormsModule,
         DxHtmlEditorModule,
         GridComponent,
-        TipInfoDrilldownComponent;
+        TipInfoDrilldownComponent,
         TipAttachmentBarComponent
     ]
 })

@@ -20,8 +20,8 @@ import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 export interface MemoTextFindFormResponse {
-    memoText?: string;
-    textAction?: string;
+    memoText?: string,
+    textAction?: string,
     attachmentGrp?: number
 }
 
@@ -34,7 +34,7 @@ export interface MemoTextFindFormResponse {
         FindFormComponent,
         FindFormGridComponent,
         FindFormButtonRowComponent,
-        FormsModule;
+        FormsModule,
         FindFormTextAttachmentComponent
     ]
 })
@@ -57,8 +57,8 @@ export class MemoTextFindFormComponent implements OnInit {
     modalTitle: string;
     attachmentSettings: TipAttachmentSettings;
     editorConfig: any;
-    memoText: string | undefined,
-    memoResponseObj: MemoRequestDTO | null,
+    memoText: string | undefined;
+    memoResponseObj: MemoRequestDTO | null;
     textAction: string;
     addCheckBoxForTextAction: boolean;
     attachmentGrpTemplate: number;
@@ -104,13 +104,13 @@ export class MemoTextFindFormComponent implements OnInit {
         // Add grid columns here
         let columns: TipGridColumn[] = [
             {
-                alignment: 'center',
-                dataField: 'shortDesc',
+                alignment: 'center';
+                dataField: 'shortDesc';
                 caption: this.lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: this.lang.BUSINESS_UNIT
             }
     ];
@@ -122,8 +122,8 @@ export class MemoTextFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params = {
-            description: this.findFormData.description,
-            businessUnit: this.userData.businessUnit,
+            description: this.findFormData.description;
+            businessUnit: this.userData.businessUnit;
             moduleType: this.moduleType
         };
         if (this.moduleType == 'AM') {
@@ -152,7 +152,7 @@ export class MemoTextFindFormComponent implements OnInit {
 
     getMemoText(memoTextRowData) {
         let params : MemoRequestDTO = {
-            businessUnit: memoTextRowData.businessUnit,
+            businessUnit: memoTextRowData.businessUnit;
             rStatus: "A"
         };
         //Memo Text related to module AM
@@ -179,7 +179,7 @@ export class MemoTextFindFormComponent implements OnInit {
 
     async memoTextGridClickOK() {
         let response: MemoTextFindFormResponse = {
-            memoText: this.memoText,
+            memoText: this.memoText;
             attachmentGrp: await this.copyAttachments(),
             textAction: this.textAction
         }
@@ -197,10 +197,10 @@ export class MemoTextFindFormComponent implements OnInit {
         }
         const copyAttachmentsDTO: AttachmentCopyRequestDTO = {
             copyFromAttachmentDTO: {
-                moduleType: this.attachmentSettings.moduleType,
-                rStatus: 'A',
-                businessUnit: this.attachmentSettings.businessUnit,
-                attachmentGrp: this.attachmentSettings.attachmentGrp,
+                moduleType: this.attachmentSettings.moduleType;
+                rStatus: 'A';
+                businessUnit: this.attachmentSettings.businessUnit;
+                attachmentGrp: this.attachmentSettings.attachmentGrp;
                 attachmentGrpTemplate: this.attachmentGrpTemplate
             },
             "copyToAttachmentDTO": this.copyToAttachmentDTO

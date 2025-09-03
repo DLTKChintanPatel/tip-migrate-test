@@ -32,7 +32,7 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
     imports: [
         CommonModule,
         ReassigneeFindFormComponent,
-        GridComponent;
+        GridComponent,
         FormsModule
     ]    
 })

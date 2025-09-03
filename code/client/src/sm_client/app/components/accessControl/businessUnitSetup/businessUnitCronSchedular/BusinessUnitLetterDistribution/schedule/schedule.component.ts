@@ -24,7 +24,7 @@ const NAN_VALUE = NaN;
     templateUrl: './schedule.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

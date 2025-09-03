@@ -18,7 +18,7 @@ export type DownloadAttachmentHttpParams = {
   standalone: true
 })
 export class TipDownloadFileComponent implements OnInit {
-  @Input() public vari: any[],
+  @Input() public vari: any[];
 
   private enums = new Enums();
   private savedFiles: any[] = [];
@@ -106,7 +106,7 @@ export class TipDownloadFileComponent implements OnInit {
 
   private trySaveFileToDirectory<T extends FileDataTypeEssentials>(
     downloadParams: DownloadAttachmentHttpParams;
-    fileInfo:  T;
+    fileInfo: T;
     blob: any;
     preserveOnLogout: boolean;
     forEdit: boolean) {
@@ -158,7 +158,7 @@ export class TipDownloadFileComponent implements OnInit {
         this.convertFieldsIntoString(downloadParams.fields),
         {
           headers: headers;
-          responseType: "blob",
+          responseType: "blob";
           observe: "response"
         }
       ).toPromise().then(response => response);
@@ -267,8 +267,8 @@ export class TipDownloadFileComponent implements OnInit {
 
   private async saveFileToDirectory<T extends FileDataTypeEssentials>(
     downloadParams: DownloadAttachmentHttpParams;
-    fileInfo: T,
-    blob;
+    fileInfo: T;
+    blob,
     preserveOnLogout: boolean = false;
     forEdit: boolean) {
     try {

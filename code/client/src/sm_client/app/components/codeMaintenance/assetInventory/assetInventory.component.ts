@@ -19,7 +19,7 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 's
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule;
+        FormsModule,
         AssetNumberFindFormComponent
     ]
 })

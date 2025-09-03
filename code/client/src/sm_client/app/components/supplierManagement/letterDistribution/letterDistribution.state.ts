@@ -6,9 +6,9 @@
 /*
 import { LetterDistributionComponent } from "./letterDistribution.component";
 
-  name: "app.suppliermanagement.letterdistribution",
-  url: "/letterdistribution",
-  component: LetterDistributionComponent;
+  name: "app.suppliermanagement.letterdistribution";
+  url: "/letterdistribution";
+  component: LetterDistributionComponent,
   abstract: true
 };*/
 

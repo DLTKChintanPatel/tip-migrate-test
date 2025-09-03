@@ -6,8 +6,8 @@
 /*
 import { SubscriptionIdentifierFormView } from './subscriptionIdentifierFormView.component';
 
-  name: "app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview",
-  url: "/subscriptionidentifierformview",
+  name: "app.codemaintenance.subscriptionidentifier.subscriptionidentifierformview";
+  url: "/subscriptionidentifierformview";
   component: SubscriptionIdentifierFormView
 };*/
 

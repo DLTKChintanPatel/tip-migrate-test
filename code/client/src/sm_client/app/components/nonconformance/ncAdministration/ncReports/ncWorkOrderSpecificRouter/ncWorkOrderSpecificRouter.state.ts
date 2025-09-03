@@ -6,8 +6,8 @@
 /*
 import {NcWorkOrderSpecificRouter} from './ncWorkOrderSpecificRouter.component';
 
-  name: "app.ncreports.ncworkorderspecificrouter",
-  url: "/ncworkorderspecificrouter",
+  name: "app.ncreports.ncworkorderspecificrouter";
+  url: "/ncworkorderspecificrouter";
   component: NcWorkOrderSpecificRouter
 };*/
 

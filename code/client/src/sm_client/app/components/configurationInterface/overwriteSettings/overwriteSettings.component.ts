@@ -18,9 +18,9 @@ import { overwriteSettingsService } from "./overwriteSettings.service";
 @Component({
     selector: 'over-write-settings',
     templateUrl: './overwriteSettings.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 export class OverwriteSettingsComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {

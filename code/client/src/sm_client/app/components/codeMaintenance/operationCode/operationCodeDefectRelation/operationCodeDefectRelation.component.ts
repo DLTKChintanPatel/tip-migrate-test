@@ -28,7 +28,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule;
+        GridComponent,        FormsModule,
         DefectCodeFindFormComponent
     ],  })
 export class OperationCodeDefectRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {

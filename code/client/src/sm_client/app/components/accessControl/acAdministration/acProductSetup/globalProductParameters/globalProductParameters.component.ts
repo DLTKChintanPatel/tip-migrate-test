@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
         FormsModule,
         CommonModule,
         TipAttachmentBarComponent,
-        DownloadModuleTypeSettingsComponent;
+        DownloadModuleTypeSettingsComponent,
     ]
     
 })

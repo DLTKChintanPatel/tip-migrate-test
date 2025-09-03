@@ -19,7 +19,7 @@ import { map } from 'rxjs/operators';
     templateUrl: './acSecurityGroupLoginId.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

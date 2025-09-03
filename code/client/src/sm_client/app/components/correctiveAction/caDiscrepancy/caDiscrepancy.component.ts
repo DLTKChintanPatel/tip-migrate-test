@@ -59,7 +59,7 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         TipZoomMemoFormComponent
     ]    
 })
@@ -2358,8 +2358,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	drilldownRevisedBy(): void {
 		if (this.caRecord && this.caLineItem) {
 			this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.revisedBy,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: this.caLineItem.revisedBy;
 				businessUnit: this.caLineItem.businessUnit
 			});
 		}
@@ -2368,8 +2368,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	drilldownERAPerformedBy(): void {
 		if (this.caRecord && this.caLineItem) {
 			this.showInfoDrillDown(this.vari[0].ERA_PERFORMED_BY, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.eraPerformedBy,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: this.caLineItem.eraPerformedBy;
 				businessUnit: this.caLineItem.businessUnit
 			});
 		}
@@ -2378,8 +2378,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	drilldownContainPerformedBy(): void {
 		if (this.caRecord && this.caLineItem) {
 			this.showInfoDrillDown(this.vari[0].CONTAINMENT_PERFORMED_BY, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.containPerformedBy,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: this.caLineItem.containPerformedBy;
 				businessUnit: this.caLineItem.businessUnit
 			});
 		}
@@ -2388,8 +2388,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	drilldownRiskCompletedBy(): void {
 		if (this.caRecord && this.caLineItem) {
 			this.showInfoDrillDown(this.vari[0].RISK_ASSESSMENT_COMPLETED_BY, {
-				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caLineItem.riskCompletedBy,
+				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+				drilldownValue: this.caLineItem.riskCompletedBy;
 				businessUnit: this.caLineItem.businessUnit
 			});
 		}
@@ -2711,9 +2711,9 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				this.caSupplierRecoveryPopupCodes = data.documentTypeList;
 				this.caSupplierRecoveryPopUpLoaded = true;
 				let popUpParam: CaSupRecPopUpInitParamType = {
-					caSupplierRecoveryPopupCodes: this.caSupplierRecoveryPopupCodes,
-					caLineItem: this.caLineItem,
-					caRecord: this.caRecord,
+					caSupplierRecoveryPopupCodes: this.caSupplierRecoveryPopupCodes;
+					caLineItem: this.caLineItem;
+					caRecord: this.caRecord;
 					isStatusViewOnly: this.isStatusViewOnly
 				}
 				this.caSupplierRecoveryPopUpComponent.showCaSupplierRecoveryPopUp(popUpParam);
@@ -2793,37 +2793,37 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
             let prevLine = this.caDataCopy.calineD?.find(row => row.calineDPk == savedLine.calineDPk);
             if (discrepancyAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
                 discrepancyAttachment.settings.dmWhereUsedDTOList.push({
-					prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
-					attachmentGrp: savedLine.attachmentGrp ?? 0,
-					moduleType: discrepancyAttachment.settings.moduleType,
-					businessUnit: discrepancyAttachment.settings.businessUnit,
+					prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0;
+					attachmentGrp: savedLine.attachmentGrp ?? 0;
+					moduleType: discrepancyAttachment.settings.moduleType;
+					businessUnit: discrepancyAttachment.settings.businessUnit;
 					...discrepancyAttachment.settings.additionalDmWhereUsedData
                 });
             }
             if (eraAttachment && (!prevLine || savedLine.eraAttachmentGrp != prevLine.eraAttachmentGrp)) {
                 eraAttachment.settings.dmWhereUsedDTOList.push({
-					prevAttachGrp: prevLine ? prevLine.eraAttachmentGrp : 0,
-					attachmentGrp: savedLine.eraAttachmentGrp ?? 0,
-					moduleType: eraAttachment.settings.moduleType,
-					businessUnit: eraAttachment.settings.businessUnit,
+					prevAttachGrp: prevLine ? prevLine.eraAttachmentGrp : 0;
+					attachmentGrp: savedLine.eraAttachmentGrp ?? 0;
+					moduleType: eraAttachment.settings.moduleType;
+					businessUnit: eraAttachment.settings.businessUnit;
 					...eraAttachment.settings.additionalDmWhereUsedData
                 });
             }
             if (containmentAttachment && (!prevLine || savedLine.containAttachmentGrp != prevLine.containAttachmentGrp)) {
                 containmentAttachment.settings.dmWhereUsedDTOList.push({
-					prevAttachGrp: prevLine ? prevLine.containAttachmentGrp : 0,
-					attachmentGrp: savedLine.containAttachmentGrp ?? 0,
-					moduleType: containmentAttachment.settings.moduleType,
-					businessUnit: containmentAttachment.settings.businessUnit,
+					prevAttachGrp: prevLine ? prevLine.containAttachmentGrp : 0;
+					attachmentGrp: savedLine.containAttachmentGrp ?? 0;
+					moduleType: containmentAttachment.settings.moduleType;
+					businessUnit: containmentAttachment.settings.businessUnit;
 					...containmentAttachment.settings.additionalDmWhereUsedData
                 });
             }
             if (riskAssessmentAttachment && (!prevLine || savedLine.riskAttachmentGrp != prevLine.riskAttachmentGrp)) {
                 riskAssessmentAttachment.settings.dmWhereUsedDTOList.push({
-					prevAttachGrp: prevLine ? prevLine.riskAttachmentGrp : 0,
-					attachmentGrp: savedLine.riskAttachmentGrp ?? 0,
-					moduleType: riskAssessmentAttachment.settings.moduleType,
-					businessUnit: riskAssessmentAttachment.settings.businessUnit,
+					prevAttachGrp: prevLine ? prevLine.riskAttachmentGrp : 0;
+					attachmentGrp: savedLine.riskAttachmentGrp ?? 0;
+					moduleType: riskAssessmentAttachment.settings.moduleType;
+					businessUnit: riskAssessmentAttachment.settings.businessUnit;
 					...riskAssessmentAttachment.settings.additionalDmWhereUsedData
                 });
             }

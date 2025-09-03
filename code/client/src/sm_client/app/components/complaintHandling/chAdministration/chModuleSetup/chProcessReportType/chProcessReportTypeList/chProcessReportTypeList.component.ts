@@ -25,7 +25,7 @@ import {ChProcessReportListRequestDTO} from "src/sm_client/app/common/dataservic
 	templateUrl: './chProcessReportTypeList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
   })
@@ -35,6 +35,7 @@ export class ChProcessReportTypeList extends ChProcessReportTypeCommonController
     angularDataService: AngularDataService;
     navigationService: NavigationService;
     vari: any[];
+
     gridListConfig: TipGridConfig<any>;
     gridListContainer: string;
     gridListGenericName: string;

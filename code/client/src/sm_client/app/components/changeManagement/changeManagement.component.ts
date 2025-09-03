@@ -71,7 +71,7 @@ type ProcessReportOption = {
         FormsModule,
         TipAuditTrailComponent,
         TipAttachmentBarComponent,
-        TipDownloadFileComponent;
+        TipDownloadFileComponent,
         CmSubscriptionComponent
     ]    
 })
@@ -452,7 +452,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     drilldownAssignedTo(): void {
         this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, {
-                    drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                    drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO;
                     drilldownValue: this.domain.getCmRecord().cmWhoResp,
                     businessUnit: this.userData.businessUnit
                 });
@@ -659,7 +659,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     let cmStatus = this.domain.getCmRecord().cmStatus;
                     let isApproval = cmStatus == "WP";
                     this.reassignFindFormSettings = {
-                        fromModule: "CM_APPROVAL",
+                        fromModule: "CM_APPROVAL";
                         approvalOnly: false;
                         supplierRestObj
                     }
@@ -869,7 +869,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     let isApproval = cmStatus == "WA";
                     this.isCreateApprovalGroup = false;
                     this.reassignFindFormSettings = {
-                        fromModule: "CM",
+                        fromModule: "CM";
                         parentType: cmType;
                         showCCLoginFld: true
                     }
@@ -982,9 +982,9 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     getCmToCaFlowOverData(): ExtendedCaRecord {
         let flowOverParams: FlowOverParams = {
             source: this.domain.getCmRecord(),
-            sourceType: ModelTypes.ExtendedCmRecord,
+            sourceType: ModelTypes.ExtendedCmRecord;
             target!: {};
-            targetType: ModelTypes.ExtendedCaRecord,
+            targetType: ModelTypes.ExtendedCaRecord;
             sourceUiConfig: this.domain.getCmType(),
             sourceUiConfigType: ModelTypes.CmType
         }

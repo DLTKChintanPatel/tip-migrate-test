@@ -24,7 +24,7 @@ import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/co
         CommonModule,
         FormsModule,
         FindFormGridComponent,
-        GridComponent;
+        GridComponent,
         FindFormTextAttachmentComponent
     ]
 })

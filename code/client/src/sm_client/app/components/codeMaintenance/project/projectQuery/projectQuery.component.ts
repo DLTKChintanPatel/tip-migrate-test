@@ -22,7 +22,7 @@ import { showModal } from '../../../../utils/htmlComponentUtils';
 	templateUrl: './projectQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ],  })
 export class ProjectQuery extends ProjectCommonController implements OnInit, OnDestroy {

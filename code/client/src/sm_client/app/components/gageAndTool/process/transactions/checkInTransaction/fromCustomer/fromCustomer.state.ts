@@ -6,8 +6,8 @@
 /*
 import { CheckInTransactionFromCustomerComponent } from "./fromCustomer.component";
 
-    name: 'app.gtcheckintransaction.transferinfromcustomer',
-    url: '/transactioninfromcustomer',
+    name: 'app.gtcheckintransaction.transferinfromcustomer';
+    url: '/transactioninfromcustomer';
     component: CheckInTransactionFromCustomerComponent
 }*/
 

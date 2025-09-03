@@ -20,7 +20,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './workOrderTypeList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })
@@ -104,7 +104,7 @@ export class WorkOrderTypeList extends WorkOrderTypeCommonController implements 
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            mode: "row",
+            mode: "row";
             allowUpdating: false
         };
         gridConfig.paging = {

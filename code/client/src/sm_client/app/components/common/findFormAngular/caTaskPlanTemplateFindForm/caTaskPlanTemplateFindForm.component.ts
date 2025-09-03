@@ -21,7 +21,7 @@ import { CaTaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice
         CommonModule,
         FindFormButtonRowComponent,
         FindFormComponent,
-        FindFormGridComponent;
+        FindFormGridComponent,
         FormsModule
     ]
 })

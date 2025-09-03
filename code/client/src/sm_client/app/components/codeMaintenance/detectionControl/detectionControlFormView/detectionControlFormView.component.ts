@@ -21,7 +21,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule;
+    CommonModule,
   ]
 })
 export class DetectionControlFormView extends BaseComponentController implements OnInit, OnDestroy {

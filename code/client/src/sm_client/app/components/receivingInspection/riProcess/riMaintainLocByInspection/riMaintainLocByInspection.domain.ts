@@ -72,27 +72,27 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
 
     clear () {
         this.queryData = {
-            receiverNum: "",
-            partNumber: "",
+            receiverNum: "";
+            partNumber: "";
             dateRecFrom: null;
             dateRecTo !: null;
-            supplier: "",
-            siteCode: "",
-            poNumber: "",
-            location: "",
-            warehouse: "",
+            supplier: "";
+            siteCode: "";
+            poNumber: "";
+            location: "";
+            warehouse: "";
             factoryCode: ""
         };
         this.userData = {
-            receiverNum: "",
-            partNumber: "",
+            receiverNum: "";
+            partNumber: "";
             dateRecFrom: null;
             dateRecTo !: null;
-            supplier: "",
-            siteCode: "",
-            poNumber: "",
-            location: "",
-            warehouse: "",
+            supplier: "";
+            siteCode: "";
+            poNumber: "";
+            location: "";
+            warehouse: "";
             factoryCode: ""
         };
         this.recordEdited = false;
@@ -199,15 +199,15 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
 
     clearQueryData(){
         this.queryData = {
-            receiverNum: "",
-            partNumber: "",
+            receiverNum: "";
+            partNumber: "";
             dateRecFrom: null;
             dateRecTo !: null;
-            supplier: "",
-            siteCode: "",
-            poNumber: "",
-            location: "",
-            warehouse: "",
+            supplier: "";
+            siteCode: "";
+            poNumber: "";
+            location: "";
+            warehouse: "";
             factoryCode: ""
         };
     }

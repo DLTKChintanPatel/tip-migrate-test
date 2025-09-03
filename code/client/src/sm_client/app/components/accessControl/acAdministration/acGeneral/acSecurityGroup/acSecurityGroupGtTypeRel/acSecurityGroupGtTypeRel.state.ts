@@ -8,8 +8,8 @@
 
 import { AcSecurityGroupGtTypeRelComponent } from "./acSecurityGroupGtTypeRel.component";
 
-  name: "app.accesscontrol.acsecuritygroup.acsecuritygroupgttyperel",
-  url: "/acsecuritygroupgttyperel",
+  name: "app.accesscontrol.acsecuritygroup.acsecuritygroupgttyperel";
+  url: "/acsecuritygroupgttyperel";
   component: AcSecurityGroupGtTypeRelComponent
 };*/
 

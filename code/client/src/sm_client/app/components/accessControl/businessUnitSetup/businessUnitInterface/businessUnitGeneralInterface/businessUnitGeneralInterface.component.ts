@@ -42,7 +42,7 @@ import { EncryptDecryptService } from "../../../../../sharedTools/encryptdecrypt
     templateUrl: './businessUnitGeneralInterface.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })
@@ -1037,8 +1037,8 @@ export interface InterfaceProfileToBuDTOExt extends Omit<InterfaceProfileToBuDTO
 }
 
 type ErpType = {
-    sapClientId?: string;
-    sapNamespace?: string;
+    sapClientId?: string,
+    sapNamespace?: string,
     samlProvider?: string
 }
 

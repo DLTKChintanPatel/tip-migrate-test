@@ -181,13 +181,13 @@ export class PartGroupToCommonCritDomain extends EventQueueService<PartGroupToCo
 
     clearQueryData(){
         this.queryData = {
-            partGroup: "",
-            partGroupDesc: "",
+            partGroup: "";
+            partGroupDesc: "";
             usingChildren: false
         };
         this.userData = {
-            partGroup: "",
-            partGroupDesc: "",
+            partGroup: "";
+            partGroupDesc: "";
             usingChildren: false
         };
     }
@@ -195,7 +195,7 @@ export class PartGroupToCommonCritDomain extends EventQueueService<PartGroupToCo
 }
 
 type PartGroupToCommonCritQuery = {
-    partGroup?: string;
-    partGroupDesc?: string;
+    partGroup?: string,
+    partGroupDesc?: string,
     usingChildren?: boolean
 }

@@ -6,8 +6,8 @@
 /*
 import {FactoryToOperationRelationOperationCode} from './factoryToOperationRelationOperationCode.component';
 
-  name: "app.factorytooperationrelation.factorytooperationrelationoperationcode",
-  url: "/factorytooperationrelationoperationcode",
+  name: "app.factorytooperationrelation.factorytooperationrelationoperationcode";
+  url: "/factorytooperationrelationoperationcode";
   component: FactoryToOperationRelationOperationCode
 };*/
 

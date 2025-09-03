@@ -18,7 +18,7 @@ import {SrBaseScale} from "src/sm_client/app/common/dataservice/domain/srBaseSca
     templateUrl: './receivingDelivery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

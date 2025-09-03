@@ -4,7 +4,7 @@ import { FederalSupplyCode } from './federalSupplyCode.component';
 
 export const federalSupplyCodeRoute: Route = {
   path: 'federalsupplycode',
-  component: FederalSupplyCode;
+  component: FederalSupplyCode,
   children: [] // Abstract state converted to parent route with children
 };
 

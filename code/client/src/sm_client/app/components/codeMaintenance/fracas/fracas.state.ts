@@ -4,7 +4,7 @@ import { Fracas } from './fracas.component';
 
 export const fracasRoute: Route = {
   path: 'fracas',
-  component: Fracas;
+  component: Fracas,
   children: [] // Abstract state converted to parent route with children
 };
 

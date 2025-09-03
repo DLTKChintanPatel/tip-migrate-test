@@ -23,7 +23,7 @@ import { RefactorBuSettingsRequestDTO } from 'src/sm_client/app/common/dataservi
     imports: [
         CommonModule,
         FormsModule,
-        TipDownloadFileComponent;
+        TipDownloadFileComponent,
         ExportImportLogComponent
     ]    
 })
@@ -540,8 +540,8 @@ export class ImportExportBuSettingsComponent extends ImportExportbuSettingsCommo
             "businessUnit": this.userData.businessUnit
         }
         let params: DownloadAttachmentHttpParams = {
-            name: 'importexportbusettings/exportbusettings',
-            method: 'PUT',
+            name: 'importexportbusettings/exportbusettings';
+            method: 'PUT';
             fields: refactorBuSettings
         }
 

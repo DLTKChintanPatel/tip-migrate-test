@@ -12,7 +12,7 @@ import { ChNotificationTemplate } from "./chNotificationTemplate.component";
 
 @NgModule({
     imports: [
-        GenericNotificationTemplateModule;
+        GenericNotificationTemplateModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         ChNotificationTemplate

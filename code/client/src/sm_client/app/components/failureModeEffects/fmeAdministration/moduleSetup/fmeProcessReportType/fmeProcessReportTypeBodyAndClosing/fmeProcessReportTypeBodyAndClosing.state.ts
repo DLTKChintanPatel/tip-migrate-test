@@ -6,8 +6,8 @@
 /*
 import {FmeProcessReportTypeBodyAndClosing} from "./fmeProcessReportTypeBodyAndClosing.component";
 
-    name: "app.fmeprocessreporttype.fmeprocessreporttypebodyandclosing",
-    url: "/fmeprocessreporttypebodyandclosing",
+    name: "app.fmeprocessreporttype.fmeprocessreporttypebodyandclosing";
+    url: "/fmeprocessreporttypebodyandclosing";
     component: FmeProcessReportTypeBodyAndClosing
 };*/
 

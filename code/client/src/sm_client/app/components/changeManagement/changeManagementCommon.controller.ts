@@ -1355,7 +1355,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         }
         this.infoDrillDown.loadComponent().then(element => {
                 element.showInfoDrilldown(this.vari[0].REVISED_BY, {
-                    drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
+                    drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO;
                     drilldownValue: this.domain.getCmRecord().whoModified,
                     businessUnit: this.userData.businessUnit
                 });

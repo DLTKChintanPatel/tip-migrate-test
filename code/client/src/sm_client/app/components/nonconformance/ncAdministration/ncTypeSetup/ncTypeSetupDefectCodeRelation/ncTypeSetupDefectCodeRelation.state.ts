@@ -6,8 +6,8 @@
 /*
 import { NcTypeSetupDefectCodeRelation } from './ncTypeSetupDefectCodeRelation.component';
 
-  name: "app.nctypesetup.nctypesetupdefectcoderelation",
-  url: "/nctypesetupdefectcoderelation",
+  name: "app.nctypesetup.nctypesetupdefectcoderelation";
+  url: "/nctypesetupdefectcoderelation";
   component: NcTypeSetupDefectCodeRelation
 };
 */

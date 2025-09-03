@@ -13,7 +13,7 @@ import { FmeTypeCommonController } from './../fmeTypeCommon.controller';
     templateUrl: './fmeTypeVoidRevisionReassignment.html' ,
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })

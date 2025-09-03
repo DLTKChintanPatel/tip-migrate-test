@@ -75,7 +75,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     DmCategoryFindFormComponent,
     KeywordFindFormComponent,
     LanguageOptionsComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent;
+    GenericCodeMaintenanceQueryButtonRowComponent,
     GenericCodeMaintenanceQueryComponent
   ]
     

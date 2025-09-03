@@ -20,7 +20,7 @@ import { GManufacturer } from 'src/sm_client/app/common/dataservice/domain/gManu
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,        
         FormsModule
     ]
 })

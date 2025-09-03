@@ -20,7 +20,7 @@ import {prepareCheckboxParams} from "../../../../../utils/dxUtils/dxCheckboxUtil
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
   })
@@ -33,6 +33,7 @@ export class RskProcessReportType extends RskProcessReportTypeCommonController i
     navigationService: NavigationService;
 
     booleanFields: string[];
+
     constructor(rskProcessReportTypeService: RskProcessReportTypeService, angularDataService: AngularDataService,
                 rskProcessReportTypeDomain: RskProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService,
                 navigationService : NavigationService, tipSharedService: TipSharedService) {

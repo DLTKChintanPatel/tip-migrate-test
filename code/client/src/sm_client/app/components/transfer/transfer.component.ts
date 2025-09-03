@@ -35,7 +35,7 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         CommonModule,
         FormsModule,
         TipInfoDrilldownModule,
-        TipAttachmentBarModule;
+        TipAttachmentBarModule,
         TipAttachmentBarComponent
     ]
 })

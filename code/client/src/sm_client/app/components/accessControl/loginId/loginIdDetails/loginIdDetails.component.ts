@@ -35,7 +35,7 @@ import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/logi
         DxCheckBoxModule,
         FormsModule,
         GridComponent,
-        TipInfoDrilldownComponent;
+        TipInfoDrilldownComponent,
         CountryCodeFindFormComponent
     ]    
 })

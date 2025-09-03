@@ -29,7 +29,7 @@ import { PartGroupClauseCodeRelationDTO } from "src/sm_client/app/common/dataser
     templateUrl: './partGroupClauseCodeRelation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]
 })

@@ -6,8 +6,8 @@
 /*
 import { CmIdentificationComponent } from "src/sm_client/app/components/changeManagement/cmIdentification/cmIdentification.component";
 
-  name: "app.cmtype.cmtypeuiconfig.cmidentification",
-  url: "/cmidentification",
+  name: "app.cmtype.cmtypeuiconfig.cmidentification";
+  url: "/cmidentification";
   component: CmIdentificationComponent
 };
 */

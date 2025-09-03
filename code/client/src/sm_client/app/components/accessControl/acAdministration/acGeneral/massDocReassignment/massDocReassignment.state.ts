@@ -6,9 +6,9 @@
 /*
 import {MassDocReassignment} from './massDocReassignment.component';
 
-  name: "app.massdocreassignment",
-  url: "/massdocreassignment",
-  component: MassDocReassignment;
+  name: "app.massdocreassignment";
+  url: "/massdocreassignment";
+  component: MassDocReassignment,
   abstract: true
 };*/
 

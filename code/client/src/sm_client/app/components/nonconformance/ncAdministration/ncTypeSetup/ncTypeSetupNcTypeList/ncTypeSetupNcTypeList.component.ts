@@ -31,7 +31,7 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         DownloadModuleTypeSettingsComponent
     ]    
   })

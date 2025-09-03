@@ -6,9 +6,9 @@
 /*
 import {Action} from './action.component';
 
-  name: "app.codemaintenance.action",
-  url: "/action",
-  component: Action;
+  name: "app.codemaintenance.action";
+  url: "/action";
+  component: Action,
   abstract: true
 };*/
 

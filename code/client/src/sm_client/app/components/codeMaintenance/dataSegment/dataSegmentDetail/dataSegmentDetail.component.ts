@@ -49,7 +49,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         AssetNumberFindFormComponent,
         AssetFamilyFindFormComponent,
-        InventoryItemNumberFindFormComponent;
+        InventoryItemNumberFindFormComponent,
         TipAttributeDirectivesModule
     ],})
 export class DataSegmentDetail extends DataSegmentCommonController implements OnInit, OnDestroy, AfterViewInit {

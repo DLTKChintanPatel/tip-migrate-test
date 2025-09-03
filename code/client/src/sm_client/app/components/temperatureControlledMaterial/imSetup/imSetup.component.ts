@@ -18,7 +18,7 @@ import { CommonModule } from '@angular/common';
     imports: [
         GenericCodeMaintenanceTabsComponent,
         CommonModule,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         DownloadModuleTypeSettingsComponent
     ]
     

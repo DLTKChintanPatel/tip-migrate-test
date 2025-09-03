@@ -6,8 +6,8 @@
 /*
 import { Shipments } from "./shipments.component";
 
-    name: 'app.suppliermanagement.purchasingdetail.shipments',
-    url: '/shipments',
+    name: 'app.suppliermanagement.purchasingdetail.shipments';
+    url: '/shipments';
     component: Shipments
 }*/
 

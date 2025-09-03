@@ -63,7 +63,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         TipZoomMemoFormComponent
     ]    
 })
@@ -233,12 +233,12 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
     getCmTaskPlanGridConfig(): TipGridConfig<CmTaskPlanDTO> {
         const params: TaskPlanUtilParamsType<CmTaskPlanComponent> = {
 			parentComponent: this;
-			module: "CM",
-			container: this.cmTaskPlanGridContainer,
-			gridCanEdit: this.gridCanEdit,
+			module: "CM";
+			container: this.cmTaskPlanGridContainer;
+			gridCanEdit: this.gridCanEdit;
 			columns: this.cmTaskPlanService.getCmTaskPlanGridColumns(this),
-			taskPlanGridDataName: "cmTaskPlanGridData",
-			taskPlanGridName: "cmTaskPlanGrid",
+			taskPlanGridDataName: "cmTaskPlanGridData";
+			taskPlanGridName: "cmTaskPlanGrid";
 			gridHelper: this.cmTaskPlanGridHelper
 		}
 		//Load default config for Task Plan Grid Component
@@ -1271,25 +1271,25 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
             let prevRow = this.taskPlanGridDataCopy?.find(row => row.cmTaskPlanPk == savedRow.cmTaskPlanPk);
             if (!prevRow || savedRow.attachGrpTaskPlan != prevRow.attachGrpTaskPlan) {
                 this.taskDescriptionAttachmentComponent.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
-                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
-                    moduleType: this.taskDescriptionAttachmentComponent.settings.moduleType,
-                    businessUnit: this.taskDescriptionAttachmentComponent.settings.businessUnit,
-                    partAssetNum: this.cmRecord.cmPn,
-                    critTaskSerial: savedRow.taskCode,
-                    attachBarName: "Task Instructions",
+                    prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0;
+                    attachmentGrp: savedRow.attachGrpTaskPlan ?? 0;
+                    moduleType: this.taskDescriptionAttachmentComponent.settings.moduleType;
+                    businessUnit: this.taskDescriptionAttachmentComponent.settings.businessUnit;
+                    partAssetNum: this.cmRecord.cmPn;
+                    critTaskSerial: savedRow.taskCode;
+                    attachBarName: "Task Instructions";
                     seqSuppNum:     this.cmRecord.cmsn?.toString();
                 });
             }
             if (!prevRow || savedRow.attachGrpResult != prevRow.attachGrpResult) {
                 this.taskResultAttachmentComponent.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachGrpResult : 0,
-                    attachmentGrp: savedRow.attachGrpResult ?? 0,
-                    moduleType: this.taskResultAttachmentComponent.settings.moduleType,
-                    businessUnit: this.taskResultAttachmentComponent.settings.businessUnit,
-                    partAssetNum: this.cmRecord.cmPn,
-                    critTaskSerial: savedRow.taskCode,
-                    attachBarName: "Results/Action Taken",
+                    prevAttachGrp: prevRow ? prevRow.attachGrpResult : 0;
+                    attachmentGrp: savedRow.attachGrpResult ?? 0;
+                    moduleType: this.taskResultAttachmentComponent.settings.moduleType;
+                    businessUnit: this.taskResultAttachmentComponent.settings.businessUnit;
+                    partAssetNum: this.cmRecord.cmPn;
+                    critTaskSerial: savedRow.taskCode;
+                    attachBarName: "Results/Action Taken";
                     seqSuppNum:     this.cmRecord.cmsn?.toString();
                 });
             }

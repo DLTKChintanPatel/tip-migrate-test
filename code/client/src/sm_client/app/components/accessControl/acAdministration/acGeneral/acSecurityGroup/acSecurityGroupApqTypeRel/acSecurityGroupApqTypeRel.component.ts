@@ -24,7 +24,7 @@ import { AcSecurityGroupApqTypeRelService } from "./acSecurityGroupApqTypeRel.se
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         GridComponent
     ]    
 })

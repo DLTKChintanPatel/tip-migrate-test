@@ -15,7 +15,7 @@ import { RiskManagementModuleService } from "./riskManagementModule.service";
     templateUrl: './riskManagementModule.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })
@@ -85,8 +85,8 @@ export class RiskManagementModuleComponent {
 
     initializeData(): Promise<any> {
         let params: ModuleSetupRequestDTO = {
-            securityGroup: this.securityGroup,
-            businessUnit: this.userData.businessUnit,
+            securityGroup: this.securityGroup;
+            businessUnit: this.userData.businessUnit;
             moduleType: this.selectedModule
         };
 

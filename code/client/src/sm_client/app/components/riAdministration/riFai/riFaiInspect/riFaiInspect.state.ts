@@ -6,8 +6,8 @@
 /*
 import { RiFaiInspect } from "./riFaiInspect.component";
 
-    name: "app.rifai.rifaiinspect",
-    url: "/rifaiinspect",
+    name: "app.rifai.rifaiinspect";
+    url: "/rifaiinspect";
     component: RiFaiInspect
 };*/
 

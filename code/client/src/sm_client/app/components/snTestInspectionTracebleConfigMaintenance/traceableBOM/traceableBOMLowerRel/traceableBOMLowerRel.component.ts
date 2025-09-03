@@ -31,7 +31,7 @@ import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
         PartNumberFindFormComponent,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
-        GridComponent;
+        GridComponent,
         FormsModule
     ]    
 })

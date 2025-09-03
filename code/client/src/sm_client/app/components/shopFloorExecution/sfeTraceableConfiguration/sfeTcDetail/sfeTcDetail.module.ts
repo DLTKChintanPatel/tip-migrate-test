@@ -49,7 +49,7 @@ import { DeviceApprovalModule } from "../../../traceableConfiguration/deviceAppr
         DxHtmlEditorModule,
         TipZoomMemoFormModule,
         DeviceApprovalModule,
-        TipDownloadFileModule;
+        TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // No component found
     ]

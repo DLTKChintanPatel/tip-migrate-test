@@ -22,7 +22,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         GenericCodeMaintenanceComponent, 
         FormsModule, 
         GenericCodeMaintenanceQueryComponent, 
-        PartGroupFindFormComponent;
+        PartGroupFindFormComponent,
         GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class RiSkipLotGeneralQuery extends BaseComponentController {

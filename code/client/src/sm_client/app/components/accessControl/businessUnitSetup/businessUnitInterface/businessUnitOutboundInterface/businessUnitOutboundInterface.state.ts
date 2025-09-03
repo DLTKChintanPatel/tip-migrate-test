@@ -6,8 +6,8 @@
 /*
 import { BusinessUnitOutboundInterfaceComponent } from "./businessUnitOutboundInterface.component";
 
-    name: 'app.accesscontrol.businessunitsetup.businessunitinterface.businessunitoutboundinterface',
-    url: '/businessunitoutboundinterface',
+    name: 'app.accesscontrol.businessunitsetup.businessunitinterface.businessunitoutboundinterface';
+    url: '/businessunitoutboundinterface';
     component: BusinessUnitOutboundInterfaceComponent
 }*/
 

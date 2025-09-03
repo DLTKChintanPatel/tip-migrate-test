@@ -25,7 +25,7 @@ import { TrainingMethodListRequestDTO } from 'src/sm_client/app/common/dataservi
         FormsModule, 
         GenericCodeMaintenanceQueryComponent, 
         GenericCodeMaintenanceQueryButtonRowComponent,
-        GenericCodeMaintenanceFormViewComponent;
+        GenericCodeMaintenanceFormViewComponent,
         CommonModule
     ]
     })
@@ -50,8 +50,8 @@ export class TmTrainingMethodQuery extends BaseComponentController {
 
     queryData() {
         let params: TrainingMethodListRequestDTO = {
-            trainingMethod: this.domain.userData.trainingMethod,
-            trainingMethodDesc: this.domain.userData.trainingMethodDesc,
+            trainingMethod: this.domain.userData.trainingMethod;
+            trainingMethodDesc: this.domain.userData.trainingMethodDesc;
             businessUnit: this.userData.businessUnit
         };
 

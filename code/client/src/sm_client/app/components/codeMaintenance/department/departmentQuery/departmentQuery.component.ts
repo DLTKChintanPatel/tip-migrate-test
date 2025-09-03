@@ -17,7 +17,7 @@ import {CodeMaintenanceDepartmentListRequestDTO} from "src/sm_client/app/common/
     templateUrl: './departmentQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })
@@ -54,8 +54,8 @@ export class DepartmentQuery extends DepartmentCommonController implements OnIni
     clearQuery(){
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.userData = {
-            deptNumber: "",
-            deptCode: "",
+            deptNumber: "";
+            deptCode: "";
             deptName: ""
         };
         this.domain.active = true;
@@ -65,11 +65,11 @@ export class DepartmentQuery extends DepartmentCommonController implements OnIni
     queryData(){
         // TODO: Fix hlog usage - $log.info( 'queryData' );
         let params : CodeMaintenanceDepartmentListRequestDTO = {
-            deptCode: this.domain.userData.deptCode,
-            deptNumber: this.domain.userData.deptNumber,
-            deptName: this.domain.userData.deptName,
+            deptCode: this.domain.userData.deptCode;
+            deptNumber: this.domain.userData.deptNumber;
+            deptName: this.domain.userData.deptName;
             rStatus: this.domain.active == true ? "A" !: "I";
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             includeChild: this.domain.includeChild
         };
         this.departmentQueryService.getDepartmentList( params ).subscribe( data => {

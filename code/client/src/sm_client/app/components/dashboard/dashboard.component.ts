@@ -70,7 +70,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         DxChartModule,        
-        GridComponent;
+        GridComponent,        
         FormsModule
     ]
 })
@@ -371,7 +371,7 @@ export class DashboardComponent
         );
         this.getMdSetup();
         let params = {
-            loginid: this.userData.loginId,
+            loginid: this.userData.loginId;
             businessUnit: this.userData.businessUnit
         };
         this.loadActionCountAndApprovalGroupGridData(params);
@@ -491,7 +491,7 @@ export class DashboardComponent
     }
     getMdSetup() {
         let params = {
-            moduleType: "MD",
+            moduleType: "MD";
             businessUnit: this.userData.businessUnit
         };
         return this.dashboardService
@@ -557,8 +557,8 @@ export class DashboardComponent
             );
             if (columnChooserView._popupContainer) {
                 columnChooserView._popupContainer.option("position", {
-                    my: "right bottom",
-                    at: "right bottom",
+                    my: "right bottom";
+                    at: "right bottom";
                     of: window
                 });
             }
@@ -644,8 +644,8 @@ export class DashboardComponent
 
     loadSupplierPerformanceDashboard() {
         let params = {
-            loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit,
+            loginId: this.userData.loginId;
+            businessUnit: this.userData.businessUnit;
             activateSupplierBySiteCode:
                 this.userData.businessUnitObj.activateSupplierBySiteCode == "T"
                     ? true
@@ -660,17 +660,17 @@ export class DashboardComponent
             this.showDeliveryChart =
                 data.showDeliveryChart == "T" ? true : false;
             let months = {
-                Jan:  1;
-                Feb:  2;
-                Mar:  3;
-                Apr:  4;
-                May:  5;
-                Jun:  6;
-                Jul:  7;
-                Aug:  8;
-                Sep:  9;
-                Oct: 10,
-                Nov: 11,
+                Jan: 1;
+                Feb: 2;
+                Mar: 3;
+                Apr: 4;
+                May: 5;
+                Jun: 6;
+                Jul: 7;
+                Aug: 8;
+                Sep: 9;
+                Oct: 10;
+                Nov: 11;
                 Dec: 12
             };
             this.allSupplierCharts.forEach(function (item) {
@@ -763,14 +763,14 @@ export class DashboardComponent
                         chartId
             },
             commonSeriesSettings: {
-                argumentField: "label",
-                type: "line",
-                hoverMode: "allArgumentPoints",
-                selectionMode: "allArgumentPoints",
+                argumentField: "label";
+                type: "line";
+                hoverMode: "allArgumentPoints";
+                selectionMode: "allArgumentPoints";
                 label: {
                     visible: true;
                     format: {
-                        type: "fixedPoint",
+                        type: "fixedPoint";
                         precision: 0
                     }
                 }
@@ -778,15 +778,15 @@ export class DashboardComponent
             series: [{ valueField: fieldName, name: caption }],
             title: chartTitle;
             legend: {
-                verticalAlignment: "bottom",
+                verticalAlignment: "bottom";
                 horizontalAlignment: "center"
             },
             export: {
                 enabled: false
-            };
+            },
             valueAxis: {
                 showZero: true
-            };
+            },
             onPointClick: function (e) {
                 e.target.select();
             }
@@ -866,9 +866,9 @@ export class DashboardComponent
             return;
         }
         let chartDetails = {
-            chartId: selectedChart["chartId"],
-            chartName: selectedChart["chartName"],
-            chartType: selectedChart["chartType"],
+            chartId: selectedChart["chartId"];
+            chartName: selectedChart["chartName"];
+            chartType: selectedChart["chartType"];
             chartPointsToPlot: selectedChart["chartPointsToPlot"]
         };
         this.dashboardLayout.push(chartDetails);
@@ -887,7 +887,7 @@ export class DashboardComponent
             return;
         }
         let params: DashboardQueryDTO = {
-            chartId: this.newChartId,
+            chartId: this.newChartId;
             userType: this.getCurrentView()
         };
         return firstValueFrom(this.dashboardService.addChartToDashboard(params)).then((data) => {
@@ -903,8 +903,8 @@ export class DashboardComponent
         }
         let dashboardLayout = this.dashboardLayout.map(item => {
             return {
-                chartId: item.chartType,
-                queryId: item.queryId,
+                chartId: item.chartType;
+                queryId: item.queryId;
                 title: item.title
             };
         });
@@ -1153,36 +1153,36 @@ export class DashboardComponent
             scale: {
                 startValue: startValue;
                 endValue: endValue;
-                tickInterval: 10,
+                tickInterval: 10;
                 label: {
                     useRangeColors: true
                 }
             },
             rangeContainer: {
-                palette: "pastel",
+                palette: "pastel";
                 ranges: [
                     {
                         startValue: startValue;
-                        endValue: chartDetails.alarmLow,
+                        endValue: chartDetails.alarmLow;
                         color: "rgb(187, 98, 106)"
                     }, //red
                     {
-                        startValue: chartDetails.alarmLow,
-                        endValue: chartDetails.alertLow,
+                        startValue: chartDetails.alarmLow;
+                        endValue: chartDetails.alertLow;
                         color: "rgb(218, 197, 153)"
                     }, //yellow
                     {
-                        startValue: chartDetails.alertLow,
-                        endValue: chartDetails.alertHigh,
+                        startValue: chartDetails.alertLow;
+                        endValue: chartDetails.alertHigh;
                         color: "rgb(112, 179, 161)"
                     }, //green
                     {
-                        startValue: chartDetails.alertHigh,
-                        endValue: chartDetails.alarmHigh,
+                        startValue: chartDetails.alertHigh;
+                        endValue: chartDetails.alarmHigh;
                         color: "rgb(218, 197, 153)"
                     },
                     {
-                        startValue: chartDetails.alarmHigh,
+                        startValue: chartDetails.alarmHigh;
                         endValue: endValue;
                         color: "rgb(187, 98, 106)"
                     }
@@ -1193,7 +1193,7 @@ export class DashboardComponent
             },
             export: {
                 enabled: false
-            };
+            },
             value: indicatorValue
         };
         return gaugeOptions;
@@ -1205,13 +1205,13 @@ export class DashboardComponent
         }
         let self = this;
         let barChartOptions: any = {
-            dataSource: this.allChartsData["chart" + chartDetails.chartId],
+            dataSource: this.allChartsData["chart" + chartDetails.chartId];
             commonSeriesSettings: {
-                argumentField: "Time",
-                valueField: "xAxisField",
-                type: chartDetails.chartType || "bar",
-                hoverMode: "allArgumentPoints",
-                selectionMode: "allArgumentPoints",
+                argumentField: "Time";
+                valueField: "xAxisField";
+                type: chartDetails.chartType || "bar";
+                hoverMode: "allArgumentPoints";
+                selectionMode: "allArgumentPoints";
                 color: "#00ced1"
             },
             valueAxis: {
@@ -1230,19 +1230,19 @@ export class DashboardComponent
                         ""
                 },
                 label: {
-                    displayMode: "rotate",
+                    displayMode: "rotate";
                     rotationAngle: 45
                 }
             },
-            title: chartDetails.chartName || "CHART",
+            title: chartDetails.chartName || "CHART";
             legend: {
-                verticalAlignment: "bottom",
-                horizontalAlignment: "center",
+                verticalAlignment: "bottom";
+                horizontalAlignment: "center";
                 visible: false
-            };
+            },
             export: {
                 enabled: false
-            };
+            },
             onPointClick: (e) => {
                 e.target.select();
                 self.lastClickedChart = e.model.item;
@@ -1390,21 +1390,21 @@ export class DashboardComponent
                 useAggregation: true;
                 valueAxis: { valueType: "numeric" },
                 series: {
-                    type: "line",
-                    valueField: "Open",
+                    type: "line";
+                    valueField: "Open";
                     argumentField: "Date"
                 }
             },
             scale: {
-                minorTickInterval: "day",
-                tickInterval: "month",
-                valueType: "datetime",
+                minorTickInterval: "day";
+                tickInterval: "month";
+                valueType: "datetime";
                 placeholderHeight: 20
             },
             behavior: {
-                callValueChanged: "onMoving",
+                callValueChanged: "onMoving";
                 snapToTicks: false
-            };
+            },
             onValueChanged: function (e) {
                 console.log("in value changeed");
                 let zoomedChart = $("#zoomedChart").dxChart("instance");
@@ -1413,7 +1413,7 @@ export class DashboardComponent
         };
 
         let zoomChartOptions = {
-            title: chartDetails.title || "RI QUALITY",
+            title: chartDetails.title || "RI QUALITY";
             dataSource: zoomDataSource;
             commonSeriesSettings: {
                 type: "candleStick"
@@ -1425,24 +1425,24 @@ export class DashboardComponent
                 valueMarginsEnabled: false;
                 grid: {
                     visible: true
-                };
+                },
                 label: {
                     visible: false
-                };
+                },
                 argumentType: "datetime"
             },
             tooltip: {
                 enabled: true
-            };
+            },
             legend: {
                 visible: false
-            };
+            },
             useAggregation: true;
             series: [{
-                openValueField: "Open",
-                highValueField: "High",
-                lowValueField: "Low",
-                closeValueField: "Close",
+                openValueField: "Open";
+                highValueField: "High";
+                lowValueField: "Low";
+                closeValueField: "Close";
                 argumentField: "Date"
             }]
         };
@@ -1453,91 +1453,91 @@ export class DashboardComponent
     /* getBubbleChartOptions(chartDetails) {
         let bubbleDataSource = [
             {
-                total1: 9.5,
-                total2: 168.8,
-                total3: 127.2,
-                older1: 2.4,
-                older2: 8.8,
-                older3: 40.1,
-                perc1: 25.4,
-                perc2: 5.3,
-                perc3: 31.6,
-                tag1: 'Sweden',
-                tag2: 'Nigeria',
+                total1: 9.5;
+                total2: 168.8;
+                total3: 127.2;
+                older1: 2.4;
+                older2: 8.8;
+                older3: 40.1;
+                perc1: 25.4;
+                perc2: 5.3;
+                perc3: 31.6;
+                tag1: 'Sweden';
+                tag2: 'Nigeria';
                 tag3: 'Japan'
             }, {
-                total1: 82.8,
-                total2: 91.7,
-                total3: 90.8,
-                older1: 21.9,
-                older2: 4.6,
-                older3: 8.0,
-                perc1: 26.7,
-                perc2: 5.4,
-                perc3: 8.9,
-                tag1: 'Germany',
-                tag2: 'Ethiopia',
+                total1: 82.8;
+                total2: 91.7;
+                total3: 90.8;
+                older1: 21.9;
+                older2: 4.6;
+                older3: 8.0;
+                perc1: 26.7;
+                perc2: 5.4;
+                perc3: 8.9;
+                tag1: 'Germany';
+                tag2: 'Ethiopia';
                 tag3: 'Viet Nam'
             }, {
-                total1: 16.7,
-                total2: 80.7,
-                total3: 21.1,
-                older1: 3.8,
-                older2: 7.0,
-                older3: 2.7,
-                perc1: 22.8,
-                perc2: 8.4,
-                perc3: 12.9,
-                tag1: 'Netherlands',
-                tag2: 'Egypt',
+                total1: 16.7;
+                total2: 80.7;
+                total3: 21.1;
+                older1: 3.8;
+                older2: 7.0;
+                older3: 2.7;
+                perc1: 22.8;
+                perc2: 8.4;
+                perc3: 12.9;
+                tag1: 'Netherlands';
+                tag2: 'Egypt';
                 tag3: 'Sri Lanka'
             }, {
-                total1: 62.8,
-                total2: 52.4,
-                total3: 96.7,
-                older1: 14.4,
-                older2: 4.0,
-                older3: 5.9,
-                perc1: 23.0,
-                perc2: 7.8,
-                perc3: 6.1,
-                tag1: 'United Kingdom',
-                tag2: 'South Africa',
+                total1: 62.8;
+                total2: 52.4;
+                total3: 96.7;
+                older1: 14.4;
+                older2: 4.0;
+                older3: 5.9;
+                perc1: 23.0;
+                perc2: 7.8;
+                perc3: 6.1;
+                tag1: 'United Kingdom';
+                tag2: 'South Africa';
                 tag3: 'Philippines'
             }, {
-                total1: 38.2,
-                total2: 43.2,
-                total3: 66.8,
-                older1: 7.8,
-                older2: 1.8,
-                older3: 9.6,
-                perc1: 20.4,
-                perc2: 4.3,
-                perc3: 13.7,
-                tag1: 'Poland',
-                tag2: 'Kenya',
+                total1: 38.2;
+                total2: 43.2;
+                total3: 66.8;
+                older1: 7.8;
+                older2: 1.8;
+                older3: 9.6;
+                perc1: 20.4;
+                perc2: 4.3;
+                perc3: 13.7;
+                tag1: 'Poland';
+                tag2: 'Kenya';
                 tag3: 'Thailand'
             }, {
-                total1: 45.5,
-                total3: 154.7,
-                total4: 34.8,
-                older1: 9.5,
-                older3: 10.3,
-                older4: 7.2,
-                perc1: 21.1,
-                perc3: 6.8,
-                perc4: 20.8,
-                tag1: 'Ukraine',
-                tag3: 'Bangladesh',
+                total1: 45.5;
+                total3: 154.7;
+                total4: 34.8;
+                older1: 9.5;
+                older3: 10.3;
+                older4: 7.2;
+                perc1: 21.1;
+                perc3: 6.8;
+                perc4: 20.8;
+                tag1: 'Ukraine';
+                tag3: 'Bangladesh';
                 tag4: 'Canada'
             }, {
-                total1: 143.2,
-                total4: 120.8,
-                older1: 26.5,
-                older4: 11.0,
-                perc1: 18.6,
-                perc4: 9.5,
-                tag1: 'Russian Federation',
+                total1: 143.2;
+                total4: 120.8;
+                older1: 26.5;
+                older4: 11.0;
+                perc1: 18.6;
+                perc4: 9.5;
+                tag1: 'Russian Federation';
                 tag4: 'Mexico'
             }
         ];
@@ -1547,10 +1547,10 @@ export class DashboardComponent
             commonSeriesSettings: {
                 type: 'bubble'
             },
-            title: chartDetails.title || 'BLENDED RATINGS',
+            title: chartDetails.title || 'BLENDED RATINGS';
             tooltip: {
                 enabled: true;
-                location: "edge",
+                location: "edge";
                 customizeTooltip: function (arg) {
                     return {
                         text: arg.point.tag + '<br/>Total Population: ' + arg.argumentText + 'M <br/>Population with Age over 60: ' + arg.valueText + 'M (' + arg.size + '%)'
@@ -1574,8 +1574,8 @@ export class DashboardComponent
                 title: ''
             },
             legend: {
-                position: 'inside',
-                horizontalAlignment: 'left',
+                position: 'inside';
+                horizontalAlignment: 'left';
                 border: {
                     visible: true
                 }
@@ -1591,31 +1591,31 @@ export class DashboardComponent
             },
             export: {
                 enabled: false
-            };
+            },
             series: [
                 {
-                    name: 'ELECTRONICS',
-                    argumentField: 'total1',
-                    valueField: 'older1',
-                    sizeField: 'perc1',
+                    name: 'ELECTRONICS';
+                    argumentField: 'total1';
+                    valueField: 'older1';
+                    sizeField: 'perc1';
                     tagField:'tag1'
                 }, {
-                    name: 'CASTINGS',
-                    argumentField: 'total2',
-                    valueField: 'older2',
-                    sizeField: 'perc2',
+                    name: 'CASTINGS';
+                    argumentField: 'total2';
+                    valueField: 'older2';
+                    sizeField: 'perc2';
                     tagField: 'tag2'
                 }, {
-                    name: 'ADDITIVE MFG',
-                    argumentField: 'total3',
-                    valueField: 'older3',
-                    sizeField: 'perc3',
+                    name: 'ADDITIVE MFG';
+                    argumentField: 'total3';
+                    valueField: 'older3';
+                    sizeField: 'perc3';
                     tagField: 'tag3'
                 }, {
-                    name: 'HARDWARE',
-                    argumentField: 'total4',
-                    valueField: 'older4',
-                    sizeField: 'perc4',
+                    name: 'HARDWARE';
+                    argumentField: 'total4';
+                    valueField: 'older4';
+                    sizeField: 'perc4';
                     tagField: 'tag4'
                 }
             ]
@@ -1627,51 +1627,51 @@ export class DashboardComponent
     /* getPieChartOptions(chartDetails) {
         let chartDataSource = [
             {
-                country: "BROKEN",
+                country: "BROKEN";
                 medals: 110
             }, {
-                country: "MISSING",
+                country: "MISSING";
                 medals: 100
             }, {
-                country: "BENT",
+                country: "BENT";
                 medals: 72
             }, {
-                country: "SCRATCHED",
+                country: "SCRATCHED";
                 medals: 47
             }, {
-                country: "OTHER",
+                country: "OTHER";
                 medals: 46
             }, {
-                country: "TEST FAIL",
+                country: "TEST FAIL";
                 medals: 41
             }, {
-                country: "PAPERWORK",
+                country: "PAPERWORK";
                 medals: 40
             }, {
-                country: "CERTS",
+                country: "CERTS";
                 medals: 31
             }, {
-                country: "SOLDER",
+                country: "SOLDER";
                 medals: 25
             }, {
-                country: "DISCOLORATION",
+                country: "DISCOLORATION";
                 medals: 27
             }, {
-                country: "FIT/TRIM",
+                country: "FIT/TRIM";
                 medals: 27
             }, {
-                country: "DIMENSIONAL ",
+                country: "DIMENSIONAL ";
                 medals: 25
             }, {
-                country: "WIRING ",
+                country: "WIRING ";
                 medals: 24
             }
         ];
 
         let chartOptions = {
-            palette: "bright",
+            palette: "bright";
             dataSource: chartDataSource;
-            title: chartDetails.title || "NON-CONFORMANCE BY DEFECT",
+            title: chartDetails.title || "NON-CONFORMANCE BY DEFECT";
             margin: {
                 bottom: 20
             },
@@ -1682,13 +1682,13 @@ export class DashboardComponent
             },
             animation: {
                 enabled: true
-            };
+            },
             export: {
                 enabled: false
-            };
+            },
             series: [{
-                argumentField: "country",
-                valueField: "medals",
+                argumentField: "country";
+                valueField: "medals";
                 label: {
                     visible: true
                 }
@@ -1745,8 +1745,8 @@ export class DashboardComponent
 
     refreshGridsForUser() {
         let actionCountGridParams = {
-            loginid: this.reqLoginId,
-            viewSupervised: this.viewSupervised,
+            loginid: this.reqLoginId;
+            viewSupervised: this.viewSupervised;
             businessUnit: this.userData.businessUnit
         };
         this.loadActionCountAndApprovalGroupGridData(actionCountGridParams);
@@ -1856,8 +1856,8 @@ export class DashboardComponent
 
     loadApprovalGroupGridData() {
         let params: DashboardCountRequestDTO = {
-            loginid: this.reqLoginId,
-            businessUnit: this.userData.businessUnit,
+            loginid: this.reqLoginId;
+            businessUnit: this.userData.businessUnit;
             viewSupervised: false;
             supplierSiteCodeMap: this.userData.supplierSiteCodeMap
         };
@@ -1962,9 +1962,9 @@ export class DashboardComponent
         let dataGrid = this.trendGrid.getGridInstance();
         let selectedRow = dataGrid.getSelectedRowsData()[0];
         let params: DashboardUserTrendDeleteRequestDTO = {
-            loginId: selectedRow.loginid,
-            gDashboardUserWebPk: selectedRow.gDashboardUserWebPk,
-            length: this.trendGridData.length,
+            loginId: selectedRow.loginid;
+            gDashboardUserWebPk: selectedRow.gDashboardUserWebPk;
+            length: this.trendGridData.length;
             displayOrder: selectedRow.displayOrder
         };
 
@@ -2032,12 +2032,12 @@ export class DashboardComponent
             dataGrid.selectRows([findRow], false);
         } else {
             let params = {
-                loginid: this.reqLoginId,
-                businessUnit: this.userData.businessUnit,
-                displayOrder: this.trendGridData.length + 1,
-                itemId: selectedRow.itemId,
-                emailOnAlertHigh: this.emailOnAlertHighCheckBoxValue,
-                emailOnAlertLow: this.emailOnAlertLowCheckBoxValue,
+                loginid: this.reqLoginId;
+                businessUnit: this.userData.businessUnit;
+                displayOrder: this.trendGridData.length + 1;
+                itemId: selectedRow.itemId;
+                emailOnAlertHigh: this.emailOnAlertHighCheckBoxValue;
+                emailOnAlertLow: this.emailOnAlertLowCheckBoxValue;
                 emailSent: this.noEmailCheckBoxValue == "T" ? "F" : "T"
             };
 
@@ -2062,8 +2062,8 @@ export class DashboardComponent
 
     reorderTrendGrid(toIndex, fromIndex, self) {
         let params: ReorderDashboardTrendRequestDTO = {
-            loginId: self.userData.loginId,
-            toIndex: toIndex + 1,
+            loginId: self.userData.loginId;
+            toIndex: toIndex + 1;
             fromIndex: fromIndex + 1
         };
         this.dashboardService.reorderDashboardTrendRows(params).subscribe((data) => {
@@ -2106,7 +2106,7 @@ export class DashboardComponent
                     let columns = [];
                     data.headers.forEach((header) => {
                         let column: TipGridColumn = {
-                            alignment: "center",
+                            alignment: "center";
                             dataField: header;
                             caption: self.vari[0][header]
                         };
@@ -2155,7 +2155,7 @@ export class DashboardComponent
         }
         refreshedList.forEach((itemId) => {
             let params = {
-                loginid: this.userData.loginId,
+                loginid: this.userData.loginId;
                 itemId: itemId
             };
             let self = this;
@@ -2202,10 +2202,10 @@ export class DashboardComponent
                         queryType: uniqueColumnNavigateInfo.queryType
                     };
                     let cond = {
-                        relation: "AND",
+                        relation: "AND";
                         conditions: [
                             {
-                                columnValue: uniqueColumnNavigateInfo.id,
+                                columnValue: uniqueColumnNavigateInfo.id;
                                 operationValue:
                                     uniqueColumnNavigateInfo.operationValue,
                                 criteriaValue: [
@@ -2273,8 +2273,8 @@ export class DashboardComponent
                 });
 
                 let params: SaveChartOrdersInGDashboardUserWebRequestDTO = {
-                    loginId: this.userData.loginId,
-                    businessUnit: this.userData.businessUnit,
+                    loginId: this.userData.loginId;
+                    businessUnit: this.userData.businessUnit;
                     chartIdsToOrders: chartIdToChartOrderMap
                 };
 
@@ -2312,7 +2312,7 @@ export class DashboardComponent
             this.userData.moduleId == this.enums.MODULE_NAME.SFE
         ) {
             let params: SupervisedLoginIdRequestDTO = {
-                loginId: this.userData.loginId,
+                loginId: this.userData.loginId;
                 businessUnit: this.userData.businessUnit
             };
             let data = await firstValueFrom(this.dashboardService.getSupervisedLoginIdList(

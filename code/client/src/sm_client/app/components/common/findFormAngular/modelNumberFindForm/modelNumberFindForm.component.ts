@@ -20,7 +20,7 @@ import { GModelNumber } from 'src/sm_client/app/common/dataservice/domain/gModel
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,
         FormsModule
     ]
 })

@@ -6,9 +6,9 @@
 /*
 import { InspectionLevelToLotQty } from "./inspectionLevelToLotQty.component";
 
-    name: 'app.riinspectionleveltolotqty',
-    url: '/riinspectionleveltolotqty',
-    component: InspectionLevelToLotQty;
+    name: 'app.riinspectionleveltolotqty';
+    url: '/riinspectionleveltolotqty';
+    component: InspectionLevelToLotQty,
     abstract: true
 }*/
 

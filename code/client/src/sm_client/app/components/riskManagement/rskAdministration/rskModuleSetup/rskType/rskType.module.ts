@@ -29,7 +29,7 @@ import { RskTypeCommentsModule } from "./rskTypeComments/rskTypeComments.module"
         RskTypeVoidRevisionReassignmentModule,
         RskTypeRelationsModule,
         RskTypeNotificationsModule,
-        RskTypeCommentsModule;
+        RskTypeCommentsModule,
         // UiConfigModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,

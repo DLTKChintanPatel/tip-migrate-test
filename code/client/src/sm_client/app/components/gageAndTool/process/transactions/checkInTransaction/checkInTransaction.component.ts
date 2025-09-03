@@ -52,7 +52,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         RouterModule,        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,        FormsModule,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         AssetNumberFindFormComponent
     ]    
 })

@@ -6,8 +6,8 @@
 /*
 import { CaTypeRelCorrectiveAction } from "./caTypeRelCorrectiveAction.component";
 
-  name: "app.catype.catyperelations.catyperelcorrectiveaction",
-  url: "/catyperelcorrectiveaction",
+  name: "app.catype.catyperelations.catyperelcorrectiveaction";
+  url: "/catyperelcorrectiveaction";
   component: CaTypeRelCorrectiveAction
 };*/
 

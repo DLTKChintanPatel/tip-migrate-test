@@ -6,8 +6,8 @@
 /*
 import {SecurityGroupList} from './securityGroupList.component';
 
-  name: "app.accesscontrol.menuitemaccess.securitygrouplist",
-  url: "/securitygrouplist",
+  name: "app.accesscontrol.menuitemaccess.securitygrouplist";
+  url: "/securitygrouplist";
   component: SecurityGroupList
 };*/
 

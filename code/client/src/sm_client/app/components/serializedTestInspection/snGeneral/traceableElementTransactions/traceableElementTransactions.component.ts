@@ -26,7 +26,7 @@ import { Router } from '@angular/router';
         GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent,
-    FormsModule;
+    FormsModule,
         TipAttachmentBarComponent
     ]
   })

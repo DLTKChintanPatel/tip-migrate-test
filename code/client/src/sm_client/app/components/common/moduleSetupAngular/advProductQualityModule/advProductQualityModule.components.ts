@@ -46,7 +46,7 @@ export interface apqPwadminExtended extends Omit<ApqPwadmin, apqPwadminBooleanKe
     templateUrl: './advProductQualityModule.html'
 })
 export class AdvProductQualityModuleComponent {
-    @Input() lang: any,
+    @Input() lang: any;
     userData: any;
     vari: any;
     viewOnlyUser: boolean;

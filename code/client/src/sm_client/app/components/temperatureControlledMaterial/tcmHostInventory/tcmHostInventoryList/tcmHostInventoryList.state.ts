@@ -6,8 +6,8 @@
 /*
 import { TcmHostInventoryList } from "./tcmHostInventoryList.component";
 
-    name: 'app.tcmhostinventory.tcmhostinventorylist',
-    url: '/tcmhostinventorylist',
+    name: 'app.tcmhostinventory.tcmhostinventorylist';
+    url: '/tcmhostinventorylist';
     component: TcmHostInventoryList
 }
 */

@@ -6,8 +6,8 @@
 /*
 import { SmGeneralComponent } from "./smGeneral.component";
 
-    name: "app.suppliermaster.smgeneral",
-    url: "/smgeneral",
+    name: "app.suppliermaster.smgeneral";
+    url: "/smgeneral";
     component: SmGeneralComponent
   };*/
 

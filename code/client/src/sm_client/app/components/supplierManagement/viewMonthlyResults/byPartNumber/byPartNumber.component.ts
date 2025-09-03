@@ -19,7 +19,7 @@ import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supp
     templateUrl: './byPartNumber.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 export class ByPartNumber extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
@@ -29,6 +29,7 @@ export class ByPartNumber extends ViewMonthlyResultsCommonController implements 
     navigationService: NavigationService;
     vari: any[];
     viewMonthlyResultsService: ViewMonthlyResultsService;
+
     gridContainer: string;
     viewMonthByPartGenericName: string;
     gridConfig: TipGridConfig<SupplierRating>;

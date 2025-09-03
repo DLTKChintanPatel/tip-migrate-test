@@ -22,7 +22,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './partCriticalityCodeList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })
@@ -34,6 +34,7 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     vari: any[];
+
     partCriticalityCodeRowData: any;
     partCriticalityCodeGridData: any[];
     partCriticalityCodeGridConfig: TipGridConfig<any>;
@@ -42,6 +43,7 @@ export class PartCriticalityCodeList extends PartCriticalityCodeCommonController
     @ViewChild(GridComponent) dataGrid: GridComponent;
     partCriticalityGridHelper: GridHelper;
     partCriticalityGridDataSource: TipGridDataSource<any>;
+
     constructor(partCriticalityCodeListService: PartCriticalityCodeListService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("partCriticalityCodeList", angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService);
         

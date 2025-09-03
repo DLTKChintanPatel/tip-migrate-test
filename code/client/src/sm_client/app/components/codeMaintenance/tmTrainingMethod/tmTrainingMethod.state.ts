@@ -6,9 +6,9 @@
 /*
 import {TmTrainingMethod} from './tmTrainingMethod.component';
 
-  name: "app.codemaintenance.tmtrainingmethod",
-  url: "/tmtrainingmethod",
-  component: TmTrainingMethod;
+  name: "app.codemaintenance.tmtrainingmethod";
+  url: "/tmtrainingmethod";
+  component: TmTrainingMethod,
   abstract: true
 };*/
 

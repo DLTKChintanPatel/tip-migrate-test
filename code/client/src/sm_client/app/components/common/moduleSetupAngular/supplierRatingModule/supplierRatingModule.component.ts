@@ -16,7 +16,7 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
     templateUrl: './supplierRatingModule.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })
@@ -49,8 +49,8 @@ export class SupplierRatingModuleComponent {
 
     initializeData() {
         let params: ModuleSetupRequestDTO = {
-            securityGroup: this.securityGroup,
-            businessUnit: this.userData.businessUnit,
+            securityGroup: this.securityGroup;
+            businessUnit: this.userData.businessUnit;
             moduleType: this.selectedModule
         }
         return firstValueFrom(this.supplierRatingModuleService.getModuleSetupData(params)).then(data => {

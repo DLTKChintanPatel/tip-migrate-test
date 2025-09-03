@@ -6,9 +6,9 @@
 /*
 import { SfeTestInspectComponent } from "./sfeTestInspect.component";
 
-  name: "app.shopfloorexecution.sfetestinspect",
-  url: "/sfetestinspect",
-  component: SfeTestInspectComponent;
+  name: "app.shopfloorexecution.sfetestinspect";
+  url: "/sfetestinspect";
+  component: SfeTestInspectComponent,
   abstract: true
 };*/
 

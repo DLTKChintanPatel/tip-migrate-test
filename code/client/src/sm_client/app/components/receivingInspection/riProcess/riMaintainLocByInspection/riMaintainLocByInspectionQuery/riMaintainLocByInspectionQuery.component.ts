@@ -43,7 +43,7 @@ import { CommonModule } from '@angular/common';
     SupplierFindFormComponent,
     WarehouseFindFormComponent,
     FactoryFindFormComponent,
-    ReceiverFindFormComponent;
+    ReceiverFindFormComponent,
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })

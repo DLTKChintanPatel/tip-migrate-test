@@ -21,7 +21,7 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
     imports: [
         CommonModule,
         FormsModule,
-        GridComponent;
+        GridComponent,
         DxHtmlEditorModule
     ],  })
 export class WhyPopUpAuditComponent  implements OnInit, OnDestroy, AfterViewInit {

@@ -6,8 +6,8 @@
 /*
 import { RiMasterRelationSampling } from "./riMasterRelationSampling.component";
 
-  name: "app.rimasterrelation.rimasterrelationsampling",
-  url: "/rimasterrelationsampling",
+  name: "app.rimasterrelation.rimasterrelationsampling";
+  url: "/rimasterrelationsampling";
   component: RiMasterRelationSampling
 };*/
 

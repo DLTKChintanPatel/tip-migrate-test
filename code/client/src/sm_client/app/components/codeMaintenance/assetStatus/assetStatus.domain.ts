@@ -62,8 +62,8 @@ export class AssetStatusDomain extends EventQueueService<AssetStatusDomainEventT
         this.queryData = {
             active: true;
             usingChildren: false;
-            gtStatusCode: "",
-            statusDesc: "",
+            gtStatusCode: "";
+            statusDesc: "";
             preventModUsage: null;
             preventTransChkOut: null;
             recalcCalDueChkOutEmp: null;
@@ -186,8 +186,8 @@ export class AssetStatusDomain extends EventQueueService<AssetStatusDomainEventT
         this.queryData = {
             active: true;
             usingChildren !: false;
-            gtStatusCode: "",
-            statusDesc: "",
+            gtStatusCode: "";
+            statusDesc: "";
             preventModUsage: null;
             preventTransChkOut: null;
             recalcCalDueChkOutEmp: null;

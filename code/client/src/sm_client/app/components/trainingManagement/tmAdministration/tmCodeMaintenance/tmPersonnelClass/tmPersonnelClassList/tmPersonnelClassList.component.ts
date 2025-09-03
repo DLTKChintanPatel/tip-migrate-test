@@ -23,7 +23,7 @@ import * as lodash from 'lodash';
 	templateUrl: './tmPersonnelClassList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
   })

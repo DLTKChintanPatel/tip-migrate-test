@@ -35,7 +35,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
     selector: 'work-instruction-specific-instruction-data',
     templateUrl: './workinstructionspecificinstructionsdata.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,        FormsModule,
@@ -45,7 +45,7 @@ import { FormsModule } from '@angular/forms';
         AssetFamilyFindFormComponent,
         AssetNumberFindFormComponent,
         TipAttachmentBarModule,
-        GridModule;
+        GridModule,
         TipAttachmentBarComponent
     ]
 })
@@ -73,9 +73,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     customDataCalcGridData: any;
     enableCustomDataCaptureOriginal: boolean;
     enableCustomDataCapture: boolean;
-    dateModified: Date | string,
+    dateModified: Date | string;
     whoModified: string;
-    customRecordRev: number | null,
+    customRecordRev: number | null;
     assetTypePromtLabel: string;
     assetTypePromtHeader: string;
     assetTypeLabel: string;

@@ -32,14 +32,14 @@ import { Router } from '@angular/router';
 @Component({
 	selector: 'tc-list',
     templateUrl: './tcList.html',
-    standalone: true,
+    standalone: true;
     imports: [
     QueryBuilderComponent,
     TipDateFieldModule,
     FormsModule,
     CommonModule,
     GridComponent,
-    PartNumberFindFormComponent;
+    PartNumberFindFormComponent,
     AssetNumberFindFormComponent
   ]
 })

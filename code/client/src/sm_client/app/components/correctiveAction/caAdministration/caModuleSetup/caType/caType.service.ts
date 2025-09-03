@@ -11,6 +11,7 @@ import { CaTypeUpdateSaveRequestDTO } from 'src/sm_client/app/common/dataservice
 })
 export class CaTypeService {
     angularDataService: AngularDataService;
+
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
     }

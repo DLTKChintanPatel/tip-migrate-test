@@ -76,7 +76,7 @@ export class SampleMethodFormView extends BaseComponentController implements OnI
                 samplForIpTrace: this.record.samplForIpTrace == null ? 'F' !: this.record.samplForIpTrace;
                 businessUnit: this.userData.businessUnit
             },
-            isNew: this.domain.newRecord,
+            isNew: this.domain.newRecord;
             businessUnit: this.userData.businessUnit
         };
         this.sampleMethodFormViewService.saveOrUpdateSampleMethod(params).subscribe((data: any) => {

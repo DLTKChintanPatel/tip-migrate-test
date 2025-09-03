@@ -15,7 +15,7 @@ import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEven
     templateUrl: './amTypeEscalation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

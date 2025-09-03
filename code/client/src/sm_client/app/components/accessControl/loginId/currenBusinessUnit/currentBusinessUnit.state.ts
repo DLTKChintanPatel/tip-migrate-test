@@ -7,8 +7,8 @@
 'use strict';
 import { CurrentBusinessUnitComponent } from "./currentBusinessUnit.component";
 
-  name: "app.accesscontrol.loginid.currentbusinessunit",
-  url: "/currentbusinessunit",
+  name: "app.accesscontrol.loginid.currentbusinessunit";
+  url: "/currentbusinessunit";
   component: CurrentBusinessUnitComponent
 };*/
 

@@ -71,7 +71,7 @@ export interface ChEvaluationExtendedDTO extends Omit<ChEvaluationDTO, ChEvaluat
     standalone: true,
     imports: [
         CommonModule,
-        TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule;
+        TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule,
         TipAttachmentBarComponent
     ]    
 })
@@ -489,8 +489,8 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
             return;
         }
         this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
-            drilldownValue: this.chEvaluation.whoModified,
+            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO;
+            drilldownValue: this.chEvaluation.whoModified;
             businessUnit: this.chEvaluation.businessUnit
         });
     }
@@ -2378,10 +2378,10 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
                 let prevLine = this.chDataCopy.chEvaluation?.find(row => row.chEvaluationPk == savedLine.chEvaluationPk);
                 if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
                     commentAttachment.settings.dmWhereUsedDTOList.push({
-                        prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
-                        attachmentGrp: savedLine.attachmentGrp ?? 0,
-                        moduleType: commentAttachment.settings.moduleType,
-                        businessUnit: commentAttachment.settings.businessUnit,
+                        prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0;
+                        attachmentGrp: savedLine.attachmentGrp ?? 0;
+                        moduleType: commentAttachment.settings.moduleType;
+                        businessUnit: commentAttachment.settings.businessUnit;
                         seqSuppNum: savedLine.chsn?.toString(),
                         attachBarName: "Evaluation Comments"
                     });

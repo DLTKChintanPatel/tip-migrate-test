@@ -6,8 +6,8 @@
 /*
 import {CapabilityCodeList} from './capabilityCodeList.component';
 
-  name: "app.codemaintenance.capabilitycode.capabilitycodelist",
-  url: "/capabilitycodelist",
+  name: "app.codemaintenance.capabilitycode.capabilitycodelist";
+  url: "/capabilitycodelist";
   component: CapabilityCodeList
 };*/
 

@@ -26,11 +26,11 @@ import { DxColorBoxModule } from 'devextreme-angular/ui/color-box';
 @Component({
   selector: 'tip-condition-format-detail',
   templateUrl: './tip-condition-format-detail.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         DxColorBoxModule
     ],})
 export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit {

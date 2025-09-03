@@ -54,7 +54,7 @@ import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         SpecInstComponent
     ]
 })
@@ -68,7 +68,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     dataSegmentSupOverrideGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     sfeTimeLapseInfoGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     sfeTimeLapseInfoGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    materialExpirViewOverrideGridConfig: TipGridConfig<DataSegmentSupOverride | MaterialExpirSupOverride>,
+    materialExpirViewOverrideGridConfig: TipGridConfig<DataSegmentSupOverride | MaterialExpirSupOverride>;
     elementIdToCustomInstElemMap: Map<string, SfeTipQaUiElement[]>;
     operationCode: string;
     description: string;

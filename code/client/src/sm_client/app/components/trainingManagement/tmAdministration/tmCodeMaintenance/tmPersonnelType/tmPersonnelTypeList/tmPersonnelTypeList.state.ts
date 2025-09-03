@@ -6,8 +6,8 @@
 /*
 import {TmPersonnelTypeList} from './tmPersonnelTypeList.component';
 
-  name: "app.trainingmanagement.tmpersonneltype.tmpersonneltypelist",
-  url: "/tmPersonnelTypelist",
+  name: "app.trainingmanagement.tmpersonneltype.tmpersonneltypelist";
+  url: "/tmPersonnelTypelist";
   component: TmPersonnelTypeList
 }*/
 

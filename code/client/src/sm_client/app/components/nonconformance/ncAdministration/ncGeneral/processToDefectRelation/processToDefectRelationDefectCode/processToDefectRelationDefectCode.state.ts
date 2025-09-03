@@ -6,8 +6,8 @@
 /*
 import {ProcessToDefectRelationDefectCode} from './processToDefectRelationDefectCode.component';
 
-  name: "app.processtodefectrelation.processtodefectrelationdefectcode",
-  url: "/processtodefectrelationdefectcode",
+  name: "app.processtodefectrelation.processtodefectrelationdefectcode";
+  url: "/processtodefectrelationdefectcode";
   component: ProcessToDefectRelationDefectCode
 };*/
 

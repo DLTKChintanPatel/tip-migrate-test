@@ -6,8 +6,8 @@
 /*
 import { ChActivationComponent } from "./chActivation.component";
 
-    name: 'app.chtype.chactivation',
-    url: '/chactivation',
+    name: 'app.chtype.chactivation';
+    url: '/chactivation';
     component: ChActivationComponent
 }*/
 

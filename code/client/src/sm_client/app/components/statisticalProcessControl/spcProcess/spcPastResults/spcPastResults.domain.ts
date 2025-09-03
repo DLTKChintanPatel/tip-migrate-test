@@ -20,7 +20,7 @@ export class SpcPastResultsDomain extends EventQueueService<SpcPastResultsGroupE
     points: any[];
     firstLoad: boolean;
     mapSource: any;
-    standalone: boolean,
+    standalone: boolean;
     readOnly: boolean;
     caPwadmin: any;
     sessionAvailable: boolean;

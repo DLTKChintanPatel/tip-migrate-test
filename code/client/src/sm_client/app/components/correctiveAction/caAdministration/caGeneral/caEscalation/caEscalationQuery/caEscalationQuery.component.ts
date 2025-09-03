@@ -30,7 +30,7 @@ import { CommonModule } from '@angular/common';
         FormsModule,
         CommonModule,
         GenericCodeMaintenanceQueryComponent,
-        CorrectiveActionFindFormComponent;
+        CorrectiveActionFindFormComponent,
         GenericCodeMaintenanceQueryButtonRowComponent]
     
   })

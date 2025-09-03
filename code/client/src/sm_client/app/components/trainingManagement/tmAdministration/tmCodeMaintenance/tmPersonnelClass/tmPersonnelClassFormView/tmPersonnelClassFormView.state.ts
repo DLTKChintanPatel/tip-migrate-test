@@ -6,8 +6,8 @@
 /*
 import {TmPersonnelClassFormView} from './tmPersonnelClassFormView.component';
 
-  name: "app.trainingmanagement.tmpersonnelclass.tmpersonnelclassformview",
-  url: "/tmpersonnelclassformview",
+  name: "app.trainingmanagement.tmpersonnelclass.tmpersonnelclassformview";
+  url: "/tmpersonnelclassformview";
   component: TmPersonnelClassFormView
 };*/
 

@@ -19,7 +19,7 @@ import { GtPreventMaintenance } from "src/sm_client/app/common/dataservice/domai
     templateUrl: './maintenanceDetails.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
   })

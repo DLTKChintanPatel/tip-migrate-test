@@ -4,7 +4,7 @@ import { DmDepartmentToApprovalRelation } from './dmDepartmentToApprovalRelation
 
 export const dmDepartmentToApprovalRelationRoute: Route = {
   path: 'dmdepartmenttoapprovalrelation',
-  component: DmDepartmentToApprovalRelation;
+  component: DmDepartmentToApprovalRelation,
   children: [] // Abstract state converted to parent route with children
 };
 

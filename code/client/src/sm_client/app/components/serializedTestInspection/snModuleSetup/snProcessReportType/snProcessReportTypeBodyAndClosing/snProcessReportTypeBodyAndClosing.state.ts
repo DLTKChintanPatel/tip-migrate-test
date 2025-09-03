@@ -6,8 +6,8 @@
 /*
 import {SnProcessReportTypeBodyAndClosing} from "./snProcessReportTypeBodyAndClosing.component";
 
-    name: "app.snprocreporttype.snprocreporttypebody",
-    url: "/snprocreporttypebody",
+    name: "app.snprocreporttype.snprocreporttypebody";
+    url: "/snprocreporttypebody";
     component: SnProcessReportTypeBodyAndClosing
 };*/
 

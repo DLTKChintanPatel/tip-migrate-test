@@ -6,9 +6,9 @@
 /*
 import {TmReports} from './tmReports.component';
 
-  name: "app.trainingmanagement.tmreports",
-  url: "/tmreports",
-  component: TmReports;
+  name: "app.trainingmanagement.tmreports";
+  url: "/tmreports";
+  component: TmReports,
   abstract: true
 };*/
 

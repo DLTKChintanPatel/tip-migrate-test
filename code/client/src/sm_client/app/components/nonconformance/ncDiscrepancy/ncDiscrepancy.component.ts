@@ -112,7 +112,7 @@ interface NcSerialDiscrepancy extends NcSerialMaster {
         DxCheckBoxModule,
         FormsModule,
         GridComponent,
-        TipQaUiComponent;
+        TipQaUiComponent,
         TipAdminUiDrawerComponent
     ]    
 })
@@ -282,7 +282,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     continueWithoutSaving: boolean;
     isFromPopup75: boolean;
     popup75ObjHeader: NcTracePopupHeader;
-    popup75Obj: Popup75InfoObjDTO,
+    popup75Obj: Popup75InfoObjDTO;
     popUp75PnList: NcTracePopupDetailInfoDTO[];
     popUp75PnGridConfig: TipGridConfig<NcTracePopupDetailInfoDTO>;
     gridDataCopyBeforeInserting: NcTracePopupDetailInfoDTO[];
@@ -724,8 +724,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
 	drilldownRevisedBy(): void {
         this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                drilldownValue: this.ncLineItem.loginid,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                drilldownValue: this.ncLineItem.loginid;
                 businessUnit: this.ncRecord.businessUnit
             });
     }
@@ -2457,7 +2457,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         this.isCreateApprovalGroup = data.isCreateApprovalGroup;
                         let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         this.reassignFindFormSettings = {
-                            fromModule: "NC_APPROVALS",
+                            fromModule: "NC_APPROVALS";
                             approvalOnly: false;
                             selectionModeMultiple: false;
                             supplierRestObj: supplierRestObj
@@ -5771,31 +5771,31 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
             let prevLine = this.ncDataCopy.nclines?.find(row => row.nclinePk == savedLine.nclinePk);
             if (discrepancyAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
                 let tempObjForDmWhereDTO = {
-                    moduleType: discrepancyAttachment.settings.moduleType,
-                    businessUnit: discrepancyAttachment.settings.businessUnit,
-                    partAssetNum: this.domain.ncData.ncPn,
+                    moduleType: discrepancyAttachment.settings.moduleType;
+                    businessUnit: discrepancyAttachment.settings.businessUnit;
+                    partAssetNum: this.domain.ncData.ncPn;
                     critTaskSerial: null;
                     seqSuppNum: this.ncRecord.ncsn.toString(),
                     attachBarName: "Nonconformance Description"
                 };
                 discrepancyAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
-                    attachmentGrp: savedLine.attachmentGrp ?? 0,
+                    prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0;
+                    attachmentGrp: savedLine.attachmentGrp ?? 0;
                     ...tempObjForDmWhereDTO
                 });
             }
             if (investigationAttachment && (!prevLine || savedLine.attachmentGrpInvestigation != prevLine.attachmentGrpInvestigation)) {
                 let tempObjForDmWhereDTO = {
-                    moduleType: investigationAttachment.settings.moduleType,
-                    businessUnit: investigationAttachment.settings.businessUnit,
-                    partAssetNum: this.domain.ncData.ncPn,
+                    moduleType: investigationAttachment.settings.moduleType;
+                    businessUnit: investigationAttachment.settings.businessUnit;
+                    partAssetNum: this.domain.ncData.ncPn;
                     critTaskSerial: null;
                     seqSuppNum: this.ncRecord.ncsn.toString(),
                     attachBarName: "Discrepancy Investigation"
                 };
                 investigationAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevLine ? prevLine.attachmentGrpInvestigation : 0,
-                    attachmentGrp: savedLine.attachmentGrpInvestigation ?? 0,
+                    prevAttachGrp: prevLine ? prevLine.attachmentGrpInvestigation : 0;
+                    attachmentGrp: savedLine.attachmentGrpInvestigation ?? 0;
                     ...tempObjForDmWhereDTO
                 });
             }
@@ -5807,9 +5807,9 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.ncTaskTemplateCodeAttach.settings.dmWhereUsedDTOList = [];
         for (let savedRow of ncTaskPlanGridData) {
             this.ncTaskTemplateCodeAttach.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp:  0;
-                attachmentGrp: savedRow.attachGrpTaskPlan,
-                moduleType: this.ncTaskTemplateCodeAttach.settings.moduleType,
+                prevAttachGrp: 0;
+                attachmentGrp: savedRow.attachGrpTaskPlan;
+                moduleType: this.ncTaskTemplateCodeAttach.settings.moduleType;
                 businessUnit: this.ncTaskTemplateCodeAttach.settings.businessUnit
             });
         }

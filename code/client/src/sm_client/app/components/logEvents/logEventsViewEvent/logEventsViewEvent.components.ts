@@ -69,7 +69,7 @@ interface LooseObject {
         PartNumberFindFormComponent,
         TipAdminUiDrawerComponent,
         TipAttachmentBarComponent,
-        WorkOrderFindFormComponent;
+        WorkOrderFindFormComponent,
         SerialAssignFindFormComponent
     ]
 })
@@ -120,7 +120,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
 
     saveCustomDataFromOtherModule: boolean;
     allAttachmentBarSettings: TipAttachmentSettings[];
-    standalone: boolean,
+    standalone: boolean;
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(e: WorkOrderFindFormComponent) {

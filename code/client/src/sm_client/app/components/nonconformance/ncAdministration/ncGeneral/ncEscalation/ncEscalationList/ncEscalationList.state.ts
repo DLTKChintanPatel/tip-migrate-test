@@ -6,8 +6,8 @@
 /*
 import {NcEscalationList} from './ncEscalationList.component';
 
-  name: "app.ncescalation.ncescalationlist",
-  url: "/ncescalationlist",
+  name: "app.ncescalation.ncescalationlist";
+  url: "/ncescalationlist";
   component: NcEscalationList
 };*/
 

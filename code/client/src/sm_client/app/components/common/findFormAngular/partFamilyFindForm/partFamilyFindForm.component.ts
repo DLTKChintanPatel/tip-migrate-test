@@ -20,7 +20,7 @@ import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMa
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,        
         FormsModule
     ]
 })

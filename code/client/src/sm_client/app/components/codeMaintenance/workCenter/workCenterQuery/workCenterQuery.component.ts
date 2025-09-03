@@ -16,7 +16,7 @@ import { WorkCenterQueryService } from './workCenterQuery.service';
     templateUrl: './workCenterQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ],  })
 export class WorkCenterQuery extends WorkCenterCommonController implements OnInit, OnDestroy {

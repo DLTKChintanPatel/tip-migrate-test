@@ -18,7 +18,7 @@ import {SnProcReportTypeSaveUpdateDeleteRequestDTO} from "src/sm_client/app/comm
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]})
 export class SnProcessReportType extends SnProcessReportTypeCommonController implements OnInit, OnDestroy{

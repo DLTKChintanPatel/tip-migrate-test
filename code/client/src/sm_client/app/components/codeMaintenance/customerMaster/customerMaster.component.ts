@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent;
+    GenericCodeMaintenanceTabsComponent,
   ]
 })
 export class CustomerMaster extends CustomerMasterCommonController {

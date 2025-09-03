@@ -43,7 +43,7 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
 @Component({
     selector: 'work-instruction-query',
     templateUrl: './workInstructionQuery.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         TipDateFieldModule,        FormsModule,
@@ -66,7 +66,7 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
         AssetNumberFindFormComponent,
         SkillLevelFindFormComponent,
         WorkOrderTypeFindFormComponent,
-        TipInfoDrilldownComponent;
+        TipInfoDrilldownComponent,
         TipDateFieldComponent
     ]
 })

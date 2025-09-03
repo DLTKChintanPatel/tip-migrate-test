@@ -73,7 +73,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         TipInfoDrilldownComponent,
         GridComponent,
         TipAttachmentBarComponent,
-        StandardTextFindFormComponent;
+        StandardTextFindFormComponent,
         TipSfeClockComponent
     ]    
 })
@@ -738,8 +738,8 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                     }
                     this.domain.thisContext = this;
                     this.domain.reassignFindFormSettings = {
-                        fromModule: "CH",
-                        parentType: this.chTypeObject,
+                        fromModule: "CH";
+                        parentType: this.chTypeObject;
                         showCCLoginFld: this.domain.getPwadmin().allowReassignEmailCc == 'T'
                     }
                     this.domain.reassignFindFormComponent.loadComponent().then(reassignFindForm => {
@@ -1558,8 +1558,8 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         // TODO: Fix hlog usage - $log.info("drilldownAssignedTo: ", this.domain.headerInfo.chWhoResp);
         if (this.domain.headerInfo.chWhoResp) {
             this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
-                drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                drilldownValue: this.domain.headerInfo.chWhoResp,
+                drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                drilldownValue: this.domain.headerInfo.chWhoResp;
                 businessUnit: this.userData.businessUnit
             });
         }
@@ -1570,8 +1570,8 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
             return;
         }
         this.showInfoDrillDown(this.getVariMessage("REVISED_BY"), {
-            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
-            drilldownValue: this.domain.headerInfo.whoModified,
+            drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO;
+            drilldownValue: this.domain.headerInfo.whoModified;
             businessUnit: this.userData.businessUnit
         });
     }

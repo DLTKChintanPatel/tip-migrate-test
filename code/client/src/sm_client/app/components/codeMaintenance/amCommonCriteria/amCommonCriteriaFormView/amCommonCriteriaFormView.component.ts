@@ -42,7 +42,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     CommonModule,
     TipAttachmentBarComponent,
     GridComponent,
-    DxHtmlEditorModule;
+    DxHtmlEditorModule,
     TipAttributeDirectivesModule
   ]
 })

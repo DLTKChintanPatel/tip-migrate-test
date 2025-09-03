@@ -19,7 +19,7 @@ import { ImportExportBuSettingsComponent } from "./importExportBuSettings.compon
         CommonModule,
         FormsModule,
         TipAttributeDirectivesModule,
-        TipDownloadFileModule;
+        TipDownloadFileModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ExportImportLogModule,

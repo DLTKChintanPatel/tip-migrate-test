@@ -6,9 +6,9 @@
 /*
 import { MotdList } from "./motdList.component";
 
-    name: 'app.motd.motdlist',
-    url: '/motdlist',
-    component: MotdList;
+    name: 'app.motd.motdlist';
+    url: '/motdlist';
+    component: MotdList,
     params: {
         "accessType": null
     }

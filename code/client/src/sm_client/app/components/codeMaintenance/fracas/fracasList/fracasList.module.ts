@@ -8,7 +8,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 // import {fracasListState} from [state file];
 @NgModule({
     imports: [
-        GridModule;
+        GridModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule.forChild([
   {

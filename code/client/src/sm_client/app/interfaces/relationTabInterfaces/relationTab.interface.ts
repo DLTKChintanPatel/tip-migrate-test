@@ -1,12 +1,12 @@
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 export interface RelationTabInterface<T, D, S> {
-    domain:  D;
-    relationService:  S;
+    domain: D;
+    relationService: S;
     userData: any;
     selectedRelationIndex: number;
-    selectedRelation:  T;
-    selectedRelationOriginalData:  T;
+    selectedRelation: T;
+    selectedRelationOriginalData: T;
     relationIsScreenReadOnly: boolean;
     isCreatingNewRelation: boolean;
     disableDeleteButton: boolean;

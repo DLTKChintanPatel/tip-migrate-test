@@ -27,7 +27,7 @@ import { FormsModule } from '@angular/forms';
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
         PartGroupClauseCodeRelationModule,
-        FormsModule;
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         PartGroup

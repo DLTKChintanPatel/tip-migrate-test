@@ -6,8 +6,8 @@
 /*
 import { RecordLockFormView } from './recordLockFormView.component';
 
-    name: 'app.codemaintenance.recordlock.recordlockformview',
-    url: '/recordlockformview',
+    name: 'app.codemaintenance.recordlock.recordlockformview';
+    url: '/recordlockformview';
     component: RecordLockFormView
 };*/
 

@@ -6,8 +6,8 @@
 /*
 import {ClauseToCommonCritQuery} from './clauseToCommonCritQuery.component';
 
-  name: "app.riclausetocommonrelation.riclausetocritclausequery",
-  url: "/riclausetocritclausequery",
+  name: "app.riclausetocommonrelation.riclausetocritclausequery";
+  url: "/riclausetocritclausequery";
   component: ClauseToCommonCritQuery
 };*/
 

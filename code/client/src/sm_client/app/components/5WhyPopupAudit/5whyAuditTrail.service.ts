@@ -20,20 +20,20 @@ export class WhyPopUpAuditService {
         let columns: Array<TipGridColumn> = [
             {
 				"id": 'revision',
-                alignment: 'center',
-                dataField: 'revision',
+                alignment: 'center';
+                dataField: 'revision';
                 caption: lang['REVISION']
             },
             {
 				"id": 'dateModified',
-                alignment: 'center',
-                dataField: 'dateModified',
+                alignment: 'center';
+                dataField: 'dateModified';
                 caption: lang['DATE_REVISED']
             },
             {
 				"id": 'whoModified',
-                alignment: 'center',
-                dataField: 'whoModified',
+                alignment: 'center';
+                dataField: 'whoModified';
                 caption: lang['REVISED_BY']
                 
             }

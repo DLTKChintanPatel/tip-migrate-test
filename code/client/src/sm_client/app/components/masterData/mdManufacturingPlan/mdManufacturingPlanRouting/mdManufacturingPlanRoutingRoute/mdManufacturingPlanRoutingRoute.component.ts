@@ -23,7 +23,7 @@ import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPl
     templateUrl: './mdManufacturingPlanRoutingRoute.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],  })
 export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{

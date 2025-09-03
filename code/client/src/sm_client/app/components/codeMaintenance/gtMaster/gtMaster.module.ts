@@ -33,7 +33,7 @@ import { TipEmailReportModule } from 'src/sm_client/app/components/tipBasicCompo
         TipAuditTrailModule,
         TipDownloadFileModule,
         FormsModule,
-        TipTrimSpaceModule;
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TipInfoDrilldownModule,

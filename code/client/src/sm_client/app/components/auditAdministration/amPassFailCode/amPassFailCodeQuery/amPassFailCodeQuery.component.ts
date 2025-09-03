@@ -55,8 +55,8 @@ export class AmPassFailCodeQuery extends BaseComponentController implements OnIn
             pfCode !: this.domain.userData.pfCodeQuery;
             rStatus: this.domain.userData.active == true ? "A" !: "I";
             pfCodeDesc !: this.domain.userData.pfCodeDescQuery;
-            pfCodeStatus: this.domain.userData.pfCodeStatQuery,
-            businessUnit: this.userData.businessUnit,
+            pfCodeStatus: this.domain.userData.pfCodeStatQuery;
+            businessUnit: this.userData.businessUnit;
             queryLbu: this.domain.userData.usingChildren
         };
         this.amPassFailCodeQueryService.getAmPassFailCodes(params).subscribe(data => {

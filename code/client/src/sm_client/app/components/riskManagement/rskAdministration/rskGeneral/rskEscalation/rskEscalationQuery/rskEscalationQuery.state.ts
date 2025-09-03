@@ -6,8 +6,8 @@
 /*
 import {RskEscalationQuery} from './rskEscalationQuery.component';
 
-  name: "app.rskescalation.rskescalationquery",
-  url: "/rskescalationquery",
+  name: "app.rskescalation.rskescalationquery";
+  url: "/rskescalationquery";
   component: RskEscalationQuery
 };*/
 

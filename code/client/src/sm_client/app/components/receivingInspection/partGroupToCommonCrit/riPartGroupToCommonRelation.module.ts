@@ -22,7 +22,7 @@ import {RiPartGroupToCommonCritModule} from "./riPartGroupToCommonCrit/riPartGro
         FormsModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
-        GenericCodeMaintenanceQueryButtonRowModule;
+        GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         RiPartGroupListModule,

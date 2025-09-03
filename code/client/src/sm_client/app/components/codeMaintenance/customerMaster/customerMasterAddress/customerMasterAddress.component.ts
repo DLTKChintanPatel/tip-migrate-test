@@ -19,7 +19,7 @@ import { isNullOrEmptyString, isObjectNullOrEmpty } from 'src/sm_client/app/util
     templateUrl: './customerMasterAddress.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

@@ -6,8 +6,8 @@
 /*
 import { DmAssociatedPartNumbers } from './dmAssociatedPartNumbers.component';
 
-  name: "app.documentmanagement.dmprocess.dmevaluation.dmassociatedpartnumbers",
-  url: "/dmassociatedpartnumbers",
+  name: "app.documentmanagement.dmprocess.dmevaluation.dmassociatedpartnumbers";
+  url: "/dmassociatedpartnumbers";
   component: DmAssociatedPartNumbers
 };*/
 

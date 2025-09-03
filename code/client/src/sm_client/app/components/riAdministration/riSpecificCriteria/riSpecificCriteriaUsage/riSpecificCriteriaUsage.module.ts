@@ -12,7 +12,7 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
 @NgModule({
     imports: [
         GridModule,
-        GenericCodeMaintenanceFormViewModule;
+        GenericCodeMaintenanceFormViewModule,
         RiSpecificCriteriaUsage]
 })
 class RiSpecificCriteriaUsageModule { }

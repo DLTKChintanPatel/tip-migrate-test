@@ -36,7 +36,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     templateUrl: './itemMasterOpportunityCount.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })
@@ -64,6 +64,7 @@ export class ItemMasterOpportunityCount extends ItemMasterCommonController imple
     gridCanEdit: boolean;
     focusId: string;
     oppertunityCountGridSetting: any;
+
     locationCodeParams = {
         appliesTo: [];
         unsetAll: true

@@ -57,7 +57,7 @@ type ProcessReportOption = {
         FormsModule,
         TipAuditTrailComponent,
         TipDownloadFileComponent,
-        ReassigneeFindFormComponent;
+        ReassigneeFindFormComponent,
         TipAttachmentBarComponent
     ]
 })
@@ -731,7 +731,7 @@ export class FailureModeEffectsComponent extends FailureModeEffectsCommonControl
                     this.reassignmentSiteCode = fmeRecord.siteCode;
                     let supplierRestObj = this.getRestrictSupplierParamInfoObj(fmeRecord.fmeSupplier, fmeRecord.siteCode, true, true, true);
                     this.reassignFindFormSettings = {
-                        fromModule: "FME",
+                        fromModule: "FME";
                         parentType: fmeType;
                         showCCLoginFld: this.domain.fmePwadmin.allowReassignEmailCc == 'T'
                     }

@@ -7,8 +7,8 @@
 'use strict';
 import { AmNotificationTemplate } from "./amNotificationTemplate.component";
 
-  name: "app.amnotificationtemplate",
-  url: "/amnotificationtemplate",
+  name: "app.amnotificationtemplate";
+  url: "/amnotificationtemplate";
   component: AmNotificationTemplate
 };*/
 

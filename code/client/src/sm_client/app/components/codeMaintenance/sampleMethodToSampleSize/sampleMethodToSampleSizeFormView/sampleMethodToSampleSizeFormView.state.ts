@@ -6,8 +6,8 @@
 /*
 import { SampleMethodToSampleSizeFormView } from "./sampleMethodToSampleSizeFormView.component";
 
-    name: "app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizeformview",
-    url: "/samplemethodtosamplesizeformview",
+    name: "app.codemaintenance.samplemethodtosamplesize.samplemethodtosamplesizeformview";
+    url: "/samplemethodtosamplesizeformview";
     component: SampleMethodToSampleSizeFormView
 }*/
 

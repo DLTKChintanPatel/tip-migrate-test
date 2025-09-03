@@ -32,7 +32,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         BusinessUnitSetupDetailsModule,
         BusinessUnitCronSchedularModule,
         BusinessUnitInterfaceModule,
-        TipAttributeDirectivesModule;
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

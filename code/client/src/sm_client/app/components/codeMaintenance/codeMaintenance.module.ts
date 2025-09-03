@@ -263,7 +263,7 @@ import { CodeMaintenanceComponent  } from './codeMaintenance.component';
         CustomerMasterModule,
         PartGroupModule,
         SpecificInstructionModule,
-        DataSegmentModule;
+        DataSegmentModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         CodeMaintenanceComponent

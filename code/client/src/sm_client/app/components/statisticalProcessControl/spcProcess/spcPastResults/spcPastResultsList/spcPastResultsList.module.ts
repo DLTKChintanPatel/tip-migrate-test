@@ -17,7 +17,7 @@ import { FindFormModule } from 'src/sm_client/app/components/common/findFormAngu
         CommonModule,
         FormsModule,
         GridModule,
-        FindFormModule;
+        FindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

@@ -16,7 +16,7 @@ import { CommonModule } from '@angular/common';
         FormsModule,
         TipTrimSpaceModule,
         CommonModule,
-        TipAttributeDirectivesModule;
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         WorkCenterFormView

@@ -21,7 +21,7 @@ import { RiRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riR
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         TipDownloadFileComponent
     ]})
 export class RiLotCertificationLetter extends BaseComponentController implements OnInit, OnDestroy{

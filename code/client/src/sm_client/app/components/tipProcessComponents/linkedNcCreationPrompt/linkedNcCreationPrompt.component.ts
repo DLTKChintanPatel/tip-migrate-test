@@ -64,8 +64,8 @@ export type LinkedNcCreationParams = {
 }
 
 export type LinkedNcCreationLetterTypeForCh = LinkedNcCreationLetterCommonType & ChEvaluationDTO & {
-    processCode?: string;
-    defectLocation?: string;
+    processCode?: string,
+    defectLocation?: string,
     ncInvestigation?: string;
 }
 
@@ -123,7 +123,7 @@ export type SerialListType = ChSerialEvaluation[] & SnTransactionsDTO[] & RiTran
   templateUrl: './linkedNcCreationPrompt.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })
@@ -169,10 +169,10 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     moduleName: string;
     inspOrigin: string;
 
-    selectedLetters: SerialListType & LinkedNcCreationLineLetterType[],
+    selectedLetters: SerialListType & LinkedNcCreationLineLetterType[];
     ncLineList: Ncline[];
     attachmentGrp: number;
-    customElementsData: ChCustomData[] & RiCustomData[] & DmCustomData[],
+    customElementsData: ChCustomData[] & RiCustomData[] & DmCustomData[];
     customDataDivArray: number[];
     customElements: CustomElementDTO[];
     ncTypeListGridData: NcTypeExtDTO[];

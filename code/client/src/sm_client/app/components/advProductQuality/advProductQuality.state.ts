@@ -6,9 +6,9 @@
 /*
 import { AdvProductQualityComponent } from "./advProductQuality.component";
 
-  name: "app.advproductquality",
-  url: "/advproductquality",
-  component: AdvProductQualityComponent;
+  name: "app.advproductquality";
+  url: "/advproductquality";
+  component: AdvProductQualityComponent,
   abstract: true
 };*/
 

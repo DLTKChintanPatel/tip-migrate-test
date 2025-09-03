@@ -6,8 +6,8 @@
 /*
 import {SpecificCriteriaFormView} from './specificCriteriaFormView.component';
 
-  name: "app.specificcriteria.specificcriteriaformview",
-  url: "/specificcriteriaformview",
+  name: "app.specificcriteria.specificcriteriaformview";
+  url: "/specificcriteriaformview";
   component: SpecificCriteriaFormView
 };*/
 

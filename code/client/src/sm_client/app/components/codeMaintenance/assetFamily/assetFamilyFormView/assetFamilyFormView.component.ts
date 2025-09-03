@@ -25,7 +25,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
-    CommonModule;
+    CommonModule,
     DxCheckBoxModule
   ]
 })
@@ -99,8 +99,8 @@ export class AssetFamilyFormView extends BaseComponentController implements OnIn
         if (this.validationCheck()) {
             let params : GtToolFamilyRequestDTO = {
                 ...this.record,
-                activateFreqAdj: this.activateFreqAdj ? 'T' : 'F',
-                rstatus: this.domain.newRecord ? "A" : this.record.status,
+                activateFreqAdj: this.activateFreqAdj ? 'T' : 'F';
+                rstatus: this.domain.newRecord ? "A" : this.record.status;
                 isNew: this.domain.newRecord
             };
             if (params.revision) {

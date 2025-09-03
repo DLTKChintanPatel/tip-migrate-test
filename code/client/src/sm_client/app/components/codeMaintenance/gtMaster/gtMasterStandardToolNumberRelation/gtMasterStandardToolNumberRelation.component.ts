@@ -37,7 +37,7 @@ export interface GtStdUsedResponeDTOExtendedType extends GtStdUsedResponeDTO {
     templateUrl: './gtMasterStandardToolNumberRelation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

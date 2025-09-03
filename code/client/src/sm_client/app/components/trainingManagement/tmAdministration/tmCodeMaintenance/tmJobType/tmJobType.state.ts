@@ -6,9 +6,9 @@
 /*
 import { TmJobType }  from './tmJobType.component';
 
-  name: "app.trainingmanagement.tmjobtype",
-  url: "/tmjobtype",
-  component: TmJobType;
+  name: "app.trainingmanagement.tmjobtype";
+  url: "/tmjobtype";
+  component: TmJobType,
   abstract: true
 };*/
 

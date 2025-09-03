@@ -63,8 +63,8 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     current: any;
     customDataCaptureView: any;
     allowedOpMethods: string[];
-    attachmentGrpList: TipAttachmentSettings | null,
-    visibleAttachmentGrpList: TipAttachmentSettings | null,
+    attachmentGrpList: TipAttachmentSettings | null;
+    visibleAttachmentGrpList: TipAttachmentSettings | null;
     canEditCurrentOperationStep: boolean;
     saveDataDisable: boolean;
     recordAssetGroupsGridData: any;
@@ -73,8 +73,8 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     gridSettings: any;
     woListGridData: WorkOrderQueryResult[];
     routeListGridData: RoutingListDTO[];
-    auditTrailRouteRev: number | null,
-    maxRouteRev: number | null,
+    auditTrailRouteRev: number | null;
+    maxRouteRev: number | null;
     planningApprovalTypeForChangeEvent: string;
 
     // 4619

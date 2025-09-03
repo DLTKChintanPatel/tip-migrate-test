@@ -6,8 +6,8 @@
 /*
 import { OperationCodeQueryComponent } from "src/sm_client/app/components/codeMaintenance/operationCode/operationCodeQuery/operationCodeQuery.component";
 
-  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodequery",
-  url: "/mdmanufacturingplanoperationcodequery",
+  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodequery";
+  url: "/mdmanufacturingplanoperationcodequery";
   component: OperationCodeQueryComponent
 };*/
 

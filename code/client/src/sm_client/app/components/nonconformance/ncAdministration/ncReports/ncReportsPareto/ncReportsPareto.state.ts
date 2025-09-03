@@ -6,8 +6,8 @@
 /*
 import {NcReportsPareto} from './ncReportsPareto.component';
 
-  name: "app.ncreports.ncreportspareto",
-  url: "/ncreportspareto",
+  name: "app.ncreports.ncreportspareto";
+  url: "/ncreportspareto";
   component: NcReportsPareto
 };*/
 

@@ -32,7 +32,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         FormsModule,
         TipDownloadFileComponent,
         SkillLevelFindFormComponent,
-        PersonnelIdFindFormComponent;
+        PersonnelIdFindFormComponent,
         LoginIdFindFormComponent
     ]    
   })

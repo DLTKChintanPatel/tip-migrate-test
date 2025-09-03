@@ -50,7 +50,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     AssetNumberFindFormComponent,
     PoNumberFindFormComponent,
     CategoryCodeFindFormComponent,
-    TipLinkedNcCreationPromptComponent;
+    TipLinkedNcCreationPromptComponent,
     DxHtmlEditorModule
   ]
 })

@@ -69,13 +69,13 @@ interface CmProcessingRecord extends ExtendedCmRecord {
     changeDispositionList?: TipQaDropDownSelectOptions[],
     changeClassificationList?: TipQaDropDownSelectOptions[],
     changePriorityList?: TipQaDropDownSelectOptions[],
-    processingComment?: string;
-    changeDescComment?: string;
-    reasonForChangeComment?: string;
-    dmStatus?: string;
-    ncStatus?: string;
-    caStatus?: string;
-    chStatus?: string;
+    processingComment?: string,
+    changeDescComment?: string,
+    reasonForChangeComment?: string,
+    dmStatus?: string,
+    ncStatus?: string,
+    caStatus?: string,
+    chStatus?: string,
     cmNumStatus?: string
 }
 
@@ -88,7 +88,7 @@ interface CmProcessingRecord extends ExtendedCmRecord {
         GridComponent,
         FormsModule,
         TipDownloadFileComponent,
-        TipZoomMemoFormComponent;
+        TipZoomMemoFormComponent,
         TipAttachmentBarComponent
     ]    
 })

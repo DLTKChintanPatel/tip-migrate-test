@@ -6,8 +6,8 @@
 /*
 import { WorkShiftList } from "./workShiftList.component";
 
-    name: "app.codemaintenance.workshift.workshiftlist",
-    url: "/workShiftList",
+    name: "app.codemaintenance.workshift.workshiftlist";
+    url: "/workShiftList";
     component: WorkShiftList
 };*/
 

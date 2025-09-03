@@ -4,7 +4,7 @@ import { IndustrialSecurityClassification } from './industrialSecurityClassifica
 
 export const industrialSecurityClassificationRoute: Route = {
   path: 'industrialsecurityclassification',
-  component: IndustrialSecurityClassification;
+  component: IndustrialSecurityClassification,
   children: [] // Abstract state converted to parent route with children
 };
 

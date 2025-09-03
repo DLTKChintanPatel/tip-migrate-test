@@ -55,7 +55,7 @@ export interface chPwadminExtended extends Omit<ChPwadmin, chPwadminBooleanKeys>
     templateUrl: './complaintHandlingModule.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })

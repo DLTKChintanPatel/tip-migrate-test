@@ -20,7 +20,7 @@ import {
     templateUrl: 'operationToCommonQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]    
 })

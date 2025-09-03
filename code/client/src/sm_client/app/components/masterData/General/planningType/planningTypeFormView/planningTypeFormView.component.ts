@@ -19,7 +19,7 @@ import { GPlanningTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
 	templateUrl: './planningTypeFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],  })
 export class PlanningTypeFormView extends PlanningTypeCommonController implements OnInit, OnDestroy {

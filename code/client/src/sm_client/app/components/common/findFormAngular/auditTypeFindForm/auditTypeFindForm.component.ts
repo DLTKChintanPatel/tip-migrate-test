@@ -21,7 +21,7 @@ import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model
         CommonModule,
         FindFormButtonRowComponent,
         FormsModule,
-        FindFormComponent;
+        FindFormComponent,
         FindFormGridComponent
     ]
 })
@@ -63,39 +63,39 @@ export class AuditTypeFindFormComponent implements OnInit {
         // Add grid columns here
         let columns: TipGridColumn[]= [
             {
-                alignment: 'center',
-                dataField: 'auditTypeCode',
+                alignment: 'center';
+                dataField: 'auditTypeCode';
                 caption: this.lang.AUDIT_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'typeDesc',
+                alignment: 'center';
+                dataField: 'typeDesc';
                 caption: this.lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'typeRev',
+                alignment: 'center';
+                dataField: 'typeRev';
                 caption: this.lang.REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
+                alignment: 'center';
+                dataField: 'whoModified';
                 caption: this.lang.REVISED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'revDate',
-                dataType: 'date',
+                alignment: 'center';
+                dataField: 'revDate';
+                dataType: 'date';
                 caption: this.lang.DATE_REVISED
             },
             {
-                alignment: 'center',
-                dataField: 'typeAdmin',
+                alignment: 'center';
+                dataField: 'typeAdmin';
                 caption: this.lang.ADMINISTRATOR
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: this.lang.BUSINESS_UNIT
             }
     ];
@@ -107,8 +107,8 @@ export class AuditTypeFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params : AmTypeFindFormRequestDTO = {
-            auditTypeCode: this.findFormData.auditType,
-            typeDesc: this.findFormData.description,
+            auditTypeCode: this.findFormData.auditType;
+            typeDesc: this.findFormData.description;
             businessUnit: this.userData.businessUnit
         };
 

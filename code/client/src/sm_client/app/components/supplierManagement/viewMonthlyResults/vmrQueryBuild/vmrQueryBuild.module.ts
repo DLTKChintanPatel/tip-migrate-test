@@ -17,7 +17,7 @@ import { SurveyApprovalFindFormModule } from 'src/sm_client/app/components/commo
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-    imports: [TipTrimSpaceModule, CommonModule;
+    imports: [TipTrimSpaceModule, CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         FormsModule, SupplierFindFormModule,

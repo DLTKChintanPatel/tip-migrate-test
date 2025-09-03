@@ -7,8 +7,8 @@
 'use strict';
 import { DocumentManagement } from "./documentManagement.component";
 
-  name: "app.documentmanagement",
-  url: "/documentmanagement",
+  name: "app.documentmanagement";
+  url: "/documentmanagement";
   component: DocumentManagement
 };*/
 

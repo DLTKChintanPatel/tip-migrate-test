@@ -30,7 +30,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     templateUrl: './smQualitativeAnalysis.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipAttachmentBarComponent,        GridComponent,        FormsModule
     ]    
 })
@@ -484,15 +484,15 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                 paramTypeCode: null;
                 partAssetNum: null;
                 critTaskSerial: null;
-                attachBarName: "Qualitative Comments",
+                attachBarName: "Qualitative Comments";
                 seqSuppNum: this.domain.currentSupplier.supplier
             }
             if (!prevRow || savedRow.attachmentGrp != prevRow.attachmentGrp) {
                 this.commentAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevRow ? prevRow.attachmentGrp : 0,
-                    attachmentGrp: savedRow.attachmentGrp,
-                    moduleType: this.commentAttachment.settings.moduleType,
-                    businessUnit: this.commentAttachment.settings.businessUnit,
+                    prevAttachGrp: prevRow ? prevRow.attachmentGrp : 0;
+                    attachmentGrp: savedRow.attachmentGrp;
+                    moduleType: this.commentAttachment.settings.moduleType;
+                    businessUnit: this.commentAttachment.settings.businessUnit;
                     ...additionalDmWhereUsedData
                 });
             }

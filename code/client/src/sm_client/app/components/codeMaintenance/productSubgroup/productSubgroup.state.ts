@@ -4,7 +4,7 @@ import { ProductSubgroup } from './productSubgroup.component';
 
 export const productSubgroupRoute: Route = {
   path: 'productsubgroup',
-  component: ProductSubgroup;
+  component: ProductSubgroup,
   children: [] // Abstract state converted to parent route with children
 };
 

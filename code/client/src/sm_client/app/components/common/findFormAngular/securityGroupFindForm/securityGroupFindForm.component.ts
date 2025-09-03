@@ -22,7 +22,7 @@ import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acS
         FindFormComponent,
         FindFormGridComponent,
         FindFormButtonRowComponent,        
-        DxCheckBoxModule;
+        DxCheckBoxModule,        
         FormsModule
     ]
 })

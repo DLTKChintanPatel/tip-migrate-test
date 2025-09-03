@@ -6,8 +6,8 @@
 /*
 import {CmEscalationFormView} from './cmEscalationFormView.component';
 
-  name: "app.cmescalation.cmescalationformview",
-  url: "/cmescalationformview",
+  name: "app.cmescalation.cmescalationformview";
+  url: "/cmescalationformview";
   component: CmEscalationFormView
 };*/
 

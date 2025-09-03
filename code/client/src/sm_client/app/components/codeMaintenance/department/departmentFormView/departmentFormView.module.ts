@@ -14,7 +14,7 @@ import {DxCheckBoxModule} from 'devextreme-angular';
         TipTrimSpaceModule,
         CommonModule,
         DxCheckBoxModule,
-        TipAttributeDirectivesModule;
+        TipAttributeDirectivesModule,
         DepartmentFormView]
 })
 class DepartmentFormViewModule { }

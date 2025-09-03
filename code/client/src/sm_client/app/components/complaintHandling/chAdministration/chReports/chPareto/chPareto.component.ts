@@ -27,7 +27,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 	templateUrl: './chPareto.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipDownloadFileComponent,        TipDateFieldModule,        FormsModule
     ]    
 })

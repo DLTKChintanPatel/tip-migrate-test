@@ -13,7 +13,7 @@ import { DownloadModuleTypeSettingsModule } from 'src/sm_client/app/components/d
     imports: [
         CommonModule,
         GridModule,
-        DownloadModuleTypeSettingsModule;
+        DownloadModuleTypeSettingsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

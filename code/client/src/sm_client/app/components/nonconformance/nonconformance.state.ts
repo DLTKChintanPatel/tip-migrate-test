@@ -6,9 +6,9 @@
 /*
 import { NonconformanceComponent } from "./nonconformance.component";
 
-  name: "app.nonconformance",
-  url: "/nonconformance",
-  component: NonconformanceComponent;
+  name: "app.nonconformance";
+  url: "/nonconformance";
+  component: NonconformanceComponent,
   abstract: true
 };*/
 

@@ -195,7 +195,7 @@ import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components
         ItemMasterControlFindFormComponent,
         InventoryItemNumberFindFormComponent,
         TipSfeClockComponent,
-        SpecInstComponent;
+        SpecInstComponent,
         TipSfeIncompleteOperationComponent
     ]
 })
@@ -244,19 +244,19 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     laborType: string = "REG";
     toolNumEntry: ToolNumberEntryType = {"toolNum": "", "toolNumDesc": "", "toolBeingValidated": false};
     witnessAuthenticated: boolean;
-    canCreateConfig: boolean = true,
-    printOneReportForEachSerial: boolean = false,
-    lowerLevelRowsSelected: boolean = false,
-    disableDeletePieceRow: boolean = true,
-    targetRow: any = null,
-    maxSequence: number = null,
+    canCreateConfig: boolean = true;
+    printOneReportForEachSerial: boolean = false;
+    lowerLevelRowsSelected: boolean = false;
+    disableDeletePieceRow: boolean = true;
+    targetRow: any = null;
+    maxSequence: number = null;
     sfeIPAccess: boolean;
     sfeNCAccess: boolean;
     sfeTestAccess: boolean;
     snTcAccess: boolean;
     allowQEPartFind: boolean;
-    witnessComments: string = "",
-    witnessQuantity: number = 0,
+    witnessComments: string = "";
+    witnessQuantity: number = 0;
     witnessSerialSet: boolean = false,
     originalWitnessedList: string[] = [],
     originalNonWitnessedList: string[] = [],
@@ -362,7 +362,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     invItemNumberGridConfig: TipGridConfig<MaterialAllocationDTO>;
     timeLapseInfoGridConfig: TipGridConfig<any>;
     materialExpirViewOverrideGridConfig: TipGridConfig<any>;
-    materialExpirViewOverrideGridData: DataSegmentSupOverride[] | MaterialExpirSupOverride[],
+    materialExpirViewOverrideGridData: DataSegmentSupOverride[] | MaterialExpirSupOverride[];
     traceableItemSelected: string;
     valueSelected: string;
     selectedInventoryItemNumber: string;
@@ -371,7 +371,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     pieceLevelElementsConfigGenericName: string;
     pieceLevelElementsGridConfig: TipGridConfig<any>;
     pieceLevelGridDataChanged: boolean;
-    currentSelectedViewOverrideRecord: DataSegmentSupOverride | MaterialExpirSupOverride,
+    currentSelectedViewOverrideRecord: DataSegmentSupOverride | MaterialExpirSupOverride;
     gridcanedit: boolean;
     mapSource: any;
     snSetup: SnSetupDTO;
@@ -1408,7 +1408,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
         for (let i = 0; i < QEBase.length; i++) {
             let entry: BasicDropdownElement = {
-                id: QEBase[i].key,
+                id: QEBase[i].key;
                 name: lang[QEBase[i].display]
             };
             this.domain.QEChoices.push(entry);
@@ -9737,7 +9737,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         });
     }
 
-    getSavedElementsInstDataByMinStepSn(minStepSn: number, elementIdList: number[], snTransHistSn: number;
+    getSavedElementsInstDataByMinStepSn(minStepSn: number, elementIdList: number[], snTransHistSn: number,
                                         groupManagementInfo?: OperationStepBatchDTO): void {
         if (minStepSn) {
             let params: CustomElementGetSaveDataRequestDTO = {
@@ -12187,7 +12187,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     openPersonApprovalGroupModal(): void {
         this.domain.reassignFindFormSettings = {
-            fromModule: "SINGLE_LOGIN_OR_APPROVAL_GROUP",
+            fromModule: "SINGLE_LOGIN_OR_APPROVAL_GROUP";
             approvalOnly: false;
             selectionModeMultiple: false;
             thisContext: this
@@ -12349,7 +12349,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return this.domain.sfeSerialListingForGroupCreationGridData && this.domain.sfeSerialListingForGroupCreationGridData.length > 0;
     }
 
-    validateLessSerialNumberInWorkOrderForGroupManagement(workOrderInput: string;
+    validateLessSerialNumberInWorkOrderForGroupManagement(workOrderInput: string,
             groupManagementCandidateDetailInfo: OpCodeSpecificSerializedGroupCreateInfoDTO[]): string {
         let specificWorkOrderCandidates = groupManagementCandidateDetailInfo.filter(candidateDetail => candidateDetail.workOrder.workOrder == workOrderInput);
         if (lodash.size(specificWorkOrderCandidates) > 0) {
@@ -12616,11 +12616,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             let prevLowerLevel = this.domain.tcLowerLevelListCopy?.find(row => row.llsn == savedLowerLevel.llsn);
             if (!prevLowerLevel || savedLowerLevel.attachmentGrp != prevLowerLevel.attachmentGrp) {
                 this.lowerLevelAttachmentComponent.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevLowerLevel ? prevLowerLevel.attachmentGrp : 0,
-                    attachmentGrp: savedLowerLevel.attachmentGrp,
-                    moduleType:    this.lowerLevelAttachmentComponent.settings.moduleType,
-                    businessUnit:  this.lowerLevelAttachmentComponent.settings.businessUnit,
-                    partAssetNum:  savedLowerLevel.llPartNumber,
+                    prevAttachGrp: prevLowerLevel ? prevLowerLevel.attachmentGrp : 0;
+                    attachmentGrp: savedLowerLevel.attachmentGrp;
+                    moduleType:    this.lowerLevelAttachmentComponent.settings.moduleType;
+                    businessUnit:  this.lowerLevelAttachmentComponent.settings.businessUnit;
+                    partAssetNum:  savedLowerLevel.llPartNumber;
                     attachBarName: "Lower Level Comments"
                 });
             }

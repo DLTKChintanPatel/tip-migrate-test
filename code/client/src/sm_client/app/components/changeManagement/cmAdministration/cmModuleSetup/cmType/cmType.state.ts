@@ -6,9 +6,9 @@
 /*
 import { CmTypeComponent } from "./cmType.component";
 
-  name: "app.cmtype",
-  url: "/cmtype",
-  component: CmTypeComponent;
+  name: "app.cmtype";
+  url: "/cmtype";
+  component: CmTypeComponent,
   abstract: true
 };*/
 

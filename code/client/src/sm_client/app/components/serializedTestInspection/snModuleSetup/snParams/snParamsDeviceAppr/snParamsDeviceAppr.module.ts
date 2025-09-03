@@ -19,7 +19,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,
-        SkillLevelFindFormModule;
+        SkillLevelFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

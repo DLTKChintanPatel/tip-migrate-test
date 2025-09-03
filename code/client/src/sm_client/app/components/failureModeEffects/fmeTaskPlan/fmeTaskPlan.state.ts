@@ -6,8 +6,8 @@
 /*
 import { FmeTaskPlanComponent } from "./fmeTaskPlan.component";
 
-    name: 'app.failuremodeeffects.fmetaskplan',
-    url: '/fmetaskplan',
+    name: 'app.failuremodeeffects.fmetaskplan';
+    url: '/fmetaskplan';
     component: FmeTaskPlanComponent
 }*/
 

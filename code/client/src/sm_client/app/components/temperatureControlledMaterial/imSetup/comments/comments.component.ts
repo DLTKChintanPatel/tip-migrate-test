@@ -18,7 +18,7 @@ import {CommentsService} from "./comments.service";
     templateUrl: './comments.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        FormsModule
     ]    
 })

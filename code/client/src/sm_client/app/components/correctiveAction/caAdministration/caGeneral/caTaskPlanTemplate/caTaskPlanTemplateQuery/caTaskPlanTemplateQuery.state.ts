@@ -6,8 +6,8 @@
 /*
 import {CaTaskPlanTemplateQuery} from './caTaskPlanTemplateQuery.component';
 
-  name: "app.cataskplantemplate.cataskplantemplatequery",
-  url: "/cataskplantemplatequery",
+  name: "app.cataskplantemplate.cataskplantemplatequery";
+  url: "/cataskplantemplatequery";
   component: CaTaskPlanTemplateQuery
 };*/
 

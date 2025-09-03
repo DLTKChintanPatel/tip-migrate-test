@@ -100,7 +100,7 @@ type CriteriaMemoType = {
 @Component({
     selector: 'audit-result',
     templateUrl: './auditResult.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         TipDateFieldModule,
@@ -114,7 +114,7 @@ type CriteriaMemoType = {
         ReassigneeFindFormComponent,
         DataSegmentFindFormComponent,
         TipQaUiComponent,
-        TipAdminUiDrawerComponent;
+        TipAdminUiDrawerComponent,
         TipQaUiLabelComponent
     ],})
 export class AuditResultComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -2594,21 +2594,21 @@ export class AuditResultComponent extends AuditProcessCommonController implement
             let attachListToCombine: AttachmentRequestDTO[] = [];
             if (this.auditCriteriaAndDetails.amType.passCritInstToCa == 'T') {
                 let attachment = {
-                    attachmentGrp: criteriaList[i].amResult ? criteriaList[i].amResult.instAttachmentGrp : 0,
-                    businessUnit: criteriaList[i].amResult ? criteriaList[i].amResult.businessUnit : "",
+                    attachmentGrp: criteriaList[i].amResult ? criteriaList[i].amResult.instAttachmentGrp : 0;
+                    businessUnit: criteriaList[i].amResult ? criteriaList[i].amResult.businessUnit : "";
                     moduleType: "AM"
                 };
                 attachListToCombine.push(attachment);
 
                 attachment = {
-                    attachmentGrp: criteriaList[i].amResult ? criteriaList[i].amResult.resultAttachmentGrp : 0,
-                    businessUnit: criteriaList[i].amResult ? criteriaList[i].amResult.businessUnit : "",
+                    attachmentGrp: criteriaList[i].amResult ? criteriaList[i].amResult.resultAttachmentGrp : 0;
+                    businessUnit: criteriaList[i].amResult ? criteriaList[i].amResult.businessUnit : "";
                     moduleType: "AM"
                 }
                 attachListToCombine.push(attachment);
                 let list: CombineAttachmentRequestDTO = {
                     attachListToCombine: attachListToCombine;
-                    destBusinessUnit: criteriaList[i].amResult? criteriaList[i].amResult.businessUnit : "",
+                    destBusinessUnit: criteriaList[i].amResult? criteriaList[i].amResult.businessUnit : "";
                     destModuleType: "CA"
                 }
                 allAttachListToCombine.push(list);
@@ -2739,10 +2739,10 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 this.reassignmentSiteCode = this.uiDataSource.siteCode;
                 let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.domain.amRecord.supplier, this.domain.amRecord.siteCode, true, true, true);
                 this.reassignFindFormSettings = {
-                    fromModule: "AM",
-                    approvalOnly: false,
-                    supplierRestObj;
-                    parentType: this.uiDataSource.auditType,
+                    fromModule: "AM";
+                    approvalOnly: false;
+                    supplierRestObj,
+                    parentType: this.uiDataSource.auditType;
                     showCCLoginFld: false
                 }
                 this.reassigneeFindForm.loadComponent().then(component => {

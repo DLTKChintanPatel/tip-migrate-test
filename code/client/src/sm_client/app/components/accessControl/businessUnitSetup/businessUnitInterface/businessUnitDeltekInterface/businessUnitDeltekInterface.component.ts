@@ -12,7 +12,7 @@ import { BusinessUnitDeltekInterfaceService } from "./businessUnitDeltekInterfac
     templateUrl: './businessUnitDeltekInterface.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

@@ -122,7 +122,7 @@ export class ConsumableItemDomain extends EventQueueService<ConsumableItemDomain
 
     getNewRecord(userData: any) {
         return {
-            businessUnit: userData.businessUnit,
+            businessUnit: userData.businessUnit;
             active: true
         };
     }

@@ -6,8 +6,8 @@
 /*
 import {MassDocReassignmentFormView} from './massDocReassignmentFormView.component';
 
-  name: "app.massdocreassignment.massdocreassignmentformview",
-  url: "/massdocreassignmentformview",
+  name: "app.massdocreassignment.massdocreassignmentformview";
+  url: "/massdocreassignmentformview";
   component: MassDocReassignmentFormView
 };*/
 

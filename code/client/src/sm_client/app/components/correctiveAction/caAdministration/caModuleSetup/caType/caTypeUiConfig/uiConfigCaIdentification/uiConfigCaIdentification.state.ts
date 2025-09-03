@@ -6,8 +6,8 @@
 /*
 import { CaIdentificationComponent } from "src/sm_client/app/components/correctiveAction/caIdentification/caIdentification.component";
 
-  name: "app.catype.catypeuiconfig.caidentification",
-  url: "/caidentification",
+  name: "app.catype.catypeuiconfig.caidentification";
+  url: "/caidentification";
   component: CaIdentificationComponent
 };*/
 

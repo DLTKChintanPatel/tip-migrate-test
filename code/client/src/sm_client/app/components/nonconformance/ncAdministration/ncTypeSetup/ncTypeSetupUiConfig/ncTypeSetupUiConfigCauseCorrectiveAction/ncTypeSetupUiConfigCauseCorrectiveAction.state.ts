@@ -6,8 +6,8 @@
 /*
 import { NcCauseCorrectiveActionComponent } from 'src/sm_client/app/components/nonconformance/ncCauseCorrectiveAction/ncCauseCorrectiveAction.component';
 
-  name: "app.nctypesetup.nctypesetupuiconfig.causecorrectiveaction",
-  url: "/causecorrectiveaction",
+  name: "app.nctypesetup.nctypesetupuiconfig.causecorrectiveaction";
+  url: "/causecorrectiveaction";
   component: NcCauseCorrectiveActionComponent
 };*/
 

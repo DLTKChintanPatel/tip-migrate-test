@@ -18,7 +18,7 @@ import { FormsModule } from '@angular/forms';
     templateUrl: './inspectionLevelFormView.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceFormViewComponent;
+        GenericCodeMaintenanceFormViewComponent,
         FormsModule
     ]
 })
@@ -85,7 +85,7 @@ export class InspectionLevelFormView extends BaseComponentController {
                 inspectionLevel: {
                     ...this.record
                 },
-                businessUnit: this.userData.businessUnit,
+                businessUnit: this.userData.businessUnit;
                 isNew: this.domain.newRecord
             };
     

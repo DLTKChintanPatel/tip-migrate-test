@@ -6,8 +6,8 @@
 /*
 import {AssetStatusFormView} from './assetStatusFormView.component';
 
-  name: "app.codemaintenance.assetstatus.assetstatusformview",
-  url: "/assetstatusformview",
+  name: "app.codemaintenance.assetstatus.assetstatusformview";
+  url: "/assetstatusformview";
   component: AssetStatusFormView
 };*/
 

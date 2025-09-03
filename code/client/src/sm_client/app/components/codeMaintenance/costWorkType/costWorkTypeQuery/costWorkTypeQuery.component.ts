@@ -42,8 +42,8 @@ export class CostWorkTypeQuery extends BaseComponentController {
     queryData() {
         let params: CostWorkTypeListRequestDTO = {
             costWorkType: this.domain.userData.costWorkType ? {
-                costWorkType: this.domain.userData.costWorkType,
-                costWorkTypeDesc: this.domain.userData.costWorkTypeDesc,
+                costWorkType: this.domain.userData.costWorkType;
+                costWorkTypeDesc: this.domain.userData.costWorkTypeDesc;
                 businessUnit: this.userData.businessUnit
             } !: undefined;
             businessUnit: this.userData.businessUnit

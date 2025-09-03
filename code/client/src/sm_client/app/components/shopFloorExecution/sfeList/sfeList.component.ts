@@ -44,7 +44,7 @@ import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/uti
         CommonModule,
         GridComponent,
         FormsModule,
-        SfeQueryBuilderComponent;
+        SfeQueryBuilderComponent,
         TipConditionFormatComponent
     ]
 })
@@ -1368,7 +1368,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 this.domain.clockStatePromise.then(() => {
                     this.domain.setQueryType("SFE_WO");
                     let queryParams: SfeDefaultQueryType = {
-                        queryType: "SFE_WO",
+                        queryType: "SFE_WO";
                         doRun: runDefault
                     }
                     this.sfeQueryBuilderComponet.defaultSFEQueryPopup(queryParams);

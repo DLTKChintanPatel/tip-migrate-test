@@ -33,7 +33,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDateFieldModule,
         DxHtmlEditorModule,
         FormsModule,
-        CustomerFindFormComponent;
+        CustomerFindFormComponent,
         TipInfoDrilldownComponent
     ],})
 export class AssetTransactionFormViewComponent extends BaseComponentController implements OnInit, OnDestroy {

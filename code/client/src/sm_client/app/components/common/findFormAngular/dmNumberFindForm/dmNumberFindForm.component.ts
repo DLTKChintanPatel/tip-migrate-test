@@ -20,7 +20,7 @@ import { FindFormDmNumberRecordDTO } from 'src/sm_client/app/common/dataservice/
         CommonModule,
         FormsModule,
         FindFormButtonRowComponent,
-        FindFormComponent;
+        FindFormComponent,
         FindFormGridComponent
     ]
 })

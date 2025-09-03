@@ -6,9 +6,9 @@
 /*
 import { NcApprovalsComponent } from "./ncApprovals.component";
 
-  name: "app.nonconformance.ncapprovals",
-  url: "/ncapprovals",
-  component: NcApprovalsComponent;
+  name: "app.nonconformance.ncapprovals";
+  url: "/ncapprovals";
+  component: NcApprovalsComponent,
   params: {
     "canAutoProcess": null,
     "reverse":        false

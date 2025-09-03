@@ -7,8 +7,8 @@
 'use strict';
 import { WorkInstructionStepRelationComponent } from "./workInstructionStepRelation.component";
 
-  name: "app.workinstruction.workinstructionsteprelation",
-  url: "/workinstructionsteprelation",
+  name: "app.workinstruction.workinstructionsteprelation";
+  url: "/workinstructionsteprelation";
   component: WorkInstructionStepRelationComponent
 };*/
 

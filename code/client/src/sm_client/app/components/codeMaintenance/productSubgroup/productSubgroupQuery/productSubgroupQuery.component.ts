@@ -17,7 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './productSubgroupQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })
@@ -58,7 +58,7 @@ export class ProductSubgroupQuery extends ProductSubgroupCommonController implem
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.userData = {
             usingChildren: false;
-            productSubgroup: "",
+            productSubgroup: "";
             productSubgroupDesc: ""
         };
         this.domain.active = true;

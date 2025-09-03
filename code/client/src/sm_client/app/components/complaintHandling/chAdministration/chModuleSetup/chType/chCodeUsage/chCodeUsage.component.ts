@@ -16,7 +16,7 @@ import { ChCodeUsageService } from './chCodeUsage.service';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
 })

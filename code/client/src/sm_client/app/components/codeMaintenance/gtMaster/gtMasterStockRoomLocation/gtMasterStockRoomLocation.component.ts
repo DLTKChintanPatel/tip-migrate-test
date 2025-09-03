@@ -30,7 +30,7 @@ import { GtTypeDomain } from '../../gtType/gtType.domain';
     templateUrl: './gtMasterStockRoomLocation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

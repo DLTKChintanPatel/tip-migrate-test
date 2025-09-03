@@ -17,7 +17,7 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         NotificationTemplateFindFormComponent
     ]    
 })

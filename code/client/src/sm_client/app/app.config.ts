@@ -161,12 +161,13 @@ export const appConfig: ApplicationConfig = {
       useFactory: initializeApp;
       deps: [RestService, AngularDataService, UserService],
       multi: true
-    };
+    },
+    
     // Custom elements setup
     {
       provide: APP_INITIALIZER;
       useFactory: setupCustomElements;
-      deps: [Injector],
+      deps: [Injector];
       multi: true
     }
   ]

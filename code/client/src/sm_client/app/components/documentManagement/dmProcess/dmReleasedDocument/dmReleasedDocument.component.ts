@@ -24,12 +24,12 @@ import { Router } from '@angular/router';
 @Component({
     selector: 'dm-released-document',
     templateUrl: './dmReleasedDocument.html',
-    standalone: true,
+    standalone: true;
     imports: [
     TipTreeListComponent,
     FormsModule,
     CommonModule,
-    TipNodeViewComponent;
+    TipNodeViewComponent,
     TipDownloadFileComponent
   ]
 })

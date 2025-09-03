@@ -135,8 +135,8 @@ export class InspectionLevelDomain extends EventQueueService<InspectionLevelDoma
 
     getNewRecord(userData: any) {
         return {
-            businessUnit: userData.businessUnit,
-            whoModified: userData.loginId,
+            businessUnit: userData.businessUnit;
+            whoModified: userData.loginId;
             tipDefault: 'F'
         };
     }

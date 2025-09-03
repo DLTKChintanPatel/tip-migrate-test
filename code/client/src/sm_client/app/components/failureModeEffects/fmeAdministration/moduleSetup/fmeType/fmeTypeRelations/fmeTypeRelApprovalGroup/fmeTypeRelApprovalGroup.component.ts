@@ -27,7 +27,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
     templateUrl: './fmeTypeRelApprovalGroup.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

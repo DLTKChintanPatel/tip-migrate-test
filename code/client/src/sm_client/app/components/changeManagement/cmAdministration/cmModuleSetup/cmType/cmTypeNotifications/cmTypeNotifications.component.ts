@@ -15,7 +15,7 @@ import { CmTypeNotificationsService } from "./cmTypeNotifications.svc";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
 })

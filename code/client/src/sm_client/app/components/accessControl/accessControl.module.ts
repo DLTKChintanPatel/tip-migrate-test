@@ -22,7 +22,7 @@ import { AcSecurityGroupModule } from "./acAdministration/acGeneral/acSecurityGr
         AcSecurityGroupModule,
         GlobalProductParametersModule,
         ImportExportBuSettingsModule,
-        ServerLogMaintenanceModule;
+        ServerLogMaintenanceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
             {

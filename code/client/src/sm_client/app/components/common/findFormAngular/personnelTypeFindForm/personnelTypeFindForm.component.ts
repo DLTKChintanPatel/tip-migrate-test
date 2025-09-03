@@ -20,7 +20,7 @@ import { TmPersonnelType } from 'src/sm_client/app/common/dataservice/domain/tmP
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,
         FormsModule
     ]
 }) 

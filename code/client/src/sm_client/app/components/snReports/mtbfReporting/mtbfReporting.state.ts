@@ -6,8 +6,8 @@
 /*
 import {MtbfReporting} from './mtbfReporting.component';
 
-  name: "app.snreports.mtbfreporting",
-  url: "/mtbfreporting",
+  name: "app.snreports.mtbfreporting";
+  url: "/mtbfreporting";
   component: MtbfReporting
 };*/
 

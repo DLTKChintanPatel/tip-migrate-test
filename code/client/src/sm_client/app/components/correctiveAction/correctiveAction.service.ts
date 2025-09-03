@@ -195,7 +195,7 @@ export class CorrectiveActionService {
                 "caption": lang.SUBSCRIPTION_IDENTIFIER,
                 "lookup": {
                     dataSource: subscriptionIdentList;
-                    valueExpr: 'subscriptionIdent',
+                    valueExpr: 'subscriptionIdent';
                     displayExpr: 'subscriptionIdent'
                 }
             },

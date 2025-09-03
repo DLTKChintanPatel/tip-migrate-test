@@ -118,7 +118,7 @@ interface ExtendedNcDispositionManager extends NonconformanceDispositionManagerD
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         DxCheckBoxModule,
-        FormsModule;
+        FormsModule,
         GridComponent
     ]    
 })
@@ -1000,8 +1000,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
 	drilldownRevisedBy(): void {
         this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                drilldownValue: this.ncLineItem.loginid,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                drilldownValue: this.ncLineItem.loginid;
                 businessUnit: this.ncRecord.businessUnit
             });
     }
@@ -2766,7 +2766,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                         const supplierRestObj = this.getRestrictSupplierParamInfoObj(this.ncRecord.ncSupplier, this.ncRecord.siteCode, 
                             this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         this.reassignFindFormSettings = {
-                            fromModule: "NC_APPROVALS",
+                            fromModule: "NC_APPROVALS";
                             approvalOnly: false;
                             selectionModeMultiple: false;
                             supplierRestObj: supplierRestObj
@@ -6313,31 +6313,31 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             let prevLine = this.ncDataCopy.nclinesD?.find(row => row.nclineDPk == savedLine.nclineDPk);
             if (dispositionAttachment && (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp)) {
                 let tempObjForDmWhereDTO = {
-                    moduleType:     dispositionAttachment.settings.moduleType,
-                    businessUnit:   dispositionAttachment.settings.businessUnit,
-                    partAssetNum:   this.domain.ncData.ncPn,
+                    moduleType:     dispositionAttachment.settings.moduleType;
+                    businessUnit:   dispositionAttachment.settings.businessUnit;
+                    partAssetNum:   this.domain.ncData.ncPn;
                     critTaskSerial: null;
                     seqSuppNum:     this.ncRecord.ncsn.toString(), 
                     attachBarName:  "Instruction"
                 };
                 dispositionAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
-                    attachmentGrp: savedLine.attachmentGrp ?? 0,
+                    prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0;
+                    attachmentGrp: savedLine.attachmentGrp ?? 0;
                     ...tempObjForDmWhereDTO
                 });
             }
             if (investigationAttachment && (!prevLine || savedLine.attachmentGrpInvestigation != prevLine.attachmentGrpInvestigation)) {
                 let tempObjForDmWhereDTO = {
-                    moduleType:     investigationAttachment.settings.moduleType,
-                    businessUnit:   investigationAttachment.settings.businessUnit,
-                    partAssetNum:   this.domain.ncData.ncPn,
+                    moduleType:     investigationAttachment.settings.moduleType;
+                    businessUnit:   investigationAttachment.settings.businessUnit;
+                    partAssetNum:   this.domain.ncData.ncPn;
                     critTaskSerial: null;
                     seqSuppNum:     this.ncRecord.ncsn.toString(), 
                     attachBarName:  "Disposition Investigation"
                 };
                 investigationAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevLine ? prevLine.attachmentGrpInvestigation : 0,
-                    attachmentGrp: savedLine.attachmentGrpInvestigation ?? 0,
+                    prevAttachGrp: prevLine ? prevLine.attachmentGrpInvestigation : 0;
+                    attachmentGrp: savedLine.attachmentGrpInvestigation ?? 0;
                     ...tempObjForDmWhereDTO
                 });
             }
@@ -6349,9 +6349,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncTaskPlanTemplateAttachment.settings.dmWhereUsedDTOList = [];
         for (let savedRow of ncTaskPlanGridData) {
             this.ncTaskPlanTemplateAttachment.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp:  0;
-                attachmentGrp: savedRow.attachGrpTaskPlan,
-                moduleType:    this.ncTaskPlanTemplateAttachment.settings.moduleType,
+                prevAttachGrp: 0;
+                attachmentGrp: savedRow.attachGrpTaskPlan;
+                moduleType:    this.ncTaskPlanTemplateAttachment.settings.moduleType;
                 businessUnit:  this.ncTaskPlanTemplateAttachment.settings.businessUnit
             });
         }

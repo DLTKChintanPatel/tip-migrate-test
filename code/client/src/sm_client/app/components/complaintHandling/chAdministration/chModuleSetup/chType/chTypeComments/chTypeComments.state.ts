@@ -6,8 +6,8 @@
 /*
 import { ChTypeCommentsComponent } from "./chTypeComments.component";
 
-    name: 'app.chtype.chtypecomments',
-    url: '/chtypecomments',
+    name: 'app.chtype.chtypecomments';
+    url: '/chtypecomments';
     component: ChTypeCommentsComponent
 }*/
 

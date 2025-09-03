@@ -47,7 +47,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
         ReassigneeFindFormComponent,        
         TipAttachmentBarComponent,        
         DxHtmlEditorModule,        
-        FormsModule;
+        FormsModule,
         GridComponent
     ]
 })
@@ -1240,8 +1240,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		if (key) {
 			datagrid.byKey(key).then(data => {
                 this.showInfoDrillDown(this.vari[0].TRANSACTED_BY, {
-					drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-					drilldownValue: data.approvedby,
+					drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+					drilldownValue: data.approvedby;
 					businessUnit: data.businessUnit
 				});
             });
@@ -1254,8 +1254,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		if (key) {
 			datagrid.byKey(key).then(data => {
                 this.showInfoDrillDown(this.vari[0].RESP_FOR_APPROVAL, {
-					drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-					drilldownValue: data.presp,
+					drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+					drilldownValue: data.presp;
 					businessUnit: data.businessUnit
 				});
             });

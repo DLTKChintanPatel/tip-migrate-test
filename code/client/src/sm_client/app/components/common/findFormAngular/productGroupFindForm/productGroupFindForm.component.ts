@@ -21,7 +21,7 @@ import { ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chPr
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,        
         FormsModule
     ]
 })
@@ -68,18 +68,18 @@ export class ProductGroupFindFormComponent implements OnInit {
         // Add grid columns here
         let columns: TipGridColumn[] = [
             {
-                alignment: 'center',
-                dataField: 'productGroup',
+                alignment: 'center';
+                dataField: 'productGroup';
                 caption: this.lang.PRODUCT_GROUP
             },
             {
-                alignment: 'center',
-                dataField: 'productGroupDesc',
+                alignment: 'center';
+                dataField: 'productGroupDesc';
                 caption: this.lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: this.lang.BUSINESS_UNIT
             }
 
@@ -92,8 +92,8 @@ export class ProductGroupFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params : FindFormProductGroupRequestDTO = {
-            description: this.findFormData.description,
-            productGroup: this.findFormData.productGroup,
+            description: this.findFormData.description;
+            productGroup: this.findFormData.productGroup;
             businessUnit: this.userData.businessUnit
         };
         this.angularDataService.findProductGroupList(params).subscribe(data =>{

@@ -21,7 +21,7 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
     templateUrl: './designAuthorityFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

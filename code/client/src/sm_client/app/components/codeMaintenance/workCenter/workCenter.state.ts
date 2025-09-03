@@ -6,9 +6,9 @@
 /*
 import {WorkCenter} from './workCenter.component';
 
-  name: "app.codemaintenance.workcenter",
-  url: "/workcenter",
-  component: WorkCenter;
+  name: "app.codemaintenance.workcenter";
+  url: "/workcenter";
+  component: WorkCenter,
   abstract: true
 };*/
 

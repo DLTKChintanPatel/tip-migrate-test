@@ -6,8 +6,8 @@
 /*
 import {TaskCodeFormView} from './taskCodeFormView.component';
 
-  name: "app.codemaintenance.taskcode.taskcodeformview",
-  url: "/taskcodeformview",
+  name: "app.codemaintenance.taskcode.taskcodeformview";
+  url: "/taskcodeformview";
   component: TaskCodeFormView
 }*/
 

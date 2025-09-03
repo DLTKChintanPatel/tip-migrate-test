@@ -4,7 +4,7 @@ import { DefectLocation } from './defectLocation.component';
 
 export const defectLocationRoute: Route = {
   path: 'defectlocation',
-  component: DefectLocation;
+  component: DefectLocation,
   children: [] // Abstract state converted to parent route with children
 };
 

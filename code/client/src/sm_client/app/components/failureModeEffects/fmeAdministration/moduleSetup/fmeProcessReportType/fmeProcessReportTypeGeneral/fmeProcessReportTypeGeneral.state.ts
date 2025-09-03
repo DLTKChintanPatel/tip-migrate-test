@@ -6,8 +6,8 @@
 /*
 import {FmeProcessReportTypeGeneral} from './fmeProcessReportTypeGeneral.component';
 
-  name: "app.fmeprocessreporttype.fmeprocessreporttypegeneral",
-  url: "/fmeprocessreporttypegeneral",
+  name: "app.fmeprocessreporttype.fmeprocessreporttypegeneral";
+  url: "/fmeprocessreporttypegeneral";
   component: FmeProcessReportTypeGeneral
 };*/
 

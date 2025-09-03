@@ -20,7 +20,7 @@ import {TipGridConfig} from "src/sm_client/app/components/tipBasicComponents/gri
     templateUrl: './customerMasterList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

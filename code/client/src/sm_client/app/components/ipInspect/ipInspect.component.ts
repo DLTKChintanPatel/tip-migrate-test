@@ -79,7 +79,7 @@ import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components
 @Component({
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,
@@ -117,7 +117,7 @@ import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components
         PartCriticalityFindFormComponent,
         ProductGroupFindFormComponent,
         ProductSubGroupFindFormComponent,
-        TipInfoDrilldownComponent;
+        TipInfoDrilldownComponent,
         TipSfeIncompleteOperationComponent
     ],  })
 export class IpInspectComponent extends IpInspectCommonController  implements OnInit, AfterViewInit, OnDestroy {
@@ -841,7 +841,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     async getPartNumberDataForSFE(woInfo) {
         let pparam: ItemMasterRequestDTO = {
-            partNumber: woInfo.partNumber,
+            partNumber: woInfo.partNumber;
             businessUnit: woInfo.businessUnit
         };
         let data = await firstValueFrom(this.ipInspectService.getItemMaster(pparam));

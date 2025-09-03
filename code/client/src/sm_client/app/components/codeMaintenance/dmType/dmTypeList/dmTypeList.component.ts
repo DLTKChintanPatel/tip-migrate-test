@@ -24,7 +24,7 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         CommonModule,
         GridComponent,
         FormsModule,
-        LanguageOptionsComponent;
+        LanguageOptionsComponent,
         DownloadModuleTypeSettingsComponent
     ]
 })

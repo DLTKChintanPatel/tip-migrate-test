@@ -19,68 +19,68 @@ export class RIInventoryMasterService {
         let columns: Array<TipGridColumn> = [
             {
 				"id": 'RIInventoryMasterGrid1',
-                alignment: 'center',
-                dataField: 'inventoryItemNumber',
+                alignment: 'center';
+                dataField: 'inventoryItemNumber';
                 caption: lang['INVENTORY_ITEM_NUMBER']
             },
             {
 				"id": 'RIInventoryMasterGrid2',
-                alignment: 'center',
-                dataField: 'partNumber',
+                alignment: 'center';
+                dataField: 'partNumber';
                 caption: lang['PART_NUMBER']
             },
             {
 				"id": 'RIInventoryMasterGrid3',
-                alignment: 'center',
-                dataField: 'lotCode',
+                alignment: 'center';
+                dataField: 'lotCode';
                 caption: lang['LOT_CODE']
             },
             {
 				"id": 'RIInventoryMasterGrid4',
-                alignment: 'center',
-                dataField: 'container',
+                alignment: 'center';
+                dataField: 'container';
                 caption: lang['CONTAINER']
             },
             {
 				"id": 'RIInventoryMasterGrid5',
-                alignment: 'center',
-                dataField: 'dateOfInventory',
+                alignment: 'center';
+                dataField: 'dateOfInventory';
                 caption: lang['DATE_OF_INVENTORY']
             },
             {
 				"id": 'RIInventoryMasterGrid6',
-                alignment: 'center',
-                dataField: 'receivedBy',
+                alignment: 'center';
+                dataField: 'receivedBy';
                 caption: lang['RECEIVED_BY']
             },
             {
 				"id": 'RIInventoryMasterGrid7',
-                alignment: 'center',
-                dataField: 'supplier',
+                alignment: 'center';
+                dataField: 'supplier';
                 caption: lang['SUPPLIER']
             },
             {
 				"id": 'RIInventoryMasterGrid8',
-                alignment: 'center',
-                dataField: 'siteCode',
+                alignment: 'center';
+                dataField: 'siteCode';
                 caption: lang['SITE_CODE']
             },
             {
 				"id": 'RIInventoryMasterGrid9',
-                alignment: 'center',
-                dataField: 'poNumber',
+                alignment: 'center';
+                dataField: 'poNumber';
                 caption: lang['PO_NUMBER']
             },
             {
 				"id": 'RIInventoryMasterGrid10',
-                alignment: 'center',
-                dataField: 'poLine',
+                alignment: 'center';
+                dataField: 'poLine';
                 caption: lang['PO_LINE_NUMBER']
             },
             {
 				"id": 'RIInventoryMasterGrid11',
-                alignment: 'center',
-                dataField: 'shelfLifeExpirationDate',
+                alignment: 'center';
+                dataField: 'shelfLifeExpirationDate';
                 caption: lang['SHELF_LIFE_EXPIRATION_DATE']
             }
         ];

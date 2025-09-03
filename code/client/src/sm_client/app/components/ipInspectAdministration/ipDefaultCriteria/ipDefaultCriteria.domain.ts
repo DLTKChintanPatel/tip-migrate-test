@@ -8,7 +8,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type IpDefaultCriteriaDomainEventType = "";
 
 export interface IpCriteriaMod extends IpCriteria {
-    isInstAttachmentRevised?: string;
+    isInstAttachmentRevised?: string,
     isDmAttachmentRevised?: string
 
 }

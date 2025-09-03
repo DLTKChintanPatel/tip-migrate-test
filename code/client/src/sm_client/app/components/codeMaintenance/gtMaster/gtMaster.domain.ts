@@ -99,7 +99,7 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     isGtMasterRecReadOnly: boolean;
     copyWizardNewRecordAssetNumber: string;
     copyWizardNewRecordList: GtMasterRequestDTO[];
-    lockedToolNum: number | string,
+    lockedToolNum: number | string;
     enablePrintLable: boolean;
     gtMaster: ExtendedGtMaster;
     allAttachmentBarSettings: TipAttachmentSettings[];
@@ -113,7 +113,7 @@ export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, a
     userHasViewAccessGtType: boolean;
     gtDescriptionList: string[];
     addCol: {[key: string]: QueryBuilderField;};
-    assetClassificationList: GtToolClass[] | GtToolClassResponseDTO[],
+    assetClassificationList: GtToolClass[] | GtToolClassResponseDTO[];
     GtMasterStnRelationData: GtStdUsedResponeDTO[];
     assetStatusList: GtStatus[];
     fedSupplyCodeList: GtFedSupplyCodeResponseDTO[];

@@ -35,7 +35,7 @@ import { EditorModule } from "@tinymce/tinymce-angular";
         TipOperationUpdateFormModule,
         GridModule,
         DxTextBoxModule,
-        EditorModule;
+        EditorModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         WorkInstructionSpecificInstructionsDataComponent

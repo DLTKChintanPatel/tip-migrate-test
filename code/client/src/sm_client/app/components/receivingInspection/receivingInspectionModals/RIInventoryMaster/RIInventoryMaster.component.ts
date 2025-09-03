@@ -19,7 +19,7 @@ import { map } from 'rxjs/operators';
     templateUrl: './RIInventoryMaster.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

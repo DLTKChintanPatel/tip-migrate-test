@@ -60,8 +60,8 @@ export class AssetFamilyQuery extends BaseComponentController implements OnInit,
     queryData(){
         // TODO: Fix hlog usage - $log.info('queryData');
         let params : GtToolFamilyRequestDTO = {
-            toolFamily: this.domain.userData.assetFamily,
-            toolFamilyDesc: this.domain.userData.assetFamilyDesc,
+            toolFamily: this.domain.userData.assetFamily;
+            toolFamilyDesc: this.domain.userData.assetFamilyDesc;
             rstatus:         this.domain.userData.active == true ? "A" !: "I";
             businessUnit: this.userData.businessUnit
         };

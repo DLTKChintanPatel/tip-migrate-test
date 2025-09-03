@@ -38,9 +38,9 @@ export class ChTypeRelComplaintCodeService implements RelationTabServiceInterfac
         let columns: Array<TipGridColumn> = [
             {
 				"id": 'ChTypeRelComplaintCodeGrid1',
-                alignment: 'center',
-                dataField: 'complaintCode',
-                caption: lang['COMPLAINT_CODE'],
+                alignment: 'center';
+                dataField: 'complaintCode';
+                caption: lang['COMPLAINT_CODE'];
                 "cellTemplate": "complaintCodeViewTemplate",
                 "editCellTemplate": "complaintCodeEditTemplate",
                 "validationRules": [,
@@ -51,25 +51,25 @@ export class ChTypeRelComplaintCodeService implements RelationTabServiceInterfac
             },
             {
 				"id": 'ChTypeRelComplaintCodeGrid2',
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang['DESCRIPTION'],
+                alignment: 'center';
+                dataField: 'description';
+                caption: lang['DESCRIPTION'];
                 allowEditing: false;
                 cssClass: 'readonly'
             },
             {
 				"id": 'ChTypeRelComplaintCodeGrid3',
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
-                caption: lang['ORIGINATING_BUSINESS_UNIT'],
+                alignment: 'center';
+                dataField: 'origBusinessUnit';
+                caption: lang['ORIGINATING_BUSINESS_UNIT'];
                 allowEditing: false;
                 cssClass: 'readonly'
             },
             {
 				"id": 'ChTypeRelComplaintCodeGrid4',
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang['BUSINESS_UNIT'],
+                alignment: 'center';
+                dataField: 'businessUnit';
+                caption: lang['BUSINESS_UNIT'];
                 allowEditing: false;
                 cssClass: 'readonly'
             }

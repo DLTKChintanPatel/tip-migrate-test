@@ -30,7 +30,7 @@ import { SpcPastResultsStandaloneModule } from "src/sm_client/app/components/sta
     imports: [
         CommonModule,
         FormsModule,
-        TipTrimSpaceModule;
+        TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         GridModule, TipInfoDrilldownModule,

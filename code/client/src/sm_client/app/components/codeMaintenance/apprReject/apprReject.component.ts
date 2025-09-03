@@ -20,7 +20,7 @@ import { map } from 'rxjs/operators';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })

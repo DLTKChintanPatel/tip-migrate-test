@@ -28,7 +28,7 @@ import { RskPotAreaOfImpact } from 'src/sm_client/app/common/dataservice/domain/
     templateUrl: './rskTypeRelPotentialAreasOfImpact.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

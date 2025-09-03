@@ -28,7 +28,7 @@ import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperati
         FindFormGridComponent,
         FindFormButtonRowComponent,        
         DxCheckBoxModule,        
-        FormsModule;
+        FormsModule,
         FindFormSaveQueryComponent
     ]
 })

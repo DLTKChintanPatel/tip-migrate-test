@@ -19,7 +19,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "src/sm_client/app/co
         CommonModule,
         FormsModule,
         TipTrimSpaceModule,
-        TipAttributeDirectivesModule;
+        TipAttributeDirectivesModule,
         // PoNumberFindFormModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,

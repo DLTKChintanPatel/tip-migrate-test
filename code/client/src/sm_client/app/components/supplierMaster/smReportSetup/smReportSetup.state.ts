@@ -7,8 +7,8 @@
 import { SmGeneralComponent } from "../smGeneral/smGeneral.component";
 import { SmReportSetupComponent } from "./smReportSetup.component";
 
-    name: "app.suppliermaster.smreportsetup",
-    url: "/smreportsetup",
+    name: "app.suppliermaster.smreportsetup";
+    url: "/smreportsetup";
     component: SmReportSetupComponent
   };*/
 

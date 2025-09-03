@@ -6,8 +6,8 @@
 /*
 import { PoLine } from "./poLine.component";
 
-    name: 'app.suppliermanagement.purchasingdetail.poline',
-    url: '/poline',
+    name: 'app.suppliermanagement.purchasingdetail.poline';
+    url: '/poline';
     component: PoLine
 }*/
 

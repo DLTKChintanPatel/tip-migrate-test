@@ -18,10 +18,10 @@ let childScope;
 @Component({
     selector: 'tip-ri-maintenance-serial-number',
     templateUrl: './riMaintenanceSerialNumber.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
-        GridComponent;
+        GridComponent,        
         FormsModule
     ]    
 })

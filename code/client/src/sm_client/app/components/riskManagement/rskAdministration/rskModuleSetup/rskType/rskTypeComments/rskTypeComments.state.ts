@@ -6,8 +6,8 @@
 /*
 import { RskTypeCommentsComponent } from "./rskTypeComments.component";
 
-  name: "app.rsktype.rsktypecomments",
-  url: "/rsktypecomments",
+  name: "app.rsktype.rsktypecomments";
+  url: "/rsktypecomments";
   component: RskTypeCommentsComponent
 };*/
 

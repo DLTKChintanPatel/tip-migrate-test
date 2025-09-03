@@ -6,8 +6,8 @@
 /*
 import { DataSegmentExportListComponent } from "./dataSegmentExportList.component";
 
-    name: 'app.datasegmentexport.datasegmentexportlist',
-    url: '/datasegmentexportlist',
+    name: 'app.datasegmentexport.datasegmentexportlist';
+    url: '/datasegmentexportlist';
     component: DataSegmentExportListComponent
 }
 */

@@ -34,7 +34,7 @@ interface ProgramCodeToSave extends GProgramCode {
     imports: [
         CommonModule,
         GridComponent,        
-        FormsModule;
+        FormsModule,
         ProgramFindFormComponent
     ]   
 })

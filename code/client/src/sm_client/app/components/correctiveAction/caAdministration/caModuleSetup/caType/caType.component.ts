@@ -23,7 +23,7 @@ import { NavigationService } from '../../../../../services/navigation.service';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule;
+        FormsModule,
         TipAttachmentBarComponent
     ]    
   })
@@ -33,7 +33,7 @@ export class CaType extends CaTypeCommonController implements OnInit, OnDestroy 
     navigationService: NavigationService;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    useHistory: boolean | null,
+    useHistory: boolean | null;
     domain: CaTypeDomain;
 
     constructor(caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

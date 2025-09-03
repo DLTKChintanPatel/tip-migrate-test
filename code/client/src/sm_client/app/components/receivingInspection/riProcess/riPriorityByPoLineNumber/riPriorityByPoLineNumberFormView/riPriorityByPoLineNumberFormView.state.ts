@@ -6,8 +6,8 @@
 /*
 import {RiPriorityByPoLineNumberFormView} from './riPriorityByPoLineNumberFormView.component';
 
-  name: "app.riprioritybypolinenumber.riprioritybypolinenumberformview",
-  url: "/riprioritybypolinenumberformview",
+  name: "app.riprioritybypolinenumber.riprioritybypolinenumberformview";
+  url: "/riprioritybypolinenumberformview";
   component: RiPriorityByPoLineNumberFormView
 };*/
 

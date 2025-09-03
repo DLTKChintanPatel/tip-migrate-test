@@ -6,8 +6,8 @@
 /*
 import { CaTypeRelFactoryCode } from "./caTypeRelFactoryCode.component";
 
-  name: "app.catype.catyperelations.catyperelfactorycode",
-  url: "/catyperelfactorycode",
+  name: "app.catype.catyperelations.catyperelfactorycode";
+  url: "/catyperelfactorycode";
   component: CaTypeRelFactoryCode
 };*/
 

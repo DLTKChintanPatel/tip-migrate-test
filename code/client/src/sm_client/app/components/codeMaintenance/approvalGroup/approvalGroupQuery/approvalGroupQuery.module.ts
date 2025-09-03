@@ -20,7 +20,7 @@ import { SupplierFindFormModule } from "src/sm_client/app/components/common/find
         TipTrimSpaceModule,
         CommonModule,
         SupplierFindFormModule,
-        DxCheckBoxModule;
+        DxCheckBoxModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

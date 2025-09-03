@@ -38,7 +38,7 @@ import { NcTypeListModalModule } from 'src/sm_client/app/components/common/ncTyp
         PartNumberFindFormModule,
         ReassigneeFindFormModule,
         DataSegmentFindFormModule,
-        NcTypeListModalModule;
+        NcTypeListModalModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

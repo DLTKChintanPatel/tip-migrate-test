@@ -6,8 +6,8 @@
 /*
 import { TraceableElementTransactionsList } from "../../../serializedTestInspection/snGeneral/traceableElementTransactions/traceableElementTransactionsList/traceableElementTransactionsList.component";
 
-  name: "app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist",
-  url: "/sfetraceableelementtransactionslist",
+  name: "app.shopfloorexecution.sfetransactions.sfetraceableelementtransactionslist";
+  url: "/sfetraceableelementtransactionslist";
   component: TraceableElementTransactionsList
 };*/
 

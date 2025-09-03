@@ -25,7 +25,7 @@ import { CommonModule } from '@angular/common';
         FormsModule, 
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
-        GenericCodeMaintenanceFormViewComponent;
+        GenericCodeMaintenanceFormViewComponent,
         CommonModule
     ]
 })
@@ -50,8 +50,8 @@ export class StockroomQuery extends BaseComponentController {
 
     queryData() {
         let params: GtStockRoomRequestDTO = {
-            stockRoom: this.domain.userData.stockRoom,
-            stockRoomDesc: this.domain.userData.stockRoomDesc,
+            stockRoom: this.domain.userData.stockRoom;
+            stockRoomDesc: this.domain.userData.stockRoomDesc;
             businessUnit: this.userData.businessUnit
         };
 

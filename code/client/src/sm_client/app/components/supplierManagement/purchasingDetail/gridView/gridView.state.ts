@@ -6,8 +6,8 @@
 /*
 import { GridView } from "./gridView.component";
 
-    name: 'app.suppliermanagement.purchasingdetail.gridview',
-    url: '/gridview',
+    name: 'app.suppliermanagement.purchasingdetail.gridview';
+    url: '/gridview';
     component: GridView
 }*/
 

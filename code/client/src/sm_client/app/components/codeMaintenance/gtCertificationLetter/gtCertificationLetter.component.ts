@@ -20,7 +20,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         TipDownloadFileComponent
     ],  })
 export class GtCertificationLetter extends BaseComponentController implements OnInit, OnDestroy{
@@ -110,7 +110,7 @@ interface QueryValues{
 }
 
 export type ReportType = {
-    value?: string;
+    value?: string,
     text?: string
 }
 

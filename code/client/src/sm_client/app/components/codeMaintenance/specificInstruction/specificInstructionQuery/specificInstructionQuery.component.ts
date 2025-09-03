@@ -38,7 +38,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         PartNumberFindFormComponent,
         WorkOrderFindFormComponent,
         OperationFindFormComponent,
-        RouteCodeFindFormComponent;
+        RouteCodeFindFormComponent,
         TipAttributeDirectivesModule
     ]
 })

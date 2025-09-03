@@ -6,8 +6,8 @@
 /*
 import { NcTypeSetupNotification } from './ncTypeSetupNotification.component';
 
-  name: "app.nctypesetup.nctypesetupnotifications.notification",
-  url: "/notification",
+  name: "app.nctypesetup.nctypesetupnotifications.notification";
+  url: "/notification";
   component: NcTypeSetupNotification
 };*/
 

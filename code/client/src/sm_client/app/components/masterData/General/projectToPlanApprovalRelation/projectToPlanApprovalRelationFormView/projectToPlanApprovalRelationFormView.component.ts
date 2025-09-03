@@ -31,7 +31,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         CommonModule,
         GridComponent,
         FormsModule,
-        GenericCodeMaintenanceQueryButtonRowComponent;
+        GenericCodeMaintenanceQueryButtonRowComponent,
         LoginIdFindFormComponent
     ]
 })

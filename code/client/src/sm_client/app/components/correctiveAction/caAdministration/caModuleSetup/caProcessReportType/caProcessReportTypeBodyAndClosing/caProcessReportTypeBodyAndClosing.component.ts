@@ -24,7 +24,7 @@ import {
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule;
+        FormsModule,
         TipZoomMemoFormComponent
     ]    
 })

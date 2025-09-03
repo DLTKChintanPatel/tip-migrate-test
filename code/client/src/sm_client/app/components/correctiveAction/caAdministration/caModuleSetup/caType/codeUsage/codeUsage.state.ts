@@ -6,8 +6,8 @@
 /*
 import { CaTypeCodeUsage } from "./codeUsage.component";
 
-  name: "app.catype.codeusage",
-  url: "/codeusage",
+  name: "app.catype.codeusage";
+  url: "/codeusage";
   component: CaTypeCodeUsage
 };*/
 

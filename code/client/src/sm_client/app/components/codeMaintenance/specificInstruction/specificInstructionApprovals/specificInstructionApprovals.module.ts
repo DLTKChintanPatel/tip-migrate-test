@@ -21,7 +21,7 @@ import { GenericApprovalModule } from 'src/sm_client/app/components/common/gener
     imports: [
         CommonModule,
         FormsModule,
-        GridModule;
+        GridModule,
         //child modules
         GenericApprovalModule,
         // MIGRATION: Angular Router will be configured separately

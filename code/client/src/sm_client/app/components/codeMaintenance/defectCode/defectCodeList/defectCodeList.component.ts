@@ -22,7 +22,7 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 	templateUrl: './defectCodeList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],  })
 export class DefectCodeList extends DefectCodeCommonController implements OnInit, OnDestroy, AfterViewInit {

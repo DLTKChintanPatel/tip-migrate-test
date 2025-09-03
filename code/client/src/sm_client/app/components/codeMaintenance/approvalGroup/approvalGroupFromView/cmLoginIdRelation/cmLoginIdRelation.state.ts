@@ -6,8 +6,8 @@
 /*
 import { CmLoginIdRelationComponent } from './cmLoginIdRelation.component';
 
-  name: "app.approvalgroup.approvalgroupformview.cmloginidrelation",
-  url: "/cmloginidrelation",
+  name: "app.approvalgroup.approvalgroupformview.cmloginidrelation";
+  url: "/cmloginidrelation";
   component: CmLoginIdRelationComponent
 };*/
 

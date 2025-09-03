@@ -6,8 +6,8 @@
 /*
 import { TmBusinessUnitComponent } from "./tmBusinessUnit.component";
 
-  name: "app.trainingmanagement.tmpersonnelmaster.tmbusinessunit",
-  url: "/tmbusinessunit",
+  name: "app.trainingmanagement.tmpersonnelmaster.tmbusinessunit";
+  url: "/tmbusinessunit";
   component: TmBusinessUnitComponent
 };*/
 

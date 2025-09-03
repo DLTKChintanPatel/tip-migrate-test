@@ -22,9 +22,9 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 @Component({
     selector: 'work-instruction-list',
     templateUrl: './workInstructionList.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        GridModule
     ]
 })

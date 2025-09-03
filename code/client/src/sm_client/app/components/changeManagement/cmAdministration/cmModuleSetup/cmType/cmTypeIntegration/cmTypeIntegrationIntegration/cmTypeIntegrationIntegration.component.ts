@@ -13,7 +13,7 @@ import { CmTypeIntegrationIntegrationService } from "./cmTypeIntegrationIntegrat
 	templateUrl: './cmTypeIntegrationIntegration.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

@@ -8,8 +8,8 @@
 
 import { AssetTransactionFormViewComponent } from "./assetTransactionFormView.component";
 
-  name: "app.assettransaction.assettransactionformview",
-  url: "/assettransaction/assettransactionformview",
+  name: "app.assettransaction.assettransactionformview";
+  url: "/assettransaction/assettransactionformview";
   component: AssetTransactionFormViewComponent
 };
 

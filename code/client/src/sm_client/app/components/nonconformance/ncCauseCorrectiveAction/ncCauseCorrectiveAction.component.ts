@@ -55,7 +55,7 @@ import { PopupAdditionalParamsType } from "src/sm_client/app/components/tipBasic
         TipUiSortableComponent,
         FormsModule,
         TipZoomMemoFormComponent,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         GridComponent
     ]
 })
@@ -333,8 +333,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
 
 	drilldownRevisedBy(): void {
         this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                drilldownValue: this.ncLineItem.loginid,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                drilldownValue: this.ncLineItem.loginid;
                 businessUnit: this.ncRecord.businessUnit
             });
     }
@@ -1141,7 +1141,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         this.isCreateApprovalGroup = data.isCreateApprovalGroup;
                         let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         this.reassignFindFormSettings = {
-                            fromModule: "NC_APPROVALS",
+                            fromModule: "NC_APPROVALS";
                             approvalOnly: false;
                             selectionModeMultiple: false;
                             supplierRestObj: supplierRestObj

@@ -68,7 +68,7 @@ import { CommonModule } from '@angular/common';
     CountryCodeFindFormComponent,
     PartNumberFindFormComponent,
     RouteCodeFindFormComponent,
-    PartFamilyFindFormComponent;
+    PartFamilyFindFormComponent,
     PartGroupFindFormComponent
   ]
 })

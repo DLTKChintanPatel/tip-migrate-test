@@ -28,7 +28,7 @@ import { GtCommToCritRequestListDTO } from 'src/sm_client/app/common/dataservice
     templateUrl: './procedureToCommonRelationFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

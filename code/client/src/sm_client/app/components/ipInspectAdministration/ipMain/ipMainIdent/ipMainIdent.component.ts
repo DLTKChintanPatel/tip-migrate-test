@@ -64,7 +64,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         GridComponent,
         CustomerFindFormComponent,
         ProgramFindFormComponent,
-        ProjectFindFormComponent;
+        ProjectFindFormComponent,
         SupplierFindFormComponent
     ]    
 })
@@ -383,9 +383,9 @@ export class IpMainIdentComponent extends IpMainCommonController implements OnIn
         if(self.myType?.useLocationFactoryRel=='T'){
             if(!isNullOrEmptyString(self.domain.inspectDetails.ipRec.factoryCode) && !isNullOrEmptyString(self.domain.inspectDetails.ipRec.location)){
                 let params: LocationCodeListRequestDTO = {
-                    locateCode: self.domain.inspectDetails.ipRec.location,
-                    appliesToIp: 'T',
-                    businessUnit: self.userData.businessUnit,
+                    locateCode: self.domain.inspectDetails.ipRec.location;
+                    appliesToIp: 'T';
+                    businessUnit: self.userData.businessUnit;
                     queryLbu: false
                 }
                 self.ipMainIdentService.getLocationFactoryRelList(params).subscribe(data => {

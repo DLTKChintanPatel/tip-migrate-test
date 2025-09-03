@@ -23,7 +23,7 @@ import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefec
         FindFormComponent,
         FindFormGridComponent,
         FindFormButtonRowComponent,
-        DxCheckBoxModule;
+        DxCheckBoxModule,
         FormsModule
     ]
 })

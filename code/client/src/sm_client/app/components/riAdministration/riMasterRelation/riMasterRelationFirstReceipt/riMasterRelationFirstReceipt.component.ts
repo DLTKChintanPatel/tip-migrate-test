@@ -28,7 +28,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
-    CommonModule;
+    CommonModule,
     GridComponent
   ]
 })

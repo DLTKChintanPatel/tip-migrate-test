@@ -24,7 +24,7 @@ import { DxTextBoxModule } from 'devextreme-angular';
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
         LoginIdFindFormModule,
-        GridModule;
+        GridModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ProgramToNcrApprovalRelationResult

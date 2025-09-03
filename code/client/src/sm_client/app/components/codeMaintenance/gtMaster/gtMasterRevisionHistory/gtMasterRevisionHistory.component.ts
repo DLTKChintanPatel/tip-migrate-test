@@ -21,7 +21,7 @@ import { GtMasterHistResponseDTO } from 'src/sm_client/app/common/dataservice/dt
     templateUrl: './gtMasterRevisionHistory.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

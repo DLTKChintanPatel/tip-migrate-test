@@ -16,7 +16,7 @@ import { ReceivingInspectionModuleService } from "./receivingInspectionModule.se
     templateUrl: './receivingInspectionModule.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })

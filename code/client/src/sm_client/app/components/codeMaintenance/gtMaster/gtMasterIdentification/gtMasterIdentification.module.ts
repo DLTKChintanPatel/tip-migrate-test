@@ -28,7 +28,7 @@ import { WarehouseFindFormModule } from 'src/sm_client/app/components/common/fin
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TipInfoDrilldownModule,

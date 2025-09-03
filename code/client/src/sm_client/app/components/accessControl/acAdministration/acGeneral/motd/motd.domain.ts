@@ -116,6 +116,7 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
     customTabSettings: CustomTabInfoListSettings;
     tabInfoList: TabInfo[];
     motdDetailsAttachmentBarComponent: TipAttachmentBarComponent;
+    
     constructor () {
         super();
         this.clear();
@@ -157,18 +158,18 @@ export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> imp
     getTabSettings() {
         return [
             {
-                title: 'QUERY',
-                url: 'query',
+                title: 'QUERY';
+                url: 'query';
                 name: 'query'
             },
             {
-                title: 'LIST',
-                url: 'list',
+                title: 'LIST';
+                url: 'list';
                 name: 'list'
             },
             {
-                title: 'MESSAGE_OF_THE_DAY',
-                url: 'detail',
+                title: 'MESSAGE_OF_THE_DAY';
+                url: 'detail';
                 name: 'detail'
             }]
     }

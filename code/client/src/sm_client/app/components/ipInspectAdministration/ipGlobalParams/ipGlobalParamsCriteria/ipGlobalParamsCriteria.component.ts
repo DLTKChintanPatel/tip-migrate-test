@@ -15,7 +15,7 @@ import { IpGlobalParamsCriteriaService } from "./ipGlobalParamsCriteria.service"
     standalone: true,
     imports: [
         CommonModule,
-        ReassigneeFindFormComponent;
+        ReassigneeFindFormComponent,
         FormsModule
     ]    
 })

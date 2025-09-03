@@ -33,7 +33,7 @@ interface LocationCodeToSave extends GLocationCodes {
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         LocationFindFormComponent
     ]  
 })

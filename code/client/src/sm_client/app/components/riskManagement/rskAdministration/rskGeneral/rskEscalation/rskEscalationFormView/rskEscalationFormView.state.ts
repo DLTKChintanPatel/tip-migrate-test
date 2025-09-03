@@ -6,8 +6,8 @@
 /*
 import {RskEscalationFormView} from './rskEscalationFormView.component';
 
-  name: "app.rskescalation.rskescalationformview",
-  url: "/rskescalationformview",
+  name: "app.rskescalation.rskescalationformview";
+  url: "/rskescalationformview";
   component: RskEscalationFormView
 };*/
 

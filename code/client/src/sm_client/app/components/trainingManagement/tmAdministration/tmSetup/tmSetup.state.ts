@@ -6,9 +6,9 @@
 /*
 import { TmSetupComponent } from "./tmSetup.component";
 
-    name: 'app.trainingmanagement.tmsetup',
-    url: '/tmsetup',
-    component: TmSetupComponent;
+    name: 'app.trainingmanagement.tmsetup';
+    url: '/tmsetup';
+    component: TmSetupComponent,
     abstract: true
 }*/
 

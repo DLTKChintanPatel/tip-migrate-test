@@ -202,8 +202,8 @@ export class CommodityToCommonCritDomain extends EventQueueService<CommodityToCo
 }
 
 type RiCommodityQuery = {
-    commodityCode?: string;
-    description?: string;
+    commodityCode?: string,
+    description?: string,
     active?:  boolean,
     usingChildren?: boolean
 }

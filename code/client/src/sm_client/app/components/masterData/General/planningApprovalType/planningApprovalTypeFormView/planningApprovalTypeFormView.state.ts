@@ -6,8 +6,8 @@
 /*
 import {PlanningApprovalTypeFormViewComponent} from './planningApprovalTypeFormView.component';
 
-  name: 'app.planningapprovaltype.planningapprovaltypeformview',
-  url: '/planningapprovaltypeformview',
+  name: 'app.planningapprovaltype.planningapprovaltypeformview';
+  url: '/planningapprovaltypeformview';
   component: PlanningApprovalTypeFormViewComponent
 };*/
 

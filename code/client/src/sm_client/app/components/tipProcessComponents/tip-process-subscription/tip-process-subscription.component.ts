@@ -36,7 +36,7 @@ export type SubscriptionParentInfo = {
     imports: [
         CommonModule,
         FormsModule,
-        GridComponent;
+        GridComponent,
         LoginIdFindFormComponent
     ]
 })
@@ -152,7 +152,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
                 "caption": lang.SUBSCRIPTION_IDENTIFIER,
                 "lookup": {
                     dataSource: subscriptionIdentList;
-                    valueExpr: 'subscriptionIdent',
+                    valueExpr: 'subscriptionIdent';
                     displayExpr: 'subscriptionIdent'
                 }
             },

@@ -13,7 +13,7 @@ import { IpMainCommonController } from "./ipMainCommon.controller";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
 })

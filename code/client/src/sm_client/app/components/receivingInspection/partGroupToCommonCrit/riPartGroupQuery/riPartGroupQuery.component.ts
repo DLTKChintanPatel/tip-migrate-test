@@ -18,7 +18,7 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
     templateUrl: './riPartGroupQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })

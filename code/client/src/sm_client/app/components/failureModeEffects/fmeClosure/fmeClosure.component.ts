@@ -37,7 +37,7 @@ interface FmeClosureFmeRecord extends ExtendedFmeRecord {
     imports: [
         CommonModule,
         FormsModule,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         TipZoomMemoFormComponent
     ]
 })

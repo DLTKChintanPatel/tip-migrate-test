@@ -33,7 +33,7 @@ interface ModGNotificationTemplate extends GNotificationTemplate {
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule;
+        DxHtmlEditorModule,
         FormsModule
     ]
 })

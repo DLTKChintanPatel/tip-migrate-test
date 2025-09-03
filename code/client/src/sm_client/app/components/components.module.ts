@@ -256,7 +256,7 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     IpTypeParamsModule,
     OperationToCommonRelationModule,
     LoggedInUsersModule,
-    MotdModule;
+    MotdModule,
     // SampleMethodToSampleSizeModule,
     InternalCustSerialNumRelModule,
     RiMasterRelationModule,

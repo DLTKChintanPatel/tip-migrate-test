@@ -6,9 +6,9 @@
 /*
 import {ProgramToNcrApprovalRelation} from './programToNcrApprovalRelation.component';
 
-  name: "app.programtoncrapprovalrelation",
-  url: "/programtoncrapprovalrelation",
-  component: ProgramToNcrApprovalRelation;
+  name: "app.programtoncrapprovalrelation";
+  url: "/programtoncrapprovalrelation";
+  component: ProgramToNcrApprovalRelation,
   abstract: true
 };*/
 

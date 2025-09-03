@@ -20,7 +20,7 @@ import { TmCourseTemplates } from 'src/sm_client/app/common/dataservice/domain/t
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent;
+        FindFormButtonRowComponent,
         FormsModule
     ]
 })

@@ -6,8 +6,8 @@
 /*
 import {StockroomFormView} from './stockroomFormView.component';
 
-  name: "app.codemaintenance.stockroom.stockroomformview",
-  url: "/stockroomformview",
+  name: "app.codemaintenance.stockroom.stockroomformview";
+  url: "/stockroomformview";
   component: StockroomFormView
 };*/
 

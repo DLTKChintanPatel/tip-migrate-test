@@ -28,8 +28,8 @@ isActiveRecord?: boolean;
 }
 
 export interface CustomElementDTOExt extends CustomElementDTO {
-    moduleName?: string;
-    loginId?: string;
+    moduleName?: string,
+    loginId?: string,
     isVisible?: boolean,
     canDelete?: boolean
 }

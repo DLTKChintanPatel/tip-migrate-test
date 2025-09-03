@@ -36,7 +36,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     QueryBuilderComponent,
     GridComponent,
     TipConditionFormatComponent,
-    TipAttachmentBarComponent;
+    TipAttachmentBarComponent,
     TipDownloadFileComponent
   ]
      

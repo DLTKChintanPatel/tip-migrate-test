@@ -59,33 +59,33 @@ export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEv
     getTabSettings(): CustomTabInfoListSettings {
         return [
             {
-                title: 'QUERY',
-                url: 'query',
+                title: 'QUERY';
+                url: 'query';
                 name: CODE_MAINTENANCE_TABS.QUERY
             },
             {
-                title: 'LIST',
-                url: 'list',
+                title: 'LIST';
+                url: 'list';
                 name: CODE_MAINTENANCE_TABS.LIST
             },
             {
-                title: 'EXPORT_LICENSE',
-                url: 'formview',
+                title: 'EXPORT_LICENSE';
+                url: 'formview';
                 name: CODE_MAINTENANCE_TABS.FORM_VIEW
             },
             {
-                title: 'PART_NUMBER_RELATION',
-                url: 'partnumberrel',
+                title: 'PART_NUMBER_RELATION';
+                url: 'partnumberrel';
                 name: 'partnumberrel'
             },
             {
-                title: 'LOGIN_ID_RELATION',
-                url: 'loginidrel',
+                title: 'LOGIN_ID_RELATION';
+                url: 'loginidrel';
                 name: 'loginidrel'
             },
             {
-                title: 'COUNTRY_CODE_REL',
-                url: 'countrycoderel',
+                title: 'COUNTRY_CODE_REL';
+                url: 'countrycoderel';
                 name: 'countrycoderel'
             }]
     }
@@ -170,12 +170,12 @@ export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEv
         this.exportLicenseRelations = [];
         this.copycurrentSelectedRecord = lodash.cloneDeep(this.currentSelectedRecord);
         return {
-            businessUnit: userData.businessUnit,
-            RStatus: "A",
-            acExportLicensePk:  0;
-            exportType: "P",
-            exportLicense: "",
-            exportLicenseDesc: "",
+            businessUnit: userData.businessUnit;
+            RStatus: "A";
+            acExportLicensePk: 0;
+            exportType: "P";
+            exportLicense: "";
+            exportLicenseDesc: "";
             exportCommentMtsn: 0
         };
     }

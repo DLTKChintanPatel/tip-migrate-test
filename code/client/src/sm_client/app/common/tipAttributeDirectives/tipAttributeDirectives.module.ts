@@ -29,7 +29,7 @@ import { TrimCommaSeparatedDirective } from './trimCommaSeparatedString/trimComm
         ValidateNumber,
         MakeValidFloatingPointData,
         NgInitDirective,
-        AlphabetOnlyDirective;
+        AlphabetOnlyDirective,
         TrimCommaSeparatedDirective
     ]
 })

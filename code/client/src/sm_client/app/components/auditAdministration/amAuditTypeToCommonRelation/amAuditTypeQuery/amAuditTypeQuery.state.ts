@@ -6,8 +6,8 @@
 /*
 import {AmAuditTypeQuery} from './amAuditTypeQuery.component';
 
-  name: "app.amaudittypetocommonrelation.amaudittypequery",
-  url: "/amaudittypequery",
+  name: "app.amaudittypetocommonrelation.amaudittypequery";
+  url: "/amaudittypequery";
   component: AmAuditTypeQuery
 };*/
 

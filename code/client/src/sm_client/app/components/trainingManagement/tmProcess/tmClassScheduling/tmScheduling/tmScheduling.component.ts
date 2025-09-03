@@ -42,7 +42,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        PersonnelIdFindFormComponent;
+        PersonnelIdFindFormComponent,
         ExpiredSkillSearchFormComponent
     ]    
 })
@@ -608,9 +608,9 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     getAttachmentSettings() {
         this.tmSchedulingAttachmentSettings = {
             isViewOnly: this.isScreenReadOnly() || ( this.domain.isRecordEdited() && !this.newRelation ) || isObjectNullOrEmpty(this.selectedRelationKey),
-            moduleType: "TM",
+            moduleType: "TM";
             canInsertAttachment: true;
-            maxAttachmentSize:  0;
+            maxAttachmentSize: 0;
             allowProprietary: false;
             canShowProprietary: true;
             businessUnit:        lodash.get(this.selectedRelationKey, 'businessUnit', this.userData.businessUnit),

@@ -20,7 +20,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         CommonModule,
         FormsModule,
-        TipTrimSpaceModule;
+        TipTrimSpaceModule,
         // LocationFindFormModule, // TODO: Fix missing module
         TipDownloadFileModule,
         TipAttributeDirectivesModule,

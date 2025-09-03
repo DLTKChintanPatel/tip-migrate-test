@@ -63,7 +63,7 @@ export interface gtPwadminExtended extends Omit<GtPwadmin, gtPwadminKeys> {
     templateUrl: './gageAndToolModule.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })

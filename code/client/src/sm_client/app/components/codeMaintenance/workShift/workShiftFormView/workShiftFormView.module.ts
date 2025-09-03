@@ -17,7 +17,7 @@ import {WorkShiftFormView} from "./workShiftFormView.component";
         FormsModule,
         TipTrimSpaceModule,
         CommonModule,
-        TipAttributeDirectivesModule;
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // Modal component - no routing needed,
         WorkShiftFormView

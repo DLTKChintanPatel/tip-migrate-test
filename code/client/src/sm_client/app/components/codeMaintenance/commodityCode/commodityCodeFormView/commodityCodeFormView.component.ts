@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
     imports: [
         CommonModule,
         FormsModule,
-        GenericCodeMaintenanceComponent;
+        GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceFormViewComponent
     ]
 })

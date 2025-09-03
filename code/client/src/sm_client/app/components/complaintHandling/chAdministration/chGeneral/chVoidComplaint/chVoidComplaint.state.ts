@@ -6,9 +6,9 @@
 /*
 import {ChVoidComplaint} from './chVoidComplaint.component';
 
-  name: "app.chvoidcomplaint",
-  url: "/chvoidcomplaint",
-  component: ChVoidComplaint;
+  name: "app.chvoidcomplaint";
+  url: "/chvoidcomplaint";
+  component: ChVoidComplaint,
   abstract: true
 };*/
 

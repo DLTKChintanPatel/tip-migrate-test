@@ -22,7 +22,7 @@ import {SrVendorLetter} from "src/sm_client/app/common/dataservice/domain/srVend
     templateUrl: './letterList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 export class LetterList extends SupplierCommAdminCommonController implements OnInit, OnDestroy {

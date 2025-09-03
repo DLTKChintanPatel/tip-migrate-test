@@ -6,8 +6,8 @@
 /*
 import { ApqTypeRelProcessReport } from './apqTypeRelProcessReport.component';
 
-  name: "app.apqtype.apqtyperelations.apqtyperelprocessreport",
-  url: "/apqtyperelprocessreport",
+  name: "app.apqtype.apqtyperelations.apqtyperelprocessreport";
+  url: "/apqtyperelprocessreport";
   component: ApqTypeRelProcessReport
 };*/
 

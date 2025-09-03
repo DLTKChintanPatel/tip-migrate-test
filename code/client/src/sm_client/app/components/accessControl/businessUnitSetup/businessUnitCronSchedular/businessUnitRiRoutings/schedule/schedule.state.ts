@@ -6,8 +6,8 @@
 /*
 import { ScheduleComponent } from "./schedule.component";
 
-    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitriroutings.schedule',
-    url: '/schedule',
+    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitriroutings.schedule';
+    url: '/schedule';
     component: ScheduleComponent
 }
 

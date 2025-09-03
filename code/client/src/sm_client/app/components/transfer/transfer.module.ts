@@ -17,7 +17,7 @@ import { TipInfoDrilldownModule } from "src/sm_client/app/components/common/tipI
 // MIGRATION: State import disabled
 // MIGRATION: Replacing UI-Router with Angular Router
 @NgModule({
-    imports: [CommonModule;
+    imports: [CommonModule,
         // BrowserModule removed - CommonModule is sufficient for feature modules
         FormsModule,
         // ComponentModule,

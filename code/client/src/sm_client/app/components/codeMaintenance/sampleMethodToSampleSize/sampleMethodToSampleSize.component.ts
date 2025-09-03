@@ -16,7 +16,7 @@ import { SampleMethodToSampleSizeCommonController } from './sampleMethodToSample
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })

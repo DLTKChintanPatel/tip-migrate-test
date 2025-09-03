@@ -16,7 +16,7 @@ import { DocumentViewerListService } from 'src/sm_client/app/components/document
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         GridComponent
     ]    
 })

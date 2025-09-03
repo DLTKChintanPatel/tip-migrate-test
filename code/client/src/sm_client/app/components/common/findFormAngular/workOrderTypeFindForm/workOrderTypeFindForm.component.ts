@@ -24,7 +24,7 @@ import {GWorkOrderType} from "src/sm_client/app/common/dataservice/domain/gWorkO
         FindFormComponent,
         FindFormGridComponent,
         FindFormButtonRowComponent,        
-        DxCheckBoxModule;
+        DxCheckBoxModule,        
         FormsModule
     ]
 })

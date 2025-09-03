@@ -6,8 +6,8 @@
 /*
 import {NcProcessReportTypeIntroduction} from './ncProcessReportTypeIntroduction.component';
 
-  name: "app.ncprocessreporttype.ncprocessreporttypeintroduction",
-  url: "/ncprocessreporttypeintroduction",
+  name: "app.ncprocessreporttype.ncprocessreporttypeintroduction";
+  url: "/ncprocessreporttypeintroduction";
   component: NcProcessReportTypeIntroduction
 };*/
 

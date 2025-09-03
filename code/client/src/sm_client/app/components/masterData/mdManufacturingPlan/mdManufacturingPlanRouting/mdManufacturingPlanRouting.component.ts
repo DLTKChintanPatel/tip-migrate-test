@@ -40,7 +40,7 @@ import { MdManufacturingPlanRoutingCommonController } from './MdManufacturingPla
         GridComponent,
         FormsModule,
         RouteCodeFindFormComponent,
-        OperationFindFormComponent;
+        OperationFindFormComponent,
         MassUpdateWorkOrderComponent
     ],  })
 export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
@@ -63,7 +63,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     fromCopyPlan: boolean;
     currentSelectedIndex: any;
     defaultSelectAll: boolean;
-    launchExternalTypeList: string[] | null,
+    launchExternalTypeList: string[] | null;
     selectRouteStepsGridData: any;
     originalSelectCopySteps: any;
     saveCopyStepsGridData: any;

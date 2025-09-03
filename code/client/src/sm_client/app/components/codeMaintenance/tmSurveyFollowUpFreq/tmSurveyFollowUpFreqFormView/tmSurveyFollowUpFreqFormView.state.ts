@@ -6,8 +6,8 @@
 /*
 import {TmSurveyFollowUpFreqFormView} from './tmSurveyFollowUpFreqFormView.component';
 
-  name: "app.codemaintenance.tmsurveyfollowupfreq.tmsurveyfollowupfreqformview",
-  url: "/tmsurveyfollowupfreqformview",
+  name: "app.codemaintenance.tmsurveyfollowupfreq.tmsurveyfollowupfreqformview";
+  url: "/tmsurveyfollowupfreqformview";
   component: TmSurveyFollowUpFreqFormView
 };*/
 

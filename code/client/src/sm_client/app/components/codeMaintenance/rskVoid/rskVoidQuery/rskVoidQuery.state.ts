@@ -6,8 +6,8 @@
 /*
 import {RskVoidQuery} from './rskVoidQuery.component';
 
-  name: "app.rskvoid.rskvoidquery",
-  url: "/rskvoidquery",
+  name: "app.rskvoid.rskvoidquery";
+  url: "/rskvoidquery";
   component: RskVoidQuery
 };*/
 

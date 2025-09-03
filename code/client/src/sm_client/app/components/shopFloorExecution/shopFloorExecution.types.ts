@@ -38,12 +38,12 @@ import { TcmInventory } from "src/sm_client/app/common/dataservice/domain/tcmInv
 
 export type SfeListInfo<T> = {
     "queryType"?: TipSfeQueryBuilderModuleType,
-    "query"?: string;
+    "query"?: string,
     "recordIndex"?: number
     "gridController"?: GRID_CONTAINERS_GENERIC_NAMES | string,
     "gridConfig"?: TipGridConfig<T>,    
     "gridData"?: T[],   
-    "gridContainer"?: string;
+    "gridContainer"?: string,
     "gridResults"?: T[],    
     "selectedListRow"?: T,
     "genericName"?: GRID_CONTAINERS_GENERIC_NAMES,
@@ -88,11 +88,11 @@ export type ShopFloorWorkOrderItem = SfeWorkOrderDTO & SFETraceableItemDTO & {
 }
 
 export type GroupManagementCompletionStatus = {
-    stepSn?: number;
-    status?: string;
-    warningMsg?: string;
-    failureMsg?: string;
-    sfeWorkOrderGroupsPk?: number;
+    stepSn?: number,
+    status?: string,
+    warningMsg?: string,
+    failureMsg?: string,
+    sfeWorkOrderGroupsPk?: number,
     skipWorkOrderSpecificInfoFromFailMsg?: boolean
 }
 
@@ -182,10 +182,10 @@ export type SfeSnCustomElementDataDTO = SnCustomElementDataDTO & {
 }
 
 export type SfeGridInfo<T> = {
-    selectedRow:  T;
+    selectedRow: T;
     selectedIdx: number;
-    container: string;
-    gridData: T[];
+    container:   string;
+    gridData:    T[];
     component:  GridComponent
 }
 
@@ -263,7 +263,7 @@ export type IssuedQuantityMapEntry = {
     oldIssuedQuantity?: number, 
     lowerRecord?: TcLowerLevel, 
     reached?: boolean,
-    issuedQuantityChange?: number;
+    issuedQuantityChange?: number,
     lowerLevelTransactionType?: TCMAllocationStatusDTO
 }
 

@@ -51,12 +51,12 @@ export class AmProcessToCommonRelationDomain extends EventQueueService<ProcessTo
     clear () {
         this.queryData = {
             usingChildren: false;
-            processCode: "",
+            processCode: "";
             description: ""
         };
         this.userData = {
             usingChildren: false;
-            processCode: "",
+            processCode: "";
             description: ""
         };
         this.recordEdited = false;
@@ -164,12 +164,12 @@ export class AmProcessToCommonRelationDomain extends EventQueueService<ProcessTo
     clearQueryData(){
         this.queryData = {
             usingChildren !: false;
-            processCode: "",
+            processCode: "";
             description: ""
         };
         this.userData = {
             usingChildren !: false;
-            processCode: "",
+            processCode: "";
             description: ""
         };
     }

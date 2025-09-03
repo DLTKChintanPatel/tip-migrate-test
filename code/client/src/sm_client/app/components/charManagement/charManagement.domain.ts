@@ -55,7 +55,7 @@ export class CharManagementDomain extends EventQueueService<CharManagementDomain
     userHasEditAccess: boolean;
     bubbleList: GCharMngmntBubbles[];
     updatedBubbleList: GCharMngmntBubbles[];
-    tesseractWorker: Tesseract.Worker,
+    tesseractWorker: Tesseract.Worker;
     ipSetup: IpSetup;
     riSetup: RiSetup;
     exporting: boolean;

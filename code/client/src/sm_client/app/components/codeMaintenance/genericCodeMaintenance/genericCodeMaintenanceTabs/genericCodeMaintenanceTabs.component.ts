@@ -15,7 +15,7 @@ import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanc
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ],  })
 export class GenericCodeMaintenanceTabsComponent extends GenericCodeMaintenanceCommonController implements OnInit{

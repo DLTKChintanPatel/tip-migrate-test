@@ -31,16 +31,16 @@ export class ApqTypeDomain extends EventQueueService<ApqTypeDomainEventTypes, an
     isCommentsUpdated: boolean;
     comments: string;
     currentRecordIndex: number;
-    currentSelectedRecord: ApqType | ApqTypeHist,
-    currentSelectedRecordOriginalData: ApqType | ApqTypeHist,
-    apqTypeGridOriginalData: ApqType[] | ApqTypeHist[],
-    apqTypeGridData: ApqType[] | ApqTypeHist[],
-    apqTypeGridResults: ApqType[] | ApqTypeHist[],
+    currentSelectedRecord: ApqType | ApqTypeHist;
+    currentSelectedRecordOriginalData: ApqType | ApqTypeHist;
+    apqTypeGridOriginalData: ApqType[] | ApqTypeHist[];
+    apqTypeGridData: ApqType[] | ApqTypeHist[];
+    apqTypeGridResults: ApqType[] | ApqTypeHist[];
     savedCurrentRecordIndex: number;
-    savedCurrentSelectedRecord: ApqType | ApqTypeHist,
-    savedApqTypeGridOriginalData: ApqType[] | ApqTypeHist[],
-    savedApqTypeGridData: ApqType[] | ApqTypeHist[],
-    savedApqTypeGridResults: ApqType[] | ApqTypeHist[],
+    savedCurrentSelectedRecord: ApqType | ApqTypeHist;
+    savedApqTypeGridOriginalData: ApqType[] | ApqTypeHist[];
+    savedApqTypeGridData: ApqType[] | ApqTypeHist[];
+    savedApqTypeGridResults: ApqType[] | ApqTypeHist[];
     showHistory: boolean;
     mapSource: any;
     timeOfDayWarn: boolean;

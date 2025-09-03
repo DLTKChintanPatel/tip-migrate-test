@@ -7,8 +7,8 @@
 'use strict';
 import { CaNotificationTemplate } from "./caNotificationTemplate.component";
 
-  name: "app.canotificationtemplate",
-  url: "/canotificationtemplate",
+  name: "app.canotificationtemplate";
+  url: "/canotificationtemplate";
   component: CaNotificationTemplate
 };*/
 

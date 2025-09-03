@@ -42,7 +42,7 @@ interface AuditMemoAttach extends AuditTrailMemoAttachDTO{
         FormsModule,
         DxHtmlEditorModule,
         GridComponent,
-        TipAttachmentBarComponent;
+        TipAttachmentBarComponent,
         TipQaUiComponent
     ],  styleUrls: ['./tip-audit-trail.component.scss']
     

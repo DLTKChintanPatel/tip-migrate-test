@@ -35,7 +35,7 @@ import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/fi
     AssetNumberFindFormComponent,
     AssetFamilyFindFormComponent,
     PartNumberFindFormComponent,
-    LoginIdFindFormComponent;
+    LoginIdFindFormComponent,
     GenericCodeMaintenanceQueryComponent
   ]
     

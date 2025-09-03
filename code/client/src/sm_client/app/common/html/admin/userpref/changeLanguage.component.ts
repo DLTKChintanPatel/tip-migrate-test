@@ -6,10 +6,10 @@ import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 @Component({
     selector: 'change-language',
     templateUrl: './changeLanguage.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         NgMultiSelectDropDownModule
     ]
 })

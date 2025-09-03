@@ -73,7 +73,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         ManufacturerFindFormComponent,
         PartFamilyFindFormComponent,
         DataSegmentFindFormComponent,
-        GenericCodeMaintenanceQueryButtonRowComponent;
+        GenericCodeMaintenanceQueryButtonRowComponent,
         TipEmailReportComponent
     ]
 })
@@ -228,7 +228,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         this.subscribeToEventQueueService(this.domain, 'LOAD_CRITERIA_BEFORE_INITIATE', () => {
             console.log("🔵 [Main] LOAD_CRITERIA_BEFORE_INITIATE event received", {
                 timestamp: new Date().toISOString(),
-                isInitiationStarted: this.domain.isInitiationStarted,
+                isInitiationStarted: this.domain.isInitiationStarted;
                 component: "receivingInspection.component"
             });
             
@@ -420,8 +420,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             
             // Call the existing reverseRiRecord API
             let params = {
-                risn: this.domain.modifiedRiIdentRec.riRecord.risn,
-                businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+                risn: this.domain.modifiedRiIdentRec.riRecord.risn;
+                businessUnit: this.domain.modifiedRiIdentRec.riRecord.businessUnit;
                 revertInitiatedStatus: true  // New flag to indicate this is an initiation reversal
             };
 
@@ -1030,8 +1030,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     handlePreviewCriteria() {
         console.log("🟡 [Main] handlePreviewCriteria() called", {
             timestamp: new Date().toISOString(),
-            isInitiationStarted: this.domain.isInitiationStarted,
-            willAddInitializeParam: this.domain.isInitiationStarted,
+            isInitiationStarted: this.domain.isInitiationStarted;
+            willAddInitializeParam: this.domain.isInitiationStarted;
             component: "receivingInspection.component.handlePreviewCriteria"
         });
 
@@ -1074,9 +1074,9 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             console.log("🚀 [Main] Calling getRiCriteriaList from handlePreviewCriteria", {
                 timestamp: new Date().toISOString(),
                 params: params;
-                hasInitialize: 'initialize' in params,
-                hasAutoChangeStatus: 'autoChangeStatusToStarted' in params,
-                initializeValue: params.initialize,
+                hasInitialize: 'initialize' in params;
+                hasAutoChangeStatus: 'autoChangeStatusToStarted' in params;
+                initializeValue: params.initialize;
                 autoChangeStatusValue: params.autoChangeStatusToStarted
             });
             console.log("previewCriteria results: ", data);

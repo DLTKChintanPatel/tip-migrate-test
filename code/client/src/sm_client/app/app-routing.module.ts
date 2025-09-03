@@ -12,8 +12,8 @@ import { ModuleAccessGuard } from './services/module-access.guard';
 export const routes: Routes = [
   // Start with basic route structure
   { 
-    path: '', 
-    redirectTo: '/app', 
+    path: '',
+    redirectTo: '/app',
     pathMatch: 'full' 
   },
   
@@ -45,7 +45,7 @@ export const routes: Routes = [
         loadChildren: () => import('./components/nonconformance/nonconformance-routing.module').then(m => m.routes)
       },
       {
-        path: 'corrective-action', 
+        path: 'corrective-action',
         loadChildren: () => import('./components/correctiveAction/correctiveAction-routing.module').then(m => m.routes)
       },
       {
@@ -85,7 +85,7 @@ export const routes: Routes = [
     path: '**',
     redirectTo: '/app'
   }
-],
+];
 
 // Angular 20 Configuration moved to app.config.ts with provideRouter()
 // This module is now a routes export for the standalone application configuration

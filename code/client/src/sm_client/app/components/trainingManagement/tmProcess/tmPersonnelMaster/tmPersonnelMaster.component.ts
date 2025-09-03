@@ -36,7 +36,7 @@ import { PersonnelToSkillRelPromptComponent } from 'src/sm_client/app/components
         RouterModule,
         DxHtmlEditorModule,
         FormsModule,
-        PersonnelToSkillRelPromptComponent;
+        PersonnelToSkillRelPromptComponent,
         GridComponent
     ]    
 })
@@ -47,9 +47,9 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
     tmPersonnelMasterService: TmPersonnelMasterService;
     tmPmHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     tmPmHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    tmPmHistoryListGridConfig: TipGridConfig<TmPersonnelBumAudit | TmPersonnelAudit>,
+    tmPmHistoryListGridConfig: TipGridConfig<TmPersonnelBumAudit | TmPersonnelAudit>;
     tmPmHistoryListGridHelper: GridHelper;
-    tmPmHistoryList: TmPersonnelAudit[] | TmPersonnelBumAudit[],
+    tmPmHistoryList: TmPersonnelAudit[] | TmPersonnelBumAudit[];
     showTmPmAuditModal: boolean;
     tmPmModalHeaderLable: string;
     commentSectionShow: boolean;

@@ -6,8 +6,8 @@
 /*
 import { CaTypeRelCauseCode } from "./caTypeRelCauseCode.component";
 
-  name: "app.catype.catyperelations.catyperelcausecode",
-  url: "/catyperelcausecode",
+  name: "app.catype.catyperelations.catyperelcausecode";
+  url: "/catyperelcausecode";
   component: CaTypeRelCauseCode
 };*/
 

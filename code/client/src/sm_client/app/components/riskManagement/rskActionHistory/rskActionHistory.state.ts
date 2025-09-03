@@ -6,8 +6,8 @@
 /*
 import { RskActionHistoryComponent } from "./rskActionHistory.component";
 
-  name: "app.riskmanagement.rskactionhistory",
-  url: "/rskactionhistory",
+  name: "app.riskmanagement.rskactionhistory";
+  url: "/rskactionhistory";
   component: RskActionHistoryComponent
 };*/
 

@@ -1730,7 +1730,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                     popupId: popupId;
                     screenIsViewOnly: isScreenViewOnly;
                     isPreview: false;
-                    moduleSn: caRecord.casn,
+                    moduleSn: caRecord.casn;
                     letter: letter;
                     record: caRecord;
                     isRequired: isRequired;

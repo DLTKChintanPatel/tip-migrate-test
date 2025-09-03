@@ -162,13 +162,13 @@ export class DmCategoryDomain extends EventQueueService<DmCategoryDomainEventTyp
         this.queryData = {
             active: true;
             usingChildren: false;
-            dmCategory: '',
+            dmCategory: '';
             dmCategoryDesc: ''
         };
         this.userData = {
             active: true;
             usingChildren: false;
-            dmCategory: '',
+            dmCategory: '';
             dmCategoryDesc: ''
         };
     }

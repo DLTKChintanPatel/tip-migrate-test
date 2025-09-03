@@ -71,7 +71,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 @Component({
   selector: 'tip-query-builder',
   templateUrl: './query-builder.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         DxCheckBoxModule,
@@ -106,7 +106,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         ModelNumberFindFormComponent,
         DesignAuthorityFindFormComponent,
         KeywordFindFormComponent,
-        ContractFindFormComponent;
+        ContractFindFormComponent,
         WorkShiftFindFormComponent
     ],})
 
@@ -215,7 +215,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     bindValue: string;
     index: number;
     querySaveComplete: boolean;
-    findElementId: string|number,
+    findElementId: string|number;
     findElementMulti: boolean;
     findFormModuleType: string;
     scope: QueryBuilderComponent;

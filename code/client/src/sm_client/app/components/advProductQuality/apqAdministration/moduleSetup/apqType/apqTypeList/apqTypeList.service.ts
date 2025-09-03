@@ -9,6 +9,7 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
 })
 export class ApqTypeListService {
     angularDataService: AngularDataService;
+
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
     }

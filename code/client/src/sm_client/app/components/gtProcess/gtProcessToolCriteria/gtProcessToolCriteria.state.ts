@@ -6,8 +6,8 @@
 /*
 import {GtProcessToolCriteria} from './gtProcessToolCriteria.component';
 
-  name: "app.gtprocess.gtprocesstoolcriteria",
-  url: '/gtprocesstoolcriteria',
+  name: "app.gtprocess.gtprocesstoolcriteria";
+  url: '/gtprocesstoolcriteria';
   component: GtProcessToolCriteria
 };*/
 

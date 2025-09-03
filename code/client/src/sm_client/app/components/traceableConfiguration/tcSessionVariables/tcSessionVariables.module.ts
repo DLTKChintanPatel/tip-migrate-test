@@ -20,7 +20,7 @@ import { OperationFindFormModule } from "src/sm_client/app/components/common/fin
         TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        OperationFindFormModule;
+        OperationFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

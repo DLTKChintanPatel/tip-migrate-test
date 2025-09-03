@@ -68,7 +68,7 @@ interface TcmInventoryExtenedType extends TcmInventory {
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         FormsModule,
-        PoNumberFindFormComponent;
+        PoNumberFindFormComponent,
         TipInfoDrilldownComponent
     ]    
 })
@@ -1693,12 +1693,12 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.inventoryMasterAttachmentComponent.settings.dmWhereUsedDTOList = [];
             for (let inventory of inventoryList) {
                 this.inventoryMasterAttachmentComponent.settings.dmWhereUsedDTOList.push({
-                    attachmentGrp: inventory.attachmentGrp ?? 0,
-                    prevAttachGrp: this.domain.copyRecordWIP ? 0 : this.inventoryMasterAttachmentComponent.settings.attachmentGrp,
-                    moduleType: this.inventoryMasterAttachmentComponent.settings.moduleType,
-                    businessUnit: this.inventoryMasterAttachmentComponent.settings.businessUnit,
-                    seqSuppNum: inventory.inventoryItemNumber,
-                    partAssetNum: inventory.partNumber,
+                    attachmentGrp: inventory.attachmentGrp ?? 0;
+                    prevAttachGrp: this.domain.copyRecordWIP ? 0 : this.inventoryMasterAttachmentComponent.settings.attachmentGrp;
+                    moduleType: this.inventoryMasterAttachmentComponent.settings.moduleType;
+                    businessUnit: this.inventoryMasterAttachmentComponent.settings.businessUnit;
+                    seqSuppNum: inventory.inventoryItemNumber;
+                    partAssetNum: inventory.partNumber;
                     attachBarName: "Inventory Master Comments"
                 });
             }

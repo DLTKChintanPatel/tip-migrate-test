@@ -6,8 +6,8 @@
 /*
 import {CaReportsActionPending} from './caReportsActionPending.component';
 
-  name: "app.careports.careportsactionpending",
-  url: "/careportsactionpending",
+  name: "app.careports.careportsactionpending";
+  url: "/careportsactionpending";
   component: CaReportsActionPending
 };
 */

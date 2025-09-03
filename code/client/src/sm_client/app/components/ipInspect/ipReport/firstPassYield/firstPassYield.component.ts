@@ -31,7 +31,7 @@ interface QueryParamsType extends IpFirstPassYieldReportRequestDTO {
 @Component({
   selector: 'first-pass-yield',
   templateUrl: './firstPassYield.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         TipDateFieldModule,
@@ -44,7 +44,7 @@ interface QueryParamsType extends IpFirstPassYieldReportRequestDTO {
         CommodityFindFormComponent,
         PartGroupFindFormComponent,
         LocationFindFormComponent,
-        ProjectFindFormComponent;
+        ProjectFindFormComponent,
         ProgramFindFormComponent
     ],})
 export class FirstPassYield extends BaseComponentController implements OnInit, OnDestroy {

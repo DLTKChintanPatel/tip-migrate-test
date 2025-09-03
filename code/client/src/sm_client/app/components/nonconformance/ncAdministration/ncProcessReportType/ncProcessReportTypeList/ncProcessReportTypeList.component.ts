@@ -23,7 +23,7 @@ import * as lodash from 'lodash';
 	templateUrl: './ncProcessReportTypeList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
   })
@@ -33,6 +33,7 @@ export class NcProcessReportTypeList extends NcProcessReportTypeCommonController
     angularDataService: AngularDataService;
     navigationService: NavigationService;
     vari: any[];
+
     gridListConfig: TipGridConfig<any>;
     gridListContainer: string;
     gridListGenericName: string;

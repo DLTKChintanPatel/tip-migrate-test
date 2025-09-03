@@ -107,7 +107,7 @@ export type LinkedCaRecordCreateDataInfo = {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         GridComponent
     ]    
 })

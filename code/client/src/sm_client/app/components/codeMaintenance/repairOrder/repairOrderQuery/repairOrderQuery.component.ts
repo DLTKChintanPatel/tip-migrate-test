@@ -33,7 +33,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     GenericCodeMaintenanceQueryComponent,
     PartNumberFindFormComponent,
     CustomerFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent;
+    GenericCodeMaintenanceQueryButtonRowComponent,
     TipAttributeDirectivesModule
   ]
   })

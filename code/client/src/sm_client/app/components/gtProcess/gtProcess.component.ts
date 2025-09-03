@@ -19,13 +19,13 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 @Component({
 	selector: 'gt-process',
     templateUrl: './gtProcess.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,
         GridComponent,
         FormsModule,
-        TipDownloadFileComponent;
+        TipDownloadFileComponent,
         TipEmailReportComponent
     ]
 })

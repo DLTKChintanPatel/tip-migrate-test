@@ -132,7 +132,7 @@ type SplitLetterDataType = {
         StepOrderFindFormComponent,
         SerialAssignFindFormComponent,
         PartNumberFindFormComponent,
-        ReassigneeFindFormComponent;
+        ReassigneeFindFormComponent,
         Popup5WhyComponent,
         TipPopupComponent,
         NcTypeListModal,
@@ -522,7 +522,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     createCsv(): void {
         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             this.tipDownloadFileComponent.downloadFileFromServer({method!: "POST";
-                name: 'nc/downloadCSV',
+                name: 'nc/downloadCSV';
                 fields: {  
                     "data": JSON.stringify(this.prepParamsForCsv())
                 }
@@ -1181,7 +1181,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         this.isCreateApprovalGroup = data.createApprovalGroup;
                         let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         this.reassignFindFormSettings = {
-                            fromModule: "NC_APPROVALS",
+                            fromModule: "NC_APPROVALS";
                             approvalOnly: false;
                             selectionModeMultiple: false;
                             supplierRestObj: supplierRestObj
@@ -1318,8 +1318,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         this.reassignmentSiteCode = this.ncRecord.siteCode;
                         let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.ncRecord.ncSupplier, this.ncRecord.siteCode, true, true, true);
                         this.reassignFindFormSettings = {
-                            fromModule: "NC",
-                            parentType: this.ncType,
+                            fromModule: "NC";
+                            parentType: this.ncType;
                             showCCLoginFld: this.domain.getPwAdmin().allowReassignEmailCc == 'T',
                             supplierRestObj
                         }
@@ -2408,16 +2408,16 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     
     drilldownAssignedTo(): void {
         this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
-            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-            drilldownValue: this.domain.headerInfo.ncWhoResp,
+            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+            drilldownValue: this.domain.headerInfo.ncWhoResp;
             businessUnit: this.userData.businessUnit
         });
     }
 
     drilldownRevisedBy(): void {
         this.showInfoDrillDown(this.vari[0].REVISED_BY, {
-            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-            drilldownValue: this.domain.headerInfo.whoModified,
+            drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+            drilldownValue: this.domain.headerInfo.whoModified;
             businessUnit: this.userData.businessUnit
         });
     }
@@ -2439,9 +2439,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     showNcAuditTrails(): void {
         let customDataParams: AuditTrailCustomDataParams = {
-            moduleFk: this.domain.ncType.ncTypePk,
-            moduleRev: this.domain.ncType.typeRev,
-            moduleSn: this.domain.headerInfo.ncsn,
+            moduleFk: this.domain.ncType.ncTypePk;
+            moduleRev: this.domain.ncType.typeRev;
+            moduleSn: this.domain.headerInfo.ncsn;
             filterConditions: (elementData: NcCustomData, selectedAuditRecord: any) => {
                 return (!elementData.ncLetter || elementData.ncLetter == selectedAuditRecord.ncLetter) && 
                     (!elementData.ncLine || elementData.ncLine == selectedAuditRecord.lineNumber);
@@ -3439,7 +3439,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                             "ncSerailCreateList": null
                         };
                         params2.ncSerailCreateList = selected.map(item => ({ ncsn: this.domain.ncData.ncRecord.ncsn,
-                                                                                                  businessUnit: this.userData.businessUnit,
+                                                                                                  businessUnit: this.userData.businessUnit;
                                                                                                   ncTransactSn: item.transactSn });
                                                                                                   
                         this.nonconformanceService.getNcSerialDispListWithLetterLine(params2).subscribe(data => {

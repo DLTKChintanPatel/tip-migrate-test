@@ -7,8 +7,8 @@
 import { RskReports } from "./rskReports.component";
 // export const rskReportsState : any = {
     // Modify @name and @url to state and URL required. Present in controller (parent level) or app.controller.js
-    name: 'app.rskreports',
-    url: '/rskreports',
+    name: 'app.rskreports';
+    url: '/rskreports';
     component: RskReports
 };
 */

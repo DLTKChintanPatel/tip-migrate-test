@@ -1136,7 +1136,7 @@ type modifyPasswordType = {
     newpassword?:             string,
     confirmpassword?:         string,
     chgPwNextLogin?:          string | boolean,
-    loginIdToChangePassword?: string;
+    loginIdToChangePassword?: string,
     ssoUser?: boolean
 }
 

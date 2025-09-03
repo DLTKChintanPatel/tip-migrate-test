@@ -26,7 +26,7 @@ import {isNullOrEmptyZeroAsNotNull} from "src/sm_client/app/utils/objectUtils";
         DxCheckBoxModule,
         GridComponent,
         FormsModule,
-        LocationFindFormComponent;
+        LocationFindFormComponent,
         NotificationTemplateFindFormComponent
     ]    
 })

@@ -94,14 +94,14 @@ export class MenuItemAccessDomain extends EventQueueService<MenuItemAccessDomain
             hideTool: true;
             disabledbtn!: {};
             menuGtAccessRecord: { 
-                                gtype: '',
-                                gtypeDesc: '',
-                                stockRoom: '',
-                                stockRoomDesc: '',
+                                gtype: '';
+                                gtypeDesc: '';
+                                stockRoom: '';
+                                stockRoomDesc: '';
                                 acGtsn: -1
                             },
             menuGtAccessList: [];
-            currentRecordIndex:  0;
+            currentRecordIndex: 0;
             init: this.initGtTool.bind(this),
             updateGTModuleState: this.updateGTModuleState.bind(this),
             reset: this.resetGtTool.bind(this);
@@ -134,10 +134,10 @@ export class MenuItemAccessDomain extends EventQueueService<MenuItemAccessDomain
             this.gtTool.menuGtAccessRecord = this.gtTool.menuGtAccessList[this.gtTool.currentRecordIndex];
         }else{
             this.gtTool.menuGtAccessRecord = {
-                gtype: '',
-                gtypeDesc: '',
-                stockRoom: '',
-                stockRoomDesc: '',
+                gtype: '';
+                gtypeDesc: '';
+                stockRoom: '';
+                stockRoomDesc: '';
                 acGtsn: -1
             };
         }
@@ -148,10 +148,10 @@ export class MenuItemAccessDomain extends EventQueueService<MenuItemAccessDomain
         this.gtTool.currentRecordIndex = -1;
         this.gtTool.menuGtAccessList = [];
         this.gtTool.menuGtAccessRecord = {
-            gtype: '',
-            gtypeDesc: '',
-            stockRoom: '',
-            stockRoomDesc: '',
+            gtype: '';
+            gtypeDesc: '';
+            stockRoom: '';
+            stockRoomDesc: '';
             acGtsn: -1
         };
         this.gtTool.hideTool = true;

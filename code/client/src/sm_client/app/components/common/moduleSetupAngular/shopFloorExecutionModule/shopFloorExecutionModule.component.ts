@@ -19,7 +19,7 @@ import { ShopFloorExecutionModuleService } from "./shopFloorExecutionModule.serv
     templateUrl: './shopFloorExecutionModule.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ]
 })
@@ -111,8 +111,8 @@ export class ShopFloorExecutionModuleComponent {
     initializeData(): Promise<any> {
 
         let params: ModuleSetupRequestDTO = {
-            securityGroup: this.securityGroup,
-            businessUnit: this.userData.businessUnit,
+            securityGroup: this.securityGroup;
+            businessUnit: this.userData.businessUnit;
             moduleType: this.selectedModule
         };
         return firstValueFrom(this.shopFloorExecutionModuleService.getModuleSetupDataForSFE(params)).then(data => {

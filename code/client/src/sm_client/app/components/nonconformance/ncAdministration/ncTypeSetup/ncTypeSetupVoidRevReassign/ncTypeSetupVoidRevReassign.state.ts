@@ -6,8 +6,8 @@
 /*
 import { NcTypeSetupVoidRevReassign } from './ncTypeSetupVoidRevReassign.component';
 
-  name: "app.nctypesetup.nctypesetupvoidrevreassign",
-  url: "/voidrevreassign",
+  name: "app.nctypesetup.nctypesetupvoidrevreassign";
+  url: "/voidrevreassign";
   component: NcTypeSetupVoidRevReassign
 };*/
 

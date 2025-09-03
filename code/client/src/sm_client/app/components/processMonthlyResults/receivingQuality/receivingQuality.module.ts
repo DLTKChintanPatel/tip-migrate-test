@@ -10,7 +10,7 @@ import { CommonModule } from '@angular/common';
 @NgModule({
     imports: [
         FormsModule,
-        CommonModule;
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         GridModule,
         TipAttributeDirectivesModule,

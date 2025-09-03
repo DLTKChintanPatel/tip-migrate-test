@@ -28,7 +28,7 @@ import DevExpress from "devextreme";
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         CommonCriteriaFindFormComponent
     ]    
 })

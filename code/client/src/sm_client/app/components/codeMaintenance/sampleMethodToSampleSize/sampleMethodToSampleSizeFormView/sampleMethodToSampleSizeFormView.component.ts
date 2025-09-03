@@ -25,7 +25,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
     templateUrl: './sampleMethodToSampleSizeFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

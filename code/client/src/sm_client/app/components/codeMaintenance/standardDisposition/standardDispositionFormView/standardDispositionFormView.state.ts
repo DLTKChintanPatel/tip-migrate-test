@@ -6,8 +6,8 @@
 /*
 import {StandardDispositionFormView} from './standardDispositionFormView.component';
 
-  name: "app.codemaintenance.standarddisposition.standarddispositionformview",
-  url: "/standarddispositionformview",
+  name: "app.codemaintenance.standarddisposition.standarddispositionformview";
+  url: "/standarddispositionformview";
   component: StandardDispositionFormView
 };*/
 

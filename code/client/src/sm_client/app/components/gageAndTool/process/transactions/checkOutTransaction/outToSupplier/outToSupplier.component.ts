@@ -41,7 +41,7 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     CommonModule,
         DxHtmlEditorModule,    TipDateFieldComponent,
     SupplierFindFormComponent,
-    PoNumberFindFormComponent;
+    PoNumberFindFormComponent,
   ]
     
 })

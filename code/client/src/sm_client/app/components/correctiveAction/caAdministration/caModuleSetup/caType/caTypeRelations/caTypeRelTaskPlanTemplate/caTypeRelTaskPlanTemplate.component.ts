@@ -30,7 +30,7 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         GridComponent,
         FormsModule,
         LanguageOptionsComponent,
-        CaTaskPlanTemplateFindFormComponent;
+        CaTaskPlanTemplateFindFormComponent,
         CaSupplierRecoveryPopUpComponent
     ]    
 })

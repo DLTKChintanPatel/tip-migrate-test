@@ -12,10 +12,10 @@ import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLoc
 @Component({
     selector: 'dmEvaluation',
     templateUrl: './dmEvaluation.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ],})
 export class DmEvaluationComponent extends DmProcessCommonController implements OnInit, OnDestroy {

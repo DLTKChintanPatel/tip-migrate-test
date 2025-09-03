@@ -19,7 +19,7 @@ import { IpTypeParamsUiConfigIdentModule } from './ipTypeParamsUiConfigIdent/ipT
     imports: [
         CommonModule,
         FormsModule,
-        LanguageOptionsModule;
+        LanguageOptionsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         IpTypeParamsUiConfigCreateModule,

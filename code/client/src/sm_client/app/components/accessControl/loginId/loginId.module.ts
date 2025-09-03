@@ -38,7 +38,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     LoginIdProjectAccessModule,
     LoginIdProgramCodeAccessModule,
     ExportLicenseListModule,
-    TipAttributeDirectivesModule;
+    TipAttributeDirectivesModule,
     // TipNavigationBarModule removed - module does not exist
     // MIGRATION: Angular Router will be configured separately
     RouterModule.forChild([

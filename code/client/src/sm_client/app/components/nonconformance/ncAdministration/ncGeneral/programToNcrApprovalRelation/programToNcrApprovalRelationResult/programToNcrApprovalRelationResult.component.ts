@@ -39,7 +39,7 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     LoginIdFindFormModule,
     CommonModule,
     DxTextBoxModule,
-    GridComponent;
+    GridComponent,
     LoginIdFindFormComponent
   ]
     

@@ -15,7 +15,7 @@ import { RskReportsService } from "./rskReports.service";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })

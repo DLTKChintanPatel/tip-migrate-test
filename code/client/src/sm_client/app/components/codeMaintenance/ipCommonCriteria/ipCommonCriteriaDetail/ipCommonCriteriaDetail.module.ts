@@ -29,7 +29,7 @@ import { DxHtmlEditorModule, DxTextBoxModule } from 'devextreme-angular';
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         DxTextBoxModule,
-        TipAttributeDirectivesModule;
+        TipAttributeDirectivesModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

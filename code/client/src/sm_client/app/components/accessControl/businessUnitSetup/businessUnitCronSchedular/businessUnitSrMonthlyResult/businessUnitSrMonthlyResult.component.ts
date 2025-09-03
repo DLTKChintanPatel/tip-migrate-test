@@ -14,7 +14,7 @@ import { BusinessUnitSrMonthlyResultCommonController } from "./businessUnitSrMon
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
 })

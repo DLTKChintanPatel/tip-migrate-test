@@ -23,7 +23,7 @@ const AGENT_OPTION_KEY = 'TRIRoutingsOptions.Data';
     templateUrl: './schedule.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

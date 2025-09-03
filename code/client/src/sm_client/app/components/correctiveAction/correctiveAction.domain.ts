@@ -36,19 +36,19 @@ export type CADomainEvents = "CA_RECORD_CREATE" | "CA_RECORD_SAVE" | "CA_RECORD_
                         | "OPEN_FORCE_LOGIN_MODAL" | "REVERSE_CA";
 
 export type CaProcessHeaderInfo = {
-    canumber?: string;
-    caStatus?: string;
-    caWhoResp?: string;
-    casn?: number;
-    caRev?: string;
-    revision?: number;
-    whoModified?: string;
+    canumber?: string,
+    caStatus?: string,
+    caWhoResp?: string,
+    casn?: number,
+    caRev?: string,
+    revision?: number,
+    whoModified?: string,
     dateModified?: string | Date,
-    caSupplier?: string;
-    siteCode?: string;
-    businessUnit?: string;
-    modLinkFrom?: string;
-    modLinkSn?: number;
+    caSupplier?: string,
+    siteCode?: string,
+    businessUnit?: string,
+    modLinkFrom?: string,
+    modLinkSn?: number,
     caSubscriptionCasn?: number
 }
 

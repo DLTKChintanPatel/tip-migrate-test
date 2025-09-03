@@ -129,22 +129,22 @@ export class AmSpecificCriteriaDomain extends EventQueueService<AmSpecificCriter
 
     getNewRecord(userData: any): AmCriteria {
         return {
-            critCode: '',
-            critDesc: '',
-            skillLevel: '',
+            critCode: '';
+            critDesc: '';
+            skillLevel: '';
             critCodeOrder: null;
-            passFailRequired: 'F',
+            passFailRequired: 'F';
             minScore: null;
             maxScore: null;
             weight: null;
-            auditType: '',
-            location: '',
-            supplier: '',
-            siteCode: '',
-            partNumber: '',
-            businessUnit: userData.businessUnit,
-            instMtsn:  0;
-            attachmentGrp:  0;
+            auditType: '';
+            location: '';
+            supplier: '';
+            siteCode: '';
+            partNumber: '';
+            businessUnit: userData.businessUnit;
+            instMtsn: 0;
+            attachmentGrp: 0;
             attachmentGrpTemplate: 0
         };
     }

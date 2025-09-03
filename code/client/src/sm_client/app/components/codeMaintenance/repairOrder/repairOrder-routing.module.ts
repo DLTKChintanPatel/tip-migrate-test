@@ -22,7 +22,7 @@ import { RepairOrderWorkOrders } from './repairOrderWorkOrders/repairOrderWorkOr
 const routes: Routes = [
   {
     path: '',
-    component: RepairOrder;
+    component: RepairOrder,
     children: [
       {
         path: '',
@@ -31,33 +31,33 @@ const routes: Routes = [
       },
       {
         path: 'query',
-        component: RepairOrderQuery;
+        component: RepairOrderQuery,
         data: { 
-          title: 'Repair Order Query',
+          title: 'Repair Order Query';
           breadcrumb: 'Query'
         }
       },
       {
         path: 'list',
-        component: RepairOrderList;
+        component: RepairOrderList,
         data: { 
-          title: 'Repair Order List',
+          title: 'Repair Order List';
           breadcrumb: 'List'
         }
       },
       {
         path: 'form',
-        component: RepairOrderFormView;
+        component: RepairOrderFormView,
         data: { 
-          title: 'Repair Order Form',
+          title: 'Repair Order Form';
           breadcrumb: 'Form'
         }
       },
       {
         path: 'workorders',
-        component: RepairOrderWorkOrders;
+        component: RepairOrderWorkOrders,
         data: { 
-          title: 'Repair Order Work Orders',
+          title: 'Repair Order Work Orders';
           breadcrumb: 'Work Orders'
         }
       }

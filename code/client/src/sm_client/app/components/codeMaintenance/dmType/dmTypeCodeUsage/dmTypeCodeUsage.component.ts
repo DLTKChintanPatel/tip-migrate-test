@@ -13,7 +13,7 @@ import { DmTypeService } from '../dmType.service';
     templateUrl: './dmTypeCodeUsage.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],  })
 export class DmTypeCodeUsage extends DmTypeCommonController  implements OnInit, OnDestroy {

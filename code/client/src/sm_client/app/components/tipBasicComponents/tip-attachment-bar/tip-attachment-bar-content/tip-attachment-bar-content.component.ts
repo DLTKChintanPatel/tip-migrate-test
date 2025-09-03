@@ -7,7 +7,7 @@ import { CommonModule } from '@angular/common';
   selector: 'tip-attachment-bar-content',
   templateUrl: './tip-attachment-bar-content.component.html',
   styleUrls: ['./tip-attachment-bar-content.component.scss'],
-  standalone: true,
+  standalone: true;
   imports: [
     CommonModule
   ]

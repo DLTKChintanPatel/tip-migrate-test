@@ -6,8 +6,8 @@
 /*
 import { CmProcessingComponent } from "src/sm_client/app/components/changeManagement/cmProcessing/cmProcessing.component";
 
-  name: "app.cmtype.cmtypeuiconfig.cmprocessing",
-  url: "/cmprocessing",
+  name: "app.cmtype.cmtypeuiconfig.cmprocessing";
+  url: "/cmprocessing";
   component: CmProcessingComponent
 };*/
 

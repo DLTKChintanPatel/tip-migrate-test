@@ -29,7 +29,7 @@ import {TipDateFieldModule} from 'src/sm_client/app/components/tipBasicComponent
         CommonModule,
         FormsModule,
         TipTrimSpaceModule,
-        TipDateFieldModule;
+        TipDateFieldModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         PartNumberFindFormModule,

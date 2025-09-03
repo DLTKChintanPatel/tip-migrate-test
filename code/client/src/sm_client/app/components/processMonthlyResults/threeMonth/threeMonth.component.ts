@@ -10,7 +10,7 @@ import {ProcessMonthlyResultsCommonController} from "../processMonthlyResultsCom
     templateUrl: './threeMonth.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })

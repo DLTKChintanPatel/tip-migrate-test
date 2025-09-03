@@ -6,7 +6,7 @@ import { BusinessUnitEmailIntegrationService } from "./businessUnitEmailIntegrat
 
 export class BusinessUnitEmailIntegrationCommonController extends BaseComponentController {
 
-    constructor(name: string;
+    constructor(name: string,
         domain: BusinessUnitEmailIntegrationDomain, businessSetupDomain: BusinessUnitSetupDomain,
         tipSharedService: TipSharedService) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService);

@@ -12,7 +12,7 @@ import { GtNotificationTemplate } from "./gtNotificationTemplate.component";
 
 @NgModule({
     imports: [
-        GenericNotificationTemplateModule;
+        GenericNotificationTemplateModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         GtNotificationTemplate

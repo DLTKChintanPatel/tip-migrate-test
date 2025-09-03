@@ -6,8 +6,8 @@
 /*
 import {PoDelivery} from "./poDelivery.component";
 
-    name: "app.processmonthlyresults.podelivery",
-    url: "/podelivery",
+    name: "app.processmonthlyresults.podelivery";
+    url: "/podelivery";
     component: PoDelivery
 };
 */

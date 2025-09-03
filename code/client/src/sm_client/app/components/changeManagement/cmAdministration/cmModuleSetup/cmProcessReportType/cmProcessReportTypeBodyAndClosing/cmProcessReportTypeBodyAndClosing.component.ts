@@ -22,7 +22,7 @@ import {
     standalone: true,
     imports: [
     TipZoomMemoFormComponent,
-    FormsModule;
+    FormsModule,
     DxHtmlEditorModule
   ]
 })

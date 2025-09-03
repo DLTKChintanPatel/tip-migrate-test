@@ -6,8 +6,8 @@
 /*
 import {RecordToolUsage} from './recordToolUsage.component';
 
-  name: "app.recordtoolusage",
-  url: "/recordtoolusage",
+  name: "app.recordtoolusage";
+  url: "/recordtoolusage";
   component: RecordToolUsage
 };*/
 

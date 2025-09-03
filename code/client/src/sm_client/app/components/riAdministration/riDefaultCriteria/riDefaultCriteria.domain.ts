@@ -95,8 +95,8 @@ export type RiCriteriaMultiTypeKeys = 'target' | 'bilateralTolerance' | 'negativ
 | 'specMin' | 'specMax';
 
 export type RiCriteriaAttachmentsType = {
-    isVisibleAttachmentRevised?: string;
-    isDmAttachmentRevised?: string;
+    isVisibleAttachmentRevised?: string,
+    isDmAttachmentRevised?: string,
     isInstAttachmentRevised?: string
 };
 

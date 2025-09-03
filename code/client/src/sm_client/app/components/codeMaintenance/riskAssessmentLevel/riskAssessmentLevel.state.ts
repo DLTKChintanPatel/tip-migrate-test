@@ -6,9 +6,9 @@
 /*
 import {RiskAssessmentLevel} from './riskAssessmentLevel.component';
 
-  name: "app.mdriskassessmentlevel",
-  url: "/mdriskassessmentlevel",
-  component: RiskAssessmentLevel;
+  name: "app.mdriskassessmentlevel";
+  url: "/mdriskassessmentlevel";
+  component: RiskAssessmentLevel,
   abstract: true
 };*/
 

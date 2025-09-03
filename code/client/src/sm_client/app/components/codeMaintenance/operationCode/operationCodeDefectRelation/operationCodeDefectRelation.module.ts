@@ -21,7 +21,7 @@ import { DefectCodeFindFormModule } from 'src/sm_client/app/components/common/fi
         FormsModule,
         TipAttributeDirectivesModule,
         GridModule,
-        DefectCodeFindFormModule;
+        DefectCodeFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

@@ -18,7 +18,7 @@ import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProce
 	templateUrl: './ncTypeSetupCodeUsageForce.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
   })

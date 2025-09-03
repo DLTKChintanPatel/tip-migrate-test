@@ -6,8 +6,8 @@
 /*
 import {ReportSetup} from './reportSetup.component';
 
-  name: "app.riparameters.reportsetup",
-  url: "/reportsetup",
+  name: "app.riparameters.reportsetup";
+  url: "/reportsetup";
   component: ReportSetup
 };*/
 

@@ -14,7 +14,7 @@ import { NcPwadmin } from "src/sm_client/app/common/dataservice/domain/ncPwadmin
     selector: "tip-nc-subscription",
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         TipProcessSubscriptionComponent
     ]
     

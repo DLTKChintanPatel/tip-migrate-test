@@ -31,7 +31,7 @@ import { TipInfoDrilldownComponent } from "../../tipInfoDrilldown/tipInfoDrilldo
         FindFormGridComponent,
         FindFormButtonRowComponent,
         PartNumberFindFormComponent,
-        ManufacturerFindFormComponent;
+        ManufacturerFindFormComponent,
         TipInfoDrilldownComponent
     ]
 })
@@ -74,8 +74,8 @@ export class AlternatePartFindFormComponent implements OnInit {
 
     ngOnInit(): void {
         this.alternatePartRowData = {
-            partNumber: "",
-            supplierPartNumber: "",
+            partNumber: "";
+            supplierPartNumber: "";
             mfgPartNumber: ""
         };
         this.prepareGridInfo();
@@ -251,8 +251,8 @@ export class AlternatePartFindFormComponent implements OnInit {
 
     clearAlternatePartHeaderField() {
         this.alternatePartRowData = {
-            partNumber: "",
-            supplierPartNumber: "",
+            partNumber: "";
+            supplierPartNumber: "";
             mfgPartNumber: ""
         };
     }

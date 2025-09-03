@@ -38,7 +38,7 @@ interface CmClosureApqRecord extends ExtendedCmRecord {
         TipAttachmentBarComponent,
         TipQaUiComponent,
         TipInfoDrilldownComponent,
-        DataSegmentFindFormComponent;
+        DataSegmentFindFormComponent,
         TipZoomMemoFormComponent
     ]
 })

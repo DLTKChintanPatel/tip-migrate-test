@@ -6,9 +6,9 @@
 /*
 import { BusinessUnitSrMonthlyResultComponent } from "./businessUnitSrMonthlyResult.component";
 
-    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitsrmonthlyresult',
-    url: '/businessunitsrmonthlyresult',
-    component: BusinessUnitSrMonthlyResultComponent;
+    name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitsrmonthlyresult';
+    url: '/businessunitsrmonthlyresult';
+    component: BusinessUnitSrMonthlyResultComponent,
     abstract: true
 }*/
 

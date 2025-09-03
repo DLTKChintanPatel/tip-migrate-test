@@ -181,7 +181,7 @@ type physAccountabilityDataType = {
         ReceiverFindFormComponent,
         WorkOrderFindFormComponent,
         ManufacturerFindFormComponent,
-        WorkCenterFindFormComponent;
+        WorkCenterFindFormComponent,
         TipTwoPaneFormComponent
     ]    
 })
@@ -6161,56 +6161,56 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
     drilldownAuthor(): void {
         this.showInfoDrillDown(this.vari[0].AUTHOR, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                drilldownValue: this.ncRecord.ncInspector,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                drilldownValue: this.ncRecord.ncInspector;
                 businessUnit: this.ncRecord.businessUnit
             });
     }
 
     drilldownSupervisor(): void {
         this.showInfoDrillDown(this.vari[0].WORK_SUPERVISOR, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                drilldownValue: this.ncRecord.workSupervisor,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                drilldownValue: this.ncRecord.workSupervisor;
                 businessUnit: this.ncRecord.businessUnit
             });
     }
 
     drilldownBuyer(): void {
         this.showInfoDrillDown(this.vari[0].PART_BUYER, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.BUYER,
-                drilldownValue: this.ncRecord.ncBuyer,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.BUYER;
+                drilldownValue: this.ncRecord.ncBuyer;
                 businessUnit: this.ncRecord.businessUnit
             });
     }
 
     drilldownPlanner(): void {
         this.showInfoDrillDown(this.vari[0].PART_PLANNER, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.PLANNER,
-                drilldownValue: this.ncRecord.planner,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.PLANNER;
+                drilldownValue: this.ncRecord.planner;
                 businessUnit: this.ncRecord.businessUnit
             });
     }
 
     phyAccDrilldownCheckedInBy(): void {
         this.showInfoDrillDown(this.vari[0].CHECKED_OUT_BY, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                drilldownValue: this.currentPhysAccountability.checkedOutBy,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                drilldownValue: this.currentPhysAccountability.checkedOutBy;
                 businessUnit: this.ncRecord.businessUnit
             });
     }
 
     phyAccDrilldownCheckOutBy(): void {
         this.showInfoDrillDown(this.vari[0].CHECKED_IN_BY, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                drilldownValue: this.currentPhysAccountability.checkedInBy,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                drilldownValue: this.currentPhysAccountability.checkedInBy;
                 businessUnit: this.ncRecord.businessUnit
             });
     }
 
     phyAccDrilldownReleaseBy(): void {
         this.showInfoDrillDown(this.vari[0].RELEASED_BY, {
-                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                drilldownValue: this.currentPhysAccountability.releasedBy,
+                drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                drilldownValue: this.currentPhysAccountability.releasedBy;
                 businessUnit: this.ncRecord.businessUnit
             });
     }
@@ -7532,7 +7532,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
     }
 
-    async getNcLineItem(ncsn: number, currentNumber: number, businessUnit: string;
+    async getNcLineItem(ncsn: number, currentNumber: number, businessUnit: string,
             parentLine: LinkedNcCreationLineLetterType, defectQty?: number): Promise<Ncline> {
         let ncLineItem: Ncline = {
             "attachmentGrp": parentLine.attachmentGrp || 0,
@@ -7633,14 +7633,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
         const copyAttachmentsDTO: AttachmentCopyRequestDTO = {
             copyFromAttachmentDTO: {
-                moduleType: 'NC',
-                rStatus: 'A',
-                businessUnit: dispositionData.businessUnit,
-                attachmentGrp: dispositionData.attachmentGrp,
+                moduleType: 'NC';
+                rStatus: 'A';
+                businessUnit: dispositionData.businessUnit;
+                attachmentGrp: dispositionData.attachmentGrp;
                 attachmentGrpTemplate: dispositionData.attachmentGrpTemplate
             },
             copyToAttachmentDTO:   {
-                moduleType: 'NC',
+                moduleType: 'NC';
                 businessUnit: this.userData.businessUnit
             }
         };
@@ -7980,9 +7980,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
 
         let params : GetGWorkOrderOperationStepsListRequestDTO = {
-            workOrder: this.ncRecord.workOrder,
-            operationCode: this.ncRecord.operationCode,
-            businessUnit: this.userData.businessUnit,
+            workOrder: this.ncRecord.workOrder;
+            operationCode: this.ncRecord.operationCode;
+            businessUnit: this.userData.businessUnit;
             fromWorkOrderHoldStep: false
         };
 

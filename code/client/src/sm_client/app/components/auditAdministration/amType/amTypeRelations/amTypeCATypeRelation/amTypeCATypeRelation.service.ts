@@ -37,9 +37,9 @@ export class AmTypeCATypeRelationService {
         let columns: Array<TipGridColumn> = [
             {
 				"id": 'amTypeCATypeRelationGrid1',
-                alignment: 'center',
-                dataField: 'caType',
-                caption: lang["CA_TYPE"],
+                alignment: 'center';
+                dataField: 'caType';
+                caption: lang["CA_TYPE"];
                 lookup:    {
                     dataSource: (options) => {
                         let dataSourceConfiguration = {
@@ -52,20 +52,20 @@ export class AmTypeCATypeRelationService {
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'description',
+                alignment: 'center';
+                dataField: 'description';
                 allowEditing: false;
                 caption: lang["DESCRIPTION"]
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 allowEditing: false;
                 caption: lang["BUSINESS_UNIT"]
             },
             {
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
+                alignment: 'center';
+                dataField: 'origBusinessUnit';
                 allowEditing: false;
                 caption: lang["ORIGINATING_BUSINESS_UNIT"]
             }

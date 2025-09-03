@@ -10,9 +10,9 @@ import { NavigationService } from '../../services/navigation.service';
 @Component({
 	selector: 'error',
     templateUrl: './error.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],  })
 export class ErrorComponent extends BaseComponentController implements OnInit, OnDestroy {

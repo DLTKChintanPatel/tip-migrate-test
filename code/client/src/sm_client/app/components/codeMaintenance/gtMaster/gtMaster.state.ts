@@ -4,7 +4,7 @@ import { GtMasterComponent } from './gtMaster.component';
 
 export const gtMasterRoute: Route = {
   path: 'gtmaster',
-  component: GtMasterComponent;
+  component: GtMasterComponent,
   children: [] // Abstract state converted to parent route with children
 };
 

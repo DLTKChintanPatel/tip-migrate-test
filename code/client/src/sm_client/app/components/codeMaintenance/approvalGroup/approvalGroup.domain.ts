@@ -69,7 +69,7 @@ export class ApprovalGroupDomain extends EventQueueService<ApprovalGroupEventTyp
 
 export interface ApprGroupsRequestDTOMod extends ApprGroupsRequestDTO {
     rstatus?: string;
-    supplierNumber?: string;
+    supplierNumber?: string,
     siteCode?: string
 }
 

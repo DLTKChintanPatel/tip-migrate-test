@@ -29,7 +29,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     templateUrl: './customerMasterPartNumber.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

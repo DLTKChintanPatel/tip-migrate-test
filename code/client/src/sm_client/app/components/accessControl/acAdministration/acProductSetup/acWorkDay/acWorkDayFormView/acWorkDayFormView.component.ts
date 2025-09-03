@@ -23,7 +23,7 @@ import { FormsModule } from '@angular/forms';
     imports: [
         CommonModule,
         FormsModule,
-        GenericCodeMaintenanceFormViewComponent;
+        GenericCodeMaintenanceFormViewComponent,
         TipDateFieldModule
     ]
     

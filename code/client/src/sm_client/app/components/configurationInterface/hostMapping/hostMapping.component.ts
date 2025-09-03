@@ -21,9 +21,9 @@ import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 @Component({
     selector: 'host-mapping',
     templateUrl: './hostMapping.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 export class HostMappingComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {

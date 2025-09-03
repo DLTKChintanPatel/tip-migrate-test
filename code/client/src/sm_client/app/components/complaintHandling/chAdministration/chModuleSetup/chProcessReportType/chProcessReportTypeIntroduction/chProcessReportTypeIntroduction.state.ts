@@ -6,8 +6,8 @@
 /*
 import {ChProcessReportTypeIntroduction} from './chProcessReportTypeIntroduction.component';
 
-  name: "app.chprocessreporttype.chprocessreporttypeintroduction",
-  url: "/chprocessreporttypeintroduction",
+  name: "app.chprocessreporttype.chprocessreporttypeintroduction";
+  url: "/chprocessreporttypeintroduction";
   component: ChProcessReportTypeIntroduction
 };*/
 

@@ -7,9 +7,9 @@
 // 'use strict';
 import { SpecificInstructionQueryComponent } from "src/sm_client/app/components/codeMaintenance/specificInstruction/specificInstructionQuery/specificInstructionQuery.component";
 
-  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionquery",
-  url: "/mfgspecificinstructionquery",
-  component: SpecificInstructionQueryComponent;
+  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionquery";
+  url: "/mfgspecificinstructionquery";
+  component: SpecificInstructionQueryComponent,
   params: {
     operationCode : null,   //Used on create of new NC
 }

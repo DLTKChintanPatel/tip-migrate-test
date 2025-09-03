@@ -21,7 +21,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './machineCodeList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })
@@ -104,12 +104,12 @@ export class MachineCodeList extends MachineCodeCommonController implements OnIn
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
             enabled: true;
-            fileName: 'DataFile',
+            fileName: 'DataFile';
             allowExportSelectedData: true
         };
         gridConfig.scrolling = {
-            mode: 'standard',
-            showScrollbar: 'always',
+            mode: 'standard';
+            showScrollbar: 'always';
             useNative: false;
             scrollByContent: true;
             scrollByThumb: true

@@ -24,7 +24,7 @@ import * as lodash from 'lodash';
 	templateUrl: './rskProcessReportTypeList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
   })
@@ -34,6 +34,7 @@ export class RskProcessReportTypeList extends RskProcessReportTypeCommonControll
     angularDataService: AngularDataService;
     navigationService: NavigationService;
     vari: any[];
+
     gridListConfig: TipGridConfig<any>;
     gridListContainer: string;
     gridListGenericName: string;

@@ -16,9 +16,9 @@ import * as lodash from 'lodash';
 @Component({
 	selector: 'session-variables',
     templateUrl: './sessionVariables.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],  })
 

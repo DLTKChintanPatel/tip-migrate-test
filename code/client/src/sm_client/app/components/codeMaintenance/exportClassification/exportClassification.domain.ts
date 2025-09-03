@@ -75,11 +75,11 @@ export class ExportClassificationDomain extends EventQueueService<ExportClassifi
         this.active = true;
         this.includeChild = false;
         this.queryData = {
-            exportClassification: "",
+            exportClassification: "";
             exportClassificationDesc: ""
         };
         this.userData = {
-            exportClassification: "",
+            exportClassification: "";
             exportClassificationDesc: ""
         };
         this.recordEdited = false;

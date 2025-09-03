@@ -18,7 +18,7 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule;
+        FormsModule,
         LanguageOptionsComponent
     ]    
   })

@@ -13,7 +13,7 @@ import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 	templateUrl: './ipTypeParamsIntegration.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
   })

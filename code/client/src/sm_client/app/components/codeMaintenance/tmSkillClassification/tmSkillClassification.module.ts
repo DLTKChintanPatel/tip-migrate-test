@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceTabsModule } from '../genericCodeMaintenance/gene
 
 @NgModule({
     imports: [
-        CommonModule;
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         TmSkillClassificationQueryModule, TmSkillClassificationListModule,

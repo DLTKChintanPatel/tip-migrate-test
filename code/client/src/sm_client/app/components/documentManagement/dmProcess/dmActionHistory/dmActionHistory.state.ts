@@ -6,8 +6,8 @@
 /*
 import { DmActionHistory } from "./dmActionHistory.component";
 
-    name: "app.documentmanagement.dmprocess.dmactionhistory",
-    url: "/dmactionhistory",
+    name: "app.documentmanagement.dmprocess.dmactionhistory";
+    url: "/dmactionhistory";
     component: DmActionHistory
 };*/
 

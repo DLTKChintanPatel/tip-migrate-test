@@ -24,7 +24,7 @@ import * as lodash from 'lodash';
 	templateUrl: './apqProcessReportTypeList.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
   })
@@ -34,6 +34,7 @@ export class ApqProcessReportTypeList extends ApqProcessReportTypeCommonControll
     angularDataService: AngularDataService;
     navigationService: NavigationService;
     vari: any[];
+
     gridListConfig: TipGridConfig<any>;
     gridListContainer: string;
     gridListGenericName: string;

@@ -6,8 +6,8 @@
 /*
 import {AssetCriticalityCodeFormView} from './assetCriticalityCodeFormView.component';
 
-  name: "app.codemaintenance.assetcriticalitycode.assetcriticalitycodeformview",
-  url: "/assetcriticalitycodeformview",
+  name: "app.codemaintenance.assetcriticalitycode.assetcriticalitycodeformview";
+  url: "/assetcriticalitycodeformview";
   component: AssetCriticalityCodeFormView
 };*/
 

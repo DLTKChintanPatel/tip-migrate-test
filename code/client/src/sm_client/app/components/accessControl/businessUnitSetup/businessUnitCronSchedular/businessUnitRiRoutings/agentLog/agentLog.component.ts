@@ -32,7 +32,7 @@ const AGENT_STATUS_OPTIONS = {
     templateUrl: "./agentLog.html",
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

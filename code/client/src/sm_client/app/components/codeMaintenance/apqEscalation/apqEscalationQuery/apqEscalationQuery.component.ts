@@ -31,7 +31,7 @@ import { CommonModule } from '@angular/common';
         TipDateFieldModule,
         FormsModule,
         CommonModule,
-        GenericCodeMaintenanceQueryComponent;
+        GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
   })

@@ -32,7 +32,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         FindFormButtonRowComponent,
         TipDateFieldModule,
         DxCheckBoxModule,
-        FormsModule;
+        FormsModule,
         TipInfoDrilldownComponent
     ]
 })
@@ -110,51 +110,51 @@ export class ReceiverFindFormComponent implements AfterViewInit {
         // Add grid columns here
         let columns: TipGridColumn[] = [
             {
-                alignment: 'center',
-                dataField: 'receiverNum',
+                alignment: 'center';
+                dataField: 'receiverNum';
                 caption: this.lang.RECEIVER_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'partNumber',
+                alignment: 'center';
+                dataField: 'partNumber';
                 caption: this.lang.PART_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'lineNumber',
+                alignment: 'center';
+                dataField: 'lineNumber';
                 caption: this.lang.LINE_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'poNumber',
+                alignment: 'center';
+                dataField: 'poNumber';
                 caption: this.lang.PO_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'supplier',
+                alignment: 'center';
+                dataField: 'supplier';
                 caption: this.lang.SUPPLIER
             },
             {
-                alignment: 'center',
-                dataField: 'siteCode',
+                alignment: 'center';
+                dataField: 'siteCode';
                 caption: this.lang.SITE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'dateRec',
-                dataType: 'date',
+                alignment: 'center';
+                dataField: 'dateRec';
+                dataType: 'date';
                 caption: this.lang.DATE_RECEIVED
             },
             {
-                alignment: 'center',
-                dataField: 'dateInsp',
-                dataType: 'date',
+                alignment: 'center';
+                dataField: 'dateInsp';
+                dataType: 'date';
                 caption: this.lang.ROUTING_DATE_INSPECTION_STARTED
             },
             {
-                alignment: 'center',
-                dataField: 'inspBy',
-                caption: this.lang.INSPECTED_BY,
+                alignment: 'center';
+                dataField: 'inspBy';
+                caption: this.lang.INSPECTED_BY;
                 // cellTemplate: ( container, options ) => {
                 //     if ( options.data.inspBy ) {
                 //         container.append( `${options.data.inspBy} ` );
@@ -163,61 +163,61 @@ export class ReceiverFindFormComponent implements AfterViewInit {
                 // }
             },
             {
-                alignment: 'center',
-                dataField: 'dueDate',
-                dataType: 'date',
+                alignment: 'center';
+                dataField: 'dueDate';
+                dataType: 'date';
                 caption: this.lang.DATE_DUE
             },
             {
-                alignment: 'center',
-                dataField: 'wdsProject',
+                alignment: 'center';
+                dataField: 'wdsProject';
                 caption: this.lang.PROJECT
             },
             {
-                alignment: 'center',
-                dataField: 'dateCompleted',
-                dataType: 'date',
+                alignment: 'center';
+                dataField: 'dateCompleted';
+                dataType: 'date';
                 caption: this.lang.DATE_INSPECTION_COMPLETED
             },
             {
-                alignment: 'center',
-                dataField: 'lotQty',
+                alignment: 'center';
+                dataField: 'lotQty';
                 caption: this.lang.LOT_QUANTITY
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: 'date',
+                alignment: 'center';
+                dataField: 'dateModified';
+                dataType: 'date';
                 caption: this.lang.DATE_MODIFIED
             },
             {
-                alignment: 'center',
-                dataField: 'partGroup',
+                alignment: 'center';
+                dataField: 'partGroup';
                 caption: this.lang.PART_GROUP
             },
             {
-                alignment: 'center',
-                dataField: 'commRefNum',
+                alignment: 'center';
+                dataField: 'commRefNum';
                 caption: this.lang.COMMODITY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'programCode',
+                alignment: 'center';
+                dataField: 'programCode';
                 caption: this.lang.PROGRAM_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'partCriticalityCode',
+                alignment: 'center';
+                dataField: 'partCriticalityCode';
                 caption: this.lang.PART_CRITICALITY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'customerNumber',
+                alignment: 'center';
+                dataField: 'customerNumber';
                 caption: this.lang.CUSTOMER
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
+                alignment: 'center';
+                dataField: 'businessUnit';
                 caption: this.lang.BUSINESS_UNIT
             }
     ];
@@ -244,29 +244,29 @@ export class ReceiverFindFormComponent implements AfterViewInit {
         }
 
         let params = {
-            receiverNumber: this.findFormData.receiverNumber,
-            partNumber: this.findFormData.partNumber,
-            poNumber: this.findFormData.poNumber,
-            poLineNumber: this.findFormData.poLineNumber,
-            supplier: this.findFormData.supplier,
-            inspectedBy: this.findFormData.inspectedBy,
-            project: this.findFormData.project,
-            dateDue: this.findFormData.dateDue,
-            dateCompleted: this.findFormData.dateCompleted,
-            inspectionRequired: this.findFormData.inspectionRequired,
-            dateModified: this.findFormData.dateModified,
-            partGroup: this.findFormData.partGroup,
-            commodityCode: this.findFormData.commodityCode,
-            programCode: this.findFormData.programCode,
-            partCriticalityCode: this.findFormData.partCriticalityCode,
-            customer: this.findFormData.customer,
-            siteCode: this.findFormData.siteCode ? this.findFormData.siteCode : "",
-            businessUnit: this.userData.businessUnit,
+            receiverNumber: this.findFormData.receiverNumber;
+            partNumber: this.findFormData.partNumber;
+            poNumber: this.findFormData.poNumber;
+            poLineNumber: this.findFormData.poLineNumber;
+            supplier: this.findFormData.supplier;
+            inspectedBy: this.findFormData.inspectedBy;
+            project: this.findFormData.project;
+            dateDue: this.findFormData.dateDue;
+            dateCompleted: this.findFormData.dateCompleted;
+            inspectionRequired: this.findFormData.inspectionRequired;
+            dateModified: this.findFormData.dateModified;
+            partGroup: this.findFormData.partGroup;
+            commodityCode: this.findFormData.commodityCode;
+            programCode: this.findFormData.programCode;
+            partCriticalityCode: this.findFormData.partCriticalityCode;
+            customer: this.findFormData.customer;
+            siteCode: this.findFormData.siteCode ? this.findFormData.siteCode : "";
+            businessUnit: this.userData.businessUnit;
             isNotTraceble: false;
             isSerialized: false;
             isLotControlled: false;
-            dateCompletedCheck: this.findFormData.dateCompletedCheck,
-            supplierSiteCodeMap: this.userData.supplierSiteCodeMap,
+            dateCompletedCheck: this.findFormData.dateCompletedCheck;
+            supplierSiteCodeMap: this.userData.supplierSiteCodeMap;
             exportingData: this.isExporting
         };
 

@@ -22,10 +22,10 @@ import { RiMaintenanceClauseCodeService } from './riMaintenanceClauseCode.servic
 @Component({
 	selector: 'ri-maintenance-clause-code',
 	templateUrl: './riMaintenanceClauseCode.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        GridComponent,        FormsModule;
+        DxHtmlEditorModule,        GridComponent,        FormsModule,
         TipAttachmentBarComponent
     ],  })
 export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {

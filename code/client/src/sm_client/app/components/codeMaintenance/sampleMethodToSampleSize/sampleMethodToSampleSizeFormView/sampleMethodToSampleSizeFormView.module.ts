@@ -13,7 +13,7 @@ import { SampleMethodToSampleSizeFormView } from "./sampleMethodToSampleSizeForm
 
 @NgModule({
     imports: [
-        GridModule;
+        GridModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule.forChild([])  // Modal component - no routing needed,
         SampleMethodToSampleSizeFormView

@@ -30,7 +30,7 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceFormViewComponent,
     LoginIdFindFormModule,
     FormsModule,
-    CommonModule;
+    CommonModule,
     LoginIdFindFormComponent
   ]
 })
@@ -200,15 +200,15 @@ export class StockRoomLocationFormView extends BaseComponentController implement
         if (this.validationCheck()) {
             let params : GtLocationRequestDTO = {
                 isNew: this.domain.isNewRecord(),
-                location: this.record.location,
-                gtLocationPk: this.record.gtLocationPk || 0,
-                locationDesc: this.record.locationDesc,
-                stockRoom: this.record.stockRoom,
-                gtype: this.record.gtype,
-                rstatus: "A",
-                businessUnit: this.userData.businessUnit,
-                primaryGtLocationContact: this.record.primaryGtLocationContact ? this.record.primaryGtLocationContact : undefined,
-                secondaryGtLocationContact: this.record.secondaryGtLocationContact ? this.record.secondaryGtLocationContact : undefined,
+                location: this.record.location;
+                gtLocationPk: this.record.gtLocationPk || 0;
+                locationDesc: this.record.locationDesc;
+                stockRoom: this.record.stockRoom;
+                gtype: this.record.gtype;
+                rstatus: "A";
+                businessUnit: this.userData.businessUnit;
+                primaryGtLocationContact: this.record.primaryGtLocationContact ? this.record.primaryGtLocationContact : undefined;
+                secondaryGtLocationContact: this.record.secondaryGtLocationContact ? this.record.secondaryGtLocationContact : undefined;
                 alternateGtLocationContact: this.record.alternateGtLocationContact ? this.record.alternateGtLocationContact : undefined
             };
     

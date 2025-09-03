@@ -20,7 +20,7 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
     templateUrl: './dataSegmentQuery.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         DxCheckBoxModule,        FormsModule
     ],})
 export class DataSegmentQuery extends DataSegmentCommonController implements OnInit, OnDestroy {

@@ -47,7 +47,7 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
         FormsModule,
         TipAuditTrailComponent,
         SupplierFindFormComponent,
-        PoNumberFindFormComponent;
+        PoNumberFindFormComponent,
         ManufacturerFindFormComponent
     ]
 })
@@ -122,7 +122,7 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     poHeaderNotes: string;
     canCreate: boolean;
     poValidate: any; // usage only in html
-    appliesToSiNumber: any // usage only in html,
+    appliesToSiNumber: any // usage only in html;
     invalidContacts: any; // usage olny in html
     suppliers: string[];
 

@@ -6,8 +6,8 @@
 /*
 import { DeviceApproval } from "../../../traceableConfiguration/deviceApproval/deviceApproval.component";
 
-  name: 'app.shopfloorexecution.sfetraceableconfiguration.sfedeviceapproval',
-  url:  '/sfedeviceapproval',
+  name: 'app.shopfloorexecution.sfetraceableconfiguration.sfedeviceapproval';
+  url:  '/sfedeviceapproval';
   component: DeviceApproval
 };*/
 

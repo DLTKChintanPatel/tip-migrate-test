@@ -6,8 +6,8 @@
 /*
 import { FmeTypeCommentsComponent } from "./fmeTypeComments.component";
 
-    name: 'app.fmetype.fmetypecomments',
-    url: '/fmetypecomments',
+    name: 'app.fmetype.fmetypecomments';
+    url: '/fmetypecomments';
     component: FmeTypeCommentsComponent
 }*/
 

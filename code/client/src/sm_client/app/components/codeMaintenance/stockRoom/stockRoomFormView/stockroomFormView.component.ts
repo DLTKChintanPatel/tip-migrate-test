@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
-    FormsModule;
+    FormsModule,
     CommonModule
   ]
 })
@@ -73,11 +73,11 @@ export class StockroomFormView extends BaseComponentController implements OnInit
     saveData() {
         if (this.validationCheck()) {
             let params : GtStockRoomRequestDTO = {
-                isNew: this.domain.newRecord,
-                businessUnit: this.userData.businessUnit,
-                stockRoom: this.record.stockRoom,
-                stockRoomDesc: this.record.stockRoomDesc,
-                rstatus: "A",
+                isNew: this.domain.newRecord;
+                businessUnit: this.userData.businessUnit;
+                stockRoom: this.record.stockRoom;
+                stockRoomDesc: this.record.stockRoomDesc;
+                rstatus: "A";
                 empNumScanOnly: "F"
             };
             this.stockroomFormViewService.saveUpdateStockRoom( params ).subscribe( data => {

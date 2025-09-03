@@ -26,7 +26,7 @@ export type loginIdEvent = "LOGIN_ID_SAVE_CHANGES" |
                       "MODIFY_PASSWORD" ;
 
 type HeaderDataType = {
-    loginid?: string;
+    loginid?: string,
     personelId?: string
 }
 @Injectable({
@@ -134,7 +134,7 @@ export class LoginIdDomain extends PaginatedGridDomain<LoginIdDTO, loginIdEvent>
         this.addedCountryCodeList = [];
         this.deletedCountryCodeList = [];
         this.digitalSignatureAttachmentSettings = {
-            businessUnit: "",
+            businessUnit: "";
             moduleType: ""
         };
         this.isEditMode = false;

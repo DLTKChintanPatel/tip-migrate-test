@@ -33,7 +33,7 @@ import { AppEvent } from 'src/sm_client/app/appEvent/event.class';
     templateUrl: './itemMasterRelatedSegments.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

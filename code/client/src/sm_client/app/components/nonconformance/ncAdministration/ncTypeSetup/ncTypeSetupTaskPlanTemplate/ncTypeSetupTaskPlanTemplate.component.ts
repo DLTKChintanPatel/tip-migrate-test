@@ -32,7 +32,7 @@ import { NcTaskPlanTemplateLower } from 'src/sm_client/app/common/dataservice/do
     templateUrl: './ncTypeSetupTaskPlanTemplate.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]    
 })
@@ -56,7 +56,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
     taskPlanTemplateUpperGridContainer: string;
     taskPlanTemplateLowerGridContainer: string;
     ncTaskTemplateCodeAttachSettings: TipAttachmentSettings;
-    ncTaskTemplateCodeText : string;
+    ncTaskTemplateCodeText : string,
     warningMessOkAction: Function;
     @ViewChild("ncTypeSetupTaskPlanTemplateGrid") dataGrid: GridComponent;
     @ViewChild("ncTypeTaskPlanCommentsEditor") ncTypeTaskPlanCommentsEditor: DxHtmlEditorComponent;

@@ -6,9 +6,9 @@
 /*
 import { ApqVoid }  from './apqVoid.component';
 
-  name: "app.apqvoid",
-  url: "/apqvoid",
-  component: ApqVoid;
+  name: "app.apqvoid";
+  url: "/apqvoid";
+  component: ApqVoid,
   abstract: true
 };*/
 

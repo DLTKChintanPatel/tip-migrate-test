@@ -10,7 +10,7 @@ import {SpcParametersCommonController} from "../spcParametersCommon.controller";
     templateUrl: './spcParametersGeneral.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })

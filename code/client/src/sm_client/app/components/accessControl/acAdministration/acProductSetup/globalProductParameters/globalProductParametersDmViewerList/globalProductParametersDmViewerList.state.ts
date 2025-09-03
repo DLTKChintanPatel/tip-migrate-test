@@ -6,8 +6,8 @@
 /*
 import {GlobalProductParametersDmViewerListComponent} from './globalProductParametersDmViewerList.component';
 
-    name: "app.accesscontrol.globalproductparameters.globalproductparametersdmviewerlist",
-    url: "/globalproductparametersdmviewerlist",
+    name: "app.accesscontrol.globalproductparameters.globalproductparametersdmviewerlist";
+    url: "/globalproductparametersdmviewerlist";
     component: GlobalProductParametersDmViewerListComponent
 };*/
 

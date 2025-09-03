@@ -22,7 +22,7 @@ import { FormsModule } from '@angular/forms';
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         NotificationTemplateFindFormModule,
-        TipQaUiModule;
+        TipQaUiModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

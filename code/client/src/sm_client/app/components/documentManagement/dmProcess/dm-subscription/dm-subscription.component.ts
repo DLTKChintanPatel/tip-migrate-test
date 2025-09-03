@@ -11,12 +11,12 @@ import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common
 @Component({
     selector: "tip-dm-subscription",
     templateUrl: './dm-subscription.component.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         FormsModule,
         GridComponent,
-        ReassigneeFindFormComponent;
+        ReassigneeFindFormComponent,
         TipProcessSubscriptionComponent
     ]
 })

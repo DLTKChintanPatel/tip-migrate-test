@@ -6,8 +6,8 @@
 /*
 import { CaFollowUpComponent } from "./caFollowUp.component";
 
-  name: "app.correctiveaction.cafollowup",
-  url: "/cafollowup",
+  name: "app.correctiveaction.cafollowup";
+  url: "/cafollowup";
   component: CaFollowUpComponent
 };*/
 

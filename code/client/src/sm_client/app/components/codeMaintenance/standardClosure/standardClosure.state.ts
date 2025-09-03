@@ -6,9 +6,9 @@
 /*
 import {StandardClosure} from './standardClosure.component';
 
-  name: "app.codemaintenance.standardclosure",
-  url: "/standardclosure",
-  component: StandardClosure;
+  name: "app.codemaintenance.standardclosure";
+  url: "/standardclosure";
+  component: StandardClosure,
   abstract: true
 };*/
 

@@ -20,7 +20,7 @@ import { GtToolFamilyResponseDTO } from 'src/sm_client/app/common/dataservice/dt
         CommonModule,
         FormsModule,
         FindFormComponent,
-        FindFormGridComponent;
+        FindFormGridComponent,
         FindFormButtonRowComponent
     ]
 })

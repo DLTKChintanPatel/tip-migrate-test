@@ -13,7 +13,7 @@ import { ViewTransactionsListModule } from './viewTransactionsList/viewTransacti
 
 @NgModule({
     imports: [
-        CommonModule;
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         ViewTransactionsListModule,

@@ -6,8 +6,8 @@
 /*
 import { SmCommodityComponent } from './smCommodity.component';
 
-  name: "app.suppliermaster.smcommodity",
-  url: "/smcommodity",
+  name: "app.suppliermaster.smcommodity";
+  url: "/smcommodity";
   component: SmCommodityComponent
 };*/
 

@@ -22,7 +22,7 @@ import { SubscriptionIdentifierListService } from './subscriptionIdentifierList.
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         GridComponent
     ]
 })

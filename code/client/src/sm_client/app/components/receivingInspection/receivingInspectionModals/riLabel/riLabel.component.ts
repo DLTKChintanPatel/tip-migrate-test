@@ -20,7 +20,7 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule;
+        GridComponent,        FormsModule,
         TipDownloadFileComponent
     ]
 })
@@ -228,7 +228,7 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
     createCsv () {
         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             this.tipDownloadFileComponent.downloadFileFromServer({method!: "POST";
-                name: 'ri/downloadCSV',
+                name: 'ri/downloadCSV';
                 fields: { 'data': JSON.stringify(this.prepParamsForCsv()) }});
         });
     }

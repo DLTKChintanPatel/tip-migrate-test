@@ -6,8 +6,8 @@
 /*
 import {RiPriorityByPoLineNumberList} from './riPriorityByPoLineNumberList.component';
 
-  name: "app.riprioritybypolinenumber.riprioritybypolinenumberlist",
-  url: "/riprioritybypolinenumberlist",
+  name: "app.riprioritybypolinenumber.riprioritybypolinenumberlist";
+  url: "/riprioritybypolinenumberlist";
   component: RiPriorityByPoLineNumberList
 };*/
 

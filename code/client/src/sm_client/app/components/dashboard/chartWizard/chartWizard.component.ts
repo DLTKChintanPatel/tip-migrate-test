@@ -24,7 +24,7 @@ import { Observable } from "rxjs";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         GridComponent
     ]
 })

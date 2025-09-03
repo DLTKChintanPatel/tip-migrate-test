@@ -6,8 +6,8 @@
 /*
 import { CaEscalation } from "./escalation.component";
 
-  name: "app.catype.canotifications.escalation",
-  url: "/escalation",
+  name: "app.catype.canotifications.escalation";
+  url: "/escalation";
   component: CaEscalation
 };*/
 

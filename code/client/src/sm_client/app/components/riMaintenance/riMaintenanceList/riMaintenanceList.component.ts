@@ -27,7 +27,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 @Component({
     templateUrl: './riMaintenanceList.html',
-    standalone: true,
+    standalone: true;
     imports: [QueryBuilderComponent, DxCheckBoxModule, GridComponent],
     selector: 'ri-maintenance-list'
 })

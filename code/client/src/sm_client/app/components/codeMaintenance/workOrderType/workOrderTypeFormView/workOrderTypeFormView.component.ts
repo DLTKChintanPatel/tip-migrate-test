@@ -17,7 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './workOrderTypeFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]
 })
@@ -51,9 +51,9 @@ export class WorkOrderTypeFormView extends WorkOrderTypeCommonController impleme
         }
         if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                autoAssignSerialNumbers: "F",
-                suppressAutoCreateTc: "F",
+                businessUnit: this.userData.businessUnit;
+                autoAssignSerialNumbers: "F";
+                suppressAutoCreateTc: "F";
                 updateUidOnReassign: "F"
             }
         }
@@ -78,9 +78,9 @@ export class WorkOrderTypeFormView extends WorkOrderTypeCommonController impleme
         this.subscribeToEventQueueService(this.domain, 'CREATE_DATA', () => {
             this.record = [];
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                autoAssignSerialNumbers: "F",
-                suppressAutoCreateTc: "F",
+                businessUnit: this.userData.businessUnit;
+                autoAssignSerialNumbers: "F";
+                suppressAutoCreateTc: "F";
                 updateUidOnReassign: "F"
             };
         })

@@ -17,7 +17,7 @@ import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicCompone
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         GridModule,

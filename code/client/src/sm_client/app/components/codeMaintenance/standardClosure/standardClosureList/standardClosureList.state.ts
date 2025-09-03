@@ -6,8 +6,8 @@
 /*
 import {StandardClosureList} from './standardClosureList.component';
 
-  name: "app.codemaintenance.standardclosure.standardclosurelist",
-  url: "/standardclosurelist",
+  name: "app.codemaintenance.standardclosure.standardclosurelist";
+  url: "/standardclosurelist";
   component: StandardClosureList
 };*/
 

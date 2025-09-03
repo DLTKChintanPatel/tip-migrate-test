@@ -23,7 +23,7 @@ import { LocationFindFormModule } from 'src/sm_client/app/components/common/find
         DevExtremeModule,
         GridModule,
         ReassigneeFindFormModule,
-        LocationFindFormModule;
+        LocationFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ApqTypeRelApprovalGroup

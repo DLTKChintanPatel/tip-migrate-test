@@ -6,8 +6,8 @@
 /*
 import { OperationCodeSkillLevelRelationComponent } from "src/sm_client/app/components/codeMaintenance/operationCode/operationCodeSkillLevelRelation/operationCodeSkillLevelRelation.component";
 
-  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodeskilllevelrelation",
-  url: "/mdmanufacturingplanoperationcodeskilllevelrelation",
+  name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodeskilllevelrelation";
+  url: "/mdmanufacturingplanoperationcodeskilllevelrelation";
   component: OperationCodeSkillLevelRelationComponent
 };*/
 

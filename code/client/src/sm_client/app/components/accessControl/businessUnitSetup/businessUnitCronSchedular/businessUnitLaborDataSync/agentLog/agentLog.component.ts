@@ -34,7 +34,7 @@ const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
     templateUrl: "./agentLog.html",
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

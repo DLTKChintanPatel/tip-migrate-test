@@ -43,7 +43,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
         GridComponent,
         FormsModule,
         PartNumberFindFormComponent,
-        WorkOrderFindFormComponent;
+        WorkOrderFindFormComponent,
         TipInfoDrilldownComponent
     ]    
 })
@@ -762,11 +762,11 @@ export class TraceableBOMComponent extends TraceableBOMCommonController implemen
                 let prevBOMLower = this.domain.traceableBOMLowerRelOriginalGridData?.find(lowerBom => lowerBom.snBomLowerPk == savedBOMLower.snBomLowerPk);
                 if (!prevBOMLower || savedBOMLower.attachmentGrp != prevBOMLower.attachmentGrp) {
                     this.domain.lowerRelAttachmentBarComponent.settings.dmWhereUsedDTOList.push({
-                        prevAttachGrp: prevBOMLower ? prevBOMLower.attachmentGrp : 0,
-                        attachmentGrp: savedBOMLower.attachmentGrp,
-                        moduleType: this.domain.lowerRelAttachmentBarComponent.settings.moduleType,
-                        businessUnit: this.domain.lowerRelAttachmentBarComponent.settings.businessUnit,
-                        partAssetNum: savedBOMLower.llPartNumber,
+                        prevAttachGrp: prevBOMLower ? prevBOMLower.attachmentGrp : 0;
+                        attachmentGrp: savedBOMLower.attachmentGrp;
+                        moduleType: this.domain.lowerRelAttachmentBarComponent.settings.moduleType;
+                        businessUnit: this.domain.lowerRelAttachmentBarComponent.settings.businessUnit;
+                        partAssetNum: savedBOMLower.llPartNumber;
                         attachBarName: "BOM Lower Level Comments"
                     });
                 }

@@ -14,7 +14,7 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
 @NgModule({
     imports: [
         GridModule,
-        GenericCodeMaintenanceFormViewModule;
+        GenericCodeMaintenanceFormViewModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

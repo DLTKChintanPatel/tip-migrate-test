@@ -7,7 +7,7 @@ import { ChReportsModule } from './chReports/chReports.module';
 @NgModule({
   imports: [
     CommonModule,
-    ChGeneralModule;
+    ChGeneralModule,
     ChReportsModule]
   
 })

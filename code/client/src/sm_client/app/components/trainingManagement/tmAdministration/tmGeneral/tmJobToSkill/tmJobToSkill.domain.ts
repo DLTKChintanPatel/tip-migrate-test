@@ -207,6 +207,6 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
 type TmJobToSkillQuery = {
     active?: boolean,
     usingChildren?: boolean,
-    jobCode?: string;
+    jobCode?: string,
     jobCodeDesc?: string
 }

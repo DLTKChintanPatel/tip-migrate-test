@@ -45,7 +45,7 @@ import { TIP_POPUP_IDS } from 'src/sm_client/app/components/common/enums-angular
 	templateUrl: './caFollowUp.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipAttachmentBarComponent,        TipZoomMemoFormComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]    
 })

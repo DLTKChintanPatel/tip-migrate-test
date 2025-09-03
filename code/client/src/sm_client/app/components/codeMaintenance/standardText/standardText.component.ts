@@ -22,7 +22,7 @@ import { CommonModule } from '@angular/common';
     imports: [
         CommonModule,
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent;
+        GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
   ]
   })
@@ -78,7 +78,7 @@ export class StandardText extends BaseComponentController implements OnInit, OnD
                 ...this.domain.currentSelectedRecord,
                 RStatus: isReactivating ? "A" : "I"
             },
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             isNew: false
         };
 

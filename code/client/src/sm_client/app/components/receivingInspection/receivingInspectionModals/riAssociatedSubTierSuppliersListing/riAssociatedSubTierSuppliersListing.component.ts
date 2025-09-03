@@ -22,7 +22,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
     templateUrl: './riAssociatedSubTierSuppliersListing.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]
 })

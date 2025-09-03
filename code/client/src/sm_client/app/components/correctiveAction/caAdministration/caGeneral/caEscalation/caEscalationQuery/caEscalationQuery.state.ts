@@ -6,8 +6,8 @@
 /*
 import {CaEscalationQuery} from './caEscalationQuery.component';
 
-  name: "app.caescalation.caescalationquery",
-  url: "/caescalationquery",
+  name: "app.caescalation.caescalationquery";
+  url: "/caescalationquery";
   component: CaEscalationQuery
 };*/
 

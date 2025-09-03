@@ -23,7 +23,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 	templateUrl: './genericHistory.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]    
   })
@@ -184,7 +184,7 @@ export class GenericHistory implements AfterViewInit {
                 this.infoDrillDown.loadComponent().then(element => {
                         element.showInfoDrilldown(this.vari[0].TRANSACTED_BY, {
                             drilldownType: new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                            drilldownValue: data.actionBy,
+                            drilldownValue: data.actionBy;
                             businessUnit: data.businessUnit
                         });
                     })
@@ -200,7 +200,7 @@ export class GenericHistory implements AfterViewInit {
                 this.infoDrillDown.loadComponent().then(element => {
                         element.showInfoDrilldown(this.vari[0].AFTER_RESPONSIBLE, {
                             drilldownType: new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                            drilldownValue: data.afterResp,
+                            drilldownValue: data.afterResp;
                             businessUnit: data.businessUnit
                         });
                     })
@@ -216,7 +216,7 @@ export class GenericHistory implements AfterViewInit {
                 this.infoDrillDown.loadComponent().then(element => {
                         element.showInfoDrilldown(this.vari[0].DEPARTMENT_DETAILS, {
                             drilldownType: new Enums().INFO_DRILLDOWN_TYPE.DEPARTMENT,
-                            drilldownValue: data.afterDept,
+                            drilldownValue: data.afterDept;
                             businessUnit: data.businessUnit
                         });
                     })

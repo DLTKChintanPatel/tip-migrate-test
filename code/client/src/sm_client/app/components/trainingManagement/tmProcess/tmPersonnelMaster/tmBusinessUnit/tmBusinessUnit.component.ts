@@ -42,7 +42,7 @@ import { CellClickEvent } from 'devextreme/ui/data_grid';
         LocationFindFormComponent,
         JobCodeFindFormComponent,
         SupplierFindFormComponent,
-        PersonnelIdFindFormComponent;
+        PersonnelIdFindFormComponent,
         TipInfoDrilldownComponent
     ]    
 })

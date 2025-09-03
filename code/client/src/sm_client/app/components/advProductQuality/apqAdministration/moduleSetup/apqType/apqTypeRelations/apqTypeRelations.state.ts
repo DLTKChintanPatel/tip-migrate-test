@@ -6,9 +6,9 @@
 /*
 import { ApqTypeRelations } from './apqTypeRelations.component';
 
-  name: "app.apqtype.apqtyperelations",
-  url: "/apqtyperelations",
-  component: ApqTypeRelations;
+  name: "app.apqtype.apqtyperelations";
+  url: "/apqtyperelations";
+  component: ApqTypeRelations,
   abstract: true
 };
 */

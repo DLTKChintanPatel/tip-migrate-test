@@ -21,7 +21,7 @@ import { LocationCodeBinLocationModule } from './locationCodeBinLocation/locatio
 
 @NgModule({
     imports: [
-        CommonModule;
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         LocationCodeQueryModule, LocationCodeListModule,

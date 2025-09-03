@@ -41,13 +41,13 @@ export interface ExtendedTipAttachment extends AttachmentResponseDTO {
   selector: 'tip-attachment-bar-core',
   templateUrl: './tip-attachment-bar-core.component.html',
   styleUrls: ['./tip-attachment-bar-core.component.scss'],
-  standalone: true,
+  standalone: true;
   imports: [
     TipAttachmentBarMaintenanceComponent,
     TipAttachmentBarCameraComponent,
     TipAttachmentBarListComponent,
     TipAttachmentBarContentComponent,
-    TipDownloadFileComponent;
+    TipDownloadFileComponent,
   ]
 })
 export class TipAttachmentBarCoreComponent implements OnChanges {
@@ -97,8 +97,8 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
       this.userData = angularDataService.getUser().getUserData();
     }
     this.loadedAttachmentCoreSettings = {
-      businessUnit: "",
-      attachmentGrp:  0;
+      businessUnit: "";
+      attachmentGrp: 0;
       moduleType: "G"
     }
     this.changeSettings();
@@ -106,27 +106,27 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
 
   changeSettings() {
     this.settings = {
-      allowedFileTypes: this.allowedFileTypes,
-      allowProprietary: this.allowProprietary,
-      attachmentGrp: this.attachmentGrp,
-      attachmentGrpList: this.attachmentGrpList,
-      businessUnit: this.businessUnit,
-      canInsertAttachment: this.canInsertAttachment,
-      canShowProprietary: this.canShowProprietary,
-      excludeDocRev: this.excludeDocRev,
-      insertFileOnly: this.insertFileOnly,
-      invalidFileMessage: this.invalidFileMessage,
-      invalidWidthAndHeightMessage: this.invalidWidthAndHeightMessage,
-      isViewOnly: this.isViewOnly,
-      maxAttachmentSize: this.maxAttachmentSize,
-      maxHeightSizeOfAttachment: this.maxHeightSizeOfAttachment,
-      maxNumberOfAttachments: this.maxNumberOfAttachments,
-      maxWidthSizeOfAttachment: this.maxWidthSizeOfAttachment,
-      moduleType: this.moduleType,
-      requirePagesForPdfFiles: this.requirePagesForPdfFiles,
-      reuseAttachGrp: this.reuseAttachGrp,
-      useDmTemplate: this.useDmTemplate,
-      validateAttachmentDimension: this.validateAttachmentDimension,
+      allowedFileTypes: this.allowedFileTypes;
+      allowProprietary: this.allowProprietary;
+      attachmentGrp: this.attachmentGrp;
+      attachmentGrpList: this.attachmentGrpList;
+      businessUnit: this.businessUnit;
+      canInsertAttachment: this.canInsertAttachment;
+      canShowProprietary: this.canShowProprietary;
+      excludeDocRev: this.excludeDocRev;
+      insertFileOnly: this.insertFileOnly;
+      invalidFileMessage: this.invalidFileMessage;
+      invalidWidthAndHeightMessage: this.invalidWidthAndHeightMessage;
+      isViewOnly: this.isViewOnly;
+      maxAttachmentSize: this.maxAttachmentSize;
+      maxHeightSizeOfAttachment: this.maxHeightSizeOfAttachment;
+      maxNumberOfAttachments: this.maxNumberOfAttachments;
+      maxWidthSizeOfAttachment: this.maxWidthSizeOfAttachment;
+      moduleType: this.moduleType;
+      requirePagesForPdfFiles: this.requirePagesForPdfFiles;
+      reuseAttachGrp: this.reuseAttachGrp;
+      useDmTemplate: this.useDmTemplate;
+      validateAttachmentDimension: this.validateAttachmentDimension;
       viewingDoc: this.viewingDoc
     };
   }
@@ -290,12 +290,12 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
 
   downloadFileUsingComponent(attachment: ExtendedTipAttachment) {
     const fields = {
-      moduleType: this.settings.moduleType,
-      atSn: attachment.atSn,
-      atRev: attachment.atRev,
-      businessUnit: attachment.businessUnit,
-      dmsn: attachment.dmsn,
-      docRev: attachment.docRev,
+      moduleType: this.settings.moduleType;
+      atSn: attachment.atSn;
+      atRev: attachment.atRev;
+      businessUnit: attachment.businessUnit;
+      dmsn: attachment.dmsn;
+      docRev: attachment.docRev;
       dmsnBusinessUnit: attachment.dmsnBusinessUnit
     };
     this.downloadFileComponent

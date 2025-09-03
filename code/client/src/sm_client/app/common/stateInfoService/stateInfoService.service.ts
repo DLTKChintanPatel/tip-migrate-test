@@ -40,8 +40,8 @@ export class StateInfoService {
         ).subscribe((event: NavigationEnd) => {
             let stateTransitionInfoOnSuccess: StateInfo;
             stateTransitionInfoOnSuccess = {
-                currentState: event.url,
-                previousState: this.stateInfo ? this.stateInfo.currentState : '',
+                currentState: event.url;
+                previousState: this.stateInfo ? this.stateInfo.currentState : '';
                 currentStateParams!: {} // Angular Router params are handled differently;
             }
             this.setTransitionInfo(stateTransitionInfoOnSuccess);

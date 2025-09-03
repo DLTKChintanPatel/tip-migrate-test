@@ -343,8 +343,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
         if (key) {
             datagrid.byKey(key).then(data => {
                 this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: data.ncWhoResp,
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                    drilldownValue: data.ncWhoResp;
                     businessUnit: data.businessUnit
                 });
             });
@@ -357,8 +357,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
         if (key) {
             datagrid.byKey(key).then(data => {
                 this.showInfoDrillDown(this.vari[0].AUTHOR, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: data.ncInspector,
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                    drilldownValue: data.ncInspector;
                     businessUnit: data.businessUnit
                 });
             });
@@ -371,8 +371,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
         if (key) {
             datagrid.byKey(key).then(data => {
                 this.showInfoDrillDown(this.vari[0].CHECKED_IN_BY, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: data.checkedInBy,
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                    drilldownValue: data.checkedInBy;
                     businessUnit: data.businessUnit
                 });
             });
@@ -385,8 +385,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
         if (key) {
             datagrid.byKey(key).then(data => {
                 this.showInfoDrillDown(this.vari[0].CHECKED_OUT_BY, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: data.checkedOutBy,
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                    drilldownValue: data.checkedOutBy;
                     businessUnit: data.businessUnit
                 });
             });
@@ -399,8 +399,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
         if (key) {
             datagrid.byKey(key).then(data => {
                 this.showInfoDrillDown(this.vari[0].RELEASED_BY, {
-                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: data.releasedBy,
+                    drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO;
+                    drilldownValue: data.releasedBy;
                     businessUnit: data.businessUnit
                 });
             });

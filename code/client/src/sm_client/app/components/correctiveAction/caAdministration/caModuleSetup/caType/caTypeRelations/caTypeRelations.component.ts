@@ -17,7 +17,7 @@ import { CaTypeRelationsService } from './caTypeRelations.service';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
   })

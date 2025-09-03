@@ -20,7 +20,7 @@ import { TcmHostInventoryModule } from './tcmHostInventory/tcmHostInventory.modu
     TcmWorkOrderRelationModule,
     ImSetupModule,
     InventoryMasterModule,
-    MaterialAllocationModule;
+    MaterialAllocationModule,
     TcmHostInventoryModule
   ]
   

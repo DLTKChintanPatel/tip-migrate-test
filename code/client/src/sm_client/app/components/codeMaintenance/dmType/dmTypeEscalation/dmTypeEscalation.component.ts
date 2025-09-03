@@ -15,7 +15,7 @@ import { DmTypeService } from '../dmType.service';
     templateUrl: './dmTypeEscalation.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],  })
 export class DmTypeEscalation extends DmTypeCommonController implements OnInit, OnDestroy {

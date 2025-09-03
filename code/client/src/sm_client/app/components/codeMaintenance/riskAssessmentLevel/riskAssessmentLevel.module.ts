@@ -13,7 +13,7 @@ import { RiskAssessmentLevel }  from './riskAssessmentLevel.component';
 
 @NgModule({
     imports: [
-        CommonModule;
+        CommonModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         RiskAssessmentLevelQueryModule,

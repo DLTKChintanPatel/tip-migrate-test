@@ -20,7 +20,7 @@ import { LocationFindFormModule } from 'src/sm_client/app/components/common/find
         FormsModule,
         TipTrimSpaceModule,
         CommonModule,
-        LocationFindFormModule;
+        LocationFindFormModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DxCheckBoxModule,

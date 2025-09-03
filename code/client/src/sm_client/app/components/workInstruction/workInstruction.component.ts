@@ -47,7 +47,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 @Component({
 	selector: 'work-instruction',
     templateUrl: './workInstruction.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         RouterModule,
@@ -68,7 +68,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         TipDownloadFileModule,
         TipZoomMemoFormModule,
         MassUpdateRouteController,
-        MassUpdateWorkOrderController;
+        MassUpdateWorkOrderController,
         TipAttachmentBarComponent
     ]
   })
@@ -77,9 +77,9 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     workOrderMRUValues: any;
     routeCodeMRUValues: any;
     partNumberMRUValues: any;
-    planApprovalTypes: GPlanningApprovalTypeListRequestDTO | undefined[] | string[],
+    planApprovalTypes: GPlanningApprovalTypeListRequestDTO | undefined[] | string[];
     messageDialogBoxService: any;
-    travelerReportSelectedSteps: WorkInstChangeEventResponseDTO | undefined[],
+    travelerReportSelectedSteps: WorkInstChangeEventResponseDTO | undefined[];
     opGridData: any;
     pnQueryRouteCode: string;
     pnData: GItemMaster;

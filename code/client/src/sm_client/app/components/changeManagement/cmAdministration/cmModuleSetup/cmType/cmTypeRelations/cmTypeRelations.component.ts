@@ -17,7 +17,7 @@ import { CmTypeRelationsService } from "./cmTypeRelations.svc";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]    
 })

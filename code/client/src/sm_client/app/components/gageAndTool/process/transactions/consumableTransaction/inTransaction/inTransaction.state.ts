@@ -6,8 +6,8 @@
 /*
 import {InTransaction} from './inTransaction.component';
 
-  name: "app.consumabletransaction.intransaction",
-  url: "/intransaction",
+  name: "app.consumabletransaction.intransaction";
+  url: "/intransaction";
   component: InTransaction
 };*/
 

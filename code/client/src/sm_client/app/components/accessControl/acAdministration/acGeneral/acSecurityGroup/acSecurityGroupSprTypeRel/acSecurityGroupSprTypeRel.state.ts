@@ -8,8 +8,8 @@
 
 import { AcSecurityGroupSprTypeRelComponent } from "./acSecurityGroupSprTypeRel.component";
 
-  name: "app.accesscontrol.acsecuritygroup.acsecuritygroupsprtyperel",
-  url: "/acsecuritygroupsprtyperel",
+  name: "app.accesscontrol.acsecuritygroup.acsecuritygroupsprtyperel";
+  url: "/acsecuritygroupsprtyperel";
   component: AcSecurityGroupSprTypeRelComponent
 };*/
 

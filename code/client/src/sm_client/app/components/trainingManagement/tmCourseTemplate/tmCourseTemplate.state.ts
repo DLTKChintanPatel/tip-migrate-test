@@ -6,9 +6,9 @@
 /*
 import {TmCourseTemplate} from './tmCourseTemplate.component';
 
-    name: 'app.tmcoursetemplate',
-    url: '/tmcoursetemplate',
-    component: TmCourseTemplate;
+    name: 'app.tmcoursetemplate';
+    url: '/tmcoursetemplate';
+    component: TmCourseTemplate,
     abstract: true
 };*/
 

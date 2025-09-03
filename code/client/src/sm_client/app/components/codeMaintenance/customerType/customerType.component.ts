@@ -20,7 +20,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })
@@ -143,8 +143,8 @@ export class CustomerType extends CustomerTypeCommonController implements OnInit
             customerType: {
                 ...this.domain.currentSelectedRecord,
                 rstatus: rStatus
-            };
-            businessUnit: this.userData.businessUnit,
+            },
+            businessUnit: this.userData.businessUnit;
             isNew: false;
             isReactivating: false
         };

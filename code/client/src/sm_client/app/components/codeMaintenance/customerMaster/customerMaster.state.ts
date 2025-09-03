@@ -4,7 +4,7 @@ import { CustomerMaster } from './customerMaster.component';
 
 export const customerMasterRoute: Route = {
   path: 'customermaster',
-  component: CustomerMaster;
+  component: CustomerMaster,
   children: [] // Abstract state converted to parent route with children
 };
 

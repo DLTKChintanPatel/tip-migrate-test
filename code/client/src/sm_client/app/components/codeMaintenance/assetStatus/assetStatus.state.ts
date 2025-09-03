@@ -6,9 +6,9 @@
 /*
 import {AssetStatus} from './assetStatus.component';
 
-  name: "app.codemaintenance.assetstatus",
-  url: "/assetstatus",
-  component: AssetStatus;
+  name: "app.codemaintenance.assetstatus";
+  url: "/assetstatus";
+  component: AssetStatus,
   abstract: true
 };*/
 

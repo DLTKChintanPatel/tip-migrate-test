@@ -6,9 +6,9 @@
 /*
 import {NcReports} from './ncReports.component';
 
-  name: "app.ncreports",
-  url: "/ncreports",
-  component: NcReports;
+  name: "app.ncreports";
+  url: "/ncreports";
+  component: NcReports,
   abstract: true
 };*/
 

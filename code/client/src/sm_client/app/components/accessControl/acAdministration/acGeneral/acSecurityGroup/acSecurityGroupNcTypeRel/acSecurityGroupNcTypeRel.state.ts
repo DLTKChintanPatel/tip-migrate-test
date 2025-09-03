@@ -8,8 +8,8 @@
 
 import { AcSecurityGroupNcTypeRelComponent } from "./acSecurityGroupNcTypeRel.component";
 
-  name: "app.accesscontrol.acsecuritygroup.acsecuritygroupnctyperel",
-  url: "/acsecuritygroupnctyperel",
+  name: "app.accesscontrol.acsecuritygroup.acsecuritygroupnctyperel";
+  url: "/acsecuritygroupnctyperel";
   component: AcSecurityGroupNcTypeRelComponent
 };*/
 

@@ -17,7 +17,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 	templateUrl: './tmPersonnelClassFormView.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ]    
 })
@@ -89,9 +89,9 @@ export class TmPersonnelClassFormView extends TmPersonnelClassCommonController i
 
     getNewTmPersonnelClassRecord(): TmPersonnelClass {
         return {
-            businessUnit: this.userData.businessUnit,
-            RStatus: 'A',
-            personnelClass: "",
+            businessUnit: this.userData.businessUnit;
+            RStatus: 'A';
+            personnelClass: "";
             personnelClassDesc: ""
         }
     }

@@ -4,7 +4,7 @@ import { ChEscalation } from './chEscalation.component';
 
 export const chEscalationRoute: Route = {
   path: 'chescalation',
-  component: ChEscalation;
+  component: ChEscalation,
   children: [] // Abstract state converted to parent route with children
 };
 

@@ -49,7 +49,7 @@ export interface StateInfoObjectType  {
         PartNumberFindFormComponent,
         OperationFindFormComponent,
         WorkOrderFindFormComponent,
-        RouteCodeFindFormComponent;
+        RouteCodeFindFormComponent,
         TipAttributeDirectivesModule
     ]
 })

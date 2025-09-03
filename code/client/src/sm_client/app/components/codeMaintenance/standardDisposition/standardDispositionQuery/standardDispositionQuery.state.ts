@@ -6,8 +6,8 @@
 /*
 import {StandardDispositionQuery} from './standardDispositionQuery.component';
 
-  name: "app.codemaintenance.standarddisposition.standarddispositionquery",
-  url: "/standarddispositionquery",
+  name: "app.codemaintenance.standarddisposition.standarddispositionquery";
+  url: "/standarddispositionquery";
   component: StandardDispositionQuery
 };*/
 

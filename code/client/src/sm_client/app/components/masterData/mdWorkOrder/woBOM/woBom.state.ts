@@ -7,8 +7,8 @@
 'use strict';
 import { WOBomComponent } from "./woBom.component";
 
-  name: "app.masterdata.mdworkorder.wobom",
-  url: "/wobom",
+  name: "app.masterdata.mdworkorder.wobom";
+  url: "/wobom";
   component: WOBomComponent
 };*/
 

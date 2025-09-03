@@ -48,7 +48,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     templateUrl: './commonCalibrationDetail.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         TipDateFieldModule,        TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]
 })

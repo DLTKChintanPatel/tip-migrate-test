@@ -6,8 +6,8 @@
 /*
 import {RiSkipLotGeneralList} from './riSkipLotGeneralList.component';
 
-  name: "app.riskiplotgeneral.riskiplotgenerallist",
-  url: "/riskiplotgenerallist",
+  name: "app.riskiplotgeneral.riskiplotgenerallist";
+  url: "/riskiplotgenerallist";
   component: RiSkipLotGeneralList
 };*/
 

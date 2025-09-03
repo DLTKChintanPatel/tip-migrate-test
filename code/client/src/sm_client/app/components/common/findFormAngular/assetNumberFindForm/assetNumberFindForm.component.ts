@@ -47,7 +47,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     SupplierFindFormComponent,
     CustomerFindFormComponent,
     PartNumberFindFormComponent,
-    AssetFamilyFindFormComponent;
+    AssetFamilyFindFormComponent,
     StockRoomLocFindFormComponent
   ]
 })
@@ -71,13 +71,13 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     assetNumberTreeListConfig: TipTreeListConfig<any>;
     statusCodeList: GtStatus[];
     fixedStatusList: string[];
-    selectedRows: GtMaster[] | GtTransUseInfoObj[],
+    selectedRows: GtMaster[] | GtTransUseInfoObj[];
     partNumberMRUValues: string[];
     supplierMRUValues: string[];
     customerMRUValues: string[];
     isToolRecording: boolean = false;
     findFormLoaded: FindFormLoadedType;
-    assetNumberListGridData: GtMaster[] | GtTransUseInfoObj[],
+    assetNumberListGridData: GtMaster[] | GtTransUseInfoObj[];
     assetNumberListGridContainer: string;
     toolNumbersToIdMap: any;
     isQueryClicked: boolean = false;
@@ -146,7 +146,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
 
     getAssetStatusList() {
         let params: GetAssetStatusListRequestDTO = {
-            businessUnit: this.userData.businessUnit,
+            businessUnit: this.userData.businessUnit;
             isToolRecording: this.isToolRecording
         };
         this.angularDataService.getAssetStatusList(params).subscribe(data => {
@@ -883,7 +883,7 @@ type FindFormLoadedType = {
 }
 
 export type AssetNumberFindFormResponseType = {
-    selectedRows: GtMaster[] | GtTransUseInfoObj[],
+    selectedRows: GtMaster[] | GtTransUseInfoObj[];
     multiSelect: boolean
 }
 

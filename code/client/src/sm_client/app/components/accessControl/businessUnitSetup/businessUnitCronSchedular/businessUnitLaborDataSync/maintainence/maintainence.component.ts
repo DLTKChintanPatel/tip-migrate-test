@@ -29,7 +29,7 @@ import dxDataGrid from "devextreme/ui/data_grid";
     templateUrl: "./maintainence.html",
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ]    
 })

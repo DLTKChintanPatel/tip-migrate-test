@@ -39,13 +39,14 @@ import {isNullOrEmpty, isObjectNullOrEmpty} from "src/sm_client/app/utils/object
         CommonModule,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         TipAttachmentBarComponent
     ]
 })
 export class ItemMasterControl extends ItemMasterCommonController implements OnInit, OnDestroy {
     domain: ItemMasterDomain;
     itemMasterControlService: ItemMasterControlService;
+
     itemMasterControlListGridContainer: string;
     itemMasterControlListGenericName: string;
     itemMasterControlAuditListGridContainer: string;

@@ -136,7 +136,7 @@ interface Query {
     contractType?: string, 
     usingChildren?: boolean, 
     project?: string, 
-    projectDesc?: string;
+    projectDesc?: string,
     priorityRating?: any,
     contract?: any,
     appliesToFracas?: any

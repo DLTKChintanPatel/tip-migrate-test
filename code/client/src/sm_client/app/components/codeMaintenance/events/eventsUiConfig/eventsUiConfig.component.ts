@@ -12,7 +12,7 @@ import { EventsDomain } from '../events.domain';
     templateUrl: './eventsUiConfig.html',
     standalone: true,
     imports: [
-        CommonModule;
+        CommonModule,
         FormsModule
     ],})
 export class EventsUiConfigComponent implements OnInit, OnDestroy {

@@ -11,10 +11,10 @@ import { EditorPreparingEvent } from 'devextreme/ui/data_grid';
 @Component({
     selector: 'enabled-modules',
     templateUrl: './enabledModules.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
-        FormsModule;
+        FormsModule,
         GridComponent
     ]
 })

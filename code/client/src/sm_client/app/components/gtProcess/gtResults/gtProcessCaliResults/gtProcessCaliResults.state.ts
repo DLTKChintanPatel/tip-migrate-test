@@ -6,9 +6,9 @@
 /*
 import { GtProcessCaliResultsComponent } from "./gtProcessCaliResults.component";
 
-    name: 'app.gtprocess.gtprocesscaliresults',
-    url: '/gtprocesscaliresults',
-    component: GtProcessCaliResultsComponent;
+    name: 'app.gtprocess.gtprocesscaliresults';
+    url: '/gtprocesscaliresults';
+    component: GtProcessCaliResultsComponent,
     params:   {
         "ncStatus": null,
         "ncNumber": null,

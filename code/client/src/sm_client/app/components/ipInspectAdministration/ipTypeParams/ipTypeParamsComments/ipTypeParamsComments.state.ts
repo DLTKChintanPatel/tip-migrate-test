@@ -6,8 +6,8 @@
 /*
 import { IpTypeParamsComments } from './ipTypeParamsComments.component';
 
-  name: "app.iptypeparams.iptypeparamscomments",
-  url: "/iptypeparamscomments",
+  name: "app.iptypeparams.iptypeparamscomments";
+  url: "/iptypeparamscomments";
   component: IpTypeParamsComments
 };*/
 

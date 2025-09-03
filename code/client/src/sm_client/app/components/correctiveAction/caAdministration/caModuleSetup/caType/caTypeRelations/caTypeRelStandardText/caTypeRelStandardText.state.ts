@@ -6,8 +6,8 @@
 /*
 import { CaTypeRelStandardText } from "./caTypeRelStandardText.component";
 
-  name: "app.catype.catyperelations.catyperelstandardtext",
-  url: "/catyperelstandardtext",
+  name: "app.catype.catyperelations.catyperelstandardtext";
+  url: "/catyperelstandardtext";
   component: CaTypeRelStandardText
 };*/
 

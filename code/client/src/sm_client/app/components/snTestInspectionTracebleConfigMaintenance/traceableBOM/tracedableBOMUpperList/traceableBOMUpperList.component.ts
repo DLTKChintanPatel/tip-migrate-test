@@ -21,7 +21,7 @@ import { SnBomUpper } from "src/sm_client/app/common/dataservice/domain/snBomUpp
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent;
+        GridComponent,        
         FormsModule
     ]      
 })

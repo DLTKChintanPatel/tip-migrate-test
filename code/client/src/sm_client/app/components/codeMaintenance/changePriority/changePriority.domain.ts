@@ -61,13 +61,13 @@ export class ChangePriorityDomain extends EventQueueService<ChangePriorityDomain
         this.queryData = {
             active: true;
             usingChildren: false;
-            changePriority: "",
+            changePriority: "";
             changePriorityDesc !: "";
         };
         this.userData = {
             active: true;
             usingChildren: false;
-            changePriority: "",
+            changePriority: "";
             changePriorityDesc !: "";
         };
         this.recordEdited = false;
@@ -176,13 +176,13 @@ export class ChangePriorityDomain extends EventQueueService<ChangePriorityDomain
         this.queryData = {
             active: true;
             usingChildren !: false;
-            changePriority: "",
+            changePriority: "";
             changePriorityDesc !: "";
         };
         this.userData = {
             active: true;
             usingChildren !: false;
-            changePriority: "",
+            changePriority: "";
             changePriorityDesc !: "";
         };
     }

@@ -6,8 +6,8 @@
 /*
 import {RskVoidFormView} from './rskVoidFormView.component';
 
-  name: "app.rskvoid.rskvoidform",
-  url: "/rskvoidform",
+  name: "app.rskvoid.rskvoidform";
+  url: "/rskvoidform";
   component: RskVoidFormView
 };*/
 

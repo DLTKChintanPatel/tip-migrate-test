@@ -28,7 +28,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     DxCheckBoxModule,
-    TipAttachmentBarComponent;
+    TipAttachmentBarComponent,
     DxHtmlEditorModule
   ]
 })
@@ -108,27 +108,27 @@ export class StandardTextFormView extends StandardTextCommonController implement
 
     getAttachmentSettings() {
         this.dmTemplateToolbarSettings = {
-            isViewOnly: this.readOnly,
-            moduleType: "G",
+            isViewOnly: this.readOnly;
+            moduleType: "G";
             canInsertAttachment: true;
-            maxAttachmentSize:  0;
+            maxAttachmentSize: 0;
             allowProprietary: false;
             canShowProprietary: false;
-            businessUnit: this.record.businessUnit,
-            attachmentGrp: this.record.attachmentGrpTemplate,
+            businessUnit: this.record.businessUnit;
+            attachmentGrp: this.record.attachmentGrpTemplate;
             viewingDoc: false;
             useDmTemplate: true;
             excludeDocRev: true
         };
         this.attachmentBarSettings = {
-            isViewOnly: this.readOnly,
-            moduleType: "G",
+            isViewOnly: this.readOnly;
+            moduleType: "G";
             canInsertAttachment: true;
-            maxAttachmentSize:  0;
+            maxAttachmentSize: 0;
             allowProprietary: false;
             canShowProprietary: false;
-            businessUnit: this.record.businessUnit,
-            attachmentGrp: this.record.attachmentGrp,
+            businessUnit: this.record.businessUnit;
+            attachmentGrp: this.record.attachmentGrp;
             viewingDoc: false
         };
         this.setupAttachBars(this.dmTemplateToolbarSettings);
@@ -200,9 +200,9 @@ export class StandardTextFormView extends StandardTextCommonController implement
                 standardText: {
                     ...this.record
                 },
-                businessUnit: this.userData.businessUnit,
-                isNew: this.domain.newRecord,
-                textUpdated: this.domain.standardTextUpdated,
+                businessUnit: this.userData.businessUnit;
+                isNew: this.domain.newRecord;
+                textUpdated: this.domain.standardTextUpdated;
                 memoText: this.standardTextComments
             };
 

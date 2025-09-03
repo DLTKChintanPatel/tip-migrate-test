@@ -26,7 +26,7 @@ import { MenuItemAccessRequestDTO } from 'src/sm_client/app/common/dataservice/d
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         DownloadModuleTypeSettingsComponent
     ]    
   })

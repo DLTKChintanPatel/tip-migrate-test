@@ -66,7 +66,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         WorkOrderFindFormComponent,
         InventoryItemNumberFindFormComponent,
         TipTwoPaneFormComponent,
-        TipInfoDrilldownComponent;
+        TipInfoDrilldownComponent,
         TipAttributeDirectivesModule
     ]    
 })

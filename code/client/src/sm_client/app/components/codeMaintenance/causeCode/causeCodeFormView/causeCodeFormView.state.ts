@@ -6,8 +6,8 @@
 /*
 import {CauseCodeFormView} from './causeCodeFormView.component';
 
-  name: "app.codemaintenance.causecode.causecodeformview",
-  url: "/causecodeformview",
+  name: "app.codemaintenance.causecode.causecodeformview";
+  url: "/causecodeformview";
   component: CauseCodeFormView
 };*/
 

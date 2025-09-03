@@ -6,8 +6,8 @@
 /*
 import {Closing} from './closing.component';
 
-    name: "app.suppliermanagement.suppliercommadmin.closing",
-    url: "/closing",
+    name: "app.suppliermanagement.suppliercommadmin.closing";
+    url: "/closing";
     component: Closing
 };*/
 

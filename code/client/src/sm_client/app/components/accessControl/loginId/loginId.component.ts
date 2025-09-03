@@ -19,7 +19,7 @@ import { LoginIdCommonController } from "./loginIdCommon.controller";
         CommonModule,
         RouterModule,
         DxCheckBoxModule,
-        FormsModule;
+        FormsModule,
         PersonnelIdFindFormComponent
     ]    
 })

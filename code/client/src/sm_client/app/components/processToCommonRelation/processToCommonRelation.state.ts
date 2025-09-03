@@ -6,9 +6,9 @@
 /*
 import {ProcessToCommonRelation} from './processToCommonRelation.component';
 
-  name: "app.processtocommonrelation",
-  url: "/processtocommonrelation",
-  component: ProcessToCommonRelation;
+  name: "app.processtocommonrelation";
+  url: "/processtocommonrelation";
+  component: ProcessToCommonRelation,
   abstract: true
 };*/
 

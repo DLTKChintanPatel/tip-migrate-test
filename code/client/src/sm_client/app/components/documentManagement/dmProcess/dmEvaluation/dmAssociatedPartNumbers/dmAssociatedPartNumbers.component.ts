@@ -35,9 +35,9 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 @Component({
     selector: 'dm-associated-part-numbers',
     templateUrl: './dmAssociatedPartNumbers.html',
-    standalone: true,
+    standalone: true;
     imports: [
-        CommonModule;
+        CommonModule,
         GridComponent,        FormsModule
     ],})
 export class DmAssociatedPartNumbers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,

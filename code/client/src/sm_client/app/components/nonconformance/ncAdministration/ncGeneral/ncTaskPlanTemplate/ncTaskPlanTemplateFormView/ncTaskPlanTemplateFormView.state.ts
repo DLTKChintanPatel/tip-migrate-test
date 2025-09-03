@@ -6,8 +6,8 @@
 /*
 import { NcTaskPlanTemplateFormView } from "./ncTaskPlanTemplateFormView.component";
 
-  name: "app.nctaskplantemplate.nctaskplantemplateformview",
-  url: "/nctaskplantemplateformview",
+  name: "app.nctaskplantemplate.nctaskplantemplateformview";
+  url: "/nctaskplantemplateformview";
   component: NcTaskPlanTemplateFormView
 };*/
 

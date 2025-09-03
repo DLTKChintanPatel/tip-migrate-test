@@ -22,7 +22,7 @@ import { TcManageIndentureModule } from './tcManageIndenture/tcManageIndenture.m
         TcListModule,
         TcDetailModule,
         TipDownloadFileModule,
-        TcManageIndentureModule;
+        TcManageIndentureModule,
         // MIGRATION: Angular Router will be configured separately
         TraceableConfigurationRoutingModule,
         TraceableConfiguration

@@ -25,7 +25,7 @@ import { ChTypeComponent } from './chType.component';
 const routes: Routes = [
   {
     path: '',
-    component: ChTypeComponent;
+    component: ChTypeComponent,
     children: [
       {
         path: '',

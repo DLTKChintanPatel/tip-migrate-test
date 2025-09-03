@@ -24,7 +24,7 @@ import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZo
     imports: [
         CommonModule,
         TipQaUiModule,
-        FormsModule;
+        FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         StandardTextFindFormModule, PartNumberFindFormModule,

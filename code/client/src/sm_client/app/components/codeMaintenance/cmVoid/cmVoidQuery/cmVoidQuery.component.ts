@@ -32,7 +32,7 @@ import { Router } from '@angular/router';
     GenericCodeMaintenanceQueryComponent,
     ChangeManagementFindFormComponent,
     PartNumberFindFormComponent,
-    PoNumberFindFormComponent;
+    PoNumberFindFormComponent,
     LoginIdFindFormComponent
   ]
   })

@@ -66,7 +66,7 @@ import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/ti
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        TipZoomMemoFormComponent;
+        TipZoomMemoFormComponent,
         TipQaUiLabelComponent
     ]
 })
@@ -375,9 +375,9 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             return;
         }
         let params: RITransactSplitRequestDTO = {
-            risn: this.domain.currentSelectedRI.risn,
-            businessUnit: this.userData.businessUnit,
-            sourceTransact: this.domain.currentRiTraceableResultRecord,
+            risn: this.domain.currentSelectedRI.risn;
+            businessUnit: this.userData.businessUnit;
+            sourceTransact: this.domain.currentRiTraceableResultRecord;
             splitAmount: this.splitQty
         };
         this.traceableResultService.splitRiTransact(params).subscribe(data => {

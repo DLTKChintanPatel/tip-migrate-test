@@ -6,8 +6,8 @@
 /*
 import { CmTypeModuleIntegrationComponent } from "./cmTypeModuleIntegration.component";
 
-  name: "app.cmtype.cmtypeintegration.cmtypemoduleintegration",
-  url: "/cmtypemoduleintegration",
+  name: "app.cmtype.cmtypeintegration.cmtypemoduleintegration";
+  url: "/cmtypemoduleintegration";
   component: CmTypeModuleIntegrationComponent
 };*/
 

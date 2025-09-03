@@ -37,7 +37,7 @@ import { CommonModule } from '@angular/common';
         SupplierFindFormComponent,
         CommodityFindFormComponent,
         CorrectiveActionFindFormComponent,
-        ReassigneeFindFormComponent;
+        ReassigneeFindFormComponent,
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
     

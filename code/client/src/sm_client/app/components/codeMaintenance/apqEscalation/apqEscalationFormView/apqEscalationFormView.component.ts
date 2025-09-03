@@ -27,7 +27,7 @@ import { FormsModule } from '@angular/forms';
     LoginIdFindFormModule,
     TipDateFieldModule,
     FormsModule,
-    LoginIdFindFormComponent;
+    LoginIdFindFormComponent,
     TipInfoDrilldownComponent
   ]
 })

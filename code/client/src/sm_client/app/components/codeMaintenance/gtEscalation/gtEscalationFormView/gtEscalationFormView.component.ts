@@ -43,7 +43,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     DxTextBoxModule,
     GridComponent,
     LoginIdFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent;
+    GenericCodeMaintenanceQueryButtonRowComponent,
     TipInfoDrilldownComponent
   ]
 })

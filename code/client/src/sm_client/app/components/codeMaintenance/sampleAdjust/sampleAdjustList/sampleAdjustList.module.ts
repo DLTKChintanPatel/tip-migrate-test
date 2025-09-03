@@ -11,7 +11,7 @@ import { GenericCodeMaintenanceListModule } from '../../genericCodeMaintenance/g
 
 @NgModule({
     imports: [
-        GenericCodeMaintenanceListModule;
+        GenericCodeMaintenanceListModule,
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         SampleAdjustList

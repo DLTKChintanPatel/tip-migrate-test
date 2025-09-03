@@ -202,8 +202,8 @@ export class ClauseToCommonCritDomain extends EventQueueService<ClauseToCommonCr
 }
 
 type RiClauseCodeToCommCritQueryData = {
-    clauseCode?: string;
-    clauseDesc?: string;
+    clauseCode?: string,
+    clauseDesc?: string,
     active?: boolean,
     usingChildren?: boolean
 };

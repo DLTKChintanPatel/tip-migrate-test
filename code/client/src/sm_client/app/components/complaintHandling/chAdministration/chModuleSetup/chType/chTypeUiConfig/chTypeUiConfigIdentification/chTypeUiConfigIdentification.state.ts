@@ -6,8 +6,8 @@
 /*
 import { ChIdentificationComponent } from "src/sm_client/app/components/complaintHandling/chIdentification/chIdentification.component";
 
-  name: "app.chtype.chtypeuiconfig.identification",
-  url: "/identification",
+  name: "app.chtype.chtypeuiconfig.identification";
+  url: "/identification";
   component: ChIdentificationComponent
 };*/
 

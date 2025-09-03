@@ -15,7 +15,7 @@ import { AmCommodityToCommonRelationService } from './amCommodityToCommonRelatio
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule;
+        RouterModule,
         FormsModule
     ]
 })

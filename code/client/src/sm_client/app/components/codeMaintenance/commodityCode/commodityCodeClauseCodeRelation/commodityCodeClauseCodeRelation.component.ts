@@ -33,7 +33,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         CommonModule,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule;
+        FormsModule,
         TipAttachmentBarComponent
     ]
 })

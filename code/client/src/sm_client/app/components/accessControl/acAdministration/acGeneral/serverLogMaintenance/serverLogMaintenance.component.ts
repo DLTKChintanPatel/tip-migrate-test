@@ -27,7 +27,7 @@ import { ServerLogMaintenanceService } from "./serverLogMaintenance.service";
         CommonModule,
         FormsModule,
         GridComponent,
-        DxHtmlEditorModule;
+        DxHtmlEditorModule,
         TipAttachmentBarComponent
     ]    
 })

@@ -37,7 +37,7 @@ import { NavigationService } from '../../services/navigation.service';
 @Component({
     selector: 'serial-assign',
     templateUrl: './serialAssign.html',
-    standalone: true,
+    standalone: true;
     imports: [
         CommonModule,
         GridComponent,
@@ -47,7 +47,7 @@ import { NavigationService } from '../../services/navigation.service';
         PartNumberFindFormComponent,
         ItemMasterControlFindFormComponent,
         OperationFindFormComponent,
-        WorkOrderFindFormComponent;
+        WorkOrderFindFormComponent,
         CustomerFindFormComponent
     ],})
 export class SerialAssignComponent extends BaseComponentController implements OnInit, OnDestroy {

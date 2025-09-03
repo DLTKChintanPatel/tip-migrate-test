@@ -15,64 +15,64 @@ export class RiPriorityByPoLineNumberListService {
         let columns : Array<TipGridColumn> = [
           {
 				"id": 'riPriorityByPoLineNumberListGrid1',
-              alignment: 'center',
-              dataField: 'inspPriority',
+              alignment: 'center';
+              dataField: 'inspPriority';
               caption: lang['PRIORITY']
           },
           {
 				"id": 'riPriorityByPoLineNumberListGrid2',
-              alignment: 'center',
-              dataField: 'poNumber',
+              alignment: 'center';
+              dataField: 'poNumber';
               caption: lang['PO_NUMBER']
           },
           {
 				"id": 'riPriorityByPoLineNumberListGrid3',
-              alignment: 'center',
-              dataField: 'lineNumber',
+              alignment: 'center';
+              dataField: 'lineNumber';
               caption: lang['PO_LINE_NUMBER']
           },
           {
 				"id": 'riPriorityByPoLineNumberListGrid4',
-              alignment: 'center',
-              dataField: 'clearDateText',
+              alignment: 'center';
+              dataField: 'clearDateText';
               caption: lang['DATE_PRIORITY_ENDS']
           },
           {
 				"id": 'riPriorityByPoLineNumberListGrid5',
-              alignment: 'center',
-              dataField: 'dateAdded',
+              alignment: 'center';
+              dataField: 'dateAdded';
               dataType !: 'date';
               caption: lang['DATE_ADDED_TO_SYSTEM']
           },
           {
 				"id": 'riPriorityByPoLineNumberListGrid6',
-              alignment: 'center',
-              dataField: 'addedBy',
+              alignment: 'center';
+              dataField: 'addedBy';
               caption: lang['ADDED_BY']
           },
           {
 				"id": 'riPriorityByPoLineNumberListGrid7',
-              alignment: 'center',
-              dataField: 'addedByName',
+              alignment: 'center';
+              dataField: 'addedByName';
               caption: lang['ADDED_BY_NAME']
           },
           {
 				"id": 'riPriorityByPoLineNumberListGrid8',
-              alignment: 'center',
-              dataField: 'editDate',
+              alignment: 'center';
+              dataField: 'editDate';
               dataType !: 'date';
               caption: lang['DATE_REVISED']
           },
           {
 				"id": 'riPriorityByPoLineNumberListGrid9',
-              alignment: 'center',
-              dataField: 'editBy',
+              alignment: 'center';
+              dataField: 'editBy';
               caption: lang['REVISED_BY']
           },
           {
 				"id": 'riPriorityByPoLineNumberListGrid10',
-              alignment: 'center',
-              dataField: 'editByName',
+              alignment: 'center';
+              dataField: 'editByName';
               caption: lang['REVISED_BY_NAME']
           }
       ]
