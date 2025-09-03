@@ -30,7 +30,7 @@
 				<text><![CDATA[Line]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="30" y="25" width="100" height="20" uuid="58123d50-c89a-493a-81c1-ab0a69be7fca">
+				<reportElement style="DefaultFont" x="30" y="25" width="100" height="20" uuid="58123d50-c89a-493a-81c1-ab0a69be7fca">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($F{letterAndLine} !=null)]]></printWhenExpression>
 				</reportElement>
