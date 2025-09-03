@@ -31,40 +31,40 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
     DxTextBoxModule,
-    GridComponent,
+    GridComponent;
     ProjectFindFormComponent
   ]
     
 })
 export class ProgramToProjectRelationProjectCode extends BaseComponentController implements OnInit, OnDestroy {
-    programToProjectRelationProjectCodeService: ProgramToProjectRelationProjectCodeService,
-    angularDataService: AngularDataService,
-    domain: ProgramToProjectRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newProgramToProjectRelationRecord: ProgramProjectRelDTO,
-    vari: any[],
+    programToProjectRelationProjectCodeService: ProgramToProjectRelationProjectCodeService;
+    angularDataService: AngularDataService;
+    domain: ProgramToProjectRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newProgramToProjectRelationRecord: ProgramProjectRelDTO;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(ProjectFindFormComponent) projectFindFormComponent : ProjectFindFormComponent;
-    programToProjectRelationGridData: ProgramProjectRelDTO[],
-    gridDataCopyBeforeInserting: ProgramProjectRelDTO[],
-    oldRecord: ProgramProjectRelDTO,
-    programToProjectRelationProjectCodeGridContainer: string,
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    multiSelectLocationFindForm: boolean,
-    newRec: number,
-    selectedRelationIndex: number,
-    selectedRelation: ProgramProjectRelDTO,
-    selectedRelationCopy: ProgramProjectRelDTO,
-    LocationGridkey: any,
-    multiSelectProgramFindForm: boolean,
-    programToProjectRelationProjectCodeGridConfig: TipGridConfig<ProgramListRequestDTO>,
-    programToProjectRelationProjectCodeGridHelper: GridHelper,
+    programToProjectRelationGridData: ProgramProjectRelDTO[];
+    gridDataCopyBeforeInserting: ProgramProjectRelDTO[];
+    oldRecord: ProgramProjectRelDTO;
+    programToProjectRelationProjectCodeGridContainer: string;
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    multiSelectLocationFindForm: boolean;
+    newRec: number;
+    selectedRelationIndex: number;
+    selectedRelation: ProgramProjectRelDTO;
+    selectedRelationCopy: ProgramProjectRelDTO;
+    LocationGridkey: any;
+    multiSelectProgramFindForm: boolean;
+    programToProjectRelationProjectCodeGridConfig: TipGridConfig<ProgramListRequestDTO>;
+    programToProjectRelationProjectCodeGridHelper: GridHelper;
     programToProjectRelationProjectCodeGridGenericName: string;
 
     constructor(programToProjectRelationProjectCodeService: ProgramToProjectRelationProjectCodeService, angularDataService: AngularDataService,

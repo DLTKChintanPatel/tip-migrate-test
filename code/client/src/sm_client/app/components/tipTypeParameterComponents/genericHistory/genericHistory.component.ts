@@ -23,13 +23,13 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 	templateUrl: './genericHistory.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]    
   })
 export class GenericHistory implements AfterViewInit {
-    commentAttachmentSetting: TipAttachmentSettings,
-    commentString: string,
+    commentAttachmentSetting: TipAttachmentSettings;
+    commentString: string;
     gridHelper: GridHelper;
     @Input() results: any[];
     @Input() gridConfig: TipGridConfig<any>;

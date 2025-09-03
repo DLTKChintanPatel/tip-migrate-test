@@ -18,15 +18,15 @@ import { OptionsService } from "./options.service";
     templateUrl: "./options.html",
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })
 export class OptionsComponent extends BusinessUnitRiRoutingsCommonController implements OnInit, OnDestroy {
 
-    interfaceAgentOptionsData: TRIRoutingsOptions,
-    queryData: ExtTRIRoutingsOptions,
-    TRIRoutingsOptions: TRIRoutingsOptions,
+    interfaceAgentOptionsData: TRIRoutingsOptions;
+    queryData: ExtTRIRoutingsOptions;
+    TRIRoutingsOptions: TRIRoutingsOptions;
     interfaceDBType: string[];
 
     constructor(private optionsService: OptionsService, businessUnitRiRoutingsService: BusinessUnitRiRoutingsService,

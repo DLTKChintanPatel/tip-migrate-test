@@ -9,7 +9,7 @@ import { WorkInstructionSpecificInstructionsDataComponent } from "./workInstruct
 
   name: "app.workinstruction.workinstructionspecificinstructions.workinstructionspecificinstructionsdata",
   url: "/workinstructionspecificinstructionsdata",
-  component: WorkInstructionSpecificInstructionsDataComponent,
+  component: WorkInstructionSpecificInstructionsDataComponent;
   params: {
     module: null
   }

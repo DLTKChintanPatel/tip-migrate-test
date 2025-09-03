@@ -38,18 +38,18 @@ interface ReassigneeFindFormSettings  {
         ReassigneeFindFormComponent,
         DxCheckBoxModule,
         FormsModule,
-        GridComponent,
+        GridComponent;
         NotificationTemplateFindFormComponent
     ]    
 })
 
 export class ChActivationComponent extends ChTypeCommonController implements OnInit, OnDestroy{
 
-    messageDialogBoxService: MessageDialogBoxService,
-    loginIdFindFormFor: string,
-    loginIdForCC: string,
-    isTypeStyleStandard: boolean,
-    moduleType: string,
+    messageDialogBoxService: MessageDialogBoxService;
+    loginIdFindFormFor: string;
+    loginIdForCC: string;
+    isTypeStyleStandard: boolean;
+    moduleType: string;
     reassigneeFindFormSettings: ReassigneeFindFormSettings;
 
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
@@ -110,9 +110,9 @@ export class ChActivationComponent extends ChTypeCommonController implements OnI
         this.loginIdForCC = loginIdForCC;
         this.reassigneeFindFormSettings = {
             fromModuleScreen: "LOGIN_OR_APPROVAL_GROUP",
-            forceCloseOperationWhenNoData: false,
-            parentScope: this,
-            approvalOnly: false,
+            forceCloseOperationWhenNoData: false;
+            parentScope: this;
+            approvalOnly: false;
             showCCLoginFld: true
         }
         this.reassigneeFindFormComponent.loadComponent().then(component => {

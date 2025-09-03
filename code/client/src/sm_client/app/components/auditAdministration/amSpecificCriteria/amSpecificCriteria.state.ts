@@ -8,7 +8,7 @@ import {AmSpecificCriteria} from './amSpecificCriteria.component';
 
   name: "app.amspecificcriteria",
   url: "/amspecificcriteria",
-  component: AmSpecificCriteria,
+  component: AmSpecificCriteria;
   abstract: true
 };*/
 

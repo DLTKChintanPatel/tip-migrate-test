@@ -59,25 +59,25 @@ import { RouterModule } from '@angular/router';
         TipDownloadFileComponent,
         MotdPopUp,
         TipSfeMultiOpClockComponent,
-        BusinessUnitComponent,
+        BusinessUnitComponent;
         DxLoadPanelModule
     ]
 })
 export default class AppComponent extends BaseComponentController implements OnInit, OnDestroy, AfterContentInit, AfterContentChecked {
 
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    userData: UserData,
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    userData: UserData;
     domain: any;
     vari: any;
-    newBU: string,
+    newBU: string;
     frcPasswordChange: boolean = false;
     recursiveSelectionEnabled: boolean = false;
-    module: string[],
-    selectedModule: string,
+    module: string[];
+    selectedModule: string;
     favorite: any = {};
     dmTreeGridList: any;
-    userCanEditFavorites: boolean,
+    userCanEditFavorites: boolean;
     disableGT: boolean = true;
     loadGtAllAccessItem: boolean = true;
     isManageFavorites: boolean = false;
@@ -95,96 +95,96 @@ export default class AppComponent extends BaseComponentController implements OnI
     allowSubmit: boolean = false;
     ShowDashboard: boolean = false;
     ClockOffCompletingSFEOP: boolean = false;
-    isAMEnabled: boolean,
-    isAPQEnabled: boolean,
-    isRSKEnabled: boolean,
-    isNCEnabled: boolean,
-    isCHEnabled: boolean,
-    isFMEEnabled: boolean,
-    isGTEnabled: boolean,
-    isRIEnabled: boolean,
-    isCAEnabled: boolean,
-    isTCMEnabled: boolean,
-    treeListOptions: TipTreeListConfig<any>,
+    isAMEnabled: boolean;
+    isAPQEnabled: boolean;
+    isRSKEnabled: boolean;
+    isNCEnabled: boolean;
+    isCHEnabled: boolean;
+    isFMEEnabled: boolean;
+    isGTEnabled: boolean;
+    isRIEnabled: boolean;
+    isCAEnabled: boolean;
+    isTCMEnabled: boolean;
+    treeListOptions: TipTreeListConfig<any>;
     headerBusinessUnitImage: any;
     allowDashboardConfig: boolean = false;
-    gtStockRoomList: any[],
+    gtStockRoomList: any[];
     gtMenuItemAccess: {} = {};
     selectedStockRoom: any;
     userObj: {} = {};
-    buHomeScreenAttachSettings: TipAttachmentSettings,
-    sessionTimoutCounter: number,
-    isSPCEnabled: boolean,
-    isCMEnabled: boolean,
-    isTMEnabled: boolean,
-    isSNEnabled: boolean,
-    isDMEnabled: boolean,
-    isIPEnabled: boolean,
-    tabWorkFlow: string,
-    updateGtFlag: boolean,
-    selectedFavoriteMenu: favoriteItemType[],
+    buHomeScreenAttachSettings: TipAttachmentSettings;
+    sessionTimoutCounter: number;
+    isSPCEnabled: boolean;
+    isCMEnabled: boolean;
+    isTMEnabled: boolean;
+    isSNEnabled: boolean;
+    isDMEnabled: boolean;
+    isIPEnabled: boolean;
+    tabWorkFlow: string;
+    updateGtFlag: boolean;
+    selectedFavoriteMenu: favoriteItemType[];
     megaMenuItem: any;
     clickedItemIconUri: any;
-    isGtMenu: boolean,
+    isGtMenu: boolean;
     megaMenuName: {};
     openItemsArray: any = [];
-    buHomeScreenComment: string,
+    buHomeScreenComment: string;
     defaultOperationCode: any;
     openedModules: any = [];
-    motdPopUpLoaded: boolean,
-    gtMenuItemArray: any[],
+    motdPopUpLoaded: boolean;
+    gtMenuItemArray: any[];
     clock: any;
-    sfePreventCheckFrom: string,
+    sfePreventCheckFrom: string;
     sfePwadmin: any;
-    tipQaVersion: string,
+    tipQaVersion: string;
     tipQaBuildDate: any;
-    tipQAServerName: string,
+    tipQAServerName: string;
     enableDefaultOperationCodeForNewTC: any;
-    promptWhenSNAssignTCCreateIsInited: boolean,
-    loginId: string,
-    password: string,
-    newpassword: string,
-    confirmpassword: string,
-    error: string,
+    promptWhenSNAssignTCCreateIsInited: boolean;
+    loginId: string;
+    password: string;
+    newpassword: string;
+    confirmpassword: string;
+    error: string;
     selectedSerialNumbers: any;
     serialNumberList: any;
-    numberOfPagesSN: number,
+    numberOfPagesSN: number;
     tempSelectedSerialNums: any;
-    allLanguages: any[],
-    selectedLanguages: any[],
-    languageArray: any[],
+    allLanguages: any[];
+    selectedLanguages: any[];
+    languageArray: any[];
     languageCodeArray: any;
-    selectedLang: string,
+    selectedLang: string;
     languageLocaleCode: any;
     ext: any;
     languageListResponseDTO: any;
-    languages: any[],
+    languages: any[];
     API_BASE_URL: any;
     e: { megaMenu: { heading: any; menuItem: any[]; }; };
     treeViewListGridContainer: string = 'treeViewListGridContainer';
     handleNumberValidation: () => void,
     workOrderData: any;
     MRUData: any;
-    dropdownSettings: IDropdownSettings,
+    dropdownSettings: IDropdownSettings;
     context: AppComponent = this;
-    selectBuGridData: MasterBUDTO[],
-    userEnabledModulesOrig: GSetupModuleExt[],
-    userEnabledModulesCopy: GSetupModuleExt[],
-    selectedFavorite: favoriteItemType,
+    selectBuGridData: MasterBUDTO[];
+    userEnabledModulesOrig: GSetupModuleExt[];
+    userEnabledModulesCopy: GSetupModuleExt[];
+    selectedFavorite: favoriteItemType;
     moduleAccessMap!: Map<string, boolean>;
-    selectedBuOnChildGrid: string,
+    selectedBuOnChildGrid: string;
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent,
     tipSfeClockComponent = new LazyLoadedChildHelper<TipSfeClockComponent>();
     sidebarClosed: boolean = false;
-    firstUpdatePwAdminForGt: boolean,
+    firstUpdatePwAdminForGt: boolean;
     @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
         this.tipSfeClockComponent.componentSetter(element);
     }
     @ViewChild("buHomeScreenAttach") buHomeScreenAttach: TipAttachmentBarComponent,
     @ViewChild(BusinessUnitComponent) buComponent: BusinessUnitComponent,
     assetTypeStockRoomSelect = new LazyLoadedChildHelper<AssetTypeStockRoomSelectComponent>();
-    deregisterTransitionOnSuccess: Function,
+    deregisterTransitionOnSuccess: Function;
     @ViewChild(AssetTypeStockRoomSelectComponent) set assetTypeStockRoomSelectInit(element: AssetTypeStockRoomSelectComponent) {
         this.assetTypeStockRoomSelect.componentSetter(element);
     }

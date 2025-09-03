@@ -15,7 +15,7 @@ import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLoc
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ],})
 export class DmEvaluationComponent extends DmProcessCommonController implements OnInit, OnDestroy {

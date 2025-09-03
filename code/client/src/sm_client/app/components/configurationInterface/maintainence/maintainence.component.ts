@@ -26,28 +26,28 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
     templateUrl: './maintainence.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ],})
 export class MaintainenceComponent extends ConfigurationInterfaceCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    queryData: AgentInfoDTO,
-    interfaceServer: string[],
-    maintainencedTypes: string[],
-    daysList: string[],
-    monthList: number[],
+    queryData: AgentInfoDTO;
+    interfaceServer: string[];
+    maintainencedTypes: string[];
+    daysList: string[];
+    monthList: number[];
     gridLabel: Map<string,string>;
     totalCountList: Map<string, number>;
     allSelected: boolean;
     preventAutoSelectAll = false;
     editedGridRows: Map<string,number>;
     agentStatFilter: {fieldName: string, filterType: string}[];
-    showPendingRecords: boolean,
-    agentStatSort: any,
-    showSentRecords: boolean,
-    showErrorRecords: boolean,
-    showAllRecords: boolean,
-    basicGridContainerName: string,
+    showPendingRecords: boolean;
+    agentStatSort: any;
+    showSentRecords: boolean;
+    showErrorRecords: boolean;
+    showAllRecords: boolean;
+    basicGridContainerName: string;
     arrayOfGridColumns: Map<String,any>;
     agentGrids: {grid: string}[];
     agentParentGrids: {grid: string}[];
@@ -57,8 +57,8 @@ export class MaintainenceComponent extends ConfigurationInterfaceCommonControlle
     gridAgentMaintenanceContainer: Map<string,string>;
     gridAgentMaintenanceConfig: Map<string, TipGridConfig<any> >;
     gridAgentMaintenanceHelper: Map<string, GridHelper>;
-    boundType: string,
-    editedNow: boolean,
+    boundType: string;
+    editedNow: boolean;
     isExporting: boolean = false;
 
     @ViewChildren("maintainenceGrid") gridComponents: QueryList<GridComponent>;

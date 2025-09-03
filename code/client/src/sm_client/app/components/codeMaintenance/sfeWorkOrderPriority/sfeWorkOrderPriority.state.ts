@@ -8,7 +8,7 @@ import {SfeWorkOrderPriority} from './sfeWorkOrderPriority.component';
 
   name: "app.codemaintenance.sfeworkorderpriority",
   url: "/sfeworkorderpriority",
-  component: SfeWorkOrderPriority,
+  component: SfeWorkOrderPriority;
   abstract: true
 };*/
 

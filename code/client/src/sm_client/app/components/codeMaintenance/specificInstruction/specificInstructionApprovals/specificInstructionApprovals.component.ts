@@ -21,11 +21,11 @@ import { GenericApprovalComponent } from 'src/sm_client/app/components/common/ge
     ]
 })
 export class SpecificInstructionApprovalsComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
-    specificInstructionApprovalsService: SpecificInstructionApprovalsService,
-    domain: SpecificInstructionDomain,
-    angularDataService: AngularDataService,
-    navigationService: NavigationService,
-    screenIsViewOnly: boolean,
+    specificInstructionApprovalsService: SpecificInstructionApprovalsService;
+    domain: SpecificInstructionDomain;
+    angularDataService: AngularDataService;
+    navigationService: NavigationService;
+    screenIsViewOnly: boolean;
     isFromMfgPlan: any;
    
     constructor(specificInstructionApprovalsService: SpecificInstructionApprovalsService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, navigationService: NavigationService, specificInstrucionListService: SpecificInstructionListService, public notificationService: NotificationService, private router: Router) {

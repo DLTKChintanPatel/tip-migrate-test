@@ -25,7 +25,7 @@ import { CritRecMeasurementPopUpModule } from "src/sm_client/app/components/comm
     imports: [
         CommonModule,
         FormsModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TipSkillLevelOverrideModule,

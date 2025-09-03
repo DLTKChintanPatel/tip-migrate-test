@@ -44,30 +44,30 @@ interface RskApprovalsData extends RskData {
     templateUrl: './rskApprovals.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]    
 })
 export class RskApprovalsComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    rskData: RskApprovalsData,
-    rskRecord: ExtendedRskRecord,
-    rskPwadmin: RskPwadmin,
-    currentRevision: string,
-    rskType: RskTypeHist,
-    isStatusViewOnly: boolean,
-    rskApprovalsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    rskApprovalsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    rskApprovalsGridHelper: GridHelper,
-    rskApprovalsGridConfig: TipGridConfig<RskAppr>,
-    rskApprovalsGridData: RskAppr[],
-    selectedRowData: RskAppr,
-    commentsAttachSettings: TipAttachmentSettings,
-    updateCommentsAttachSettings: TipAttachmentSettings,
-    previousDescriptionText: string,
-    previousAttachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent,
-    ApprUserName: string,
-    ApprPassword: string,
-    addApprovalGrp: boolean,
+    rskData: RskApprovalsData;
+    rskRecord: ExtendedRskRecord;
+    rskPwadmin: RskPwadmin;
+    currentRevision: string;
+    rskType: RskTypeHist;
+    isStatusViewOnly: boolean;
+    rskApprovalsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    rskApprovalsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    rskApprovalsGridHelper: GridHelper;
+    rskApprovalsGridConfig: TipGridConfig<RskAppr>;
+    rskApprovalsGridData: RskAppr[];
+    selectedRowData: RskAppr;
+    commentsAttachSettings: TipAttachmentSettings;
+    updateCommentsAttachSettings: TipAttachmentSettings;
+    previousDescriptionText: string;
+    previousAttachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent;
+    ApprUserName: string;
+    ApprPassword: string;
+    addApprovalGrp: boolean;
     thisContext: RskApprovalsComponent = this;
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     

@@ -8,7 +8,7 @@ import {SerialNumAssignments} from './serialNumAssignments.component';
 
   name: "app.serialnumassignments",
   url: "/serialnumassignments",
-  component: SerialNumAssignments,
+  component: SerialNumAssignments;
   abstract: true
 };
 */

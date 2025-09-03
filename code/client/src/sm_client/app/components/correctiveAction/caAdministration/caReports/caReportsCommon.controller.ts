@@ -16,8 +16,8 @@ import { BaseRequestDTO } from "src/sm_client/app/common/dataservice/dto/baseReq
 
 @Injectable() 
 export class CaReportsCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService,
-    caReportsService: CaReportsService,
+    messageDialogBoxService: MessageDialogBoxService;
+    caReportsService: CaReportsService;
     domain: CaReportsDomain;
 
     constructor(name: string, caReportsService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService,

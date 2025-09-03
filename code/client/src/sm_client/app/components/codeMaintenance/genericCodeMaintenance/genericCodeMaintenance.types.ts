@@ -4,7 +4,7 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { TipGridDataSource } from "src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util";
 
 export type TabInfo = {
-    name?: string,
+    name?: string;
     title?: string;
     url?: string;
     isVisible?: () => boolean;

@@ -8,7 +8,7 @@ import {SpcParameters} from './spcParameters.component';
 
     name: "app.statisticalprocesscontrol.spcparameters",
     url: "/spcparameters",
-    component: SpcParameters,
+    component: SpcParameters;
     abstract: true
 };
 */

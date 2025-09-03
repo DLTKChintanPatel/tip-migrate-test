@@ -8,7 +8,7 @@ import { BusinessUnitRiRoutingsComponent } from "./businessUnitRiRoutings.compon
 
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitriroutings',
     url: '/businessunitriroutings',
-    component: BusinessUnitRiRoutingsComponent,
+    component: BusinessUnitRiRoutingsComponent;
     abstract: true
 }*/
 

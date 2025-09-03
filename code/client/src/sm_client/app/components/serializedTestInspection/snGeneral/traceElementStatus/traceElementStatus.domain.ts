@@ -15,21 +15,21 @@ export type TraceElementStatusDomainEventTypes = DomainEventTypes | 'RECORD_CHAN
   providedIn: 'root'
 })
 export class TraceElementStatusDomain extends EventQueueService<TraceElementStatusDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TraceElementQueryResponseObj, TraceElementStatusDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (TraceElementQueryResponseObj) [],
-    recordEdited: boolean,
-    currentSelectedRecord: TraceElementQueryResponseObj,
-    originalSelectedRecord: TraceElementQueryResponseObj,
+    recordEdited: boolean;
+    currentSelectedRecord: TraceElementQueryResponseObj;
+    originalSelectedRecord: TraceElementQueryResponseObj;
     originalGridData: (TraceElementQueryResponseObj) [],
-    newRecord: boolean,
-    queryData: any,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    newRecord: boolean;
+    queryData: any;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     accessType: string;
 
     constructor () {
@@ -158,13 +158,13 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
             serialNumber: "",
             partNumber: "",
             workOrder: "",
-            partRevision: null,
-            lastOperation: null,
-            stepOrder: null,
-            subStepOrder: null,
-            insp: undefined,
-            manuf: undefined,
-            osp: undefined,
+            partRevision: null;
+            lastOperation: null;
+            stepOrder: null;
+            subStepOrder: null;
+            insp: undefined;
+            manuf: undefined;
+            osp: undefined;
             passOrFail: "",
             nextOperation: "",
             nextOpStepOrder: "",
@@ -172,8 +172,8 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
             factoryCode: "",
             locationCode: "",
             operator: "",
-            dateOfOperationFrom: null,
-            dateOfOperationTo: null,
+            dateOfOperationFrom: null;
+            dateOfOperationTo: null;
             ncSeqNumber: "",
             workCenter: "",
             engineering: "F",
@@ -185,12 +185,12 @@ export class TraceElementStatusDomain extends EventQueueService<TraceElementStat
             traceCode: "",
             project: "",
             routeTempUsed: "",
-            routeTempRev: null,
+            routeTempRev: null;
             planner: "",
-            dateReleasedFrom: null,
-            dateReleasedTo: null,
-            dateCompSchedFrom: null,
-            dateCompSchedTo: null,
+            dateReleasedFrom: null;
+            dateReleasedTo: null;
+            dateCompSchedFrom: null;
+            dateCompSchedTo: null;
             workOrderStatus: "",
             priority: "",
             nextWorkCenter: ""

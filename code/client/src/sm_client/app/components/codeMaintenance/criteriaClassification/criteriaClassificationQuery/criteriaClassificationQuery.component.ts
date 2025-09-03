@@ -18,14 +18,14 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 	templateUrl: './criteriaClassificationQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 export class CriteriaClassificationQuery extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
    
-    criteriaClassificationQueryService: CriteriaClassificationQueryService,
-    domain: CriteriaClassificationDomain,
+    criteriaClassificationQueryService: CriteriaClassificationQueryService;
+    domain: CriteriaClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(criteriaClassificationQueryService: CriteriaClassificationQueryService, angularDataService: AngularDataService, criteriaClassificationDomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {        

@@ -8,7 +8,7 @@ import { ApqTypeUiConfig } from './uiConfig.component';
 
   name: "app.apqtype.apqtypeuiconfig",
   url: "/apqtypeuiconfig",
-  component: ApqTypeUiConfig,
+  component: ApqTypeUiConfig;
   abstract: true
 };*/
 

@@ -8,7 +8,7 @@ import { LetterDistributionComponent } from "./letterDistribution.component";
 
   name: "app.suppliermanagement.letterdistribution",
   url: "/letterdistribution",
-  component: LetterDistributionComponent,
+  component: LetterDistributionComponent;
   abstract: true
 };*/
 

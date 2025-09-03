@@ -17,7 +17,7 @@ import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSet
         CommonModule,
         FormsModule,
         TipTreeListModule,
-        DownloadModuleTypeSettingsModule,
+        DownloadModuleTypeSettingsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

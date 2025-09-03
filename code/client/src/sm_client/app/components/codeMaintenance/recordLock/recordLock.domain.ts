@@ -15,37 +15,37 @@ export type RecordLockDomainEventTypes = 'RECORD_LOCK_RECORD_CHANGED' | 'CANCEL_
 
 export class RecordLockDomain extends EventQueueService<RecordLockDomainEventTypes, any> implements DomainInterface {
     queryData: {
-        recordLocked: boolean,
-        includeChild: boolean,
-        lockDateTo: Date,
-        lockDateFrom: Date,
-        lockSn: number,
-        lockValue: string,
-        lockBy: string,
-        moduleCode: string,
+        recordLocked: boolean;
+        includeChild: boolean;
+        lockDateTo: Date;
+        lockDateFrom: Date;
+        lockSn: number;
+        lockValue: string;
+        lockBy: string;
+        moduleCode: string;
         lockedForOffline: string
     };
     userData: {
-        recordLocked: boolean,
-        includeChild: boolean,
-        lockDateTo: Date,
-        lockDateFrom: Date,
-        lockSn: number,
-        lockValue: string,
-        lockBy: string,
-        moduleCode: string,
+        recordLocked: boolean;
+        includeChild: boolean;
+        lockDateTo: Date;
+        lockDateFrom: Date;
+        lockSn: number;
+        lockValue: string;
+        lockBy: string;
+        moduleCode: string;
         lockedForOffline: string
     };
-    recordEdited: boolean,
-    saveDataDisable: boolean,
+    recordEdited: boolean;
+    saveDataDisable: boolean;
     originalGridData: (GLockFile)[],
     currentRecordLockGridResults: (GLockFile)[],
-    moduleList: string[],
-    businessUnit: string,
-    currentSelectedRecord: GLockFile,
-    currentRecordIndex: number,
-    gridSettings: any,
-    dataGrid: GridComponent,
+    moduleList: string[];
+    businessUnit: string;
+    currentSelectedRecord: GLockFile;
+    currentRecordIndex: number;
+    gridSettings: any;
+    dataGrid: GridComponent;
     readOnly: boolean;
 
     constructor () {
@@ -64,25 +64,25 @@ export class RecordLockDomain extends EventQueueService<RecordLockDomainEventTyp
     clear () {
         AP.set( this, {} );
         this.queryData = {
-            recordLocked: true,
-            includeChild: false,
-            lockDateTo: null,
-            lockDateFrom: null,
-            lockSn: null,
-            lockValue: null,
-            lockBy: null,
-            moduleCode: null,
+            recordLocked: true;
+            includeChild: false;
+            lockDateTo: null;
+            lockDateFrom: null;
+            lockSn: null;
+            lockValue: null;
+            lockBy: null;
+            moduleCode: null;
             lockedForOffline: null
         };
         this.userData = {
-            recordLocked: true,
-            includeChild: false,
-            lockDateTo: null,
-            lockDateFrom: null,
-            lockSn: null,
-            lockValue: null,
-            lockBy: null,
-            moduleCode: null,
+            recordLocked: true;
+            includeChild: false;
+            lockDateTo: null;
+            lockDateFrom: null;
+            lockSn: null;
+            lockValue: null;
+            lockBy: null;
+            moduleCode: null;
             lockedForOffline: null
         };
         this.recordEdited = false;

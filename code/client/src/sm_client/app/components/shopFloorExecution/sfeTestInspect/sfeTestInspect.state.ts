@@ -8,7 +8,7 @@ import { SfeTestInspectComponent } from "./sfeTestInspect.component";
 
   name: "app.shopfloorexecution.sfetestinspect",
   url: "/sfetestinspect",
-  component: SfeTestInspectComponent,
+  component: SfeTestInspectComponent;
   abstract: true
 };*/
 

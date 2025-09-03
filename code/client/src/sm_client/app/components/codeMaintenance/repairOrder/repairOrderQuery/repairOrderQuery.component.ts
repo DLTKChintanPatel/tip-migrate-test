@@ -33,15 +33,15 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     GenericCodeMaintenanceQueryComponent,
     PartNumberFindFormComponent,
     CustomerFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent;
     TipAttributeDirectivesModule
   ]
   })
 export class RepairOrderQuery extends RepairOrderCommonController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RepairOrderDomain,
-    navigationService: NavigationService,
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RepairOrderDomain;
+    navigationService: NavigationService;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 	@ViewChild(CustomerFindFormComponent) customerFindFormComponent: CustomerFindFormComponent;

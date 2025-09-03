@@ -22,7 +22,7 @@ import { RiCommonCriteriaDetailModule } from "./riCommonCriteriaDetail/riCommonC
         RiCommonCriteriaUsageModule,
         RiCommonCriteriaQueryModule,
         RiCommonCriteriaListModule,
-        RiCommonCriteriaDetailModule,
+        RiCommonCriteriaDetailModule;
         // RiCommonCriteriaReviewModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([

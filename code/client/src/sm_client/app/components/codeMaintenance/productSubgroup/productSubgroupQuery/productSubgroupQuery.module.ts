@@ -14,7 +14,7 @@ import { CommonModule } from '@angular/common';
         TipTrimSpaceModule,
         DxCheckBoxModule,
         CommonModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         ProductSubgroupQuery]
 })
 class ProductSubgroupQueryModule { }

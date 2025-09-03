@@ -28,26 +28,26 @@ import { DownloadModuleTypeSettingsComponent } from '../../../downloadModuleType
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         DownloadModuleTypeSettingsComponent
     ]    
   })
 export class IpTypeParamsList extends IpTypeParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    ipTypeParamsService: IpTypeParamsService,
-    ipTypeParamsListGridContainer: string,
-    ipTypeParamsListGenericName: string,
-    ipTypeParamsGridData: IpType[],
-    ipTypeParamsGridDataSource: TipGridDataSource<IpType>,
-    domain: IpTypeParamsDomain,
-    ipTypeParamsGridHelper: GridHelper,
-    angularDataService: AngularDataService,
-    navigationService: NavigationService,
+    ipTypeParamsService: IpTypeParamsService;
+    ipTypeParamsListGridContainer: string;
+    ipTypeParamsListGenericName: string;
+    ipTypeParamsGridData: IpType[];
+    ipTypeParamsGridDataSource: TipGridDataSource<IpType>;
+    domain: IpTypeParamsDomain;
+    ipTypeParamsGridHelper: GridHelper;
+    angularDataService: AngularDataService;
+    navigationService: NavigationService;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
-    gridCanEdit: boolean,
-    qyeryButton: boolean,
-    ipTypeParamsListGridConfig: TipGridConfig<IpType>,
+    gridCanEdit: boolean;
+    qyeryButton: boolean;
+    ipTypeParamsListGridConfig: TipGridConfig<IpType>;
     firstLoad: boolean;
 
     constructor(public ipTypeParamsListService: IpTypeParamsListService, ipTypeParamsDomain: IpTypeParamsDomain, ipTypeParamsService: IpTypeParamsService, public tipSharedService: TipSharedService, private router: Router) {
@@ -145,8 +145,8 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
             "pageSize": 8
         };
         gridConfig.editing = {
-            allowUpdating: false,
-            allowDeleting: false,
+            allowUpdating: false;
+            allowDeleting: false;
             allowAdding: false
         }
 
@@ -158,7 +158,7 @@ export class IpTypeParamsList extends IpTypeParamsCommonController implements On
                 superOnContentReady(e);
             }
             this.domain.ipTypeParamsGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.domain.ipTypeParamsGridDataSource.applyFilterAndSortingChanges(e.component, {

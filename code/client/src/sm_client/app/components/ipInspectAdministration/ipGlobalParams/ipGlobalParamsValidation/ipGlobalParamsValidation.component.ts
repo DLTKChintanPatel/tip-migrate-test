@@ -11,13 +11,13 @@ import { IpGlobalParamsValidationService } from "./ipGlobalParamsValidation.serv
     templateUrl: './ipGlobalParamsValidation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })
 export class IpGlobalParamsValidation extends IpGlobalParamsController implements OnInit, OnDestroy {
 
-    validationTypeArray: string[],
+    validationTypeArray: string[];
     messageValidationArray: validationType[];
 
     constructor(public ipGlobalParamsValidationService: IpGlobalParamsValidationService,public domain: IpGlobalParamsDomain, tipSharedService: TipSharedService) {
@@ -54,6 +54,6 @@ export class IpGlobalParamsValidation extends IpGlobalParamsController implement
 }
 
 type validationType = {
-    id?: string,
+    id?: string;
     name?: string
 }// Missing CommonModule export

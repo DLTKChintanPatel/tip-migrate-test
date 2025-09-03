@@ -12,20 +12,20 @@ const NUMBER_OF_LINES = 3;
     providedIn: 'root'
   })
 export class TipHelpModalService {
-    angularDataService: AngularDataService,
-    name: string,
-    map: any,
-    id: any,
-    userData: any,
-    vari: any,
-    fileData: any,
-    fileHelpPage: any,
-    currentElement: any,
-    modalRef: BsModalRef,
-    hasVideo: boolean,
-    restoreTabIndex: Function,
-    modalVisible: boolean,
-    helpEventListener: any,
+    angularDataService: AngularDataService;
+    name: string;
+    map: any;
+    id: any;
+    userData: any;
+    vari: any;
+    fileData: any;
+    fileHelpPage: any;
+    currentElement: any;
+    modalRef: BsModalRef;
+    hasVideo: boolean;
+    restoreTabIndex: Function;
+    modalVisible: boolean;
+    helpEventListener: any;
     helpEventListenerKeyup: any;
 
     constructor(angularDataService: AngularDataService, 
@@ -127,9 +127,9 @@ export class TipHelpModalService {
           };
 
         this.modalRef = this.bsModalService.show(TipHelpModalComponent, {
-          keyboard: true,
-          ignoreBackdropClick: false,
-          animated: false,
+          keyboard: true;
+          ignoreBackdropClick: false;
+          animated: false;
           initialState: currentInitialState
         });
 

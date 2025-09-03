@@ -25,7 +25,7 @@ import { MasterDataComponent  } from './masterData.component';
         ProgramToPlanApprovalRelationModule,
         MdManufacturingPlanModule,
         MdWorkOrderModule,
-        MdRoutingModule,
+        MdRoutingModule;
         MasterDataComponent
     ]
 })

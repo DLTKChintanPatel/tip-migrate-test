@@ -63,39 +63,39 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
         SupplierFindFormComponent,
         DataSegmentFindFormComponent,
         TipInfoDrilldownComponent,
-        TipQaUiComponent,
+        TipQaUiComponent;
         TipAttachmentBarComponent
     ]
 })
 export class SmGeneralComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smGeneralData: SupplierListResultDTOExt,
+    smGeneralData: SupplierListResultDTOExt;
     criticalView: TipQaUiElement[] = [];
     standardView: TipQaUiElement[] = [];
     quantityView: TipQaUiElement[] = [];
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionsQuantityView: TipUiSortableOptions,
-    sortableOptionsStandardView: TipUiSortableOptions,
-    sortableOptionsSMDrawer: TipUiSortableOptions,
-    commentsAttachSettings: TipAttachmentSettings,
-    standardTextAttachSettings: TipAttachmentSettings,
-    orignalSmRecord: GVendorResultDTO,
-    smQAContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    smQAGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    smQAGridConfig: TipGridConfig<SrQicRanks>,
-    smQAGridHelper: GridHelper,
-    previewQicData: SrQICRanksPreviewDTO,
-    previewQicList: SrQICRanksPreviewDTO[],
-    previewQicIndex: number,
-    previewTotalScore: number,
-    previewTotalWeight: number,
-    userCanEdit: boolean,
-    isSmGeneralViewOnly: boolean,
-    receiving: boolean,
-    updating: boolean,
-    tempCurrSiteCode: string,
-    stateName: string,
-    smLineItem: any,
-    smRecord: any,
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsQuantityView: TipUiSortableOptions;
+    sortableOptionsStandardView: TipUiSortableOptions;
+    sortableOptionsSMDrawer: TipUiSortableOptions;
+    commentsAttachSettings: TipAttachmentSettings;
+    standardTextAttachSettings: TipAttachmentSettings;
+    orignalSmRecord: GVendorResultDTO;
+    smQAContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    smQAGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    smQAGridConfig: TipGridConfig<SrQicRanks>;
+    smQAGridHelper: GridHelper;
+    previewQicData: SrQICRanksPreviewDTO;
+    previewQicList: SrQICRanksPreviewDTO[];
+    previewQicIndex: number;
+    previewTotalScore: number;
+    previewTotalWeight: number;
+    userCanEdit: boolean;
+    isSmGeneralViewOnly: boolean;
+    receiving: boolean;
+    updating: boolean;
+    tempCurrSiteCode: string;
+    stateName: string;
+    smLineItem: any;
+    smRecord: any;
     assetManagementArray: TipQaUiElement[] = [];
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();

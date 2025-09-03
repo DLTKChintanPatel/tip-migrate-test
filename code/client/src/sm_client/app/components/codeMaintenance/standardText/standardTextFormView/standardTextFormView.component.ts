@@ -28,23 +28,23 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     DxCheckBoxModule,
-    TipAttachmentBarComponent,
+    TipAttachmentBarComponent;
     DxHtmlEditorModule
   ]
 })
 export class StandardTextFormView extends StandardTextCommonController implements OnInit, OnDestroy, AfterViewInit {
-    standardTextFormViewService: StandardTextFormViewService,
-    angularDataService: AngularDataService,
-    domain: StandardTextDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newStandardTextRecord: any,
-    record: any,
-    vari: any[],
-    readOnly: boolean,
+    standardTextFormViewService: StandardTextFormViewService;
+    angularDataService: AngularDataService;
+    domain: StandardTextDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newStandardTextRecord: any;
+    record: any;
+    vari: any[];
+    readOnly: boolean;
     memoLoading: boolean = false;
-    dmTemplateToolbarSettings: TipAttachmentSettings,
-    attachmentBarSettings: TipAttachmentSettings,
+    dmTemplateToolbarSettings: TipAttachmentSettings;
+    attachmentBarSettings: TipAttachmentSettings;
     standardTextComments: string;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -110,23 +110,23 @@ export class StandardTextFormView extends StandardTextCommonController implement
         this.dmTemplateToolbarSettings = {
             isViewOnly: this.readOnly,
             moduleType: "G",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
+            canInsertAttachment: true;
+            maxAttachmentSize:  0;
+            allowProprietary: false;
+            canShowProprietary: false;
             businessUnit: this.record.businessUnit,
             attachmentGrp: this.record.attachmentGrpTemplate,
-            viewingDoc: false,
-            useDmTemplate: true,
+            viewingDoc: false;
+            useDmTemplate: true;
             excludeDocRev: true
         };
         this.attachmentBarSettings = {
             isViewOnly: this.readOnly,
             moduleType: "G",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
+            canInsertAttachment: true;
+            maxAttachmentSize:  0;
+            allowProprietary: false;
+            canShowProprietary: false;
             businessUnit: this.record.businessUnit,
             attachmentGrp: this.record.attachmentGrp,
             viewingDoc: false

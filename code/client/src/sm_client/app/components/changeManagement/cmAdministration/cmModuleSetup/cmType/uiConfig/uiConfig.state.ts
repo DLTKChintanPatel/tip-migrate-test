@@ -8,7 +8,7 @@ import { CmTypeUiConfig } from './uiConfig.component';
 
   name: "app.cmtype.cmtypeuiconfig",
   url: "/cmtypeuiconfig",
-  component: CmTypeUiConfig,
+  component: CmTypeUiConfig;
   abstract: true
 };*/
 

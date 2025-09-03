@@ -10,7 +10,7 @@ import { isNull } from 'lodash';
 
 export class CriteriaClassificationCommonController extends BaseComponentController {
    
-    domain: CriteriaClassificationDomain,
+    domain: CriteriaClassificationDomain;
     criticalityCodeList: string[];
 
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, criteriaClassificationDomain: CriteriaClassificationDomain, tipSharedService: TipSharedService) {

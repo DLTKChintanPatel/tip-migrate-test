@@ -9,7 +9,7 @@ import { TraceableBOMComponent } from "./traceableBOM.component";
 
   name: "app.traceablebom",
   url: "/traceablebom",
-  component: TraceableBOMComponent,
+  component: TraceableBOMComponent;
   abstract: true
 };*/
 

@@ -18,16 +18,16 @@ import { MDCategoryCodeCommonController } from './mdCategoryCodeCommon.controlle
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ],  })
   export class MDCategoryCode extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
-    mdCategoryCodeService: MDCategoryCodeService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: MDCategoryCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    mdCategoryCodeService: MDCategoryCodeService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: MDCategoryCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     readOnly: boolean;
     constructor(mdCategoryCodeService: MDCategoryCodeService, angularDataService: AngularDataService,
         mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,

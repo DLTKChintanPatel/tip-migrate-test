@@ -46,15 +46,15 @@ export interface apqPwadminExtended extends Omit<ApqPwadmin, apqPwadminBooleanKe
     templateUrl: './advProductQualityModule.html'
 })
 export class AdvProductQualityModuleComponent {
-    @Input() lang: any;
-    userData: any,
-    vari: any,
-    viewOnlyUser: boolean,
-    name: string,
-    parentScope: any,
-    angularDataService: AngularDataService,
-    advProductQualityModuleService: AdvProductQualityModuleService,
-    dataToConvert: string[],
+    @Input() lang: any,
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    parentScope: any;
+    angularDataService: AngularDataService;
+    advProductQualityModuleService: AdvProductQualityModuleService;
+    dataToConvert: string[];
     advProductQuality: apqPwadminExtended;
 
     constructor(advProductQualityModuleService: AdvProductQualityModuleService,

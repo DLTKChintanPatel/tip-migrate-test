@@ -82,26 +82,26 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         TipAttachmentBarComponent,
         TipQaUiComponent,
         RiAuditTrail,
-        RISerialNumber,
+        RISerialNumber;
         RITraceability
     ]
 })
 export class ReceivingInspectionIdentification extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    isFieldsReadOnly: boolean,
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    stateInfoService: StateInfoService,
-    findFormLoaded: any,
-    savedManufacturer: any,
-    editAccessBasedOnModuleSetup: boolean,
-    RIIdentDeliveryDateDetailGridContainer: string,
+    isFieldsReadOnly: boolean;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    stateInfoService: StateInfoService;
+    findFormLoaded: any;
+    savedManufacturer: any;
+    editAccessBasedOnModuleSetup: boolean;
+    RIIdentDeliveryDateDetailGridContainer: string;
     RIIdentDeliveryDateDetailGridConfig: TipGridConfig<any>;
     @ViewChild(GridComponent) deliveryDateDetailGrid: GridComponent;
-    sortableOptionsRIDrawer: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionsRevisionView: TipUiSortableOptions,
-    receiving: boolean,
-    updating: boolean,
+    sortableOptionsRIDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsRevisionView: TipUiSortableOptions;
+    receiving: boolean;
+    updating: boolean;
     parentScope: ReceivingInspectionIdentification;
     // @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {

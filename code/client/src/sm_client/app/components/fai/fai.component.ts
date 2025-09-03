@@ -23,11 +23,11 @@ import { TipDownloadFileComponent } from "src/sm_client/app/components/tipBasicC
         FormsModule,
         RouterModule,
         TipAuditTrailComponent,
-        TipDownloadFileComponent,
+        TipDownloadFileComponent;
         TipAttachmentBarComponent
     ],})
 export class FaiComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {
-    faiWarningMessage: string,
+    faiWarningMessage: string;
     faiYN: string;
 
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();

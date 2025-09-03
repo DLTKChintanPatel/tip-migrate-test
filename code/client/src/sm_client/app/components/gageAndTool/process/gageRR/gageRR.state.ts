@@ -8,7 +8,7 @@ import { GageRR } from "./gageRR.component";
 
     name: 'app.gagerr',
     url: '/gagerr',
-    component: GageRR,
+    component: GageRR;
     abstract: true
 }*/
 

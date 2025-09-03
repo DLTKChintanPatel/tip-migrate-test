@@ -8,7 +8,7 @@ import { CmTypeNotificationsComponent } from "./cmTypeNotifications.component";
 
   name: "app.cmtype.cmtypenotifications",
   url: "/cmtypenotifications",
-  component: CmTypeNotificationsComponent,
+  component: CmTypeNotificationsComponent;
   abstract: true
 };*/
 

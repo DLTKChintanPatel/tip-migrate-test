@@ -8,7 +8,7 @@ import { ShopFloorExecutionComponent } from "./shopFloorExecution.component";
 
   name: "app.shopfloorexecution",
   url: "/shopfloorexecution",
-  component: ShopFloorExecutionComponent,
+  component: ShopFloorExecutionComponent;
   abstract: true
 };*/
 

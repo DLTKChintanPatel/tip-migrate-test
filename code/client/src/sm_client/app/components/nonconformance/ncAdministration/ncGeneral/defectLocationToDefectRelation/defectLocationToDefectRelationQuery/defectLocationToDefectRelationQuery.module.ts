@@ -22,7 +22,7 @@ import { DefectLocationFindFormModule } from 'src/sm_client/app/components/commo
         TipTrimSpaceModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
-        DefectLocationFindFormModule,
+        DefectLocationFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DefectLocationToDefectRelationQuery

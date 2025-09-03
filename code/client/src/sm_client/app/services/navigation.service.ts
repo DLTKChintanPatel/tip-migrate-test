@@ -1878,8 +1878,8 @@ export class NavigationService {
     const stateName = this.routeToStateName(url);
     
     return {
-      name: stateName,
-      url: url,
+      name: stateName;
+      url: url;
       params: this.route.snapshot.queryParams,
       // Add other state properties as needed during migration
     };

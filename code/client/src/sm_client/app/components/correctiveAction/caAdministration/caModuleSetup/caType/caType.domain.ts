@@ -22,38 +22,38 @@ export type CaTypeDomainEventTypes =
     providedIn: 'root'
   })
 export class CaTypeDomain extends EventQueueService<CaTypeDomainEventTypes, any> implements DomainInterface, RelationTabDomainInterface {
-    dataToConvert: string[],
-    localizationService: LocalizationService,
-    saveDataWarningModalActive: boolean,
-    recordEdited: boolean,
-    newRecord: boolean,
-    relationDataEdited: boolean,
-    saveDataDisable: boolean,
-    isScreenReadOnly: boolean,
-    savedIsScreenReadOnly: boolean,
-    isCommentsUpdated: boolean,
-    comments: string,
-    currentRecordIndex: number,
+    dataToConvert: string[];
+    localizationService: LocalizationService;
+    saveDataWarningModalActive: boolean;
+    recordEdited: boolean;
+    newRecord: boolean;
+    relationDataEdited: boolean;
+    saveDataDisable: boolean;
+    isScreenReadOnly: boolean;
+    savedIsScreenReadOnly: boolean;
+    isCommentsUpdated: boolean;
+    comments: string;
+    currentRecordIndex: number;
     currentSelectedRecord: CaType | CaTypeHist | any,
     currentSelectedRecordOriginalData: CaType | CaTypeHist,
     caTypeGridOriginalData: CaType[] | CaTypeHist[] | any,
     caTypeGridData: CaType[] | CaTypeHist[] | any,
     caTypeGridResults: CaType[] | CaTypeHist[],
-    savedCurrentRecordIndex: number,
+    savedCurrentRecordIndex: number;
     savedCurrentSelectedRecord: CaType | CaTypeHist,
     savedCaTypeGridOriginalData: CaType[] | CaTypeHist[],
     savedCaTypeGridData: CaType[] | CaTypeHist[],
     savedCaTypeGridResults: CaType[] | CaTypeHist[],
-    showHistory: boolean,
-    mapSource: any,
-    timeOfDayWarn: boolean,
-    allAttachmentBarComponents: TipAttachmentBarComponent[],
-    businessUnit: string,
-    gridSettings: any,
-    dataGrid: any,
-    caTypeGridDataSource: TipGridDataSource<any>,
-    caTypeFilterValue: any,
-    savedCaTypeFilterValue: string,
+    showHistory: boolean;
+    mapSource: any;
+    timeOfDayWarn: boolean;
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    businessUnit: string;
+    gridSettings: any;
+    dataGrid: any;
+    caTypeGridDataSource: TipGridDataSource<any>;
+    caTypeFilterValue: any;
+    savedCaTypeFilterValue: string;
 	firstLoad: boolean;
 
     constructor () {

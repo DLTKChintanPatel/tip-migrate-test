@@ -32,7 +32,7 @@ import { CmTypeUiConfigModule } from './uiConfig/uiConfig.module';
         CmTypeRelationsModule,
         CmTypeNotificationsModule,
         CmTypeCommentsModule,
-        CmTypeUiConfigModule,
+        CmTypeUiConfigModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         CmTypeComponent

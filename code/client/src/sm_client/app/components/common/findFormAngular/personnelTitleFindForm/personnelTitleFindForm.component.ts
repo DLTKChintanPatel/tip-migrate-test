@@ -20,7 +20,7 @@ import { AcPersonnelTitle } from 'src/sm_client/app/common/dataservice/domain/ac
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent,
+        FindFormButtonRowComponent;
         FormsModule
     ]
 })
@@ -29,10 +29,10 @@ export class PersonnelTitleFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
-    findForm: PersonnelTitleFindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findForm: PersonnelTitleFindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

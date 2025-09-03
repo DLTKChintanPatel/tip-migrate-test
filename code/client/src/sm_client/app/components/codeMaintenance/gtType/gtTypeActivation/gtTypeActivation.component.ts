@@ -18,16 +18,16 @@ import { GtTypeService } from "../gtType.service";
     templateUrl: './gtTypeActivation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ],  })
 export class GtTypeActivation extends GtTypeCommonController implements OnInit, OnDestroy {
-	frequencyNumberStatus: boolean,
-	frequencyTypeList: BasicDropdownElement[],
-	allowTypeList: BasicDropdownElement[],
+	frequencyNumberStatus: boolean;
+	frequencyTypeList: BasicDropdownElement[];
+	allowTypeList: BasicDropdownElement[];
 	revisionDate: Date | string,
-	templateFindFormDataField: string,
-	screenIsViewOnly: boolean,
+	templateFindFormDataField: string;
+	screenIsViewOnly: boolean;
     alwChkoutLtZeroList: { id: string; name: string; }[];
 
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();

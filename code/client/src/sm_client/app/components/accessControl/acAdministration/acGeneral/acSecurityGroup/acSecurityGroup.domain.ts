@@ -11,22 +11,22 @@ const AP = new WeakMap();
     providedIn: 'root'
 })
 export class AcSecurityGroupDomain extends EventQueueService<AcSecurityGroupEventTypes, any> implements DomainInterface {
-    active: boolean,
-    userData: any,
-    queryData: any,
-    securityGroupList: any[],
-    recordEdited: boolean,
-    newRecord: boolean,
-    saveDataDisable: boolean,
-    originalGridData: any[],
-    localizationService: LocalizationService,
-    saveDataWarningModalActive: boolean,
-    currentSelectedRecord: any,
-    viewOnly: boolean,
-    orignalSelectedData: any,
-    currentRecordIndex: number,
-    firstLoad: any,
-    screenIsViewOnly: boolean,
+    active: boolean;
+    userData: any;
+    queryData: any;
+    securityGroupList: any[];
+    recordEdited: boolean;
+    newRecord: boolean;
+    saveDataDisable: boolean;
+    originalGridData: any[];
+    localizationService: LocalizationService;
+    saveDataWarningModalActive: boolean;
+    currentSelectedRecord: any;
+    viewOnly: boolean;
+    orignalSelectedData: any;
+    currentRecordIndex: number;
+    firstLoad: any;
+    screenIsViewOnly: boolean;
     startMs: number;
 
     constructor() {

@@ -26,7 +26,7 @@ import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/co
         FindFormComponent,
         FindFormGridComponent,
         FindFormButtonRowComponent,
-        FormsModule,
+        FormsModule;
         FindFormTextAttachmentComponent
     ]
 })
@@ -34,13 +34,13 @@ export class NcTaskCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<NcTaskCodeFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: NcTaskCodeFindFormType,
-    userData: any,
+    findFormData: NcTaskCodeFindFormType;
+    userData: any;
     gridInfo: FindFormGridInfo<GSubscriptionIdent> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    attachmentSettings: TipAttachmentSettings,
-    editorConfig: Properties,
+    attachmentSettings: TipAttachmentSettings;
+    editorConfig: Properties;
     memoText: String;
     
 	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {

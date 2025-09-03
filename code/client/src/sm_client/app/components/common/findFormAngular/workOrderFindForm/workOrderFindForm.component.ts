@@ -35,7 +35,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         DxCheckBoxModule,
         FormsModule,
         ContractFindFormComponent,
-        ProjectFindFormComponent,
+        ProjectFindFormComponent;
         TipInfoDrilldownComponent
     ]
 })
@@ -49,10 +49,10 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
     context: string = null;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<SfeWorkOrderDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -74,7 +74,7 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
     lastRowCLickedId?: any;
     toggleBtn?: string;
     allOpenStatusSelected?: boolean;
-    woFindFormCustomStore: CustomStore,
+    woFindFormCustomStore: CustomStore;
     isExporting: boolean = false;
     private readonly FIND_FORM_GRID_ROW_KEY: string = "workOrder";
 

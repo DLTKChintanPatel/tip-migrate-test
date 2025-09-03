@@ -10,8 +10,8 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
 import dxDataGrid from 'devextreme/ui/data_grid';
 
 export class CmTypeCommonController extends BaseComponentController {
-    domain: CmTypeDomain,
-    cmTypeService: CmTypeService,
+    domain: CmTypeDomain;
+    cmTypeService: CmTypeService;
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(name: string, cmTypeDomain: CmTypeDomain, cmTypeService: CmTypeService, tipSharedService: TipSharedService, private router: Router) {

@@ -27,19 +27,19 @@ import { CommonModule } from '@angular/common';
     LoginIdFindFormModule,
     TipDateFieldModule,
     FormsModule,
-    CommonModule,
+    CommonModule;
     LoginIdFindFormComponent
   ]
 })
 export class ChEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    chEscalationFormViewService: ChEscalationFormViewService,
-    angularDataService: AngularDataService,
-    domain: ChEscalationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newChEscalationRecord: any,
-    record: any,
-    vari: any[],
+    chEscalationFormViewService: ChEscalationFormViewService;
+    angularDataService: AngularDataService;
+    domain: ChEscalationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newChEscalationRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

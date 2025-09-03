@@ -15,13 +15,13 @@ import { DownloadModuleTypeSettingsComponent } from "../../downloadModuleTypeSet
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule,
+        FormsModule;
         DownloadModuleTypeSettingsComponent
     ]    
 })
 export class IpGlobalParams extends IpGlobalParamsController implements OnInit, OnDestroy {
 
-    domain: IpGlobalParamsDomain,
+    domain: IpGlobalParamsDomain;
     ipGlobalParamsService: IpGlobalParamsService;
     
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;

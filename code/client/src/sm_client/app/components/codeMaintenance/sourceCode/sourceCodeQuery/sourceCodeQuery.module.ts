@@ -22,7 +22,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMai
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
-        GenericCodeMaintenanceQueryButtonRowModule,
+        GenericCodeMaintenanceQueryButtonRowModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

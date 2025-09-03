@@ -23,16 +23,16 @@ import { CountryCodeFindFormComponent } from 'src/sm_client/app/components/commo
         GenericCodeMaintenanceComponent, 
         FormsModule, 
         GenericCodeMaintenanceQueryComponent, 
-        GenericCodeMaintenanceQueryButtonRowComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent;
         CountryCodeFindFormComponent
     ]
 })
 export class KeyWordQuery extends BaseComponentController {
-    keyWordQueryService: KeyWordQueryService,
-    angularDataService: AngularDataService,
-    vari: anyarray,
-    domain: KeyWordDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    keyWordQueryService: KeyWordQueryService;
+    angularDataService: AngularDataService;
+    vari: anyarray;
+    domain: KeyWordDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(keyWordQueryService: KeyWordQueryService, angularDataService: AngularDataService, 

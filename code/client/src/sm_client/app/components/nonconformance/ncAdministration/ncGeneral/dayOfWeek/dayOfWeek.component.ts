@@ -19,40 +19,40 @@ import { GAgeHours } from 'src/sm_client/app/common/dataservice/domain/gAgeHours
     templateUrl: 'dayOfWeek.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })
 
 export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDestroy{
-    dayOfWeekService: DayOfWeekService,
-    angularDataService: AngularDataService,
-    domain: DayOfWeekDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    dayOfWeekService: DayOfWeekService;
+    angularDataService: AngularDataService;
+    domain: DayOfWeekDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     confirmDelete: any;
 
-    dayDataEdited: boolean,
-    recordEdited: boolean,
-    disabledNavigationBar: boolean,
-    screenIsViewOnly: boolean,
-    tempDayArray: number[],
-    selectedDayOfWeekIndex: number,
+    dayDataEdited: boolean;
+    recordEdited: boolean;
+    disabledNavigationBar: boolean;
+    screenIsViewOnly: boolean;
+    tempDayArray: number[];
+    selectedDayOfWeekIndex: number;
     objectData: {
-        currentSelectedData: GAgeHours,
+        currentSelectedData: GAgeHours;
         currentSelectedDay: { 
             day?!: string;
             dow?!: number;
         }
     };
-    dayOfWeekListData: any,
-    dayOfWeekListDataInDb: any,
-    currentSelectedDay: any,
-    copyCurrentSelectedDay: any,
-    copyDayOfWeekListData: any,
-    copyListOfDays: any,
-    listOfDays: any,
+    dayOfWeekListData: any;
+    dayOfWeekListDataInDb: any;
+    currentSelectedDay: any;
+    copyCurrentSelectedDay: any;
+    copyDayOfWeekListData: any;
+    copyListOfDays: any;
+    listOfDays: any;
     availableDays: any;
     constructor(dayOfWeekService: DayOfWeekService, angularDataService: AngularDataService,
         dayOfWeekDomain: DayOfWeekDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -290,7 +290,7 @@ export class DayOfWeek extends DayOfWeekCommonController implements OnInit, OnDe
 
     getWeekDay(dow) {
         let data = {
-            day: null,
+            day: null;
             dow: null
         };
         switch (dow) {

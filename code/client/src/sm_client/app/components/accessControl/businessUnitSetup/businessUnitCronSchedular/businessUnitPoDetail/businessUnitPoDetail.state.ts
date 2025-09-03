@@ -8,7 +8,7 @@ import { BusinessUnitPoDetailComponent } from "./businessUnitPoDetail.component"
 
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitpodetail',
     url: '/businessunitpodetail',
-    component: BusinessUnitPoDetailComponent,
+    component: BusinessUnitPoDetailComponent;
     abstract: true
 }*/
 

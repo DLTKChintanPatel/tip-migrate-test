@@ -39,7 +39,7 @@ import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
     templateUrl: './genericApproval.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]
 })
@@ -60,32 +60,32 @@ export class GenericApprovalComponent extends BaseComponentController implements
     @Input() parentVm: any;
     @Input() moduleName: any;
 
-    gaApprovalsgridCanEdit: boolean,
-    screenName: string,
-    gaApprovalsGridContainer: string,
-    gaApprovalsGridGenericName: string,
+    gaApprovalsgridCanEdit: boolean;
+    screenName: string;
+    gaApprovalsGridContainer: string;
+    gaApprovalsGridGenericName: string;
     sfeSetup: SfePwadmin = {};
-    commentsAttachSettings: TipAttachmentSettings,
-    updatecommentsAttachSettings: TipAttachmentSettings,
-    memoText: string,
-    memoTextModal: string,
-    gaApprovalsGridConfig: TipGridConfig<GPlanAppr>,
-    dateCompleted: string,
-    whoCompleted: string,
+    commentsAttachSettings: TipAttachmentSettings;
+    updatecommentsAttachSettings: TipAttachmentSettings;
+    memoText: string;
+    memoTextModal: string;
+    gaApprovalsGridConfig: TipGridConfig<GPlanAppr>;
+    dateCompleted: string;
+    whoCompleted: string;
     gaApprovalsGridData: GPlanAppr[] = [],
     gaRowData: GPlanAppr = {};
     selectedRowData: GPlanAppr = {};
-    shouldValidateOperationSteps: boolean,
-    planningApprovalType: any,
-    stateName: string,
-    nextStatus: string,
-    validationFinish: boolean,
-    checkLoginId: boolean,
-    ApprUserName: string,
-    ApprPassword: string,
-    addApprovalGrp: boolean,
-    gaApprovalsGridHelper: GridHelper,
-    attachGrp: number,
+    shouldValidateOperationSteps: boolean;
+    planningApprovalType: any;
+    stateName: string;
+    nextStatus: string;
+    validationFinish: boolean;
+    checkLoginId: boolean;
+    ApprUserName: string;
+    ApprPassword: string;
+    addApprovalGrp: boolean;
+    gaApprovalsGridHelper: GridHelper;
+    attachGrp: number;
     previousMemoAttachement: number;
 
     reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();

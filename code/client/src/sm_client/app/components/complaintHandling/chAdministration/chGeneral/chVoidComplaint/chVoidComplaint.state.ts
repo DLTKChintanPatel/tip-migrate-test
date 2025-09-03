@@ -8,7 +8,7 @@ import {ChVoidComplaint} from './chVoidComplaint.component';
 
   name: "app.chvoidcomplaint",
   url: "/chvoidcomplaint",
-  component: ChVoidComplaint,
+  component: ChVoidComplaint;
   abstract: true
 };*/
 

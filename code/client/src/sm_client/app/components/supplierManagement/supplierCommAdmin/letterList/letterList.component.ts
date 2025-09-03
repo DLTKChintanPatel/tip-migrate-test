@@ -22,16 +22,16 @@ import {SrVendorLetter} from "src/sm_client/app/common/dataservice/domain/srVend
     templateUrl: './letterList.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ],})
 export class LetterList extends SupplierCommAdminCommonController implements OnInit, OnDestroy {
-    supplierCommAdminListService: LetterListService,
-    domain: SupplierCommAdminDomain,
-    gridContainer: string,
-    gridGenericName: string,
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<SrVendorLetter>,
+    supplierCommAdminListService: LetterListService;
+    domain: SupplierCommAdminDomain;
+    gridContainer: string;
+    gridGenericName: string;
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<SrVendorLetter>;
     gridDataSource: TipGridDataSource<SrVendorLetter>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -92,7 +92,7 @@ export class LetterList extends SupplierCommAdminCommonController implements OnI
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                    forceSelection: true,
+                    forceSelection: true;
                     changeRecordSelection: this.changeSelectedRow.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {

@@ -24,10 +24,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     
   })
 export class ProcessToDefectRelationList extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    processToDefectRelationListService: ProcessToDefectRelationListService,
-    domain: ProcessToDefectRelationDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    processToDefectRelationListService: ProcessToDefectRelationListService;
+    domain: ProcessToDefectRelationDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcGeneralProcessDataDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

@@ -46,38 +46,38 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_cli
         PartNumberFindFormComponent,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
-        GridComponent,
+        GridComponent;
         FormsModule
     ]    
 })
 export class SmPartCertificationComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smPartCertificationGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    smPartCertificationGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    smPartCertificationGridConfig: TipGridConfig<SupplierPartCertificationDTO>,
-    smPartCertificationGridHelper: GridHelper,
-    smPartCertificationGridData: SupplierPartCertificationDTO[],
-    smPartCertificationGridDataCopy: SupplierPartCertificationDTO[],
-    buRecord: GBusinessUnit,
-    commentAttachSettings: TipAttachmentSettings,
-    commentText: string,
-    targetRow: SupplierPartCertificationDTO,
-    selectedRowIndex: number,
-    stateName: string,
-    gridCanEdit: boolean,
-    userCanEdit: boolean,
-    isSmPartCertiViewOnly: boolean,
-    multipleSelection: boolean,
-    hostOrganizationList: any[],
-    selectedHostOrganization: any,
-    certificationFlagOptions: string[],
-    selectedCertFlag: string,
-    certRevCode: string,
-    clearExistingCertRev: boolean,
-    suppliermasterSelectedRow: any,
-    pnCertParams: SrPnCertParamsResponseDTO,
-    isSkipLotEnabled: boolean,
-    gridSelectionMode: string,
-    isMassInsert: boolean,
+    smPartCertificationGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    smPartCertificationGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    smPartCertificationGridConfig: TipGridConfig<SupplierPartCertificationDTO>;
+    smPartCertificationGridHelper: GridHelper;
+    smPartCertificationGridData: SupplierPartCertificationDTO[];
+    smPartCertificationGridDataCopy: SupplierPartCertificationDTO[];
+    buRecord: GBusinessUnit;
+    commentAttachSettings: TipAttachmentSettings;
+    commentText: string;
+    targetRow: SupplierPartCertificationDTO;
+    selectedRowIndex: number;
+    stateName: string;
+    gridCanEdit: boolean;
+    userCanEdit: boolean;
+    isSmPartCertiViewOnly: boolean;
+    multipleSelection: boolean;
+    hostOrganizationList: any[];
+    selectedHostOrganization: any;
+    certificationFlagOptions: string[];
+    selectedCertFlag: string;
+    certRevCode: string;
+    clearExistingCertRev: boolean;
+    suppliermasterSelectedRow: any;
+    pnCertParams: SrPnCertParamsResponseDTO;
+    isSkipLotEnabled: boolean;
+    gridSelectionMode: string;
+    isMassInsert: boolean;
     selectedPartNumbers: GItemMaster[];
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
 
@@ -734,9 +734,9 @@ export class SmPartCertificationComponent extends SupplierMasterCommonController
         for (let savedRow of this.smPartCertificationGridData ) {
             let prevRow = this.smPartCertificationGridDataCopy?.find(row => row.srPnCertPk == savedRow.srPnCertPk);
             let additionalDmWhereUsedData : AdditionalDmWhereUsedData = {
-                paramTypeCode: null,
+                paramTypeCode: null;
                 partAssetNum: savedRow.partNumber,
-                critTaskSerial: null,
+                critTaskSerial: null;
                 attachBarName: "Part Certification Comments",
                 seqSuppNum: this.domain.currentSupplier.supplier
             }

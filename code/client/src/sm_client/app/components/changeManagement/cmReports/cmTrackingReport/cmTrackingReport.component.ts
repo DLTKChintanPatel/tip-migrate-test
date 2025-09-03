@@ -75,13 +75,13 @@ import { TipProcessSubscriptionComponent } from "src/sm_client/app/components/ti
         CommonModule,
         TipDateFieldModule,
         FormsModule,
-        TipProcessSubscriptionComponent,
+        TipProcessSubscriptionComponent;
         TipDownloadFileComponent
     ]    
 })
 
 export class CmTrackingReport extends CmReportsCommonController implements OnInit, OnDestroy{
-    record: QueryValues,
+    record: QueryValues;
     cmTypes: string[] = [];
     cmStatuses: (CmStatus)[] = [];
     siteCodeList: string[] = [];
@@ -550,6 +550,6 @@ type QueryValues = {
 }
 
 type CmStatus = {
-    value: string,
+    value: string;
     text: string;
 }

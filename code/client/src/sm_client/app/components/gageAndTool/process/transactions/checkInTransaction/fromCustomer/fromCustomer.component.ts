@@ -29,7 +29,7 @@ import { CommonModule } from '@angular/common';
     FormsModule,
     CommonModule,
     CustomerFindFormComponent,
-    ContractFindFormComponent,
+    ContractFindFormComponent;
     StockRoomFindFormComponent
   ]
     

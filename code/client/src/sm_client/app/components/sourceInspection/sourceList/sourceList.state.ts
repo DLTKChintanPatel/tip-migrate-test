@@ -8,7 +8,7 @@ import { SourceListComponent } from "./sourceList.component";
 
   name: "app.sourceinspection.sourcelist",
   url: "/sourcelist",
-  component: SourceListComponent,
+  component: SourceListComponent;
   params: { data: null }
 };*/
 

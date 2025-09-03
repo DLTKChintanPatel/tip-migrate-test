@@ -106,7 +106,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         ModelNumberFindFormComponent,
         DesignAuthorityFindFormComponent,
         KeywordFindFormComponent,
-        ContractFindFormComponent,
+        ContractFindFormComponent;
         WorkShiftFindFormComponent
     ],})
 
@@ -163,7 +163,7 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     @ViewChild(CustomerFindFormComponent) customerFindFormComponent: CustomerFindFormComponent; 
     //Find form component view child - end
 
-    messageDialogBoxService: MessageDialogBoxService,
+    messageDialogBoxService: MessageDialogBoxService;
     defaultQueryId: number = null;
     isDefault: TipBooleanType = 'F';
     ogDefaults: Map<string, string> = new Map<string, string>(); 
@@ -176,48 +176,48 @@ export class QueryBuilderComponent extends BaseComponentController implements On
     origSrc: ValueSourceType = {};
     relationSrc: RelationSrcType = {};
     queryView: TipQaUiElement[] = [],
-    quickFindView: TipQaUiElement[],
-    column: TipQaUiElement,
-    operation: TipQaUiElement,
-    criteria: TipQaUiElement,
+    quickFindView: TipQaUiElement[];
+    column: TipQaUiElement;
+    operation: TipQaUiElement;
+    criteria: TipQaUiElement;
     rowCounter: number = 0,
     counter: number = 1,
     showActive: boolean = false,
     isQueryViewOnly: boolean = false,
-    internalUser: boolean,
+    internalUser: boolean;
     showList: boolean = true,
 	findFormLoad: Map<string, boolean> = new Map<string, boolean>();
-	delimiters: string,
-    splitRegEx: RegExp,
+	delimiters: string;
+    splitRegEx: RegExp;
 	allowedSecurityGroups: QueryBuilderSecurityGroupType[] = [],
 	selectedSecurityGroups: QueryBuilderSecurityGroupType[] = [],
     isSingleSecGrp: boolean = false,
     showSavePublicQueryOption: boolean = false,
-	dropdownSettings: IDropdownSettings,
-	newQuery: QueryRecord,
-    angularDataService: AngularDataService,
+	dropdownSettings: IDropdownSettings;
+	newQuery: QueryRecord;
+    angularDataService: AngularDataService;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    setup: QuerySetupResponseDTO,
-    firstQuick: number,
-    selectQueryId: number,
-    rows: QueryBuilderRowType[],
-    level: number,
-    savedQueries: QueryRecord[],
-    queryDdList: QueryRecord[],
-    quickFindDetails: QueryDetailsType,
-    supplierField: number,
-    currentQuery: QueryRecord,
-    defaultQuery: QueryRecord,
-    currentQueryId: number,
-    newDefQueryId: number,
-    dataSource: TipQaUiElement,
-    dropdownselection: string,
-    bindValue: string,
-    index: number,
-    querySaveComplete: boolean,
+    setup: QuerySetupResponseDTO;
+    firstQuick: number;
+    selectQueryId: number;
+    rows: QueryBuilderRowType[];
+    level: number;
+    savedQueries: QueryRecord[];
+    queryDdList: QueryRecord[];
+    quickFindDetails: QueryDetailsType;
+    supplierField: number;
+    currentQuery: QueryRecord;
+    defaultQuery: QueryRecord;
+    currentQueryId: number;
+    newDefQueryId: number;
+    dataSource: TipQaUiElement;
+    dropdownselection: string;
+    bindValue: string;
+    index: number;
+    querySaveComplete: boolean;
     findElementId: string|number,
-    findElementMulti: boolean,
-    findFormModuleType: string,
+    findElementMulti: boolean;
+    findFormModuleType: string;
     scope: QueryBuilderComponent;
 
     // Constants

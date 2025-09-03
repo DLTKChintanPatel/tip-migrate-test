@@ -18,16 +18,16 @@ import {CaReportsCommonController} from "./caReportsCommon.controller";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]    
   })
 export class CaReports extends CaReportsCommonController implements OnInit, OnDestroy{
-    caReportsService: CaReportsService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CaReportsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    caReportsService: CaReportsService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CaReportsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild('downloadCommentsModel', { static: false }) downloadCommentsModel: ElementRef;
 

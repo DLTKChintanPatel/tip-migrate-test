@@ -20,18 +20,17 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     templateUrl: './customerMasterGeneral.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         TipDateFieldModule,        FormsModule
     ]
 })
 export class CustomerMasterGeneral extends CustomerMasterCommonController implements OnInit, OnDestroy {
-    domain: CustomerMasterDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    customerMasterGeneralService: CustomerMasterGeneralService,
-
-    copyGeneralData: GCustomer,
-    generalDataObj: GCustomer,
-    accessType: string,
+    domain: CustomerMasterDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    customerMasterGeneralService: CustomerMasterGeneralService;
+    copyGeneralData: GCustomer;
+    generalDataObj: GCustomer;
+    accessType: string;
     currentScreenViewOnly: boolean;
 
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();

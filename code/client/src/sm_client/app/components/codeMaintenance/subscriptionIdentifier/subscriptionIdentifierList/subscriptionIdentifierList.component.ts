@@ -22,22 +22,22 @@ import { SubscriptionIdentifierListService } from './subscriptionIdentifierList.
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         GridComponent
     ]
 })
 export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy, AfterViewInit {
-    subscriptionIdentifierListService: SubscriptionIdentifierListService,
-    dataSerice: AngularDataService,
-    domain: SubscriptionIdentifierDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    subscriptionIdentifierListService: SubscriptionIdentifierListService;
+    dataSerice: AngularDataService;
+    domain: SubscriptionIdentifierDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    subscriptionIdentifierGridHelper: GridHelper,
-    subscriptionIdentifierGridConfig: TipGridConfig<GSubscriptionIdent>,
-    subscriptionIdentifierGridDataSource: TipGridDataSource<GSubscriptionIdent>,
-    subscriptionIdentifierGridContainer: string,
-    subscriptionIdentifierGenericName: string,
+    subscriptionIdentifierGridHelper: GridHelper;
+    subscriptionIdentifierGridConfig: TipGridConfig<GSubscriptionIdent>;
+    subscriptionIdentifierGridDataSource: TipGridDataSource<GSubscriptionIdent>;
+    subscriptionIdentifierGridContainer: string;
+    subscriptionIdentifierGenericName: string;
     subscriptionIdentifierListData: GSubscriptionIdent [];
 
     constructor(subscriptionIdentifierListService: SubscriptionIdentifierListService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -117,7 +117,7 @@ export class SubscriptionIdentifierList extends SubscriptionIdentifierCommonCont
             e.component.beginUpdate();
             superOnContentReady(e);
             this.subscriptionIdentifierGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.subscriptionIdentifierGridDataSource.applyFilterAndSortingChanges(e.component, {

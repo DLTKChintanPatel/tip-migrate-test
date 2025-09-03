@@ -8,7 +8,7 @@ import { Warehouse } from "./warehouse.component";
 
     name: 'app.codemaintenance.warehouse',
     url: '/warehouse',
-    component: Warehouse,
+    component: Warehouse;
     abstract: true
 }*/
 

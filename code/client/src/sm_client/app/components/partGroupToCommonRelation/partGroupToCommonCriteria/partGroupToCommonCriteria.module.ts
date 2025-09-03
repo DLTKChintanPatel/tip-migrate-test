@@ -27,7 +27,7 @@ import { OperationFindFormModule } from 'src/sm_client/app/components/common/fin
         OperationFindFormModule,
         FormsModule,
         TipAttributeDirectivesModule,
-        GenericCodeMaintenanceFormViewModule,
+        GenericCodeMaintenanceFormViewModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

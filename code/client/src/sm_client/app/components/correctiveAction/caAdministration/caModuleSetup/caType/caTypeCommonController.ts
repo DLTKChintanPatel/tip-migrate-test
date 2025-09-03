@@ -14,12 +14,12 @@ import { CaTypeDomain } from './caType.domain';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 
 class CaTypeCommonController extends BaseComponentController {
-    caTypeService: CaTypeService,
-    domain: CaTypeDomain,
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    templateList: any[],
-    stateInfoService: StateInfoService,
+    caTypeService: CaTypeService;
+    domain: CaTypeDomain;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    templateList: any[];
+    stateInfoService: StateInfoService;
     hasSavedAttachmentBars: boolean;
 
     constructor(name: string, caTypeService: CaTypeService, caTypeDomain: CaTypeDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

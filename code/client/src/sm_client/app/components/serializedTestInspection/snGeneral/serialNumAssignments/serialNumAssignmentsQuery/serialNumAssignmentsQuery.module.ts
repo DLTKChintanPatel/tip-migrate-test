@@ -23,7 +23,7 @@ import { ProjectFindFormModule } from "src/sm_client/app/components/common/findF
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 
 @NgModule({
-    imports: [TipTrimSpaceModule, CommonModule,
+    imports: [TipTrimSpaceModule, CommonModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         FormsModule,

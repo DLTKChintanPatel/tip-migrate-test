@@ -27,21 +27,21 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
-    CommonModule,
+    CommonModule;
     PartNumberFindFormComponent
   ]
 })
 export class RiPriorityByPartNumberFormView extends BaseComponentController implements OnInit, OnDestroy {
-    riPriorityByPartNumberFormViewService: RiPriorityByPartNumberFormViewService,
-    angularDataService: AngularDataService,
-    domain: RiPriorityByPartNumberDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newRiPriorityByPartNumberRecord: any,
-    record: RiPriorityWithNamesDTO,
-    vari: any[],
-    readOnly: boolean,
-    partNumberMRUValues: string[],
+    riPriorityByPartNumberFormViewService: RiPriorityByPartNumberFormViewService;
+    angularDataService: AngularDataService;
+    domain: RiPriorityByPartNumberDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newRiPriorityByPartNumberRecord: any;
+    record: RiPriorityWithNamesDTO;
+    vari: any[];
+    readOnly: boolean;
+    partNumberMRUValues: string[];
     priorityComboList: string[];
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

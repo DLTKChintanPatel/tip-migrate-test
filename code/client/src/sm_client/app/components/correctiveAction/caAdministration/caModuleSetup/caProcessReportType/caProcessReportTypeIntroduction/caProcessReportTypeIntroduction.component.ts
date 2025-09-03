@@ -28,16 +28,16 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule,
+        FormsModule;
         TipZoomMemoFormComponent
     ]    
   })
 export class CaProcessReportTypeIntroduction extends CaProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    caProcessReportTypeIntroductionService: CaProcessReportTypeIntroductionService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CaProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    caProcessReportTypeIntroductionService: CaProcessReportTypeIntroductionService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CaProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild("introHtmlEditor") introHtmlEditorComponent: DxHtmlEditorComponent;

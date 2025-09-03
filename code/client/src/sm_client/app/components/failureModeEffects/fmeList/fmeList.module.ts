@@ -17,7 +17,7 @@ import { FormsModule } from '@angular/forms';
         CommonModule,
         FormsModule,
         GridModule,
-        QueryBuilderModule,
+        QueryBuilderModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

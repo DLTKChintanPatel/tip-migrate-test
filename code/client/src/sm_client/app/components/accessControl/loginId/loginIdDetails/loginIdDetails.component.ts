@@ -35,38 +35,38 @@ import { LoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/logi
         DxCheckBoxModule,
         FormsModule,
         GridComponent,
-        TipInfoDrilldownComponent,
+        TipInfoDrilldownComponent;
         CountryCodeFindFormComponent
     ]    
 })
 export class LoginIdDetailsComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    loginIdCountryCodeListGridContainer: string,
-    loginIdCountryCodeListGenericName: string,
+    loginIdCountryCodeListGridContainer: string;
+    loginIdCountryCodeListGenericName: string;
     loginIdCountryCodeListGridHelper: GridHelper;
     @ViewChild('loginIdCountryCodeListGrid') countryCodeDataGrid: GridComponent;
     loginIdCountryCodeGridConfig: TipGridConfig<GCountryCode>;
 
-    loginIdAssociationListGridContainer: string,
-    loginIdAssociationListGenericName: string,
+    loginIdAssociationListGridContainer: string;
+    loginIdAssociationListGenericName: string;
     loginIdAssociationListGridHelper: GridHelper;
     @ViewChild('loginIdAssociationListGrid') loginIdAssociationDataGrid: GridComponent;
     loginIdAssociationGridConfig: TipGridConfig<AcIdAssociation>;
 
-    loginIdCountryCodeAuditTrailListGridContainer: string,
-    loginIdCountryCodeAuditTrailListGenericName: string,
+    loginIdCountryCodeAuditTrailListGridContainer: string;
+    loginIdCountryCodeAuditTrailListGenericName: string;
     countryCodeAuditTrailListGridHelper: GridHelper;
     @ViewChild('loginIdCountryCodeAuditTrailListGrid') countryCodeAuditTrailDataGrid: GridComponent;
     loginIdCountryCodeAuditTrailListGridConfig: TipGridConfig<AcIdCountryCodeRelAuditDTO>;
 
-    loginIdAuditTrailListGridContainer: string,
-    loginIdAuditTrailListGenericName: string,
+    loginIdAuditTrailListGridContainer: string;
+    loginIdAuditTrailListGenericName: string;
     loginIdAuditTrailGridHelper: GridHelper;
     @ViewChild('loginIdAuditTrailListGrid') loginIdAuditTrailDataGrid: GridComponent;
     loginIdAuditTrailListGridConfig: TipGridConfig<AcIdsDTO>;
 
-    loginIdAssociationAuditTrailListGridContainer: string,
-    loginIdAssociationAuditTrailListGenericName: string,
+    loginIdAssociationAuditTrailListGridContainer: string;
+    loginIdAssociationAuditTrailListGenericName: string;
     associationAuditTrailGridHelper: GridHelper;
     @ViewChild('loginIdAssociationAuditTrailListGrid') associationAuditTrailDataGrid: GridComponent;
     loginIdAssociationAuditTrailListGridConfig: TipGridConfig<AcIdAssociationAudit>;
@@ -83,16 +83,16 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     this.countryCodeFindForm.componentSetter(element);
     }
 
-    isScreenReadOnly: boolean,
+    isScreenReadOnly: boolean;
     loginIdCountryCodeGridCanEdit: boolean;
  
-    loginIdCountryCodeAuditTrailGridCanEdit: boolean,
-    loginIdCountryCodeAuditTrailGridData: AcIdCountryCodeRelAuditDTO[],
-    qyeryButton: boolean,
-    loginIdAuditTrailGridCanEdit: boolean,
-    loginIdAuditTrailGridData: AcIdsDTO[],
-    loginIdAssociationAuditTrailGridCanEdit: boolean,
-    loginIdAssociationAuditTrailGridData: AcIdAssociationAudit[],
+    loginIdCountryCodeAuditTrailGridCanEdit: boolean;
+    loginIdCountryCodeAuditTrailGridData: AcIdCountryCodeRelAuditDTO[];
+    qyeryButton: boolean;
+    loginIdAuditTrailGridCanEdit: boolean;
+    loginIdAuditTrailGridData: AcIdsDTO[];
+    loginIdAssociationAuditTrailGridCanEdit: boolean;
+    loginIdAssociationAuditTrailGridData: AcIdAssociationAudit[];
     selectedAssociation: AcIdAssociation;
 
     constructor(public loginIdDetailsService: LoginIdDetailsService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService,public domSanitizer: DomSanitizer) {

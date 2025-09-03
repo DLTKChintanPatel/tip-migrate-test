@@ -32,20 +32,20 @@ import { CommonModule } from '@angular/common';
         DxHtmlEditorModule,
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceFormViewComponent,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         ManufacturerFindFormComponent
     ]
     
 })
 export class ConsumableItemFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    consumableItemFormViewService: ConsumableItemFormViewService,
-    angularDataService: AngularDataService,
-    domain: ConsumableItemDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    consumableItemFormViewService: ConsumableItemFormViewService;
+    angularDataService: AngularDataService;
+    domain: ConsumableItemDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     newConsumableItemRecord: any;
     record?: any;
-    vari: any[],
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -54,9 +54,9 @@ export class ConsumableItemFormView extends BaseComponentController implements O
     @ViewChild("consumableAttachments") consumableAttachmentsComponent: TipAttachmentBarComponent;
     commentsText?: string;
     prevCommentsText?: string;
-    commentChanged: boolean,
-    memoLoading: boolean,
-    assetCategoryList: any[],
+    commentChanged: boolean;
+    memoLoading: boolean;
+    assetCategoryList: any[];
     categoryList: any[];
     consumableAttachmentSettings?: TipAttachmentSettings;
     constructor(consumableItemFormViewService: ConsumableItemFormViewService, angularDataService: AngularDataService,
@@ -153,10 +153,10 @@ export class ConsumableItemFormView extends BaseComponentController implements O
         this.consumableAttachmentSettings = {
             isViewOnly: this.canEdit(),
             moduleType: "GT",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
+            canInsertAttachment: true;
+            maxAttachmentSize:  0;
+            allowProprietary: false;
+            canShowProprietary: false;
             businessUnit: this.userData.businessUnit,
             attachmentGrp: this.record ? this.record.attachmentGrp : 0,
             viewingDoc: false

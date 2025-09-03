@@ -17,16 +17,16 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ],  })
 export class FindingCode extends FindingCodeCommonController implements OnInit, OnDestroy {
-    findingCodeService: FindingCodeService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: FindingCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    findingCodeService: FindingCodeService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: FindingCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     readOnly: boolean;
     constructor(findingCodeService: FindingCodeService, angularDataService: AngularDataService,
         findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService,

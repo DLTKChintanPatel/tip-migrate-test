@@ -23,7 +23,7 @@ import { CommonModule } from '@angular/common';
         GenericCodeMaintenanceListModule,
         TipTreeListModule,
         TipNodeViewModule,
-        TipDownloadFileModule,
+        TipDownloadFileModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DocumentViewerList

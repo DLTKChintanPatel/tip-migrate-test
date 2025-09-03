@@ -9,8 +9,7 @@ import { CriteriaStatusHistRequestDTO } from 'src/sm_client/app/common/dataservi
   providedIn: 'root'
 })
 export class CriteriaStatusFormViewService {
-  angularDataService: AngularDataService,
-
+  angularDataService: AngularDataService;
   constructor(angularDataService: AngularDataService) {
     this.angularDataService = angularDataService;
   }

@@ -13,7 +13,7 @@ import { DefectCode }  from './defectCode.component';
 // MIGRATION: State import disabled
 @NgModule({
     imports: [
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         DefectCodeQueryModule,

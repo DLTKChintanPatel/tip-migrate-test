@@ -38,18 +38,18 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         GridComponent,
         FormsModule,
         OperationFindFormComponent,
-        WarehouseFindFormComponent,
+        WarehouseFindFormComponent;
         CommonCriteriaFindFormComponent
     ]    
 })
 
 export class PartGroupToCommonCriteria  extends BaseComponentController implements OnInit, OnDestroy {
     partGroupToCommonCriteriaService !: PartGroupToCommonCriteriaService;
-    angularDataService: AngularDataService,
-    domain: PartGroupToCommonRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    queryButton: boolean,
+    angularDataService: AngularDataService;
+    domain: PartGroupToCommonRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    queryButton: boolean;
     partGroupToCommonCriteriaGridContainer !: string;
     partGroupToCommonCriteriaGenericName !: string;
     partGroupToCommonCriteriaGridCanEdit !: boolean;
@@ -60,20 +60,20 @@ export class PartGroupToCommonCriteria  extends BaseComponentController implemen
     currentCriteriaRecord !: PartGroupToCommonCriteriaResponseDTO;
     relationDataEdited !: boolean;
     relationNewRecord !: boolean;
-    gridClean: boolean,
-    screenIsViewOnly: boolean,
-    partGuoupToCommCritRelationGridConfig: TipGridConfig<PartGroupToCommonCriteriaResponseDTO>,
+    gridClean: boolean;
+    screenIsViewOnly: boolean;
+    partGuoupToCommCritRelationGridConfig: TipGridConfig<PartGroupToCommonCriteriaResponseDTO>;
     partGuoupToCommCritRelationGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(CommonCriteriaFindFormComponent) commonCriteriaFindFormComponent : CommonCriteriaFindFormComponent;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(WarehouseFindFormComponent) warehouseFindFormComponent: WarehouseFindFormComponent;
     @ViewChild(OperationFindFormComponent) operationFindForm: OperationFindFormComponent;
-    multiSelectCommonCritFindForm: boolean,
-    isNewRow: boolean,
-    operationFindFormRow: IpPgrpToCrit,
-    relationDataRecord: boolean,
-    isScreenReadOnly: boolean,
+    multiSelectCommonCritFindForm: boolean;
+    isNewRow: boolean;
+    operationFindFormRow: IpPgrpToCrit;
+    relationDataRecord: boolean;
+    isScreenReadOnly: boolean;
     fromGrid: boolean;
 
     constructor(partGroupToCommonCriteriaService: PartGroupToCommonCriteriaService, angularDataService: AngularDataService,

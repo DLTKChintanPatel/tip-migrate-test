@@ -36,57 +36,57 @@ import { MdManufacturingPlanCommonController } from '../mdManufacturingPlanCommo
     imports: [
         CommonModule,
         DxHtmlEditorModule,        DxCheckBoxModule,        GridComponent,        FormsModule,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         ReassigneeFindFormComponent
     ],})
 export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy{
-    mdManufacturingPlanApprovalService: MdManufacturingPlanApprovalService,
-    gaApprovalsGridContainer: string,
-    gaListConfigGenericName: string,
-    gaApprovalsgridCanEdit: boolean,
-    isAllApproved: boolean,
-    isAllNotPlanItemSelected: boolean,
-    checkDisabled: boolean,
-    domain: MdManufacturingPlanDomain,
-    sfeSetup: SfePwadmin,
-    angularDataService: AngularDataService,
-    planRevision: any,
-    planNumber: any,
-    ApprUserName: any,
-    planItem: string,
-    businessUnit: any,
-    itemValue: any,
-    parentObject: any,
-    specInstSn: any,
-    revision: any,
-    planApprovalStatus: any,
-    planApprovalType: any,
-    viewOnly: boolean,
-    dateCompleted: any,
-    whoModified: any,
-    commentsAttachSettings: TipAttachmentSettings,
-    authorizedOnly: boolean,
-    selectedRowDataList: any[],
-    memoText: string,
-    gaApprovalsGridData: GPlanAppr[],
-    planAccessType: string,
+    mdManufacturingPlanApprovalService: MdManufacturingPlanApprovalService;
+    gaApprovalsGridContainer: string;
+    gaListConfigGenericName: string;
+    gaApprovalsgridCanEdit: boolean;
+    isAllApproved: boolean;
+    isAllNotPlanItemSelected: boolean;
+    checkDisabled: boolean;
+    domain: MdManufacturingPlanDomain;
+    sfeSetup: SfePwadmin;
+    angularDataService: AngularDataService;
+    planRevision: any;
+    planNumber: any;
+    ApprUserName: any;
+    planItem: string;
+    businessUnit: any;
+    itemValue: any;
+    parentObject: any;
+    specInstSn: any;
+    revision: any;
+    planApprovalStatus: any;
+    planApprovalType: any;
+    viewOnly: boolean;
+    dateCompleted: any;
+    whoModified: any;
+    commentsAttachSettings: TipAttachmentSettings;
+    authorizedOnly: boolean;
+    selectedRowDataList: any[];
+    memoText: string;
+    gaApprovalsGridData: GPlanAppr[];
+    planAccessType: string;
     gaApprovalsGridConfig: any;
     @ViewChild('gaApprovalsGridComponent') gaApprovalsGridComponent: GridComponent;
-    gaApprovalsGridHelper: GridHelper,
+    gaApprovalsGridHelper: GridHelper;
     gaRowData: any[] & Promise<any[]>,
     selectedRowData: any[] & Promise<any[]>,
-    messageDialogBoxService: MessageDialogBoxService,
-    addApprovalGrp: boolean,
-    currentSelectedIndex: number,
-    nextStatus: any,
-    ApprPassword: any,
-    memoTextModal: string,
+    messageDialogBoxService: MessageDialogBoxService;
+    addApprovalGrp: boolean;
+    currentSelectedIndex: number;
+    nextStatus: any;
+    ApprPassword: any;
+    memoTextModal: string;
     displayDetail: boolean;
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindForm: ReassigneeFindFormComponent;
     @ViewChild('memoTextModalContainer') memoTextModalContainer: DxHtmlEditorComponent;
     @ViewChild('instructionsMemoContainer') instructionsMemoContainer: DxHtmlEditorComponent;
     @ViewChild('updateCommentsAttachment') updateCommentsAttachmentBar: TipAttachmentBarComponent;
-    updatecommentsAttachSettings: TipAttachmentSettings,
+    updatecommentsAttachSettings: TipAttachmentSettings;
     originalCommentAttachmentGrpAppr: number;
        
     constructor(mdManufacturingPlanApprovalService : MdManufacturingPlanApprovalService, angularDataService : AngularDataService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router) {

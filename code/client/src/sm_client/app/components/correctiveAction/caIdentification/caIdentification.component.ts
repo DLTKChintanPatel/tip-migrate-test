@@ -104,7 +104,7 @@ export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
         TipZoomMemoFormComponent,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         AuditFindFormComponent
     ]    
 })
@@ -114,11 +114,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	partView: TipQaUiElement[] = [];
 	standardView: TipQaUiElement[] = [];
 	quantityView: TipQaUiElement[] = [];
-	sortableOptionsCriticalView: TipUiSortableOptions,
-	sortableOptionsQuantityView: TipUiSortableOptions,
-	sortableOptionsPartView: TipUiSortableOptions,
-	sortableOptionsStandardView: TipUiSortableOptions,
-	sortableOptionsPopupView: TipUiSortableOptions,
+	sortableOptionsCriticalView: TipUiSortableOptions;
+	sortableOptionsQuantityView: TipUiSortableOptions;
+	sortableOptionsPartView: TipUiSortableOptions;
+	sortableOptionsStandardView: TipUiSortableOptions;
+	sortableOptionsPopupView: TipUiSortableOptions;
 	associatedNcLetterListGridContainer: string = "associatedNcLetterListGridContainer";
 	associatedNcLetterListConfigGenericName: string = 'ncletterlist';
 	associatedPartNumbersListConfigGenericName: string = "associatedPartList";
@@ -130,29 +130,29 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	caLinkedDocumentGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_LINKED_DOCUMENT_GRID_GENERIC_NAME;
 	associatedPartNumbersList: CaAssociatedPartsDTO[] = [];
 	associatedPartNumbersListBeforeInsert: CaAssociatedPartsDTO[] = [];
-	associatedPartNumbersListResult: CaAssociatedPartsDTO[],
-	associatedPartNumbersGridConfig: TipGridConfig<CaAssociatedPartsDTO>,
+	associatedPartNumbersListResult: CaAssociatedPartsDTO[];
+	associatedPartNumbersGridConfig: TipGridConfig<CaAssociatedPartsDTO>;
 	associatedNcLetterListGridData: NonconformanceDTO[] = [];
-	caLinkedDocumentGridConfig: TipGridConfig<ExtendedCaLinkedDocuments>,
-	caLinkedDocumentGridHelper: GridHelper,
-	caTypeListGridHelper: GridHelper,
-	associatedPartNumbersGridHelper: GridHelper,
-	associatedNcLetterListGridHelper: GridHelper,
-	associatedNcLetterListGridConfig: TipGridConfig<CaType>,
-	caTypeListGridConfig: TipGridConfig<CaType>,
+	caLinkedDocumentGridConfig: TipGridConfig<ExtendedCaLinkedDocuments>;
+	caLinkedDocumentGridHelper: GridHelper;
+	caTypeListGridHelper: GridHelper;
+	associatedPartNumbersGridHelper: GridHelper;
+	associatedNcLetterListGridHelper: GridHelper;
+	associatedNcLetterListGridConfig: TipGridConfig<CaType>;
+	caTypeListGridConfig: TipGridConfig<CaType>;
 	caTypeListGridData: CaType[] = [];
 	caLinkedDocumentGridData: ExtendedCaLinkedDocuments[] = [];
-	caLinkedDocumentGridDataOrig: ExtendedCaLinkedDocuments[],
-	caLinkedDocumentLocallySavedGridData: ExtendedCaLinkedDocuments[],
+	caLinkedDocumentGridDataOrig: ExtendedCaLinkedDocuments[];
+	caLinkedDocumentLocallySavedGridData: ExtendedCaLinkedDocuments[];
 	caLinkedDocumentGridDataDeleteData: CaLinkedDocuments[] = [];
 	casn: number;ExtendedCaLinkedDocuments;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any,
-	goToApprovals: boolean,
+	stateParams: any;
+	goToApprovals: boolean;
 	supportedModules: { modLinkFrom: string; }[];
-	caData: CaData,
-	caRecord: ExtendedCaRecord,
-	conditionalModules: string[],
+	caData: CaData;
+	caRecord: ExtendedCaRecord;
+	conditionalModules: string[];
 	continueWithoutSaving: boolean = false;
 	isPoValid: boolean = true;
 	isOwnerValid: boolean = true;
@@ -165,21 +165,21 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	caLinkedDocToBeSaved: boolean = false;
 	defaultContacts: SupplierContactDTO[] = [];
 	lookUp: {};
-	caPwadmin: CaPwadmin,
-	loadCustomDataFromOtherModule: boolean,
-	caRecordOrig: ExtendedCaRecord,
-	loginIdFormType: string,
-	addingAssociatedPN: boolean,
-	selectedAssociatedPN: CaAssociatedPartsDTO,
-	origSelectedAssocPn: CaAssociatedPartsDTO,
-	associatedPNRowIndex: number,
-	selectedRelationIndex: number,
-	dateExtendedComments: string,
-	validData: boolean,
-	ncData: NonconformanceDTO,
-	chData: any,
-	findFormRowIndex: number,
-	newMaster: ExtendedCaLinkedDocuments,
+	caPwadmin: CaPwadmin;
+	loadCustomDataFromOtherModule: boolean;
+	caRecordOrig: ExtendedCaRecord;
+	loginIdFormType: string;
+	addingAssociatedPN: boolean;
+	selectedAssociatedPN: CaAssociatedPartsDTO;
+	origSelectedAssocPn: CaAssociatedPartsDTO;
+	associatedPNRowIndex: number;
+	selectedRelationIndex: number;
+	dateExtendedComments: string;
+	validData: boolean;
+	ncData: NonconformanceDTO;
+	chData: any;
+	findFormRowIndex: number;
+	newMaster: ExtendedCaLinkedDocuments;
 	linkedDocPkForLinkNcLetter: any;
 	currentDateExtended?: string;
 	linkedDocTempPk?: number = -1;
@@ -5221,12 +5221,12 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		let dmWhereUsedDTOList: DmWhereUsedDTO[] = caLineDList.map(caLineD => {
 			return {
 				attachmentGrp: caLineD.attachmentGrp ?? 0,
-				prevAttachGrp: 0,
+				prevAttachGrp:  0;
 				moduleType: "CA",
 				businessUnit: this.userData.businessUnit,
 				partAssetNum: this.domain.getCaRecord().caPn,
-				critTaskSerial: null,
-				paramTypeCode: null,
+				critTaskSerial: null;
+				paramTypeCode: null;
 				attachBarName: "Discrepancy Description",
 				seqSuppNum !: this.domain.getCaRecord().casn.toString();
 			  }

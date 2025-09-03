@@ -36,15 +36,15 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
     standalone: true,
     imports: [
         CommonModule,
-        TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule,
+        TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule;
         TipAttachmentBarComponent
     ]    
 })
 export class CaClosureComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any,
-	caRecord: ExtendedCaRecord,
+	stateParams: any;
+	caRecord: ExtendedCaRecord;
 	currentLetterScope: { currentNumber?: number; letterHighest?: string; } = { "currentNumber": 0, "letterHighest": "A" };
 	canEditWithoutReverse: boolean = false,
 	canEditThisStatus: boolean = false,
@@ -57,19 +57,19 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	generalView: TipQaUiElement[] = [],
 	d7EffectivenessView: TipQaUiElement[] = [],
 	teamRecognitionView: TipQaUiElement[] = [],
-	sortableOptionsGeneralView: TipUiSortableOptions,
-	sortableOptionsTeamRecognitionView: TipUiSortableOptions,
-	sortableOptionsD7EffectivenessView: TipUiSortableOptions,
-	savedDataWarningMsgs: any[],
-	closureAttachSettings: TipAttachmentSettings,
-	effectivenessAttachSettings: TipAttachmentSettings,
-	thisContext: any,
+	sortableOptionsGeneralView: TipUiSortableOptions;
+	sortableOptionsTeamRecognitionView: TipUiSortableOptions;
+	sortableOptionsD7EffectivenessView: TipUiSortableOptions;
+	savedDataWarningMsgs: any[];
+	closureAttachSettings: TipAttachmentSettings;
+	effectivenessAttachSettings: TipAttachmentSettings;
+	thisContext: any;
 	lookUp: {};
-	caRecordOrig: ExtendedCaRecord,
-	standardTextModalValue: string,
-	continueWithoutSaving: boolean,
-	caLineItemOrig: CaLineItem,
-	caData: CaData,
+	caRecordOrig: ExtendedCaRecord;
+	standardTextModalValue: string;
+	continueWithoutSaving: boolean;
+	caLineItemOrig: CaLineItem;
+	caData: CaData;
 	updateHeader : boolean = true;
 
 	@ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
@@ -1458,7 +1458,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 						moduleType: clsAttachment.settings.moduleType,
 						businessUnit: clsAttachment.settings.businessUnit,
 						partAssetNum: this.domain.getCaRecord().caPn,
-						critTaskSerial: null,
+						critTaskSerial: null;
 						seqSuppNum: this.domain.getCaRecord().casn.toString(),
 						attachBarName: "Closure Comments"
 					};

@@ -8,7 +8,7 @@ import { ErrorComponent } from "./error.component";
 
   name: "error",
   url: "/error",
-  component: ErrorComponent,
+  component: ErrorComponent;
   params: {
     "data": null
   }

@@ -8,7 +8,7 @@ import { ApqType } from './apqType.component';
 
   name: "app.apqtype",
   url: "/apqtype",
-  component: ApqType,
+  component: ApqType;
   abstract: true
 };*/
 

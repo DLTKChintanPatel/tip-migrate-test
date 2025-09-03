@@ -59,15 +59,15 @@ export type TipGanttId = number;
 export type TipGanttStripLines = DxGanttComponent["stripLines"];
 export interface TipGanttTask {
     /** unique id of task */
-    id: TipGanttId,
+    id: TipGanttId;
     /** id of parent task */
-    parentId: TipGanttId,
+    parentId: TipGanttId;
     /** title of the task */
     title?: string,
     /** start time of the task */
-    start: Date,
+    start: Date;
     /** end time of the task */
-    end: Date,
+    end: Date;
     /** range 0 to 100, current progress of the task */
     progress?: number,
     /** intended color of the bar */

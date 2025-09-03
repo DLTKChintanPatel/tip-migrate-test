@@ -28,16 +28,16 @@ import { CommonModule } from '@angular/common';
         FormsModule, 
         GenericCodeMaintenanceQueryComponent, 
         GenericCodeMaintenanceQueryButtonRowComponent,
-        CountryCodeFindFormComponent,
+        CountryCodeFindFormComponent;
         TipInfoDrilldownComponent
     ]
 })
 export class CountryCodeQuery extends BaseComponentController {
-    countryCodeQueryService: CountryCodeQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CountryCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    countryCodeQueryService: CountryCodeQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CountryCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(countryCodeQueryService: CountryCodeQueryService, angularDataService: AngularDataService, 

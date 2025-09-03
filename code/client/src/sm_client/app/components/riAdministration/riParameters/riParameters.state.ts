@@ -8,7 +8,7 @@ import {RiParameters} from './riParameters.component';
 
   name: "app.riparameters",
   url: "/riparameters",
-  component: RiParameters,
+  component: RiParameters;
   abstract: true
 };*/
 

@@ -15,7 +15,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CommonModule,
         FindFormButtonRowModule,
         FindFormGridModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         DefectLocationFindFormComponent  // Import standalone component
     ],
     declarations: [

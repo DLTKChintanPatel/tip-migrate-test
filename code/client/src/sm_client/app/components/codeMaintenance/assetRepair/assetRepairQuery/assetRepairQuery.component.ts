@@ -43,21 +43,21 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     WorkOrderFindFormComponent,
     AssetNumberFindFormComponent,
     PoNumberFindFormComponent,
-    CategoryCodeFindFormComponent,
+    CategoryCodeFindFormComponent;
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
 })
 
 export class AssetRepairQuery extends BaseComponentController implements OnInit, OnDestroy {
-    assetRepairQueryService: AssetRepairQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: AssetRepairDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    workOrderMRUValues: string[],
-    toolQueryFieldName: string,
-    assetNumber: string,
+    assetRepairQueryService: AssetRepairQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AssetRepairDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    workOrderMRUValues: string[];
+    toolQueryFieldName: string;
+    assetNumber: string;
     assetNumberChanged: boolean;
     
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

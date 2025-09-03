@@ -14,7 +14,7 @@ import { Properties } from "devextreme/ui/html_editor";
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule,
+        FormsModule;
         TipAttachmentBarComponent
     ]
 })

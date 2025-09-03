@@ -8,7 +8,7 @@ import {ReceivingDelivery} from "./receivingDelivery.component";
 
     name: "app.processmonthlyresults.receivingdelivery",
     url: "/receivingdelivery",
-    component: ReceivingDelivery,
+    component: ReceivingDelivery;
     params: {
         "ratingBySupplier":      null,
         "ratingByPartNumber":    null,

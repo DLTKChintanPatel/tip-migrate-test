@@ -8,7 +8,7 @@ import {AmAuditTypeToCommonRelation} from './amAuditTypeToCommonRelation.compone
 
   name: "app.amaudittypetocommonrelation",
   url: "/amaudittypetocommonrelation",
-  component: AmAuditTypeToCommonRelation,
+  component: AmAuditTypeToCommonRelation;
   abstract: true
 };*/
 

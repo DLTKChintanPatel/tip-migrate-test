@@ -55,7 +55,7 @@ import { PopupAdditionalParamsType } from "src/sm_client/app/components/tipBasic
         TipUiSortableComponent,
         FormsModule,
         TipZoomMemoFormComponent,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         GridComponent
     ]
 })
@@ -69,40 +69,40 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
-    doProcessToNextStatus: boolean,
-    assignToTemp: string,
-    isCreateApprovalGroup: boolean,
-    canEditWithoutReverse: boolean,
-    canEditThisStatus: boolean,
+    doProcessToNextStatus: boolean;
+    assignToTemp: string;
+    isCreateApprovalGroup: boolean;
+    canEditWithoutReverse: boolean;
+    canEditThisStatus: boolean;
     continueWithoutSaving: boolean;
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }
-    sortableOptionsGeneralView: TipUiSortableOptions,
-    sortableOptionsPopupView: TipUiSortableOptions,
-	causeAttachSettings: TipAttachmentSettings,
-	correctiveActionAttachSettings: TipAttachmentSettings,
+    sortableOptionsGeneralView: TipUiSortableOptions;
+    sortableOptionsPopupView: TipUiSortableOptions;
+	causeAttachSettings: TipAttachmentSettings;
+	correctiveActionAttachSettings: TipAttachmentSettings;
     ncDescAttachmentSettings: TipAttachmentSettings;
 
-	stateName: string,
+	stateName: string;
 	processClick: boolean = false;
 	loginIdGridContainer: string = 'loginIdContainer';
 	currentLetterScope: {currentNumber?: number; letterHighest?: string;} = {"currentNumber": 0, "letterHighest": "A"};
-	screenPerm: boolean,
+	screenPerm: boolean;
 	hasDependency: boolean = true,
-	dataLoading: boolean,
+	dataLoading: boolean;
 	generalView: TipQaUiElement[] = [],
-	ncDomainData: ExtendedNonconformanceDTO,
-	ncLineItemOrig: NcLineItem,
-	isStatusViewOnly: boolean,
-    origIdx: number,
-    nextStatusAssignee: string,
-    loginIdGridData: GApprGroupsToLoginRel[],
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
-    zoomElement: TipQaUiElement,
+	ncDomainData: ExtendedNonconformanceDTO;
+	ncLineItemOrig: NcLineItem;
+	isStatusViewOnly: boolean;
+    origIdx: number;
+    nextStatusAssignee: string;
+    loginIdGridData: GApprGroupsToLoginRel[];
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    zoomElement: TipQaUiElement;
     splittedWarningMsgs: string[];
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any,
+    stateParams: any;
     ncLineItemCauseCodesList: GCauseCodesExtended[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncCaCoService: NcCauseCorrectiveActionService, private router: Router) {
@@ -1142,8 +1142,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         this.reassignFindFormSettings = {
                             fromModule: "NC_APPROVALS",
-                            approvalOnly: false,
-                            selectionModeMultiple: false,
+                            approvalOnly: false;
+                            selectionModeMultiple: false;
                             supplierRestObj: supplierRestObj
                         }
                         this.reassignFindForm.loadComponent().then(element => {

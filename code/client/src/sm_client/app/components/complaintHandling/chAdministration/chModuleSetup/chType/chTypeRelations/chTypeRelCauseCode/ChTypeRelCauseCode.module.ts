@@ -22,7 +22,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         DxTextBoxModule,
         GridModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         CauseCodeFindFormModule,

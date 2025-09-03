@@ -14,7 +14,7 @@ import { AngularDataService } from '../common/dataservice/angularDataService.ser
  * Resolve NC (Nonconformance) data based on route parameter
  */
 export const ncDataResolver: ResolveFn<any> = (
-    route: ActivatedRouteSnapshot,
+    route: ActivatedRouteSnapshot;
   state: RouterStateSnapshot
 ): Observable<any> => {
   const dataService = inject(AngularDataService);
@@ -36,7 +36,7 @@ export const ncDataResolver: ResolveFn<any> = (
  * Resolve CA (Corrective Action) data based on route parameter
  */
 export const caDataResolver: ResolveFn<any> = (
-    route: ActivatedRouteSnapshot,
+    route: ActivatedRouteSnapshot;
   state: RouterStateSnapshot
 ): Observable<any> => {
   const dataService = inject(AngularDataService);
@@ -58,7 +58,7 @@ export const caDataResolver: ResolveFn<any> = (
  * Resolve user permissions for module access
  */
 export const modulePermissionsResolver: ResolveFn<any> = (
-    route: ActivatedRouteSnapshot,
+    route: ActivatedRouteSnapshot;
   state: RouterStateSnapshot
 ): Observable<any> => {
   const dataService = inject(AngularDataService);

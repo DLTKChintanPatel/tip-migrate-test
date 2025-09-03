@@ -76,7 +76,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         DataSegmentFindFormModule,
         TraceableResultModule,
         TipEmailReportModule,
-        TipDownloadFileModule,
+        TipDownloadFileModule;
         // MIGRATION: Angular Router will be configured separately,
         ReceivingInspectionListModule,
         ReceivingInspectionIdentificationModule,

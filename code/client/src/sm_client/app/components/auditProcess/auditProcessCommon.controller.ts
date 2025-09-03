@@ -30,17 +30,17 @@ import { PopupAdditionalParamsType } from 'src/sm_client/app/components/tipBasic
 import { AmRecord } from 'src/sm_client/app/common/dataservice/domain/amRecord.model';
 
 export class AuditProcessCommonController extends BaseComponentController {
-    isAmSchedulingDisabled: boolean,
+    isAmSchedulingDisabled: boolean;
     customElementData: any = {};
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
     adminDrawerView: TipQaUiElement[] = [],
-    isFromAmUIConfig: boolean,
+    isFromAmUIConfig: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    amTypeDomain: AmTypeDomain,
-    zoomMemoForm: TipZoomMemoFormComponent,
-    zoomElement: TipQaUiElement,
+    amTypeDomain: AmTypeDomain;
+    zoomMemoForm: TipZoomMemoFormComponent;
+    zoomElement: TipQaUiElement;
     recordLockIsProcessing: boolean;
     
     constructor(public name: string, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router) {
@@ -660,8 +660,8 @@ export class AuditProcessCommonController extends BaseComponentController {
         this.domain.infoDrillDown.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
-                    drilldownValue: drilldownValue,
-                    drilldownValue2: drilldownValue2,
+                    drilldownValue: drilldownValue;
+                    drilldownValue2: drilldownValue2;
                     businessUnit: this.userData.businessUnit
                 });
             });
@@ -704,7 +704,7 @@ export class AuditProcessCommonController extends BaseComponentController {
         return new Promise((resolve, reject) => {
             this.domain.tipPopupComponent.loadComponent().then((element) => {
                 let params = {
-                    popupId: popupId,
+                    popupId: popupId;
                     screenIsViewOnly !: isScreenViewOnly;
                     moduleSn !: amRecord.amsn;
                     record !: amRecord;

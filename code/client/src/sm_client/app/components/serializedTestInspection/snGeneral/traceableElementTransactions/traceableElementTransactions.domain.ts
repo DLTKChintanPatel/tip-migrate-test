@@ -25,41 +25,41 @@ export type TraceableElementTransactionsDomainEventTypes = DomainEventTypes | 'O
   providedIn: 'root'
 })
 export class TraceableElementTransactionsDomain extends EventQueueService<TraceableElementTransactionsDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TraceElemTransactionsQueryResponseObj, TraceableElementTransactionsDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (TraceElemTransactionsQueryResponseObj) [],
-    recordEdited: boolean,
-    currentSelectedRecord: TraceElemTransactionsQueryResponseObj,
-    originalRecord: TraceElemTransactionsQueryResponseObj,
+    recordEdited: boolean;
+    currentSelectedRecord: TraceElemTransactionsQueryResponseObj;
+    originalRecord: TraceElemTransactionsQueryResponseObj;
     originalGridData: (TraceElemTransactionsQueryResponseObj) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: any; //Add properties, or create a separate type for queryData;
-    userData: any,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    userData: any;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     isShopFloorTransaction !: boolean;
-    allAttachmentBarSettings: TipAttachmentBarComponent[],
-    snSetupObj: SnSetupDTO,
-    ncPwAdmin: NcPwadmin,
-    accessType: string,
-    siteCodeList: string[],
-    hasCustomElement: any,
-    sfeViewOnly: boolean,
-    isTimeLapseElementInStep: boolean,
-    timeLapseOperationBatchData: TimeLapseOperationDataForAllBatchesResponseDTO,
-    timeLapseElementIndex: number,
-    timeLapseBatchSelectGridData: TimeLapseBatchSelectListRecordDTO[],
-    selectedWorkOrderData: ShopFloorWorkOrderItem,
-    currentOperationInfo: ShopFloorOperationInfo,
-    recordAssetGroupsGridData: any,
-    customElementsUpdated: boolean,
-    recordAssetSavedData: SnAssetCustomData[],
-    currentSelectedBatch: SfeBatchRecords,
+    allAttachmentBarSettings: TipAttachmentBarComponent[];
+    snSetupObj: SnSetupDTO;
+    ncPwAdmin: NcPwadmin;
+    accessType: string;
+    siteCodeList: string[];
+    hasCustomElement: any;
+    sfeViewOnly: boolean;
+    isTimeLapseElementInStep: boolean;
+    timeLapseOperationBatchData: TimeLapseOperationDataForAllBatchesResponseDTO;
+    timeLapseElementIndex: number;
+    timeLapseBatchSelectGridData: TimeLapseBatchSelectListRecordDTO[];
+    selectedWorkOrderData: ShopFloorWorkOrderItem;
+    currentOperationInfo: ShopFloorOperationInfo;
+    recordAssetGroupsGridData: any;
+    customElementsUpdated: boolean;
+    recordAssetSavedData: SnAssetCustomData[];
+    currentSelectedBatch: SfeBatchRecords;
     createNewDisable: boolean;
 
     constructor () {
@@ -212,7 +212,7 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             rstatus: "T",
             serialNumber: "",
@@ -227,45 +227,45 @@ export class TraceableElementTransactionsDomain extends EventQueueService<Tracea
             factoryCode: "",
             locationCode: "",
             toolNumber: "",
-            sequenceNumber: null,
+            sequenceNumber: null;
             operator: "",
-            queueHours: null,
+            queueHours: null;
             partRevision: "",
             inspectionPartRevision: "",
             operationCode: "",
-            stepOrder: null,
-            subStepOrder: null,
-            inspection: undefined,
-            manuf: undefined,
-            osp: undefined,
+            stepOrder: null;
+            subStepOrder: null;
+            inspection: undefined;
+            manuf: undefined;
+            osp: undefined;
             nextOperationCode: "",
-            nextOperationStepOrder: null,
-            nextOperationSubStepOrder: null,
-            dateOfOperationFrom: null,
-            dateOfOperationTo: null,
+            nextOperationStepOrder: null;
+            nextOperationSubStepOrder: null;
+            dateOfOperationFrom: null;
+            dateOfOperationTo: null;
             ncNumber: "",
             operatorResponsible: "",
             defectCode: "",
             referenceDesignator: "",
-            defectQuantity: null,
+            defectQuantity: null;
             component: "",
             supplier: "",
             siteCode: "",
             project: "",
             routingTempUsed: "",
-            routingTempRev: null,
+            routingTempRev: null;
             planner: "",
-            dateReleasedFrom: null,
-            dateReleasedTo: null,
-            dateCompletionScheduledFrom: null,
-            dateCompletionScheduledTo: null,
+            dateReleasedFrom: null;
+            dateReleasedTo: null;
+            dateCompletionScheduledFrom: null;
+            dateCompletionScheduledTo: null;
             workOrderStatus: "",
             priority: "",
             workShift: "",
             groupNumber: "",
-            engineering: undefined,
-            phantom: undefined,
-            manufacturing: undefined,
+            engineering: undefined;
+            phantom: undefined;
+            manufacturing: undefined;
             nextWorkCenter: ""
         };
     }

@@ -24,7 +24,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         FindFormComponent,
         FindFormGridComponent,
         TipDateFieldModule,        
-        FindFormButtonRowComponent,        
+        FindFormButtonRowComponent;
         FormsModule
     ]
 })
@@ -33,15 +33,15 @@ export class RepairOrderFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<GRepairOrders[]>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
 
-    partNumberMRUValues: string[],
+    partNumberMRUValues: string[];
     customerNumberMRUValues: string[];
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}

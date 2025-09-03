@@ -15,16 +15,16 @@ export type RiDefaultCriteriaDomainEventTypes = DomainEventTypes;
 })
 export class RiDefaultCriteriaDomain implements DomainInterface {
    
-    recordEdited: boolean,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    viewOnly: boolean,
-    riSetup: RiSetup,
-    critRecord: ExtendedRiCriteria,
-    allAttachmentBarSettings: TipAttachmentSettings[],
-    recordCreationInProcess: boolean,
+    recordEdited: boolean;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    viewOnly: boolean;
+    riSetup: RiSetup;
+    critRecord: ExtendedRiCriteria;
+    allAttachmentBarSettings: TipAttachmentSettings[];
+    recordCreationInProcess: boolean;
     allAttachmentBar: TipAttachmentBarComponent[];
 
     constructor () {
@@ -95,8 +95,8 @@ export type RiCriteriaMultiTypeKeys = 'target' | 'bilateralTolerance' | 'negativ
 | 'specMin' | 'specMax';
 
 export type RiCriteriaAttachmentsType = {
-    isVisibleAttachmentRevised?: string,
-    isDmAttachmentRevised?: string,
+    isVisibleAttachmentRevised?: string;
+    isDmAttachmentRevised?: string;
     isInstAttachmentRevised?: string
 };
 

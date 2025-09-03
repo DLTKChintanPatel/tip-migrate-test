@@ -37,7 +37,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         AssetStatusFindFormModule,
         StockRoomLocFindFormModule,
         AssetCategoryFindFormModule,
-        AssetNumberFindFormModule,
+        AssetNumberFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

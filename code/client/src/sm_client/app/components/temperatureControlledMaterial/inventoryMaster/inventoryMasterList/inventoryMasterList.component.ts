@@ -50,62 +50,62 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     GridComponent,
     TipAttachmentBarComponent,
     TipConditionFormatComponent,
-    DxHtmlEditorModule,
+    DxHtmlEditorModule;
     TipAttributeDirectivesModule
   ]
     
 })
 export class InventoryMasterListComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    inventoryMasterListGridContainer: string,
-    inventoryMasterListGenericName: string,
-    inventoryMasterMassListGridContainer: string,
-    inventoryMasterMassListGenericName: string,
-    massAttachmentGrp: number,
-    doDeselection: boolean,
-    mapSource: DataSource,
-    inventoryMasterListGridConfig: TipGridConfig<TCMInventoryRecordDTOExtenedType>,
-    autoLoad: boolean,
-    queryArg: QueryBuilderConfig,
-    currentDate: Date,
-    attachmentSettings: TipAttachmentSettings,
-    valsrc: any,
-    colsrc: any,
-    requalificationEnabled: boolean,
-    increaseRemRoomMins: boolean,
-    decreaseRemRoomMins: boolean,
-    increaseRemHandlingLifeMins: boolean,
-    decreaseRemHandlingLifeMins: boolean,
-    selectedRowsDataForMassUpdate: TCMInventoryRecordDTOExtenedType[],
-    newInvnStatus: string,
-    massCommentsText: string,
-    statusUpdateOnly: boolean,
-    massUpdateType: string,
-    allowShelfLifeExpEdit: boolean,
-    newShelfLifeExpirationDate: string,
-    newStorageLifeExpirationDate: string,
-    newShelfLifeWipExpirationDate: string,
-    allowShelfLifeWipExpEdit: boolean,
-    newRemainingRoomMinutes: number,
-    newRemainingHandlingLifeMinutes: number,
-    remainingRoomMinutesUpdate: number,
-    remainingHandlingLifeMinutesUpdate: number,
-    allowEditRemainingRoomMinutes: boolean,
-    showWarningMsgForRequalification: boolean,
-    enabledSelectedRowsForMassReqalification: TCMInventoryRecordDTOExtenedType[],
-    inventoryMasterMassListGridConfig: TipGridConfig<TCMInventoryRecordDTOExtenedType>,
-    inventoryMasterListGridHelper: GridHelper,
-    inventoryMasterMassListGridHelper: GridHelper,
-    preReleaseNumberUpdate: string,
-    clearPreReleaseNumber: string,
-    shelfLifeCalcDateType: string,
-    shelfLifeCalcDateTypeOptions: keyValueType[],
-    dateOfInvManRecShi: string,
-    dateOfInvManRecShiUpdated: boolean,
-    newRemainingContainerQty: number,
-    remainingContainerQtyUpdate: number,
-    increaseRemContainerQty: boolean,
-    decreaseRemContainerQty: boolean,
-	massReasonForAdjustmentOfContainerQty: string,
+    inventoryMasterListGridContainer: string;
+    inventoryMasterListGenericName: string;
+    inventoryMasterMassListGridContainer: string;
+    inventoryMasterMassListGenericName: string;
+    massAttachmentGrp: number;
+    doDeselection: boolean;
+    mapSource: DataSource;
+    inventoryMasterListGridConfig: TipGridConfig<TCMInventoryRecordDTOExtenedType>;
+    autoLoad: boolean;
+    queryArg: QueryBuilderConfig;
+    currentDate: Date;
+    attachmentSettings: TipAttachmentSettings;
+    valsrc: any;
+    colsrc: any;
+    requalificationEnabled: boolean;
+    increaseRemRoomMins: boolean;
+    decreaseRemRoomMins: boolean;
+    increaseRemHandlingLifeMins: boolean;
+    decreaseRemHandlingLifeMins: boolean;
+    selectedRowsDataForMassUpdate: TCMInventoryRecordDTOExtenedType[];
+    newInvnStatus: string;
+    massCommentsText: string;
+    statusUpdateOnly: boolean;
+    massUpdateType: string;
+    allowShelfLifeExpEdit: boolean;
+    newShelfLifeExpirationDate: string;
+    newStorageLifeExpirationDate: string;
+    newShelfLifeWipExpirationDate: string;
+    allowShelfLifeWipExpEdit: boolean;
+    newRemainingRoomMinutes: number;
+    newRemainingHandlingLifeMinutes: number;
+    remainingRoomMinutesUpdate: number;
+    remainingHandlingLifeMinutesUpdate: number;
+    allowEditRemainingRoomMinutes: boolean;
+    showWarningMsgForRequalification: boolean;
+    enabledSelectedRowsForMassReqalification: TCMInventoryRecordDTOExtenedType[];
+    inventoryMasterMassListGridConfig: TipGridConfig<TCMInventoryRecordDTOExtenedType>;
+    inventoryMasterListGridHelper: GridHelper;
+    inventoryMasterMassListGridHelper: GridHelper;
+    preReleaseNumberUpdate: string;
+    clearPreReleaseNumber: string;
+    shelfLifeCalcDateType: string;
+    shelfLifeCalcDateTypeOptions: keyValueType[];
+    dateOfInvManRecShi: string;
+    dateOfInvManRecShiUpdated: boolean;
+    newRemainingContainerQty: number;
+    remainingContainerQtyUpdate: number;
+    increaseRemContainerQty: boolean;
+    decreaseRemContainerQty: boolean;
+	massReasonForAdjustmentOfContainerQty: string;
 	manufactureDateToCalculateShelfExpDate: string;
 
     @ViewChild(GridComponent) inventoryMasterListGridComponent: GridComponent;

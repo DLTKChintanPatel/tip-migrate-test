@@ -114,51 +114,51 @@ type CriteriaMemoType = {
         ReassigneeFindFormComponent,
         DataSegmentFindFormComponent,
         TipQaUiComponent,
-        TipAdminUiDrawerComponent,
+        TipAdminUiDrawerComponent;
         TipQaUiLabelComponent
     ],})
 export class AuditResultComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridContainer: string,
-    generatingCaSelectListGridContainer: string,
-    caTypeListGridContainer: string,
-    auditResultGenericName: string,
-    gridConfig: TipGridConfig<CriteriaDetailsResponseDTOModified>,
-    fromState: string,
-    auditCriteriaGridData: CriteriaDetailsResponseDTOModified[],
-    auditToCaListGridData: Correct[],
-    params: any,
+    gridContainer: string;
+    generatingCaSelectListGridContainer: string;
+    caTypeListGridContainer: string;
+    auditResultGenericName: string;
+    gridConfig: TipGridConfig<CriteriaDetailsResponseDTOModified>;
+    fromState: string;
+    auditCriteriaGridData: CriteriaDetailsResponseDTOModified[];
+    auditToCaListGridData: Correct[];
+    params: any;
     hasRequiredSkill: boolean;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any,
-    stateName: string,
-    unsavedDataIsOk: boolean,
-    dataChanged: boolean,
-    uiDataSource: AmType,
-    isAuditApprReq: string,
-    gridCanEdit: boolean,
-    isRecordViewOnly: boolean,
-    instructionText: string,
-    placeholderText: string,
-    internalUser: boolean,
-    resultAttachSettings: TipAttachmentSettings,
-    instructionAttachSettings: TipAttachmentSettings,
-    auditorsRemarksAttachSettings: TipAttachmentSettings,
-    selRowKey: CriteriaDetailsResponseDTOModified,
-    selRowData: CriteriaDetailsResponseDTOModified,
-    auditCriteriaGridHelper: GridHelper,
-    auditToCaListGridHelper: GridHelper,
-    caTypeListGridHelper: GridHelper,
-    isFirstLoad: boolean,
-    auditCriteriaAndDetails: SavedCriteriaListResponseDTO,
-    sortableObptions: TipUiSortableOptions,
-    sortableObptions2: TipUiSortableOptions,
-    sortableObptions3: TipUiSortableOptions,
+    stateParams: any;
+    stateName: string;
+    unsavedDataIsOk: boolean;
+    dataChanged: boolean;
+    uiDataSource: AmType;
+    isAuditApprReq: string;
+    gridCanEdit: boolean;
+    isRecordViewOnly: boolean;
+    instructionText: string;
+    placeholderText: string;
+    internalUser: boolean;
+    resultAttachSettings: TipAttachmentSettings;
+    instructionAttachSettings: TipAttachmentSettings;
+    auditorsRemarksAttachSettings: TipAttachmentSettings;
+    selRowKey: CriteriaDetailsResponseDTOModified;
+    selRowData: CriteriaDetailsResponseDTOModified;
+    auditCriteriaGridHelper: GridHelper;
+    auditToCaListGridHelper: GridHelper;
+    caTypeListGridHelper: GridHelper;
+    isFirstLoad: boolean;
+    auditCriteriaAndDetails: SavedCriteriaListResponseDTO;
+    sortableObptions: TipUiSortableOptions;
+    sortableObptions2: TipUiSortableOptions;
+    sortableObptions3: TipUiSortableOptions;
     criteriaSectionElements: TipQaUiElement[] = [];
     resultSectionElements: TipQaUiElement[] = [];
-    gridConfigForAuditToCaList: TipGridConfig<Correct>,
-    auditToCaListGridContainer: string,
-    auditToCaListGeneraicName: string,
-    selectedRows: CriteriaDetailsResponseDTOModified,
+    gridConfigForAuditToCaList: TipGridConfig<Correct>;
+    auditToCaListGridContainer: string;
+    auditToCaListGeneraicName: string;
+    selectedRows: CriteriaDetailsResponseDTOModified;
     totalPossibleScoreElement: TipQaUiElement = {};
     totalScoreElement: TipQaUiElement = {};
     totalPossibleWeightedScoreElement: TipQaUiElement = {};
@@ -170,22 +170,22 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     auditApprovedLabelElement: TipQaUiElement = {};
     whoApprovedLabelElement: TipQaUiElement = {};
     dateApprovedLabelElement: TipQaUiElement = {};
-    resultText: string,
-    rowDataToSave: UpdateCriteriaRequestDTO,
-    updatedRow: CriteriaDetailsResponseDTOModified,
-    auditorsRemarksText: string,
-    caTypeListGridGenericName: string,
-    caTypeListGridData: CaType[],
-    caTypeListGridConfig: TipGridConfig<CaType>,
-    customDataDivArrayforCA: number[],
-    customElementsDataforCA: AmCustomData[],
-    generatingCaSelectListGridData: CriteriaDetailsResponseDTOModified[],
-    attachmentGrp: number,
-    gridInstance: any,
+    resultText: string;
+    rowDataToSave: UpdateCriteriaRequestDTO;
+    updatedRow: CriteriaDetailsResponseDTOModified;
+    auditorsRemarksText: string;
+    caTypeListGridGenericName: string;
+    caTypeListGridData: CaType[];
+    caTypeListGridConfig: TipGridConfig<CaType>;
+    customDataDivArrayforCA: number[];
+    customElementsDataforCA: AmCustomData[];
+    generatingCaSelectListGridData: CriteriaDetailsResponseDTOModified[];
+    attachmentGrp: number;
+    gridInstance: any;
     insertCriteriaObj: InsertCriteriaObjType = {};
-    reassignmentSiteCode: string,
-    reassignmentSupplier: string,
-    generatingCaSelectListGridConfig: TipGridConfig<CriteriaDetailsResponseDTOModified>,
+    reassignmentSiteCode: string;
+    reassignmentSupplier: string;
+    generatingCaSelectListGridConfig: TipGridConfig<CriteriaDetailsResponseDTOModified>;
     reassignFindFormSettings: {
         fromModule?!: string;
         approvalOnly?!: boolean;
@@ -194,8 +194,8 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         showCCLoginFld?!: boolean;
         parentType?: any;
     } = {};
-    clickNo: Function,
-    clickYes: Function,
+    clickNo: Function;
+    clickYes: Function;
     pfCodeToStatus: Map<string, string>;
     standartTextAppliesTo: string;
 
@@ -828,7 +828,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
     createTipUiElementForNonUiConfigLabel(displayLabelID: string) {
         let element: TipQaUiElement =  {
             displayLabelID,
-            localizationService: null,
+            localizationService: null;
             labelEditEnabled: null
         };
         if (this.isFromAmUIConfig && this.amTypeDomain) {
@@ -2607,7 +2607,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 }
                 attachListToCombine.push(attachment);
                 let list: CombineAttachmentRequestDTO = {
-                    attachListToCombine: attachListToCombine,
+                    attachListToCombine: attachListToCombine;
                     destBusinessUnit: criteriaList[i].amResult? criteriaList[i].amResult.businessUnit : "",
                     destModuleType: "CA"
                 }
@@ -2741,7 +2741,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                 this.reassignFindFormSettings = {
                     fromModule: "AM",
                     approvalOnly: false,
-                    supplierRestObj,
+                    supplierRestObj;
                     parentType: this.uiDataSource.auditType,
                     showCCLoginFld: false
                 }

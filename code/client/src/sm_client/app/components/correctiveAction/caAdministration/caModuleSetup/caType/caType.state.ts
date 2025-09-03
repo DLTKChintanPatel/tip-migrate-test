@@ -8,7 +8,7 @@ import { CaType } from './caType.component';
 
   name: "app.catype",
   url: "/catype",
-  component: CaType,
+  component: CaType;
   abstract: true
 };*/
 

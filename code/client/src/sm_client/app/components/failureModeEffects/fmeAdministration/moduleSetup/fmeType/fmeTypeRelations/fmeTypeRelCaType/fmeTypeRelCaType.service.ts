@@ -58,7 +58,7 @@ export class FmeTypeRelCaTypeService implements RelationTabServiceInterface {
                 alignment: 'center',
                 dataField: 'description',
                 caption: lang['DESCRIPTION'],
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
@@ -66,28 +66,28 @@ export class FmeTypeRelCaTypeService implements RelationTabServiceInterface {
                 dataField: 'dateModified',
                 caption: lang['DATE_REVISED'],
                 dataType: 'date',
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
                 alignment: 'center',
                 dataField: 'whoModified',
                 caption: lang['REVISED_BY'],
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang['BUSINESS_UNIT'],
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang['ORIGINATING_BUSINESS_UNIT'],
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             }
         ];

@@ -72,7 +72,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         ReceiverFindFormComponent,
         DmSubscriptionComponent,
         TipNavigationBarComponent,
-        LoginIdFindFormModule,
+        LoginIdFindFormModule;
         TipAttachmentBarComponent
     ],})
 export class DmProcessComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -115,35 +115,35 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     focusId: string = "";
     dmProcessValid: any = {};
-    dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    dmTypeListGridConfig: TipGridConfig<DmType>,
+    dmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    dmTypeListGridConfig: TipGridConfig<DmType>;
     dmTypeListGridData: DmType[] = [],
     inputElem: HTMLElement  = null,
-    isObsoleteFlag: boolean,
-    dmDocumentToKeywordList: DmDocumentToKeyword[],
-    documentObsoleteCommentModel: string,
-    createDm: any,
-    useSession: boolean,
-    attachedDocuments: AttachmentUploadDTO[],
-    documentNames: string[],
-    fileRefList: FileList,
-    disableSubmitBtn: boolean,
-    dmAttachGridContainer: string,
-    dmAttachGridData: AttachmentUploadDTO[],
-    dmAttachGridConfig: TipGridConfig<AttachmentUploadDTO>,
-    createUpdated: boolean,
-    loginIdFindFormField: string,
+    isObsoleteFlag: boolean;
+    dmDocumentToKeywordList: DmDocumentToKeyword[];
+    documentObsoleteCommentModel: string;
+    createDm: any;
+    useSession: boolean;
+    attachedDocuments: AttachmentUploadDTO[];
+    documentNames: string[];
+    fileRefList: FileList;
+    disableSubmitBtn: boolean;
+    dmAttachGridContainer: string;
+    dmAttachGridData: AttachmentUploadDTO[];
+    dmAttachGridConfig: TipGridConfig<AttachmentUploadDTO>;
+    createUpdated: boolean;
+    loginIdFindFormField: string;
     reassign: {"loginId"?: string, "emailId"?: string};
-    goToApprovals: boolean,
-    documentReverseCommentModel: string,
-    errorMessageShow: boolean,
-    documentReassignCommentModel: string,
-    promptForCommentsReassign: boolean,
-    thisContext: any,
-    documentReversalCommentModel: string,
-    documentReversalAskComments: boolean,
-    errorShowForEmail: boolean,
-    errorShow: boolean,
+    goToApprovals: boolean;
+    documentReverseCommentModel: string;
+    errorMessageShow: boolean;
+    documentReassignCommentModel: string;
+    promptForCommentsReassign: boolean;
+    thisContext: any;
+    documentReversalCommentModel: string;
+    documentReversalAskComments: boolean;
+    errorShowForEmail: boolean;
+    errorShow: boolean;
     reassignFindFormField: string;
 
     constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, public dmProcessService: DmProcessService, notificationService: NotificationService, private router: Router) {
@@ -1554,8 +1554,8 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.domain.reassignFindFormSettings = {
             fromModule: "DM",
             parentType: "DM",
-            showCCLoginFld: false,
-            supplierRestObj: supplierRestObj,
+            showCCLoginFld: false;
+            supplierRestObj: supplierRestObj;
             context: this.thisContext
         }
         this.domain.reassignFindForm.loadComponent().then(element => {
@@ -1574,7 +1574,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     emailIdFindForm(): void {
         this.domain.reassignFindFormSettings = {
-            context: this,
+            context: this;
             fromModule: "DM_REASSIGN_CC"
         };
 

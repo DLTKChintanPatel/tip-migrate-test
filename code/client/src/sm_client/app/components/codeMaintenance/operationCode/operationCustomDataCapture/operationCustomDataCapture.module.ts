@@ -35,7 +35,7 @@ import {DxTextBoxModule} from 'devextreme-angular';
         AssetNumberFindFormModule,
         AssetFamilyFindFormModule,
         TipUiSortableModule,
-        TipOperationUpdateFormModule,
+        TipOperationUpdateFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DxTextBoxModule,

@@ -8,7 +8,7 @@ import { FaiComponent } from "./fai.component";
 
     name: 'app.fai',
     url: '/fai',
-    component: FaiComponent,
+    component: FaiComponent;
     abstract: true
 }*/
 

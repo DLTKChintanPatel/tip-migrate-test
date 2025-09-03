@@ -27,17 +27,17 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule,
+        FormsModule;
         TipAttachmentBarComponent
     ]    
   })
 export class NcTypeSetup extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    ncTypeSetupDomain: NcTypeSetupDomain,
-    navigationService: NavigationService,
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
+    ncTypeSetupDomain: NcTypeSetupDomain;
+    navigationService: NavigationService;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
     useHistory: boolean | null,
-    domain: NcTypeSetupDomain,
+    domain: NcTypeSetupDomain;
     typeHist: NcTypeHistDTO;
 
     constructor(public ncTypeSetupService: NcTypeSetupService, ncTypeSetupDomain: NcTypeSetupDomain, tipSharedService: TipSharedService, private router: Router) {

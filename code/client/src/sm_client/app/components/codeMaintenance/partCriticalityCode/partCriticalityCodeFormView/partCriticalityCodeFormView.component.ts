@@ -19,18 +19,18 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './partCriticalityCodeFormView.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
 
 export class PartCriticalityCodeFormView extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {
-    partCriticalityCodeFormViewService: PartCriticalityCodeFormViewService,
-    angularDataService: AngularDataService,
-    domain: PartCriticalityCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    partCriticalityCodeFormViewService: PartCriticalityCodeFormViewService;
+    angularDataService: AngularDataService;
+    domain: PartCriticalityCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     record: any;
     constructor(partCriticalityCodeFormViewService: PartCriticalityCodeFormViewService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, 
         messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {

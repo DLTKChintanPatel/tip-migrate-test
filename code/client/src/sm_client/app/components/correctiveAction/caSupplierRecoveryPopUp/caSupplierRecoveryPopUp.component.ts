@@ -52,7 +52,7 @@ export type CaSupRecPopUpInitParamType = {
 	templateUrl: './caSupplierRecoveryPopUp.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         TipAttachmentBarComponent,        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]    
 })
@@ -60,43 +60,43 @@ export type CaSupRecPopUpInitParamType = {
 export class CaSupplierRecoveryPopUpComponent extends BaseComponentController implements OnInit {
 	@Output() onOkClicked = new EventEmitter<void>();
 
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    caSupplierRecoveryContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    caSupplierRecoveryGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    headerAuditGridContainer: string,
-    detailAuditGridContainer: string,
-    caSupplierRecoveryDetailGridData: CaSuprecPopDetailDTO[],
-    caSupplierRecoveryPopupData: ExtdCaSuprecPopHeader,
-    caSupplierRecoveryPopupAuditData: CaSuprecPopHeaderAudit[],
-    caSupplierRecoveryDetailAuditData: CaSuprecPopDetailAudit[],
-    caSupplierRecoveryPopupCodes: SupplierRecoveryDocTypeResponseDTO[],
-    newRec: number,
-    recordEdited: boolean,
-    isSummaryRemarksModified: boolean,
-    gridDataEdited: boolean,
-    isItemRemarksModified: boolean,
-    saveDataDisable: boolean,
-    newGridRecord: boolean,
-    summaryRemarksAttachmentSettings: TipAttachmentSettings,
-    itemRemarksAttachmentSettings: TipAttachmentSettings,
-    selectedRecordIndex: number,
-    selectedRecord: CaSuprecPopDetailDTO,
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    caSupplierRecoveryContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    caSupplierRecoveryGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    headerAuditGridContainer: string;
+    detailAuditGridContainer: string;
+    caSupplierRecoveryDetailGridData: CaSuprecPopDetailDTO[];
+    caSupplierRecoveryPopupData: ExtdCaSuprecPopHeader;
+    caSupplierRecoveryPopupAuditData: CaSuprecPopHeaderAudit[];
+    caSupplierRecoveryDetailAuditData: CaSuprecPopDetailAudit[];
+    caSupplierRecoveryPopupCodes: SupplierRecoveryDocTypeResponseDTO[];
+    newRec: number;
+    recordEdited: boolean;
+    isSummaryRemarksModified: boolean;
+    gridDataEdited: boolean;
+    isItemRemarksModified: boolean;
+    saveDataDisable: boolean;
+    newGridRecord: boolean;
+    summaryRemarksAttachmentSettings: TipAttachmentSettings;
+    itemRemarksAttachmentSettings: TipAttachmentSettings;
+    selectedRecordIndex: number;
+    selectedRecord: CaSuprecPopDetailDTO;
     disableDeleteButton: boolean;
     @ViewChild("itemRemarksMemoContainer") itemRemarksMemoContainerComponent: DxHtmlEditorComponent;
     @ViewChild("summaryRemarksMemoContainer") summaryRemarksMemoContainerComponent: DxHtmlEditorComponent;
     @ViewChild("summaryRemarksAttachmentComponent") summaryRemarksAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("itemRemarksAttachmentComponent") itemRemarksAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild('caSupplierRecoveryGrid') caSupplierRecoveryDataGrid: GridComponent;
-    isStatusViewOnly: boolean,
-    caLineItem: CaLineItem,
-    caRecord: ExtendedCaRecord,
-    caSupplierRecoveryGridConfig: TipGridConfig<CaSuprecPopDetailDTO>,
-    isRecordReadOnly: boolean,
-    summaryRemarks: string,
-    defaultDocumentType: string,
-    itemSpecificRemarks: string,
-    selectedRecordCopy: CaSuprecPopDetailDTO,
+    isStatusViewOnly: boolean;
+    caLineItem: CaLineItem;
+    caRecord: ExtendedCaRecord;
+    caSupplierRecoveryGridConfig: TipGridConfig<CaSuprecPopDetailDTO>;
+    isRecordReadOnly: boolean;
+    summaryRemarks: string;
+    defaultDocumentType: string;
+    itemSpecificRemarks: string;
+    selectedRecordCopy: CaSuprecPopDetailDTO;
     gridDataCopyBeforeInserting: CaSuprecPopDetailDTO[];
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
     caSupplierRecoveryGridHelper: GridHelper;

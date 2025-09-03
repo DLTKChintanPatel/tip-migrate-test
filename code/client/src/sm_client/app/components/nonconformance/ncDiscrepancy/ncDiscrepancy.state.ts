@@ -8,7 +8,7 @@ import { NcDiscrepancyComponent } from "./ncDiscrepancy.component";
 
   name: "app.nonconformance.ncdiscrepancy",
   url: "/ncdiscrepancy",
-  component: NcDiscrepancyComponent,
+  component: NcDiscrepancyComponent;
   params: {
     "ncData":             null,
     "autoDisplayPopup75": false,

@@ -16,16 +16,16 @@ import { ReassigneeFindFormComponent } from "src/sm_client/app/components/common
         CommonModule,
         FormsModule,
         GridComponent,
-        ReassigneeFindFormComponent,
+        ReassigneeFindFormComponent;
         TipProcessSubscriptionComponent
     ]
 })
 export class DmSubscriptionComponent {
-    dmSubscriptionGridContainer: string,
-    dmSubscriptionGridGenericName: string,
+    dmSubscriptionGridContainer: string;
+    dmSubscriptionGridGenericName: string;
     userData: any;
     @Input() vari: any;
-    parentInfo: DmSubscriptionParentInfo,
+    parentInfo: DmSubscriptionParentInfo;
     dmProcessSubscriptionDataSource: DmSubscriptionDataSource;
     @ViewChild(TipProcessSubscriptionComponent) processSubscriptionComponent: TipProcessSubscriptionComponent;
     constructor(private angularDataService: AngularDataService) {

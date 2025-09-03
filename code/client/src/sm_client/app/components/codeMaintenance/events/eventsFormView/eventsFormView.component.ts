@@ -25,23 +25,23 @@ import {dateToFrmtDateDetailedWithoutAmPm} from 'src/sm_client/app/utils/dateUti
     templateUrl: './eventsFormView.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ],})
 export class EventsFormViewComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    eventsFormViewService: EventsFormViewService,
-    domain: EventsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    eventsFormViewService: EventsFormViewService;
+    domain: EventsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     record: any;
 
-    auditGridListContainer: string,
-    auditGenericName: string,
-    auditGridListConfig: TipGridConfig<SnEventHist>,
-    gridHelper: GridHelper,
+    auditGridListContainer: string;
+    auditGenericName: string;
+    auditGridListConfig: TipGridConfig<SnEventHist>;
+    gridHelper: GridHelper;
     auditGridData: SnEventHistarray;
 
-    firstLoad: boolean,
-    auditGridSettings: any,
+    firstLoad: boolean;
+    auditGridSettings: any;
     recordViewOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

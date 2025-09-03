@@ -46,31 +46,31 @@ interface CmApprovalsData extends CmData {
     templateUrl: './cmApprovals.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]    
 })
 export class CmApprovalsComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cmData: CmApprovalsData,
-    cmRecord: ExtendedCmRecord,
-    cmPwadmin: CmPwadmin,
-    currentRevision: string,
-    cmType: CmTypeHist,
-    isStatusViewOnly: boolean,
-    cmApprovalsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    cmApprovalsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    cmApprovalsGridHelper: GridHelper,
-    cmApprovalsGridConfig: TipGridConfig<CmAppr>,
-    cmApprovalsGridData: CmAppr[],
-    selectedRowData: CmAppr,
-    approvalGridFirstLoad: boolean,
-    commentsAttachSettings: TipAttachmentSettings,
-    updateCommentsAttachSettings: TipAttachmentSettings,
-    previousDescriptionText: string,
-    previousAttachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent,
-    ApprUserName: string,
-    ApprPassword: string,
-    addApprovalGrp: boolean,
+    cmData: CmApprovalsData;
+    cmRecord: ExtendedCmRecord;
+    cmPwadmin: CmPwadmin;
+    currentRevision: string;
+    cmType: CmTypeHist;
+    isStatusViewOnly: boolean;
+    cmApprovalsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    cmApprovalsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    cmApprovalsGridHelper: GridHelper;
+    cmApprovalsGridConfig: TipGridConfig<CmAppr>;
+    cmApprovalsGridData: CmAppr[];
+    selectedRowData: CmAppr;
+    approvalGridFirstLoad: boolean;
+    commentsAttachSettings: TipAttachmentSettings;
+    updateCommentsAttachSettings: TipAttachmentSettings;
+    previousDescriptionText: string;
+    previousAttachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent;
+    ApprUserName: string;
+    ApprPassword: string;
+    addApprovalGrp: boolean;
     thisContext: CmApprovalsComponent = this;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();

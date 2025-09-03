@@ -30,26 +30,26 @@ interface ExtendedRskTypeCaTypeRel extends RskTypeCaTypeRel {
     templateUrl: './rskTypeRelCaType.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class RskTypeRelCaType extends RskTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ExtendedRskTypeCaTypeRel, RskTypeDomain, RskTypeRelCaTypeService> {
 
-    selectedRelationIndex: number,
-    selectedRelation: ExtendedRskTypeCaTypeRel,
-    selectedRelationOriginalData: ExtendedRskTypeCaTypeRel,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: ExtendedRskTypeCaTypeRel[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<ExtendedRskTypeCaTypeRel>,
-    gridContainer: string,
-    gridContainerGenericName: string,
-    riskImpactList: string[],
+    selectedRelationIndex: number;
+    selectedRelation: ExtendedRskTypeCaTypeRel;
+    selectedRelationOriginalData: ExtendedRskTypeCaTypeRel;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: ExtendedRskTypeCaTypeRel[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<ExtendedRskTypeCaTypeRel>;
+    gridContainer: string;
+    gridContainerGenericName: string;
+    riskImpactList: string[];
     caTypeList: CaType[];
     @ViewChild("rskTypeRelCaTypeGrid") dataGrid: GridComponent;
 

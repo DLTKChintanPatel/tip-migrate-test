@@ -29,7 +29,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipTrimSpaceModule,
         GridModule,
         TipAttributeDirectivesModule,
-        TipQaUiModule,
+        TipQaUiModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         AssetFamilyFindFormModule, AssetNumberFindFormModule,

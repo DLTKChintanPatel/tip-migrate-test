@@ -47,7 +47,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     SupplierFindFormComponent,
     CustomerFindFormComponent,
     PartNumberFindFormComponent,
-    AssetFamilyFindFormComponent,
+    AssetFamilyFindFormComponent;
     StockRoomLocFindFormComponent
   ]
 })
@@ -56,30 +56,30 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<AssetNumberFindFormResponseType>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     gtDataReadOnly: boolean = false;
     isForTransfer: boolean = false;
-    toggleBtn: number,
-    clearObject: ClearObjectDataType,
-    statusCodeGridContainer: string,
-    statusCodeGridConfig: TipGridConfig<any>,
-    assetNumberTreeListConfig: TipTreeListConfig<any>,
-    statusCodeList: GtStatus[],
-    fixedStatusList: string[],
+    toggleBtn: number;
+    clearObject: ClearObjectDataType;
+    statusCodeGridContainer: string;
+    statusCodeGridConfig: TipGridConfig<any>;
+    assetNumberTreeListConfig: TipTreeListConfig<any>;
+    statusCodeList: GtStatus[];
+    fixedStatusList: string[];
     selectedRows: GtMaster[] | GtTransUseInfoObj[],
-    partNumberMRUValues: string[],
-    supplierMRUValues: string[],
-    customerMRUValues: string[],
+    partNumberMRUValues: string[];
+    supplierMRUValues: string[];
+    customerMRUValues: string[];
     isToolRecording: boolean = false;
-    findFormLoaded: FindFormLoadedType,
+    findFormLoaded: FindFormLoadedType;
     assetNumberListGridData: GtMaster[] | GtTransUseInfoObj[],
-    assetNumberListGridContainer: string,
-    toolNumbersToIdMap: any,
+    assetNumberListGridContainer: string;
+    toolNumbersToIdMap: any;
     isQueryClicked: boolean = false;
     @ViewChild(AssetCategoryFindFormComponent) assetCategoryFindFormComponent : AssetCategoryFindFormComponent;
     @ViewChild(SupplierFindFormComponent) supplierFindFormComponent : SupplierFindFormComponent;
@@ -108,11 +108,11 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
 
     initiateFindformLoader() {
         this.findFormLoaded = {
-            assetCategoryFindForm: false,
-            assetFamilyFindForm: false,
-            customerFindForm: false,
-            partNumberFindForm: false,
-            stockRoomLocFindForm: false,
+            assetCategoryFindForm: false;
+            assetFamilyFindForm: false;
+            customerFindForm: false;
+            partNumberFindForm: false;
+            stockRoomLocFindForm: false;
             supplierFindForm: false
         }
     }

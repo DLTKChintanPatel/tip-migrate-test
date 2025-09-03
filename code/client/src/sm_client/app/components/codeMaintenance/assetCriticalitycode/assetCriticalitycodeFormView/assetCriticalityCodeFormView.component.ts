@@ -18,16 +18,16 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     GenericCodeMaintenanceFormViewComponent,
-    FormsModule,
+    FormsModule;
     CommonModule
   ]
 })
 export class AssetCriticalityCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    domain: AssetCriticalityCodeDomain,
-    navigationService: NavigationService,
-    record: GtToolCriticalityResponseDTO,
-    vari: any[],
+    angularDataService: AngularDataService;
+    domain: AssetCriticalityCodeDomain;
+    navigationService: NavigationService;
+    record: GtToolCriticalityResponseDTO;
+    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     priorityArray: string[];

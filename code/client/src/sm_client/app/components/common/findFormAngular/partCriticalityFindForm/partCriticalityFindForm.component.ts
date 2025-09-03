@@ -21,7 +21,7 @@ import { FindFormPartCriticalityResponseDTO } from 'src/sm_client/app/common/dat
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent,        
+        FindFormButtonRowComponent;
         FormsModule
     ]
 })
@@ -31,10 +31,10 @@ export class PartCriticalityFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<PartCriticalityFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: PartCriticalityFindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: PartCriticalityFindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

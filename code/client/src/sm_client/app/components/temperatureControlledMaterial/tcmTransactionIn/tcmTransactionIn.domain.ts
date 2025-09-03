@@ -7,11 +7,11 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
     providedIn: 'root'
 })
 export class TcmTransactionInDomain implements DomainInterface {
-    userData: any,
-    supplierRestrictionObj: SupplierRestrictionObj,
-    supplierRestricted: boolean,
-    mapSource: any,
-    gtLocationList: GtLocationResponseDTO[],
+    userData: any;
+    supplierRestrictionObj: SupplierRestrictionObj;
+    supplierRestricted: boolean;
+    mapSource: any;
+    gtLocationList: GtLocationResponseDTO[];
     gridSettings: any;
 
     constructor() { };

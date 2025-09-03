@@ -83,141 +83,141 @@ import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components
         OperationFindFormComponent,
         SerialAssignFindFormComponent,
         WorkOrderFindFormComponent,
-        ReceiverFindFormComponent,
+        ReceiverFindFormComponent;
         TipSfeIncompleteOperationComponent
     ],})
 export class TcDetail extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit{
-    stateParams: any,
-    isTcDetailFromChange: boolean,
-    enableTcLowerApply: boolean,
-    tcLowerAuditGridGenericName: string,
-    tcLowerAuditGridContainer: string,
-    tcLowerLevelConfigGenericName: string,
-    tcLowerLevelGridContainer: string,
-    tcUpperLevelAuditGridGenericName: string,
-    tcUpperLevelAuditGridContainer: string,
-    tcUpperLevelAuditList: SnUpperLevelDTO[],
-    deletedLowerLevelList: any[],
-    snLowerLevelEntry: any,
-    isOperationalizedBom: boolean,
+    stateParams: any;
+    isTcDetailFromChange: boolean;
+    enableTcLowerApply: boolean;
+    tcLowerAuditGridGenericName: string;
+    tcLowerAuditGridContainer: string;
+    tcLowerLevelConfigGenericName: string;
+    tcLowerLevelGridContainer: string;
+    tcUpperLevelAuditGridGenericName: string;
+    tcUpperLevelAuditGridContainer: string;
+    tcUpperLevelAuditList: SnUpperLevelDTO[];
+    deletedLowerLevelList: any[];
+    snLowerLevelEntry: any;
+    isOperationalizedBom: boolean;
     snUpperLevelFilter: any = {};
-    oldSnUpperLevelFilter: any,
+    oldSnUpperLevelFilter: any;
     snUpperLevel: any = {};
-    tcLowerLevelList: TcLowerLevel[],
-    tcModifiedLowerLevelList: any[],
-    isUpperLevelCommentsChange: boolean,
-    otherFilter: any,
-    sortableObptions3: any,
-    snSetupObj: SnSetupDTO,
-    snPwadmin: SnPwadmin,
-    opStepSub: boolean,
-    tiOnly: boolean,
-    tiMissing: boolean,
-    partNumFilter: string,
-    workOrderMRUValues: any,
-    receiverNumberMRUValues: any,
-    warningMessageYesNo: string,
-    allowShowConfirmRow: boolean,
-    savedEnableConfirmRow: boolean,
-    enableConfirmRow: any,
-    showConfirmRow: any,
-    showUnconfirmRow: boolean,
-    uidLowerEnabled: boolean,
-    uidUpperEnabled: boolean,
-    targetRow: TcLowerLevel,
-    isFromUIConfig: boolean,
-    stateName: string,
-    snParamsDomain: any,
-    gridCanEdit: boolean,
-    userCanEditLower: boolean,
-    selectBOMPartRevContainer: string,
-    tcLowerAuditList: LowerLevelResponseDTO[],
-    nextId: number,
-    upperLevelAuditComments: string,
-    lowerLevelAuditComments: string,
-    tcLowerLevelGridConfig: TipGridConfig<any>,
-    bomPartRevGridConfig: TipGridConfig<any>,
-    confirmRowButtonClicked: boolean,
-    self: any,
-    upperLevelAuditTextArea: any,
-    lowerLevelAuditTextArea: any,
-    upperLevelAuditAttachSettings: any,
-    lowerLevelAuditAttachSettings: any,
-    upperLevelFilterElements: any,
-    lowerLevelEntryElements: any,
-    configurationComplete: any,
-    isScreenViewOnly: any,
-    upperLevelTextArea: any,
-    lowerLevelTextArea: any,
-    upperLevelAttachSettings: any,
-    lowerLevelAttachSettings: any,
-    currentLowerRecord: any,
-    lowerRowData: any,
-    currentLowerRecordOrig: TcLowerLevel,
-    lowerGridResults: any,
-    customEditField: any,
-    oldDataForCancel: any,
-    oldLlSerialNumber: any,
-    evaluatedLowerRecord: TcLowerLevel,
-    isTcLowerUpdated: boolean,
-    latestSnUpperLevel: any,
-    errorMessageKeyValue: string,
-    tcUpperLevelAuditGridConfig: TipGridConfig<any>,
-    tcLowerAuditGridConfig: TipGridConfig<any>,
-    deviceApprovalListGridConfig: TipGridConfig<any>,
-    deviceApprovalListGridData: any,
-    isSerialized: boolean,
-    selectedRow: any,
-    password: string,
-    filterLockedUpperLevels: any[],
-    failedOpCodeList: any[],
-    warningMessage: string,
+    tcLowerLevelList: TcLowerLevel[];
+    tcModifiedLowerLevelList: any[];
+    isUpperLevelCommentsChange: boolean;
+    otherFilter: any;
+    sortableObptions3: any;
+    snSetupObj: SnSetupDTO;
+    snPwadmin: SnPwadmin;
+    opStepSub: boolean;
+    tiOnly: boolean;
+    tiMissing: boolean;
+    partNumFilter: string;
+    workOrderMRUValues: any;
+    receiverNumberMRUValues: any;
+    warningMessageYesNo: string;
+    allowShowConfirmRow: boolean;
+    savedEnableConfirmRow: boolean;
+    enableConfirmRow: any;
+    showConfirmRow: any;
+    showUnconfirmRow: boolean;
+    uidLowerEnabled: boolean;
+    uidUpperEnabled: boolean;
+    targetRow: TcLowerLevel;
+    isFromUIConfig: boolean;
+    stateName: string;
+    snParamsDomain: any;
+    gridCanEdit: boolean;
+    userCanEditLower: boolean;
+    selectBOMPartRevContainer: string;
+    tcLowerAuditList: LowerLevelResponseDTO[];
+    nextId: number;
+    upperLevelAuditComments: string;
+    lowerLevelAuditComments: string;
+    tcLowerLevelGridConfig: TipGridConfig<any>;
+    bomPartRevGridConfig: TipGridConfig<any>;
+    confirmRowButtonClicked: boolean;
+    self: any;
+    upperLevelAuditTextArea: any;
+    lowerLevelAuditTextArea: any;
+    upperLevelAuditAttachSettings: any;
+    lowerLevelAuditAttachSettings: any;
+    upperLevelFilterElements: any;
+    lowerLevelEntryElements: any;
+    configurationComplete: any;
+    isScreenViewOnly: any;
+    upperLevelTextArea: any;
+    lowerLevelTextArea: any;
+    upperLevelAttachSettings: any;
+    lowerLevelAttachSettings: any;
+    currentLowerRecord: any;
+    lowerRowData: any;
+    currentLowerRecordOrig: TcLowerLevel;
+    lowerGridResults: any;
+    customEditField: any;
+    oldDataForCancel: any;
+    oldLlSerialNumber: any;
+    evaluatedLowerRecord: TcLowerLevel;
+    isTcLowerUpdated: boolean;
+    latestSnUpperLevel: any;
+    errorMessageKeyValue: string;
+    tcUpperLevelAuditGridConfig: TipGridConfig<any>;
+    tcLowerAuditGridConfig: TipGridConfig<any>;
+    deviceApprovalListGridConfig: TipGridConfig<any>;
+    deviceApprovalListGridData: any;
+    isSerialized: boolean;
+    selectedRow: any;
+    password: string;
+    filterLockedUpperLevels: any[];
+    failedOpCodeList: any[];
+    warningMessage: string;
     modifyTcRecord: any = {};
     itemMasterRec: any = {};
-    partSelectWarnMessage: string,
+    partSelectWarnMessage: string;
     newTcRecord: any = {};
-    currentState: string,
-    ulPartRevFromServer: any,
-    isTraceBomConfirmed: any,
-    specifyUseTraceBom: boolean,
+    currentState: string;
+    ulPartRevFromServer: any;
+    isTraceBomConfirmed: any;
+    specifyUseTraceBom: boolean;
     processReport:any = {};
-    skipValidation: boolean,
-    warningMessageYesNo2: string,
-    softWarningClickYes2: any,
-    softWarningClickNo2: any,
-    forModifyKeyData: boolean,
-    llPartNumberFindFormOpened: boolean,
-    lowerLevelToSet: any,
-    serialAssignListGridData: any,
-    receiverFindFromLowerLevelGrid: boolean,
-    woFindFromLowerLevelGrid: boolean,
-    warningMessage2: string,
-    warningMessageYesNo3: string,
-    snBOMUpperList: any[],
-    showInspectionText: boolean,
-    upperLevelUidForm: any,
-    adminDrawerView: TipQaUiElement[],
+    skipValidation: boolean;
+    warningMessageYesNo2: string;
+    softWarningClickYes2: any;
+    softWarningClickNo2: any;
+    forModifyKeyData: boolean;
+    llPartNumberFindFormOpened: boolean;
+    lowerLevelToSet: any;
+    serialAssignListGridData: any;
+    receiverFindFromLowerLevelGrid: boolean;
+    woFindFromLowerLevelGrid: boolean;
+    warningMessage2: string;
+    warningMessageYesNo3: string;
+    snBOMUpperList: any[];
+    showInspectionText: boolean;
+    upperLevelUidForm: any;
+    adminDrawerView: TipQaUiElement[];
     upperLevelView: TipQaUiElement[] = [],
-    lowerLevelView: TipQaUiElement[],
+    lowerLevelView: TipQaUiElement[];
     lookUpUIElementById: Map<any,any>;
-    customElementData: any,
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    sortableOptionsUpperLevelView: any,
-    sortableOptionsLowerLevelView: any,
-    receiving: boolean,
-    updating: boolean,
-    movedFromView: string,
+    customElementData: any;
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsUpperLevelView: any;
+    sortableOptionsLowerLevelView: any;
+    receiving: boolean;
+    updating: boolean;
+    movedFromView: string;
     operationFindFormParams: {};
-    requiredCustomElementWarningMessage: any,
-    onlyToleranceVal: any,
-    toleranceValidationWarningMessages: any,
-    onlyRequiredVal: any,
-    tcLowerLevelListGridHelper: GridHelper,
-    deviceApprovalListGridGenericName: string,
-    deviceApprovalListGridContainer: string,
-    recordSaved: any,
+    requiredCustomElementWarningMessage: any;
+    onlyToleranceVal: any;
+    toleranceValidationWarningMessages: any;
+    onlyRequiredVal: any;
+    tcLowerLevelListGridHelper: GridHelper;
+    deviceApprovalListGridGenericName: string;
+    deviceApprovalListGridContainer: string;
+    recordSaved: any;
     oldTcLowerLevel: TcLowerLevel;
     thisContext = this;
     recordLockIsProcessing: boolean = false;
@@ -292,7 +292,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
      @ViewChild('shelfLifeUpdateModal', { static: false }) shelfLifeUpdateModal: ElementRef;
      @ViewChild('stockRoomLocation', { static: false }) stockRoomLocationField: ElementRef;
      @ViewChild('incompleteOpModalTcDetail') incompleteOpModalTcDetail: ElementRef;
-     incompleteOpCodeGridId: string,
+     incompleteOpCodeGridId: string;
      priorOpNotCompletedMsg: string;
 
      @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
@@ -1247,7 +1247,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             superOnContentReady( e );
 
             this.domain.tcLowerLevelListGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             })
             this.domain.tcLowerLevelListGridDataSource.applyFilterAndSortingChanges(e.component, {

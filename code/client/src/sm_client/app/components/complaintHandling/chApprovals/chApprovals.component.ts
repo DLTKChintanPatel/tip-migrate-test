@@ -53,50 +53,50 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './chApprovals.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]    
 })
 export class ChApprovalsComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
-    stateParams: any,
-    fromState: string,
-    siState: string,
-    processClick: boolean,
-    chApprovalsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    chApprovalsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    chApprovalsGridData: ChAppr[],
-    currentRevision: string,
-    parentScope: ChApprovalsComponent,
-    internalUser: boolean,
-    chApprovalsGridCanEdit: boolean,
-    chApprovalsGridConfig: TipGridConfig<ChAppr>,
-    messageDialogBoxService: MessageDialogBoxService,
-    chApprovalsGridHelper: GridHelper,
+    stateParams: any;
+    fromState: string;
+    siState: string;
+    processClick: boolean;
+    chApprovalsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    chApprovalsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    chApprovalsGridData: ChAppr[];
+    currentRevision: string;
+    parentScope: ChApprovalsComponent;
+    internalUser: boolean;
+    chApprovalsGridCanEdit: boolean;
+    chApprovalsGridConfig: TipGridConfig<ChAppr>;
+    messageDialogBoxService: MessageDialogBoxService;
+    chApprovalsGridHelper: GridHelper;
     loginIdGridHelper: GridHelper;
     @ViewChild('approvalsGrid') chApprovalsDataGrid: GridComponent;
     @ViewChild('loginIdGrid') loginIdDataGrid: GridComponent;
-    chPwAdmin: ChPwadmin,
-    chApprovalsDataSource: TipGridDataSource<ChAppr>,
-    apprUserName: string,
-    commentsAttachSettings: TipAttachmentSettings,
-    updatecommentsAttachSettings: TipAttachmentSettings,
-    addApprovalGrp: boolean,
-    isStatusViewOnly: boolean,
-    selectedRowData: ChAppr,
-    chRowData: ChAppr,
-    navigationService: NavigationService,
-    descriptionText: string,
-    nextStatusAssignee: string,
-    loginIdGridData: GApprGroupsToLoginRel[],
-    loginIdGridConfig: TipGridConfig<any>,
-    loginIdGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    doProcessToNextStatus: boolean,
-    nextOrder: number,
-    infoMessage: string,
-    markAsApprovalMsg: string,
-    assignToTemp: string,
-    apprPassword: string,
+    chPwAdmin: ChPwadmin;
+    chApprovalsDataSource: TipGridDataSource<ChAppr>;
+    apprUserName: string;
+    commentsAttachSettings: TipAttachmentSettings;
+    updatecommentsAttachSettings: TipAttachmentSettings;
+    addApprovalGrp: boolean;
+    isStatusViewOnly: boolean;
+    selectedRowData: ChAppr;
+    chRowData: ChAppr;
+    navigationService: NavigationService;
+    descriptionText: string;
+    nextStatusAssignee: string;
+    loginIdGridData: GApprGroupsToLoginRel[];
+    loginIdGridConfig: TipGridConfig<any>;
+    loginIdGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    doProcessToNextStatus: boolean;
+    nextOrder: number;
+    infoMessage: string;
+    markAsApprovalMsg: string;
+    assignToTemp: string;
+    apprPassword: string;
     previousAttachmentGrp: number;
     @ViewChild("instructionsMemo") instructionsMemoComponent: DxHtmlEditorComponent;
     @ViewChild("instructionsMemoForModal") instructionsMemoForModalComponent: DxHtmlEditorComponent;
@@ -1134,7 +1134,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
             .loadComponent().then(element => {
                 element.showInfoDrilldown(caption, {
                     drilldownType,
-                    drilldownValue: drilldownValue,
+                    drilldownValue: drilldownValue;
                     businessUnit: this.userData.businessUnit
                 });
             });

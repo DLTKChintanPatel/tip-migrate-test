@@ -20,11 +20,11 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class TraceableElementTransactionsList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    traceableElementTransactionsListService: TraceableElementTransactionsListService,
-    domain: TraceableElementTransactionsDomain,
-    sfeDomain: ShopFloorExecutionDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    traceableElementTransactionsListService: TraceableElementTransactionsListService;
+    domain: TraceableElementTransactionsDomain;
+    sfeDomain: ShopFloorExecutionDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TraceElemTransactionsQueryResponseObj> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

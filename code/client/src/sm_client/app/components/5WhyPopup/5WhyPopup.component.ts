@@ -23,7 +23,7 @@ import { WhyPopUpAuditComponent } from '../5WhyPopupAudit/5whyAuditTrail.compone
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         DxHtmlEditorModule
     ]    
 })
@@ -32,9 +32,9 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     @Input() modalTitle: string;
     @Input() moduleType: any;
 	@Output() onOkClicked = new EventEmitter<void>();
-    angularDataService: AngularDataService,
-    userData: any,
-    name: string,
+    angularDataService: AngularDataService;
+    userData: any;
+    name: string;
     popup5WhyData: Common5WhyPopupResponseDTO,
     screenIsViewOnly: boolean = false;
     @ViewChild('5WhyHTMLEditor1') fiveWhyHTMLEditor1: DxHtmlEditorComponent;
@@ -47,14 +47,14 @@ export class Popup5WhyComponent implements OnInit, AfterViewInit {
     @ViewChild(WhyPopUpAuditComponent) set fiveWhyPopUpInit(element: WhyPopUpAuditComponent) {
         this.auditTrailModal.componentSetter(element);
     }
-    caRecord: any,
-    caLineItem: any,
-    record: any,
-    lineItem: any,
-    moduleSn: number,
-    letter: string,
-    letterOrd: number,
-    isPreview: boolean,
+    caRecord: any;
+    caLineItem: any;
+    record: any;
+    lineItem: any;
+    moduleSn: number;
+    letter: string;
+    letterOrd: number;
+    isPreview: boolean;
     isRequired: boolean;
 
     constructor(public popup5WhyService: Popup5WhyService, public tipSharedService: TipSharedService) {   

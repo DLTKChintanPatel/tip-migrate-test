@@ -42,7 +42,7 @@ enum reportOptionEnum {
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule,
+        FormsModule;
         TipDownloadFileComponent
     ]    
 })
@@ -53,7 +53,7 @@ export class SupplierMasterComponent extends SupplierMasterCommonController impl
     @ViewChild(SupplierMasterAuditTrailComponent) set auditTrailModalInit(element: SupplierMasterAuditTrailComponent) {
         this.auditTrailModal.componentSetter(element);
     }
-    processReport: ProcessReportOption,
+    processReport: ProcessReportOption;
     smListForReport: SupplierListResultDTO[];
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public changeManagementService: SupplierMasterService, private router: Router) {

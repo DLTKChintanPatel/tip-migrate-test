@@ -33,16 +33,16 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
         TipDownloadFileComponent,
         TipInfoDrilldownComponent,
         PartNumberFindFormComponent,
-        SupplierFindFormComponent,
+        SupplierFindFormComponent;
         TipAuditTrailComponent
     ]
 })
 export class RiFai extends RiFaiCommonController implements OnInit, OnDestroy {
-    partNumberMRUValues: any,
-    supplierMRUValues: any,
-    warningMessage: string,
-    currentModified: boolean,
-    isNewRecord: boolean,
+    partNumberMRUValues: any;
+    supplierMRUValues: any;
+    warningMessage: string;
+    currentModified: boolean;
+    isNewRecord: boolean;
     faiWarningMessage: any;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();

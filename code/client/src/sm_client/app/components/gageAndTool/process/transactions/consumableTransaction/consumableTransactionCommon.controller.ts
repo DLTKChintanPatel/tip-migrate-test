@@ -9,7 +9,7 @@ import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/
 
 export class ConsumableTransactionCommonController extends BaseComponentController {
 
-    sortOptions: any,
+    sortOptions: any;
     filter: any;
 
     constructor(public name: string, public domain: ConsumableTransactionDomain, public tipSharedService: TipSharedService,

@@ -23,7 +23,7 @@ export class TcmWorkOrderRelationListService {
                 dataField: 'parentWorkOrder',
                 caption: lang["PARENT_WORK_ORDER"],
                 allowEditing: false
-            },
+            };
             {
                 alignment: 'center',
                 dataField: 'childWorkOrder',

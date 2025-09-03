@@ -8,7 +8,7 @@ import {WorkOrderType} from "./workOrderType.component";
 
     name: "app.codemaintenance.workordertype",
     url: "/workordertype",
-    component: WorkOrderType,
+    component: WorkOrderType;
     abstract: true
 };*/
 

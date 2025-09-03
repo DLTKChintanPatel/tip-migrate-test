@@ -8,7 +8,7 @@ import {Action} from './action.component';
 
   name: "app.codemaintenance.action",
   url: "/action",
-  component: Action,
+  component: Action;
   abstract: true
 };*/
 

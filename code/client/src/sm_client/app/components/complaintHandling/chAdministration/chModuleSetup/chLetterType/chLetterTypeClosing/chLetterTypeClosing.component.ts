@@ -19,19 +19,19 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
     templateUrl: './chLetterTypeClosing.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxHtmlEditorModule,        DxCheckBoxModule,        FormsModule
     ]    
 })
 
 export class ChLetterTypeClosing extends ChLetterTypeCommonController implements OnInit, OnDestroy, AfterViewInit{
-    chLetterTypeClosingService: ChLetterTypeClosingService,
-    angularDataService: AngularDataService,
-    domain: ChLetterTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    memoLoading: boolean,
+    chLetterTypeClosingService: ChLetterTypeClosingService;
+    angularDataService: AngularDataService;
+    domain: ChLetterTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    memoLoading: boolean;
     memoText: any;
 
     @ViewChild("htmlEditor") htmlEditor: DxHtmlEditorComponent;

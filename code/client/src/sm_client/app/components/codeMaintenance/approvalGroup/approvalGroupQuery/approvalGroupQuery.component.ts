@@ -19,15 +19,15 @@ import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/a
 	templateUrl: './approvalGroupQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 export class ApprovalGroupQueryComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy {
    
-    segmentName: string,
-    appliesToOperation: string,
-    appliesToNc: string,
+    segmentName: string;
+    appliesToOperation: string;
+    appliesToNc: string;
     appliesToRi: string;
 
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();

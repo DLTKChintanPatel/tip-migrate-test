@@ -20,16 +20,16 @@ import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/object
         CommonModule,
         RouterModule,        GridComponent,        RouterOutlet,
         RouterLink,
-        AngularSplitModule,
+        AngularSplitModule;
         GridModule
     ]
 })
 export class WorkInstructionStepRelationComponent extends WorkInstructionCommonController implements OnInit {
 
-    opListGridData: any,
-    opListGridContainer: string,
-    firstPaneVisible: boolean,
-    secondPaneVisible: boolean,
+    opListGridData: any;
+    opListGridContainer: string;
+    firstPaneVisible: boolean;
+    secondPaneVisible: boolean;
     opListGridConfig: any;
 
     @ViewChild('opListGridGrid') opListGridGrid : GridComponent

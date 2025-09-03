@@ -8,7 +8,7 @@ import { TipQaUiElement } from '../tip-qa-ui.types';
   templateUrl: './validation-setup.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ],})
 

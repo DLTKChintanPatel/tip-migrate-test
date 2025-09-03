@@ -39,21 +39,21 @@ import { RskCustomData } from "src/sm_client/app/common/dataservice/domain/rskCu
 import { prepareSingularMessage } from "../../utils/tipUtils";
 
 export class RiskManagementCommonController extends BaseComponentController {
-    rsksn: number,
-    messageDialogBoxService: MessageDialogBoxService,
-    angularDataService: AngularDataService,
-    focusId: string,
-    isFromUIConfig: boolean,
-    goingToStateWithoutSaving: string,
-    customElementData: any,
-    requireGroupForProcess: boolean,
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
-    dmWhereUsedDataChanged: boolean,
+    rsksn: number;
+    messageDialogBoxService: MessageDialogBoxService;
+    angularDataService: AngularDataService;
+    focusId: string;
+    isFromUIConfig: boolean;
+    goingToStateWithoutSaving: string;
+    customElementData: any;
+    requireGroupForProcess: boolean;
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
+    dmWhereUsedDataChanged: boolean;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    adminDrawerView: TipQaUiElement[],
-    zoomElement: TipQaUiElement,
-    zoomMemoForm: TipZoomMemoFormComponent,
+    adminDrawerView: TipQaUiElement[];
+    zoomElement: TipQaUiElement;
+    zoomMemoForm: TipZoomMemoFormComponent;
     BROADCAST_MESSAGES: any = {
         "CREATE_RSK": 'RSK_RECORD_CREATE',
         "SAVE_RSK": 'RSK_RECORD_SAVE',

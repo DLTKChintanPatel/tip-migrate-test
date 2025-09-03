@@ -17,7 +17,7 @@ import { ApprRejectQueryModule } from './apprRejectQuery/apprRejectQuery.module'
 
 @NgModule({
     imports: [
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         ApprRejectFormViewModule, ApprRejectListModule,

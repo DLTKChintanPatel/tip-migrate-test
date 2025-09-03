@@ -55,7 +55,7 @@ export class RiMasterRelationSamplingService {
                 dataField: 'useAsSamp',
                 caption: lang['RECORD_USED_IN_SAMPLING'],
                 allowEditing: true
-            },
+            };
             {
 				"id": 'riMasterRelationSamplingGrid3',
                 alignment: 'center',
@@ -63,28 +63,28 @@ export class RiMasterRelationSamplingService {
                 caption: lang['CURRENT_LEVEL'],
                 allowEditing: true
 
-            },
+            };
             {
 				"id": 'riMasterRelationSamplingGrid4',
                 alignment: 'center',
                 dataField: 'changeDirection',
                 caption: lang['CHANGE_DIRECTION'],
                 allowEditing: false
-            },
+            };
             {
 				"id": 'riMasterRelationSamplingGrid5',
                 alignment: 'center',
                 dataField: 'prevLevel',
                 caption: lang['PREVISOUS_LEVEL'],
                 allowEditing: false
-            },
+            };
             {
 				"id": 'riMasterRelationSamplingGrid6',
                 alignment: 'center',
                 dataField: 'changeId',
                 caption: lang['REVISED_BY'],
                 allowEditing: false
-            },
+            };
             {
 				"id": 'riMasterRelationSamplingGrid7',
                 alignment: 'center',
@@ -92,7 +92,7 @@ export class RiMasterRelationSamplingService {
                 caption: lang['DATE_REVISED'],
                 dataType: "date",
                 allowEditing: false
-            },
+            };
             {
 				"id": 'riMasterRelationSamplingGrid8',
                 alignment: 'center',
@@ -100,14 +100,14 @@ export class RiMasterRelationSamplingService {
                 caption: lang['REASON_CHANGED'],
                 allowEditing: true
 
-            },
+            };
             {
 				"id": 'riMasterRelationSamplingGrid9',
                 alignment: 'center',
                 dataField: 'currLvlRev',
                 caption: lang['CURRENT_LEVEL_REVISION'],
                 allowEditing: false
-            },
+            };
             {
 				"id": 'riMasterRelationSamplingGrid10',
                 alignment: 'center',

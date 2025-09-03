@@ -22,14 +22,14 @@ import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/compo
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, GridComponent]
 })
 export class RiSpecificCriteriaUsage extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy {
-    riSpecificCriteriaUsageService: RiSpecificCriteriaUsageService,
-    domain: RiSpecificCriteriaDomain,
+    riSpecificCriteriaUsageService: RiSpecificCriteriaUsageService;
+    domain: RiSpecificCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    riSpecificCriteriaUsageListGridConfig: TipGridConfig<any>,
-    riSpecificCriteriaUsageGridHelper: GridHelper,
-    riSpecificCriteriaUsageGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    riSpecificCriteriaUsageGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    riSpecificCriteriaUsageListGridConfig: TipGridConfig<any>;
+    riSpecificCriteriaUsageGridHelper: GridHelper;
+    riSpecificCriteriaUsageGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    riSpecificCriteriaUsageGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     riSpecificCriteriaUsage: RiCriteriaUsageDTO[];
 
     constructor(riSpecificCriteriaUsageService: RiSpecificCriteriaUsageService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService) {

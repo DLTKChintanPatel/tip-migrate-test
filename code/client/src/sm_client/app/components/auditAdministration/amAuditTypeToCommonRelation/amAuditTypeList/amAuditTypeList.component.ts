@@ -21,15 +21,15 @@ import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model
     imports: [GenericCodeMaintenanceListComponent]
   })
 export class AmAuditTypeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    amAuditTypeListService: AmAuditTypeListService,
-    domain: AmAuditTypeToCommonRelationDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    amAuditTypeListService: AmAuditTypeListService;
+    domain: AmAuditTypeToCommonRelationDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<AmType> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(amAuditTypeListService: AmAuditTypeListService, angularDataService: AngularDataService,
-        amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain,
+        amAuditTypeToCommonRelationDomain: AmAuditTypeToCommonRelationDomain;
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("amAuditTypeList", angularDataService, navigationService, amAuditTypeToCommonRelationDomain, tipSharedService);
 

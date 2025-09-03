@@ -7,8 +7,8 @@ import { AttachmentUpdateRequestDTO } from 'src/sm_client/app/common/dataservice
 import { ExtendedTipAttachment } from '../../tip-attachment-bar-core.component';
 
 export type TipAttachmentFileRef = {
-  name: string,
-  fileRef: File,
+  name: string;
+  fileRef: File;
   attachmentDTO: AttachmentUpdateRequestDTO
 }
 
@@ -18,7 +18,7 @@ export type TipAttachmentFileRef = {
   standalone: true
 })
 export class TipAttachmentBarFileInsertComponent implements OnInit {
-  @Input() settings: TipAttachmentSettings;
+  @Input() settings: TipAttachmentSettings,
   @Input() vari: any;
   @Input() attachments: ExtendedTipAttachment[];
   

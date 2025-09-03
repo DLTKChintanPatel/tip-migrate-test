@@ -20,16 +20,16 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
     ]
   })
 export class CapabilityCode extends BaseComponentController implements OnInit, OnDestroy{
-    capabilityCodeService: CapabilityCodeService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CapabilityCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    capabilityCodeService: CapabilityCodeService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CapabilityCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

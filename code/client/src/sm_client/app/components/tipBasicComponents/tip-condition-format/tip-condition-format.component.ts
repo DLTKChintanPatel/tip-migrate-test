@@ -20,7 +20,7 @@ import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
   templateUrl: './tip-condition-format.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ],})
 export class TipConditionFormatComponent implements AfterViewInit {
@@ -30,11 +30,11 @@ export class TipConditionFormatComponent implements AfterViewInit {
     @Input() currentDate: Date;
     @Output() onContentReady = new EventEmitter<ConditionFormatEvent>();
     @Output() onConditionUpdated = new EventEmitter<ConditionFormatEvent>();
-	userData: any,
+	userData: any;
 	showList: boolean = true;
-	setupParams: ConditionalFormatSetupResultDTO,
+	setupParams: ConditionalFormatSetupResultDTO;
 	columns: ConditionalFieldItem[] = [];
-    isNew: boolean,
+    isNew: boolean;
     warningMessage: string;
     @ViewChild('conditionFormatModal', { static: true }) conditionFormatModal: ElementRef;
 	@ViewChild(TipConditionFormatDetailComponent) conditionFormatDetailComponent: TipConditionFormatDetailComponent;

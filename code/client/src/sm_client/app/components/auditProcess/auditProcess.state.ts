@@ -8,7 +8,7 @@ import { AuditProcessComponent } from "./auditProcess.component";
 
     name: 'app.auditprocess',
     url: '/auditprocess',
-    component: AuditProcessComponent,
+    component: AuditProcessComponent;
     abstract: true
 }*/
 

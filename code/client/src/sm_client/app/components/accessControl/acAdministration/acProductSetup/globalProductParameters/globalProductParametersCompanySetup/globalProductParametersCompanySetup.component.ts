@@ -16,17 +16,17 @@ import {GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/app/components/common
 	templateUrl: './globalProductParametersCompanySetup.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class GlobalProductParametersCompanySetupComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
-	domain: GlobalProductParametersDomain,
+	domain: GlobalProductParametersDomain;
 	globalProductParametersCompanySetupService: GlobalProductParametersCompanySetupService;
 
-	gridContainer: string,
-	gridGenericName: string,
-	gridConfig: TipGridConfig<GSetupModule>,
+	gridContainer: string;
+	gridGenericName: string;
+	gridConfig: TipGridConfig<GSetupModule>;
 	gridHelper: GridHelper;
 	@ViewChild('clientModuleGrid') dataGrid: GridComponent;
 

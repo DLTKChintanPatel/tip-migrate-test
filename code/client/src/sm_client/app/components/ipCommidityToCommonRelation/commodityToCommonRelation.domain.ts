@@ -16,22 +16,22 @@ export type CommodityToCommonRelationDomainEventTypes = DomainEventTypes | "COMM
   providedIn: 'root'
 })
 export class IpCommodityToCommonRelationDomain extends EventQueueService<CommodityToCommonRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GCommCode, CommodityToCommonRelationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GCommCode) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GCommCode,
+    recordEdited: boolean;
+    currentSelectedRecord: GCommCode;
     originalGridData: (GCommCode) [],
-    newRecord: boolean,
-    queryData: QueryType,
-    userData: QueryType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    newQueryExecuted: boolean,
+    newRecord: boolean;
+    queryData: QueryType;
+    userData: QueryType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    newQueryExecuted: boolean;
     commodityToCriteriaData: IpCommodityToCommonCritResponseDTO[];
 
     constructor () {
@@ -72,11 +72,11 @@ export class IpCommodityToCommonRelationDomain extends EventQueueService<Commodi
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -183,11 +183,11 @@ export class IpCommodityToCommonRelationDomain extends EventQueueService<Commodi
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }

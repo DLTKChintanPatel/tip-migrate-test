@@ -32,31 +32,31 @@ import { NcTaskPlanTemplateLower } from 'src/sm_client/app/common/dataservice/do
     templateUrl: './ncTypeSetupTaskPlanTemplate.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]    
 })
 export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<TaskPlanTemplateForNcTypeDTO, NcTypeSetupDomain, NcTypeSetupTaskPlanTemplateService> {
 
-    domain: NcTypeSetupDomain,
-    relationService: NcTypeSetupTaskPlanTemplateService,
-    selectedRelationIndex: number,
-    selectedRelation: TaskPlanTemplateForNcTypeDTO,
-    selectedRelationOriginalData: TaskPlanTemplateForNcTypeDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: TaskPlanTemplateForNcTypeDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<TaskPlanTemplateForNcTypeDTO>,
-    gridContainer: string,
-    gridContainerGenericName: string,
-    taskPlanTemplateUpperGridContainer: string,
-    taskPlanTemplateLowerGridContainer: string,
-    ncTaskTemplateCodeAttachSettings: TipAttachmentSettings,
-    ncTaskTemplateCodeText : string,
+    domain: NcTypeSetupDomain;
+    relationService: NcTypeSetupTaskPlanTemplateService;
+    selectedRelationIndex: number;
+    selectedRelation: TaskPlanTemplateForNcTypeDTO;
+    selectedRelationOriginalData: TaskPlanTemplateForNcTypeDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: TaskPlanTemplateForNcTypeDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<TaskPlanTemplateForNcTypeDTO>;
+    gridContainer: string;
+    gridContainerGenericName: string;
+    taskPlanTemplateUpperGridContainer: string;
+    taskPlanTemplateLowerGridContainer: string;
+    ncTaskTemplateCodeAttachSettings: TipAttachmentSettings;
+    ncTaskTemplateCodeText : string;
     warningMessOkAction: Function;
     @ViewChild("ncTypeSetupTaskPlanTemplateGrid") dataGrid: GridComponent;
     @ViewChild("ncTypeTaskPlanCommentsEditor") ncTypeTaskPlanCommentsEditor: DxHtmlEditorComponent;
@@ -66,12 +66,12 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
     @ViewChild("ncTypeTaskPlanTemplateUpperGrid") ncTypeTaskPlanTemplateUpperGrid: GridComponent;
     @ViewChild("ncTypeTaskPlanTemplateLowerGrid") ncTypeTaskPlanTemplateLowerGrid: GridComponent;
 
-    warningMessage: string,
-    taskPlanTemplateLookupKey: any,
-    taskPlanTemplates: NcTaskPlanTemplateResponseDTO[],
-    taskPlanTemplateLower: NcTaskPlanTemplateLower[],
-    taskPlanTemplateUpper: NcTaskPlanTemplateUpper,
-    taskPlanTemplateUpperGridConfig: TipGridConfig<NcTaskPlanTemplateUpper>,
+    warningMessage: string;
+    taskPlanTemplateLookupKey: any;
+    taskPlanTemplates: NcTaskPlanTemplateResponseDTO[];
+    taskPlanTemplateLower: NcTaskPlanTemplateLower[];
+    taskPlanTemplateUpper: NcTaskPlanTemplateUpper;
+    taskPlanTemplateUpperGridConfig: TipGridConfig<NcTaskPlanTemplateUpper>;
     taskPlanTemplateLowerGridConfig: TipGridConfig<NcTaskPlanTemplateLower>;
 
     constructor(relationService: NcTypeSetupTaskPlanTemplateService, ncTypeSetupDomain: NcTypeSetupDomain, ncTypeSetupService: NcTypeSetupService, tipSharedService: TipSharedService, private router: Router) {

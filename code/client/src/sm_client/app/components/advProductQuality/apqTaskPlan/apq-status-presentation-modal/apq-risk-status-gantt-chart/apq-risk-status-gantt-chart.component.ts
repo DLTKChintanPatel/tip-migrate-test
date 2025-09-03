@@ -15,12 +15,12 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { ApqProcessHeaderInfo } from '../../../advProductQuality.domain';
 
 export interface ApqGanttTask extends TipGanttTask {
-    schedule?: string,
-    scheduleStatus?: string,
-    dateCompleted?: string,
-    dateExtended?: string,
-    daysRequired?: number,
-    dateActionDue?: string,
+    schedule?: string;
+    scheduleStatus?: string;
+    dateCompleted?: string;
+    dateExtended?: string;
+    daysRequired?: number;
+    dateActionDue?: string;
     dontAddSpike?: boolean
 }
 
@@ -32,26 +32,26 @@ export interface ApqGanttTask extends TipGanttTask {
         CommonModule,
         FormsModule,
         DxCheckBoxModule,
-        TipGanttComponent,
+        TipGanttComponent;
         TipDateFieldModule
     ]
 })
 export class ApqRiskStatusGanttChartComponent {
-    ganttContainer: string,
+    ganttContainer: string;
     chartVisible: boolean;
     enums = new Enums();
-    currentDbDate: Date,
+    currentDbDate: Date;
     parentIdxList: number[];
 
     @Input() lang: any;
 
     @ViewChild(TipGanttComponent) ganttComponent: TipGanttComponent;
-    apqRecordWithDetails: ApqProcessHeaderInfo,
-    apqTaskList: ApqTaskPlan[],
+    apqRecordWithDetails: ApqProcessHeaderInfo;
+    apqTaskList: ApqTaskPlan[];
     childTaskListMap: Map<number, ApqTaskPlan[]>;
-    ganttChartConfig: TipGanttConfig,
-    startDateOfRange: Date,
-    completionDateOfRange: Date,
+    ganttChartConfig: TipGanttConfig;
+    startDateOfRange: Date;
+    completionDateOfRange: Date;
     TIP_GANTT_THEME: { RED_AND_BLUE: string; BLACK_AND_BLUE: string; };
     constructor(private tipSharedService: TipSharedService) {
         this.ganttContainer = "APQ_RISK_STATUS_GANTT_CONTAINER";

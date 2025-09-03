@@ -19,7 +19,7 @@ import { DmTypeUiConfigDmParentDocumentModule } from './dmTypeUiConfigDmParentDo
     imports: [
         CommonModule,
         FormsModule,
-        LanguageOptionsModule,
+        LanguageOptionsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DmTypeUiConfigDmParentDocumentModule,

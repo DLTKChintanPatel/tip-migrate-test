@@ -66,7 +66,7 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
         AssetNumberFindFormComponent,
         SkillLevelFindFormComponent,
         WorkOrderTypeFindFormComponent,
-        TipInfoDrilldownComponent,
+        TipInfoDrilldownComponent;
         TipDateFieldComponent
     ]
 })
@@ -77,14 +77,14 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     workCenterMRUValues?: string[];
     customerNumberMRUValues?: string[];
 
-    workOrderStatusList: WoStatusType[],
+    workOrderStatusList: WoStatusType[];
     isFromWo: boolean;
 
-    fracasIdentifierList: any,
-    gWarehouseList: any[],
-    queryRouteType: any,
-    domain: WorkInstructionDomain,
-    stateParam: any,
+    fracasIdentifierList: any;
+    gWarehouseList: any[];
+    queryRouteType: any;
+    domain: WorkInstructionDomain;
+    stateParam: any;
     findFormParams: any;
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
@@ -809,6 +809,6 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
 }
 
 type WoStatusType = {
-    key: string,
+    key: string;
     display: string;
 }// Missing CommonModule export

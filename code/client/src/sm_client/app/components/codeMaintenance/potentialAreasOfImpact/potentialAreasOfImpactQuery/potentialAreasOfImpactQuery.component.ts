@@ -21,15 +21,15 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [
         GenericCodeMaintenanceComponent, 
         FormsModule, 
-        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryComponent;
     GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class PotentialAreasOfImpactQuery extends BaseComponentController {
-    potentialAreasOfImpactQueryService: PotentialAreasOfImpactQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: PotentialAreasOfImpactDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    potentialAreasOfImpactQueryService: PotentialAreasOfImpactQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: PotentialAreasOfImpactDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(potentialAreasOfImpactQueryService: PotentialAreasOfImpactQueryService, angularDataService: AngularDataService, 

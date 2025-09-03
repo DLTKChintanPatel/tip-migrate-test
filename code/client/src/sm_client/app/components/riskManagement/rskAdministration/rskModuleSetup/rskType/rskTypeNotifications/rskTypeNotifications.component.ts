@@ -14,7 +14,7 @@ import { RskTypeNotificationsService } from "./rskTypeNotifications.svc";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]    
 })

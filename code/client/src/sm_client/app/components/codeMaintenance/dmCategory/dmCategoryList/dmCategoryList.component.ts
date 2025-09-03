@@ -20,10 +20,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class DmCategoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    dmCategoryListService: DmCategoryListService,
-    domain: DmCategoryDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    dmCategoryListService: DmCategoryListService;
+    domain: DmCategoryDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<DmCategory> = {};
     messageDialogBoxService: MessageDialogBoxService;
 

@@ -35,30 +35,30 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         CommonModule,
         GridComponent,
         FormsModule,
-        GenericCodeMaintenanceQueryButtonRowComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent;
         LoginIdFindFormComponent
     ],})
 export class ProgramToPlanApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    programToPlanApprovalRelationFormViewService: ProgramToPlanApprovalRelationFormViewService,
-    domain: ProgramToPlanApprovalRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    multiSelectFormViewFindForm: boolean,
-    relationDataEdited: boolean,
-    programToPlanApprovalRelGridConfig: TipGridConfig<GdProgramToLoginDTO>,
-    programToPlanApprovalRelGridHelper: GridHelper,
-    selectedRelation: GdProgramToLoginDTO,
-    selectedRelationCopy: GdProgramToLoginDTO,
-    programToPlanApprovalRelationGridData: GdProgramToLoginDTO[],
-    originalProgramToPlanApprovalRelationGridData: GdProgramToLoginDTO[],
-    oldRecord: GdProgramToLoginDTO,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    selectedRelationIndex: number,
+    programToPlanApprovalRelationFormViewService: ProgramToPlanApprovalRelationFormViewService;
+    domain: ProgramToPlanApprovalRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    multiSelectFormViewFindForm: boolean;
+    relationDataEdited: boolean;
+    programToPlanApprovalRelGridConfig: TipGridConfig<GdProgramToLoginDTO>;
+    programToPlanApprovalRelGridHelper: GridHelper;
+    selectedRelation: GdProgramToLoginDTO;
+    selectedRelationCopy: GdProgramToLoginDTO;
+    programToPlanApprovalRelationGridData: GdProgramToLoginDTO[];
+    originalProgramToPlanApprovalRelationGridData: GdProgramToLoginDTO[];
+    oldRecord: GdProgramToLoginDTO;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    selectedRelationIndex: number;
     formViewGridkey: GdProgramToLoginDTO;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    programToPlanApprovalRelGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    programToPlanApprovalRelGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     programToPlanApprovalRelGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
 
@@ -302,7 +302,7 @@ export class ProgramToPlanApprovalRelationFormView extends BaseComponentControll
             }
         }
         return {
-            exists: exists,
+            exists: exists;
             params: params
         }
     }

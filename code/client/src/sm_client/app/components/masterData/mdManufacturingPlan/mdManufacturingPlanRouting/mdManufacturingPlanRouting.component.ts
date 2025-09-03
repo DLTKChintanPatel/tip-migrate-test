@@ -40,39 +40,39 @@ import { MdManufacturingPlanRoutingCommonController } from './MdManufacturingPla
         GridComponent,
         FormsModule,
         RouteCodeFindFormComponent,
-        OperationFindFormComponent,
+        OperationFindFormComponent;
         MassUpdateWorkOrderComponent
     ],  })
 export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
-    mdManufacturingPlanRoutingService: MdManufacturingPlanRoutingService,
-    continueModelGen: any[],
-    selectRouteStepsGridContainer: string,
-    domain: MdManufacturingPlanDomain,
-    planAccessType: string,
-    isBUOracleERPIntegrated: any,
-    angularDataservice: AngularDataService,
+    mdManufacturingPlanRoutingService: MdManufacturingPlanRoutingService;
+    continueModelGen: any[];
+    selectRouteStepsGridContainer: string;
+    domain: MdManufacturingPlanDomain;
+    planAccessType: string;
+    isBUOracleERPIntegrated: any;
+    angularDataservice: AngularDataService;
     tipSharedService !: TipSharedService;
-    messageDialogBoxService: MessageDialogBoxService,
-    selectFirstRouteHistory: boolean,
-    historyRouteCodeGridData: GRouteCode[],
-    historyRouteCodeGridContainer: string,
-    historyRouteCodeGridConfig: any,
-    historyOpStepsGridData: any[],
-    historyOpStepsGridContainer: string,
-    historyOpStepsGridConfig: any,
-    fromCopyPlan: boolean,
-    currentSelectedIndex: any,
-    defaultSelectAll: boolean,
+    messageDialogBoxService: MessageDialogBoxService;
+    selectFirstRouteHistory: boolean;
+    historyRouteCodeGridData: GRouteCode[];
+    historyRouteCodeGridContainer: string;
+    historyRouteCodeGridConfig: any;
+    historyOpStepsGridData: any[];
+    historyOpStepsGridContainer: string;
+    historyOpStepsGridConfig: any;
+    fromCopyPlan: boolean;
+    currentSelectedIndex: any;
+    defaultSelectAll: boolean;
     launchExternalTypeList: string[] | null,
-    selectRouteStepsGridData: any,
-    originalSelectCopySteps: any,
-    saveCopyStepsGridData: any,
-    selectRouteStepsGridConfig: any,
-    hasEditedSelectedStep: boolean,
-    currentSelectedStep: any,
-    enableEditOption: boolean,
-    selectRouteStepsGridGenericName: string,
-    selectRouteStepGridHelper: GridHelper,
+    selectRouteStepsGridData: any;
+    originalSelectCopySteps: any;
+    saveCopyStepsGridData: any;
+    selectRouteStepsGridConfig: any;
+    hasEditedSelectedStep: boolean;
+    currentSelectedStep: any;
+    enableEditOption: boolean;
+    selectRouteStepsGridGenericName: string;
+    selectRouteStepGridHelper: GridHelper;
     mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
 
     @ViewChild('selectRouteStepGrid') selectRouteStepGrid: GridComponent;

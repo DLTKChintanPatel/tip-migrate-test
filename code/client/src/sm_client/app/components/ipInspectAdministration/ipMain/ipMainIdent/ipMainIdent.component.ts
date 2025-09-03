@@ -64,29 +64,29 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         GridComponent,
         CustomerFindFormComponent,
         ProgramFindFormComponent,
-        ProjectFindFormComponent,
+        ProjectFindFormComponent;
         SupplierFindFormComponent
     ]    
 })
 export class IpMainIdentComponent extends IpMainCommonController implements OnInit, OnDestroy {
 
-    inspectionIdentProcessCodeGridContainer: string,
-    criticalView: TipQaUiElement[],
-    adminDrawerView: any,
-    idSwitch: string,
-    myType: IpType,
-    disableProcessCodeDelete: boolean,
-    inspectionIdentProcessCodeGridConfig: TipGridConfig<IpRecordToProcDTO>,
+    inspectionIdentProcessCodeGridContainer: string;
+    criticalView: TipQaUiElement[];
+    adminDrawerView: any;
+    idSwitch: string;
+    myType: IpType;
+    disableProcessCodeDelete: boolean;
+    inspectionIdentProcessCodeGridConfig: TipGridConfig<IpRecordToProcDTO>;
     lookUpCreateElementById:  Map<string|number, TipQaUiElement>;
-    selectedProcessCodeIndex: number,
-    ynSelect: string,
-    ipInspectYesNoMessage: string,
-    workOrderModified: boolean,
-    validData: boolean,
-    element: any,
-    auditTrailWarningMessage: string,
-    processCodeEditing: boolean,
-    sortableOptionsCriticalView: TipUiSortableOptions,
+    selectedProcessCodeIndex: number;
+    ynSelect: string;
+    ipInspectYesNoMessage: string;
+    workOrderModified: boolean;
+    validData: boolean;
+    element: any;
+    auditTrailWarningMessage: string;
+    processCodeEditing: boolean;
+    sortableOptionsCriticalView: TipUiSortableOptions;
     lookUpParams: any = {};
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

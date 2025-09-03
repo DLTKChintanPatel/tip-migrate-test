@@ -17,14 +17,14 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent;
     GenericCodeMaintenanceTabsComponent
   ]
     
   })
 export class NcTaskPlanTemplate extends BaseComponentController implements OnInit, OnDestroy{
-    angularDataService: AngularDataService,
-    vari: any[],
+    angularDataService: AngularDataService;
+    vari: any[];
     domain: NcTaskPlanTemplateDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

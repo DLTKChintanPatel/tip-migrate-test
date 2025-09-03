@@ -19,7 +19,7 @@ import { WOPickListComponent } from "./woPickList.component";
         CommonModule,
         FormsModule,
         DxCheckBoxModule,
-        GridModule,
+        GridModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         WOPickListComponent

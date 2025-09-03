@@ -17,13 +17,13 @@ import { ProcedureToCommonRelationCommonController } from './procedureToCommonRe
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]
 })
 export class ProcedureToCommonRelation extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy{
-    procedureToCommonRelationService: ProcedureToCommonRelationService,
-    angularDataService: AngularDataService,
+    procedureToCommonRelationService: ProcedureToCommonRelationService;
+    angularDataService: AngularDataService;
     domain: ProcedureToCommonRelationDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

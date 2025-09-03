@@ -8,7 +8,7 @@ import { SourceNcCriteriaSelectComponent } from "./sourceNcCriteriaSelect.compon
 
   name: "app.sourceinspection.sourcenccriteriaselect",
   url: "/sourcenccriteriaselect",
-  component: SourceNcCriteriaSelectComponent,
+  component: SourceNcCriteriaSelectComponent;
   params: { data: null }     
 };*/
 

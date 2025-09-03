@@ -20,7 +20,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         CommonModule,
         FormsModule,
         TipAttachmentBarModule,
-        DxHtmlEditorModule,
+        DxHtmlEditorModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         GridModule,

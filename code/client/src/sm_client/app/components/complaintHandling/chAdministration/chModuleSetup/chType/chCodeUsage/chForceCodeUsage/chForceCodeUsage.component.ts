@@ -16,7 +16,7 @@ import { ChForceCodeUsageService } from './chForceCodeUsage.service';
     templateUrl: './chForceCodeUsage.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]    
 })

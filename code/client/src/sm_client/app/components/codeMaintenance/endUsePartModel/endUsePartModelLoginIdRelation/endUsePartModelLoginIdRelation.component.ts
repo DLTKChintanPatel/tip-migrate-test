@@ -28,25 +28,25 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 	templateUrl: './endUsePartModelLoginIdRelation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class EndUsePartModelLoginIdRelation extends EndUsePartModelCommonController implements OnInit, OnDestroy {
-    endUsePartModelLoginIdRelationService: EndUsePartModelLoginIdRelationService,
-    domain: EndUsePartModelDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    endUsePartModelLoginRelationListGridContainer: string,
-    endUsePartModelLoginIdRelationListGridGenericName: string,
-    endUsePartModelLoginIdRelationListData: EndUsePartModelLoginRelationDTO[],
-    originalLoginIdRelationData: EndUsePartModelLoginRelationDTO[],
-    newRelation: boolean,
-    selectedRelationKey: EndUsePartModelLoginRelationDTO,
-    clickOkAction: any,
+    endUsePartModelLoginIdRelationService: EndUsePartModelLoginIdRelationService;
+    domain: EndUsePartModelDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    endUsePartModelLoginRelationListGridContainer: string;
+    endUsePartModelLoginIdRelationListGridGenericName: string;
+    endUsePartModelLoginIdRelationListData: EndUsePartModelLoginRelationDTO[];
+    originalLoginIdRelationData: EndUsePartModelLoginRelationDTO[];
+    newRelation: boolean;
+    selectedRelationKey: EndUsePartModelLoginRelationDTO;
+    clickOkAction: any;
     gridCanEdit: boolean;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    endUsePartModelLoginIdRelationListGridConfig: TipGridConfig<EndUsePartModelLoginRelationDTO>,
-    endUsePartModelLoginIdRelationGridHelper: GridHelper,
+    endUsePartModelLoginIdRelationListGridConfig: TipGridConfig<EndUsePartModelLoginRelationDTO>;
+    endUsePartModelLoginIdRelationGridHelper: GridHelper;
     loginIdKey: EndUsePartModelLoginRelationDTO;
     
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

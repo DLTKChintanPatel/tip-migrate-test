@@ -43,7 +43,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
         FormsModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,
-        GridModule,
+        GridModule;
         //child modules
         WorkInstructionQueryModule,
         WorkInstructionListModule,

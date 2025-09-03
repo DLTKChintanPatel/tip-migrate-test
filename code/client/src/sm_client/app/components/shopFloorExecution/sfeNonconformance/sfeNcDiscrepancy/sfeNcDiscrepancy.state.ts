@@ -8,10 +8,10 @@ import { NcDiscrepancyComponent } from "../../../nonconformance/ncDiscrepancy/nc
 
   name: 'app.shopfloorexecution.sfenonconformance.sfencdiscrepancy',
   url:  '/sfencdiscrepancy',
-  component: NcDiscrepancyComponent,
+  component: NcDiscrepancyComponent;
   params: {
     ncType : null,   //Used on create of new NC
-    ncsn: null,
+    ncsn: null;
     ncData: null
   }
 };*/

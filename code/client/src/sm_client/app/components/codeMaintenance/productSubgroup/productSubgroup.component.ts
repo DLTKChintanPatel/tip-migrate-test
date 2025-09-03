@@ -17,17 +17,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]
 })
 
 export class ProductSubgroup extends ProductSubgroupCommonController implements OnInit, OnDestroy{
-    productSubgroupService: ProductSubgroupService,
-    angularDataService: AngularDataService,
-    domain: ProductSubgroupDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    productSubgroupService: ProductSubgroupService;
+    angularDataService: AngularDataService;
+    domain: ProductSubgroupDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor(productSubgroupService: ProductSubgroupService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {

@@ -20,7 +20,7 @@ import { TipNodeViewModule } from "src/sm_client/app/components/tipBasicComponen
         FormsModule,
         TipTreeListModule,
         TipDownloadFileModule,
-        TipNodeViewModule,
+        TipNodeViewModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

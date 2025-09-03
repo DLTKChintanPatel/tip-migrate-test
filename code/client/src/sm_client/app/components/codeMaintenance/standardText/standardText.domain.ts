@@ -15,21 +15,21 @@ export type StandardTextDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class StandardTextDomain extends EventQueueService<StandardTextDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GStandardText, StandardTextDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GStandardText) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GStandardText,
+    recordEdited: boolean;
+    currentSelectedRecord: GStandardText;
     originalGridData: (GStandardText) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: QueryDataType; //Add properties, or create a separate type for queryData;
-    userData: QueryDataType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    userData: QueryDataType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     standardTextUpdated: boolean;
 
     constructor () {
@@ -50,11 +50,11 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -126,24 +126,24 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
         return {
             whoModified: userData.loginId,
             businessUnit: userData.businessUnit,
-            appliesToAmCriteriaValue: false,
-            appliesToAmResultValue: false,
-            appliesToChProductValue: false,
-            appliesToChComplaintValue: false,
-            appliesToChEvalValue: false,
-            appliesToChCauseValue: false,
-            appliesToChCloseValue: false,
-            appliesToGtCriteriaValue: false,
-            appliesToGtResultValue: false,
-            appliesToSnTestInspValue: false,
-            appliesToIpCriteriaValue: false,
-            appliesToIpResultValue: false,
-            appliesToIpFaiScopeValue: false,
-            appliesToRiCriteriaValue: false,
-            appliesToRiResultValue: false,
-            appliesToCaDiscrepancyValue: false,
-            appliesToCaCauseValue: false,
-            appliesToCaFollowupValue: false,
+            appliesToAmCriteriaValue: false;
+            appliesToAmResultValue: false;
+            appliesToChProductValue: false;
+            appliesToChComplaintValue: false;
+            appliesToChEvalValue: false;
+            appliesToChCauseValue: false;
+            appliesToChCloseValue: false;
+            appliesToGtCriteriaValue: false;
+            appliesToGtResultValue: false;
+            appliesToSnTestInspValue: false;
+            appliesToIpCriteriaValue: false;
+            appliesToIpResultValue: false;
+            appliesToIpFaiScopeValue: false;
+            appliesToRiCriteriaValue: false;
+            appliesToRiResultValue: false;
+            appliesToCaDiscrepancyValue: false;
+            appliesToCaCauseValue: false;
+            appliesToCaFollowupValue: false;
             standardTextComments: ''
         };
     }
@@ -182,11 +182,11 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }
@@ -194,7 +194,7 @@ export class StandardTextDomain extends EventQueueService<StandardTextDomainEven
 }
 
 type QueryDataType = GStandardText & {
-    active: boolean,
+    active: boolean;
     usingChildren: boolean;
     [key: string]: any;
 }

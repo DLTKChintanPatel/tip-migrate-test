@@ -18,17 +18,17 @@ import { ChToRelationReportRequestDTO } from "src/sm_client/app/common/dataservi
 	templateUrl: './chToNcRelation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         TipDownloadFileComponent,        FormsModule
     ]    
 })
 export class ChToNcRelation extends ChReportsCommonController implements OnInit, OnDestroy {
 
-    chToNcRelationService: ChToNcRelationService,
-    chNumberMRUValues: string[],
-    location: string,
-    showSql: boolean,
-    domain: ChReportsDomain,
+    chToNcRelationService: ChToNcRelationService;
+    chNumberMRUValues: string[];
+    location: string;
+    showSql: boolean;
+    domain: ChReportsDomain;
     findFormLoaded: {
         location: boolean
     } = { location: false }

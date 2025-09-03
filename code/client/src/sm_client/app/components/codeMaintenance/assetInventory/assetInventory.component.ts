@@ -19,17 +19,17 @@ import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 's
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule,
+        FormsModule;
         AssetNumberFindFormComponent
     ]
 })
 
 export class AssetInventory extends BaseComponentController implements OnInit, OnDestroy{
-    assetInventoryService: AssetInventoryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: AssetInventoryDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    assetInventoryService: AssetInventoryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AssetInventoryDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;

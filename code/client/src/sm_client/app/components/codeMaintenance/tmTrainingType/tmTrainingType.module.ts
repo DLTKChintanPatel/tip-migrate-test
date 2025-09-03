@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceHeaderButtonRowModule } from "src/sm_client/app/c
 
 @NgModule({
     imports: [
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         TmTrainingTypeQueryModule, TmTrainingTypeListModule,

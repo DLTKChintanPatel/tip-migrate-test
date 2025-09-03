@@ -22,7 +22,7 @@ import {WarehouseFindFormModule} from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         FormsModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DxCheckBoxModule,

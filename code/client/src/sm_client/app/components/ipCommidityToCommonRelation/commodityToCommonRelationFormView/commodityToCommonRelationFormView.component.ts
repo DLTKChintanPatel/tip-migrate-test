@@ -32,29 +32,29 @@ import { CommodityToCommonRelationService } from '../commodityToCommonRelation.s
         GridComponent,
         FormsModule,
         OperationFindFormComponent,
-        WarehouseFindFormComponent,
+        WarehouseFindFormComponent;
         CommonCriteriaFindFormComponent
     ]    
 })
 export class CommodityToCommonCriteria extends IpCommodityToCommonRelationController implements OnInit, OnDestroy {
-    commodityToCommonCriteriaService: CommodityToCommonCriteriaService,
-    angularDataService: AngularDataService,
-    domain: IpCommodityToCommonRelationDomain,
-    navigationService: NavigationService,
-    readOnly: boolean,
-    ipCommodityToCommonCriteriaGridData: IpCommodityToCommonCritResponseDTO[],
-    selectedRelation: IpCommodityToCommonCritResponseDTO,
-    selectedRelationCopy: IpCommodityToCommonCritResponseDTO,
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    disableDeleteForIpCriteriaRel: boolean,
-    gridListHelper: GridHelper,
-    gridListConfig: TipGridConfig<IpCommodityToCommonCritResponseDTO>,
-    gridListContainer: string,
-    gridListGenericName: string,
-    relationDataRecord: boolean,
-    ipCommodityToCommonCriteriaGridConfig: any,
-    fromGrid: boolean,
+    commodityToCommonCriteriaService: CommodityToCommonCriteriaService;
+    angularDataService: AngularDataService;
+    domain: IpCommodityToCommonRelationDomain;
+    navigationService: NavigationService;
+    readOnly: boolean;
+    ipCommodityToCommonCriteriaGridData: IpCommodityToCommonCritResponseDTO[];
+    selectedRelation: IpCommodityToCommonCritResponseDTO;
+    selectedRelationCopy: IpCommodityToCommonCritResponseDTO;
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    disableDeleteForIpCriteriaRel: boolean;
+    gridListHelper: GridHelper;
+    gridListConfig: TipGridConfig<IpCommodityToCommonCritResponseDTO>;
+    gridListContainer: string;
+    gridListGenericName: string;
+    relationDataRecord: boolean;
+    ipCommodityToCommonCriteriaGridConfig: any;
+    fromGrid: boolean;
     lookUpParams: any = {
         appliesTo: ['APPLIES_TO_IP']
     }
@@ -65,7 +65,7 @@ export class CommodityToCommonCriteria extends IpCommodityToCommonRelationContro
     @ViewChild(CommonCriteriaFindFormComponent) commonCriteriaFindFormComponent: CommonCriteriaFindFormComponent;
 
     constructor(commodityToCommonCriteriaService: CommodityToCommonCriteriaService, angularDataService: AngularDataService,
-        commodityToCommonRelationDomain: IpCommodityToCommonRelationDomain,
+        commodityToCommonRelationDomain: IpCommodityToCommonRelationDomain;
         navigationService: NavigationService, tipSharedService: TipSharedService, commodityToCommonRelationService: CommodityToCommonRelationService) {
         super("commodityToCommonRelationFormView", commodityToCommonRelationService, angularDataService, navigationService, commodityToCommonRelationDomain, tipSharedService);
         this.commodityToCommonCriteriaService = commodityToCommonCriteriaService;

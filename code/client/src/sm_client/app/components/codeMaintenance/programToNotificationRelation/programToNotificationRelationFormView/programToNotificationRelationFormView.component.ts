@@ -31,7 +31,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         GridComponent
     ],})
 export class ProgramToNotificationRelationFormViewComponent extends ProgramToNotificationRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -40,18 +40,18 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
         this.loginIdFindFormComponent.componentSetter(element);
     }
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    programToNotificationRelationFormViewService: ProgramToNotificationRelationFormViewService,
-    programToNotificationRelationGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    programToNotificationRelationGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    programToNotificationRelationGridConfig: TipGridConfig<GtProgramToLoginResponseDTO>,
-    programToNotificationRelationGridHelper: GridHelper,
-    disableDeleteButton: boolean,
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    multiSelectLoginIdFindForm: boolean,
-    newRec: number,
-    selectedRelation: FactoryDisposionCommentRelDTO,
-    selectedRelationCopy: FactoryDisposionCommentRelDTO,
+    programToNotificationRelationFormViewService: ProgramToNotificationRelationFormViewService;
+    programToNotificationRelationGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    programToNotificationRelationGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    programToNotificationRelationGridConfig: TipGridConfig<GtProgramToLoginResponseDTO>;
+    programToNotificationRelationGridHelper: GridHelper;
+    disableDeleteButton: boolean;
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    multiSelectLoginIdFindForm: boolean;
+    newRec: number;
+    selectedRelation: FactoryDisposionCommentRelDTO;
+    selectedRelationCopy: FactoryDisposionCommentRelDTO;
     selectedRelationIndex: number;
 
     constructor(programToNotificationRelationFormViewService: ProgramToNotificationRelationFormViewService, programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService) {

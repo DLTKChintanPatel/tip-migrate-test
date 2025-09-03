@@ -20,18 +20,18 @@ import * as lodash from 'lodash';
     templateUrl: './globalProductParametersHistory.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class GlobalProductParametersHistoryComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
-    globalProductParametersHistoryService: GlobalProductParametersHistoryService,
+    globalProductParametersHistoryService: GlobalProductParametersHistoryService;
     domain: GlobalProductParametersDomain;
 
-    gridContainer: string,
-    gridGenericName: string,
-    gridConfig: TipGridConfig<GSetupDTO>,
-    gridDataSource: TipGridDataSource<GSetupDTO>,
+    gridContainer: string;
+    gridGenericName: string;
+    gridConfig: TipGridConfig<GSetupDTO>;
+    gridDataSource: TipGridDataSource<GSetupDTO>;
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -111,7 +111,7 @@ export class GlobalProductParametersHistoryComponent extends GlobalProductParame
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                    forceSelection: true,
+                    forceSelection: true;
                     changeRecordSelection: this.changeSelectedRow.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {

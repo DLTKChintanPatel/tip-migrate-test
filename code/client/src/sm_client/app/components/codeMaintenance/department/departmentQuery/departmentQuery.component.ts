@@ -17,17 +17,17 @@ import {CodeMaintenanceDepartmentListRequestDTO} from "src/sm_client/app/common/
     templateUrl: './departmentQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 
 export class DepartmentQuery extends DepartmentCommonController implements OnInit, OnDestroy{
-    departmentQueryService: DepartmentQueryService,
-    domain: DepartmentDomain,
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    departmentQueryService: DepartmentQueryService;
+    domain: DepartmentDomain;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor(departmentQueryService: DepartmentQueryService, angularDataService: AngularDataService, navigationService: NavigationService,
                 tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {

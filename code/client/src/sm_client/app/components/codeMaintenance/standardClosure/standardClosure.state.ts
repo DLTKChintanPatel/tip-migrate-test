@@ -8,7 +8,7 @@ import {StandardClosure} from './standardClosure.component';
 
   name: "app.codemaintenance.standardclosure",
   url: "/standardclosure",
-  component: StandardClosure,
+  component: StandardClosure;
   abstract: true
 };*/
 

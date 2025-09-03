@@ -14,7 +14,7 @@ import { CmTypeCommentsComponent } from "./cmTypeComments.component";
 @NgModule({
     imports: [
         DxHtmlEditorModule,
-        TipAttachmentBarModule,
+        TipAttachmentBarModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         CmTypeCommentsComponent

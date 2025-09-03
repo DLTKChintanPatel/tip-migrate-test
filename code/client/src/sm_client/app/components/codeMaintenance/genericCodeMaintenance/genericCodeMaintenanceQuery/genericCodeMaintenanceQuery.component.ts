@@ -14,7 +14,7 @@ import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanc
 	templateUrl: './genericCodeMaintenanceQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ],  })
 export class GenericCodeMaintenanceQueryComponent extends GenericCodeMaintenanceCommonController implements OnInit{

@@ -9,7 +9,7 @@ import { TmPersonnelType } from './tmPersonnelType.component'
 
   name: "app.trainingmanagement.tmpersonneltype",
   url: "/tmpersonneltype",
-  component: TmPersonnelType,
+  component: TmPersonnelType;
   abstract: true
 };*/
 

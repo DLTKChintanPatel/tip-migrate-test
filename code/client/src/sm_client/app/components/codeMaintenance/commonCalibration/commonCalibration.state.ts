@@ -4,7 +4,7 @@ import { CommonCalibrationComponent } from './commonCalibration.component';
 
 export const commonCalibrationRoute: Route = {
   path: 'commoncalibration',
-  component: CommonCalibrationComponent,
+  component: CommonCalibrationComponent;
   children: [] // Abstract state converted to parent route with children
 };
 

@@ -19,7 +19,7 @@ import { CommonModule } from '@angular/common';
         CommonModule,
         GridModule,
         TipAttributeDirectivesModule,
-        GenericCodeMaintenanceFormViewModule,
+        GenericCodeMaintenanceFormViewModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

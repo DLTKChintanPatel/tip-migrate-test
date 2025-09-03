@@ -16,7 +16,7 @@ import { BusinessUnitSetupCommonController } from "./businessUnitSetupCommon.con
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule,
+        FormsModule;
         GridComponent
     ]    
 })

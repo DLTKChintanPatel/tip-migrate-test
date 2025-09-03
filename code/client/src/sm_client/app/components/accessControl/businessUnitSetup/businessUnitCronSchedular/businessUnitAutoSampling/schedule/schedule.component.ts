@@ -23,22 +23,22 @@ const AGENT_OPTION_KEY = 'TAutoSampOptions.Data';
     templateUrl: './schedule.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })
 export class ScheduleComponent extends BusinessUnitAutoSamplingCommonController implements  OnInit, OnDestroy {
     
-    interfaceAgentOptionsData: TAutoSampOptions,
-    ScheduleDay: string,
-    daysList: string[],
-    ScheduleTime: String,
-    ScheduleDate: number,
-    ScheduleIntervalNumber: number,
-    queryData: AgentInfoDTO,
-    interfaceServer: string[],
-    scheduledTypes: string[],
-    monthList: number[],
+    interfaceAgentOptionsData: TAutoSampOptions;
+    ScheduleDay: string;
+    daysList: string[];
+    ScheduleTime: String;
+    ScheduleDate: number;
+    ScheduleIntervalNumber: number;
+    queryData: AgentInfoDTO;
+    interfaceServer: string[];
+    scheduledTypes: string[];
+    monthList: number[];
     loggingLevel: string[];
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

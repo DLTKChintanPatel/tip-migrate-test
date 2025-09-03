@@ -29,23 +29,23 @@ import { FormsModule } from '@angular/forms';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    TipAttachmentBarComponent,
+    TipAttachmentBarComponent;
     DxHtmlEditorModule
   ]
 })
 export class RiClauseFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    riClauseFormViewService: RiClauseFormViewService,
-    angularDataService: AngularDataService,
-    domain: RiClauseDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newRiClauseRecord: any,
-    record: any,
-    vari: any[],
+    riClauseFormViewService: RiClauseFormViewService;
+    angularDataService: AngularDataService;
+    domain: RiClauseDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newRiClauseRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
-    clauseEdited: boolean,
-    memoLoading: boolean,
+    clauseEdited: boolean;
+    memoLoading: boolean;
     clauseText: string;
     clauseAttachSettings?: TipAttachmentSettings;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

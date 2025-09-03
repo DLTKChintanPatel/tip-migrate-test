@@ -18,7 +18,7 @@ import {RiPartGroupQuery} from './riPartGroupQuery.component';
         CommonModule,
         FormsModule,
         TipTrimSpaceModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DxCheckBoxModule,

@@ -21,29 +21,29 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './acSecurityGroupFmETypeRel.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class AcSecurityGroupFmeTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy{
-    acSecurityGroupFmETypeRelService: AcSecurityGroupFmeTypeRelService,
-    secGrpToFmeTypeRelationGridData: any[],
-    gridDataCopyBeforeInserting: any[],
-    oldRecord: any,
-    gridListContainer: string,
-    domain: AcSecurityGroupDomain,
-    fmeTypeList: any[],
-    gridListConfig: TipGridConfig<any>,
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    continueModel: any[],
-    newRec: number,
-    acSecurityGroupComponent: AcSecurityGroupComponent,
+    acSecurityGroupFmETypeRelService: AcSecurityGroupFmeTypeRelService;
+    secGrpToFmeTypeRelationGridData: any[];
+    gridDataCopyBeforeInserting: any[];
+    oldRecord: any;
+    gridListContainer: string;
+    domain: AcSecurityGroupDomain;
+    fmeTypeList: any[];
+    gridListConfig: TipGridConfig<any>;
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    continueModel: any[];
+    newRec: number;
+    acSecurityGroupComponent: AcSecurityGroupComponent;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToFmeTypeGridComponent') secGrpToFmeTypeGridComponent: GridComponent;
-    selectedRelationIndex: number,
-    selectedRelation: any,
+    selectedRelationIndex: number;
+    selectedRelation: any;
     selectedRelationCopy: any;
 
     constructor(acSecurityGroupFmETypeRelService : AcSecurityGroupFmeTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){

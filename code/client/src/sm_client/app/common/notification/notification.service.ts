@@ -8,7 +8,7 @@ import Stomp from 'stompjs';
     providedIn: 'root'
 })
 export class NotificationService implements OnDestroy {
-    ws: any,
+    ws: any;
     connected: boolean;
     // Array to track all subscribers for proper cleanup
     TopicSubscibers: any[];

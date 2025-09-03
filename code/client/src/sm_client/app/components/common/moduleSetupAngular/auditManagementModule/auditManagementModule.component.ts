@@ -50,19 +50,19 @@ export interface amPwadminExtended extends Omit<AmPwadmin, amPwadminKeys> {
     templateUrl: './auditManagementModule.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 export class AuditManagementModuleComponent {
     @Input() lang: any;
-    userData: any,
-    vari: any,
-    viewOnlyUser: boolean,
-    name: string,
-    parentScope: any,
-    angularDataService: AngularDataService,
-    auditManagementModuleService: AuditManagementModuleService,
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    parentScope: any;
+    angularDataService: AngularDataService;
+    auditManagementModuleService: AuditManagementModuleService;
     auditManagement: amPwadminExtended;
 
     constructor(angularDataService: AngularDataService,

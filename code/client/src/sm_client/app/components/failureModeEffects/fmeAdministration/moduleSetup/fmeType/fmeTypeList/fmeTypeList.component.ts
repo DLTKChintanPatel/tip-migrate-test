@@ -24,17 +24,17 @@ import { DownloadModuleTypeSettingsComponent } from 'src/sm_client/app/component
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         DownloadModuleTypeSettingsComponent
     ]
 })
 
 export class FmeTypeListComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    fmeTypeListGridHelper: GridHelper,
-    fmeTypeListGridContainer: string,
-    fmeTypeListGenericName: string,
-    fmeTypeRowData: FmeTypeExtendedType,
-    isFilteredOrSorted: boolean,
+    fmeTypeListGridHelper: GridHelper;
+    fmeTypeListGridContainer: string;
+    fmeTypeListGenericName: string;
+    fmeTypeRowData: FmeTypeExtendedType;
+    isFilteredOrSorted: boolean;
     gridListConfig: TipGridConfig<FmeTypeExtendedType>; 
 
     @ViewChild(GridComponent) fmeTypeListGrid: GridComponent;

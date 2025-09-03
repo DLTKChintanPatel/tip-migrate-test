@@ -23,16 +23,16 @@ import { NavigationService } from '../../../../../services/navigation.service';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule,
+        FormsModule;
         TipAttachmentBarComponent
     ]    
   })
 export class CaType extends CaTypeCommonController implements OnInit, OnDestroy {
-    caTypeService: CaTypeService,
-    caTypeDomain: CaTypeDomain,
-    navigationService: NavigationService,
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
+    caTypeService: CaTypeService;
+    caTypeDomain: CaTypeDomain;
+    navigationService: NavigationService;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
     useHistory: boolean | null,
     domain: CaTypeDomain;
 

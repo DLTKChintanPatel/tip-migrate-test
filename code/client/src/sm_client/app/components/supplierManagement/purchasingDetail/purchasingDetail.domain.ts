@@ -12,9 +12,9 @@ const AP = new WeakMap();
 })
 
 export class PurchasingDetailDomain extends EventQueueService<PurchasingDetailDomainEventTypes, any> implements DomainInterface{
-    businessUnit: string,
-    tabInfoList: TabInfo[],
-    readOnly: boolean,
+    businessUnit: string;
+    tabInfoList: TabInfo[];
+    readOnly: boolean;
     recordEdited: boolean;
 
     businessUnitToMenuItemAcessMap: any;

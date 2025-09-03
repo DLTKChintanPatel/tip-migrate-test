@@ -25,18 +25,18 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent,
+    GenericCodeMaintenanceTabsComponent;
   ]
   })
 export class TraceElementStatus extends BaseComponentController {
-    traceElementStatusService: TraceElementStatusService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: TraceElementStatusDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    traceElementStatusService: TraceElementStatusService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: TraceElementStatusDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
-    warningYesNoMessage: string,
+    warningYesNoMessage: string;
     softWarningMessageClickYes : any;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

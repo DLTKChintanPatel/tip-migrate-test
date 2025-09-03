@@ -20,13 +20,13 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [
         GenericCodeMaintenanceComponent, 
         FormsModule, 
-        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryComponent;
     GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class StandardDispositionQuery extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: StandardDispositionDomain,
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: StandardDispositionDomain;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(private standardDispositionQueryService: StandardDispositionQueryService, angularDataService: AngularDataService, 

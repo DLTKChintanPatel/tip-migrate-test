@@ -25,15 +25,15 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     GenericCodeMaintenanceComponent,
     TipDateFieldModule,
     FormsModule,
-    GenericCodeMaintenanceQueryComponent,
+    GenericCodeMaintenanceQueryComponent;
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class ExportLicenseQuery extends ExportLicenseCommonController {
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    vari: any[],
-    domain: ExportLicenseDomain,
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    vari: any[];
+    domain: ExportLicenseDomain;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     siteCodeList: string[];

@@ -20,7 +20,7 @@ import { WorkInstructionStepSpecCritUsageModule } from "./workInstructionStepSpe
       CommonModule,
       FormsModule,
       WorkInstructionStepSpecCritDetailModule,
-      WorkInstructionStepSpecCritListModule,
+      WorkInstructionStepSpecCritListModule;
       // WorkInstructionStepSpecCritReviewModule, // Module file missing
       WorkInstructionStepSpecCritUsageModule,
         // MIGRATION: Angular Router will be configured separately

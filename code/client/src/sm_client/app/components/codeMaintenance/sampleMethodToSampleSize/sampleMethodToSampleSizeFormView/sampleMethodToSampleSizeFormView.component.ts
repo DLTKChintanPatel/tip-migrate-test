@@ -25,19 +25,19 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
     templateUrl: './sampleMethodToSampleSizeFormView.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService,
-    sampleMethodToSampleSizeFormViewService: SampleMethodToSampleSizeFormViewService,
-    sampleSizeGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    sampleSizeGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    sampleSizeGridConfig: TipGridConfig<GAqlSampleDTO>,
-    sampleSizeGridHelper: GridHelper,
-    sampleSizeGridDataSource: TipGridDataSource<GAqlSampleDTO>,
-    samplePlanTypes: GAqlSampleDTO[],
+    messageDialogBoxService: MessageDialogBoxService;
+    sampleMethodToSampleSizeFormViewService: SampleMethodToSampleSizeFormViewService;
+    sampleSizeGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    sampleSizeGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    sampleSizeGridConfig: TipGridConfig<GAqlSampleDTO>;
+    sampleSizeGridHelper: GridHelper;
+    sampleSizeGridDataSource: TipGridDataSource<GAqlSampleDTO>;
+    samplePlanTypes: GAqlSampleDTO[];
     domain: SampleMethodToSampleSizeDomain;
 
     @ViewChild(GridComponent) sampleSizeDataGrid: GridComponent;
@@ -144,7 +144,7 @@ export class SampleMethodToSampleSizeFormView extends SampleMethodToSampleSizeCo
             superOnContentReady(e);
             this.domain.firstLoad = false;
             this.sampleSizeGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.sampleSizeGridDataSource.applyFilterAndSortingChanges(e.component, {

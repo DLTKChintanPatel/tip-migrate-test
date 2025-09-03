@@ -14,11 +14,11 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent,
+    GenericCodeMaintenanceTabsComponent;
   ]
   })
 export class DmDepartmentToApprovalRelation extends BaseComponentController {
-    vari: any[],
+    vari: any[];
     domain: DmDepartmentToApprovalRelationDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

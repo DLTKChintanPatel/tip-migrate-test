@@ -4,8 +4,8 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import { filter, map } from 'rxjs/operators';
 
 export interface BreadcrumbItem {
-  label: string,
-  url: string,
+  label: string;
+  url: string;
     active: boolean;
 }
 
@@ -70,8 +70,8 @@ export class BreadcrumbService {
 
         if (breadcrumbLabel && breadcrumbLabel !== 'Home') {
           breadcrumbs.push({
-            label: breadcrumbLabel,
-            url: url,
+            label: breadcrumbLabel;
+            url: url;
             active: false
           });
         }
@@ -123,7 +123,7 @@ export class BreadcrumbService {
     
     // Add new breadcrumb
     currentBreadcrumbs.push({
-      label: label,
+      label: label;
       url: url || this.router.url,
       active: true
     });

@@ -38,7 +38,7 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
 import dxDataGrid from "devextreme/ui/data_grid";
 
 interface TypeCodeDropDownItem {
-    id: string,
+    id: string;
     name: string;
 }
 
@@ -56,21 +56,21 @@ type TmSkillLevelTrainingGridRecord = TmSkillToProc | TmSkillToPrereqSkill | TmS
         FormsModule,
         SkillLevelFindFormComponent,
         TrainingTypeFindFormComponent,
-        SkillClassificationFindFormComponent,
+        SkillClassificationFindFormComponent;
         CourseTemplateFindFormComponent
     ]    
 })
 export class TmSkillLevelTraining extends TmSkillLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
    
-    tmSkillLevelTrainingService: TmSkillLevelTrainingService,
-    domain: TmSkillLevelDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    tmSkillLevelTrainingService: TmSkillLevelTrainingService;
+    domain: TmSkillLevelDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     trainingCommentAttachmentSetting: TipAttachmentSettings;
 
-    trainingTypeCodeArray: TypeCodeDropDownItem[],
-    durationTypeArray: TypeCodeDropDownItem[],
-    requiredArray: TypeCodeDropDownItem[],
+    trainingTypeCodeArray: TypeCodeDropDownItem[];
+    durationTypeArray: TypeCodeDropDownItem[];
+    requiredArray: TypeCodeDropDownItem[];
     frequencyTypeArray: TypeCodeDropDownItem[];
 
     @ViewChild('skillLevelTrainingCommentsTextContainer') trainingCommentComponent: DxHtmlEditorComponent;
@@ -79,25 +79,25 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
     @ViewChild('preqSkillsReqListGrid') preqSkillReqListDataGrid: GridComponent;
     @ViewChild('courseTempListGrid') courseTempListDataGrid: GridComponent;
 
-    applicableProcListGridHelper: GridHelper,
-    applicableProcListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    applicableProcListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    preSkillsReqListGridHelper: GridHelper,
-    preqSkillsReqListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    preqSkillsReqListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    courseTempListGridHelper: GridHelper,
-    courseTempListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    applicableProcListGridHelper: GridHelper;
+    applicableProcListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    applicableProcListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    preSkillsReqListGridHelper: GridHelper;
+    preqSkillsReqListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    preqSkillsReqListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    courseTempListGridHelper: GridHelper;
+    courseTempListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     courseTempListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
 
-    applicableProcListGridConfig: TipGridConfig<TmSkillToProc>,
-    preqSkillsReqListGridConfig: TipGridConfig<TmSkillToPrereqSkill>,
+    applicableProcListGridConfig: TipGridConfig<TmSkillToProc>;
+    preqSkillsReqListGridConfig: TipGridConfig<TmSkillToPrereqSkill>;
     courseTempListGridConfig: TipGridConfig<TmSkillToCourseTemplate>;
 
-    selectedRelationIndexForApplicableGrid: number,
-    newRecIndexForApplicableGrid: number,
-    selectedRelationIndexForPreReqGrid: number,
-    newRecIndexForPreReqGrid: number,
-    selectedRelationIndexForCourseTempGrid: number,
+    selectedRelationIndexForApplicableGrid: number;
+    newRecIndexForApplicableGrid: number;
+    selectedRelationIndexForPreReqGrid: number;
+    newRecIndexForPreReqGrid: number;
+    selectedRelationIndexForCourseTempGrid: number;
     newRecIndexForCourseTempGrid: number;
 
     tmSkillLevelFindFormComponent = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
@@ -122,9 +122,9 @@ export class TmSkillLevelTraining extends TmSkillLevelCommonController implement
 
     trainingText: string;
     dateModified?: string;
-    gridCanEdit: boolean,
-    disableDeleteButton: boolean,
-    skillToPrereqSkillgridDataKey: TmSkillToPrereqSkill,
+    gridCanEdit: boolean;
+    disableDeleteButton: boolean;
+    skillToPrereqSkillgridDataKey: TmSkillToPrereqSkill;
     courseTemplateGridDataKey: TmSkillToCourseTemplate;
 
     constructor(tmSkillLevelTrainingService: TmSkillLevelTrainingService,

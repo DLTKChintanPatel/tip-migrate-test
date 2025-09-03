@@ -8,7 +8,7 @@ import { CaIdentificationComponent } from "./caIdentification.component";
 
   name: "app.correctiveaction.caidentification",
   url: "/caidentification",
-  component: CaIdentificationComponent,
+  component: CaIdentificationComponent;
   params: {
     "caParams":                       null,
     "caType":                         null,   //Used on create of new CA

@@ -26,15 +26,15 @@ import { CommonModule } from '@angular/common';
         FormsModule,
         DxCheckBoxModule,
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryComponent;
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
 })
 export class AssetStatusQuery extends BaseComponentController {
-    assetStatusQueryService: AssetStatusQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: AssetStatusDomain,
+    assetStatusQueryService: AssetStatusQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AssetStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(assetStatusQueryService: AssetStatusQueryService, angularDataService: AngularDataService, 

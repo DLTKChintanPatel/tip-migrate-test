@@ -8,7 +8,7 @@ import { TmSetupComponent } from "./tmSetup.component";
 
     name: 'app.trainingmanagement.tmsetup',
     url: '/tmsetup',
-    component: TmSetupComponent,
+    component: TmSetupComponent;
     abstract: true
 }*/
 

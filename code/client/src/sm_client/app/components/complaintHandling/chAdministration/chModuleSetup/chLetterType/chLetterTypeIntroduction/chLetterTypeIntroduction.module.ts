@@ -18,7 +18,7 @@ import { FormsModule } from '@angular/forms';
         FormsModule,
         TipTrimSpaceModule,
         DxCheckBoxModule,
-        DxHtmlEditorModule,
+        DxHtmlEditorModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

@@ -14,7 +14,7 @@ import { PlanningApprovalTypeListModule } from './planningApprovalTypeList/plann
 
 @NgModule({
     imports: [
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         PlanningApprovalTypeQueryModule, PlanningApprovalTypeListModule,

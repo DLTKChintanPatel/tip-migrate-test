@@ -8,7 +8,7 @@ import { RecordLock } from './recordLock.component';
 
     name: 'app.codemaintenance.recordlock',
     url: '/recordlock',
-    component: RecordLock,
+    component: RecordLock;
     abstract: true
 };*/
 

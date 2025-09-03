@@ -8,7 +8,7 @@ import {FirstPassYield} from './firstPassYield.component';
 
   name: "app.firstpassyield",
   url: "/firstpassyield",
-  component: FirstPassYield,
+  component: FirstPassYield;
   abstract: false
 };*/
 

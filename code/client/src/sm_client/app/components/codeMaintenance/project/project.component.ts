@@ -18,16 +18,16 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ],  })
   export class Project extends ProjectCommonController implements OnInit, OnDestroy  {
-    projectService: ProjectService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ProjectDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    projectService: ProjectService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ProjectDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     readOnly: boolean;
     constructor(projectService: ProjectService, angularDataService: AngularDataService, projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
             super("project", projectService,angularDataService,messageDialogBoxService, navigationService, projectDomain, tipSharedService);

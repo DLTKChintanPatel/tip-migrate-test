@@ -18,7 +18,7 @@ import { FormsModule } from '@angular/forms';
     imports: [
         FormsModule,
         TipTrimSpaceModule,
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         LocationFindFormModule,

@@ -21,7 +21,7 @@ import { GCauseCodes } from 'src/sm_client/app/common/dataservice/domain/gCauseC
         CommonModule,
         FormsModule,
         FindFormComponent,
-        FindFormGridComponent,
+        FindFormGridComponent;
         FindFormButtonRowComponent
     ]
 })
@@ -30,15 +30,15 @@ export class CauseCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<CauseCodeFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: CauseCodeFindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: CauseCodeFindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<GCauseCodes> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
-    moduleType: string,
+    moduleType: string;
     causeCodeMRUValues: string[];
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}

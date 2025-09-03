@@ -40,22 +40,22 @@ import { getAdditionalDmWhereUsedData, prepareSingularMessage } from 'src/sm_cli
 import { RecordLockStatusDTO } from 'src/sm_client/app/common/dataservice/dto/recordLockStatusDTO.model';
 
 export class GtMasterCommonController extends BaseComponentController  {
-    gtType: GtType,
-    messageDialogBoxService: MessageDialogBoxService,
-    recalStatusList: string[],
-    focusId: string,
-    userAcceptedAllWarnings: boolean,
-    validData: boolean,
+    gtType: GtType;
+    messageDialogBoxService: MessageDialogBoxService;
+    recalStatusList: string[];
+    focusId: string;
+    userAcceptedAllWarnings: boolean;
+    validData: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
-    savedDataWarningMsgs: any[],
-    customElementData: any,
-    currentScreenName: string,
-    customElementMemoUpdating: boolean,
-    zoomElement: TipQaUiElement,
-    zoomMemoForm: TipZoomMemoFormComponent,
-    isFromGtMasterUIConfig: boolean,
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
+    savedDataWarningMsgs: any[];
+    customElementData: any;
+    currentScreenName: string;
+    customElementMemoUpdating: boolean;
+    zoomElement: TipQaUiElement;
+    zoomMemoForm: TipZoomMemoFormComponent;
+    isFromGtMasterUIConfig: boolean;
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
     GTDrawerView: TipQaUiElement[] = [];
     creationDisabled: boolean;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
@@ -872,8 +872,8 @@ export class GtMasterCommonController extends BaseComponentController  {
         this.domain.infoDrillDown.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
-                    drilldownValue: drilldownValue,
-                    drilldownValue2: drilldownValue2,
+                    drilldownValue: drilldownValue;
+                    drilldownValue2: drilldownValue2;
                     businessUnit: this.userData.businessUnit
                 });
             });

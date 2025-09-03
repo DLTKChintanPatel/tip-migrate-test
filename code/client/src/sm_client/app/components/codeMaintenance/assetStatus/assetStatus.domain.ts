@@ -15,30 +15,30 @@ export type AssetStatusDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class AssetStatusDomain extends EventQueueService<AssetStatusDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AssetStatusResponseDTO, AssetStatusDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (AssetStatusResponseDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: AssetStatusResponseDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: AssetStatusResponseDTO;
     originalGridData: (AssetStatusResponseDTO) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: {
-        active: boolean,
-        usingChildren: boolean,
-        gtStatusCode: string,
-        statusDesc: string,
-        preventModUsage: boolean,
-        preventTransChkOut: boolean,
-        recalcCalDueChkOutEmp: boolean,
-        recalcCalDueChkOutSup: boolean,
-        recalcCalDueTransOut: boolean,
+        active: boolean;
+        usingChildren: boolean;
+        gtStatusCode: string;
+        statusDesc: string;
+        preventModUsage: boolean;
+        preventTransChkOut: boolean;
+        recalcCalDueChkOutEmp: boolean;
+        recalcCalDueChkOutSup: boolean;
+        recalcCalDueTransOut: boolean;
         preventToolsFromReport: boolean
     };
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -60,15 +60,15 @@ export class AssetStatusDomain extends EventQueueService<AssetStatusDomainEventT
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             gtStatusCode: "",
             statusDesc: "",
-            preventModUsage: null,
-            preventTransChkOut: null,
-            recalcCalDueChkOutEmp: null,
-            recalcCalDueChkOutSup: null,
-            recalcCalDueTransOut: null,
+            preventModUsage: null;
+            preventTransChkOut: null;
+            recalcCalDueChkOutEmp: null;
+            recalcCalDueChkOutSup: null;
+            recalcCalDueTransOut: null;
             preventToolsFromReport: null
         };
         this.recordEdited = false;
@@ -184,15 +184,15 @@ export class AssetStatusDomain extends EventQueueService<AssetStatusDomainEventT
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             gtStatusCode: "",
             statusDesc: "",
-            preventModUsage: null,
-            preventTransChkOut: null,
-            recalcCalDueChkOutEmp: null,
-            recalcCalDueChkOutSup: null,
-            recalcCalDueTransOut: null,
+            preventModUsage: null;
+            preventTransChkOut: null;
+            recalcCalDueChkOutEmp: null;
+            recalcCalDueChkOutSup: null;
+            recalcCalDueTransOut: null;
             preventToolsFromReport: null
         };
     }

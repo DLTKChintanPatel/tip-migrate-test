@@ -18,14 +18,14 @@ import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]
 })
 export class ApprovalGroupFormViewComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy {
     
-    segmentRecord: GApprGroups,
-    currentSelectedRecordBackup: GApprGroups,
+    segmentRecord: GApprGroups;
+    currentSelectedRecordBackup: GApprGroups;
     dataChanged: boolean;
     
     constructor(public approvalGroupFormViewService: ApprovalGroupFormViewService, public domain: ApprovalGroupDomain, tipSharedService: TipSharedService, approvalGroupService: ApprovalGroupService, private router: Router) {

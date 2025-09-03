@@ -17,18 +17,18 @@ import { Enums, MESSAGE_DIALOG_BOX } from "../../enums-angular";
     templateUrl: './statisticalProcessControlModule.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 export class StatisticalProcessControlModuleComponent {
     @Input() lang: any;
-    userData: any,
-    vari: any,
-    viewOnlyUser: boolean,
-    name: string,
-    securityGroup: string,
-    selectedModule: string,
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    securityGroup: string;
+    selectedModule: string;
     statisticalProcessControl: SpcPwadmin = {};
     checkboxFields: CheckboxFieldsType = {};
     @ViewChild('statisticalProcessControlModule') statisticalProcessControlModule: ElementRef;

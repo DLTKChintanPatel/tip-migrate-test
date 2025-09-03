@@ -23,7 +23,7 @@ const AGENT_STATUS_OPTIONS = {
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]    
 })

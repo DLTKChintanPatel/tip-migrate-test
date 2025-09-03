@@ -16,21 +16,21 @@ export type ChVoidComplaintDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEA
   providedIn: 'root'
 })
 export class ChVoidComplaintDomain extends EventQueueService<ChVoidComplaintDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<ChVoidComplaintResponseDTO, ChVoidComplaintDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (ChVoidComplaintResponseDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: ChVoidComplaintResponseDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: ChVoidComplaintResponseDTO;
     originalGridData: (ChVoidComplaintResponseDTO) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: queryDataType; //Add properties, or create a separate type for queryData;
-    userData: queryDataType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    userData: queryDataType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     toggleBtn: number = 1;
     partNumberMRUValues?: string[];
     customerMRUValues?: string[];
@@ -76,11 +76,11 @@ export class ChVoidComplaintDomain extends EventQueueService<ChVoidComplaintDoma
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -187,11 +187,11 @@ export class ChVoidComplaintDomain extends EventQueueService<ChVoidComplaintDoma
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.dispatchEvent("QUERY_TAB_CLEAR_CLICKED");

@@ -88,77 +88,77 @@ type SetParamsType = {
         GridComponent,
         FormsModule,
         TipZoomMemoFormComponent,
-        TipUiSortableComponent,
+        TipUiSortableComponent;
         TipAttachmentBarComponent
     ],})
 export class AuditIdentificationComponent extends AuditProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any,
-    auditParams: any,
-    auditamsn: string,
-    showRecordLinkData: boolean,
-    auditIdentificationData: AuditIdentificationResponseDTOModified,
-    params: AuditListResultDTO,
-    processCodeListData: AmAuditToProc[],
-    partGroupListData: AmAuditToPgrp[],
-    commodityCodeListData: AmAuditToComm[],
-    partNumberListData: AmAuditToPn[],
-    isRecordLocked: boolean,
-    isFromPreview: boolean,
-    isFromInitiate: boolean,
-    isFromAmUIConfig: boolean,
-    commCodeTabVisible: boolean,
-    partGroupTabVisible: boolean,
-    partNumTabVisible: boolean,
-    procCodeTabVisible: boolean,
-    fromAssignedTo: boolean,
-    fromToBeAudited: boolean,
-    supplierMRUValues: string[],
-    amsn: number,
-    standardAuditObjectiveAttachSettings: TipAttachmentSettings,
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    receiving: boolean,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    criticalView: TipQaUiElement[],
-    sortableOptionsStandardView: TipUiSortableOptions,
-    standardView: TipQaUiElement[],
+    stateParams: any;
+    auditParams: any;
+    auditamsn: string;
+    showRecordLinkData: boolean;
+    auditIdentificationData: AuditIdentificationResponseDTOModified;
+    params: AuditListResultDTO;
+    processCodeListData: AmAuditToProc[];
+    partGroupListData: AmAuditToPgrp[];
+    commodityCodeListData: AmAuditToComm[];
+    partNumberListData: AmAuditToPn[];
+    isRecordLocked: boolean;
+    isFromPreview: boolean;
+    isFromInitiate: boolean;
+    isFromAmUIConfig: boolean;
+    commCodeTabVisible: boolean;
+    partGroupTabVisible: boolean;
+    partNumTabVisible: boolean;
+    procCodeTabVisible: boolean;
+    fromAssignedTo: boolean;
+    fromToBeAudited: boolean;
+    supplierMRUValues: string[];
+    amsn: number;
+    standardAuditObjectiveAttachSettings: TipAttachmentSettings;
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    receiving: boolean;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    criticalView: TipQaUiElement[];
+    sortableOptionsStandardView: TipUiSortableOptions;
+    standardView: TipQaUiElement[];
     setParams: SetParamsType = {};
-    previewSiteCodeList: string[],
-    dataChanged: boolean,
-    goingToStateWithoutSaving: string,
-    amRecord: AmRecordAndDescriptionDTOModified,
-    amTypeData: AmType,
-    gridContainerForProcessCodeList: string,
-    processCodeListGenericName: string,
-    gridConfigForProcessCodeList: TipGridConfig<AmAuditToProc>,
-    gridContainerForCommodityCodeList: string,
-    commodityCodeListGenericName: string,
-    gridConfigForCommodityCodeList: TipGridConfig<AmAuditToComm>,
-    gridContainerForPartGroupList: string,
-    partGroupListGenericName: string,
-    gridConfigForPartGroupList: TipGridConfig<AmAuditToPgrp>,
-    gridContainerForPartNumberList: string,
-    partNumberListGenericName: string,
-    gridConfigForPartNumberList: TipGridConfig<AmAuditToPn>,
-    isNcViewOnly: boolean,
-    isLocationCodeReq: boolean,
-    isSupplierReq: boolean,
-    isFactoryCodeReq: boolean,
-    isProjectReq: boolean,
-    isSiteCodeReq: boolean,
-    isStatusViewOnly: boolean,
-    canEditWithoutReverse: boolean,
-    previewCritGridContainer: string,
-    previewCritGridConfig: TipGridConfig<CriteriaDetailsResponseDTO>,
-    focusId: string,
-    validData: boolean,
-    savedDataWarningMsgs: string[],
-    processCodeListGridHelper: GridHelper,
-    commodityCodeListGridHelper: GridHelper,
-    partGroupListGridHelper: GridHelper,
-    partNumberListGridHelper: GridHelper,
-    reassignmentSiteCode: string,
-    reassignmentSupplier: string,
+    previewSiteCodeList: string[];
+    dataChanged: boolean;
+    goingToStateWithoutSaving: string;
+    amRecord: AmRecordAndDescriptionDTOModified;
+    amTypeData: AmType;
+    gridContainerForProcessCodeList: string;
+    processCodeListGenericName: string;
+    gridConfigForProcessCodeList: TipGridConfig<AmAuditToProc>;
+    gridContainerForCommodityCodeList: string;
+    commodityCodeListGenericName: string;
+    gridConfigForCommodityCodeList: TipGridConfig<AmAuditToComm>;
+    gridContainerForPartGroupList: string;
+    partGroupListGenericName: string;
+    gridConfigForPartGroupList: TipGridConfig<AmAuditToPgrp>;
+    gridContainerForPartNumberList: string;
+    partNumberListGenericName: string;
+    gridConfigForPartNumberList: TipGridConfig<AmAuditToPn>;
+    isNcViewOnly: boolean;
+    isLocationCodeReq: boolean;
+    isSupplierReq: boolean;
+    isFactoryCodeReq: boolean;
+    isProjectReq: boolean;
+    isSiteCodeReq: boolean;
+    isStatusViewOnly: boolean;
+    canEditWithoutReverse: boolean;
+    previewCritGridContainer: string;
+    previewCritGridConfig: TipGridConfig<CriteriaDetailsResponseDTO>;
+    focusId: string;
+    validData: boolean;
+    savedDataWarningMsgs: string[];
+    processCodeListGridHelper: GridHelper;
+    commodityCodeListGridHelper: GridHelper;
+    partGroupListGridHelper: GridHelper;
+    partNumberListGridHelper: GridHelper;
+    reassignmentSiteCode: string;
+    reassignmentSupplier: string;
     reassignFindFormSettings: {
         fromModule?!: string;
         approvalOnly?!: boolean;
@@ -2369,7 +2369,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.amRecord.supplier, this.amRecord.siteCode, true, true, true);
             this.reassignFindFormSettings = {
                 fromModule: "AM_IDENTIFICATION_ASSIGN_TO",
-                approvalOnly: false,
+                approvalOnly: false;
                 supplierRestObj
             }
             this.reassigneeFindForm.loadComponent().then(component => {
@@ -2384,7 +2384,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.amRecord.supplier, this.amRecord.siteCode, true, true, true);
             this.reassignFindFormSettings = {
                 fromModule: "AM_IDENTIFICATION",
-                approvalOnly: false,
+                approvalOnly: false;
                 supplierRestObj
             }
             this.reassigneeFindForm.loadComponent().then(component => {
@@ -2502,7 +2502,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
                 this.reassignFindFormSettings = {
                     fromModule: "AM",
                     approvalOnly: false,
-                    supplierRestObj,
+                    supplierRestObj;
                     parentType: this.amRecord.auditType,
                     showCCLoginFld: false
                 }
@@ -2829,7 +2829,7 @@ export class AuditIdentificationComponent extends AuditProcessCommonController i
             return;
         }
         const params: LocationCodeListRequestDTO = {
-            locateCode: locationCode,
+            locateCode: locationCode;
             businessUnit: this.userData.businessUnit
         }
         this.auditIdentificationService.getLocationFactoryRelList(params).subscribe(data => {

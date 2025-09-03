@@ -15,13 +15,13 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule,
+        FormsModule;
         LanguageOptionsComponent
     ]
 })
 
 export class GtTypeUiConfigComponent extends GtTypeCommonController implements OnInit, OnDestroy {
-    languageOptionClassName: string,
+    languageOptionClassName: string;
     generalUiConfig: string;
 
     constructor(public domain: GtTypeDomain, public tipSharedService: TipSharedService, public gtTypeService: GtTypeService) {

@@ -13,7 +13,7 @@ import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBa
   templateUrl: './tipSfeIncompleteOperation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
@@ -22,9 +22,9 @@ export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit
     @Input() gridId: string;
     @Input() gridData: any[];
 
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    gridContainer: string,
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridContainer: string;
     gridListConfig: TipGridConfig<any>;
 
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {

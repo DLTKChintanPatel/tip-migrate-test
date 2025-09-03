@@ -25,26 +25,26 @@ import { CalculateSrService } from "./calculateSr.service";
     templateUrl: "./calculateSr.html",
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 
 })
 export class CalculateSrComponent extends BusinessUnitSrMonthlyResultCommonController implements OnInit, AfterViewInit, OnDestroy {
    
-    queryData: AgentInfoDTO,
-    TSrMonthlyResultOptions: TSRMonthlyResultOptions,
-    CalcTypeSet: string,
-    isBySupplier: boolean,
-    isByPartNumber: boolean,
-    isByCommodityCode: boolean,
-    startYYYY: number,
-    startMM: number,
-    periodPerRun: number,
-    endYYYY: number,
-    endMM: number,
-    srCategoryList: SrCategoryDTO[],
-    interfaceDBType: string[],
+    queryData: AgentInfoDTO;
+    TSrMonthlyResultOptions: TSRMonthlyResultOptions;
+    CalcTypeSet: string;
+    isBySupplier: boolean;
+    isByPartNumber: boolean;
+    isByCommodityCode: boolean;
+    startYYYY: number;
+    startMM: number;
+    periodPerRun: number;
+    endYYYY: number;
+    endMM: number;
+    srCategoryList: SrCategoryDTO[];
+    interfaceDBType: string[];
     recordIsEdited: boolean;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();

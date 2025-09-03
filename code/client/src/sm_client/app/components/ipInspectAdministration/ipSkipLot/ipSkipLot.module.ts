@@ -17,7 +17,7 @@ import { IpSkipLotQueryModule } from './ipSkipLotQuery/ipSkipLotQuery.module';
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         IpSkipLotQueryModule,

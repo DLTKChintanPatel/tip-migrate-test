@@ -24,7 +24,7 @@ import { ChLetter } from './chLetter/chLetter.component';
 const routes: Routes = [
   {
     path: '',
-    component: ChReportsComponent,
+    component: ChReportsComponent;
     children: [
       {
         path: '',
@@ -33,7 +33,7 @@ const routes: Routes = [
       },
       {
         path: 'to-nc-relation',
-        component: ChToNcRelation,
+        component: ChToNcRelation;
         data: { 
           title: 'CH To NC Relation Report',
           breadcrumb: 'To NC Relation'
@@ -41,7 +41,7 @@ const routes: Routes = [
       },
       {
         path: 'to-ca-relation',
-        component: ChToCaRelation,
+        component: ChToCaRelation;
         data: { 
           title: 'CH To CA Relation Report',
           breadcrumb: 'To CA Relation'
@@ -49,7 +49,7 @@ const routes: Routes = [
       },
       {
         path: 'listing',
-        component: ChListing,
+        component: ChListing;
         data: { 
           title: 'CH Listing Report',
           breadcrumb: 'Listing'
@@ -57,7 +57,7 @@ const routes: Routes = [
       },
       {
         path: 'pareto',
-        component: ChPareto,
+        component: ChPareto;
         data: { 
           title: 'CH Pareto Report',
           breadcrumb: 'Pareto'
@@ -65,7 +65,7 @@ const routes: Routes = [
       },
       {
         path: 'letter',
-        component: ChLetter,
+        component: ChLetter;
         data: { 
           title: 'CH Letter Report',
           breadcrumb: 'Letter'

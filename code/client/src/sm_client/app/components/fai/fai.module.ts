@@ -23,7 +23,7 @@ import { TipDownloadFileModule } from 'src/sm_client/app/components/tipBasicComp
         CommonModule,
         FormsModule,
         TipAuditTrailModule,
-        GridModule,
+        GridModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         FaiQueryModule, FaiListModule,

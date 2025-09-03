@@ -20,7 +20,7 @@ import { FactoryToDispositionRelation } from './factoryToDispositionRelation.com
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         FactoryToDispositionRelationQueryModule,

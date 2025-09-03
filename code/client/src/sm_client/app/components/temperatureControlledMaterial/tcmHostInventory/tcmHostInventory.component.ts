@@ -12,7 +12,7 @@ import { TcmHostInventoryCommonController } from './tcmHostInventoryCommon.contr
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]    
 })

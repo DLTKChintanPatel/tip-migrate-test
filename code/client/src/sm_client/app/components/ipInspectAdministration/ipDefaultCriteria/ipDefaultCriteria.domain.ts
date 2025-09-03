@@ -8,7 +8,7 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 export type IpDefaultCriteriaDomainEventType = "";
 
 export interface IpCriteriaMod extends IpCriteria {
-    isInstAttachmentRevised?: string,
+    isInstAttachmentRevised?: string;
     isDmAttachmentRevised?: string
 
 }
@@ -18,12 +18,12 @@ export interface IpCriteriaMod extends IpCriteria {
 })
 export class IpDefaultCriteriaDomain extends EventQueueService<IpDefaultCriteriaDomainEventType,any> implements DomainInterface {
 
-    modifiedCritRecord: IpCriteriaMod,
-    ipSetup: IpSetup,
-    allAttachmentBarComponents: TipAttachmentBarComponent[],
-    critRecord: any,
-    businessUnit: string,
-    buIndependent: boolean,
+    modifiedCritRecord: IpCriteriaMod;
+    ipSetup: IpSetup;
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    critRecord: any;
+    businessUnit: string;
+    buIndependent: boolean;
     recordCreationInProcess: boolean;
 
     constructor() {

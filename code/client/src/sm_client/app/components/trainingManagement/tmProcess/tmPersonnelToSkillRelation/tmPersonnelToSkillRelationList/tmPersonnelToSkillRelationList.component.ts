@@ -26,18 +26,18 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 })
 
 export class TmPersonnelToSkillRelationListComponent extends TmPersonnelToSkillRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    tmPersonnelToSkillRelationListGridHelper: GridHelper,
-    tmPersonnelToSkillRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    tmPersonnelToSkillRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    tmPersonnelToSkillRelationListGridConfig: TipGridConfig<ExtendedPersonnelToSkillRelationObject>,
-    queryArg: QueryBuilderConfig,
-    mapSource: DataSource,
-    gridCanEdit: boolean,
-    qyeryButton: boolean,
-    repaintGrid: boolean,
-    firstLoad: boolean,
-    multipleSelection: boolean,
-    filter: any,
+    tmPersonnelToSkillRelationListGridHelper: GridHelper;
+    tmPersonnelToSkillRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    tmPersonnelToSkillRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    tmPersonnelToSkillRelationListGridConfig: TipGridConfig<ExtendedPersonnelToSkillRelationObject>;
+    queryArg: QueryBuilderConfig;
+    mapSource: DataSource;
+    gridCanEdit: boolean;
+    qyeryButton: boolean;
+    repaintGrid: boolean;
+    firstLoad: boolean;
+    multipleSelection: boolean;
+    filter: any;
     sortOptions: any;
 
     @ViewChild(GridComponent) tmPersonnelToSkillRelationListGrid: GridComponent;

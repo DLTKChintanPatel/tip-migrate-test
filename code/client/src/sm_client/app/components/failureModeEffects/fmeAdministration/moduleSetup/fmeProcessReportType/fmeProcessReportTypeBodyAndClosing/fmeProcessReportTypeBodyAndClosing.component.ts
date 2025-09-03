@@ -24,16 +24,16 @@ import {
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule,
+        FormsModule;
         TipZoomMemoFormComponent
     ]
 })
 export class FmeProcessReportTypeBodyAndClosing extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    fmeProcessReportTypeBodyAndClosingService: FmeProcessReportTypeBodyAndClosingService,
-    angularDataService: AngularDataService,
-    domain: FmeProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    fmeProcessReportTypeBodyAndClosingService: FmeProcessReportTypeBodyAndClosingService;
+    angularDataService: AngularDataService;
+    domain: FmeProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
 
     @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;

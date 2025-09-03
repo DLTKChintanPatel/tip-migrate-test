@@ -27,21 +27,21 @@ import { CharManagementService } from '../charManagement.service';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,
+        GridComponent;
         FormsModule
     ]
 })
 export class CharManagementList extends CharManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    charManagementListService: CharManagementListService,
-    domain: CharManagementDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    charManagementListService: CharManagementListService;
+    domain: CharManagementDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GCharMangMentQueryDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
-    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    gridListConfig: TipGridConfig<GCharMangMentQueryDTO>,
-    firstLoad: boolean,
-    sortOptions: any,
+    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    gridListConfig: TipGridConfig<GCharMangMentQueryDTO>;
+    firstLoad: boolean;
+    sortOptions: any;
     filter: any;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     gridHelper: GridHelper;

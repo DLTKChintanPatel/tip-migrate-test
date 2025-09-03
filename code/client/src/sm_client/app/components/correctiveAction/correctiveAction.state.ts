@@ -8,7 +8,7 @@ import { CorrectiveActionComponent } from "./correctiveAction.component";
 
   name: "app.correctiveaction",
   url: "/correctiveaction",
-  component: CorrectiveActionComponent,
+  component: CorrectiveActionComponent;
   abstract: true
 };*/
 

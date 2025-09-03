@@ -10,7 +10,7 @@ import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 export class ComplaintCodeCommonController extends BaseComponentController {
-    domain: ComplaintCodeDomain,
+    domain: ComplaintCodeDomain;
     navigationService: NavigationService;
     constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, complaintCodeDomain: ComplaintCodeDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, complaintCodeDomain, tipSharedService);

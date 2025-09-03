@@ -23,7 +23,7 @@ import { BusinessUnitOutboundInterfaceModule } from './businessUnitOutboundInter
         BusinessUnitDeltekInterfaceModule,
         BusinessUnitGeneralInterfaceModule,
         BusinessUnitOracleInterfaceModule,
-        BusinessUnitOutboundInterfaceModule,
+        BusinessUnitOutboundInterfaceModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

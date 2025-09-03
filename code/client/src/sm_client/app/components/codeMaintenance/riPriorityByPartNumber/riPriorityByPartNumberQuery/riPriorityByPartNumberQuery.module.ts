@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from "../../genericCodeMai
         FormsModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,
-        GenericCodeMaintenanceQueryModule,
+        GenericCodeMaintenanceQueryModule;
         // PartNumberFindFormModule, - commented out due to wrong import path
         GenericCodeMaintenanceQueryButtonRowModule,
         // MIGRATION: Angular Router will be configured separately

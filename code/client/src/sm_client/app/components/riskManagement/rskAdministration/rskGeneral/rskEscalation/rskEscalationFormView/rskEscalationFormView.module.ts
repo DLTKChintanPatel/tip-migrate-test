@@ -25,7 +25,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipAttributeDirectivesModule,
         TipInfoDrilldownModule,
         GenericCodeMaintenanceFormViewModule,
-        TipDateFieldModule,
+        TipDateFieldModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         RskEscalationFormView

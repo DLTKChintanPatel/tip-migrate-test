@@ -20,7 +20,7 @@ import { CommodityToCommonCriteria } from './commodityToCommonRelationFormView/c
 const routes: Routes = [
   {
     path: '',
-    component: CommodityToCommonRelation,
+    component: CommodityToCommonRelation;
     children: [
       {
         path: '',
@@ -29,7 +29,7 @@ const routes: Routes = [
       },
       {
         path: 'query',
-        component: CommodityToCommonQuery,
+        component: CommodityToCommonQuery;
         data: { 
           title: 'Commodity To Common Relation Query',
           breadcrumb: 'Query'
@@ -37,7 +37,7 @@ const routes: Routes = [
       },
       {
         path: 'list',
-        component: CommodityToCommonList,
+        component: CommodityToCommonList;
         data: { 
           title: 'Commodity To Common Relation List',
           breadcrumb: 'List'
@@ -45,7 +45,7 @@ const routes: Routes = [
       },
       {
         path: 'criteria',
-        component: CommodityToCommonCriteria,
+        component: CommodityToCommonCriteria;
         data: { 
           title: 'Commodity To Common Criteria',
           breadcrumb: 'Criteria'

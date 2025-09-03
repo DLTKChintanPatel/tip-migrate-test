@@ -32,9 +32,9 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
 
     pageNumber: number | null,
     currentSelectedDm: DMDocumentDTO | null,
-    linkingDmTemplate: boolean,
-    userData: any,
-    modalRef: BsModalRef,
+    linkingDmTemplate: boolean;
+    userData: any;
+    modalRef: BsModalRef;
     restoreTabIndex: Function;
 
     constructor(angularDataService: AngularDataService, private attachmentService: TipAttachmentBarService, private bsModalService: BsModalService) {
@@ -104,8 +104,8 @@ export class TipAttachmentBarDmInsertComponent implements OnInit, OnDestroy {
         this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
         this.modalRef = this.bsModalService.show(this.pageInputModal, {
             class: "modal-sm",
-            keyboard: true,
-            ignoreBackdropClick: true,
+            keyboard: true;
+            ignoreBackdropClick: true;
             animated: false
         });
         this.modalRef.onHidden

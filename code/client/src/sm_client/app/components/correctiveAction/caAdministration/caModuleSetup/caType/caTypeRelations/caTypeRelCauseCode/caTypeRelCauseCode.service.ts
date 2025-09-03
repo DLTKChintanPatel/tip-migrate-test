@@ -43,7 +43,7 @@ export class CaTypeRelCauseCodeService implements RelationTabServiceInterface {
                 alignment: 'center',
                 dataField: 'causeLongDesc',
                 caption: lang.DESCRIPTION,
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
@@ -51,7 +51,7 @@ export class CaTypeRelCauseCodeService implements RelationTabServiceInterface {
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang.ORIGINATING_BUSINESS_UNIT,
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {

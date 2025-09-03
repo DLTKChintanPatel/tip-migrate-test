@@ -8,7 +8,7 @@ import { BusinessUnitDpmResultsComponent } from "./businessUnitDpmResults.compon
 
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitdpmresults',
     url: '/businessunitdpmresults',
-    component: BusinessUnitDpmResultsComponent,
+    component: BusinessUnitDpmResultsComponent;
     abstract: true
 }*/
 

@@ -21,22 +21,22 @@ import { WorkCenterListService } from './workCenterList.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         GridComponent
     ]
 })
 export class WorkCenterList extends WorkCenterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    workCenterListService: WorkCenterListService,
-    dataSerice: AngularDataService,
-    domain: WorkCenterDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    workCenterListService: WorkCenterListService;
+    dataSerice: AngularDataService;
+    domain: WorkCenterDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    workCenterGridHelper: GridHelper,
-    workCenterGridConfig: TipGridConfig<GWorkCenter>,
-    workCenterGridDataSource: TipGridDataSource<GWorkCenter>,
-    gridListGenericName: string,
-    gridListContainer: string,
+    workCenterGridHelper: GridHelper;
+    workCenterGridConfig: TipGridConfig<GWorkCenter>;
+    workCenterGridDataSource: TipGridDataSource<GWorkCenter>;
+    gridListGenericName: string;
+    gridListContainer: string;
     workCenterGridData: GWorkCenter [];
 
     constructor(workCenterListService: WorkCenterListService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
@@ -112,7 +112,7 @@ export class WorkCenterList extends WorkCenterCommonController implements OnInit
             e.component.beginUpdate();
             superOnContentReady(e);
             this.workCenterGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.workCenterGridDataSource.applyFilterAndSortingChanges(e.component, {

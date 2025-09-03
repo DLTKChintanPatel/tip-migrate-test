@@ -22,16 +22,16 @@ import { CommonModule } from '@angular/common';
     imports: [
         CommonModule,
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
   ]
   })
 export class SurveyApproval extends BaseComponentController implements OnInit, OnDestroy{
-    surveyApprovalService: SurveyApprovalService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: SurveyApprovalDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    surveyApprovalService: SurveyApprovalService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: SurveyApprovalDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

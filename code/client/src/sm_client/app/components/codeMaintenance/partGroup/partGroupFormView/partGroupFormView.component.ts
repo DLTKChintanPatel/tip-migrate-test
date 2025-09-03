@@ -24,21 +24,21 @@ import { CommonModule } from '@angular/common';
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
-    FormsModule,
+    FormsModule;
     CommonModule
   ]
 })
 export class PartGroupFormView extends BaseComponentController implements OnInit, OnDestroy {
-    partGroupFormViewService: PartGroupFormViewService,
-    angularDataService: AngularDataService,
-    domain: PartGroupDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newPartGroupRecord: any,
-    record: PartGroupDTO,
-    vari: any[],
-    readOnly: boolean,
-    warningMessOkClickAction: any,
+    partGroupFormViewService: PartGroupFormViewService;
+    angularDataService: AngularDataService;
+    domain: PartGroupDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newPartGroupRecord: any;
+    record: PartGroupDTO;
+    vari: any[];
+    readOnly: boolean;
+    warningMessOkClickAction: any;
     test: any;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

@@ -16,21 +16,21 @@ export type AcWorkDayDomainEventTypes = DomainEventTypes | "DATE_RANGE_ADDED";
   providedIn: 'root'
 })
 export class AcWorkDayDomain extends EventQueueService<AcWorkDayDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, AcWorkDayDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (TempEmptyModel) [],
-    recordEdited: boolean,
-    currentSelectedRecord: TempEmptyModel,
+    recordEdited: boolean;
+    currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [],
-    newRecord: boolean,
+    newRecord: boolean;
     userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData;
     queryData: { active: boolean; usingChildren: boolean;};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     customTabSettings: CustomTabInfoListSettings;
 
     constructor () {
@@ -67,11 +67,11 @@ export class AcWorkDayDomain extends EventQueueService<AcWorkDayDomainEventTypes
 
     clear () {
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -178,11 +178,11 @@ export class AcWorkDayDomain extends EventQueueService<AcWorkDayDomainEventTypes
 
     clearQueryData(){
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }

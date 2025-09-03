@@ -43,73 +43,73 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ManufacturerFindFormComponent,
         SupplierFindFormComponent,
         PartNumberFindFormComponent,
-        TipInfoDrilldownComponent,
+        TipInfoDrilldownComponent;
         TipAttributeDirectivesModule
     ]
 })
 export class SourceCreateComponent extends BaseComponentController implements OnInit, OnDestroy {
     @Input() parentScope: any;
     @Input()lang: any;
-    initPromises: Promise<any>[],
-    internalUser: boolean,
-    partNumberMRUValues: string[],
-    supplierMRUValues: string[],
-    defaultContacts: SupplierContactDTO[],
-    poNumber: string,
-    poLineNumber: number,
-    siPoPartNumber: string,
-    internalContact: string,
-    disPartTraceBySerialNumber: boolean,
+    initPromises: Promise<any>[];
+    internalUser: boolean;
+    partNumberMRUValues: string[];
+    supplierMRUValues: string[];
+    defaultContacts: SupplierContactDTO[];
+    poNumber: string;
+    poLineNumber: number;
+    siPoPartNumber: string;
+    internalContact: string;
+    disPartTraceBySerialNumber: boolean;
     siScheduleDate: Date | any,
-    minusQty: boolean,
-    InspQtyError: boolean,
-    inspQty: number,
-    siPoPartRevision: string,
-    releaseNum: number,
-    createFlag: boolean,
-    deleteFlag: boolean,
-    saveFlag: boolean,
-    cancelFlag: boolean,
-    createHide: boolean,
-    deleteHide: boolean,
-    saveHide: boolean,
-    cancelHide: boolean,
-    siConfigData: RiSetup,
-    canCreateSiSetup: boolean,
-    riPwAdmin: RiPwadmin,
-    canCreateSiModule: boolean,
-    supplierLength: number,
-    supplier: string,
-    disableSupplierField: boolean,
-    siteCode: string,
-    poNumberValidate: string,
-    siPoLock: boolean,
-    reqPoLineSI: boolean,
-    siPoLineLock: boolean,
-    appliesToSiPoNumber: boolean,
-    siPomfgPartNumber: string,
-    disManDropDown: boolean,
-    siPartTraceBySerialNumber: string,
-    isLotControlled: string,
-    invalidSiteCode: boolean,
-    poLineReq: string,
-    siPoRecord: RiPoLineItem,
-    invalidPO: boolean,
-    invalidPOLine: boolean,
-    invalidInput: boolean,
+    minusQty: boolean;
+    InspQtyError: boolean;
+    inspQty: number;
+    siPoPartRevision: string;
+    releaseNum: number;
+    createFlag: boolean;
+    deleteFlag: boolean;
+    saveFlag: boolean;
+    cancelFlag: boolean;
+    createHide: boolean;
+    deleteHide: boolean;
+    saveHide: boolean;
+    cancelHide: boolean;
+    siConfigData: RiSetup;
+    canCreateSiSetup: boolean;
+    riPwAdmin: RiPwadmin;
+    canCreateSiModule: boolean;
+    supplierLength: number;
+    supplier: string;
+    disableSupplierField: boolean;
+    siteCode: string;
+    poNumberValidate: string;
+    siPoLock: boolean;
+    reqPoLineSI: boolean;
+    siPoLineLock: boolean;
+    appliesToSiPoNumber: boolean;
+    siPomfgPartNumber: string;
+    disManDropDown: boolean;
+    siPartTraceBySerialNumber: string;
+    isLotControlled: string;
+    invalidSiteCode: boolean;
+    poLineReq: string;
+    siPoRecord: RiPoLineItem;
+    invalidPO: boolean;
+    invalidPOLine: boolean;
+    invalidInput: boolean;
     siPartRecord: GItemMaster | ItemMasterDTO,
-    shipmentList: RiPoLineShipment[],
-    createdQty: number,
-    zeroQty: boolean,
-    inspectionQty: number,
-    shipmentQty: number,
-    availableQty: number,
-    newWhoResp: string,
-    infoMessage: string,
-    invalidSupplier: boolean,
-    siteCodeList: string[],
-    requiredInspQty: boolean,
-    manufactureReq: boolean,
+    shipmentList: RiPoLineShipment[];
+    createdQty: number;
+    zeroQty: boolean;
+    inspectionQty: number;
+    shipmentQty: number;
+    availableQty: number;
+    newWhoResp: string;
+    infoMessage: string;
+    invalidSupplier: boolean;
+    siteCodeList: string[];
+    requiredInspQty: boolean;
+    manufactureReq: boolean;
     invalidContacts: boolean;
 
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();

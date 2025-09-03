@@ -24,16 +24,16 @@ import {
     imports: [
         CommonModule,
         DxHtmlEditorModule,        
-        FormsModule,
+        FormsModule;
         TipZoomMemoFormComponent
     ]
 })
 export class SnProcessReportTypeBodyAndClosing extends SnProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    snProcessReportTypeBodyAndClosingService: SnProcessReportTypeBodyAndClosingService,
-    angularDataService: AngularDataService,
-    domain: SnProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    snProcessReportTypeBodyAndClosingService: SnProcessReportTypeBodyAndClosingService;
+    angularDataService: AngularDataService;
+    domain: SnProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
 
     @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;

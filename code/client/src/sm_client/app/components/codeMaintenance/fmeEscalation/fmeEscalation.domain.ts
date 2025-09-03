@@ -16,21 +16,21 @@ export type FmeEscalationDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class FmeEscalationDomain extends EventQueueService<FmeEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<FmeRecord, FmeEscalationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (FmeRecord) [],
-    recordEdited: boolean,
-    currentSelectedRecord: FmeRecord,
+    recordEdited: boolean;
+    currentSelectedRecord: FmeRecord;
     originalGridData: (FmeRecord) [],
-    newRecord: boolean,
-    queryData: QueryType,
-    userData: QueryType,
-    queriedData: QueryType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    newRecord: boolean;
+    queryData: QueryType;
+    userData: QueryType;
+    queriedData: QueryType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {

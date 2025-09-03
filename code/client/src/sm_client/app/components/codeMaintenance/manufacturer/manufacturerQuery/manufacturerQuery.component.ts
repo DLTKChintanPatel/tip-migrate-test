@@ -19,18 +19,18 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule,
+        FormsModule;
         CountryCodeFindFormComponent
     ]
 })
 
 export class ManufacturerQuery extends ManufacturerCommonController implements OnInit, OnDestroy {
-    manufacturerQueryService: ManufacturerQueryService,
-    angularDataService: AngularDataService,
-    domain: ManufacturerDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    manufacturerQueryService: ManufacturerQueryService;
+    angularDataService: AngularDataService;
+    domain: ManufacturerDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     previousState: string;
     @ViewChild(CountryCodeFindFormComponent) countryCodeFindFormComponent : CountryCodeFindFormComponent;
 

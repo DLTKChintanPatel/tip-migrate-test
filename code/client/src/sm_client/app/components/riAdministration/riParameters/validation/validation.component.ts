@@ -15,15 +15,15 @@ import { RiParametersService } from '../riParameters.service';
     templateUrl: './validation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
 export class Validation extends RiParametersCommonController implements OnInit, OnDestroy {
-    validationService: ValidationService,
-    angularDataService: AngularDataService,
-    domain: RiParametersDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    validationService: ValidationService;
+    angularDataService: AngularDataService;
+    domain: RiParametersDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     validateOptions: { id: string; name: string; }[];
     nmpOptions: { id: string; name: string; }[];
 

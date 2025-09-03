@@ -13,18 +13,18 @@ export type FmeProcessReportTypeDomainEventTypes =
   providedIn: 'root'
 })
 export class FmeProcessReportTypeDomain extends EventQueueService<FmeProcessReportTypeDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (FmeProcessReport) [],
-    recordEdited: boolean,
-    currentSelectedRecord: FmeProcessReport,
+    recordEdited: boolean;
+    currentSelectedRecord: FmeProcessReport;
     originalGridData: (FmeProcessReport) [],
-    newRecord: boolean,
-    saveDataDisable: boolean,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    viewOnly: boolean,
-    record: any,
+    newRecord: boolean;
+    saveDataDisable: boolean;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    viewOnly: boolean;
+    record: any;
     isFieldReadOnly: boolean;
 
     constructor () {

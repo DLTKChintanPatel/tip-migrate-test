@@ -118,7 +118,7 @@ interface ExtendedNcDispositionManager extends NonconformanceDispositionManagerD
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         DxCheckBoxModule,
-        FormsModule,
+        FormsModule;
         GridComponent
     ]    
 })
@@ -136,7 +136,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	@ViewChild('taskPlanTemplateUpperGrid') taskPlanTemplateUpperGrid: GridComponent;
 	@ViewChild('taskPlanTemplateLowerGrid') taskPlanTemplateLowerGrid: GridComponent;
 	@ViewChild('ncTraceableHistoryGrid') ncTraceableHistoryGrid: GridComponent;
-	ncTraceableHistoryGridHelper: GridHelper,
+	ncTraceableHistoryGridHelper: GridHelper;
 	llBomListGridHelper: GridHelper;
 
     @ViewChild("ncDescriptionAttachment") ncDescriptionAttachment: TipAttachmentBarComponent;
@@ -148,17 +148,17 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     @ViewChild("actionTakenAuditAttachment") actionTakenAuditAttachment: TipAttachmentBarComponent;
     @ViewChild("closureAttachment") closureAttachment: TipAttachmentBarComponent;
     @ViewChild("ncTaskPlanTemplateAttachment") ncTaskPlanTemplateAttachment: TipAttachmentBarComponent;
-	dispositionAttachSettings: TipAttachmentSettings,
-	standardDispoAttachSettings: TipAttachmentSettings,
-	investigationAttachSettings: TipAttachmentSettings,
-	ncDescriptionAttachSettings: TipAttachmentSettings,
-	actionNeededAttachSettings: TipAttachmentSettings,
-	actionTakenAttachSettings: TipAttachmentSettings,
-	addLetterNcDescriptionAttachSettings: TipAttachmentSettings,
-	actionNeededAuditAttachSettings: TipAttachmentSettings,
-	actionTakenAuditAttachSettings: TipAttachmentSettings,
-	closureAttachmentSettings: TipAttachmentSettings,
-	ncTaskTemplateCodeAttachSettings: TipAttachmentSettings,
+	dispositionAttachSettings: TipAttachmentSettings;
+	standardDispoAttachSettings: TipAttachmentSettings;
+	investigationAttachSettings: TipAttachmentSettings;
+	ncDescriptionAttachSettings: TipAttachmentSettings;
+	actionNeededAttachSettings: TipAttachmentSettings;
+	actionTakenAttachSettings: TipAttachmentSettings;
+	addLetterNcDescriptionAttachSettings: TipAttachmentSettings;
+	actionNeededAuditAttachSettings: TipAttachmentSettings;
+	actionTakenAuditAttachSettings: TipAttachmentSettings;
+	closureAttachmentSettings: TipAttachmentSettings;
+	ncTaskTemplateCodeAttachSettings: TipAttachmentSettings;
     ncDescAttachmentSettings: TipAttachmentSettings;
 
     @ViewChild("ncDescriptionComments") ncDescriptionComments: DxHtmlEditorComponent;
@@ -191,21 +191,21 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncTypeListModal.componentSetter(element);
     }
 
-    sortableOptionsGeneralView: TipUiSortableOptions,
-    sortableOptionsSubAssyView: TipUiSortableOptions,
-    sortableOptionsPopupView: TipUiSortableOptions,
-    sortableOptionsStandardView: TipUiSortableOptions,
-    sortableOptionsChildView: TipUiSortableOptions,
+    sortableOptionsGeneralView: TipUiSortableOptions;
+    sortableOptionsSubAssyView: TipUiSortableOptions;
+    sortableOptionsPopupView: TipUiSortableOptions;
+    sortableOptionsStandardView: TipUiSortableOptions;
+    sortableOptionsChildView: TipUiSortableOptions;
 	generalView: TipQaUiElement[] = [];
 	standardView: TipQaUiElement[] = [];
 	subAssyView: TipQaUiElement[] = [];
 	childView: TipQaUiElement[] = [];
 
-	stateName: string,
+	stateName: string;
 	processClick: boolean = false;
 	isCreateApprovalGroup: boolean = false;
-	llBomListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-	llBomListGenericName: string,
+	llBomListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+	llBomListGenericName: string;
 	standardDispoGridContainer: string = 'standardDispoGridContainer';
 	serialAssignGridContainer: string = 'serialAssignGridContainer';
 	traceGridContainer: string = 'traceGridContainer';
@@ -213,14 +213,14 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	loginIdContainer: string = 'loginIdContainer';
 	dispositionManagerGridContainer: string = 'dispositionManagerGridContainer';
 	dispositionManagerAuditGridContainer: string = 'dispositionManagerAuditGridContainer';
-	internalUser: boolean,
-	screenPerm: boolean,
+	internalUser: boolean;
+	screenPerm: boolean;
 	serialAssignGridData: NcSerialDisposition[] = [];
 	traceGridData: NcSerialDisposition[] = [];
 	assignGridData: NcSerialDisposition[] = [];
-	serialAssignGridConfig: TipGridConfig<NcSerialDisposition>,
-	traceGridConfig: TipGridConfig<NcSerialDisposition>,
-	assignGridConfig: TipGridConfig<NcSerialDisposition>,
+	serialAssignGridConfig: TipGridConfig<NcSerialDisposition>;
+	traceGridConfig: TipGridConfig<NcSerialDisposition>;
+	assignGridConfig: TipGridConfig<NcSerialDisposition>;
 	userClickedOkayForNcInvestWarning: number[] = [];
 	currentLetterScope: {currentNumber?: number; letterHighest?: string; highestLine?: string; lineNumber?: number } = {"currentNumber": 0, "letterHighest": ""};
 	ncLineItem: NcLineItem = {};
@@ -240,17 +240,17 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	textLoadedSet: Set<number> = new Set(),
 	investTextLoadedSet: Set<number> = new Set();
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any,
-	fromWOStatus: boolean,
-	ipStateData: any,
-	currentNumber: number,
-	ncsn: number,
+	stateParams: any;
+	fromWOStatus: boolean;
+	ipStateData: any;
+	currentNumber: number;
+	ncsn: number;
 	previousDisposition: string = "",
 	previousActionNeededMemo: string = "",
 	previousActionTakenMemo: string = "",
 	previousOriginalActionNeededMemo: string = "",
 	previousOriginalActionTakenMemo: string = "",
-	taskCodeMessage: string,
+	taskCodeMessage: string;
 	isMultipleWorkOrderAttachedWithNC: boolean = false,
 	isMultiWorkWithZeroSplit: boolean = false,
 	isQtyReadOnly: boolean = false,
@@ -261,104 +261,104 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 	defectCodes: DefectCodeResponseDTO[] = [{"defectCode": '', "defLongDesc": ''}];
 	defectCode: DefectCodeResponseDTO = {};
 	dispositionCodes: DispositionCodeResponseDTO[] = [],
-	ncTraceableHistoryGridContainer: string,
-	ncTraceableHistoryGenericName: string,
-	dataLoading: boolean,
-	ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[],
-	serialNumber: string,
-	ncStdDisElement: TipQaUiElement,
-	addApprovalGrp: boolean,
-	letterList: string[],
-	navigateBtnClick: boolean,
-	checkForTaskPlan: boolean,
-    ncDomainData: ExtendedNonconformanceDTO,
-    canEditThisStatus: boolean,
-    canEditWithoutReverse: boolean,
-    isNcNonTraceable: boolean,
-    originalActionNeededMemo: string,
-    originalActionTakenMemo: string,
-    actionNeededMemo: string,
-    actionTakenMemo: string,
-    currentLineIndex: number,
-    onProcess: boolean,
-    origIdx: number,
-    forceProcessChildNc: boolean,
-    showOverWriteTaskPlan: boolean,
-    forceNavigate: boolean,
-    taskPlanTemplates: NcTaskPlanTemplateResponseDTO[],
-    taskPlanTemplateUpperGridConfig: TipGridConfig<NcTaskPlanTemplateResponseDTO>,
-    taskPlanTemplateLowerGridConfig: TipGridConfig<NcTaskPlanTemplateLower>,
-    taskPlanTemplateLower: NcTaskPlanTemplateLower[],
-    taskPlanTemplateUpperGridContainer: string,
-    taskPlanTemplateLowerGridContainer: string,
-    ncTaskTemplateCodeText: string,
-    ncTaskPlanGridData: NcTaskPlanDTO[],
-    llBomListGridData: SnBomLower[],
-    llBomListGridConfig: TipGridConfig<SnBomLower>,
+	ncTraceableHistoryGridContainer: string;
+	ncTraceableHistoryGenericName: string;
+	dataLoading: boolean;
+	ncTypeTaskPlanTemplates: NcTypeTaskPlanTemplate[];
+	serialNumber: string;
+	ncStdDisElement: TipQaUiElement;
+	addApprovalGrp: boolean;
+	letterList: string[];
+	navigateBtnClick: boolean;
+	checkForTaskPlan: boolean;
+    ncDomainData: ExtendedNonconformanceDTO;
+    canEditThisStatus: boolean;
+    canEditWithoutReverse: boolean;
+    isNcNonTraceable: boolean;
+    originalActionNeededMemo: string;
+    originalActionTakenMemo: string;
+    actionNeededMemo: string;
+    actionTakenMemo: string;
+    currentLineIndex: number;
+    onProcess: boolean;
+    origIdx: number;
+    forceProcessChildNc: boolean;
+    showOverWriteTaskPlan: boolean;
+    forceNavigate: boolean;
+    taskPlanTemplates: NcTaskPlanTemplateResponseDTO[];
+    taskPlanTemplateUpperGridConfig: TipGridConfig<NcTaskPlanTemplateResponseDTO>;
+    taskPlanTemplateLowerGridConfig: TipGridConfig<NcTaskPlanTemplateLower>;
+    taskPlanTemplateLower: NcTaskPlanTemplateLower[];
+    taskPlanTemplateUpperGridContainer: string;
+    taskPlanTemplateLowerGridContainer: string;
+    ncTaskTemplateCodeText: string;
+    ncTaskPlanGridData: NcTaskPlanDTO[];
+    llBomListGridData: SnBomLower[];
+    llBomListGridConfig: TipGridConfig<SnBomLower>;
     selectLlBomResolve: (value: SnBomLower[] | PromiseLike<SnBomLower[]>) => void
-    llBomModalOkEnabled: boolean,
-    originalNcDescriptionMemo: string,
-    ncDescription: string,
-    originalncDescriptionMemo: string,
-    nextStatusAssignee: string,
-    loginIdGridData: GApprGroupsToLoginRel[],
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
-    doValidateDispositionCodes: boolean,
-    assignToTemp: string,
-    selectedLetter: string,
-    isStatusViewOnly: boolean,
-    autoAssignSerial: boolean,
-    canDelete: boolean,
-    saveCancelQtyDisable: boolean,
-    isSplitDisabled: boolean,
-    ncDispositionManagerData: ExtendedNcDispositionManager[],
-    dispositionManagerGridConfig: TipGridConfig<ExtendedNcDispositionManager>,
-    dispositionManagerAuditGridConfig: TipGridConfig<ExtendedNcDispositionManager>,
-    selectedDisposition: ExtendedNcDispositionManager,
-    dispositionCode: string,
-    previousNcDescriptionAttachmentGrp: number,
-    previousActionNeededAttachmentGrp: number,
-    previousActionTakenAttachmentGrp: number,
-    disableDisposition: boolean,
-    currentRowIsReadOnly: boolean,
-    actionNeededMemoTextAudit: string,
-    actionTakenMemoTextAudit: string,
-    defectQty: number,
-    addLetterNcDescription: string,
-    letterHighest: string,
-    tempHighestLetter: string,
-    ncLetters: NcLineDTO[],
-    ncLetter: string,
-    taskCode: string,
-    ncLetterLine: number,
-    ncDispositionData: NcDispositionManagerSaveRequestDto,
-    descriptionMtsn: number,
-    descriptionAttachGrp: number,
-    ncDispositionManagerAuditData: NonconformanceDispositionManagerDTO[],
-    moveData: NcSerialDisposition[],
-    ncSerialMasterListBasedOnLetterForAssign: NcSerialMaster[],
-    ncSerialMasterListBasedOnLetterForTrace: NcSerialMaster[],
-    ncSerialClsList: NcSerialCls[],
-    moveDataTransSn: number[],
-    originalSerialAssignGridData: NcSerialDisposition[],
-    standardDispoGridData: StandardDispDTO[],
-    standardDispoGridConfig: TipGridConfig<StandardDispDTO>,
-    standardDispoModalValue: string,
-	standardDispAttachTemplate: number,
-    continueWithoutSaving: boolean,
-    zoomElement: TipQaUiElement,
-    splitQty: number,
-    ncTraceableHistoryFilterPart: boolean,
-    ncTraceableHistoryFilterDisp: boolean,
-    ncTraceableHistoryData: NcTraceableHistObj[],
-    ncTraceableHistoryGridConfig: TipGridConfig<NcTraceableHistObj>,
-    closureCommentsModel: string,
-    thisContext: any,
-    dispositionManagerIndex: number,
-    splittedWarningMsgs: string[],
-    prevClsAttachGrp: number,
-    ncLineItemCauseCodesList: GCauseCodesExtended[],
-    isNcNewLineAdded: boolean,
+    llBomModalOkEnabled: boolean;
+    originalNcDescriptionMemo: string;
+    ncDescription: string;
+    originalncDescriptionMemo: string;
+    nextStatusAssignee: string;
+    loginIdGridData: GApprGroupsToLoginRel[];
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    doValidateDispositionCodes: boolean;
+    assignToTemp: string;
+    selectedLetter: string;
+    isStatusViewOnly: boolean;
+    autoAssignSerial: boolean;
+    canDelete: boolean;
+    saveCancelQtyDisable: boolean;
+    isSplitDisabled: boolean;
+    ncDispositionManagerData: ExtendedNcDispositionManager[];
+    dispositionManagerGridConfig: TipGridConfig<ExtendedNcDispositionManager>;
+    dispositionManagerAuditGridConfig: TipGridConfig<ExtendedNcDispositionManager>;
+    selectedDisposition: ExtendedNcDispositionManager;
+    dispositionCode: string;
+    previousNcDescriptionAttachmentGrp: number;
+    previousActionNeededAttachmentGrp: number;
+    previousActionTakenAttachmentGrp: number;
+    disableDisposition: boolean;
+    currentRowIsReadOnly: boolean;
+    actionNeededMemoTextAudit: string;
+    actionTakenMemoTextAudit: string;
+    defectQty: number;
+    addLetterNcDescription: string;
+    letterHighest: string;
+    tempHighestLetter: string;
+    ncLetters: NcLineDTO[];
+    ncLetter: string;
+    taskCode: string;
+    ncLetterLine: number;
+    ncDispositionData: NcDispositionManagerSaveRequestDto;
+    descriptionMtsn: number;
+    descriptionAttachGrp: number;
+    ncDispositionManagerAuditData: NonconformanceDispositionManagerDTO[];
+    moveData: NcSerialDisposition[];
+    ncSerialMasterListBasedOnLetterForAssign: NcSerialMaster[];
+    ncSerialMasterListBasedOnLetterForTrace: NcSerialMaster[];
+    ncSerialClsList: NcSerialCls[];
+    moveDataTransSn: number[];
+    originalSerialAssignGridData: NcSerialDisposition[];
+    standardDispoGridData: StandardDispDTO[];
+    standardDispoGridConfig: TipGridConfig<StandardDispDTO>;
+    standardDispoModalValue: string;
+	standardDispAttachTemplate: number;
+    continueWithoutSaving: boolean;
+    zoomElement: TipQaUiElement;
+    splitQty: number;
+    ncTraceableHistoryFilterPart: boolean;
+    ncTraceableHistoryFilterDisp: boolean;
+    ncTraceableHistoryData: NcTraceableHistObj[];
+    ncTraceableHistoryGridConfig: TipGridConfig<NcTraceableHistObj>;
+    closureCommentsModel: string;
+    thisContext: any;
+    dispositionManagerIndex: number;
+    splittedWarningMsgs: string[];
+    prevClsAttachGrp: number;
+    ncLineItemCauseCodesList: GCauseCodesExtended[];
+    isNcNewLineAdded: boolean;
     processChildNcPending: boolean = false;
     
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncDispositionService: NcDispositionService, private router: Router) {
@@ -2767,8 +2767,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                             this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         this.reassignFindFormSettings = {
                             fromModule: "NC_APPROVALS",
-                            approvalOnly: false,
-                            selectionModeMultiple: false,
+                            approvalOnly: false;
+                            selectionModeMultiple: false;
                             supplierRestObj: supplierRestObj
                         }
                         this.reassignFindForm.loadComponent().then(element => {
@@ -6316,7 +6316,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     moduleType:     dispositionAttachment.settings.moduleType,
                     businessUnit:   dispositionAttachment.settings.businessUnit,
                     partAssetNum:   this.domain.ncData.ncPn,
-                    critTaskSerial: null,
+                    critTaskSerial: null;
                     seqSuppNum:     this.ncRecord.ncsn.toString(), 
                     attachBarName:  "Instruction"
                 };
@@ -6331,7 +6331,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     moduleType:     investigationAttachment.settings.moduleType,
                     businessUnit:   investigationAttachment.settings.businessUnit,
                     partAssetNum:   this.domain.ncData.ncPn,
-                    critTaskSerial: null,
+                    critTaskSerial: null;
                     seqSuppNum:     this.ncRecord.ncsn.toString(), 
                     attachBarName:  "Disposition Investigation"
                 };
@@ -6349,7 +6349,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncTaskPlanTemplateAttachment.settings.dmWhereUsedDTOList = [];
         for (let savedRow of ncTaskPlanGridData) {
             this.ncTaskPlanTemplateAttachment.settings.dmWhereUsedDTOList.push({
-                prevAttachGrp: 0,
+                prevAttachGrp:  0;
                 attachmentGrp: savedRow.attachGrpTaskPlan,
                 moduleType:    this.ncTaskPlanTemplateAttachment.settings.moduleType,
                 businessUnit:  this.ncTaskPlanTemplateAttachment.settings.businessUnit

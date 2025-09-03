@@ -28,20 +28,20 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
-    CommonModule,
+    CommonModule;
     ProjectFindFormComponent
   ]
 })
 export class RiPriorityByProjectFormView extends BaseComponentController implements OnInit, OnDestroy {
-    riPriorityByProjectFormViewService: RiPriorityByProjectFormViewService,
-    angularDataService: AngularDataService,
-    domain: RiPriorityByProjectDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newRiPriorityByProjectRecord: any,
-    record: RiPriorityWithNamesDTO,
-    vari: any[],
-    readOnly: boolean,
+    riPriorityByProjectFormViewService: RiPriorityByProjectFormViewService;
+    angularDataService: AngularDataService;
+    domain: RiPriorityByProjectDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newRiPriorityByProjectRecord: any;
+    record: RiPriorityWithNamesDTO;
+    vari: any[];
+    readOnly: boolean;
     projectMRUValues: string[];
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

@@ -22,15 +22,15 @@ import { showModal } from '../../../../utils/htmlComponentUtils';
 	templateUrl: './projectQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ],  })
 export class ProjectQuery extends ProjectCommonController implements OnInit, OnDestroy {
-    projectQueryService: ProjectQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ProjectDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    projectQueryService: ProjectQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ProjectDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     constructor(projectQueryService: ProjectQueryService, angularDataService: AngularDataService, projectDomain: ProjectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {
             super("projectQuery",projectQueryService, angularDataService,messageDialogBoxService, navigationService, projectDomain, tipSharedService);

@@ -8,7 +8,7 @@ import { IpInspectIdent } from "../../../ipInspect/ipInspectIdent/ipInspectIdent
 
   name: 'app.shopfloorexecution.sfeipinspect.sfeipinspectident',
   url:  '/sfeipinspectident',
-  component: IpInspectIdent,
+  component: IpInspectIdent;
   params: {
       "ipsn": null,
       "stateToReturn": null,

@@ -26,16 +26,16 @@ var inputElem = null;
     imports: [
         CommonModule,
         FormsModule,
-        DxHtmlEditorModule,
+        DxHtmlEditorModule;
         TipAttachmentBarComponent
     ]    
 })
 export class BusinessUnitSetupDetailsComponent extends BusinessUnitSetupCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    homeScreenCommentsAttachSettings: TipAttachmentSettings,
-    allowedFileTypes: string[],
-    agentServersToRemove: string[],
-    screenIsViewOnly: boolean,
+    homeScreenCommentsAttachSettings: TipAttachmentSettings;
+    allowedFileTypes: string[];
+    agentServersToRemove: string[];
+    screenIsViewOnly: boolean;
     commentsText: string;
 
     @ViewChild("commentsAttachment") homeScreenAttachmentmentComponent: TipAttachmentBarComponent;

@@ -8,7 +8,7 @@ import {FactoryToDefectRelation} from './factoryToDefectRelation.component';
 
   name: "app.factorytodefectrelation",
   url: "/factorytodefectrelation",
-  component: FactoryToDefectRelation,
+  component: FactoryToDefectRelation;
   abstract: true
 };*/
 

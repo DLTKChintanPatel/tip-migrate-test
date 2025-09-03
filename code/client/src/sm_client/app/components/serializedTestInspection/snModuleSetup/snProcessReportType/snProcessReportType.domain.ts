@@ -13,18 +13,18 @@ export type SnProcessReportTypeDomainEventTypes =
   providedIn: 'root'
 })
 export class SnProcessReportTypeDomain extends EventQueueService<SnProcessReportTypeDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (SnDevHistRpt) [],
-    recordEdited: boolean,
-    currentSelectedRecord: SnDevHistRpt,
+    recordEdited: boolean;
+    currentSelectedRecord: SnDevHistRpt;
     originalGridData: (SnDevHistRpt) [],
-    newRecord: boolean,
-    saveDataDisable: boolean,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    viewOnly: boolean,
-    record: any,
+    newRecord: boolean;
+    saveDataDisable: boolean;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    viewOnly: boolean;
+    record: any;
     isFieldReadOnly: boolean;
 
     constructor () {

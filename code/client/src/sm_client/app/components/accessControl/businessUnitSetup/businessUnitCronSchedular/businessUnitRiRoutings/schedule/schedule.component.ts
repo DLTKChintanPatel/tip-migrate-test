@@ -23,22 +23,22 @@ const AGENT_OPTION_KEY = 'TRIRoutingsOptions.Data';
     templateUrl: './schedule.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })
 export class ScheduleComponent extends BusinessUnitRiRoutingsCommonController implements  OnInit, OnDestroy {
     
-    interfaceAgentOptionsData: TRIRoutingsOptions,
-    ScheduleDay: string,
-    daysList: string[],
-    ScheduleTime: string,
-    ScheduleDate: number,
-    ScheduleIntervalNumber: number,
-    queryData: AgentInfoDTO,
-    interfaceServer: string[],
-    scheduledTypes: string[],
-    monthList: number[],
+    interfaceAgentOptionsData: TRIRoutingsOptions;
+    ScheduleDay: string;
+    daysList: string[];
+    ScheduleTime: string;
+    ScheduleDate: number;
+    ScheduleIntervalNumber: number;
+    queryData: AgentInfoDTO;
+    interfaceServer: string[];
+    scheduledTypes: string[];
+    monthList: number[];
     loggingLevel: string[];
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

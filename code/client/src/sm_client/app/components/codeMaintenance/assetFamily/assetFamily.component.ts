@@ -19,16 +19,16 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
     ]
   })
 export class AssetFamily extends BaseComponentController implements OnInit, OnDestroy{
-    assetFamilyService: AssetFamilyService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: AssetFamilyDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    assetFamilyService: AssetFamilyService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AssetFamilyDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

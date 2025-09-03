@@ -32,28 +32,28 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
         CommonModule,
         GridComponent,
         FormsModule,
-        TipInfoDrilldownComponent,
+        TipInfoDrilldownComponent;
         TipTwoPaneFormComponent
     ]    
 })
 export class IpMainSerialComponent extends IpMainCommonController implements OnInit, AfterViewInit, OnDestroy {
-    gridContainer: string,
-    ipSerialGenericName: string,
-    ipMaintenanceSerialGridConfig: TipGridConfig<SerialDTO>,
-    traceBySerialGridContainer: string,
-    gridHelper: GridHelper,
-    partNumber: string,
-    numberOfSn: number,
-    serialPattern: string,
-    startSerialNum: string,
-    endSerialNum: string,
-    traceBySerialGridConfig: TipGridConfig<SerialDTO>,
-    traceBySerialGridData: SerialListType,
-    assigned: string[],
-    invalidSerialRangeMessage: string,
-    selectedRowIndex: number,
-    traceBySerialGridSelectedData: SerialDTO,
-    invalidSerialRange: boolean,
+    gridContainer: string;
+    ipSerialGenericName: string;
+    ipMaintenanceSerialGridConfig: TipGridConfig<SerialDTO>;
+    traceBySerialGridContainer: string;
+    gridHelper: GridHelper;
+    partNumber: string;
+    numberOfSn: number;
+    serialPattern: string;
+    startSerialNum: string;
+    endSerialNum: string;
+    traceBySerialGridConfig: TipGridConfig<SerialDTO>;
+    traceBySerialGridData: SerialListType;
+    assigned: string[];
+    invalidSerialRangeMessage: string;
+    selectedRowIndex: number;
+    traceBySerialGridSelectedData: SerialDTO;
+    invalidSerialRange: boolean;
     disOkRemoveSerialBtn: boolean;
 
     @ViewChild(GridComponent) serialGridComponent: GridComponent;

@@ -74,7 +74,7 @@ import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperati
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        DxHtmlEditorModule,        DxCheckBoxModule,        GridComponent,        FormsModule,
+        TipAttachmentBarComponent,        DxHtmlEditorModule,        DxCheckBoxModule,        GridComponent,        FormsModule;
         TipDownloadFileComponent
     ],    styleUrls: ['./testInspectCreate.css']
 })
@@ -84,124 +84,124 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         assetNumber?: boolean;
         workCenter?: boolean;
     } = {}
-    tiBOMGridContainer: string,
-    tiBOMPartRevGridContainer: string,
-    showCustom: boolean,
-    shopDataDisabled: boolean,
-    isOperationFail: boolean,
-    shopToolsGridData: SFEToolUsageDTO[],
-    shopToolsAdded: SFEToolUsageDTO[],
-    shopToolsDeleted: SFEToolUsageDTO[],
+    tiBOMGridContainer: string;
+    tiBOMPartRevGridContainer: string;
+    showCustom: boolean;
+    shopDataDisabled: boolean;
+    isOperationFail: boolean;
+    shopToolsGridData: SFEToolUsageDTO[];
+    shopToolsAdded: SFEToolUsageDTO[];
+    shopToolsDeleted: SFEToolUsageDTO[];
     dataObject: any & SfeTestInspCreateSetup,
-    partNumberMRUValues: any,
-    workOrderMRUValues: any,
-    supplierMRUValues: any,
-    isMultiple: boolean,
-    multiDefectGridContainer: string,
-    shopToolsGridContainer: string,
-    standardTextGridContainer: string,
-    multiDefectGridCanEdit: boolean,
-    testAccess: any,
-    hasCanceledAttachmentBars: boolean,
-    isAfterNcCreation: boolean,
-    inspectionViewOnly: boolean,
-    readOnlyPasswordField: boolean,
-    allSelected: boolean,
-    allowSubmit: boolean,
-    isSerialized: boolean,
-    standardRemarkModalValue: string,
-    tiToolUsageGridConfiguration: any,
-    parentSerialNumber: string,
-    isRetest: boolean,
-    uniqueId: number,
-    siteCodesList: string[],
-    lastSupplier: string,
-    focusId: string,
-    BOMRefDesList: SnRefDesignatorDTO[],
-    BOMPartRev: any,
-    BOMPartRevList: ComponentPartFromBOMDTO[],
-    tiBomRefDesSubmitFn: string,
-    tiBomPartRevisionSubmitFn: string,
+    partNumberMRUValues: any;
+    workOrderMRUValues: any;
+    supplierMRUValues: any;
+    isMultiple: boolean;
+    multiDefectGridContainer: string;
+    shopToolsGridContainer: string;
+    standardTextGridContainer: string;
+    multiDefectGridCanEdit: boolean;
+    testAccess: any;
+    hasCanceledAttachmentBars: boolean;
+    isAfterNcCreation: boolean;
+    inspectionViewOnly: boolean;
+    readOnlyPasswordField: boolean;
+    allSelected: boolean;
+    allowSubmit: boolean;
+    isSerialized: boolean;
+    standardRemarkModalValue: string;
+    tiToolUsageGridConfiguration: any;
+    parentSerialNumber: string;
+    isRetest: boolean;
+    uniqueId: number;
+    siteCodesList: string[];
+    lastSupplier: string;
+    focusId: string;
+    BOMRefDesList: SnRefDesignatorDTO[];
+    BOMPartRev: any;
+    BOMPartRevList: ComponentPartFromBOMDTO[];
+    tiBomRefDesSubmitFn: string;
+    tiBomPartRevisionSubmitFn: string;
     tiRefDesRowSelected: string | boolean,
-    tiPartRevSelected: string,
-    fromGridRefDes: string,
-    fromGridPartRev: string,
-    needsFailChain: boolean,
-    warningMessOkEvent: any,
-    dateCodeEntry: any,
-    currentDateCodeEntry: any,
-    validations: any,
-    componentDetails: any,
-    componentItem: any,
-    toolNumEntry: any,
-    instructionAttachSettings: TipAttachmentSettings,
-    resultAttachSettings: TipAttachmentSettings,
-    standardRemarkAttachSettings: TipAttachmentSettings,
-    disabledNCCreate: boolean,
-    disallowDefectFreeComments: boolean,
-    recordIsViewOnly: boolean,
-    BOMulPartRev: any,
-    showImgPlus: boolean,
-    showSingleMultiple: boolean,
-    hideWorkOrderPartRev: any,
-    hidePartRevision: any,
-    hideSingle: boolean,
-    allowPrintLabel: boolean,
-    hideComponentdetail: boolean,
-    forceCompDetail: string,
-    hideGetSupplierBtn: boolean,
-    hideDateCodeEntry: boolean,
-    multiDefectGridConfig: any,
-    tiBOMRefDesGridConfiguration: any,
-    tiBOMPartRevGridConfiguration: any,
-    ncCreationDone: boolean,
-    operation: GOperation,
-    workOrder: any,
-    stateParams: any,
-    lastWorkOrder: any,
-    lastPartNumber: any,
-    validationWarningMessage: any,
-    supplierNumberField: boolean,
-    validRtn: TestInspectValidationResponseDTO,
-    isToolsValidationFail: any,
-    skipPartValidation: any,
-    skipSupplierValidation: any,
-    skipRetestValidation: boolean,
-    disableRetestCheckbox: boolean,
-    hasDestroyedSerial: boolean,
-    serialNumbers: string[],
-    assignedSerialNumbers: string[],
-    scrapStatusBySerial: any,
-    serialNumbersClickOK: any,
-    allocateSerialNumbersCompletions: any,
-    disOkButton: boolean,
-    disableStandardRemarkButton: boolean,
-    openNcSnList: any[],
-    routeRev: any,
-    additionalDataMessage: string,
-    disableStartingSN: boolean,
-    shopToolsGridConfig: any,
-    selectedRowPartNumber: any,
-    partNumberField: boolean,
-    gridInstanceTemp: any,
-    standardTextGridConfig: any,
-    standardTextGridData: any,
-    BOMPartNumber: any,
-    partNumberList: any,
-    workOrderList: any,
-    selectedDefectOnModal: GDefectCodes,
-    defectCodeRowValue: string,
-    defectCodeRowData: any,
-    preDefCode: GDefectCodes,
-    addNewDefCode: boolean,
-    copyNewDefCode: boolean,
-    isDateCodeEntryVisible: boolean,
-    defectCode: string,
-    defectCodeList: string[],
-    orginalDefectCodeList: GDefectCodes[],
-    isQueryParamsChanged: boolean,
-    gridRef: any,
-    shouldSkipUndefined: boolean,
+    tiPartRevSelected: string;
+    fromGridRefDes: string;
+    fromGridPartRev: string;
+    needsFailChain: boolean;
+    warningMessOkEvent: any;
+    dateCodeEntry: any;
+    currentDateCodeEntry: any;
+    validations: any;
+    componentDetails: any;
+    componentItem: any;
+    toolNumEntry: any;
+    instructionAttachSettings: TipAttachmentSettings;
+    resultAttachSettings: TipAttachmentSettings;
+    standardRemarkAttachSettings: TipAttachmentSettings;
+    disabledNCCreate: boolean;
+    disallowDefectFreeComments: boolean;
+    recordIsViewOnly: boolean;
+    BOMulPartRev: any;
+    showImgPlus: boolean;
+    showSingleMultiple: boolean;
+    hideWorkOrderPartRev: any;
+    hidePartRevision: any;
+    hideSingle: boolean;
+    allowPrintLabel: boolean;
+    hideComponentdetail: boolean;
+    forceCompDetail: string;
+    hideGetSupplierBtn: boolean;
+    hideDateCodeEntry: boolean;
+    multiDefectGridConfig: any;
+    tiBOMRefDesGridConfiguration: any;
+    tiBOMPartRevGridConfiguration: any;
+    ncCreationDone: boolean;
+    operation: GOperation;
+    workOrder: any;
+    stateParams: any;
+    lastWorkOrder: any;
+    lastPartNumber: any;
+    validationWarningMessage: any;
+    supplierNumberField: boolean;
+    validRtn: TestInspectValidationResponseDTO;
+    isToolsValidationFail: any;
+    skipPartValidation: any;
+    skipSupplierValidation: any;
+    skipRetestValidation: boolean;
+    disableRetestCheckbox: boolean;
+    hasDestroyedSerial: boolean;
+    serialNumbers: string[];
+    assignedSerialNumbers: string[];
+    scrapStatusBySerial: any;
+    serialNumbersClickOK: any;
+    allocateSerialNumbersCompletions: any;
+    disOkButton: boolean;
+    disableStandardRemarkButton: boolean;
+    openNcSnList: any[];
+    routeRev: any;
+    additionalDataMessage: string;
+    disableStartingSN: boolean;
+    shopToolsGridConfig: any;
+    selectedRowPartNumber: any;
+    partNumberField: boolean;
+    gridInstanceTemp: any;
+    standardTextGridConfig: any;
+    standardTextGridData: any;
+    BOMPartNumber: any;
+    partNumberList: any;
+    workOrderList: any;
+    selectedDefectOnModal: GDefectCodes;
+    defectCodeRowValue: string;
+    defectCodeRowData: any;
+    preDefCode: GDefectCodes;
+    addNewDefCode: boolean;
+    copyNewDefCode: boolean;
+    isDateCodeEntryVisible: boolean;
+    defectCode: string;
+    defectCodeList: string[];
+    orginalDefectCodeList: GDefectCodes[];
+    isQueryParamsChanged: boolean;
+    gridRef: any;
+    shouldSkipUndefined: boolean;
 	standardTextAttachTemplate: number;
 
     workOrderFindFormComponent = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
@@ -247,7 +247,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     @ViewChild('remarksHtmlEditor') remarksHtmlEditor: DxHtmlEditorComponent;
     operationFindFormParams: any = {};
     lookUpParams: any = {};
-    inspectionQuantity: number,
+    inspectionQuantity: number;
     serialWorkOrderSelectionLock: boolean;
     constructor(public domain: TestInspectDomain, public tipSharedService: TipSharedService, public testInspectCreateService: TestInspectCreateService, public notificationService: NotificationService, public navigationService: NavigationService, private router: Router) {
         super('testInspectCreate', domain, tipSharedService, notificationService, navigationService);
@@ -2621,9 +2621,9 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             copyFromAttachmentDTO: {
                 moduleType: 'G',
                 rStatus: 'A',
-                businessUnit: businessUnit,
+                businessUnit: businessUnit;
                 attachmentGrpTemplate: attachmentGrpTemplate
-            },
+            };
             copyToAttachmentDTO:   {
                 moduleType: 'SN',
                 businessUnit: this.userData.businessUnit,

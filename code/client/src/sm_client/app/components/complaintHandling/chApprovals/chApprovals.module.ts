@@ -25,7 +25,7 @@ import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipI
         DxHtmlEditorModule,
         TipAttachmentBarModule,
         TipInfoDrilldownModule,
-        ReassigneeFindFormModule,
+        ReassigneeFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

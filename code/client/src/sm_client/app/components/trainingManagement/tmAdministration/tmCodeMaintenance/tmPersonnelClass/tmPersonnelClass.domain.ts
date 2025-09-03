@@ -11,24 +11,24 @@ export type TmPersonnelClassDomainEventTypes = 'CREATE_DATA' | 'RECORD_CHANGED' 
     providedIn: 'root'
 })
 export class TmPersonnelClassDomain extends EventQueueService<TmPersonnelClassDomainEventTypes, any> implements DomainInterface {
-    active: boolean,
-    queryData: Query,
-    userData: Query,
+    active: boolean;
+    queryData: Query;
+    userData: Query;
     originalGridData: (TmPersonnelClass) [],
     currentGridResults: (TmPersonnelClass) [],
     booleanFields: (string)[],
-    currentSelectedRecord: TmPersonnelClass,
-    saveDataDisable: boolean,
-    currentRecordIndex: number,
-    newRecord: boolean,
-    createNewDisable: boolean,
-    businessUnit: string,
-    firstLoad: boolean,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    recordEdited: boolean,
-    usingChildren: boolean,
-    screenIsViewOnly: boolean,
+    currentSelectedRecord: TmPersonnelClass;
+    saveDataDisable: boolean;
+    currentRecordIndex: number;
+    newRecord: boolean;
+    createNewDisable: boolean;
+    businessUnit: string;
+    firstLoad: boolean;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    recordEdited: boolean;
+    usingChildren: boolean;
+    screenIsViewOnly: boolean;
     recordIsViewOnly: boolean;
 
     constructor() {

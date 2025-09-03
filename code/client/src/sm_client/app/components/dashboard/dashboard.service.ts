@@ -26,7 +26,7 @@ import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 })
 
 export class DashboardService {
-    dashboardGridData: any[],
+    dashboardGridData: any[];
     enums: Enums;
     constructor(private tipSharedService: TipSharedService, private angularDataService: AngularDataService, private router: Router) {
         this.enums = new Enums();

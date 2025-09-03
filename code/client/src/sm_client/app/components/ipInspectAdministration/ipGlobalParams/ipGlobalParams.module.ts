@@ -29,7 +29,7 @@ import { DownloadModuleTypeSettingsModule } from 'src/sm_client/app/components/d
         IpGlobalParamsCriteriaModule,
         IpGlobalParamsDefaultModule,
         IpGlobalParamsValidationModule,
-        DownloadModuleTypeSettingsModule,
+        DownloadModuleTypeSettingsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

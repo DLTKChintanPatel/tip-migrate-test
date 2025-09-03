@@ -33,14 +33,14 @@ export class PartGroupToCommonList extends BaseComponentController implements On
    
     partGroupToCommonListService !: PartGroupToCommonListService;
     domain !: PartGroupToCommonRelationDomain;
-    angularDataService: AngularDataService,
-    navigationService: NavigationService,
-    vari: any[],
+    angularDataService: AngularDataService;
+    navigationService: NavigationService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GPartGroup> = {};
 
-    partGroupToCommonListGridConfig: TipGridConfig<any>,
-    partGroupToCommonListGridContainer: string,
-    partGroupToCommonListGenericName: string,
+    partGroupToCommonListGridConfig: TipGridConfig<any>;
+    partGroupToCommonListGridContainer: string;
+    partGroupToCommonListGenericName: string;
     partGroupToCommonListGridCanEdit !: boolean;
     partGroupToCommonListGridData !: (GPartGroup)[];
     partGroupToCommonListDataSource : TipGridDataSource<any>;

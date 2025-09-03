@@ -8,7 +8,7 @@ import { TcManageIndentureComponent } from "./tcManageIndenture.component";
 
     name: "app.traceableconfiguration.tcmanageindenture",
     url: "/tcmanageindenture",
-    component: TcManageIndentureComponent,
+    component: TcManageIndentureComponent;
     abstract: true
 }*/
 

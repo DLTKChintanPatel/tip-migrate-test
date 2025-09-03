@@ -15,20 +15,20 @@ export type CapabilityCodeDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class CapabilityCodeDomain extends EventQueueService<CapabilityCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<SrPCodeStatus, CapabilityCodeDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (SrPCodeStatus) [],
-    recordEdited: boolean,
-    currentSelectedRecord: SrPCodeStatus,
+    recordEdited: boolean;
+    currentSelectedRecord: SrPCodeStatus;
     originalGridData: (SrPCodeStatus) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean; statusCode: string; statusDesc: string;};
     userData: { active: boolean; usingChildren: boolean; statusCode: string; statusDesc: string;};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -49,14 +49,14 @@ export class CapabilityCodeDomain extends EventQueueService<CapabilityCodeDomain
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             statusCode: "",
             statusDesc: ""
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             statusCode: "",
             statusDesc: ""
         };
@@ -164,13 +164,13 @@ export class CapabilityCodeDomain extends EventQueueService<CapabilityCodeDomain
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             statusCode: "",
             statusDesc: ""
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             statusCode: "",
             statusDesc: ""

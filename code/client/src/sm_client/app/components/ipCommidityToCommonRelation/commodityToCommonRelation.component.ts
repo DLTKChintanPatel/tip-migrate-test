@@ -19,21 +19,21 @@ import { FormsModule } from '@angular/forms';
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent,
+    GenericCodeMaintenanceTabsComponent;
     FormsModule
   ]
     
   })
 export class CommodityToCommonRelation extends IpCommodityToCommonRelationController implements OnInit, OnDestroy{
-    commodityToCommonRelationService: CommodityToCommonRelationService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: IpCommodityToCommonRelationDomain,
+    commodityToCommonRelationService: CommodityToCommonRelationService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: IpCommodityToCommonRelationDomain;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(commodityToCommonRelationService: CommodityToCommonRelationService, angularDataService: AngularDataService,
-        commodityToCommonRelationDomain: IpCommodityToCommonRelationDomain,
+        commodityToCommonRelationDomain: IpCommodityToCommonRelationDomain;
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("commodityToCommonRelation", commodityToCommonRelationService, angularDataService, navigationService, commodityToCommonRelationDomain, tipSharedService);
 

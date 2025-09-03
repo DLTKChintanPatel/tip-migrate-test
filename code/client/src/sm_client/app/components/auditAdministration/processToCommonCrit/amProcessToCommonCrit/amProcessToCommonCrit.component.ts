@@ -28,36 +28,36 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         CommonCriteriaFindFormComponent
     ]
 })
 export class amProcessToCommonCritComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    amProcessToCommonCritService: AmProcessToCommonCritService,
-    angularDataService: AngularDataService,
-    domain: AmProcessToCommonRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newProcessToCommonRelationRecord: any,
-    record: any,
-    vari: any[],
+    amProcessToCommonCritService: AmProcessToCommonCritService;
+    angularDataService: AngularDataService;
+    domain: AmProcessToCommonRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newProcessToCommonRelationRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
-    multiSelectCommonCritFindForm: boolean,
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
+    multiSelectCommonCritFindForm: boolean;
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
     disableDeleteButton: boolean;
     queryInactiveCriterias = false;
 
-    amProcessToCommonCritListGridContainer: string,
-    amProcessToCommonCritListGridGenericName: string,
-    amProcessToCommonCritGridConfig: TipGridConfig<AmProcessToCrit>,
-    amProcessToCommonCritGridHelper: GridHelper,
-    selectedRelation: AmProcessToCrit,
-    selectedRelationCopy: AmProcessToCrit,
-    amProcessToCommonCritListGridData: AmProcessToCrit[],
-    originalAmProcessToCommonCritListGridData: AmProcessToCrit[],
-    oldRecord: AmProcessToCrit,
+    amProcessToCommonCritListGridContainer: string;
+    amProcessToCommonCritListGridGenericName: string;
+    amProcessToCommonCritGridConfig: TipGridConfig<AmProcessToCrit>;
+    amProcessToCommonCritGridHelper: GridHelper;
+    selectedRelation: AmProcessToCrit;
+    selectedRelationCopy: AmProcessToCrit;
+    amProcessToCommonCritListGridData: AmProcessToCrit[];
+    originalAmProcessToCommonCritListGridData: AmProcessToCrit[];
+    oldRecord: AmProcessToCrit;
     commonCritGridkey: AmProcessToCrit;
 
     @ViewChild(CommonCriteriaFindFormComponent) commonCriteriaFindFormComponent : CommonCriteriaFindFormComponent;

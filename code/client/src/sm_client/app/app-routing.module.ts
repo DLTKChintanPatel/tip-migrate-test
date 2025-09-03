@@ -85,7 +85,7 @@ export const routes: Routes = [
     path: '**',
     redirectTo: '/app'
   }
-];
+],
 
 // Angular 20 Configuration moved to app.config.ts with provideRouter()
 // This module is now a routes export for the standalone application configuration

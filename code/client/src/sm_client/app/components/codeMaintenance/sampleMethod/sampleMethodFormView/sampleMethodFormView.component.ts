@@ -21,14 +21,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class SampleMethodFormView extends BaseComponentController implements OnInit, OnDestroy {
-    sampleMethodFormViewService: SampleMethodFormViewService,
-    angularDataService: AngularDataService,
-    domain: SampleMethodDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newSampleMethodRecord: GSamplePlansDTO,
-    record: GSamplePlansDTO,
-    vari: any[],
+    sampleMethodFormViewService: SampleMethodFormViewService;
+    angularDataService: AngularDataService;
+    domain: SampleMethodDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newSampleMethodRecord: GSamplePlansDTO;
+    record: GSamplePlansDTO;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

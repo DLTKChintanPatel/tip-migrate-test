@@ -18,50 +18,50 @@ type traceableBOMEventType = "TRACEABLE_BOM_RECORD_CHANGED"
 })
 export class TraceableBOMDomain extends EventQueueService<traceableBOMEventType,any> implements DomainInterface {
 
-    recordEdited: boolean,
-    newRecord: boolean,
-    relationDataEdited: boolean,
-    saveDataDisable: boolean,
-    isScreenReadOnly: boolean,
-    savedIsScreenReadOnly: boolean,
-    currentRecordIndex: number,
+    recordEdited: boolean;
+    newRecord: boolean;
+    relationDataEdited: boolean;
+    saveDataDisable: boolean;
+    isScreenReadOnly: boolean;
+    savedIsScreenReadOnly: boolean;
+    currentRecordIndex: number;
     currentSelectedRecord: SnBomUpper = {};
-    currentSelectedRecordOriginalData: SnBomUpper,
-    traceableBOMUpperListGridData: SnBomUpper[],
-    traceableBOMUpperListOriginalGridData: SnBomUpper[],
-    traceableBOMUpperGridResults: SnBomUpper[],
-    itemConfigRequired: string,
-    modKeyMemo: string,
+    currentSelectedRecordOriginalData: SnBomUpper;
+    traceableBOMUpperListGridData: SnBomUpper[];
+    traceableBOMUpperListOriginalGridData: SnBomUpper[];
+    traceableBOMUpperGridResults: SnBomUpper[];
+    itemConfigRequired: string;
+    modKeyMemo: string;
     lowerLevelGridSettings: any = {};
-    lowerRelSaveDeleteEnabled: boolean,
-    memoText: string,
-    memoTextEdited: boolean,
-    modKeyData: boolean,
-    query: any,
-    lowerAttachmentBarComponents: TipAttachmentBarComponent[],
-    copyUlsn: number,
-    isUpperQueryState: boolean,
-    isUpperListState: boolean,
-    isLowerRelState: boolean,
-    partNumberMRUValues: string[],
-    workOrderMRUValues: string[],
-    snPwadmin: SnPwadmin,
-    accessType: string,
-    traceableBOMLowerRelOriginalGridData: SnBomLower[],
-    traceableBOMLowerRelGridData: SnBomLower[],
-    traceableBOMLowerGridResults: SnBomLower[],
-    mapSource: DataSource,
-    lowerRelDataEdited: boolean,
-    ulCommentsAttachSettings: TipAttachmentSettings,
-    dataLoading: boolean,
-    unfilteredLowerRecords: SnBomLower[],
-    currentSelectedLowerRecord: SnBomLower,
-    recordCopiedFrom: SnBomUpper,
-    upperAttachmentBarComponents: TipAttachmentBarComponent[],
-    queryPartNumberSelector: string,
-    queryPartCriticalitySelector: string,
-    currentRecordLowerIndex: number,
-    businessUnit: string,
+    lowerRelSaveDeleteEnabled: boolean;
+    memoText: string;
+    memoTextEdited: boolean;
+    modKeyData: boolean;
+    query: any;
+    lowerAttachmentBarComponents: TipAttachmentBarComponent[];
+    copyUlsn: number;
+    isUpperQueryState: boolean;
+    isUpperListState: boolean;
+    isLowerRelState: boolean;
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    snPwadmin: SnPwadmin;
+    accessType: string;
+    traceableBOMLowerRelOriginalGridData: SnBomLower[];
+    traceableBOMLowerRelGridData: SnBomLower[];
+    traceableBOMLowerGridResults: SnBomLower[];
+    mapSource: DataSource;
+    lowerRelDataEdited: boolean;
+    ulCommentsAttachSettings: TipAttachmentSettings;
+    dataLoading: boolean;
+    unfilteredLowerRecords: SnBomLower[];
+    currentSelectedLowerRecord: SnBomLower;
+    recordCopiedFrom: SnBomUpper;
+    upperAttachmentBarComponents: TipAttachmentBarComponent[];
+    queryPartNumberSelector: string;
+    queryPartCriticalitySelector: string;
+    currentRecordLowerIndex: number;
+    businessUnit: string;
     lowerRelAttachmentBarComponent: TipAttachmentBarComponent;
 
     constructor() {

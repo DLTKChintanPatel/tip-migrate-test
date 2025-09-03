@@ -23,18 +23,18 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     templateUrl: './gageRRAppraiser.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })
 
 export class GageRRAppraiser extends GageRRCommonController implements OnInit, OnDestroy{
-    gageRRAppraiserService: GageRRAppraiserService,
-    angularDataService: AngularDataService,
-    domain: GageRRDomain,
-    dialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    gageRRAppraiserService: GageRRAppraiserService;
+    angularDataService: AngularDataService;
+    domain: GageRRDomain;
+    dialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     idx: number;
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

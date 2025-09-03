@@ -21,18 +21,18 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 	templateUrl: './ncTypeSetupComments.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         TipAttachmentBarComponent,        DxHtmlEditorModule,        FormsModule
     ]    
   })
 export class NcTypeSetupComments extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: NcTypeSetupDomain,
-    screenIsViewOnly: boolean,
-    messageDialogBoxService: MessageDialogBoxService,
-    suppressSave: boolean,
-    hasSavedAttachmentBars: boolean,
-    commentAttachmentSetting: TipAttachmentSettings,
-    commentsForType: string,
+    domain: NcTypeSetupDomain;
+    screenIsViewOnly: boolean;
+    messageDialogBoxService: MessageDialogBoxService;
+    suppressSave: boolean;
+    hasSavedAttachmentBars: boolean;
+    commentAttachmentSetting: TipAttachmentSettings;
+    commentsForType: string;
     navigationService: NavigationService;
     @ViewChild("ncTypeCommentsEditor") ncTypeCommentsEditorComponent: DxHtmlEditorComponent;
     @ViewChild("ncTypeCommentsAttachments") ncTypeCommentsAttachmentsComponent: TipAttachmentBarComponent;

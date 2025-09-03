@@ -37,31 +37,31 @@ export interface GtStdUsedResponeDTOExtendedType extends GtStdUsedResponeDTO {
     templateUrl: './gtMasterStandardToolNumberRelation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridStandardListContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    tabViewOnly: boolean,
-    gridStandardListConfig: TipGridConfig<GtStdUsedResponeDTO>,
-    gridCanEdit: boolean,
-    oldRecord: GtStdUsedResponeDTOExtendedType,
-    useAsStandardToolNum: boolean,
-    relationDataEdited: boolean,
-    multiSelectProgramFindForm: boolean,
-    goingToStateWithoutSaving: string,
-    LocationGridkey: GtStdUsedResponeDTOExtendedType,
-    currentRecordIndex: number,
-    disableDeleteButton: boolean,
-    gridStandardListGridHelper: GridHelper,
-    relationNewRecord: boolean,
-    standardToolNumListGridData: GtStdUsedResponeDTO[],
-    gridDataCopyBeforeInserting: GtStdUsedResponeDTO[],
-    stnCurrentSelectedRecord: GtStdUsedResponeDTOExtendedType,
-    stnCurrentSelectedRecordCopy: GtStdUsedResponeDTOExtendedType,
-    warningForAssetStandard: String,
+    gridStandardListContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    tabViewOnly: boolean;
+    gridStandardListConfig: TipGridConfig<GtStdUsedResponeDTO>;
+    gridCanEdit: boolean;
+    oldRecord: GtStdUsedResponeDTOExtendedType;
+    useAsStandardToolNum: boolean;
+    relationDataEdited: boolean;
+    multiSelectProgramFindForm: boolean;
+    goingToStateWithoutSaving: string;
+    LocationGridkey: GtStdUsedResponeDTOExtendedType;
+    currentRecordIndex: number;
+    disableDeleteButton: boolean;
+    gridStandardListGridHelper: GridHelper;
+    relationNewRecord: boolean;
+    standardToolNumListGridData: GtStdUsedResponeDTO[];
+    gridDataCopyBeforeInserting: GtStdUsedResponeDTO[];
+    stnCurrentSelectedRecord: GtStdUsedResponeDTOExtendedType;
+    stnCurrentSelectedRecordCopy: GtStdUsedResponeDTOExtendedType;
+    warningForAssetStandard: String;
     duplicateWarningMessage: String;
 
     @ViewChild(GridComponent) gridStandardListGridComponent: GridComponent;

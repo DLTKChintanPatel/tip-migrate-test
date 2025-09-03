@@ -13,7 +13,7 @@ import { DesignAuthority } from './designAuthority.component';
 
 @NgModule({
     imports: [
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         DesignAuthorityQueryModule,

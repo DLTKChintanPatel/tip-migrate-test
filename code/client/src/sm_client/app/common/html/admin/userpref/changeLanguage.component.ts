@@ -9,7 +9,7 @@ import { NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         NgMultiSelectDropDownModule
     ]
 })

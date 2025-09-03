@@ -35,42 +35,42 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         CommonModule,
         FormsModule,
         TipInfoDrilldownModule,
-        TipAttachmentBarModule,
+        TipAttachmentBarModule;
         TipAttachmentBarComponent
     ]
 })
 export class TransferComponent extends BaseComponentController implements OnInit, OnDestroy {
-	ncApprovalsDataCount: NcAppr[],
-	chApprovalsDataCount: ChAppr[],
-	caApprovalsDataCount: CaAppr[],
-	curruntRevision: string,
-	skillOverrideModuleType: any,
-	skillLevelResultsAttachSettings: TipAttachmentSettings,
-	allAttachmentBars: TipAttachmentBarComponent[],
-	errorMessageShow: boolean,
-	overrideComments: string,
-	supervisorAuthenticateSuccess: boolean,
-	overConsumptionAuthorizationFromTransactionModal: boolean,
-	expirationWarningFromMaterialAllocationLoad: boolean,
-	overConsumptionWarningDetail: any,
-	currentUserType: string,
-	forcePasswordChange: any,
-	markAsApprovalMsg: string,
-	error: string,
-	loginId: string,
-	password: string,
-	successMessage: string,
-	newpassword: string,
-	confirmpassword: string,
-	drawRedBorder: boolean,
-	loginIdData: any,
-	authenticateWarningMessage: string,
-	ncRecord: Nonconform,
-	doProcessToNextStatus: boolean,
-	chRecord: ChIdentification,
-	nextStatusAssignee: string,
-	frcPasswordChange: boolean,
-    stateParams: any,
+	ncApprovalsDataCount: NcAppr[];
+	chApprovalsDataCount: ChAppr[];
+	caApprovalsDataCount: CaAppr[];
+	curruntRevision: string;
+	skillOverrideModuleType: any;
+	skillLevelResultsAttachSettings: TipAttachmentSettings;
+	allAttachmentBars: TipAttachmentBarComponent[];
+	errorMessageShow: boolean;
+	overrideComments: string;
+	supervisorAuthenticateSuccess: boolean;
+	overConsumptionAuthorizationFromTransactionModal: boolean;
+	expirationWarningFromMaterialAllocationLoad: boolean;
+	overConsumptionWarningDetail: any;
+	currentUserType: string;
+	forcePasswordChange: any;
+	markAsApprovalMsg: string;
+	error: string;
+	loginId: string;
+	password: string;
+	successMessage: string;
+	newpassword: string;
+	confirmpassword: string;
+	drawRedBorder: boolean;
+	loginIdData: any;
+	authenticateWarningMessage: string;
+	ncRecord: Nonconform;
+	doProcessToNextStatus: boolean;
+	chRecord: ChIdentification;
+	nextStatusAssignee: string;
+	frcPasswordChange: boolean;
+    stateParams: any;
     shouldPreventGeneralWarnOk: boolean = false;
     licenseWarningMessage: String;
 
@@ -1283,8 +1283,8 @@ export class TransferComponent extends BaseComponentController implements OnInit
 
     viewInfoDrilldown(value: string, caption: string, drilldownType: string): void {
         let params: InfoDrilldownRequestDTO = {
-    drilldownType: INFO_DRILLDOWN_TYPE[drilldownType],
-            drilldownValue: value,
+    drilldownType: INFO_DRILLDOWN_TYPE[drilldownType];
+            drilldownValue: value;
             businessUnit: this.userData.businessUnit
         }
         this.infoDrillDown.showInfoDrilldown(caption, params);

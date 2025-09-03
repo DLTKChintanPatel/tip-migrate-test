@@ -4,7 +4,7 @@ import { PotentialAreasOfImpact } from './potentialAreasOfImpact.component';
 
 export const potentialAreasOfImpactRoute: Route = {
   path: 'potentialareasofimpact',
-  component: PotentialAreasOfImpact,
+  component: PotentialAreasOfImpact;
   children: [] // Abstract state converted to parent route with children
 };
 

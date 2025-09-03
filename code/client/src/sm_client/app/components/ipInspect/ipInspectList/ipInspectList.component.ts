@@ -51,36 +51,36 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     selector: 'ip-inspect-list'
 })
 export class IpInspectListComponent extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService,
-    ipListService: ipInspectListService,
-    messageDialogBoxService: MessageDialogBoxService,
-    stateInfoService: StateInfoService,
-    partHoldChecks: any[],
-    ipInspectListgridCanEdit: boolean,
-    partOnHold: boolean,
-    selectedPartNumber: any,
-    selectedDescription: any,
-    userHasSkillLevel: boolean,
-    selectedPartOnHold: boolean,
-    results: any,
-    disabledMessage: any,
-    pivotGridContainer: string,
-    pivotGridGenericName: string,
-    passedQuery: any,
-    autoLoad: boolean,
+    angularDataService: AngularDataService;
+    ipListService: ipInspectListService;
+    messageDialogBoxService: MessageDialogBoxService;
+    stateInfoService: StateInfoService;
+    partHoldChecks: any[];
+    ipInspectListgridCanEdit: boolean;
+    partOnHold: boolean;
+    selectedPartNumber: any;
+    selectedDescription: any;
+    userHasSkillLevel: boolean;
+    selectedPartOnHold: boolean;
+    results: any;
+    disabledMessage: any;
+    pivotGridContainer: string;
+    pivotGridGenericName: string;
+    passedQuery: any;
+    autoLoad: boolean;
     addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig,
-    sfedomain: any,
-    gridContainer: string,
-    ipListGenericName: string,
-    ipInspectListGridConfig: TipGridConfig<any>,
-    goingToStateWithoutSaving: any,
-    goingToStateParam: any,
-    standardAuditObjectiveAttachSettings: any,
+    queryArg: QueryBuilderConfig;
+    sfedomain: any;
+    gridContainer: string;
+    ipListGenericName: string;
+    ipInspectListGridConfig: TipGridConfig<any>;
+    goingToStateWithoutSaving: any;
+    goingToStateParam: any;
+    standardAuditObjectiveAttachSettings: any;
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper,
-    pivotDataSource: PivotGridDataSource,
-    ipListGridCustomStore: CustomStore,
+    pivotGridHelper: TipPivotGridHelper;
+    pivotDataSource: PivotGridDataSource;
+    ipListGridCustomStore: CustomStore;
     isGridContentReadyExecuted: boolean = false;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
     @ViewChild(ItemMasterControlFindFormComponent) set itemMasterControlFormInit(element: ItemMasterControlFindFormComponent) {

@@ -17,15 +17,15 @@ import { SpSettings } from "src/sm_client/app/common/dataservice/domain/spSettin
 export class ProcessMonthlyResultsCommonController extends BaseComponentController {
     domain: ProcessMonthlyResultsDomain;
 
-    fromDateFormat: string,
-    toDateFormat: string,
-    printGroup: string,
-    siteCode: string,
-    ratingBySupplier: boolean,
-    ratingByPartNumber: boolean,
-    ratingByCommodity: boolean,
-    partNumberMRUValues: string[],
-    supplierMRUValues: string[],
+    fromDateFormat: string;
+    toDateFormat: string;
+    printGroup: string;
+    siteCode: string;
+    ratingBySupplier: boolean;
+    ratingByPartNumber: boolean;
+    ratingByCommodity: boolean;
+    partNumberMRUValues: string[];
+    supplierMRUValues: string[];
     commodityCodeMRUValues: string[];
 
     constructor(name: string, processMonthlyResultsDomain: ProcessMonthlyResultsDomain, tipSharedService: TipSharedService, private router: Router) {

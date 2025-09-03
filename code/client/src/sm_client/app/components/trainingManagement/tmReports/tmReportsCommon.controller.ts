@@ -12,9 +12,9 @@ import BaseComponentController from '../../baseComponent.controller';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 
 export class TmReportsCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService,
-    tmReportsService: any,
-    domain: TmReportsDomain,
+    messageDialogBoxService: MessageDialogBoxService;
+    tmReportsService: any;
+    domain: TmReportsDomain;
     moduleType: string;
 
     constructor(name: string,tmReportsService: any, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tmReportsDomain: TmReportsDomain, tipSharedService: TipSharedService) {

@@ -21,11 +21,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class ChangeClassificationQuery extends BaseComponentController {
-    changeClassificationQueryService: ChangeClassificationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ChangeClassificationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    changeClassificationQueryService: ChangeClassificationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ChangeClassificationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(changeClassificationQueryService: ChangeClassificationQueryService, angularDataService: AngularDataService, 

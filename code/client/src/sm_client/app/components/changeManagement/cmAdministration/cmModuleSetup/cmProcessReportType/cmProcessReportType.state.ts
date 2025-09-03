@@ -8,7 +8,7 @@ import {CmProcessReportType} from './cmProcessReportType.component';
 
   name: "app.cmprocessreporttype",
   url: "/cmprocessreporttype",
-  component: CmProcessReportType,
+  component: CmProcessReportType;
   abstract: true
 };*/
 

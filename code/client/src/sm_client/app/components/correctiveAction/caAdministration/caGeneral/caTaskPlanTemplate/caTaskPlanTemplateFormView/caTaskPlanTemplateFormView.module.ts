@@ -30,7 +30,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
         TipAttachmentBarModule,
-        DxHtmlEditorModule,
+        DxHtmlEditorModule;
         // CaCodeFindFormModule, // TODO: Fix missing module
         ReassigneeFindFormModule,
         DxCheckBoxModule,

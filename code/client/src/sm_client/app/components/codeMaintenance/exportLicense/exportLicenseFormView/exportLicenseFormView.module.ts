@@ -33,7 +33,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         DxHtmlEditorModule,
         GridModule,
         ExportClassificationFindFormModule,
-        TipDateFieldModule,
+        TipDateFieldModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TipInfoDrilldownModule,

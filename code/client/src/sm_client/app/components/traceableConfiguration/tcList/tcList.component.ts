@@ -39,31 +39,31 @@ import { Router } from '@angular/router';
     FormsModule,
     CommonModule,
     GridComponent,
-    PartNumberFindFormComponent,
+    PartNumberFindFormComponent;
     AssetNumberFindFormComponent
   ]
 })
 export class TcList extends TraceableConfigurationCommonController  implements OnInit, OnDestroy, AfterViewInit{
-    tcListGridContainer: string,
+    tcListGridContainer: string;
     mapSource: DataSource<any, any>;
-    tcListConfigGenericName: string,
-    tcCompletionApprovalGridContainer: string,
-    tcCompletionApprovalGridGenericName: string,
-    messageDialogBoxService: MessageDialogBoxService,
-    isScreenViewOnly: boolean,
-    needListRefresh: boolean,
-    tcListGridConfig: TipGridConfig<any>,
-    traceableConfigList: any[],
-    addCol: any,
-    queryArg: any,
-    firstLoad: boolean,
-    filter: any,
-    sortOptions: any,
-    customElementIds: any,
-    tcCompletionApprovalGridConfig: TipGridConfig<any>,
-    goingToStateParam: any,
-    goingToStateWithoutSaving: string,
-    alreadyWarnedForClockOn: any,
+    tcListConfigGenericName: string;
+    tcCompletionApprovalGridContainer: string;
+    tcCompletionApprovalGridGenericName: string;
+    messageDialogBoxService: MessageDialogBoxService;
+    isScreenViewOnly: boolean;
+    needListRefresh: boolean;
+    tcListGridConfig: TipGridConfig<any>;
+    traceableConfigList: any[];
+    addCol: any;
+    queryArg: any;
+    firstLoad: boolean;
+    filter: any;
+    sortOptions: any;
+    customElementIds: any;
+    tcCompletionApprovalGridConfig: TipGridConfig<any>;
+    goingToStateParam: any;
+    goingToStateWithoutSaving: string;
+    alreadyWarnedForClockOn: any;
     tipSfeClockComponent: TipSfeClockComponent;
 
     @ViewChild('tcCompletionApprovalModal', { static: false }) tcCompletionApprovalModal: ElementRef;
@@ -72,8 +72,8 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
         this.domain.partNumberFindForm.componentSetter(element);
     }
-    tcListGridDataSource: TipGridDataSource<SnUpperLevelDTO>,
-    tcListGridHelper: GridHelper,
+    tcListGridDataSource: TipGridDataSource<SnUpperLevelDTO>;
+    tcListGridHelper: GridHelper;
     approvalGridHelper: GridHelper;
 
     @ViewChild('tcListGrid') dataGrid: GridComponent;

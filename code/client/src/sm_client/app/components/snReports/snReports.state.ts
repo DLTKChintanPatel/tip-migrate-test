@@ -8,7 +8,7 @@ import {SnReports} from './snReports.component';
 
   name: "app.snreports",
   url: "/snreports",
-  component: SnReports,
+  component: SnReports;
   abstract: true
 };*/
 

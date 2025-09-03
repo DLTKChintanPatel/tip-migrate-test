@@ -16,22 +16,22 @@ export type ApqEscalationDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class ApqEscalationDomain extends EventQueueService<ApqEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<ApqRecord, ApqEscalationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (ApqRecord) [],
-    recordEdited: boolean,
-    currentSelectedRecord: ApqRecord,
+    recordEdited: boolean;
+    currentSelectedRecord: ApqRecord;
     originalGridData: (ApqRecord) [],
-    newRecord: boolean,
-    queryData: QueryType,
-    userData: QueryType,
-    queriedData: QueryType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    newRecord: boolean;
+    queryData: QueryType;
+    userData: QueryType;
+    queriedData: QueryType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     allOpenStatusSelected: boolean;
 
     constructor () {

@@ -51,19 +51,19 @@ interface RskProcessingRecord extends ExtendedRskRecord {
         ReassigneeFindFormComponent,
         TipInfoDrilldownComponent,
         TipZoomMemoFormComponent,
-        TipAdminUiDrawerComponent,
+        TipAdminUiDrawerComponent;
         TipQaUiComponent
     ]    
 })
 export class RskProcessingComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    rskRecord: RskProcessingRecord,
-    standardView: TipQaUiElement[],
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    sortableOptionsStandardView: TipUiSortableOptions,
-    processingCommentAttachSettings: TipAttachmentSettings,
-    receiving: boolean,
-    updating: boolean,
-    validationWarningMessage: string,
+    rskRecord: RskProcessingRecord;
+    standardView: TipQaUiElement[];
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsStandardView: TipUiSortableOptions;
+    processingCommentAttachSettings: TipAttachmentSettings;
+    receiving: boolean;
+    updating: boolean;
+    validationWarningMessage: string;
     thisContext: RskProcessingComponent = this;
     dmNumberFindFormParams: {};
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();

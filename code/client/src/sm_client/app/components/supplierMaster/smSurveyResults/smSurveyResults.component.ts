@@ -51,33 +51,33 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         TipAttachmentBarComponent,
         TipAdminUiDrawerComponent,
         SurveyApprovalFindFormComponent,
-        DataSegmentFindFormComponent,
+        DataSegmentFindFormComponent;
         TipQaUiComponent
     ]
 })
 export class SmSurveyResultsComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    lookUp: any,
-    smRecord: any,
-    smSurveyResultsData: any,
-    smPwadmin: any,
-    performClickOk: any,
-    commentsAttachSettings: any,
-    isSmViewOnly: boolean,
-    sortableOptionsSMDrawer: TipUiSortableOptions,
-    receiving: boolean,
-    updating: boolean,
-    sortableOptionsCriticalView: TipUiSortableOptions,
+    lookUp: any;
+    smRecord: any;
+    smSurveyResultsData: any;
+    smPwadmin: any;
+    performClickOk: any;
+    commentsAttachSettings: any;
+    isSmViewOnly: boolean;
+    sortableOptionsSMDrawer: TipUiSortableOptions;
+    receiving: boolean;
+    updating: boolean;
+    sortableOptionsCriticalView: TipUiSortableOptions;
     criticalView: TipQaUiElement[] = [];
-    sortableAuditResultsView: TipUiSortableOptions,
+    sortableAuditResultsView: TipUiSortableOptions;
     auditResultsView: TipQaUiElement[] = [];
-    zoomElement: TipQaUiElement,
+    zoomElement: TipQaUiElement;
     goingToStateWithoutSaving: string;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
-    stateName: string,
-    userCanEdit: boolean,
+    stateName: string;
+    userCanEdit: boolean;
     internalUser: boolean;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;

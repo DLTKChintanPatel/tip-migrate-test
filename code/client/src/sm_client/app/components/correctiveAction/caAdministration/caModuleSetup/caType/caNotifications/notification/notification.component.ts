@@ -17,14 +17,14 @@ import { CaNotificationService } from './notification.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         NotificationTemplateFindFormComponent
     ]    
   })
 export class CaNotification extends CaTypeCommonController implements OnInit, OnDestroy {
-    caNotificationService: CaNotificationService,
-    caTypeService: CaTypeService,
-    domain: CaTypeDomain,
+    caNotificationService: CaNotificationService;
+    caTypeService: CaTypeService;
+    domain: CaTypeDomain;
     moduleType: string;
     @ViewChild(NotificationTemplateFindFormComponent) notificationTemplateFindForm: NotificationTemplateFindFormComponent;
     templateFindFormDataField: string;

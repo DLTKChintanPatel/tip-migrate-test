@@ -21,7 +21,7 @@ import { ProjectFindFormModule } from 'src/sm_client/app/components/common/findF
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         ProjectFindFormModule,
-        GenericCodeMaintenanceQueryButtonRowModule,
+        GenericCodeMaintenanceQueryButtonRowModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

@@ -17,7 +17,7 @@ import {TipQaUiModule} from "src/sm_client/app/components/tipBasicComponents/tip
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TipAttachmentBarModule, TipQaUiModule,

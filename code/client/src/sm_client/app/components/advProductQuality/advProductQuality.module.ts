@@ -46,7 +46,7 @@ import { ApqReportsModule } from './apqReports/apqReports.module';
         ApqApprovalsModule,
         ApqActionHistoryModule,
         ApqStatusPresentationModalModule,
-        ApqReportsModule,
+        ApqReportsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         AdvProductQualityComponent

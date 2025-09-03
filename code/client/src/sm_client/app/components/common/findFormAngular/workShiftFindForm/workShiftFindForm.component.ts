@@ -21,7 +21,7 @@ import { TmWorkShift } from 'src/sm_client/app/common/dataservice/domain/tmWorkS
         CommonModule,
         FormsModule,
         FindFormComponent,
-        FindFormGridComponent,
+        FindFormGridComponent;
         FindFormButtonRowComponent
     ]
 })
@@ -30,10 +30,10 @@ export class WorkShiftFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<WorkShiftFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<TmWorkShift> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

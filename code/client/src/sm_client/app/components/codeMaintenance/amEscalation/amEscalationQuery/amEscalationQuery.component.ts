@@ -24,16 +24,16 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,
-        FormsModule,
+        FormsModule;
         AuditTypeFindFormComponent
     ]
 })
 export class AmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    amEscalationQueryService: AmEscalationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: AmEscalationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    amEscalationQueryService: AmEscalationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AmEscalationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     
     @ViewChild(AuditTypeFindFormComponent) auditTypeFindFormComponent: AuditTypeFindFormComponent;

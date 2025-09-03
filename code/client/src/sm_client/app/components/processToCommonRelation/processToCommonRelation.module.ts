@@ -20,7 +20,7 @@ import { ProcessToCommonCriteriaModule } from './processToCommonCriteria/process
 
 @NgModule({
     imports: [
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         ProcessToCommonRelationQueryModule, ProcessToCommonRelationListModule,

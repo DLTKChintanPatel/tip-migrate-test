@@ -30,37 +30,37 @@ import { DxChartModule } from 'devextreme-angular/ui/chart';
         CommonModule,
         FormsModule,
         TipInfoDrilldownComponent,
-        DxChartModule,
+        DxChartModule;
         TipUiSortableComponent
     ]
 })
 export class SourceIdentificationComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
-    fromState: string,
-    internalUser: boolean,
-    siIdentificationData: any,
-    siConfigData: any,
-    siResultsData: any,
-    recordIsViewOnly: boolean,
-    invalidInput: boolean,
-    sourceIdentificationGridContainer: string,
-    siRecord: RiRecordExt,
-    selectedRowData: any,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    criticalView: TipQaUiElement[],
-    sortableOptionsQuantityView: TipUiSortableOptions,
-    quantityView: TipQaUiElement[],
-    dataResponseDue: boolean,
+    fromState: string;
+    internalUser: boolean;
+    siIdentificationData: any;
+    siConfigData: any;
+    siResultsData: any;
+    recordIsViewOnly: boolean;
+    invalidInput: boolean;
+    sourceIdentificationGridContainer: string;
+    siRecord: RiRecordExt;
+    selectedRowData: any;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    criticalView: TipQaUiElement[];
+    sortableOptionsQuantityView: TipUiSortableOptions;
+    quantityView: TipQaUiElement[];
+    dataResponseDue: boolean;
     serialsList: string[] = [];
-    siResultData: SiInitiateResponseDTO,
-    serialPattern: string,
-    startSerialNum: string,
-    endSerialNum: string,
-    invalidSerialRange: boolean,
-    invalidSerialRangeMessage: string,
-    infoMessage: string,
-    canInitiateRecord: boolean,
-    errorMessage: string,
-    stateName: string,
+    siResultData: SiInitiateResponseDTO;
+    serialPattern: string;
+    startSerialNum: string;
+    endSerialNum: string;
+    invalidSerialRange: boolean;
+    invalidSerialRangeMessage: string;
+    infoMessage: string;
+    canInitiateRecord: boolean;
+    errorMessage: string;
+    stateName: string;
     numberOfSn: any;
 
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();

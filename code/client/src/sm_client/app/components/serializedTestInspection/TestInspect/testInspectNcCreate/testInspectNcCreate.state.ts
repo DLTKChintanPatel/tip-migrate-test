@@ -8,7 +8,7 @@ import { SfeTestInspectNcCreateComponent } from "../../../shopFloorExecution/sfe
 
     name: 'app.testinspect.testinspectnccreate',
     url:  '/testinspectnccreate',
-    component: SfeTestInspectNcCreateComponent,
+    component: SfeTestInspectNcCreateComponent;
     params: {
       "accessType": null,
       "data": null

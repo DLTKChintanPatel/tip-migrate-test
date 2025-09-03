@@ -28,21 +28,21 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
-    CommonModule,
+    CommonModule;
     GridComponent
   ]
 })
 export class RiMasterRelationFirstReceipt extends RiMasterRelationCommonController implements AfterViewInit {
-    angularDataService: AngularDataService,
-    domain: RiMasterRelationDomain,
-    navigationService: NavigationService,
+    angularDataService: AngularDataService;
+    domain: RiMasterRelationDomain;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild('dataGridHist') dataGridHist: GridComponent;
-    auditRiMasterRelationFirstReceiptGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    auditRiMasterRelationFirstReceiptGridGenericeName: GRID_CONTAINERS_GENERIC_NAMES,
-    auditRiMasterRelationListGridHelper: GridHelper,
-    firstReceiptHistoryListGridConfig: TipGridConfig<RiFirstRcptHist>,
+    auditRiMasterRelationFirstReceiptGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    auditRiMasterRelationFirstReceiptGridGenericeName: GRID_CONTAINERS_GENERIC_NAMES;
+    auditRiMasterRelationListGridHelper: GridHelper;
+    firstReceiptHistoryListGridConfig: TipGridConfig<RiFirstRcptHist>;
     firstReceiptHistoryList: RiFirstRcptHist[];
 
     constructor(private riMasterRelationFirstReceiptService: RiMasterRelationFirstReceiptService, riMasterRelationDomain: RiMasterRelationDomain, 

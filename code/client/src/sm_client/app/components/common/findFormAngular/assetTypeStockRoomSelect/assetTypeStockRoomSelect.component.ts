@@ -21,7 +21,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         FormsModule,
-        FindFormComponent,
+        FindFormComponent;
         FindFormGridComponent
     ]
 })
@@ -33,15 +33,15 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
     @ViewChild('assetTypeStockRoomSelect', { static: false }) assetTypeStockRoomSelect: ElementRef;
     @ViewChild(FindFormGridComponent) findFormGridComponent: FindFormGridComponent;
     multiSelect: boolean = false;
-    angularDataService: AngularDataService,
-    userData: any,
-    vari: any[],
-    navigationService: NavigationService,
-    messageDialogBoxService: MessageDialogBoxService,
+    angularDataService: AngularDataService;
+    userData: any;
+    vari: any[];
+    navigationService: NavigationService;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<AcGtAccess> = {};
-    gtStockRoomListWithDups: any[],
+    gtStockRoomListWithDups: any[];
     stockRoomMap: {};
-    selectedRow: any,
+    selectedRow: any;
     isOKDisabled: boolean;
 
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, private router: Router) {

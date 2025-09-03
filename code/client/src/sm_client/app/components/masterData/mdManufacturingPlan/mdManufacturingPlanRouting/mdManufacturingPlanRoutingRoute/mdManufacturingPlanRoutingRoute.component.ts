@@ -23,18 +23,18 @@ import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPl
     templateUrl: './mdManufacturingPlanRoutingRoute.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ],  })
 export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
-    mdManufacturingPlanRoutingRouteService: MdManufacturingPlanRoutingRouteService,
-    domain: MdManufacturingPlanDomain,
-    gRouteCode: GRouteCode,
-    historyRecord: GRouteCode,
+    mdManufacturingPlanRoutingRouteService: MdManufacturingPlanRoutingRouteService;
+    domain: MdManufacturingPlanDomain;
+    gRouteCode: GRouteCode;
+    historyRecord: GRouteCode;
     mdManufacturingPlanRoutingComponent !: MdManufacturingPlanRoutingComponent;
-    messageDialogBoxService: MessageDialogBoxService,
-    focusId: string,
-    mfgRoutingDomain: MdManufacturingPlanRoutingDomain,
+    messageDialogBoxService: MessageDialogBoxService;
+    focusId: string;
+    mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
     planAccessType: string;
 
     constructor(mdManufacturingPlanRoutingRouteService : MdManufacturingPlanRoutingRouteService, angularDataService : AngularDataService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufacturingPlanRoutingComponent : MdManufacturingPlanRoutingComponent, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService, private router: Router) {

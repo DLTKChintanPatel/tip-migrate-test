@@ -26,27 +26,27 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         ProcessFindFormComponent
     ]    
 })
 export class CaTypeRelProcessCode extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeProcessCdRelDTO, CaTypeDomain, CaTypeRelProcessCodeService> {
 
-    domain: CaTypeDomain,
-    relationService: CaTypeRelProcessCodeService,
-    selectedRelationIndex: number,
-    selectedRelation: CaTypeProcessCdRelDTO,
-    selectedRelationOriginalData: CaTypeProcessCdRelDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: CaTypeProcessCdRelDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<CaTypeProcessCdRelDTO>,
-    gridContainer: string,
-    gridContainerGenericName: string,
+    domain: CaTypeDomain;
+    relationService: CaTypeRelProcessCodeService;
+    selectedRelationIndex: number;
+    selectedRelation: CaTypeProcessCdRelDTO;
+    selectedRelationOriginalData: CaTypeProcessCdRelDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: CaTypeProcessCdRelDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<CaTypeProcessCdRelDTO>;
+    gridContainer: string;
+    gridContainerGenericName: string;
     parentScope: CaTypeRelProcessCode;
 
     @ViewChild("caTypeRelProcessCodeGrid") dataGrid: GridComponent;

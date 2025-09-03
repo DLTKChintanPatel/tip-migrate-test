@@ -8,7 +8,7 @@ import { ItemMasterUiConfigComponent } from "./itemMasterUiConfig.component";
 
   name: "app.accesscontrol.acsecuritygroup.itemmasteruiconfig",
   url: "/acsecuritygroup/itemmasteruiconfig",
-  component: ItemMasterUiConfigComponent,
+  component: ItemMasterUiConfigComponent;
   abstract: true
 };
 

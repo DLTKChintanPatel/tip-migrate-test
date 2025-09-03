@@ -21,7 +21,7 @@ import { ChProductGroup } from 'src/sm_client/app/common/dataservice/domain/chPr
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent,        
+        FindFormButtonRowComponent;
         FormsModule
     ]
 })
@@ -31,10 +31,10 @@ export class ProductGroupFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<ProductGroupFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<ChProductGroup> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

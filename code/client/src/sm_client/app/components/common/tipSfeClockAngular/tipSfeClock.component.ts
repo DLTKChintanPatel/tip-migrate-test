@@ -35,7 +35,7 @@ import { TipInfoDrilldownComponent } from '../tipInfoDrilldown/tipInfoDrilldown.
         FormsModule,
         NonconformanceFindFormComponent,
         TipSfeIncompleteOperationComponent,
-        TipInfoDrilldownComponent,
+        TipInfoDrilldownComponent;
         TipTwoPaneFormComponent
     ]
 })
@@ -56,59 +56,59 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         this.nonconformanceFindForm.componentSetter(element);
     }
 
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    userData: any,
-    formCaption: string,
-    warningMessage: string,
-    enums: Enums,
-    confirmButtonDisabled: boolean,
-    failOnWarn: boolean,
-    userId: string,
-    loginAuthenticated: string,
-    password: string,
-    doExtendChecks: boolean,
-    assigned: any[],
-    unassigned: any[],
-    sfeDomain: any,
-    multiFlag: boolean,
-    formLoaded: any,
-    ncNumber: any,
-    sfeClockGridConfig: TipGridConfig<any>,
-    loginid: string,
-    canClockOffAnyUser: boolean,
-    externalApiEnabled: boolean,
-    isForExternalDataSend: boolean,
-    sfeClockGridData: any,
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    userData: any;
+    formCaption: string;
+    warningMessage: string;
+    enums: Enums;
+    confirmButtonDisabled: boolean;
+    failOnWarn: boolean;
+    userId: string;
+    loginAuthenticated: string;
+    password: string;
+    doExtendChecks: boolean;
+    assigned: any[];
+    unassigned: any[];
+    sfeDomain: any;
+    multiFlag: boolean;
+    formLoaded: any;
+    ncNumber: any;
+    sfeClockGridConfig: TipGridConfig<any>;
+    loginid: string;
+    canClockOffAnyUser: boolean;
+    externalApiEnabled: boolean;
+    isForExternalDataSend: boolean;
+    sfeClockGridData: any;
     sfeClockGridOldData: any = [];
-    clockState: any,
-    onFlag: boolean,
-    ynBranch: string,
-    multiClockedInPendingData: any,
-    failedOpCodeList: any[],
-    laborType: string,
-    isLoginDisabled: boolean,
-    isPwDisabled: boolean,
-    isNcNumberDisabled: boolean,
-    laborTypeDisable: boolean,
-    timeChargeType: string,
-    sfeClockGridContainer: string,
-    sfeMultiClockScreenViewOnly: boolean,
-    barCodeInput: string,
-    chargeTypeList: any,
+    clockState: any;
+    onFlag: boolean;
+    ynBranch: string;
+    multiClockedInPendingData: any;
+    failedOpCodeList: any[];
+    laborType: string;
+    isLoginDisabled: boolean;
+    isPwDisabled: boolean;
+    isNcNumberDisabled: boolean;
+    laborTypeDisable: boolean;
+    timeChargeType: string;
+    sfeClockGridContainer: string;
+    sfeMultiClockScreenViewOnly: boolean;
+    barCodeInput: string;
+    chargeTypeList: any;
     resolveFunc: (val: DeferredReturnVal) => void;
-    incompleteOpCodeGridId: string,
-    failedOpCodeGridData: any[],
-    fromAppHeader: boolean,
-    currentWorkOrderChargesOnly: boolean,
-    currentWorkOrderChargesOnlyViewOnly: boolean,
-    navigationService: NavigationService,
-    fromGroupManagement: any,
-    multipleStepClockState: any,
-    selectedStepInSfeClockModalGrid: any[],
-    operationStepInfo: any,
-    operationInfo: any,
-    workOrderInfo: any,
+    incompleteOpCodeGridId: string;
+    failedOpCodeGridData: any[];
+    fromAppHeader: boolean;
+    currentWorkOrderChargesOnly: boolean;
+    currentWorkOrderChargesOnlyViewOnly: boolean;
+    navigationService: NavigationService;
+    fromGroupManagement: any;
+    multipleStepClockState: any;
+    selectedStepInSfeClockModalGrid: any[];
+    operationStepInfo: any;
+    operationInfo: any;
+    workOrderInfo: any;
     hasSelectedWorkOrder: boolean;
 
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService) {
@@ -2114,7 +2114,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 }
 
 type DeferredReturnVal = {
-    userId: string,
+    userId: string;
     message: string;
     clockedIn?: boolean;
     clockedOn?: boolean;

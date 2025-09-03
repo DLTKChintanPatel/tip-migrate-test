@@ -13,10 +13,10 @@ import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 
 export class ItemMasterCommonController extends BaseComponentController {
-    domain: ItemMasterDomain,
-    receiving: boolean,
-    isFromUIConfig: boolean,
-    uiConfig: AcItemMasterUiConfig,
+    domain: ItemMasterDomain;
+    receiving: boolean;
+    isFromUIConfig: boolean;
+    uiConfig: AcItemMasterUiConfig;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     uiConfigPromise: Promise<void>;
 

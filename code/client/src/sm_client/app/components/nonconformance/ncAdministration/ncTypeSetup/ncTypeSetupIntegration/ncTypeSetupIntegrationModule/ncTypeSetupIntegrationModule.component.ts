@@ -14,15 +14,15 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 	templateUrl: './ncTypeSetupIntegrationModule.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
   })
 export class NcTypeSetupIntegrationModule extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    domain: NcTypeSetupDomain,
-    statusOptions: string[],
-    nmpOptions: any[],
-    screenIsViewOnly: boolean,
+    domain: NcTypeSetupDomain;
+    statusOptions: string[];
+    nmpOptions: any[];
+    screenIsViewOnly: boolean;
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(ncTypeSetupIntegrationModuleService: NcTypeSetupIntegrationModuleService, ncTypeSetupDomain: NcTypeSetupDomain, 

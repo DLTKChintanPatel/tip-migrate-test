@@ -22,16 +22,16 @@ import { CommonModule } from '@angular/common';
     imports: [
         CommonModule,
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
   ]
   })
 export class TmTrainingMethod extends BaseComponentController implements OnInit, OnDestroy{
-    tmTrainingMethodService: TmTrainingMethodService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: TmTrainingMethodDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    tmTrainingMethodService: TmTrainingMethodService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: TmTrainingMethodDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

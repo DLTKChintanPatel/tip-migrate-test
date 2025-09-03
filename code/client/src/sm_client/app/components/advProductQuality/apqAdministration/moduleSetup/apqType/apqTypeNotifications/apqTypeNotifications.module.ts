@@ -17,7 +17,7 @@ import { ApqEscalationModule } from './apqEscalation/apqEscalation.module';
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ApqNotificationModule,

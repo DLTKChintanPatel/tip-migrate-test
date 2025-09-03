@@ -31,15 +31,15 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     GenericCodeMaintenanceQueryComponent,
     ProjectFindFormComponent,
     ContractFindFormComponent,
-    LoginIdFindFormComponent,
+    LoginIdFindFormComponent;
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class ProjectToPlanApprovalRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    projectToPlanApprovalRelationQueryService: ProjectToPlanApprovalRelationQueryService,
-    vari: any[],
-    domain: ProjectToPlanApprovalRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    projectToPlanApprovalRelationQueryService: ProjectToPlanApprovalRelationQueryService;
+    vari: any[];
+    domain: ProjectToPlanApprovalRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

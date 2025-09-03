@@ -32,15 +32,15 @@ import { Router } from '@angular/router';
         CommonModule,
         GenericCodeMaintenanceQueryComponent,
         TipDateFieldComponent,
-        NonconformanceFindFormComponent,
+        NonconformanceFindFormComponent;
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
     
   })
 export class NcEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: NcEscalationDomain,
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: NcEscalationDomain;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(NonconformanceFindFormComponent) nonconformanceFindFormComponent: NonconformanceFindFormComponent;

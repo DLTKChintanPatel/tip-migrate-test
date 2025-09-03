@@ -8,7 +8,7 @@ import { CmTypeRelationsComponent } from './cmTypeRelations.component';
 
   name: "app.cmtype.cmtyperelations",
   url: "/cmtyperelations",
-  component: CmTypeRelationsComponent,
+  component: CmTypeRelationsComponent;
   abstract: true
 };*/
 

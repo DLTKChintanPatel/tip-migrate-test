@@ -14,20 +14,20 @@ export type DispositionCodeDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class DispositionCodeDomain extends EventQueueService<DispositionCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GDispCodes, DispositionCodeDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GDispCodes) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GDispCodes,
+    recordEdited: boolean;
+    currentSelectedRecord: GDispCodes;
     originalGridData: (GDispCodes) [],
-    newRecord: boolean,
-    queryData: DispositionCodeQueryData,
-    userData: DispositionCodeQueryData,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    newRecord: boolean;
+    queryData: DispositionCodeQueryData;
+    userData: DispositionCodeQueryData;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {

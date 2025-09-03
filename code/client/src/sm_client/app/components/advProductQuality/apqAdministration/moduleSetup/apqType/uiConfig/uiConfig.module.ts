@@ -20,7 +20,7 @@ import { ApqTypeUiConfigApqClosureModule } from './uiConfigApqClosure/uiConfigAp
     imports: [
         CommonModule,
         FormsModule,
-        LanguageOptionsModule,
+        LanguageOptionsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ApqTypeUiConfigApqIdentificationModule,

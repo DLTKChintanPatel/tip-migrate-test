@@ -119,10 +119,10 @@ export type GtAssetToStockRoomSaveUpdateDeleteRequestDTOExt =
 
 export interface FieldLabels 
 {
-    location: string,
-    calDueDate: string,
-    certificateNum: string,
-    customerNumber: string,
+    location: string;
+    calDueDate: string;
+    certificateNum: string;
+    customerNumber: string;
     owningContract: string
 }
 
@@ -156,43 +156,43 @@ export interface GridRecordInterface extends SelectedRowsInterface, CurrentSelec
     providedIn: 'root'
 })
 export class CheckInTransactionDomain extends EventQueueService<CheckInTransactionDomainEventTypes, any> implements DomainInterface {
-    screenName: string,
-    statusList: string[],
-    recordEdited: boolean,
-    originalGridData: GtType[],
-    currentRecordIndex: number,
-    currentSelectedRecord: GridRecordInterface,
-    preventDefaultGridData: GtPreventMaintenance[],
-    gtSetup: GtType,
-    gtPwAdmin: GtPwadmin,
-    requestingEmployee: FindFormLoginIdDTO,
-    invalidHeader: boolean,
-    currentUserData: FindFormLoginIdDTO,
-    transactionTreeData: GridRecordInterface[],
-    originalTreeListData: GridRecordInterface[],
-    selectedRows: GridRecordInterface[],
-    header: FindFormLoginIdDTO,
-    treeListContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    businessUnit: string,
-    stateChanging: boolean,
-    invalidPassword: boolean,
-    gtLocationList: GtLocationResponseDTO[],
-    allAttachmentBarComponents: TipAttachmentBarComponent[],
-    commentsOutMemoText: string,
-    commentsInMemoText: string,
-    treeListComponent: TipTreeListComponent,
-    selectAll: boolean,
+    screenName: string;
+    statusList: string[];
+    recordEdited: boolean;
+    originalGridData: GtType[];
+    currentRecordIndex: number;
+    currentSelectedRecord: GridRecordInterface;
+    preventDefaultGridData: GtPreventMaintenance[];
+    gtSetup: GtType;
+    gtPwAdmin: GtPwadmin;
+    requestingEmployee: FindFormLoginIdDTO;
+    invalidHeader: boolean;
+    currentUserData: FindFormLoginIdDTO;
+    transactionTreeData: GridRecordInterface[];
+    originalTreeListData: GridRecordInterface[];
+    selectedRows: GridRecordInterface[];
+    header: FindFormLoginIdDTO;
+    treeListContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    businessUnit: string;
+    stateChanging: boolean;
+    invalidPassword: boolean;
+    gtLocationList: GtLocationResponseDTO[];
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    commentsOutMemoText: string;
+    commentsInMemoText: string;
+    treeListComponent: TipTreeListComponent;
+    selectAll: boolean;
     treeNodesByToolNum: Map<string, GridRecordInterface>;
     childList: Map<string, GridRecordInterface[]>;
-    parentIdExpr: string,
-    treeListConfig: TipTreeListConfig<GridRecordInterface>,
+    parentIdExpr: string;
+    treeListConfig: TipTreeListConfig<GridRecordInterface>;
     visited: Map<string, boolean>;
-    currentSelectedKey: string,
-    currentCustomerFindFormField: string,
-    currentName: string,
-    defaultCriticalityCode: string,
-    defaultPriority: number,
-    treeHelper: TipTreeListHelper,
+    currentSelectedKey: string;
+    currentCustomerFindFormField: string;
+    currentName: string;
+    defaultCriticalityCode: string;
+    defaultPriority: number;
+    treeHelper: TipTreeListHelper;
     treeListGenericName : GRID_CONTAINERS_GENERIC_NAMES;
 
     constructor() {

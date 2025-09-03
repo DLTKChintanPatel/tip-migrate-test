@@ -10,16 +10,16 @@ import { TipHelpModalService } from './tipHelpModal.service';
   templateUrl: './tipHelpModal.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
 export class TipHelpModalComponent implements OnInit, OnDestroy {
-    vari: any,
-    userData: any,
-    angularDataService: AngularDataService,
-    tipHelpModalService: TipHelpModalService,
-    fileHelpPage: any,
+    vari: any;
+    userData: any;
+    angularDataService: AngularDataService;
+    tipHelpModalService: TipHelpModalService;
+    fileHelpPage: any;
     fileData: any; // used in the modal template and service;
     modalName: string; // used in the modal template and service;
     

@@ -72,21 +72,21 @@ type ApqTypeValidationField = { lockField: string; validationField: string; requ
         ProgramFindFormComponent,
         CustomerFindFormComponent,
         LoginIdFindFormComponent,
-        SupplierFindFormComponent,
+        SupplierFindFormComponent;
         DataSegmentFindFormComponent
     ]
 })
 export class ApqIdentificationComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    apqsn: number,
-    apqRecord: ApqIdentificationApqRecord,
+    apqsn: number;
+    apqRecord: ApqIdentificationApqRecord;
     criticalView: TipQaUiElement[] = [];
     partView: TipQaUiElement[] = [];
     standardView: TipQaUiElement[] = [];
-    receiving: boolean,
-    updating: boolean,
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionsPartView: TipUiSortableOptions,
+    receiving: boolean;
+    updating: boolean;
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsPartView: TipUiSortableOptions;
     sortableOptionsStandardView: TipUiSortableOptions;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,

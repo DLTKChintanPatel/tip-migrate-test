@@ -20,16 +20,16 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent;
     GenericCodeMaintenanceTabsComponent
   ]
   })
 export class QualitativeIndicator extends BaseComponentController implements OnInit, OnDestroy{
-    qualitativeIndicatorService: QualitativeIndicatorService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: QualitativeIndicatorDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    qualitativeIndicatorService: QualitativeIndicatorService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: QualitativeIndicatorDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

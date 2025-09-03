@@ -8,7 +8,7 @@ import { DocumentViewer } from "../../documentViewer/documentViewer.component";
 
   name: "app.unauthorizeddocumentviewer",
   url: "/unauthorizeddocumentviewer",
-  component: DocumentViewer,
+  component: DocumentViewer;
   abstract: true
 };*/
 

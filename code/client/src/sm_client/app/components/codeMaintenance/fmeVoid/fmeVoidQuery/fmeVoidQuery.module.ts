@@ -20,7 +20,7 @@ import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/t
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
-        TipQaUiModule,
+        TipQaUiModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         FmeVoidQuery

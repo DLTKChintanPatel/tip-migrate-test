@@ -8,7 +8,7 @@ import {ProgramToProjectRelation} from './programToProjectRelation.component';
 
   name: "app.programtoprojectrelation",
   url: "/programtoprojectrelation",
-  component: ProgramToProjectRelation,
+  component: ProgramToProjectRelation;
   abstract: true
 };*/
 

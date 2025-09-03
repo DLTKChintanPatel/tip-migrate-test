@@ -14,7 +14,7 @@ import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 	templateUrl: './ipTypeParamsCodeUsage.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
   })

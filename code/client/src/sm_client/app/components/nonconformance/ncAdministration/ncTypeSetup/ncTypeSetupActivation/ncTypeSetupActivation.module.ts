@@ -17,7 +17,7 @@ import { NcTypeSetupActivationAutoAssignModule } from "./ncTypeSetupActivationAu
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         NcTypeSetupActivationGeneralModule,

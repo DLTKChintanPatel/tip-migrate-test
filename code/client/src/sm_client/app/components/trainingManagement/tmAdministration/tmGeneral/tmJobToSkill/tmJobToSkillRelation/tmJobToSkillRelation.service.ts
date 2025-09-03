@@ -43,21 +43,21 @@ export class TmJobToSkillRelationService {
             {
 				"id": 'tmJobToSkillRelationGrid2',
                 alignment: 'center',
-                allowEditing: false,
+                allowEditing: false;
                 dataField: 'skillDesc',
                 caption: lang["DESCRIPTION"]
             },
             {
 				"id": 'tmJobToSkillRelationGrid3',
                 alignment: 'center',
-                allowEditing: false,
+                allowEditing: false;
                 dataField: 'origBusinessUnit',
                 caption: lang["ORIGINATING_BUSINESS_UNIT"]
             },
             {
 				"id": 'tmJobToSkillRelationGrid4',
                 alignment: 'center',
-                allowEditing: false,
+                allowEditing: false;
                 dataField: 'businessUnit',
                 caption: lang["BUSINESS_UNIT"]
             }]

@@ -17,12 +17,12 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 
 export class IpGlobalParamsController extends BaseComponentController {
 
-    domain: IpGlobalParamsDomain,
-    ipGlobalParamsService: IpGlobalParamsService,
-    hasSavedAttachmentBars: boolean,
-    methodList: GSamplePlans[],
-    levelList: GSampleLevels[],
-    classCodeList: GClassCode[],
+    domain: IpGlobalParamsDomain;
+    ipGlobalParamsService: IpGlobalParamsService;
+    hasSavedAttachmentBars: boolean;
+    methodList: GSamplePlans[];
+    levelList: GSampleLevels[];
+    classCodeList: GClassCode[];
     autoLevelList: GAutoLevel[];
 
     constructor(name: string, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService | null, private router: Router) {

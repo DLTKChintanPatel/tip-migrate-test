@@ -23,32 +23,32 @@ type ApprovalGroupEventType = "WORK_ORDER_CREATE"
 })
 export class MdWorkOrderDomain extends PaginatedGridDomain<WorkOrderQueryResultMod,ApprovalGroupEventType> implements DomainInterface {
 
-    mapSource: DataSource,
-    woData: WoDataType,
-    currentWorkOrderData: GWorkOrders,
-    originalGridData: WorkOrderQueryResultMod[],
-    currentGridResults: WorkOrderQueryResultMod[],
-    selectedListRow: WorkOrderQueryResultMod,
-    workOrderNotesData: WorkOrderNotesResponseDTO,
-    currentWoRecordIndex: number,
-    active: boolean,
-    alreadyCreated: boolean,
-    sfeWorkOrderPriorityList: any,
-    loadPriorityList: boolean,
-    allAttachmentBarComponents: TipAttachmentBarComponent[],
-    screenIsViewOnly: boolean,
-    accessType: string,
-    recordEdited: boolean,
-    newRecord: boolean,
-    sfeWoPriorities: SfeWorkOrderPriority[],
-    sfeSetup: SfePwadmin,
-    fromSfeWoPriorty: boolean,
-    isReadOnlyFromSfeWoPriority: boolean,
-    userData: QueryType,
-    isBUOracleERPIntegrated: boolean,
-    workInstructions: any,
-    businessUnit: string,
-    fracasIdentifierList: string[],
+    mapSource: DataSource;
+    woData: WoDataType;
+    currentWorkOrderData: GWorkOrders;
+    originalGridData: WorkOrderQueryResultMod[];
+    currentGridResults: WorkOrderQueryResultMod[];
+    selectedListRow: WorkOrderQueryResultMod;
+    workOrderNotesData: WorkOrderNotesResponseDTO;
+    currentWoRecordIndex: number;
+    active: boolean;
+    alreadyCreated: boolean;
+    sfeWorkOrderPriorityList: any;
+    loadPriorityList: boolean;
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    screenIsViewOnly: boolean;
+    accessType: string;
+    recordEdited: boolean;
+    newRecord: boolean;
+    sfeWoPriorities: SfeWorkOrderPriority[];
+    sfeSetup: SfePwadmin;
+    fromSfeWoPriorty: boolean;
+    isReadOnlyFromSfeWoPriority: boolean;
+    userData: QueryType;
+    isBUOracleERPIntegrated: boolean;
+    workInstructions: any;
+    businessUnit: string;
+    fracasIdentifierList: string[];
     gWarehouseList: string[];
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
     query: QueryBuilderQueryType;

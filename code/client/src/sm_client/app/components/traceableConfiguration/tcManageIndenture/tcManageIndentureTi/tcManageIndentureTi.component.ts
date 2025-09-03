@@ -18,17 +18,17 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
     templateUrl: './tcManageIndentureTi.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ],})
 
 export class TcManageIndentureTiComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureTiService !: TcManageIndentureTiService;
     domain !: TraceableConfigurationDomain;
-    gridContainer: string,
-    gridGenericName: string,
-    gridConfig: TipGridConfig<TestInspectDTO>,
-    gridHelper: GridHelper,
+    gridContainer: string;
+    gridGenericName: string;
+    gridConfig: TipGridConfig<TestInspectDTO>;
+    gridHelper: GridHelper;
     traceableConfigTiList: TestInspectDTO[];
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

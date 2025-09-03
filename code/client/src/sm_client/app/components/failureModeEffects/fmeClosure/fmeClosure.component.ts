@@ -37,17 +37,17 @@ interface FmeClosureFmeRecord extends ExtendedFmeRecord {
     imports: [
         CommonModule,
         FormsModule,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         TipZoomMemoFormComponent
     ]
 })
 export class FmeClosureComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    fmeRecord: FmeClosureFmeRecord,
-    closureAttachSettings: TipAttachmentSettings,
+    fmeRecord: FmeClosureFmeRecord;
+    closureAttachSettings: TipAttachmentSettings;
     generalView: TipQaUiElement[] = [];
-    receiving: boolean,
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    sortableOptionsGeneralView: TipUiSortableOptions,
+    receiving: boolean;
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsGeneralView: TipUiSortableOptions;
     updating: boolean;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;

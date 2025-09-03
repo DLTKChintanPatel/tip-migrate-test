@@ -22,16 +22,16 @@ import { SampleMethodToSampleSizeQueryService } from './sampleMethodToSampleSize
     templateUrl: './sampleMethodToSampleSizeQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 export class SampleMethodToSampleSizeQuery extends SampleMethodToSampleSizeCommonController implements OnInit, OnDestroy {
-    domain: SampleMethodToSampleSizeDomain,
-    sampleMethodToSampleSizeQueryService: SampleMethodToSampleSizeQueryService,
+    domain: SampleMethodToSampleSizeDomain;
+    sampleMethodToSampleSizeQueryService: SampleMethodToSampleSizeQueryService;
     messageDialogBoxService: MessageDialogBoxService;
 
-    appliesToRi: TipTriStateCheckbox,
+    appliesToRi: TipTriStateCheckbox;
     appliesToIp: TipTriStateCheckbox;
 
     skillLevelFindFormComponent = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();

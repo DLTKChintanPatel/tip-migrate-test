@@ -18,17 +18,17 @@ import * as lodash from 'lodash';
     templateUrl: './workShiftFormView.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ],})
 
 export class WorkShiftFormView extends WorkShiftCommonController implements OnInit, OnDestroy{
-    workShiftFormViewService: WorkShiftFormViewService,
-    angularDataService: AngularDataService,
-    domain: WorkShiftDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    workShiftFormViewService: WorkShiftFormViewService;
+    angularDataService: AngularDataService;
+    domain: WorkShiftDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     record: any;
     constructor(workShiftFormViewService : WorkShiftFormViewService, angularDataService: AngularDataService, navigationService: NavigationService,
             tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService) {

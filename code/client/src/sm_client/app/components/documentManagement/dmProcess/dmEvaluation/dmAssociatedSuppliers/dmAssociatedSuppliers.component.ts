@@ -31,30 +31,30 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
     templateUrl: './dmAssociatedSuppliers.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ],})
 export class DmAssociatedSuppliers extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmSupplierDTO, DmProcessDomain, DmAssociatedSuppliersService> {
 
-    domain: DmProcessDomain,
-    relationService: DmAssociatedSuppliersService,
-    selectedRelationIndex: number,
-    selectedRelation: DmSupplierDTO,
-    selectedRelationOriginalData: DmSupplierDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: DmSupplierDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<DmSupplierDTO>,
-    gridContainer: string,
-    gridContainerGenericName: string,
+    domain: DmProcessDomain;
+    relationService: DmAssociatedSuppliersService;
+    selectedRelationIndex: number;
+    selectedRelation: DmSupplierDTO;
+    selectedRelationOriginalData: DmSupplierDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: DmSupplierDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<DmSupplierDTO>;
+    gridContainer: string;
+    gridContainerGenericName: string;
     stateName: string;
     @ViewChild("dmAssociatedSuppliersGrid") dataGrid: GridComponent;
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
-    userData: any,
+    userData: any;
     angularDataService: AngularDataService;
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
         this.supplierFindForm.componentSetter(element);

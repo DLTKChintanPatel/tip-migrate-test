@@ -15,7 +15,7 @@ import { TmPersonnelTypeQueryModule } from "./tmPersonnelTypeQuery/tmPersonnelTy
 
 @NgModule({
     imports: [
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

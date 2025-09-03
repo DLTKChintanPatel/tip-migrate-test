@@ -9,7 +9,7 @@ import { TraceableConfiguration } from "./traceableConfiguration.component";
 
   name: "app.traceableconfiguration",
   url: "/traceableconfiguration",
-  component: TraceableConfiguration,
+  component: TraceableConfiguration;
   abstract: true
 };*/
 

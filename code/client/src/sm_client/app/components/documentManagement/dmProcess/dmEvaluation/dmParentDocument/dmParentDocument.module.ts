@@ -38,7 +38,7 @@ import { FileFormModule } from "src/sm_client/app/components/common/findFormAngu
 @NgModule({
     imports: [
         FormsModule,
-        CommonModule,
+        CommonModule;
         // BrowserModule removed - CommonModule is sufficient for feature modules
         TipAdminUiDrawerModule,
         TipQaUiModule,

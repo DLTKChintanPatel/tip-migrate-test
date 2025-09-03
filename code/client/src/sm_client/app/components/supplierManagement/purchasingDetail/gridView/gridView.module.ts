@@ -16,7 +16,7 @@ import { FormsModule } from "@angular/forms";
 import { RouteCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module";
 
 @NgModule({
-    imports: [TipTrimSpaceModule, CommonModule,
+    imports: [TipTrimSpaceModule, CommonModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         GridModule, FormsModule,

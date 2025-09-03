@@ -20,7 +20,7 @@ import { RepairFormView } from './repairFormView/repairFormView.component';
 const routes: Routes = [
   {
     path: '',
-    component: Repair,
+    component: Repair;
     children: [
       {
         path: '',
@@ -29,7 +29,7 @@ const routes: Routes = [
       },
       {
         path: 'query',
-        component: RepairQuery,
+        component: RepairQuery;
         data: { 
           title: 'Repair Query',
           breadcrumb: 'Query'
@@ -37,7 +37,7 @@ const routes: Routes = [
       },
       {
         path: 'list',
-        component: RepairList,
+        component: RepairList;
         data: { 
           title: 'Repair List',
           breadcrumb: 'List'
@@ -45,7 +45,7 @@ const routes: Routes = [
       },
       {
         path: 'form',
-        component: RepairFormView,
+        component: RepairFormView;
         data: { 
           title: 'Repair Form',
           breadcrumb: 'Form'

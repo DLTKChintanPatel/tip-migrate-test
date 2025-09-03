@@ -10,8 +10,7 @@ import { ApqTypeRequestDTO } from 'src/sm_client/app/common/dataservice/dto/apqT
   providedIn: 'root'
 })
 export class ApqTypeService {
-    angularDataService: AngularDataService,
-
+    angularDataService: AngularDataService;
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
     }

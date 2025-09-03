@@ -22,7 +22,7 @@ import { triStateCheckBoxToggled } from '../../../../../../sm_client/app/utils/d
         FindFormComponent,
         FindFormGridComponent,
         FindFormButtonRowComponent,
-        DxCheckBoxModule,
+        DxCheckBoxModule;
         FormsModule
     ]
 })
@@ -32,10 +32,10 @@ export class TaskPlanTemplateFindFormComponent implements OnInit {
     @Input() appliesTo: string;
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
-    findForm: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findForm: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     upperGridInfo: FindFormGridInfo<any> = {};
     lowerGridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;

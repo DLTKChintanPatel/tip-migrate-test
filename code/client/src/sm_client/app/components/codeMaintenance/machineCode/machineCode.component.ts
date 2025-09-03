@@ -15,17 +15,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]
 })
 
 export class MachineCode extends MachineCodeCommonController implements OnInit, OnDestroy {
-    machineCodeService: MachineCodeService,
-    angularDataService: AngularDataService,
-    domain: MachineCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    machineCodeService: MachineCodeService;
+    angularDataService: AngularDataService;
+    domain: MachineCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor(machineCodeService: MachineCodeService, angularDataService: AngularDataService, machineCodeDomain: MachineCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
             super('machineCode', angularDataService, navigationService, machineCodeDomain, tipSharedService);

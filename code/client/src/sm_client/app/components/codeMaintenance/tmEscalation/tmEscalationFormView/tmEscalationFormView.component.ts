@@ -27,19 +27,19 @@ import { CommonModule } from '@angular/common';
     LoginIdFindFormModule,
     TipDateFieldModule,
     FormsModule,
-    CommonModule,
+    CommonModule;
     LoginIdFindFormComponent
   ]
 })
 export class TmEscalationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    tmEscalationFormViewService: TmEscalationFormViewService,
-    angularDataService: AngularDataService,
-    domain: TmEscalationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newTmEscalationRecord: any,
-    record: GSkillsToEmp,
-    vari: any[],
+    tmEscalationFormViewService: TmEscalationFormViewService;
+    angularDataService: AngularDataService;
+    domain: TmEscalationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newTmEscalationRecord: any;
+    record: GSkillsToEmp;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

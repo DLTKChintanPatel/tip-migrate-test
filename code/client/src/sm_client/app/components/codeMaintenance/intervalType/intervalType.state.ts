@@ -4,7 +4,7 @@ import { IntervalType } from './intervalType.component';
 
 export const intervalTypeRoute: Route = {
   path: 'intervaltype',
-  component: IntervalType,
+  component: IntervalType;
   children: [] // Abstract state converted to parent route with children
 };
 

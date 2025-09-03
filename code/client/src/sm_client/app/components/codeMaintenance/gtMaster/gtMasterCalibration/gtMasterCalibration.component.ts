@@ -37,23 +37,23 @@ import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/commo
     imports: [
         CommonModule,
         FormsModule,
-        TipUiSortableComponent,
+        TipUiSortableComponent;
         TipZoomMemoFormComponent
     ]
 })
 
 export class GtMasterCalibrationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    goingToStateWithoutSaving: string,
+    goingToStateWithoutSaving: string;
     criticalView: TipQaUiElement[] = [];
     calibrateCateogory: TipQaDropDownSelectOptions[] = this.getCalibrateCateogoryObjectArray();
     passFailList: TipQaDropDownSelectOptions[] = this.getPassFailListObjectArray();
     freqTypeList: TipQaDropDownSelectOptions[]  = this.getFreqTypeListObjectArray();
     siteCodeList: TipQaDropDownSelectOptions[] = [];
-    tabViewOnly: boolean,
-    sortableOptionsGTDrawer: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    receiving: boolean,
-    isStatusViewOnly: boolean,
+    tabViewOnly: boolean;
+    sortableOptionsGTDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    receiving: boolean;
+    isStatusViewOnly: boolean;
     dataLoading: any;
     
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;

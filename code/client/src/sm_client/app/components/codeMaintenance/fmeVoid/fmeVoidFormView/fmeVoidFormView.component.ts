@@ -31,26 +31,26 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
     CommonModule,
     TipQaUiComponent,
     TipAttachmentBarComponent,
-    DxHtmlEditorModule,
+    DxHtmlEditorModule;
     TipInfoDrilldownComponent
   ]
 })
 export class FmeVoidFormView extends BaseComponentController {
-    fmeVoidFormViewService: FmeVoidFormViewService,
-    angularDataService: AngularDataService,
-    domain: FmeVoidDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newFmeVoidRecord: any,
-    query: any,
-    vari: any[],
+    fmeVoidFormViewService: FmeVoidFormViewService;
+    angularDataService: AngularDataService;
+    domain: FmeVoidDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newFmeVoidRecord: any;
+    query: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
-    criticalView: TipQaUiElement[],
-    lookUpUIElementById: any,
+    criticalView: TipQaUiElement[];
+    lookUpUIElementById: any;
     commentsAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; };
 
     constructor(fmeVoidFormViewService: FmeVoidFormViewService, angularDataService: AngularDataService, fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

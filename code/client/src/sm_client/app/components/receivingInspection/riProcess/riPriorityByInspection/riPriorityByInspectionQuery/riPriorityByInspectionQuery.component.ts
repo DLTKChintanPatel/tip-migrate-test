@@ -36,16 +36,16 @@ import { LoginIdFindFormComponent } from 'src/sm_client/app/components/common/fi
     PartNumberFindFormComponent,
     PoNumberFindFormComponent,
     ReceiverFindFormComponent,
-    LoginIdFindFormComponent,
+    LoginIdFindFormComponent;
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class RiPriorityByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {
-    riPriorityByInspectionQueryService: RiPriorityByInspectionQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RiPriorityByInspectionDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    riPriorityByInspectionQueryService: RiPriorityByInspectionQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RiPriorityByInspectionDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

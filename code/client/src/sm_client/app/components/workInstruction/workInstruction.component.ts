@@ -68,30 +68,30 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         TipDownloadFileModule,
         TipZoomMemoFormModule,
         MassUpdateRouteController,
-        MassUpdateWorkOrderController,
+        MassUpdateWorkOrderController;
         TipAttachmentBarComponent
     ]
   })
 export class WorkInstructionController extends WorkInstructionCommonController implements OnInit, OnDestroy, AfterViewInit{
     
-    workOrderMRUValues: any,
-    routeCodeMRUValues: any,
-    partNumberMRUValues: any,
+    workOrderMRUValues: any;
+    routeCodeMRUValues: any;
+    partNumberMRUValues: any;
     planApprovalTypes: GPlanningApprovalTypeListRequestDTO | undefined[] | string[],
-    messageDialogBoxService: any,
+    messageDialogBoxService: any;
     travelerReportSelectedSteps: WorkInstChangeEventResponseDTO | undefined[],
-    opGridData: any,
-    pnQueryRouteCode: string,
-    pnData: GItemMaster,
-    queryData: any,
-    dataObject: DataObject,
-    changeEventMassUpdateData: ChangeEventMassUpdateDTO,
-    approvalTypeChanged: boolean,
-    opGridContainer: string,
-    sfeOperationsGenericName: string,
-    travelerReportGridConfig: any,
-    travelerReportGridHelper: GridHelper,
-    printOneReportForEachSerial: boolean,
+    opGridData: any;
+    pnQueryRouteCode: string;
+    pnData: GItemMaster;
+    queryData: any;
+    dataObject: DataObject;
+    changeEventMassUpdateData: ChangeEventMassUpdateDTO;
+    approvalTypeChanged: boolean;
+    opGridContainer: string;
+    sfeOperationsGenericName: string;
+    travelerReportGridConfig: any;
+    travelerReportGridHelper: GridHelper;
+    printOneReportForEachSerial: boolean;
     isChangeCommentsEdited: boolean;
     @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent : WorkOrderFindFormComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;

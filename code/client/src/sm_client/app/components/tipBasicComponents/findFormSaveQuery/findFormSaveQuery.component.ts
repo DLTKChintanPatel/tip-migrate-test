@@ -12,7 +12,7 @@ import BaseComponentController from '../../baseComponent.controller';
   templateUrl: './findFormSaveQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
@@ -25,25 +25,25 @@ export class FindFormSaveQueryComponent extends BaseComponentController implemen
     @Output() onOkClicked= new EventEmitter<any[]>();
     @Output() OnSaveQueryChange = new EventEmitter<any[]>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('saveQueryElement', { static: false }) saveQueryElement: ElementRef;
     @ViewChild('warnElement', { static: false }) warnPromptElement: ElementRef;
     @ViewChild('savePromptElement', { static: false }) savePromptElement: ElementRef;
     @ViewChild('deletePromptElement', { static: false }) deletePromptElement: ElementRef;
 
-    configName: string,
-    isPublic: boolean,
-    canEdit: boolean,
-    queryInfos: any,
-    securityGroups: any[],
-    settingPkToQueryMap: any,
-    currentSelectedQuery: any,
-    savedQueries: any,
-    selectedQuery: SelectedQuery,
-    hasSecGroups: boolean,
+    configName: string;
+    isPublic: boolean;
+    canEdit: boolean;
+    queryInfos: any;
+    securityGroups: any[];
+    settingPkToQueryMap: any;
+    currentSelectedQuery: any;
+    savedQueries: any;
+    selectedQuery: SelectedQuery;
+    hasSecGroups: boolean;
     warningMessage: string;
 
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {

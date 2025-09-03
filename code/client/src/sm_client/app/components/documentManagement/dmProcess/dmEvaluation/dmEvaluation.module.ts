@@ -22,7 +22,7 @@ import { DmSecondaryDocumentModule } from "./dmSecondaryDocument/dmSecondaryDocu
         DmAssociatedCustomersModule,
         DmAssociatedPartNumbersModule,
         DmAssociatedChildDocumentModule,
-        DmSecondaryDocumentModule,
+        DmSecondaryDocumentModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

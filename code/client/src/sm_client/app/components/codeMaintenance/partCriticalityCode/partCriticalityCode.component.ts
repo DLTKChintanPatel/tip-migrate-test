@@ -18,18 +18,18 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]
 })
 
 export class PartCriticalityCode extends PartCriticalityCodeCommonController implements OnInit, OnDestroy {
-    partCriticalityCodeService: PartCriticalityCodeService,
-    angularDataService: AngularDataService,
-    domain: PartCriticalityCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    partCriticalityCodeService: PartCriticalityCodeService;
+    angularDataService: AngularDataService;
+    domain: PartCriticalityCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     accessType: String;
     constructor(partCriticalityCodeService: PartCriticalityCodeService, angularDataService: AngularDataService, partCriticalityCodeDomain: PartCriticalityCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super('partcriticalitycode', angularDataService, navigationService, partCriticalityCodeDomain, tipSharedService);

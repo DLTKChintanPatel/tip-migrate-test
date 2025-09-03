@@ -48,27 +48,27 @@ import { SrCategoryRequestDTO } from "src/sm_client/app/common/dataservice/dto/s
         DataSegmentFindFormComponent,
         LoginIdFindFormComponent,
         TipInfoDrilldownComponent,
-        TipQaUiComponent,
+        TipQaUiComponent;
         TipAttachmentBarComponent
     ]
     
 })
 export class SmAddressComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    receiving: boolean,
-    updating: boolean,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionsSMDrawer: TipUiSortableOptions,
+    receiving: boolean;
+    updating: boolean;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsSMDrawer: TipUiSortableOptions;
     criticalView: TipQaUiElement[] = [];
-    viewlooker: TipQaUiElement[],
-    addressEdited: boolean,
-    addressIdx: number,
-    addressList: SiteDetailsResultDTO[],
-    goingToStateWithoutSaving: string,
-    isSmAddressViewOnly: boolean,
-    userCanEdit: boolean,
-    stateName: string,
-    loginIdFindFromData: string,
-    smRecord: any,
+    viewlooker: TipQaUiElement[];
+    addressEdited: boolean;
+    addressIdx: number;
+    addressList: SiteDetailsResultDTO[];
+    goingToStateWithoutSaving: string;
+    isSmAddressViewOnly: boolean;
+    userCanEdit: boolean;
+    stateName: string;
+    loginIdFindFromData: string;
+    smRecord: any;
     smAddressData: SupplierListResultDTOExt;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

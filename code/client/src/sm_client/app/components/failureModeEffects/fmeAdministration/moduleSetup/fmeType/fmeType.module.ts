@@ -18,7 +18,7 @@ import { FmeTypeUiConfigModule } from './fmeTypeUiConfig/fmeTypeUiConfig.module'
 
 @NgModule({
     imports: [
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         FmeTypeListModule,

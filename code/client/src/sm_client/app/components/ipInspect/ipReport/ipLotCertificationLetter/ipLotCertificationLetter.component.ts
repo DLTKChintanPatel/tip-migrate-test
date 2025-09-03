@@ -19,13 +19,13 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         TipDownloadFileComponent
     ],})
 
 export class IpLotCertificationLetter extends BaseComponentController implements OnInit, OnDestroy {
-    ipLotCertificationLetterService: IpLotCertificationLetterService,
-    messageDialogBoxService: MessageDialogBoxService,
+    ipLotCertificationLetterService: IpLotCertificationLetterService;
+    messageDialogBoxService: MessageDialogBoxService;
     sequenceNumber: number;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadReportComponent: TipDownloadFileComponent;

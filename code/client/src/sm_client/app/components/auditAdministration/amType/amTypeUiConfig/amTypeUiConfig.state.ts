@@ -8,7 +8,7 @@ import { AmTypeUiConfigComponent } from './amTypeUiConfig.component';
 
   name: "app.amtype.amtypeuiconfig",
   url: "/amtypeuiconfig",
-  component: AmTypeUiConfigComponent,
+  component: AmTypeUiConfigComponent;
   abstract: true
 };*/
 

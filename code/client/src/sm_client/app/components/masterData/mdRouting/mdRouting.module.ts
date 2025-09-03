@@ -26,7 +26,7 @@ import { MdRoutingQueryModule } from "./mdRoutingQuery/mdRoutingQuery.module";
         FindFormModule,
         MdRoutingListModule,
         MdRoutingOpStepModule,
-        MdRoutingQueryModule,
+        MdRoutingQueryModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

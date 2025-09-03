@@ -19,7 +19,7 @@ import { WONotesComponent } from "./woNotes.component";
         CommonModule,
         FormsModule,
         GridModule,
-        TipAttachmentBarModule,
+        TipAttachmentBarModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         WONotesComponent

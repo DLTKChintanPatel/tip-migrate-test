@@ -19,12 +19,12 @@ import * as lodash from 'lodash';
 	templateUrl: './endUsePartModelQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 export class EndUsePartModelQuery extends EndUsePartModelCommonController implements OnInit, OnDestroy {
-    endUsePartModelQueryService: endUsePartModelQueryService,
+    endUsePartModelQueryService: endUsePartModelQueryService;
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(endUsePartModelQueryService: endUsePartModelQueryService, angularDataService: AngularDataService, endUsePartModelDomain: EndUsePartModelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {

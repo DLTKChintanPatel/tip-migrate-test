@@ -16,14 +16,14 @@ import { CaTypeIntegrationService } from './integration.service';
 	templateUrl: './integration.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
   })
 export class CaTypeIntegration extends CaTypeCommonController implements OnInit, OnDestroy {
-    caTypeIntegrationService: CaTypeIntegrationService,
-    caTypeService: CaTypeService,
-    domain: CaTypeDomain,
+    caTypeIntegrationService: CaTypeIntegrationService;
+    caTypeService: CaTypeService;
+    domain: CaTypeDomain;
     angularDataService: AngularDataService;
 
     constructor(caTypeIntegrationService: CaTypeIntegrationService, 

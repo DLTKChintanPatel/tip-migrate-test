@@ -17,7 +17,7 @@ import { CountryCodeFindFormModule } from 'src/sm_client/app/components/common/f
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         CommonModule,
-        CountryCodeFindFormModule,
+        CountryCodeFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // Modal component - no routing needed,
         ManufacturerFormView

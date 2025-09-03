@@ -17,7 +17,7 @@ import { CommonModule } from '@angular/common';
         FormsModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        GenericCodeMaintenanceFormViewModule,
+        GenericCodeMaintenanceFormViewModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // Modal component - no routing needed,
         RiPriorityByInspectionFormView

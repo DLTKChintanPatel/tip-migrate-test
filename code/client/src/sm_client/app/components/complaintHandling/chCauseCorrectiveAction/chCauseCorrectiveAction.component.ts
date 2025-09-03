@@ -56,48 +56,48 @@ export interface ChCcaExtendedDTO extends ChCca {
     standalone: true,
     imports: [
         CommonModule,
-        TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule,
+        TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule;
         TipAttachmentBarComponent
     ]    
 })
 export class ChCauseCorrectiveActionComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
     
-    stateName: string,
-    processClick: boolean,
-    siState: string,
-    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    loginIdGridData: GApprGroupsToLoginRel[],
-    loginIdGridHelper: GridHelper,
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
-    chLineItem: ChCcaExtendedDTO,
-    chLineItemOrig: ChCcaExtendedDTO,
-    currentNumber: number,
-    letterHighest: string,
-    hasDependency: boolean,
-    internalUser: boolean,
-    dataLoading: boolean,
-    chTypeObject: ChType,
-    chPwAdmin: ChPwadmin,
-    isStatusViewOnly: boolean,
-    origIdx: number,
-    nextStatusAssignee: string,
-    assignToTemp: string,
-    isCreateApprovalGroup: boolean,
-    canEditThisStatus: boolean,
-    canEditWithoutReverse: boolean,
-    insertPaText: boolean,
-    inserCaText: boolean,
-    insertCauseText: boolean,
+    stateName: string;
+    processClick: boolean;
+    siState: string;
+    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    loginIdGridData: GApprGroupsToLoginRel[];
+    loginIdGridHelper: GridHelper;
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    chLineItem: ChCcaExtendedDTO;
+    chLineItemOrig: ChCcaExtendedDTO;
+    currentNumber: number;
+    letterHighest: string;
+    hasDependency: boolean;
+    internalUser: boolean;
+    dataLoading: boolean;
+    chTypeObject: ChType;
+    chPwAdmin: ChPwadmin;
+    isStatusViewOnly: boolean;
+    origIdx: number;
+    nextStatusAssignee: string;
+    assignToTemp: string;
+    isCreateApprovalGroup: boolean;
+    canEditThisStatus: boolean;
+    canEditWithoutReverse: boolean;
+    insertPaText: boolean;
+    inserCaText: boolean;
+    insertCauseText: boolean;
     validData: boolean;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any,
+    stateParams: any;
     sortableOptionsGeneralView !: TipUiSortableOptions;
-    sortableOptionsAdminDrawerView: TipUiSortableOptions,
+    sortableOptionsAdminDrawerView: TipUiSortableOptions;
     generalView: TipQaUiElement[] = [];
 
-    preventiveActionAttachSettings: TipAttachmentSettings,
-    correctiveActionAttachSettings: TipAttachmentSettings,
+    preventiveActionAttachSettings: TipAttachmentSettings;
+    correctiveActionAttachSettings: TipAttachmentSettings;
     causeAttachSettings: TipAttachmentSettings;
 
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,

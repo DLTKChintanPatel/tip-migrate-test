@@ -20,7 +20,7 @@ import { GtToolFamilyResponseDTO } from 'src/sm_client/app/common/dataservice/dt
         CommonModule,
         FormsModule,
         FindFormComponent,
-        FindFormGridComponent,
+        FindFormGridComponent;
         FindFormButtonRowComponent
     ]
 })
@@ -29,10 +29,10 @@ export class AssetFamilyFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<AssetFamilyFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: AssetFamilyFindFormType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: AssetFamilyFindFormType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<GtToolFamilyResponseDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

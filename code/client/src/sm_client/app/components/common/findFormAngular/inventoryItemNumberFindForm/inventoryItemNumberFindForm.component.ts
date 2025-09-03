@@ -36,7 +36,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         PartNumberFindFormComponent,
         PoNumberFindFormComponent,
         WorkOrderFindFormComponent,
-        ReceiverFindFormComponent,
+        ReceiverFindFormComponent;
         AssetNumberFindFormComponent
     ]
 })
@@ -48,10 +48,10 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<InventoryItemNumberFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<TCMInventoryListFindFormRecordDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -61,9 +61,9 @@ export class InventoryItemNumberFindFormComponent implements OnInit {
     @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent : WorkOrderFindFormComponent;
     @ViewChild(ReceiverFindFormComponent) receiverFindFormComponent : ReceiverFindFormComponent;
 
-    partNumberMRUValues: string[],
-    workOrderMRUValues: string[],
-    inventoryStatusList: string[],
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    inventoryStatusList: string[];
     findFormQueryInventoryActiveStatus: string;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}

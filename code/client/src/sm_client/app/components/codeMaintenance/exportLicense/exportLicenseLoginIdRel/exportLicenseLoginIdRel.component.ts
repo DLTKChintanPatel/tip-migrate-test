@@ -30,32 +30,32 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     LoginIdFindFormModule,
     CommonModule,
     DxTextBoxModule,
-    GridComponent,
+    GridComponent;
     LoginIdFindFormComponent
   ]
 })
 export class ExportLicenseLoginIdRel extends ExportLicenseCommonController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    domain: ExportLicenseDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    multiSelectLoginIdFindForm: boolean,
-    loginIdRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>,
-    loginIdRelationListGridHelper: GridHelper,
-    selectedRelation: AcExportLicenseDetailDTO,
-    selectedRelationCopy: AcExportLicenseDetailDTO,
-    loginIdRelationList: AcExportLicenseDetailDTO[],
-    originalFactoryToDefectRelGridData: AcExportLicenseDetailDTO[],
-    oldRecord: AcExportLicenseDetailDTO,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    selectedRelationIndex: number,
+    angularDataService: AngularDataService;
+    domain: ExportLicenseDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    multiSelectLoginIdFindForm: boolean;
+    loginIdRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>;
+    loginIdRelationListGridHelper: GridHelper;
+    selectedRelation: AcExportLicenseDetailDTO;
+    selectedRelationCopy: AcExportLicenseDetailDTO;
+    loginIdRelationList: AcExportLicenseDetailDTO[];
+    originalFactoryToDefectRelGridData: AcExportLicenseDetailDTO[];
+    oldRecord: AcExportLicenseDetailDTO;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    selectedRelationIndex: number;
     loginIdGridkey: AcExportLicenseDetailDTO;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent : LoginIdFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    loginIdRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    loginIdRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    loginIdRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    loginIdRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     orignalGridData: AcExportLicenseDetailDTO[];
 
     constructor(private exportLicenseLoginIdRelService: ExportLicenseLoginIdRelService, exportLicenseLoginIdRelDomain: ExportLicenseDomain, 

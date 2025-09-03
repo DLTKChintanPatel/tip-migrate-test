@@ -21,19 +21,19 @@ import { CountryCodeFindFormComponent } from 'src/sm_client/app/components/commo
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         CountryCodeFindFormComponent
     ]
 })
 
 export class ManufacturerFormView extends ManufacturerCommonController implements OnInit, OnDestroy {
-    manufacturerFormViewService: ManufacturerFormViewService,
-    angularDataService: AngularDataService,
-    domain: ManufacturerDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    record: any,
+    manufacturerFormViewService: ManufacturerFormViewService;
+    angularDataService: AngularDataService;
+    domain: ManufacturerDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    record: any;
     focusId: string;
     warningMessOkClickAction = null;
     @ViewChild(CountryCodeFindFormComponent) countryCodeFindFormComponent: CountryCodeFindFormComponent;

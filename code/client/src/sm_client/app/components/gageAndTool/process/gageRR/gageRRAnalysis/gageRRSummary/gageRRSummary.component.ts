@@ -14,17 +14,17 @@ import { GageRRDomain } from "../../gageRR.domain";
     templateUrl: './gageRRSummary.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })
 
 export class GageRRSummary extends GageRRCommonController implements OnInit, OnDestroy{
-    gageRRSummaryService: GageRRSummaryService,
-    angularDataService: AngularDataService,
-    domain: GageRRDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    gageRRSummaryService: GageRRSummaryService;
+    angularDataService: AngularDataService;
+    domain: GageRRDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
 
     constructor(gageRRSummaryService: GageRRSummaryService, angularDataService: AngularDataService, gageRRAnalysisDomain: GageRRDomain,

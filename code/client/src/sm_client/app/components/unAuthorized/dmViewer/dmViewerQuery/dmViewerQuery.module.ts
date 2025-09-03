@@ -45,7 +45,7 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
     DmTypeFindFormModule,
     DmCategoryFindFormModule,
     KeywordFindFormModule,
-    GridModule,
+    GridModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // No component found
     ]

@@ -16,28 +16,28 @@ export interface IpSetupMod extends Omit<IpSetup, "aqlDflt"> {
 })
 export class IpGlobalParamsDomain extends EventQueueService<ipGlobalParamsEventType ,any> implements DomainInterface {
 
-    newQueryExecuted: boolean,
+    newQueryExecuted: boolean;
     saveDataDisable !: boolean;
-    dataChanged: boolean,
-    isDefaultListsLoaded: boolean,
-    isAqlListDataLoaded: boolean,
-    screenEditable: boolean,
-    mapSource: DataSource,
-    globalParamsGridData: IpSetup[],
-    selectedListRow: IpSetup,
+    dataChanged: boolean;
+    isDefaultListsLoaded: boolean;
+    isAqlListDataLoaded: boolean;
+    screenEditable: boolean;
+    mapSource: DataSource;
+    globalParamsGridData: IpSetup[];
+    selectedListRow: IpSetup;
     originalRecord !: IpSetup;
-    currentIpGlobalParamsRecordIndex: number,
-    currentRecordIndex: number,
-    currentGridResults: IpSetup[],
+    currentIpGlobalParamsRecordIndex: number;
+    currentRecordIndex: number;
+    currentGridResults: IpSetup[];
     allAttachmentBarComponents !: TipAttachmentBarComponent[];
-    gridSettings: any,
-    aqlArrayList: aqlType[],
-    classCodeElementArrayList: string[],
-    inspectionLevelList: string[],
-    autoLevelElementArrayList: autoLevelType[],
-    methodElementArrayList: string[],
-    accessType: string,
-    businessUnit: string,
+    gridSettings: any;
+    aqlArrayList: aqlType[];
+    classCodeElementArrayList: string[];
+    inspectionLevelList: string[];
+    autoLevelElementArrayList: autoLevelType[];
+    methodElementArrayList: string[];
+    accessType: string;
+    businessUnit: string;
     isBuIndependent: boolean;
     latestIpSetupSn?: number;
 
@@ -98,6 +98,6 @@ type autoLevelType = {
 }
 
 type aqlType = {
-    aql?: number,
+    aql?: number;
     order?: number
 }

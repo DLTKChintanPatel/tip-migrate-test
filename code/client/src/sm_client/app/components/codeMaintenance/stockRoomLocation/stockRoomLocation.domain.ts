@@ -15,20 +15,20 @@ export type StockRoomLocationDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class StockRoomLocationDomain extends EventQueueService<StockRoomLocationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtLocationResponseDTO, StockRoomLocationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GtLocationResponseDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GtLocationResponseDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: GtLocationResponseDTO;
     originalGridData: (GtLocationResponseDTO) [],
-    newRecord: boolean,
-    queryData: queryDataType,
-    userData: queryDataType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    newRecord: boolean;
+    queryData: queryDataType;
+    userData: queryDataType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -49,11 +49,11 @@ export class StockRoomLocationDomain extends EventQueueService<StockRoomLocation
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -161,11 +161,11 @@ export class StockRoomLocationDomain extends EventQueueService<StockRoomLocation
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }

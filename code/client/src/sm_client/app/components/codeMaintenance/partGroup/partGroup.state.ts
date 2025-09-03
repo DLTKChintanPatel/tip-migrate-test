@@ -4,7 +4,7 @@ import { PartGroup } from './partGroup.component';
 
 export const partGroupRoute: Route = {
   path: 'partgroup',
-  component: PartGroup,
+  component: PartGroup;
   children: [] // Abstract state converted to parent route with children
 };
 

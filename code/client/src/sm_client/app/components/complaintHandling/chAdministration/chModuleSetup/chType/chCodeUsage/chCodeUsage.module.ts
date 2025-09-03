@@ -15,7 +15,7 @@ import { ChForceCodeUsageModule } from "./chForceCodeUsage/chForceCodeUsage.modu
 
 @NgModule({
     imports: [
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         ChForceCodeUsageModule

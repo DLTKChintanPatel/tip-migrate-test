@@ -54,19 +54,19 @@ export class AmTypeCATypeRelationService {
             {
                 alignment: 'center',
                 dataField: 'description',
-                allowEditing: false,
+                allowEditing: false;
                 caption: lang["DESCRIPTION"]
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                allowEditing: false,
+                allowEditing: false;
                 caption: lang["BUSINESS_UNIT"]
             },
             {
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
-                allowEditing: false,
+                allowEditing: false;
                 caption: lang["ORIGINATING_BUSINESS_UNIT"]
             }
         ];

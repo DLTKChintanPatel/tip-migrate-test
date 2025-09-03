@@ -17,7 +17,7 @@ import { CaNotificationModule } from "./notification/notification.module";
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         CaNotificationModule

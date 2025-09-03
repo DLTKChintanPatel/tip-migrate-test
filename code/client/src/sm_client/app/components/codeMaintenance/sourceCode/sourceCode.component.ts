@@ -23,15 +23,15 @@ import { CommonModule } from '@angular/common';
     imports: [
         CommonModule,
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
   ]
   })
 export class SourceCode extends BaseComponentController implements OnInit, OnDestroy{
-    sourceCodeService: SourceCodeService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: SourceCodeDomain,
+    sourceCodeService: SourceCodeService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: SourceCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

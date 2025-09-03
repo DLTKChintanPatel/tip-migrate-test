@@ -21,17 +21,17 @@ import { Nonconform } from 'src/sm_client/app/common/dataservice/domain/nonconfo
     templateUrl: './RiNcHistory.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class RiNcHistory extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
-    riHistoryListGridContainer: string,
-    riNcHistoryListGridContainer: string,
-    showLimitedRecord: boolean,
-    riHistoryListGridData: any[],
-    riNcHistoryListGridData: any[],
-    riHistoryListGridConfig: TipGridConfig<any>,
+    riHistoryListGridContainer: string;
+    riNcHistoryListGridContainer: string;
+    showLimitedRecord: boolean;
+    riHistoryListGridData: any[];
+    riNcHistoryListGridData: any[];
+    riHistoryListGridConfig: TipGridConfig<any>;
     riNcHistoryListGridConfig: TipGridConfig<any>;
     @ViewChild('riNcHistoryModal', { static: false }) riNcHistoryModal: ElementRef;
     @ViewChild('riHistoryListGrid') riHistoryListGrid: GridComponent;

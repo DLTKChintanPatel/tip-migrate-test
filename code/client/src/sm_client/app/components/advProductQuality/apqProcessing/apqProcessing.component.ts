@@ -53,21 +53,21 @@ interface ApqProcessingRecord extends ExtendedApqRecord {
         TipZoomMemoFormComponent,
         ReassigneeFindFormComponent,
         TipInfoDrilldownComponent,
-        DataSegmentFindFormComponent,
+        DataSegmentFindFormComponent;
         TipAttachmentBarComponent
     ]
 })
 export class ApqProcessingComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    apqRecord: ApqProcessingRecord,
-    standardView: TipQaUiElement[],
-    riskAssessmentView: TipQaUiElement[],
-    processingCommentAttachSettings: TipAttachmentSettings,
-    riskAssessmentAttachSettings: TipAttachmentSettings,
-    receiving: boolean,
-    updating: boolean,
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    sortableOptionsStandardView: TipUiSortableOptions,
-    sortableOptionsRiskAssessmentView: TipUiSortableOptions,
+    apqRecord: ApqProcessingRecord;
+    standardView: TipQaUiElement[];
+    riskAssessmentView: TipQaUiElement[];
+    processingCommentAttachSettings: TipAttachmentSettings;
+    riskAssessmentAttachSettings: TipAttachmentSettings;
+    receiving: boolean;
+    updating: boolean;
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsStandardView: TipUiSortableOptions;
+    sortableOptionsRiskAssessmentView: TipUiSortableOptions;
     thisContext: any;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
@@ -464,7 +464,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
     getRiskAssessmentLevelList() {
         this.apqRecord.riskAssessmentLevelList = this.domain.getRiskAssessmentLevelList().map(item => ({
-            id: item,
+            id: item;
             name: item 
         });
     }

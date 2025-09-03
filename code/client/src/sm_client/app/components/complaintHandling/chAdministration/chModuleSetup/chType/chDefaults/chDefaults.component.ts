@@ -21,7 +21,7 @@ import { EventLocationListRequestDTO } from 'src/sm_client/app/common/dataservic
     templateUrl: './chDefaults.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })

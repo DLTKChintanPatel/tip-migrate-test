@@ -8,7 +8,7 @@ import {SourceCode} from './sourceCode.component';
 
   name: "app.codemaintenance.sourcecode",
   url: "/sourcecode",
-  component: SourceCode,
+  component: SourceCode;
   abstract: true
 };*/
 

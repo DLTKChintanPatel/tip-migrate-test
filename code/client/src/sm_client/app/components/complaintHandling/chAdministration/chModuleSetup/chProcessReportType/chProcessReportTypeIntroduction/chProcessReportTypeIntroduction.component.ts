@@ -27,16 +27,16 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule,
+        FormsModule;
         TipZoomMemoFormComponent
     ]    
   })
 export class ChProcessReportTypeIntroduction extends ChProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    chProcessReportTypeIntroductionService: ChProcessReportTypeIntroductionService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ChProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    chProcessReportTypeIntroductionService: ChProcessReportTypeIntroductionService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ChProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild("introHtmlEditor") introHtmlEditorComponent: DxHtmlEditorComponent;

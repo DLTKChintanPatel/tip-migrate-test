@@ -25,25 +25,25 @@ import { ExtendedRiTransctDTO, RiTransactDTO } from 'src/sm_client/app/common/da
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         GridComponent
     ]
 })
 export class RiTraceableElementSelect extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService,
+    messageDialogBoxService: MessageDialogBoxService;
     parentScope: any;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    riTraceableElementSelectGridContainer: string,
-    riTraceableElementSelectGridGenericName: string,
-    uniqueTraceableElementList: ExtendedRiTransctDTO[],
-    riTraceableSelectGridData: RiTransactDTO[],
-    riTraceableElementSelectGridConfig: TipGridConfig<RiTransactDTO>,
-    currentSelectedTraceableElement: RiTransactDTO,
+    riTraceableElementSelectGridContainer: string;
+    riTraceableElementSelectGridGenericName: string;
+    uniqueTraceableElementList: ExtendedRiTransctDTO[];
+    riTraceableSelectGridData: RiTransactDTO[];
+    riTraceableElementSelectGridConfig: TipGridConfig<RiTransactDTO>;
+    currentSelectedTraceableElement: RiTransactDTO;
     originalTransactList: RiTransactDTO[];
     @ViewChild('riTraceableElementSelectId') riTraceableElementSelectId: ElementRef;
-    riTraceableElementSelectGridHelper: GridHelper,
-    lotCode: string,
-    dateCode: string,
+    riTraceableElementSelectGridHelper: GridHelper;
+    lotCode: string;
+    dateCode: string;
     lotQty: number;
     riSerialNumber = new LazyLoadedChildHelper<RISerialNumber>();
     @ViewChild(RISerialNumber) set riSerialNumberInit(element: RISerialNumber) {

@@ -31,7 +31,7 @@ import { CaTypeRelStandardTextModule } from "./caTypeRelStandardText/caTypeRelSt
         CaTypeRelDefectLocationModule,
         CaTypeRelFactoryCodeModule,
         CaTypeRelProcessCodeModule,
-        CaTypeRelStandardTextModule,
+        CaTypeRelStandardTextModule;
         // CaTypeRelTaskPlanTemplateModule removed - was bogus empty class, not real NgModule
         CaTypeRelReportTypeModule,
         // MIGRATION: Angular Router will be configured separately

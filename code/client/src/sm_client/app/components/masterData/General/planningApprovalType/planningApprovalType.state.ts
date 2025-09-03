@@ -8,7 +8,7 @@ import { PlanningApprovalTypeComponent } from "./planningApprovalType.component"
 
   name: 'app.planningapprovaltype',
   url: '/planningapprovaltype',
-  component: PlanningApprovalTypeComponent,
+  component: PlanningApprovalTypeComponent;
   abstract: true
 };*/
 

@@ -36,7 +36,7 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
         TipUiSortableComponent,
         TipAdminUiDrawerComponent,
         DataSegmentFindFormComponent,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         TipQaUiComponent
     ]
 })
@@ -44,21 +44,21 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     criticalView: TipQaUiElement[] = [];
     ratingSummary: TipQaUiElement[] = [];
     ratingGoals: TipQaUiElement[] = [];
-    lookUp: any,
+    lookUp: any;
     orignalSmRecord: GVendorResultDTO & SupplierListResultDTOExt,
-    userCanEdit: boolean,
-    smCurrentRatingViewOnly: boolean,
-    receiving: boolean,
-    updating: boolean,
-    sortableOptionsSMDrawer: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionsRatingSummaryView: TipUiSortableOptions,
-    sortableOptionsRatingGoalsView: TipUiSortableOptions,
-    currentRating: any,
-    smRecord: any,
-    suppliermasterSelectedRow: SupplierListResultDTOExt,
-    performClickOk: any,
-    goingToStateWithoutSaving: string,
+    userCanEdit: boolean;
+    smCurrentRatingViewOnly: boolean;
+    receiving: boolean;
+    updating: boolean;
+    sortableOptionsSMDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsRatingSummaryView: TipUiSortableOptions;
+    sortableOptionsRatingGoalsView: TipUiSortableOptions;
+    currentRating: any;
+    smRecord: any;
+    suppliermasterSelectedRow: SupplierListResultDTOExt;
+    performClickOk: any;
+    goingToStateWithoutSaving: string;
     stateName: string;
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);

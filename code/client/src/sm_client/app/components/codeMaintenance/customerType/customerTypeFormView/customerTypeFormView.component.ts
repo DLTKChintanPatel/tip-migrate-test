@@ -20,19 +20,19 @@ import { CustomerTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataservi
     templateUrl: "./customerTypeFormView.html",
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
 
 export class CustomerTypeFormView extends CustomerTypeCommonController implements OnInit, OnDestroy {
-    customerTypeFormViewService: CustomerTypeFormViewService,
-    angularDataService: AngularDataService,
-    domain: CustomerTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    record: ChCustomerType,
+    customerTypeFormViewService: CustomerTypeFormViewService;
+    angularDataService: AngularDataService;
+    domain: CustomerTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    record: ChCustomerType;
     focusId: string;
     warningMessOkClickAction = null;
     constructor(customerTypeFormViewService: CustomerTypeFormViewService, angularDataService: AngularDataService,

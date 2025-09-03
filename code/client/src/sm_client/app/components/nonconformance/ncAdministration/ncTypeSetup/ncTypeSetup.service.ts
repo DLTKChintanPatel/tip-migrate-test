@@ -12,8 +12,7 @@ import { BaseDTO } from 'src/sm_client/app/common/dataservice/dto/baseDTO.model'
   providedIn: 'root'
 })
 export class NcTypeSetupService {
-    angularDataService: AngularDataService,
-
+    angularDataService: AngularDataService;
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
     }

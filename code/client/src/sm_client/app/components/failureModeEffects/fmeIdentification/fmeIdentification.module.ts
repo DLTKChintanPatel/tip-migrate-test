@@ -37,7 +37,7 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TipZoomMemoFormModule,

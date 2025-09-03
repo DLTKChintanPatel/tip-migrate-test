@@ -23,30 +23,30 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule,
+    CommonModule;
   ]
 })
 export class InventoryStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
-    inventoryStatusFormViewService: InventoryStatusFormViewService,
-    angularDataService: AngularDataService,
-    domain: InventoryStatusDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newInventoryStatusRecord: any,
-    record: any,
-    vari: any[],
+    inventoryStatusFormViewService: InventoryStatusFormViewService;
+    angularDataService: AngularDataService;
+    domain: InventoryStatusDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newInventoryStatusRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    disabledState: any,
-    inActive: boolean,
-    preReleaseState: boolean,
-    preventCheckIn: boolean,
-    preventCheckOut: boolean,
-    defaultForNew: boolean,
-    dfltOpnCntnrTransVal: boolean,
-    alwTransAllocLabWorkOnly: boolean,
-    defaultForTraceConfig: boolean,
+    disabledState: any;
+    inActive: boolean;
+    preReleaseState: boolean;
+    preventCheckIn: boolean;
+    preventCheckOut: boolean;
+    defaultForNew: boolean;
+    dfltOpnCntnrTransVal: boolean;
+    alwTransAllocLabWorkOnly: boolean;
+    defaultForTraceConfig: boolean;
     preventUseExpiredMaterial: boolean;
 
     constructor(inventoryStatusFormViewService: InventoryStatusFormViewService, angularDataService: AngularDataService,

@@ -4,11 +4,11 @@ import { getElementToObjectMapping } from "../utils/elementMappingUtils";
 import * as lodash from 'lodash';
 
 export type FlowOverParams = {
-    source: any,
-    sourceType: ModelTypes,
-    target: any,
-    targetType: ModelTypes,
-    sourceUiConfig: any,
+    source: any;
+    sourceType: ModelTypes;
+    target: any;
+    targetType: ModelTypes;
+    sourceUiConfig: any;
     sourceUiConfigType: ModelTypes
 }
 

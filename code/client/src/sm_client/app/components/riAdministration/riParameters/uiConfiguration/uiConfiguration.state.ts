@@ -8,7 +8,7 @@ import { UiConfiguration } from "./uiConfiguration.component";
 
   name: "app.riparameters.uiconfiguration",
   url: "/uiconfiguration",
-  component: UiConfiguration,
+  component: UiConfiguration;
   abstract: true
 };*/
 

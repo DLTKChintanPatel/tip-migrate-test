@@ -14,9 +14,9 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     imports: [GenericCodeMaintenanceTabsComponent]
   })
 export class RiWarning extends RiWarningCommonController implements OnInit, OnDestroy{
-    riWarningService: RiWarningService,
-    domain: RiWarningDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    riWarningService: RiWarningService;
+    domain: RiWarningDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     constructor(riWarningService: RiWarningService, riWarningDomain: RiWarningDomain, 

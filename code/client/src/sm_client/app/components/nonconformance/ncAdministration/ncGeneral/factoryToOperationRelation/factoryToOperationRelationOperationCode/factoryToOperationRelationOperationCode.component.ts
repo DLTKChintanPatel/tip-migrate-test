@@ -30,39 +30,39 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
     DxTextBoxModule,
-    GridComponent,
+    GridComponent;
     OperationFindFormComponent
   ]
     
 })
 export class FactoryToOperationRelationOperationCode extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    factoryToOperationRelationOperationCodeService: FactoryToOperationRelationOperationCodeService,
-    angularDataService: AngularDataService,
-    domain: FactoryToOperationRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newFactoryToOperationRelationRecord: FactoryOperationRelDTO,
-    record: any,
-    vari: any[],
+    factoryToOperationRelationOperationCodeService: FactoryToOperationRelationOperationCodeService;
+    angularDataService: AngularDataService;
+    domain: FactoryToOperationRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newFactoryToOperationRelationRecord: FactoryOperationRelDTO;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
-    gridListContainer: string,
-    gridListGenericName: string,
-    gridListConfig: TipGridConfig<FactoryOperationRelDTO>,
-    gridListHelper: GridHelper,
-    factoryToOperationRelationGridData: FactoryOperationRelDTO[],
-    gridDataCopyBeforeInserting: FactoryOperationRelDTO[],
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    multiSelectOperationFindForm: boolean,
-    multiSelectProgramFindForm: boolean,
-    oldRecord: FactoryOperationRelDTO,
-    selectedRelation: FactoryOperationRelDTO,
-    selectedRelationCopy: FactoryOperationRelDTO,
-    selectedRelationIndex: number,
-    defectGridkey: any,
-    newRec: number,
+    gridListContainer: string;
+    gridListGenericName: string;
+    gridListConfig: TipGridConfig<FactoryOperationRelDTO>;
+    gridListHelper: GridHelper;
+    factoryToOperationRelationGridData: FactoryOperationRelDTO[];
+    gridDataCopyBeforeInserting: FactoryOperationRelDTO[];
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    multiSelectOperationFindForm: boolean;
+    multiSelectProgramFindForm: boolean;
+    oldRecord: FactoryOperationRelDTO;
+    selectedRelation: FactoryOperationRelDTO;
+    selectedRelationCopy: FactoryOperationRelDTO;
+    selectedRelationIndex: number;
+    defectGridkey: any;
+    newRec: number;
     OperationGridkey: any;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -196,7 +196,7 @@ export class FactoryToOperationRelationOperationCode extends BaseComponentContro
         this.newRec = this.selectedRelationIndex;
 
         let params : FactoryOperationRelSaveRequestDTO = {
-            gFactoryOperationRel: [],
+            gFactoryOperationRel: [];
             factoryCode: null
         };
 

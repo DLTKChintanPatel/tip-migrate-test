@@ -19,19 +19,19 @@ import { CommonModule } from '@angular/common';
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
-    FormsModule,
+    FormsModule;
     CommonModule
   ]
 })
 export class IntervalTypeFormView extends BaseComponentController {
-    intervalTypeFormViewService: IntervalTypeFormViewService,
-    angularDataService: AngularDataService,
-    domain: IntervalTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newIntervalTypeRecord: any,
-    record: any,
-    vari: any[],
+    intervalTypeFormViewService: IntervalTypeFormViewService;
+    angularDataService: AngularDataService;
+    domain: IntervalTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newIntervalTypeRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

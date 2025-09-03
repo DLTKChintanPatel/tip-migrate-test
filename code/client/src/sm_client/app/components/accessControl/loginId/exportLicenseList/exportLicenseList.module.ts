@@ -17,7 +17,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CommonModule,
         FormsModule,
         TipAttributeDirectivesModule,
-        GridModule,
+        GridModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

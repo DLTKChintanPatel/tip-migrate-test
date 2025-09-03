@@ -19,15 +19,15 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
     ]
 })
 export class FederalSupplyClassification extends BaseComponentController implements OnInit, OnDestroy{
-    federalSupplyClassificationService: FederalSupplyClassificationService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: FederalSupplyClassificationDomain,
+    federalSupplyClassificationService: FederalSupplyClassificationService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: FederalSupplyClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

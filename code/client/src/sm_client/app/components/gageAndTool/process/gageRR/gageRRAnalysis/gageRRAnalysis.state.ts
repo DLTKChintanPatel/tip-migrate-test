@@ -8,7 +8,7 @@ import { GageRRAnalysis } from "./gageRRAnalysis.component";
 
     name: 'app.gagerr.gagerranalysis',
     url: '/gagerranalysis',
-    component: GageRRAnalysis,
+    component: GageRRAnalysis;
     abstract: true
 }*/
 

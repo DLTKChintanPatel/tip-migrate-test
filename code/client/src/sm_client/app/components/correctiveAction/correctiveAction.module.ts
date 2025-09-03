@@ -56,7 +56,7 @@ import { TipPopupModule } from 'src/sm_client/app/components/tipBasicComponents/
     CaFollowUpModule,
     CaClosureModule,
     CaActionHistoryModule,
-    CaTaskPlanModule,
+    CaTaskPlanModule;
     Popup5WhyModule,
     TipPopupModule,
     // MIGRATION: Import the routing module

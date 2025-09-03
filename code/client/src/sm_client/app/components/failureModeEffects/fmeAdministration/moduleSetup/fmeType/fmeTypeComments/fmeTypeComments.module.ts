@@ -17,7 +17,7 @@ import { CommonModule } from '@angular/common';
         TipAttributeDirectivesModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

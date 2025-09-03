@@ -28,30 +28,30 @@ import DevExpress from "devextreme";
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         CommonCriteriaFindFormComponent
     ]    
 })
 export class OperationToCommonCrit extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    operationToCommonCritListGridContainer: string,
-    operationToCommonCritListGridGenericName: string,
-    operationToCommonCritService: OperationToCommonCritService,
-    gridcanupdate: boolean,
-    relationDataEdited: boolean,
-    screenIsViewOnly: boolean,
-    domain: OperationToCommonRelationDomain,
-    queryInactiveCriterias: boolean,
-    operationToCommonCritGridHelper: GridHelper,
-    relationNewRecord: boolean,
-    originalGridData: OperationCodeToCommonCriteriaResponseDTO[],
-    locationGridKey: OperationCodeToCommonCriteriaResponseDTO,
-    oldRecord: OperationCodeToCommonCriteriaResponseDTO,
-    oldData: OperationCodeToCommonCriteriaResponseDTO,
-    commonCritCode: string,
-    commonCritDescription: string,
-    multiSelectCommonCritFindForm: boolean,
-    gridDataCopyBeforeInserting: OperationCodeToCommonCriteriaResponseDTO[],
-    operationToCommonCritGridDataSource: TipGridDataSource<OperationCodeToCommonCriteriaResponseDTO>,
+    operationToCommonCritListGridContainer: string;
+    operationToCommonCritListGridGenericName: string;
+    operationToCommonCritService: OperationToCommonCritService;
+    gridcanupdate: boolean;
+    relationDataEdited: boolean;
+    screenIsViewOnly: boolean;
+    domain: OperationToCommonRelationDomain;
+    queryInactiveCriterias: boolean;
+    operationToCommonCritGridHelper: GridHelper;
+    relationNewRecord: boolean;
+    originalGridData: OperationCodeToCommonCriteriaResponseDTO[];
+    locationGridKey: OperationCodeToCommonCriteriaResponseDTO;
+    oldRecord: OperationCodeToCommonCriteriaResponseDTO;
+    oldData: OperationCodeToCommonCriteriaResponseDTO;
+    commonCritCode: string;
+    commonCritDescription: string;
+    multiSelectCommonCritFindForm: boolean;
+    gridDataCopyBeforeInserting: OperationCodeToCommonCriteriaResponseDTO[];
+    operationToCommonCritGridDataSource: TipGridDataSource<OperationCodeToCommonCriteriaResponseDTO>;
     operationToCommonCritListGridConfig: TipGridConfig<OperationCodeToCommonCriteriaResponseDTO>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     warehouseFindForm = new LazyLoadedChildHelper<WarehouseFindFormComponent>();

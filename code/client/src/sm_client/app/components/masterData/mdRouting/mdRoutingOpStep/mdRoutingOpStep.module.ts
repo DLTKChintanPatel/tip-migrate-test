@@ -29,7 +29,7 @@ import { DevExtremeModule } from 'devextreme-angular';
         MassUpdateWorkOrderModule,
         OperationFindFormModule,
         WorkCenterFindFormModule,
-        DepartmentFindFormModule,
+        DepartmentFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

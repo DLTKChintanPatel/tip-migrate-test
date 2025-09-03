@@ -29,27 +29,27 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './specificInstructionList.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class SpecificInstructionListComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy {
-    specificInstructionListService: SpecificInstructionListService,
-    angularDataService: AngularDataService,
-    domain: SpecificInstructionDomain,
-    tipSharedService: TipSharedService,
-    navigationService: NavigationService,
-    specificInstructionListGridContainer: string,
-    specificInstructionListGenericName: string,
-    specificInstructionRecord: any,
-    specificInstructionGridData: any[],
-    mapSource: DataSource,
-    specificInstrucionListGridConfig: TipGridConfig<any>,
-    mdManufacturingPlanDomain: MdManufacturingPlanDomain,
+    specificInstructionListService: SpecificInstructionListService;
+    angularDataService: AngularDataService;
+    domain: SpecificInstructionDomain;
+    tipSharedService: TipSharedService;
+    navigationService: NavigationService;
+    specificInstructionListGridContainer: string;
+    specificInstructionListGenericName: string;
+    specificInstructionRecord: any;
+    specificInstructionGridData: any[];
+    mapSource: DataSource;
+    specificInstrucionListGridConfig: TipGridConfig<any>;
+    mdManufacturingPlanDomain: MdManufacturingPlanDomain;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('specificInstructionListGridComponent') specificInstructionListGridComponent: GridComponent;
-    isAllInstructionMismatchedWithOperationStep: any,
-    specificInstructionListGridCanEdit: boolean,
+    isAllInstructionMismatchedWithOperationStep: any;
+    specificInstructionListGridCanEdit: boolean;
     specificInstructionGridHelper: any;
     
     constructor(specificInstructionListService: SpecificInstructionListService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, navigationService: NavigationService, public notificationService: NotificationService, private router: Router) {

@@ -76,28 +76,28 @@ export interface CaTypeRelations extends BaseDTO {
 }
 
 export type LinkedCaRecordCreateParams = {
-	loginId: string,
-	isCaCreating: boolean,
-	isCaUpdating: boolean,
-	isCaDeleting: boolean,
-	userAcceptedAllWarnings: boolean,
-	businessUnit: string,
-	correct: ExtendedCaRecord,
-	followupText: string,
-	effectivenessText: string,
-	dateExtendedComments: string,
-	modLinkNum: string,
-	screenName: string,
-	moduleSn: number,
-	fromModule: string,
+	loginId: string;
+	isCaCreating: boolean;
+	isCaUpdating: boolean;
+	isCaDeleting: boolean;
+	userAcceptedAllWarnings: boolean;
+	businessUnit: string;
+	correct: ExtendedCaRecord;
+	followupText: string;
+	effectivenessText: string;
+	dateExtendedComments: string;
+	modLinkNum: string;
+	screenName: string;
+	moduleSn: number;
+	fromModule: string;
 	customElementsData: NcCustomData[];
 }
 
 export type LinkedCaRecordCreateDataInfo = {
-	caRecordParams: LinkedCaRecordCreateParams,
-	parentLines: LinkedCaCreationLineLetterType[],
-	selectedLetters: LinkedCaCreationLineLetterType[],
-	letterFieldName: string,
+	caRecordParams: LinkedCaRecordCreateParams;
+	parentLines: LinkedCaCreationLineLetterType[];
+	selectedLetters: LinkedCaCreationLineLetterType[];
+	letterFieldName: string;
 	parentRecord: LinkedCaCreationParentRecordType;
 };
 
@@ -107,7 +107,7 @@ export type LinkedCaRecordCreateDataInfo = {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         GridComponent
     ]    
 })
@@ -124,23 +124,23 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 
 	caTypeGridContainerLinkedCa: string = "caTypeGridContainerLinkedCa";
 	letterDataGridContainer: string = "letterDataGridContainer";
-	userData: UserData,
+	userData: UserData;
 	caTypeDiscrepancyLoaded: boolean = false;
-	discrepancyAttachSettings: TipAttachmentSettings,
-	standardTextAttachSettings: TipAttachmentSettings,
-	params: LinkedCaCreationParams,
-	lettersForCreateCAListData: LinkedCaCreationLineLetterType[],
-	letterDataGridConfig: TipGridConfig<LinkedCaCreationLineLetterType>,
-	selectedLetters: LinkedCaCreationLineLetterType[],
-	caTypeListGridData: CaType[],
-	customElements: CustomElementDTO[],
-	customDataDivArray: number[],
-	customElementsData: NcCustomData[],
-	attachmentGrp: number,
-	discrepSourceMtsn: number,
-	descriptionText: string,
-	discrepSourceModule: string,
-	caTypeListGridConfig: TipGridConfig<CaType>,
+	discrepancyAttachSettings: TipAttachmentSettings;
+	standardTextAttachSettings: TipAttachmentSettings;
+	params: LinkedCaCreationParams;
+	lettersForCreateCAListData: LinkedCaCreationLineLetterType[];
+	letterDataGridConfig: TipGridConfig<LinkedCaCreationLineLetterType>;
+	selectedLetters: LinkedCaCreationLineLetterType[];
+	caTypeListGridData: CaType[];
+	customElements: CustomElementDTO[];
+	customDataDivArray: number[];
+	customElementsData: NcCustomData[];
+	attachmentGrp: number;
+	discrepSourceMtsn: number;
+	descriptionText: string;
+	discrepSourceModule: string;
+	caTypeListGridConfig: TipGridConfig<CaType>;
 	parentModule: string | undefined;
 
 	constructor(private angularDataService: AngularDataService, private tipSharedService: TipSharedService, private navigationService: NavigationService, private stateInfoService: StateInfoService, private router: Router) {

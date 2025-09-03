@@ -24,12 +24,12 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule,
+        FormsModule;
         TipAttachmentBarComponent
     ]
 })
 export class AmTypeComponent extends AmTypeCommonController implements OnInit, OnDestroy {
-    isScreenReadOnly: boolean,
+    isScreenReadOnly: boolean;
     warningYesNoMessage: string;
 
     constructor(public domain: AmTypeDomain, public tipSharedService: TipSharedService, public amTypeService: AmTypeService, private router: Router) {

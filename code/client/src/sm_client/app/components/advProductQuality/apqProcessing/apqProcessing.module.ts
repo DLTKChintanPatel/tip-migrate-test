@@ -28,7 +28,7 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
         TipQaUiModule,
         TipValidationTypeInfoModule,
         TipAdminUiDrawerModule,
-        ReassigneeFindFormModule,
+        ReassigneeFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

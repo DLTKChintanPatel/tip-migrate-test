@@ -76,7 +76,7 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
         ComplaintFindFormModule,
         AuditFindFormModule,
         ChangeManagementFindFormModule,
-        DxTextBoxModule,
+        DxTextBoxModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

@@ -55,104 +55,104 @@ import { DxLoadIndicatorModule } from 'devextreme-angular/ui/load-indicator';
         GridComponent,
         FormsModule,
         TipZoomMemoFormComponent,
-        TipAdminUiDrawerComponent,
+        TipAdminUiDrawerComponent;
         DxLoadIndicatorModule
     ]
 })
 export class CharManagementFormView extends CharManagementCommonController implements OnInit, OnDestroy {
-    charManagementFormViewService: CharManagementFormViewService,
-    angularDataService: AngularDataService,
-    domain: CharManagementDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    readOnly: boolean,
-    charManagementDomain: CharManagementDomain,
-    toggledOverlay: boolean,
-    pageChanging: boolean,
-    partNumberHeaderGridContainer: string,
-    partNumberHeaderGridConfig: TipGridConfig<any>,
-    partNumberHeaderToMapGridContainer: string,
-    partNumberHeaderToMapGridConfig: TipGridConfig<any>,
-    negativeIndex: number,
-    currentBubbleRecord: GCharMngmntBubbles,
-    charMangementCritListContainer: string,
-    charMangementCritListGenericName: string,
-    partNumPartRevGridContainer: string,
-    charMangementCritListConfig: TipGridConfig<any>,
-    partNumPartRevGridConfig: TipGridConfig<any>,
-    partNumPartRevGridData: any[],
-    gridcanedit: boolean,
-    pdfWidth: number,
-    pdfHeight: number,
-    charDimensionPaneVisible: boolean,
-    partNumberHeaderInfo: any,
-    selectionMode: any,
-    stage: any,
-    panZoomInstance: any,
-    listElement: HTMLElement,
-    imageToAutoScan: any,
-    fileLoaded: boolean,
+    charManagementFormViewService: CharManagementFormViewService;
+    angularDataService: AngularDataService;
+    domain: CharManagementDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    readOnly: boolean;
+    charManagementDomain: CharManagementDomain;
+    toggledOverlay: boolean;
+    pageChanging: boolean;
+    partNumberHeaderGridContainer: string;
+    partNumberHeaderGridConfig: TipGridConfig<any>;
+    partNumberHeaderToMapGridContainer: string;
+    partNumberHeaderToMapGridConfig: TipGridConfig<any>;
+    negativeIndex: number;
+    currentBubbleRecord: GCharMngmntBubbles;
+    charMangementCritListContainer: string;
+    charMangementCritListGenericName: string;
+    partNumPartRevGridContainer: string;
+    charMangementCritListConfig: TipGridConfig<any>;
+    partNumPartRevGridConfig: TipGridConfig<any>;
+    partNumPartRevGridData: any[];
+    gridcanedit: boolean;
+    pdfWidth: number;
+    pdfHeight: number;
+    charDimensionPaneVisible: boolean;
+    partNumberHeaderInfo: any;
+    selectionMode: any;
+    stage: any;
+    panZoomInstance: any;
+    listElement: HTMLElement;
+    imageToAutoScan: any;
+    fileLoaded: boolean;
     zoomElement: TipQaUiElement | HTMLElement;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    scale: number,
-    namePlateScale: number,
-    attachmentSize: number,
-    fileName: string,
-    currentBubbleId: number,
-    detectionParams: any,
+    scale: number;
+    namePlateScale: number;
+    attachmentSize: number;
+    fileName: string;
+    currentBubbleId: number;
+    detectionParams: any;
     originalParams: {};
-    combineMode: boolean,
-    mergeLabel: any,
-    bubblesToCombine: any[],
-    autoScans: any[],
-    showAllListItem: boolean,
+    combineMode: boolean;
+    mergeLabel: any;
+    bubblesToCombine: any[];
+    autoScans: any[];
+    showAllListItem: boolean;
     transform: {};
-    cornerScale: number,
-    panRectangleCommand: any,
+    cornerScale: number;
+    panRectangleCommand: any;
     charDimensionsList: any[] = [];
-    currentBubbleRow: any,
-    panStage: any,
-    activeBubbleColor: string,
-    acceptedBubbleColor: string,
-    combiningBubbleColor: string,
-    selectedBubbleColor: string,
-    bubbleTextFont: string,
-    bubbleHeaderTextFont: string,
-    bubbleTextColor: string,
-    originalCanvas: HTMLCanvasElement,
-    namePlateCanvas: HTMLCanvasElement,
-    minResolutionWidth: number,
-    minResolutionHeight: number,
-    xAxisStartLetter: string,
-    yAxisStartLetter: string,
-    textDetectAreaPadding: number,
-    bubbleRadius: number,
-    currentZoomScale: number,
-    bubbleSizeZoomThreshold: number,
-    headerBubbleTextDistance: number,
-    autoScanActiveColor: string,
-    autoScanStopColor: string,
-    autoScanActiveLabel: string,
-    autoScanStopLabel: string,
-    clickedX: number,
-    clickedY: number,
-    bubbleClicked: boolean,
-    selectionButtonActiveColor: string,
-    selectionButtonInactiveColor: string,
-    selectDragStarted: boolean,
-    selectPressedUpOnce: boolean,
-    selectedBubbles: any[],
-    bubbleElements: any[],
-    newBubbleNo: number,
-    manualMode: boolean,
-    autoScanOngoing: boolean,
-    manualScanLabel: string,
-    autoScanLabel: string,
+    currentBubbleRow: any;
+    panStage: any;
+    activeBubbleColor: string;
+    acceptedBubbleColor: string;
+    combiningBubbleColor: string;
+    selectedBubbleColor: string;
+    bubbleTextFont: string;
+    bubbleHeaderTextFont: string;
+    bubbleTextColor: string;
+    originalCanvas: HTMLCanvasElement;
+    namePlateCanvas: HTMLCanvasElement;
+    minResolutionWidth: number;
+    minResolutionHeight: number;
+    xAxisStartLetter: string;
+    yAxisStartLetter: string;
+    textDetectAreaPadding: number;
+    bubbleRadius: number;
+    currentZoomScale: number;
+    bubbleSizeZoomThreshold: number;
+    headerBubbleTextDistance: number;
+    autoScanActiveColor: string;
+    autoScanStopColor: string;
+    autoScanActiveLabel: string;
+    autoScanStopLabel: string;
+    clickedX: number;
+    clickedY: number;
+    bubbleClicked: boolean;
+    selectionButtonActiveColor: string;
+    selectionButtonInactiveColor: string;
+    selectDragStarted: boolean;
+    selectPressedUpOnce: boolean;
+    selectedBubbles: any[];
+    bubbleElements: any[];
+    newBubbleNo: number;
+    manualMode: boolean;
+    autoScanOngoing: boolean;
+    manualScanLabel: string;
+    autoScanLabel: string;
     mappedHeaderList: {
-        "headerField": string,
+        "headerField": string;
         "headerValue": any,
-        "bubbleNo": number,
+        "bubbleNo": number;
         "mappedFieldRelPk": number
     }[];
     charManageDrawerView: TipQaUiElement[] = [];
@@ -169,25 +169,25 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }[];
     accountabilityValues: { label: string; value: string; }[] = [];
     sensitivityLevelList: { id: string; name: string; }[] = [];
-    charManagementStatus: string,
+    charManagementStatus: string;
     autoScanDetectionParams: {
         //populating autoScanDetectionParams from system properties
         whiteSpaceParam: any; maxFontLineWidthParam: any; minTextWidthParam: any; greyScaleParam: any;
     };
     nameplateDetectionParams: { whiteSpaceParam: number; maxFontLineWidthParam: number; minTextWidthParam: number; greyScaleParam: number; };
     drawingSegmentsDetectionParams: { whiteSpaceParam: number; maxFontLineWidthParam: number; minTextWidthParam: number; greyScaleParam: number; };
-    partNumPartRevModalOpen: boolean,
-    detectingHighestSegments: boolean,
-    currentPage: number,
-    totalPage: number,
-    pdf: any,
-    xAxisSegCnt: number,
-    yAxisSegCnt: number,
+    partNumPartRevModalOpen: boolean;
+    detectingHighestSegments: boolean;
+    currentPage: number;
+    totalPage: number;
+    pdf: any;
+    xAxisSegCnt: number;
+    yAxisSegCnt: number;
     aqlArrayList: {
         "aql": GAqlSample,
         "order": number
     }[] = [];
-    levelList: GSampleLevels[],
+    levelList: GSampleLevels[];
     levelElementArrayList: {
         "value"?!: string;
         "label"?!: string;
@@ -196,14 +196,14 @@ export class CharManagementFormView extends CharManagementCommonController imple
         "value"?!: string;
         "label"?!: string;
     }[] = [];
-    classCodeList: GClassCode[],
-    charDimEdited: boolean,
-    charDimEnabled: boolean,
-    acceptEditLabel: string,
-    headerToMap: string,
+    classCodeList: GClassCode[];
+    charDimEdited: boolean;
+    charDimEnabled: boolean;
+    acceptEditLabel: string;
+    headerToMap: string;
     criteriaList: RiCriteria[] | IpCriteria[],
-    isScreenReadOnly: boolean,
-    critRecordList: any,
+    isScreenReadOnly: boolean;
+    critRecordList: any;
     segX: {
         "val": any,
         "coord": any
@@ -212,25 +212,25 @@ export class CharManagementFormView extends CharManagementCommonController imple
         "val": any,
         "coord": any
     }[];
-    minTop: number,
-    minLeft: number,
-    cropped: boolean,
-    critRecordEdited: boolean,
-    currentCritRecord: any,
-    currentBubbleRowIndex: number,
+    minTop: number;
+    minLeft: number;
+    cropped: boolean;
+    critRecordEdited: boolean;
+    currentCritRecord: any;
+    currentBubbleRowIndex: number;
     currentCriteriaModalScope: SpecificCriteriaFormView | RiSpecificCriteriaFormView,
-    criteriaModalOpened: boolean,
-    drawingSegmentModified: boolean,
-    ipCriteriaModalScope: SpecificCriteriaFormView,
-    riCriteriaModalScope: RiSpecificCriteriaFormView,
-    pageLabel: string,
-    inspectionTypeRi: boolean,
-    inspectionTypeIp: boolean,
-    fromModule: string,
+    criteriaModalOpened: boolean;
+    drawingSegmentModified: boolean;
+    ipCriteriaModalScope: SpecificCriteriaFormView;
+    riCriteriaModalScope: RiSpecificCriteriaFormView;
+    pageLabel: string;
+    inspectionTypeRi: boolean;
+    inspectionTypeIp: boolean;
+    fromModule: string;
     critInstructionElement: { id: string; isReadOnly: boolean; dataSource: any; bindValue: string; };
-    mapHeaderLabel: string,
-    jspdf: jsPDF,
-    pageBeforeExporting: number,
+    mapHeaderLabel: string;
+    jspdf: jsPDF;
+    pageBeforeExporting: number;
     charManagementRecord: any;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     @ViewChild("charMangementCritListGrid") charMangementCritListDataGrid: GridComponent;

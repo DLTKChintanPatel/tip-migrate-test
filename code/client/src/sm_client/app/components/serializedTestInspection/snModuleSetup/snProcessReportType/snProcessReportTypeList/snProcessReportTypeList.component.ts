@@ -24,21 +24,20 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,
+        GridComponent;
         FormsModule
     ]})
 export class SnProcessReportTypeList extends SnProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    snProcessReportTypeListService: SnProcessReportTypeListService,
-    domain: SnProcessReportTypeDomain,
-    angularDataService: AngularDataService,
-    navigationService: NavigationService,
-    vari: any[],
-
-    gridListConfig: TipGridConfig<any>,
-    gridListContainer: string,
+    snProcessReportTypeListService: SnProcessReportTypeListService;
+    domain: SnProcessReportTypeDomain;
+    angularDataService: AngularDataService;
+    navigationService: NavigationService;
+    vari: any[];
+    gridListConfig: TipGridConfig<any>;
+    gridListContainer: string;
     gridListGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    snProcessReportTypeGridHelper: GridHelper,
+    snProcessReportTypeGridHelper: GridHelper;
     snProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
     constructor(snProcessReportTypeListService: SnProcessReportTypeListService, angularDataService: AngularDataService,
@@ -124,7 +123,7 @@ export class SnProcessReportTypeList extends SnProcessReportTypeCommonController
             e.component.beginUpdate();
             superOnContentReady(e);
             this.snProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.snProcessReportTypeGridDataSource.applyFilterAndSortingChanges(e.component, {

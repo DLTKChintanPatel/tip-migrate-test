@@ -27,16 +27,16 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     FormsModule,
     CommonModule,
     DxCheckBoxModule,
-    GenericCodeMaintenanceQueryComponent,
+    GenericCodeMaintenanceQueryComponent;
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class SupplierStatusQuery extends BaseComponentController implements OnInit, OnDestroy {
-    supplierStatusQueryService: SupplierStatusQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: SupplierStatusDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    supplierStatusQueryService: SupplierStatusQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: SupplierStatusDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     mrpList = ["", "A", "D", "U"];
 

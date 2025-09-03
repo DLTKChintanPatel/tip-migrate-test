@@ -8,7 +8,7 @@ import {CaReports} from './caReports.component';
 
   name: "app.careports",
   url: "/careports",
-  component: CaReports,
+  component: CaReports;
   abstract: true
 };
 */

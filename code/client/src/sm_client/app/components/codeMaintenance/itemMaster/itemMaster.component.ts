@@ -63,32 +63,32 @@ import { Subscription } from 'rxjs';
         GridComponent,
         FormsModule,
         TipAttachmentBarComponent,
-        TipInfoDrilldownComponent,
+        TipInfoDrilldownComponent;
         TipAuditTrailComponent
     ]
 })
 export class ItemMaster extends ItemMasterCommonController implements OnInit, OnDestroy {
-    itemMasterService: ItemMasterService,
-    domain: ItemMasterDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    itemMasterService: ItemMasterService;
+    domain: ItemMasterDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    updateTcBomGridContainer: string,
-    updateTcBomGridGenericName: string,
-    gridHelper: GridHelper,
-    gridDataSource: TipGridDataSource<SnLowerLevelByPnDTO>,
-    updateTcBomGridConfig: TipGridConfig<SnLowerLevelByPnDTO>,
-    isDataModified: boolean,
-    disableItemControlFields: boolean,
-    currentHoldRecord: any,
-    itemHoldControlAttachSettings: TipAttachmentSettings,
+    updateTcBomGridContainer: string;
+    updateTcBomGridGenericName: string;
+    gridHelper: GridHelper;
+    gridDataSource: TipGridDataSource<SnLowerLevelByPnDTO>;
+    updateTcBomGridConfig: TipGridConfig<SnLowerLevelByPnDTO>;
+    isDataModified: boolean;
+    disableItemControlFields: boolean;
+    currentHoldRecord: any;
+    itemHoldControlAttachSettings: TipAttachmentSettings;
     reasonForHoldCurrentRecord: string;
 
-    dateModified: string,
-    dateHeld: string,
+    dateModified: string;
+    dateHeld: string;
     dateReleased: string;
 
-    stateInfoService: StateInfoService,
+    stateInfoService: StateInfoService;
     isSubscribed: boolean = false;
 
     @ViewChild('updTcBomModal', {static: false}) updTcBomModal: ElementRef;
@@ -481,7 +481,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
             superContentReady(e);
             if (this.domain.updateTcBomLowerList && this.domain.updateTcBomLowerList.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                    forceSelection: true,
+                    forceSelection: true;
                     changeRecordSelection: this.changeSelectedBomRecord.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {

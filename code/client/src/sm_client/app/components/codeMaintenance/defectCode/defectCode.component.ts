@@ -19,7 +19,7 @@ import { DefectCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ],  })
 export class DefectCode extends DefectCodeCommonController implements OnInit, OnDestroy{

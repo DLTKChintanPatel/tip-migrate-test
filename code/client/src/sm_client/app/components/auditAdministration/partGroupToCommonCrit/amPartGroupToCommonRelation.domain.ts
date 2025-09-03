@@ -15,22 +15,22 @@ export type PartGroupToCommonCritDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class PartGroupToCommonCritDomain extends EventQueueService<PartGroupToCommonCritDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GPartGroup, PartGroupToCommonCritDomainEventTypes> {
-    partGroupCritList: any,
-    currentRecordIndex: number,
+    partGroupCritList: any;
+    currentRecordIndex: number;
     currentGridResults: (GPartGroup) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GPartGroup,
+    recordEdited: boolean;
+    currentSelectedRecord: GPartGroup;
     originalGridData: (GPartGroup) [],
-    newRecord: boolean,
-    queryData: PartGroupToCommonCritQuery,
-    userData: PartGroupToCommonCritQuery,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    newRecord: boolean;
+    queryData: PartGroupToCommonCritQuery;
+    userData: PartGroupToCommonCritQuery;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     usingChildren: boolean;
 
     constructor () {
@@ -195,7 +195,7 @@ export class PartGroupToCommonCritDomain extends EventQueueService<PartGroupToCo
 }
 
 type PartGroupToCommonCritQuery = {
-    partGroup?: string,
-    partGroupDesc?: string,
+    partGroup?: string;
+    partGroupDesc?: string;
     usingChildren?: boolean
 }

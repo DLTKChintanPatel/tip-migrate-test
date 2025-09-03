@@ -43,31 +43,31 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     DxTextBoxModule,
     GridComponent,
     LoginIdFindFormComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent;
     TipInfoDrilldownComponent
   ]
 })
 export class GtEscalationFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService,
-    domain: GtEscalationDomain,
-    navigationService: NavigationService,
-    record: GtMasterResponseDTO,
-    vari: any[],
+    angularDataService: AngularDataService;
+    domain: GtEscalationDomain;
+    navigationService: NavigationService;
+    record: GtMasterResponseDTO;
+    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    openFromGrid: boolean,
-    gtPreventiveMaintenanceGridData: GtPreventMaintenance[],
-    currentSelectedRecord: GtPreventMaintenance,
-    currentSelectedRecordIndex: number,
+    openFromGrid: boolean;
+    gtPreventiveMaintenanceGridData: GtPreventMaintenance[];
+    currentSelectedRecord: GtPreventMaintenance;
+    currentSelectedRecordIndex: number;
     preventiveMaintenanceGridConfig: TipGridConfig<GtPreventMaintenance> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
-    preventiveMaintenanceGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    preventiveMaintenanceGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    preventiveMaintenanceGridHelper: GridHelper,
-    findFormOpenFrom: string,
+    preventiveMaintenanceGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    preventiveMaintenanceGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    preventiveMaintenanceGridHelper: GridHelper;
+    findFormOpenFrom: string;
     gridIndex: number;
 
     constructor(private gtEscalationFormViewService: GtEscalationFormViewService, angularDataService: AngularDataService,

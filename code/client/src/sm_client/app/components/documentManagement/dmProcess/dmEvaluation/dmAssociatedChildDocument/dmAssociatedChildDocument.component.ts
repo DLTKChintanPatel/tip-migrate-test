@@ -34,28 +34,28 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
     templateUrl: './dmAssociatedChildDocument.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ],})
 export class DmAssociatedChildDocument extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmChildDocsResponseDTO, DmProcessDomain, DmAssociatedChildDocumentService> {
 
-    domain: DmProcessDomain,
-    relationService: DmAssociatedChildDocumentService,
-    selectedRelationIndex: number,
-    selectedRelation: DmChildDocsResponseDTO,
-    selectedRelationOriginalData: DmChildDocsResponseDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: DmChildDocsResponseDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<DmChildDocsResponseDTO>,
-    gridContainer: string,
-    gridContainerGenericName: string,
-    parentDocument: string,
-    stateName: string,
+    domain: DmProcessDomain;
+    relationService: DmAssociatedChildDocumentService;
+    selectedRelationIndex: number;
+    selectedRelation: DmChildDocsResponseDTO;
+    selectedRelationOriginalData: DmChildDocsResponseDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: DmChildDocsResponseDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<DmChildDocsResponseDTO>;
+    gridContainer: string;
+    gridContainerGenericName: string;
+    parentDocument: string;
+    stateName: string;
     todayDate: Date;
     @ViewChild("dmAssociatedChildDocumentGrid") dataGrid: GridComponent;
     dmNumberFindForm = new LazyLoadedChildHelper<DmNumberFindFormComponent>();

@@ -37,7 +37,7 @@ import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZo
         TipAdminUiDrawerModule,
         TipInfoDrilldownModule,
         DataSegmentFindFormModule,
-        TipValidationTypeInfoModule,
+        TipValidationTypeInfoModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

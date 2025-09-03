@@ -27,7 +27,7 @@ import { Router } from '@angular/router';
         GenericCodeMaintenanceComponent,
         FormsModule,
         GenericCodeMaintenanceQueryComponent,
-        PartGroupFindFormComponent,
+        PartGroupFindFormComponent;
         GenericCodeMaintenanceQueryButtonRowComponent
     ]    
   })

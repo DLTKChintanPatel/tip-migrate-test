@@ -8,7 +8,7 @@ import {TmReports} from './tmReports.component';
 
   name: "app.trainingmanagement.tmreports",
   url: "/tmreports",
-  component: TmReports,
+  component: TmReports;
   abstract: true
 };*/
 

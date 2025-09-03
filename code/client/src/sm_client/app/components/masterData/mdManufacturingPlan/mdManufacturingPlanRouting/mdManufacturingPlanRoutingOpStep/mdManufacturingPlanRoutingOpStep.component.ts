@@ -33,40 +33,40 @@ import { MdManufacturingPlanRoutingCommonController } from '../MdManufacturingPl
         FormsModule,
         GridComponent,
         OperationFindFormComponent,
-        WorkCenterFindFormComponent,
+        WorkCenterFindFormComponent;
         DepartmentFindFormComponent
     ],})
 export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
-    mdManufacturingPlanRoutingOpStepService: MdManufacturingPlanRoutingOpStepService,
-    operationCodes: any[],
-    opStepListGridData: GRouteOperationSteps[],
-    findFormLoaded: any,
-    gridListContainer: string,
-    opStepListGenericName: string,
-    domain: MdManufacturingPlanDomain,
-    opRecordedEdited: boolean,
-    recordEdited: boolean,
-    opNewRecord: boolean,
-    newRec: number,
-    isCommaneOperation: boolean,
-    dataWithCommaneOperation: any,
-    alternateGrpPopulating: boolean,
-    selectedStepIndex: number,
-    selectedStep: any,
+    mdManufacturingPlanRoutingOpStepService: MdManufacturingPlanRoutingOpStepService;
+    operationCodes: any[];
+    opStepListGridData: GRouteOperationSteps[];
+    findFormLoaded: any;
+    gridListContainer: string;
+    opStepListGenericName: string;
+    domain: MdManufacturingPlanDomain;
+    opRecordedEdited: boolean;
+    recordEdited: boolean;
+    opNewRecord: boolean;
+    newRec: number;
+    isCommaneOperation: boolean;
+    dataWithCommaneOperation: any;
+    alternateGrpPopulating: boolean;
+    selectedStepIndex: number;
+    selectedStep: any;
     mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
 
     opStepListGridHelper: GridHelper;
     @ViewChild('opStepListGridComponent') opStepListGridComponent: GridComponent;
     @ViewChild(WorkCenterFindFormComponent)  workCenterFindFormComponent : WorkCenterFindFormComponent;
     @ViewChild(DepartmentFindFormComponent)  departmentFindFormComponent : DepartmentFindFormComponent;
-    messageDialogBoxService: MessageDialogBoxService,
-    gridListConfig: any,
-    selectedStepCopy: any,
-    angularDataService: any,
-    mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent,
-    gridKey: GRouteOperationSteps,
-    additionalCondition: boolean,
-    name: string,
+    messageDialogBoxService: MessageDialogBoxService;
+    gridListConfig: any;
+    selectedStepCopy: any;
+    angularDataService: any;
+    mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent;
+    gridKey: GRouteOperationSteps;
+    additionalCondition: boolean;
+    name: string;
     lookUpParams: any = {};
     planAccessType: string;
     operationFindFormComponent = new LazyLoadedChildHelper<OperationFindFormComponent>();

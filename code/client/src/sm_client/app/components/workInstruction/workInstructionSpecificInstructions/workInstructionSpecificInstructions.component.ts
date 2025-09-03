@@ -36,20 +36,20 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         WorkOrderFindFormComponent,
         RouteCodeFindFormComponent,
         OperationFindFormComponent,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         TipAttributeDirectivesModule
     ]
   })
 export class WorkInstructionSpecificInstructionsComponent extends WorkInstructionCommonController implements OnInit, OnDestroy  {
 
-    displaySpecInstDetail: boolean,
-    partNumberMRUValues: string[],
-    workOrderMRUValues: string[],
-    detailsState: string,
-    listState: string,
-    customDataCaptureView: any,
-    elementsToSuppress: any,
-    updatedOpSteps: any,
+    displaySpecInstDetail: boolean;
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    detailsState: string;
+    listState: string;
+    customDataCaptureView: any;
+    elementsToSuppress: any;
+    updatedOpSteps: any;
     findFormParams: any;
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();

@@ -15,32 +15,32 @@ export type AmCommonCriteriaDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AmCommCrit, AmCommonCriteriaDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (AmCommCrit) [],
-    recordEdited: boolean,
-    currentSelectedRecord: AmCommCrit,
+    recordEdited: boolean;
+    currentSelectedRecord: AmCommCrit;
     originalGridData: (AmCommCrit) [],
-    newRecord: boolean,
-    queryData: QueryType,
-    userData: QueryType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    recordCreationInProcess: boolean,
-    memoText: string,
-    memoTextEdited: boolean,
-    histReactivate: string,
-    modifiedCritRecord: any,
-    headerData: string,
-    userAcceptedWarnings: string[],
-    savedDataWarningMsgs: any[],
-    focusId: string,
-    ipDto: string,
-    critCode: string,
+    newRecord: boolean;
+    queryData: QueryType;
+    userData: QueryType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    recordCreationInProcess: boolean;
+    memoText: string;
+    memoTextEdited: boolean;
+    histReactivate: string;
+    modifiedCritRecord: any;
+    headerData: string;
+    userAcceptedWarnings: string[];
+    savedDataWarningMsgs: any[];
+    focusId: string;
+    ipDto: string;
+    critCode: string;
     critDesc: string;
 
     constructor () {
@@ -63,11 +63,11 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -190,11 +190,11 @@ export class AmCommonCriteriaDomain extends EventQueueService<AmCommonCriteriaDo
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }

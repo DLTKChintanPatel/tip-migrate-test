@@ -34,7 +34,7 @@ import { SmRatingHistoryComponent } from "./smRatingHistory.components";
         SupplierFindFormModule,
         TipZoomMemoFormModule,
         DataSegmentFindFormModule,
-        TipInfoDrilldownModule,
+        TipInfoDrilldownModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

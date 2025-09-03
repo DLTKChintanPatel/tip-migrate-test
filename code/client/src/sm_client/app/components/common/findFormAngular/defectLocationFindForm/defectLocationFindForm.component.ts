@@ -22,7 +22,7 @@ import { GDefectLocation } from 'src/sm_client/app/common/dataservice/domain/gDe
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent,
+        FindFormButtonRowComponent;
         FormsModule
     ]
 })
@@ -32,11 +32,11 @@ export class DefectLocationFindFormComponent implements OnInit {
     @Input() moduleType: string;
     @Output() onOkClicked= new EventEmitter<DefectLocationFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: DefectLocationFindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    defectLocationMRUValues: string[],
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: DefectLocationFindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    defectLocationMRUValues: string[];
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<GDefectLocation> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

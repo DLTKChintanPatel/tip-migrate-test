@@ -29,19 +29,19 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         CommonModule,
         DxHtmlEditorModule,
         FormsModule,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         SkillLevelFindFormModule
     ]
 })
 
 export class TaskCodeFormView extends TaskCodeCommonController implements OnInit, OnDestroy {
 
-    taskCodeFormViewService: TaskCodeFormViewService,
-    domain: TaskCodeDomain,
-    record: NcTaskCode,
-    rootScope: any,
-    messageDialogBoxService: MessageDialogBoxService,
-    commentEdited: boolean,
+    taskCodeFormViewService: TaskCodeFormViewService;
+    domain: TaskCodeDomain;
+    record: NcTaskCode;
+    rootScope: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    commentEdited: boolean;
     commentsText: string;
     commentsAttachSettings?: TipAttachmentSettings;
     memoLoading: boolean = false;

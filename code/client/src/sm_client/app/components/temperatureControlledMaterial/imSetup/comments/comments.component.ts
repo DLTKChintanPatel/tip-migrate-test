@@ -18,14 +18,14 @@ import {CommentsService} from "./comments.service";
     templateUrl: './comments.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         TipAttachmentBarComponent,        DxHtmlEditorModule,        FormsModule
     ]    
 })
 export class Comments extends ImSetupCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: ImSetupDomain,
-    commentsAttachSettings: TipAttachmentSettings,
-    commentsService: CommentsService,
+    domain: ImSetupDomain;
+    commentsAttachSettings: TipAttachmentSettings;
+    commentsService: CommentsService;
     memoLoading: boolean;
 
     @ViewChild("commentsTextEditor") commentsTextEditor: DxHtmlEditorComponent;

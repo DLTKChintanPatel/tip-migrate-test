@@ -24,22 +24,21 @@ import * as lodash from 'lodash';
 	templateUrl: './cmProcessReportTypeList.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
   })
 export class CmProcessReportTypeList extends CmProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cmProcessReportTypeListService: CmProcessReportTypeListService,
-    domain: CmProcessReportTypeDomain,
-    angularDataService: AngularDataService,
-    navigationService: NavigationService,
-    vari: any[],
-
-    gridListConfig: TipGridConfig<any>,
-    gridListContainer: string,
+    cmProcessReportTypeListService: CmProcessReportTypeListService;
+    domain: CmProcessReportTypeDomain;
+    angularDataService: AngularDataService;
+    navigationService: NavigationService;
+    vari: any[];
+    gridListConfig: TipGridConfig<any>;
+    gridListContainer: string;
     gridListGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    cmProcessReportTypeGridHelper: GridHelper,
+    cmProcessReportTypeGridHelper: GridHelper;
     cmProcessReportTypeGridDataSource: TipGridDataSource<any>;
 
     constructor(cmProcessReportTypeListService: CmProcessReportTypeListService, angularDataService: AngularDataService,
@@ -127,7 +126,7 @@ export class CmProcessReportTypeList extends CmProcessReportTypeCommonController
             e.component.beginUpdate();
             superOnContentReady(e);
             this.cmProcessReportTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.cmProcessReportTypeGridDataSource.applyFilterAndSortingChanges(e.component, {

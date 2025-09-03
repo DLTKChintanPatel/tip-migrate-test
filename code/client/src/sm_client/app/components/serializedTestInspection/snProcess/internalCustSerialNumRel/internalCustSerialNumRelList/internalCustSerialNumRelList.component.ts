@@ -20,21 +20,21 @@ import {InternalCustSerialNumRelCommonController} from "../internalCustSerialNum
     templateUrl: './internalCustSerialNumRelList.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export  class InternalCustSerialNumRelList extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: InternalCustSerialNumRelDomain,
-    internalCustSerialNumRelListService: InternalCustSerialNumRelListService,
-    gridCanEdit: boolean,
-    qyeryButton: boolean,
-    repaintGrid: boolean,
-    multipleSelection: boolean,
-    internalCustSerialNumRelListGenericName: string,
-    internalCustSerialNumRelListGridContainer: string,
-    internalCustSerialNumRelListGridConfig: TipGridConfig<InternalCustSerialNumRelQueryResponseObj>,
-    internalCustSerialNumRelGridDataSource: TipGridDataSource<InternalCustSerialNumRelQueryResponseObj>,
+    domain: InternalCustSerialNumRelDomain;
+    internalCustSerialNumRelListService: InternalCustSerialNumRelListService;
+    gridCanEdit: boolean;
+    qyeryButton: boolean;
+    repaintGrid: boolean;
+    multipleSelection: boolean;
+    internalCustSerialNumRelListGenericName: string;
+    internalCustSerialNumRelListGridContainer: string;
+    internalCustSerialNumRelListGridConfig: TipGridConfig<InternalCustSerialNumRelQueryResponseObj>;
+    internalCustSerialNumRelGridDataSource: TipGridDataSource<InternalCustSerialNumRelQueryResponseObj>;
     internalCustSerialNumRelGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(internalCustSerialNumRelListService: InternalCustSerialNumRelListService, internalcustserialnumreldomain: InternalCustSerialNumRelDomain, public tipSharedService: TipSharedService, private router: Router) {

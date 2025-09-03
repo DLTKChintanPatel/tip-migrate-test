@@ -43,13 +43,13 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,
-        FormsModule,
+        FormsModule;
         TipDownloadFileComponent
     ]
 })
 export class FmeTrackingReport extends FmeReportsCommonController implements OnInit, OnDestroy{
-    domain: FmeReportsDomain,
-    record: QueryValues,
+    domain: FmeReportsDomain;
+    record: QueryValues;
     fmeTypes: string[] = [];
     fmeStatuses: (FmeStatus)[] = [];
     siteCodeList: string[] = [];
@@ -501,6 +501,6 @@ type QueryValues = {
 }
 
 type FmeStatus = {
-    value: string,
+    value: string;
     text: string; 
 }// Missing CommonModule export

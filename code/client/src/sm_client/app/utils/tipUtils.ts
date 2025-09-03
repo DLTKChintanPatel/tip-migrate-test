@@ -184,10 +184,10 @@ export function storeState(dataGrid: dxDataGrid, setter: (state: any) => void) {
 export function getAdditionalDmWhereUsedData(paramTypeCode: string, partAssetNum: string, critTaskSerial: string | number, 
     attachBarName: string, seqSuppNum: string | number) : AdditionalDmWhereUsedData {
     let additionalDmWhereUsedData : AdditionalDmWhereUsedData = {
-    paramTypeCode: paramTypeCode,
-        partAssetNum: partAssetNum,
+    paramTypeCode: paramTypeCode;
+        partAssetNum: partAssetNum;
         critTaskSerial: critTaskSerial?.toString(),
-        attachBarName: attachBarName,
+        attachBarName: attachBarName;
         seqSuppNum: seqSuppNum ? seqSuppNum.toString() : null
     };
     return additionalDmWhereUsedData;

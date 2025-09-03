@@ -10,7 +10,7 @@ import { InterfaceOptions } from "src/sm_client/app/common/dataservice/domain/in
 
 export class ConfigurationInterfaceCommonController extends BaseComponentController {
 
-    screenIsViewOnly: boolean,
+    screenIsViewOnly: boolean;
     SapECCAgents: string[] = ['VendorApproval'];
 
     constructor(name: string, private configurationInterfaceService: ConfigurationInterfaceService, public domain: ConfigurationInterfaceDomain, tipSharedService: TipSharedService, private router: Router) {

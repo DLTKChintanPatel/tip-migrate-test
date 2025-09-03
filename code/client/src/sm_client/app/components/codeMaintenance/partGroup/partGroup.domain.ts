@@ -15,29 +15,29 @@ export type PartGroupDomainEventTypes = DomainEventTypes | 'SAVE_DATA' | 'DELETE
   providedIn: 'root'
 })
 export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<PartGroupDTO, PartGroupDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (PartGroupDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: PartGroupDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: PartGroupDTO;
     originalGridData: (PartGroupDTO) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { 
-        active: boolean,
-        usingChildren: boolean,
-        partGroup: string,
-        partGroupDesc: string,
+        active: boolean;
+        usingChildren: boolean;
+        partGroup: string;
+        partGroupDesc: string;
         clauseCode: string
     };
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
-    saveDataDisable: boolean,
-    recordEditing: boolean,
+    saveDataDisable: boolean;
+    recordEditing: boolean;
     deleteDisable: boolean;
 
     constructor () {
@@ -64,10 +64,10 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
-            partGroup: null,
-            partGroupDesc: null,
+            active: true;
+            usingChildren: false;
+            partGroup: null;
+            partGroupDesc: null;
             clauseCode: null
         };
         this.recordEdited = false;
@@ -179,10 +179,10 @@ export class PartGroupDomain extends EventQueueService<PartGroupDomainEventTypes
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
-            partGroup: null,
-            partGroupDesc: null,
+            partGroup: null;
+            partGroupDesc: null;
             clauseCode: null
         };
     }

@@ -19,7 +19,7 @@ import {TipInfoDrilldownModule} from 'src/sm_client/app/components/common/tipInf
 
 @NgModule({
     imports: [
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         TipAttributeDirectivesModule, TipAttachmentBarModule,

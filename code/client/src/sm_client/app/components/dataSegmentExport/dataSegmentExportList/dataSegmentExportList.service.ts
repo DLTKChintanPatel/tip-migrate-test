@@ -136,7 +136,7 @@ export class DataSegmentExportListService {
                 dataField: 'inputTxt',
                 caption:    lang["DATA_SEGMENT_TEXT_VALUE,"];
                 encodeHtml: false
-            },
+            };
             {
                 alignment: 'center',
                 dataField: 'checkboxTxt',

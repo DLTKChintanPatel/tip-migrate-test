@@ -11,7 +11,7 @@ import {GtProcess} from './gtProcess.component';
   params: {
     "accessType": null
   },
-  component: GtProcess,
+  component: GtProcess;
   abstract: true
 };*/
 

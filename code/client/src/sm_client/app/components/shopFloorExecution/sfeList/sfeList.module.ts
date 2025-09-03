@@ -19,7 +19,7 @@ import { TipConditionFormatModule } from "src/sm_client/app/components/tipBasicC
         GridModule,
         SfeQueryBuilderModule,
         FormsModule,
-        TipConditionFormatModule,
+        TipConditionFormatModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

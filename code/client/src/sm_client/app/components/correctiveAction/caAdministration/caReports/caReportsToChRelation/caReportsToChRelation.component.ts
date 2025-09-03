@@ -21,7 +21,7 @@ import { CaReportsToChRelationService } from './caReportsToChRelation.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         TipDownloadFileComponent
     ]    
   })
@@ -29,7 +29,7 @@ export class CaReportsToChRelation extends CaReportsCommonController implements 
     findFormLoaded: {
         location?: boolean;
     } = {};
-    partNumberMRUValues: string[],
+    partNumberMRUValues: string[];
     record: QueryValues;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;

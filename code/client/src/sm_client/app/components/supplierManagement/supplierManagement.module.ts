@@ -22,7 +22,7 @@ import { SupplierManagementComponent  } from './supplierManagement.component';
         ViewMonthlyResultsModule,
         PurchasingDetailModule,
         SupplierRecoveryModule,
-        BidCalculatorModule,
+        BidCalculatorModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

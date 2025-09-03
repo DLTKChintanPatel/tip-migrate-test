@@ -19,16 +19,16 @@ import { PlanningTypeCommonController } from '../planningTypeCommon.controller';
 	templateUrl: './planningTypeQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ],  })
 
 export class PlanningTypeQuery extends PlanningTypeCommonController implements OnInit, OnDestroy {
     planningTypeQueryService: PlanningTypeQueryService;
 
-    vari: any[],
-    domain: PlanningTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    vari: any[];
+    domain: PlanningTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     constructor(planningTypeQueryService: PlanningTypeQueryService,
         planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {

@@ -22,7 +22,7 @@ import { ChTypeUiConfigIdentificationModule } from "./chTypeUiConfigIdentificati
     imports: [
         CommonModule,
         FormsModule,
-        LanguageOptionsModule,
+        LanguageOptionsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ChTypeUiConfigIdentificationModule,

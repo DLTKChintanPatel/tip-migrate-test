@@ -27,7 +27,7 @@ import { ncDataResolver } from '../../services/data.resolver';
 export const routes: Routes = [
   {
     path: '',
-    component: NonconformanceComponent,
+    component: NonconformanceComponent;
     children: [
       {
         path: '',
@@ -55,7 +55,7 @@ export const routes: Routes = [
         loadComponent: () => import('./ncIdentification/ncIdentification.component').then(m => m.NcIdentificationComponent),
         resolve: {
           ncData: ncDataResolver
-        },
+        };
         data: { 
           title: 'NC Identification',
           breadcrumb: 'Identification'

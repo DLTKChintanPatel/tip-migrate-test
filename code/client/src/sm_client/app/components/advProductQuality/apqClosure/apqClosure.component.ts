@@ -41,17 +41,17 @@ interface ApqClosureApqRecord extends ExtendedApqRecord {
     imports: [
         CommonModule,
         FormsModule,
-        TipZoomMemoFormComponent,
+        TipZoomMemoFormComponent;
         TipAttachmentBarComponent
     ]    
   })
 export class ApqClosureComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    apqRecord: ApqClosureApqRecord,
+    apqRecord: ApqClosureApqRecord;
     generalView: TipQaUiElement[] = [];
-    receiving: boolean,
-    updating: boolean,
-    closureAttachSettings: TipAttachmentSettings,
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    receiving: boolean;
+    updating: boolean;
+    closureAttachSettings: TipAttachmentSettings;
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
     sortableOptionsGeneralView: TipUiSortableOptions;
 
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;

@@ -8,7 +8,7 @@ import { IpTypeParams } from './ipTypeParams.component';
 
   name: "app.iptypeparams",
   url: "/iptypeparams",
-  component: IpTypeParams,
+  component: IpTypeParams;
   abstract: true
 };*/
 

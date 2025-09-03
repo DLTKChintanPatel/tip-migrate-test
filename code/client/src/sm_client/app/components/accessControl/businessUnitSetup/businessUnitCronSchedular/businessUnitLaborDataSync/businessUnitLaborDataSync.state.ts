@@ -8,7 +8,7 @@ import { BusinessUnitLaborDataSyncComponent } from "./businessUnitLaborDataSync.
 
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitlabordatasync',
     url: '/businessunitlabordatasync',
-    component: BusinessUnitLaborDataSyncComponent,
+    component: BusinessUnitLaborDataSyncComponent;
     abstract: true
     
 }*/

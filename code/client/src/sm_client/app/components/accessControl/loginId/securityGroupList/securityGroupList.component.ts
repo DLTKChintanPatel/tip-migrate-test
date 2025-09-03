@@ -28,36 +28,36 @@ import { SecurityGroupAllBusinessUnitsRequestDTO } from "src/sm_client/app/commo
     templateUrl: './securityGroupList.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class SecurityGroupListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    securityGroupListGridContainer: string,
-    securityGroupListGenericName: string,
-    auditTrailGridContainer: string,
-    auditTrailGenericName: string,
-    securityGroupListGridCanEdit: boolean,
-    unChangedSecurityGroupList: LoginIdSecurityGroupDTO[],
-    deletedSecurityGroups: LoginIdSecurityGroupDTO[],
-    securityGroupGridData: LoginIdSecurityGroupDTO[],
-    isLoading: boolean,
-    mapSource: DataSource,
-    securityGroupListGridConfig: TipGridConfig<LoginIdSecurityGroupDTO>,
-    currentRecordIndex: number,
-    allBusinessUnitsGridConfig: TipGridConfig<SecurityGroupAllBusinessUnitsDTO>,
-    allBusinessUnitsData: SecurityGroupAllBusinessUnitsDTO[],
-    auditTrailGridConfig: TipGridConfig<SecurityGroupAuditTrailDTO>,
-    auditTrailData: SecurityGroupAuditTrailDTO[],
-    currentSelectedSecurityGroupRecord: LoginIdSecurityGroupDTO,
-    securityGroupListGridHelper: GridHelper,
-    auditTrailGridHelper: GridHelper,
-    allBusinessUnitsGridHelper: GridHelper,
-    allBusinessUnitsGridContainer: string,
-    allBusinessUnitsGridGenericName: string,
-    securityGroupRowData: LoginIdSecurityGroupDTO,
-    currentSecurityGroupListResults: LoginIdSecurityGroupDTO[],
+    securityGroupListGridContainer: string;
+    securityGroupListGenericName: string;
+    auditTrailGridContainer: string;
+    auditTrailGenericName: string;
+    securityGroupListGridCanEdit: boolean;
+    unChangedSecurityGroupList: LoginIdSecurityGroupDTO[];
+    deletedSecurityGroups: LoginIdSecurityGroupDTO[];
+    securityGroupGridData: LoginIdSecurityGroupDTO[];
+    isLoading: boolean;
+    mapSource: DataSource;
+    securityGroupListGridConfig: TipGridConfig<LoginIdSecurityGroupDTO>;
+    currentRecordIndex: number;
+    allBusinessUnitsGridConfig: TipGridConfig<SecurityGroupAllBusinessUnitsDTO>;
+    allBusinessUnitsData: SecurityGroupAllBusinessUnitsDTO[];
+    auditTrailGridConfig: TipGridConfig<SecurityGroupAuditTrailDTO>;
+    auditTrailData: SecurityGroupAuditTrailDTO[];
+    currentSelectedSecurityGroupRecord: LoginIdSecurityGroupDTO;
+    securityGroupListGridHelper: GridHelper;
+    auditTrailGridHelper: GridHelper;
+    allBusinessUnitsGridHelper: GridHelper;
+    allBusinessUnitsGridContainer: string;
+    allBusinessUnitsGridGenericName: string;
+    securityGroupRowData: LoginIdSecurityGroupDTO;
+    currentSecurityGroupListResults: LoginIdSecurityGroupDTO[];
     firstLoad: boolean;
 
     @ViewChild(GridComponent) securityGroupListDataGrid: GridComponent;

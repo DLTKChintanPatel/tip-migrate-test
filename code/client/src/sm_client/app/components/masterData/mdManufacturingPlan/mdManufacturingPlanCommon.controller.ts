@@ -14,7 +14,7 @@ import * as lodash from 'lodash';
 import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 export class MdManufacturingPlanCommonController extends  BaseComponentController  {
-    domain: MdManufacturingPlanDomain,
+    domain: MdManufacturingPlanDomain;
     messageDialogBoxService : MessageDialogBoxService;
 
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService) {
@@ -49,8 +49,8 @@ export class MdManufacturingPlanCommonController extends  BaseComponentControlle
 
     async getPlanAssociatedLockedRecordsStatus(planNumber: number, planRevision: number, bussinessUnit: string): Promise<boolean> {
         const params: ManufacturingPlanRequestDTO = {
-            planNumber: planNumber,
-            planRevision: planRevision,
+            planNumber: planNumber;
+            planRevision: planRevision;
             businessUnit: bussinessUnit
         };
     

@@ -23,27 +23,27 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
     templateUrl: './apqTypeRelProcessReport.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class ApqTypeRelProcessReport extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ApqTypeRptTypeRel, ApqTypeDomain, ApqTypeRelProcessReportService> {
 
-    domain: ApqTypeDomain,
-    relationService: ApqTypeRelProcessReportService,
-    selectedRelationIndex: number,
-    selectedRelation: ApqTypeRptTypeRel,
-    selectedRelationOriginalData: ApqTypeRptTypeRel,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: ApqTypeRptTypeRel[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<ApqTypeRptTypeRel>,
-    gridContainer: string,
-    gridContainerGenericName: string,
+    domain: ApqTypeDomain;
+    relationService: ApqTypeRelProcessReportService;
+    selectedRelationIndex: number;
+    selectedRelation: ApqTypeRptTypeRel;
+    selectedRelationOriginalData: ApqTypeRptTypeRel;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: ApqTypeRptTypeRel[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<ApqTypeRptTypeRel>;
+    gridContainer: string;
+    gridContainerGenericName: string;
     processReportList: ApqProcessReport[];
     @ViewChild("apqTypeRelProcessReportGrid") dataGrid: GridComponent;
 

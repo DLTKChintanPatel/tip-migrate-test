@@ -45,7 +45,7 @@ export class PartGroupToCommonCritFormViewService {
                 dataField: 'critDesc',
                 caption: lang["DESCRIPTION"],
                 allowEditing: false
-            }, 
+            };
             {
 				"id": 'amPartGroupToCommonCritGrid3',
                 alignment: 'center',
@@ -61,14 +61,14 @@ export class PartGroupToCommonCritFormViewService {
                 dataField: 'origBusinessUnit',
                 caption: lang["ORIGINATING_BUSINESS_UNIT"],
                 allowEditing: false
-            },
+            };
             {
 				"id": 'amPartGroupToCommonCritGrid5',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang["BUSINESS_UNIT"],
                 allowEditing: false
-            },
+            };
             {
 				"id": 'amPartGroupToCommonCritGrid6',
                 alignment: 'center',
@@ -77,7 +77,7 @@ export class PartGroupToCommonCritFormViewService {
                 dataType: 'date',
                 format: 'M/d/yyyy',
                 allowEditing: false
-            },
+            };
             {
 				"id": 'amPartGroupToCommonCritGrid7',
                 alignment: 'center',

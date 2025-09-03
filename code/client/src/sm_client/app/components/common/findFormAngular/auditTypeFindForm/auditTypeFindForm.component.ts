@@ -21,7 +21,7 @@ import { AmType } from 'src/sm_client/app/common/dataservice/domain/amType.model
         CommonModule,
         FindFormButtonRowComponent,
         FormsModule,
-        FindFormComponent,
+        FindFormComponent;
         FindFormGridComponent
     ]
 })
@@ -30,10 +30,10 @@ export class AuditTypeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<AuditTypeFindFormEvent[]>();
     multiSelect: boolean = false;
-    findFormData: AuditTypeFindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: AuditTypeFindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<AmType> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

@@ -53,26 +53,26 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
         LocationFindFormComponent,
         AssetLimitationFindFormComponent,
         DepartmentFindFormComponent,
-        DataSegmentFindFormComponent,
+        DataSegmentFindFormComponent;
         AssetCriticalityFindFormComponent
     ]
 })
 export class GtMasterToolStatusComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    stateName: string,
-    tabViewOnly: boolean,
-    sortableOptionsGTDrawer: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionsCalibrationDueView: TipUiSortableOptions,
-    sortableOptionsCommentView: TipUiSortableOptions,
-    sortableOptionsSfeMaterialView: TipUiSortableOptions,
-    criticalView: TipQaUiElement[],
-    calibrationDueView: TipQaUiElement[],
-    commentView: TipQaUiElement[],
-    sfeMaterialView: TipQaUiElement[],
-    receiving: boolean,
-    commentAttachSettings: TipAttachmentSettings,
-    isStatusViewOnly: boolean,
-    goingToStateWithoutSaving: string,
+    stateName: string;
+    tabViewOnly: boolean;
+    sortableOptionsGTDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsCalibrationDueView: TipUiSortableOptions;
+    sortableOptionsCommentView: TipUiSortableOptions;
+    sortableOptionsSfeMaterialView: TipUiSortableOptions;
+    criticalView: TipQaUiElement[];
+    calibrationDueView: TipQaUiElement[];
+    commentView: TipQaUiElement[];
+    sfeMaterialView: TipQaUiElement[];
+    receiving: boolean;
+    commentAttachSettings: TipAttachmentSettings;
+    isStatusViewOnly: boolean;
+    goingToStateWithoutSaving: string;
     priorityList: TipQaDropDownSelectOptions[] = this.getPriorityListObjectArray();
     
     criticalityFindForm = new LazyLoadedChildHelper<AssetCriticalityFindFormComponent>();

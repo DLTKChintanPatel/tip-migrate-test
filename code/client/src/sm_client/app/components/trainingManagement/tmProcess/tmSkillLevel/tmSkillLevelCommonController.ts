@@ -21,11 +21,11 @@ export interface DeleteOrReactivateEventPayload {
 }
 
 export class TmSkillLevelCommonController extends BaseComponentController {
-    domain: TmSkillLevelDomain,
-    angularDataService: AngularDataService,
-    tmSkillLevelService: TmSkillLevelService,
-    messageDialogBoxService: MessageDialogBoxService,
-    userAcceptedAllWarnings: boolean,
+    domain: TmSkillLevelDomain;
+    angularDataService: AngularDataService;
+    tmSkillLevelService: TmSkillLevelService;
+    messageDialogBoxService: MessageDialogBoxService;
+    userAcceptedAllWarnings: boolean;
     warningMessage: string;
 
     constructor(name: string, tmSkillLevelDomain: TmSkillLevelDomain, tipSharedServie: TipSharedService, tmSkillLevelService: TmSkillLevelService, private router: Router) {

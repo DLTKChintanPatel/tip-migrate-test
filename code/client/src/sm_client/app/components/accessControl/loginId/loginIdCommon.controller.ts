@@ -19,13 +19,13 @@ import { LoginIdDTO } from "src/sm_client/app/common/dataservice/dto/loginIdDTO.
 
 export class LoginIdCommonController extends BaseComponentController {
 
-    hasSavedAttachmentBars: boolean,
-    createPersonnelRecord: boolean,
-    isPersonnelIdRecordModified: boolean,
-    currentLoggedInUserAuthenticated: boolean,
+    hasSavedAttachmentBars: boolean;
+    createPersonnelRecord: boolean;
+    isPersonnelIdRecordModified: boolean;
+    currentLoggedInUserAuthenticated: boolean;
     modifyPassword: modifyPasswordType = {};
-    error: string,
-    personnelIdRecord: PersonnelIdResponseDTOMod,
+    error: string;
+    personnelIdRecord: PersonnelIdResponseDTOMod;
     modifyPassModalPassFieldChanged: boolean;
 
     constructor(name: string, public loginIdService: LoginIdService, public domain: LoginIdDomain, tipSharedService: TipSharedService, private router: Router) {
@@ -1136,7 +1136,7 @@ type modifyPasswordType = {
     newpassword?:             string,
     confirmpassword?:         string,
     chgPwNextLogin?:          string | boolean,
-    loginIdToChangePassword?: string,
+    loginIdToChangePassword?: string;
     ssoUser?: boolean
 }
 

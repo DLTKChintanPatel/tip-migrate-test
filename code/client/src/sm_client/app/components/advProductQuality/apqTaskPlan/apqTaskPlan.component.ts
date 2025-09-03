@@ -64,72 +64,72 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
         TipAttachmentBarComponent,
         ReassigneeFindFormComponent,
         DmTaskCodeFindFormComponent,
-        TipInfoDrilldownComponent,
+        TipInfoDrilldownComponent;
         TipZoomMemoFormComponent
     ]
 })
 export class ApqTaskPlanComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    thisContext: ApqTaskPlanComponent,
-    currentSelectedRecordApqType: string,
-    isHeaderTask: boolean,
-    forceLoadApqTaskRelatedMemo: boolean,
-    isModified: boolean,
-    apqRecord: ExtendedApqRecord,
-    apqTaskCodeList: GTaskCode[],
-    apqTypeTaskPlanTempRelList: ApqTypeTaskPlanTempRelDTO[],
-    gridCanEdit: boolean,
-    isScreenViewOnly: boolean,
-    isTaskPlanRestrictToClose: boolean,
-    restrictedDiffLoginApprovalCompletion: boolean,
-    taskDescriptionComment: TipQaUiElement,
-    taskResultsComment: TipQaUiElement,
-    selectedApqTaskPlanRowIndex: number,
-    indexNeedsToBeSelectedAfterUpdate: number,
+    thisContext: ApqTaskPlanComponent;
+    currentSelectedRecordApqType: string;
+    isHeaderTask: boolean;
+    forceLoadApqTaskRelatedMemo: boolean;
+    isModified: boolean;
+    apqRecord: ExtendedApqRecord;
+    apqTaskCodeList: GTaskCode[];
+    apqTypeTaskPlanTempRelList: ApqTypeTaskPlanTempRelDTO[];
+    gridCanEdit: boolean;
+    isScreenViewOnly: boolean;
+    isTaskPlanRestrictToClose: boolean;
+    restrictedDiffLoginApprovalCompletion: boolean;
+    taskDescriptionComment: TipQaUiElement;
+    taskResultsComment: TipQaUiElement;
+    selectedApqTaskPlanRowIndex: number;
+    indexNeedsToBeSelectedAfterUpdate: number;
     isTaskPlanGridCellUpdating: boolean;
     
-    apqTaskPlanGridContainer: string,
-    apqTaskPlanGridGenericName: string,
-    apqTaskPlanGridConfig: TipGridConfig<ApqTaskPlanDTO>,
-    apqTaskPlanGridHelper: GridHelper,
+    apqTaskPlanGridContainer: string;
+    apqTaskPlanGridGenericName: string;
+    apqTaskPlanGridConfig: TipGridConfig<ApqTaskPlanDTO>;
+    apqTaskPlanGridHelper: GridHelper;
     apqTaskPlanGridData: ApqTaskPlanDTO[];
     @ViewChild('apqTaskPlanGrid') apqTaskPlanGrid: GridComponent;
     @ViewChild('taskDescriptionComponent') taskDescriptionComponent: DxHtmlEditorComponent;
     taskDescriptionAttachSettings: TipAttachmentSettings;
     @ViewChild('taskResultComponent') taskResultComponent: DxHtmlEditorComponent;
-    taskResultsAttachSettings: TipAttachmentSettings,
-    currentSelectedTask: ApqTaskPlanDTO,
+    taskResultsAttachSettings: TipAttachmentSettings;
+    currentSelectedTask: ApqTaskPlanDTO;
     apqTaskTemplateAttachSettings: TipAttachmentSettings;
     
-    apqTaskCodeGridContainer: string,
-    apqTaskCodeGridData: GTaskCode[],
-    apqTaskCodeGridConfig: TipGridConfig<GTaskCode>,
+    apqTaskCodeGridContainer: string;
+    apqTaskCodeGridData: GTaskCode[];
+    apqTaskCodeGridConfig: TipGridConfig<GTaskCode>;
     apqTaskCodeAttachSettings: TipAttachmentSettings;
     @ViewChild('apqTaskCodeGrid') apqTaskCodeGrid: GridComponent;
     apqTaskCodeText: string;
     @ViewChild('apqTaskCodeTextComponent') apqTaskCodeTextComponent: DxHtmlEditorComponent;
 
-    taskPlanTemplateUpperGridContainer: string,
-    taskPlanTemplateUpper: GTaskPlanTemplateDTO[],
+    taskPlanTemplateUpperGridContainer: string;
+    taskPlanTemplateUpper: GTaskPlanTemplateDTO[];
     taskPlanTemplateUpperGridConfig: TipGridConfig<GTaskPlanTemplateDTO>;
     @ViewChild('taskPlanTemplateUpperGrid') taskPlanTemplateUpperGrid: GridComponent;
-    taskPlanTemplateLowerGridContainer: string,
-    taskPlanTemplateLower: GTaskPlanTemplateLowerDetailsDTO[],
+    taskPlanTemplateLowerGridContainer: string;
+    taskPlanTemplateLower: GTaskPlanTemplateLowerDetailsDTO[];
     taskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>;
     @ViewChild('taskPlanTemplateLowerGrid') taskPlanTemplateLowerGrid: GridComponent;
-    apqTaskTemplateText: string,
-    loginIdFindFormClickIndex: any,
-    occurrence: any,
-    effectiveness: any,
-    organization: any,
-    riskAssessmentLevel: any,
-    riskDesc: any,
-    riskMitigations: any,
-    riskModalModified: boolean,
+    apqTaskTemplateText: string;
+    loginIdFindFormClickIndex: any;
+    occurrence: any;
+    effectiveness: any;
+    organization: any;
+    riskAssessmentLevel: any;
+    riskDesc: any;
+    riskMitigations: any;
+    riskModalModified: boolean;
     currentSelectedApqTaskPlanRow: ApqTaskPlanDTO = {};
-    rowIndexForTaskCodeFindForm: any,
-    taskPlanGridDataCopy: ApqTaskPlanDTO[],
-    isGridRowForceSelected: boolean,
-    islastSelectedTypeOpen: boolean,
+    rowIndexForTaskCodeFindForm: any;
+    taskPlanGridDataCopy: ApqTaskPlanDTO[];
+    isGridRowForceSelected: boolean;
+    islastSelectedTypeOpen: boolean;
     editableColumns: string[] = [];
     updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: ReasonDateExtendedModalClosedEvent) => Promise<boolean>;
     
@@ -263,7 +263,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     getApqTaskPlanGridConfig () {
         const params: TaskPlanUtilParamsType<ApqTaskPlanComponent> = {
-			parentComponent: this,
+			parentComponent: this;
 			module: "APQ",
 			container: this.apqTaskCodeGridContainer,
 			gridCanEdit: this.gridCanEdit,

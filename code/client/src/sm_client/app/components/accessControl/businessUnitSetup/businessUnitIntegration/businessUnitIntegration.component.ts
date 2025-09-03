@@ -21,13 +21,13 @@ import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/fi
     imports: [
         CommonModule,
         FormsModule,
-        LoginIdFindFormModule,
+        LoginIdFindFormModule;
         SkillLevelFindFormModule
     ]    
 })
 export class BusinessUnitIntegrationComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
     
-    screenIsViewOnly: boolean,
+    screenIsViewOnly: boolean;
     contractTypeArray: { id: string, name: string}[];
     limitArray: number[];
 

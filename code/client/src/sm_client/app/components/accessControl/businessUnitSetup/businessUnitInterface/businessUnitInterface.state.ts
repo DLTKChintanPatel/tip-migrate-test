@@ -8,7 +8,7 @@ import { BusinessUnitInterfaceComponent } from "./businessUnitInterface.componen
 
     name: 'app.accesscontrol.businessunitsetup.businessunitinterface',
     url: '/businessunitinterface',
-    component: BusinessUnitInterfaceComponent,
+    component: BusinessUnitInterfaceComponent;
     abstract: true
 }*/
 

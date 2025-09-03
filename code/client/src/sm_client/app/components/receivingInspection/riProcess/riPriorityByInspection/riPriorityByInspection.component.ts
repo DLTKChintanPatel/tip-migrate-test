@@ -20,16 +20,16 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceTabsComponent,
+    GenericCodeMaintenanceTabsComponent;
     CommonModule
   ]
   })
 export class RiPriorityByInspection extends BaseComponentController implements OnInit, OnDestroy{
-    riPriorityByInspectionService: RiPriorityByInspectionService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RiPriorityByInspectionDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    riPriorityByInspectionService: RiPriorityByInspectionService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RiPriorityByInspectionDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

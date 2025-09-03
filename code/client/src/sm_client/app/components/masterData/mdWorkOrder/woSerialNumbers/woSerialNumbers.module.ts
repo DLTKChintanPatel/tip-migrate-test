@@ -17,7 +17,7 @@ import { WOSerialNumbersComponent } from "./woSerialNumbers.component";
     imports: [
         CommonModule,
         FormsModule,
-        GridModule,
+        GridModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         WOSerialNumbersComponent

@@ -43,7 +43,7 @@ export class CaTypeRelDefectLocationService implements RelationTabServiceInterfa
                 alignment: 'center',
                 dataField: 'defectLocDesc',
                 caption: lang.DESCRIPTION,
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
@@ -51,7 +51,7 @@ export class CaTypeRelDefectLocationService implements RelationTabServiceInterfa
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang.ORIGINATING_BUSINESS_UNIT,
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
@@ -59,7 +59,7 @@ export class CaTypeRelDefectLocationService implements RelationTabServiceInterfa
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT,
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             }
         ];

@@ -33,31 +33,31 @@ interface DefectCodeToSave extends GDefectCodes {
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         DefectCodeFindFormComponent
     ]    
 })
 export class DefectLocationToDefectRelationDefectCode extends DefectLocationToDefectRelationCommonController implements OnInit, OnDestroy {
-    defectLocationToDefectRelationDefectCodeService: DefectLocationToDefectRelationDefectCodeService,
-    angularDataService: AngularDataService,
-    domain: DefectLocationToDefectRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    gridListContainer: string,
-    gridListGenericName: string,
-    gridListConfig: TipGridConfig<DefectLocationDefectRelDTO>,
-    gridListHelper: GridHelper,
-    defectLocationToDefectRelationGridData: DefectLocationDefectRelDTO[],
-    gridDataCopyBeforeInserting: DefectLocationDefectRelDTO[],
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    multiSelectDefectCodeFindForm: boolean,
-    oldRecord: DefectLocationDefectRelDTO,
-    selectedRelation: DefectLocationDefectRelDTO,
-    selectedRelationCopy: DefectLocationDefectRelDTO,
-    selectedRelationIndex: number,
+    defectLocationToDefectRelationDefectCodeService: DefectLocationToDefectRelationDefectCodeService;
+    angularDataService: AngularDataService;
+    domain: DefectLocationToDefectRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    gridListContainer: string;
+    gridListGenericName: string;
+    gridListConfig: TipGridConfig<DefectLocationDefectRelDTO>;
+    gridListHelper: GridHelper;
+    defectLocationToDefectRelationGridData: DefectLocationDefectRelDTO[];
+    gridDataCopyBeforeInserting: DefectLocationDefectRelDTO[];
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    multiSelectDefectCodeFindForm: boolean;
+    oldRecord: DefectLocationDefectRelDTO;
+    selectedRelation: DefectLocationDefectRelDTO;
+    selectedRelationCopy: DefectLocationDefectRelDTO;
+    selectedRelationIndex: number;
     defectGridkey: DefectLocationDefectRelDTO;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

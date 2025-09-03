@@ -30,19 +30,19 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    tmPersonnelMasterListService: TmPersonnelMasterListService,
-    queryArg: QueryBuilderConfig,
-    gridListContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    gridListConfig: TipGridConfig<TmPersonnelDTO>,
-    gridListHelper: GridHelper,
-    gridListDataSource: TipGridDataSource<TmPersonnelDTO>,
-    tmPersonnelMasterListGridData: TmPersonnelDTO[],
-    pivotGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    pivotGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    tmPersonnelMasterListService: TmPersonnelMasterListService;
+    queryArg: QueryBuilderConfig;
+    gridListContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    gridListConfig: TipGridConfig<TmPersonnelDTO>;
+    gridListHelper: GridHelper;
+    gridListDataSource: TipGridDataSource<TmPersonnelDTO>;
+    tmPersonnelMasterListGridData: TmPersonnelDTO[];
+    pivotGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    pivotGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper,
-    pivotDataSource: PivotGridDataSource,
+    pivotGridHelper: TipPivotGridHelper;
+    pivotDataSource: PivotGridDataSource;
     loadPivotGrid: boolean;
 
     constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tmPersonnelMasterListService: TmPersonnelMasterListService, tipSharedService: TipSharedService) {

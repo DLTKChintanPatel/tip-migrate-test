@@ -49,51 +49,51 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         AssetNumberFindFormComponent,
         AssetFamilyFindFormComponent,
-        InventoryItemNumberFindFormComponent,
+        InventoryItemNumberFindFormComponent;
         TipAttributeDirectivesModule
     ],})
 export class DataSegmentDetail extends DataSegmentCommonController implements OnInit, OnDestroy, AfterViewInit {
-    currentInvItemNumberSelectedRecord: TCMInventoryRecordDTO,
+    currentInvItemNumberSelectedRecord: TCMInventoryRecordDTO;
     customDataCalcGridInstance: dxDataGrid<any, any>;
     customDataCaptureView: TipQaUiElement[] = [];
-    dataSegmentDetailService: DataSegmentDetailService,
-    dataSegmentHistoryData: CustomElementDTO[],
-    dataSegmentService: DataSegmentService,
-    domain: DataSegmentDomain,
-    filteredReceiverIntefaceFieldList: string[],
-    findFormLoaded: any,
-    messageDialogBoxService: MessageDialogBoxService,
-    methods: string[],
-    methodDesc: string,
+    dataSegmentDetailService: DataSegmentDetailService;
+    dataSegmentHistoryData: CustomElementDTO[];
+    dataSegmentService: DataSegmentService;
+    domain: DataSegmentDomain;
+    filteredReceiverIntefaceFieldList: string[];
+    findFormLoaded: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    methods: string[];
+    methodDesc: string;
     methodDescs: { '%': any; 'F': any; };
-    newRecordAssetGroupsGridRowId: number,
-    nextTimeLapseId: number,
-    numOfCurrentCustomRows: number,
-    oldSegmentStyle: string,
+    newRecordAssetGroupsGridRowId: number;
+    nextTimeLapseId: number;
+    numOfCurrentCustomRows: number;
+    oldSegmentStyle: string;
     pieceSegmentTypeList: { id: string; name: any; }[];
-    previousAssetInputType: string,
-    receiverIntefaceFieldList: string[],
-    redirectToState: any,
+    previousAssetInputType: string;
+    receiverIntefaceFieldList: string[];
+    redirectToState: any;
     segmentRecord: SfeSpcDataEntryUpdateRequestDTOExtendedType = {};
     segmentTypeList: { id: string; name: any; }[];
     selectedElementType: { id: string; name: any; } = {id: "", "name": ""};
     
-    selectedTimeLapseIndex: number,
+    selectedTimeLapseIndex: number;
     submitData: {invItemNumber: string};
-    timeLapseRowLookUp: CustomElementDTO[],
-    timeLapseRowLookUpCount: number,
+    timeLapseRowLookUp: CustomElementDTO[];
+    timeLapseRowLookUpCount: number;
     toleranceValidationList: { id: string; name: any; }[];
-    updatedRecordAssetRowIndex: number,
-    dataSegmentTypeList: any[],
-    vari: any[],
+    updatedRecordAssetRowIndex: number;
+    dataSegmentTypeList: any[];
+    vari: any[];
     segmentNameMaxLength: number;
     
     //* grid containers
-    customDataCalcGridContainer: string,
-    dataSegmentHistoryGridContainer: string,
-    invItemNumberGridContainer: string,
-    pieceLevelDataCaptureGridContainer: string,
-    recordAssetGroupsGridContainer: string,
+    customDataCalcGridContainer: string;
+    dataSegmentHistoryGridContainer: string;
+    invItemNumberGridContainer: string;
+    pieceLevelDataCaptureGridContainer: string;
+    recordAssetGroupsGridContainer: string;
     timeLapseEventListGridConainer: string;
 
     //* grid components
@@ -105,55 +105,55 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     @ViewChild('timeLapseEventListGrid') timeLapseEventListGridComponent: GridComponent;
 
     //* grid names
-    customDataCalGridGenericName: string,
-    dataSegmentHistoryGenericName: string,
-    invItemNumberGridGenericName: string,
-    pieceLevelElementsGridGenericName: string,
-    recordAssetGroupsGridGenericName: string,
+    customDataCalGridGenericName: string;
+    dataSegmentHistoryGenericName: string;
+    invItemNumberGridGenericName: string;
+    pieceLevelElementsGridGenericName: string;
+    recordAssetGroupsGridGenericName: string;
     timeLapseEventListGenericName: string;
 
     //* grid data
-    invItemNumberGridData: TCMInventoryRecordDTO[],
-    pieceLevelElementsGridData: any[],
+    invItemNumberGridData: TCMInventoryRecordDTO[];
+    pieceLevelElementsGridData: any[];
     timeLapseEventListData: any[];
 
     //* grid configs
-    customDataCalcGridConfig: TipGridConfig<any>,
-    dataSegmentHistoryGridConfig: TipGridConfig<any>,
-    invItemNumberGridConfig: TipGridConfig<any>,
-    pieceLevelElementsGridConfig: TipGridConfig<any>,
-    recordAssetGroupsGridConfig: TipGridConfig<any>,
+    customDataCalcGridConfig: TipGridConfig<any>;
+    dataSegmentHistoryGridConfig: TipGridConfig<any>;
+    invItemNumberGridConfig: TipGridConfig<any>;
+    pieceLevelElementsGridConfig: TipGridConfig<any>;
+    recordAssetGroupsGridConfig: TipGridConfig<any>;
     timeLapseEventListGridConfig: TipGridConfig<any>;
 
     //* grid helpers
-    customDataCalGridHelper: GridHelper,
-    dataSegmentHistoryGridHelper: GridHelper,
-    invItemNumberGridHelper: GridHelper,
-    pieceLevelElementsGridHelper: GridHelper,
-    recordAssetGroupGridHelper: GridHelper,
+    customDataCalGridHelper: GridHelper;
+    dataSegmentHistoryGridHelper: GridHelper;
+    invItemNumberGridHelper: GridHelper;
+    pieceLevelElementsGridHelper: GridHelper;
+    recordAssetGroupGridHelper: GridHelper;
     timeLapseEventListGridHelper: GridHelper;
 
     //* flags
-    isCustomDataCalculation: boolean,
-    editCustomDataRow: boolean,
-    initializedAppliesTo: boolean,
-    isFirstTimeLapseRow: boolean,
-    isTimeLapseNewRow: boolean,
-    isTimeLapseRowInsertEditing: boolean,
-    gridCanEdit: boolean,
-    newRecord: boolean,
-    pieceLevelElementsGridCanEdit: boolean,
-    readOnly: boolean,
-    screenIsViewOnly: boolean,
+    isCustomDataCalculation: boolean;
+    editCustomDataRow: boolean;
+    initializedAppliesTo: boolean;
+    isFirstTimeLapseRow: boolean;
+    isTimeLapseNewRow: boolean;
+    isTimeLapseRowInsertEditing: boolean;
+    gridCanEdit: boolean;
+    newRecord: boolean;
+    pieceLevelElementsGridCanEdit: boolean;
+    readOnly: boolean;
+    screenIsViewOnly: boolean;
     showRecordAssetGroupGrid: boolean;
 
-    currentCustomGrid: any[],
-    assetNumberGroupGrid: any[],
-    assetFamilyGroupGrid: any[],
-    previewElement: any,
+    currentCustomGrid: any[];
+    assetNumberGroupGrid: any[];
+    assetFamilyGroupGrid: any[];
+    previewElement: any;
     selectedElementId: any = {};
-    updatedRecordAssetRow: any,
-    sortableOptionsCustomDataCaptureView: any,
+    updatedRecordAssetRow: any;
+    sortableOptionsCustomDataCaptureView: any;
     segmentElementType: any;
 
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
@@ -265,8 +265,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.methodDesc = '';
         this.initializedAppliesTo = false;
         this.findFormLoaded = {
-            tipInventoryItemNumberFindForm: false,
-            tipAssetNumberFindForm: false,
+            tipInventoryItemNumberFindForm: false;
+            tipAssetNumberFindForm: false;
             tipAssetFamilyFindForm: false
         };
         this.pieceSegmentTypeList = this.dataSegmentService.getPieceSegmentTypeList(this.vari[0]);

@@ -13,13 +13,13 @@ import { GtTypeService } from '../gtType.service';
     templateUrl: './gtTypeValidation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ],  })
 export class GtTypeValidation extends GtTypeCommonController implements OnInit, OnDestroy  {
-    validationTypes: string[],
-    screenIsViewOnly: boolean,
-    cdbOptions: string[],
+    validationTypes: string[];
+    screenIsViewOnly: boolean;
+    cdbOptions: string[];
     validationTypes2: { id: string; name: string; }[];
     nmpOptions: { id: string; name: string; }[];
     constructor(domain: GtTypeDomain, public tipSharedService: TipSharedService, 

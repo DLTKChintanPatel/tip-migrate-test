@@ -64,8 +64,8 @@ export type LinkedNcCreationParams = {
 }
 
 export type LinkedNcCreationLetterTypeForCh = LinkedNcCreationLetterCommonType & ChEvaluationDTO & {
-    processCode?: string,
-    defectLocation?: string,
+    processCode?: string;
+    defectLocation?: string;
     ncInvestigation?: string;
 }
 
@@ -81,14 +81,14 @@ export type LinkedNcCreationLetterCommonType =  NcLineItem & {
 export type LinkedNcCreationParentRecordType = (GtRepair | ExtendedChRecordType) & {[key: string]: any}; // TODO Migration: add other record types when they are migrated
 
 export type LinkedNcRecordCreateDataInfo = {
-    ncRecordParams: NcCreateAndUpdateRequestDTO,
-    parentLines: LinkedNcCreationLineLetterType[],
-    selectedLetters: LinkedNcCreationLineLetterType[],
-    letterFieldName: string,
-    parentRecord: LinkedNcCreationParentRecordType,
-    selectLinesNotSerialNumbers: boolean,
-    selectedFailedCriteria: RICriteriaRecordDTO[],
-    transactionList: RiTransactDTO[],
+    ncRecordParams: NcCreateAndUpdateRequestDTO;
+    parentLines: LinkedNcCreationLineLetterType[];
+    selectedLetters: LinkedNcCreationLineLetterType[];
+    letterFieldName: string;
+    parentRecord: LinkedNcCreationParentRecordType;
+    selectLinesNotSerialNumbers: boolean;
+    selectedFailedCriteria: RICriteriaRecordDTO[];
+    transactionList: RiTransactDTO[];
     inspOrigin: string;
 };
 
@@ -112,7 +112,7 @@ export type SerialMasterRecordType = {
 };
 
 export type LinkedNcEmittedEventsType = {
-    ncRecord: Nonconform,
+    ncRecord: Nonconform;
     selectedLetters: SerialListType & LinkedNcCreationLineLetterType[];
 }
 
@@ -123,7 +123,7 @@ export type SerialListType = ChSerialEvaluation[] & SnTransactionsDTO[] & RiTran
   templateUrl: './linkedNcCreationPrompt.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
@@ -133,50 +133,50 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
     @Output() cancelCreationUnlock = new EventEmitter();
     @Output() createLinkedNcCallback: EventEmitter<LinkedNcEmittedEventsType> = new EventEmitter<LinkedNcEmittedEventsType>();
 
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
-    stateInfoService: StateInfoService,
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    stateInfoService: StateInfoService;
     currentStateName: string;
 
     ncTypeGridContainerLinkedNc: string = "ncTypeGridContainerLinkedNc";
     letterDataGridContainer: string = "serialListDataGridContainer";
     warningMessage: string;
 
-    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>,
+    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>;
     letterDataGridConfig: TipGridConfig<ChSerialEvaluation | SnTransactionsDTO>;
 
-    parentLines: LinkedNcCreationLineLetterType[],
+    parentLines: LinkedNcCreationLineLetterType[];
     serialList: SerialListType; /// TODO add type as per screen requirement;
-    ncDataField: string,
-    parentModule: string,
-    letterFieldName: string,
-    parentRecord: LinkedNcCreationParentRecordType,
+    ncDataField: string;
+    parentModule: string;
+    letterFieldName: string;
+    parentRecord: LinkedNcCreationParentRecordType;
     propertyMap: Map<string, string>;
-    allowLetterSelect: boolean,
-    defaultLine: LinkedNcCreationLineLetterType,
-    isSerialized: boolean,
-    lotControlled: boolean,
-    selectLinesNotSerialNumbers: boolean,
-    selectedFailedCriteria: RICriteriaRecordDTO[],
-    transactionList: RiTransactDTO[],
-    screenName: string,
-    isFromSfe: boolean,
-    moduleFk: number,
-    moduleRev: number,
-    moduleSn: number,
-    screenNameforCustomData: string,
-    moduleName: string,
+    allowLetterSelect: boolean;
+    defaultLine: LinkedNcCreationLineLetterType;
+    isSerialized: boolean;
+    lotControlled: boolean;
+    selectLinesNotSerialNumbers: boolean;
+    selectedFailedCriteria: RICriteriaRecordDTO[];
+    transactionList: RiTransactDTO[];
+    screenName: string;
+    isFromSfe: boolean;
+    moduleFk: number;
+    moduleRev: number;
+    moduleSn: number;
+    screenNameforCustomData: string;
+    moduleName: string;
     inspOrigin: string;
 
     selectedLetters: SerialListType & LinkedNcCreationLineLetterType[],
-    ncLineList: Ncline[],
-    attachmentGrp: number,
+    ncLineList: Ncline[];
+    attachmentGrp: number;
     customElementsData: ChCustomData[] & RiCustomData[] & DmCustomData[],
-    customDataDivArray: number[],
-    customElements: CustomElementDTO[],
-    ncTypeListGridData: NcTypeExtDTO[],
-    lettersForCreateNCListData: SerialListType,
+    customDataDivArray: number[];
+    customElements: CustomElementDTO[];
+    ncTypeListGridData: NcTypeExtDTO[];
+    lettersForCreateNCListData: SerialListType;
     ncTypeCode: string;
 
     @ViewChild('letterSelectForNc', { static: false }) letterSelectForNcElement: ElementRef;

@@ -15,7 +15,7 @@ import { GenericApprovalComponent } from 'src/sm_client/app/components/common/ge
 })
 export class MdWorkOrderApprovalsComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
 
-    approvalViewOnly: boolean,
+    approvalViewOnly: boolean;
     thisContext: any;
     constructor(mdWorkOrderApprovalsService: MdWorkOrderApprovalsService,public domain: MdWorkOrderDomain, tipSharedService: TipSharedService) {
         super("mdWorkOrderApprovals", domain, tipSharedService);

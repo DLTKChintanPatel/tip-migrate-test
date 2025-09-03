@@ -18,16 +18,16 @@ import { GProcessCode } from 'src/sm_client/app/common/dataservice/domain/gProce
 	templateUrl: './ncTypeSetupCodeUsageForce.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
   })
 export class NcTypeSetupCodeUsageForce extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    domain: NcTypeSetupDomain,
-    screenIsViewOnly: boolean,
-    messageDialogBoxService: MessageDialogBoxService,
-    causeCodeList: GCauseCodes[],
-    dispositionCodeList: GDispCodes[],
+    domain: NcTypeSetupDomain;
+    screenIsViewOnly: boolean;
+    messageDialogBoxService: MessageDialogBoxService;
+    causeCodeList: GCauseCodes[];
+    dispositionCodeList: GDispCodes[];
     processCodeList: GProcessCode[];
 
     constructor(public ncTypeSetupCodeUsageForceService: NcTypeSetupCodeUsageForceService, ncTypeSetupDomain: NcTypeSetupDomain, 

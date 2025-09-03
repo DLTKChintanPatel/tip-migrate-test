@@ -20,16 +20,16 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
     ]
 })
 export class PreventionControl extends BaseComponentController implements OnInit, OnDestroy{
-    preventionControlService: PreventionControlService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: PreventionControlDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    preventionControlService: PreventionControlService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: PreventionControlDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

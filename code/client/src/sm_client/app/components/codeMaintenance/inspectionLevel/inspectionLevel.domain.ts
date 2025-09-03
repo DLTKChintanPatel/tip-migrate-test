@@ -16,22 +16,22 @@ export type InspectionLevelDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class InspectionLevelDomain extends EventQueueService<InspectionLevelDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GSampleLevelsDTO, InspectionLevelDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GSampleLevelsDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GSampleLevelsDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: GSampleLevelsDTO;
     originalGridData: (GSampleLevelsDTO) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean;};
     userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData;
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    customTabSettings: CustomTabInfoListSettings,
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    customTabSettings: CustomTabInfoListSettings;
     loadData: boolean = true;
 
     constructor () {
@@ -175,11 +175,11 @@ export class InspectionLevelDomain extends EventQueueService<InspectionLevelDoma
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }

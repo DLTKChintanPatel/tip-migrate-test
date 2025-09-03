@@ -22,11 +22,11 @@ import { Router } from '@angular/router';
     imports: [FormsModule, CommonModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class AmPassFailCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
-    amPassFailCodeQueryService: AmPassFailCodeQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: AmPassFailCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    amPassFailCodeQueryService: AmPassFailCodeQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AmPassFailCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

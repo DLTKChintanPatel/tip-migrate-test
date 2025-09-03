@@ -17,17 +17,17 @@ import {TraceableConfigurationDomain} from "../../traceableConfiguration.domain"
     templateUrl: './tcManageIndentureDm.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ],})
 
 export class TcManageIndentureDmComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureDmService !: TcManageIndentureDmService;
     domain !: TraceableConfigurationDomain;
-    gridContainer: string,
-    gridGenericName: string,
-    gridConfig: TipGridConfig<any>,
-    gridHelper: GridHelper,
+    gridContainer: string;
+    gridGenericName: string;
+    gridConfig: TipGridConfig<any>;
+    gridHelper: GridHelper;
     traceableConfigDmList: [];
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

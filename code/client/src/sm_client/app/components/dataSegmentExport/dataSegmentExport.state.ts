@@ -8,7 +8,7 @@ import { DataSegmentExportComponent } from './dataSegmentExport.component';
 
     name: 'app.datasegmentexport',
     url: '/datasegmentexport',
-    component: DataSegmentExportComponent,
+    component: DataSegmentExportComponent;
     abstract: true
 };*/
 

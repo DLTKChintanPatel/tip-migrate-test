@@ -63,52 +63,52 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         TipZoomMemoFormComponent
     ]    
 })
 export class CmTaskPlanComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cmTaskPlanGridContainer: string,
-    cmTaskPlanGridGenericName: string,
-    cmTaskPlanGridData: CmTaskPlanDTO[],
-    cmTaskPlanGridConfig: TipGridConfig<CmTaskPlanDTO>,
-    cmTaskPlanGridHelper: GridHelper,
-    cmTaskCodeGridContainer: string,
-    cmTaskCodeGridData: GTaskCode[],
-    cmTaskCodeGridConfig: TipGridConfig<GTaskCode>,
-    taskPlanTemplateUpperGridContainer: string,
-    taskPlanTemplateUpper: GTaskPlanTemplateDTO[],
-    taskPlanTemplateUpperGridConfig: TipGridConfig<GTaskPlanTemplateDTO>,
-    taskPlanTemplateLowerGridContainer: string,
-    taskPlanTemplateLower: GTaskPlanTemplateLowerDetailsDTO[],
-    taskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>,
-    cmTypeTaskPlanTempRelList: CmTypeTaskPlanTempRelDTO[],
-    currentSelectedRecordCmType: string,
-    cmRecord: ExtendedCmRecord,
-    cmTaskCodeList: GTaskCode[],
-    gridCanEdit: boolean,
-    isScreenViewOnly: boolean,
-    taskDescriptionComment: TipQaUiElement,
-    taskResultsComment: TipQaUiElement,
-    selectedCmTaskPlanRowIndex: number,
-    indexNeedsToBeSelectedAfterUpdate: number,
-    isTaskPlanGridCellUpdating: boolean,
-    isModified: boolean,
-    taskDescriptionAttachSettings: TipAttachmentSettings,
-    taskResultsAttachSettings: TipAttachmentSettings,
-    cmTaskCodeAttachSettings: TipAttachmentSettings,
-    cmTaskTemplateAttachSettings: TipAttachmentSettings,
-    cmTaskTemplateText: string,
-    cmTaskCodeText: string,
-    taskDescText: string,
-    taskResultsText: string,
-    loginIdFindFormClickIndex: number,
-    rowIndexForTaskCodeFindForm: number,
+    cmTaskPlanGridContainer: string;
+    cmTaskPlanGridGenericName: string;
+    cmTaskPlanGridData: CmTaskPlanDTO[];
+    cmTaskPlanGridConfig: TipGridConfig<CmTaskPlanDTO>;
+    cmTaskPlanGridHelper: GridHelper;
+    cmTaskCodeGridContainer: string;
+    cmTaskCodeGridData: GTaskCode[];
+    cmTaskCodeGridConfig: TipGridConfig<GTaskCode>;
+    taskPlanTemplateUpperGridContainer: string;
+    taskPlanTemplateUpper: GTaskPlanTemplateDTO[];
+    taskPlanTemplateUpperGridConfig: TipGridConfig<GTaskPlanTemplateDTO>;
+    taskPlanTemplateLowerGridContainer: string;
+    taskPlanTemplateLower: GTaskPlanTemplateLowerDetailsDTO[];
+    taskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>;
+    cmTypeTaskPlanTempRelList: CmTypeTaskPlanTempRelDTO[];
+    currentSelectedRecordCmType: string;
+    cmRecord: ExtendedCmRecord;
+    cmTaskCodeList: GTaskCode[];
+    gridCanEdit: boolean;
+    isScreenViewOnly: boolean;
+    taskDescriptionComment: TipQaUiElement;
+    taskResultsComment: TipQaUiElement;
+    selectedCmTaskPlanRowIndex: number;
+    indexNeedsToBeSelectedAfterUpdate: number;
+    isTaskPlanGridCellUpdating: boolean;
+    isModified: boolean;
+    taskDescriptionAttachSettings: TipAttachmentSettings;
+    taskResultsAttachSettings: TipAttachmentSettings;
+    cmTaskCodeAttachSettings: TipAttachmentSettings;
+    cmTaskTemplateAttachSettings: TipAttachmentSettings;
+    cmTaskTemplateText: string;
+    cmTaskCodeText: string;
+    taskDescText: string;
+    taskResultsText: string;
+    loginIdFindFormClickIndex: number;
+    rowIndexForTaskCodeFindForm: number;
     thisContext: CmTaskPlanComponent = this;
-    navigatingBackToProcessing: boolean,
-    taskPlanGridDataCopy: CmTaskPlanDTO[],
-	isGridRowForceSelected: boolean,
-    islastSelectedTypeOpen: boolean,
+    navigatingBackToProcessing: boolean;
+    taskPlanGridDataCopy: CmTaskPlanDTO[];
+	isGridRowForceSelected: boolean;
+    islastSelectedTypeOpen: boolean;
     editableColumns: string[] = [];
     updateDateExtendedReasonFunc?: (isSaveButtonClicked: boolean, dateExtendedUpdatedRowIndex: number, event: ReasonDateExtendedModalClosedEvent) => Promise<boolean>;
     
@@ -232,7 +232,7 @@ export class CmTaskPlanComponent extends ChangemanagementCommonController implem
 
     getCmTaskPlanGridConfig(): TipGridConfig<CmTaskPlanDTO> {
         const params: TaskPlanUtilParamsType<CmTaskPlanComponent> = {
-			parentComponent: this,
+			parentComponent: this;
 			module: "CM",
 			container: this.cmTaskPlanGridContainer,
 			gridCanEdit: this.gridCanEdit,

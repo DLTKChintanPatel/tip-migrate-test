@@ -18,16 +18,16 @@ import { GPlanningTypeUpdateRequestDTO } from 'src/sm_client/app/common/dataserv
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ],  })
 
 export class PlanningType extends PlanningTypeCommonController implements OnInit, OnDestroy {
-    planningTypeService: PlanningTypeService,
-    vari: any[],
-    domain: PlanningTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    planningTypeService: PlanningTypeService;
+    vari: any[];
+    domain: PlanningTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     readOnly: boolean;
     constructor(planningTypeService: PlanningTypeService, planningTypeDomain: PlanningTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
         super("planningType", planningTypeService,messageDialogBoxService, navigationService, planningTypeDomain, tipSharedService);

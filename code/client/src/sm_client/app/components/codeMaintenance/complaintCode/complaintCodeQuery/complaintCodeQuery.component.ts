@@ -19,16 +19,16 @@ import {ComplaintCodeListRequestDTO} from "src/sm_client/app/common/dataservice/
     templateUrl: './complaintCodeQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 export class ComplaintCodeQuery extends ComplaintCodeCommonController implements OnInit, OnDestroy {
-    complaintCodeQueryService: ComplaintCodeQueryService,
-    angularDataService: AngularDataService,
-    domain: ComplaintCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    complaintCodeQueryService: ComplaintCodeQueryService;
+    angularDataService: AngularDataService;
+    domain: ComplaintCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor( complaintCodeQueryService: ComplaintCodeQueryService, angularDataService: AngularDataService, complaintCodeDomain: ComplaintCodeDomain,
                 navigationService : NavigationService, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService) {

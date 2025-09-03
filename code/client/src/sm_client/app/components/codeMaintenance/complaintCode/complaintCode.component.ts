@@ -18,17 +18,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]
 })
 
 export class ComplaintCode extends ComplaintCodeCommonController implements OnInit, OnDestroy {
-    complaintCodeService: ComplaintCodeService,
-    angularDataService: AngularDataService,
-    domain: ComplaintCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    complaintCodeService: ComplaintCodeService;
+    angularDataService: AngularDataService;
+    domain: ComplaintCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor(complaintCodeService: ComplaintCodeService, angularDataService: AngularDataService,  complaintCodeDomain: ComplaintCodeDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {

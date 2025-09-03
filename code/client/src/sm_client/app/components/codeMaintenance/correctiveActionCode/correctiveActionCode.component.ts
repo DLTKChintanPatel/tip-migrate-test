@@ -15,14 +15,14 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ],  })
 export class CorrectiveActionCode extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy {
-    correctiveActionCodeService: CorrectiveActionCodeService,
-    dataSerice: AngularDataService,
-    domain: CorrectiveActionCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    correctiveActionCodeService: CorrectiveActionCodeService;
+    dataSerice: AngularDataService;
+    domain: CorrectiveActionCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     
     constructor(correctiveActionCodeService: CorrectiveActionCodeService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

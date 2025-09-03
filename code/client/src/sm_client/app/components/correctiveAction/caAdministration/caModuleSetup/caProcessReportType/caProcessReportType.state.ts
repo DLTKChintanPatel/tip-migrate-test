@@ -8,7 +8,7 @@ import {CaProcessReportType} from './caProcessReportType.component';
 
   name: "app.caprocessreporttype",
   url: "/caprocessreporttype",
-  component: CaProcessReportType,
+  component: CaProcessReportType;
   abstract: true
 };*/
 

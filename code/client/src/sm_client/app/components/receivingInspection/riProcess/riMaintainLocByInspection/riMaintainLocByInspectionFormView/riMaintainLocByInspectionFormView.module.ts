@@ -20,7 +20,7 @@ import { CommonModule } from '@angular/common';
         TipTrimSpaceModule,
         CommonModule,
         TipAttributeDirectivesModule,
-        GenericCodeMaintenanceFormViewModule,
+        GenericCodeMaintenanceFormViewModule;
         // MIGRATION: Angular Router will be configured separately,
         LocationFindFormModule,
         WarehouseFindFormModule,

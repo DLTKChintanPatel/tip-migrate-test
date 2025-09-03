@@ -18,14 +18,14 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './acSecurityGroupQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]    
 })
 export class AcSecurityGroupQueryComponent extends BaseComponentController implements OnInit, OnDestroy{
-    domain: AcSecurityGroupDomain,
-    acSecurityGroupQueryService: AcSecurityGroupQueryService,
-    angularDataService: AngularDataService,
+    domain: AcSecurityGroupDomain;
+    acSecurityGroupQueryService: AcSecurityGroupQueryService;
+    angularDataService: AngularDataService;
     mapSource: DataSource<any, any>;
 
     constructor(acSecurityGroupQueryService : AcSecurityGroupQueryService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){

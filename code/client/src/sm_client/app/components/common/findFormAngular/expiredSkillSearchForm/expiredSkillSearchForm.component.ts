@@ -19,7 +19,7 @@ import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/g
     imports: [
         CommonModule,
         FindFormComponent,
-        FindFormGridComponent,
+        FindFormGridComponent;
         FindFormButtonRowComponent,        FormsModule
     ]
 })
@@ -28,11 +28,11 @@ export class ExpiredSkillSearchFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = true;
-    findFormData: ExpiredSkillSearchFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    modalHeading: string,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: ExpiredSkillSearchFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    modalHeading: string;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;

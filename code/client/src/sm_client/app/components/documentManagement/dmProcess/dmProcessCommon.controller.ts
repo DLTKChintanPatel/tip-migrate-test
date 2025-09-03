@@ -64,23 +64,23 @@ export interface ExtendedDmData extends DmRecordGetResponseDTO {
 export type DocumentStoredAsType = "P" | "S";
 
 export class DmProcessCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService,
+    messageDialogBoxService: MessageDialogBoxService;
     pwAdmin: DmPwadmin;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     adminDrawerView: TipQaUiElement[] = [];
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
-	customElementData: any,
-    isFromUIConfiguration: boolean,
-    goToApprovals: boolean,
-    receiving: boolean,
-    goingToStateWithoutSaving: string,
-    userAcceptedAllWarnings: boolean,
-    focusId: string,
-    assignToTemp: string,
-    loginIdContainer: string,
-    screenIsViewOnly: boolean,
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
+	customElementData: any;
+    isFromUIConfiguration: boolean;
+    goToApprovals: boolean;
+    receiving: boolean;
+    goingToStateWithoutSaving: string;
+    userAcceptedAllWarnings: boolean;
+    focusId: string;
+    assignToTemp: string;
+    loginIdContainer: string;
+    screenIsViewOnly: boolean;
     isRecordLockProcessing: boolean = false;
 
     constructor(public name: string, public domain: DmProcessDomain, public tipSharedService: TipSharedService, public dmProcessService: DmProcessService, public notificationService: NotificationService, private router: Router) {

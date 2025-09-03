@@ -27,7 +27,7 @@ import { TipTaskPlanCommonModule } from 'src/sm_client/app/components/tipProcess
         ReassigneeFindFormModule,
         DxTextBoxModule,
         DxNumberBoxModule,
-        TipTaskPlanCommonModule,
+        TipTaskPlanCommonModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

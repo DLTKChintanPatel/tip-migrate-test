@@ -8,7 +8,7 @@ import { CaTaskPlanComponent } from "./caTaskPlan.component";
 
   name: "app.correctiveaction.cataskplan",
   url: "/cataskplan",
-  component: CaTaskPlanComponent,
+  component: CaTaskPlanComponent;
   params: {
 	"currentLetter":  null,
 	"fromState":      null,

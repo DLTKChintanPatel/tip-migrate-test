@@ -8,7 +8,7 @@ import { ChListComponent } from "./chList.component";
 
   name: "app.complainthandling.chlist",
   url: "/chlist",
-  component: ChListComponent,
+  component: ChListComponent;
   params: {
     "data": null
   }

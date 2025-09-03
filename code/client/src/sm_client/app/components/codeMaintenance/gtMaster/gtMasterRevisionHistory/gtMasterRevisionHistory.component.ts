@@ -21,16 +21,16 @@ import { GtMasterHistResponseDTO } from 'src/sm_client/app/common/dataservice/dt
     templateUrl: './gtMasterRevisionHistory.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 
 export class GtMasterRevisionHistoryComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridListContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    gridListConfig: TipGridConfig<GtMasterHistResponseDTO>,
-    gtMasterRevisionHistoryGridHelper: GridHelper,
+    gridListContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    gridListConfig: TipGridConfig<GtMasterHistResponseDTO>;
+    gtMasterRevisionHistoryGridHelper: GridHelper;
     routingListGridData: GtMasterHistResponseDTO[];
     
     @ViewChild(GridComponent) gtMasterRevisionHistoryGridComponent: GridComponent;

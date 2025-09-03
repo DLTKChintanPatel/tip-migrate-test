@@ -17,21 +17,21 @@ import {SrBaseScale} from "src/sm_client/app/common/dataservice/domain/srBaseSca
     templateUrl: './pmrNonconformance.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class PmrNonconformance extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: ProcessMonthlyResultsDomain,
+    domain: ProcessMonthlyResultsDomain;
     pmrNonconformanceService: PmrNonconformanceService;
 
-    gridListContainer: string,
-    gridListGenericName: string,
-    gridHelper: GridHelper,
+    gridListContainer: string;
+    gridListGenericName: string;
+    gridHelper: GridHelper;
     gridListConfig: TipGridConfig<SupplierNCLineRecords>;
 
-    gridContainerEarlyLate: string,
-    gridGenericNameEarlyLate: string,
+    gridContainerEarlyLate: string;
+    gridGenericNameEarlyLate: string;
     gridConfigEarlyLate: TipGridConfig<SrBaseScale>;
 
     @ViewChild("nonConformanceDataGrid") nonConformanceDataGrid: GridComponent;

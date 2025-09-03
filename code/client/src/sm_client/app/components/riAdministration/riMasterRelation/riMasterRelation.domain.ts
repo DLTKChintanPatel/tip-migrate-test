@@ -24,44 +24,44 @@ export type RiMasterRelationDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiMasterQueryResultRecordDTO, RiMasterRelationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (RiMasterQueryResultRecordDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: RiMasterQueryResultRecordDTO,
-    record: RiMasterQueryResultRecordDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: RiMasterQueryResultRecordDTO;
+    record: RiMasterQueryResultRecordDTO;
     originalGridData: (RiMasterQueryResultRecordDTO) [],
-    newRecord: boolean,
-    queryData: RiMasterRelationQueryData,
-    userData: RiMasterRelationQueryData,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    partNumberMRUValues: string[],
-    supplierMRUValues: string[],
-     siteCodeMRUValues: string[],
-    siteCodeList: string[],
-    memoText: string,
-    memoTextEdited: boolean,
-    customTabSettings: CustomTabInfoListSettings,
-    copycurrentSelectedRecord: RiMasterQueryResultRecordDTO,
-    readOnly: boolean,
-    siteCodeArrayForQuery: string[],
-    riPwAdmin: RiPwadmin,
-    riSetup: RiSetup,
-    currentRiMasterRelRecordIndex: number,
-    originalRecord: RiMaster,
-    riMasterRelationSamplingList: RiSampLevel[],
-    partNumberDisabled: boolean,
-    partRevisionDisabled: boolean,
-    supplierSiteCodeDisabled: boolean,
-    partFamilyDisabled: boolean,
-    manufacturerDisabled: boolean,
-    navigationService: NavigationService,
-    relationDataEdited: boolean,
+    newRecord: boolean;
+    queryData: RiMasterRelationQueryData;
+    userData: RiMasterRelationQueryData;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    partNumberMRUValues: string[];
+    supplierMRUValues: string[];
+     siteCodeMRUValues: string[];
+    siteCodeList: string[];
+    memoText: string;
+    memoTextEdited: boolean;
+    customTabSettings: CustomTabInfoListSettings;
+    copycurrentSelectedRecord: RiMasterQueryResultRecordDTO;
+    readOnly: boolean;
+    siteCodeArrayForQuery: string[];
+    riPwAdmin: RiPwadmin;
+    riSetup: RiSetup;
+    currentRiMasterRelRecordIndex: number;
+    originalRecord: RiMaster;
+    riMasterRelationSamplingList: RiSampLevel[];
+    partNumberDisabled: boolean;
+    partRevisionDisabled: boolean;
+    supplierSiteCodeDisabled: boolean;
+    partFamilyDisabled: boolean;
+    manufacturerDisabled: boolean;
+    navigationService: NavigationService;
+    relationDataEdited: boolean;
     newRecordNavigationState: string;
 
     constructor (tipSharedService: TipSharedService) {
@@ -186,9 +186,9 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
 
     getNewRecord(userData: any): RiMasterQueryResultRecordDTO {
         return {
-            isSkipLotModified: false,
-            isFirstReceiptModified: false,
-            isSamplingModified: false,
+            isSkipLotModified: false;
+            isFirstReceiptModified: false;
+            isSamplingModified: false;
             rstatus: "A",
             partRevision:           this.newRecordNavigationState == "app.rimasterrelation.rimasterrelationsampling"
                                         ? this.riSetup.substPartRev
@@ -199,9 +199,9 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
             siteCode: "",
             partFamily: "",
             businessUnit: userData.businessUnit,
-            riMasterPk: 0,
+            riMasterPk:  0;
             useAsFirstRcpt: "F",
-            firstDate: null,
+            firstDate: null;
             forceFOnNextR: "F",
             useAsSkipLot: "T",
             allowSkipLotTmpl: "T",
@@ -243,19 +243,19 @@ export class RiMasterRelationDomain extends EventQueueService<RiMasterRelationDo
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren: false,
-            recordUsedInFirstRcptChk: undefined,
-            recordUsedInSkipLotChk: undefined,
-            disContSampl: undefined,
+            active: true;
+            usingChildren: false;
+            recordUsedInFirstRcptChk: undefined;
+            recordUsedInSkipLotChk: undefined;
+            disContSampl: undefined;
             recordUsedInSampling: undefined
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
-            recordUsedInFirstRcptChk: undefined,
-            recordUsedInSkipLotChk: undefined,
-            disContSampl: undefined,
+            active: true;
+            usingChildren: false;
+            recordUsedInFirstRcptChk: undefined;
+            recordUsedInSkipLotChk: undefined;
+            disContSampl: undefined;
             recordUsedInSampling: undefined
         };
         this.siteCodeArrayForQuery = [];

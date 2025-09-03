@@ -36,40 +36,40 @@ export type RiParametersDomainEventTypes = DomainEventTypes | 'CANCEL_RI_PARAMET
   providedIn: 'root'
 })
 export class RiParametersDomain extends EventQueueService<RiParametersDomainEventTypes, any> {
-    isScreenReadOnly: boolean,
-    riSetup: RiSetup,
-    recordIsEdited: boolean,
-    loadRevisions: boolean,
-    loadRiSetupByRevision: boolean,
-    currentSelectedRevision: ExtendedRiSetup,
-    revisionHistoryData: RiSetupHistDTO[],
-    currentRevisionHistoryGridResults: RiSetupHistDTO[],
-    currentRevisionHistoryIndex: number,
-    currentRiSetupSn: number,
-    inspectionLevelList: GSampleLevels[],
-    methodList: GSamplePlans[],
-    identificationUILayout: string,
-    identificationUILayoutChanged: boolean,
-    identificationScreenName: string,
-    traceableResultUILayout: string,
-    traceableResultUILayoutChanged: boolean,
-    nontraceableResultUILayout: string,
-    nontraceableResultUILayoutChanged: boolean,
-    commentsTextUpdated: boolean,
-    actualCommentsText: string,
-    pageHeaderTextUpdated: boolean,
-    actualPageHeaderText: string,
-    pageFooterTextUpdated: boolean,
-    actualPageFooterText: string,
-    allAttachmentBar: TipAttachmentBarComponent[],
-    mapSource: DataSource,
-    localizationService: LocalizationService,
-    stateController: RiParameters,
-    riPwadmin: RiPwadmin,
-    autoInspectionList: GAutoLevel[],
-    operationStati: GOperationStatus[],
-    focusId: string,
-    datedetailUILayoutChanged: boolean,
+    isScreenReadOnly: boolean;
+    riSetup: RiSetup;
+    recordIsEdited: boolean;
+    loadRevisions: boolean;
+    loadRiSetupByRevision: boolean;
+    currentSelectedRevision: ExtendedRiSetup;
+    revisionHistoryData: RiSetupHistDTO[];
+    currentRevisionHistoryGridResults: RiSetupHistDTO[];
+    currentRevisionHistoryIndex: number;
+    currentRiSetupSn: number;
+    inspectionLevelList: GSampleLevels[];
+    methodList: GSamplePlans[];
+    identificationUILayout: string;
+    identificationUILayoutChanged: boolean;
+    identificationScreenName: string;
+    traceableResultUILayout: string;
+    traceableResultUILayoutChanged: boolean;
+    nontraceableResultUILayout: string;
+    nontraceableResultUILayoutChanged: boolean;
+    commentsTextUpdated: boolean;
+    actualCommentsText: string;
+    pageHeaderTextUpdated: boolean;
+    actualPageHeaderText: string;
+    pageFooterTextUpdated: boolean;
+    actualPageFooterText: string;
+    allAttachmentBar: TipAttachmentBarComponent[];
+    mapSource: DataSource;
+    localizationService: LocalizationService;
+    stateController: RiParameters;
+    riPwadmin: RiPwadmin;
+    autoInspectionList: GAutoLevel[];
+    operationStati: GOperationStatus[];
+    focusId: string;
+    datedetailUILayoutChanged: boolean;
     datedetailUILayout: string;
     latestRiSetupSn?: number;
 
@@ -159,8 +159,8 @@ export class RiParametersDomain extends EventQueueService<RiParametersDomainEven
 export type AllRiParametersServiceTypes = RiParametersService | ActivationService | CodeusageService | CommentsService |  CriteriaService |  DefaultService |  IntegrationService | ReportSetupService | RevisionHistoryService | GeneralService | AutomaticSamplingService | SkipLotService | ValidationService;
 
 export interface ExtendedRiSetup extends RiSetup  {
-    commentsText?: string,
-    pageHeaderText?: string,
+    commentsText?: string;
+    pageHeaderText?: string;
     pageFooterText?: string
 };
 

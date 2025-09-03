@@ -8,7 +8,7 @@ import {CmEscalation} from './cmEscalation.component';
 
   name: "app.cmescalation",
   url: "/cmescalation",
-  component: CmEscalation,
+  component: CmEscalation;
   abstract: true
 };*/
 

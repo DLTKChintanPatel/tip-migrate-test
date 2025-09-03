@@ -22,15 +22,15 @@ import { LocalizationService } from 'src/sm_client/app/common/localizationServic
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         RouterModule
     ]    
 })
 export class AcSecurityGroupComponent extends BaseComponentController implements OnInit, OnDestroy {
-    domain: AcSecurityGroupDomain,
-    acSecurityGroupService: AcSecurityGroupService,
-    messageDialogBoxService: MessageDialogBoxService,
-    angularDataService: AngularDataService,
+    domain: AcSecurityGroupDomain;
+    acSecurityGroupService: AcSecurityGroupService;
+    messageDialogBoxService: MessageDialogBoxService;
+    angularDataService: AngularDataService;
     navigationService: NavigationService;
 
     constructor(acSecurityGroupService : AcSecurityGroupService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, private router: Router){

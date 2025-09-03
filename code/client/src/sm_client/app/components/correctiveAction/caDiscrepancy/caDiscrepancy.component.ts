@@ -59,57 +59,57 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         TipZoomMemoFormComponent
     ]    
 })
 export class CaDiscrepancyComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any,
-	caData: CaData,
-	caRecord: ExtendedCaRecord,
-	caPwadmin: CaPwadmin,
+	stateParams: any;
+	caData: CaData;
+	caRecord: ExtendedCaRecord;
+	caPwadmin: CaPwadmin;
 	currentLetterScope: { currentNumber?: number; letterHighest?: string; } = { "currentNumber": -1, "letterHighest": "" };
 	canEditWithoutReverse: boolean = false,
 	canEditThisStatus: boolean = false,
 	defaultContacts: SupplierContactDTO[] = [],
 	userAcceptedAllWarnings: boolean = false,
-	disStdTextElement: any,
-	discrepancyAttachSettings: TipAttachmentSettings,
-	eraAttachSettings: TipAttachmentSettings,
-	containmentAttachSettings: TipAttachmentSettings,
-	riskAssessmentAttachSettings: TipAttachmentSettings,
-	standardTextAttachSettings: TipAttachmentSettings,
-	closureAttachmentSettings: TipAttachmentSettings,
+	disStdTextElement: any;
+	discrepancyAttachSettings: TipAttachmentSettings;
+	eraAttachSettings: TipAttachmentSettings;
+	containmentAttachSettings: TipAttachmentSettings;
+	riskAssessmentAttachSettings: TipAttachmentSettings;
+	standardTextAttachSettings: TipAttachmentSettings;
+	closureAttachmentSettings: TipAttachmentSettings;
 	generalView: TipQaUiElement[] = [],
 	responseActionView: TipQaUiElement[] = [],
 	containmentActionView: TipQaUiElement[] = [],
 	riskAssessmentView: TipQaUiElement[] = [],
 	popupView: TipQaUiElement[] = [],
-	sortableOptionsGeneralView: TipUiSortableOptions,
-	sortableOptionsResponseActionView: TipUiSortableOptions,
-	sortableOptionsContainmentActionView: TipUiSortableOptions,
-	sortableOptionsRiskAssessmentView: TipUiSortableOptions,
-	sortableOptionsPopupView: TipUiSortableOptions,
+	sortableOptionsGeneralView: TipUiSortableOptions;
+	sortableOptionsResponseActionView: TipUiSortableOptions;
+	sortableOptionsContainmentActionView: TipUiSortableOptions;
+	sortableOptionsRiskAssessmentView: TipUiSortableOptions;
+	sortableOptionsPopupView: TipUiSortableOptions;
 	caTypeListGridContainer: string = "caTypeListGridContainer",
 	caTypeListConfigGenericName: string = 'catypelist',
 	standardTextGridContainer: string = 'standardTextGridContainer',
-	standardTextGridConfig: TipGridConfig<GStandardText>,
-	standardTextGridData: GStandardText[],
-	caDiscrepancyData: CaData,
-	acceptedDescFailLetterList: any,
-	caLineItemOrig: CaLineItem,
+	standardTextGridConfig: TipGridConfig<GStandardText>;
+	standardTextGridData: GStandardText[];
+	caDiscrepancyData: CaData;
+	acceptedDescFailLetterList: any;
+	caLineItemOrig: CaLineItem;
 	lookUpFieldsForWarning: string[] = [],
-	standardTextModalValue: string,
-	standardTextAttachTemplate: number,
-	warningYesNoMessage: string,
-	descValidFailedLetter: string,
-	loginIdContainer: string,
+	standardTextModalValue: string;
+	standardTextAttachTemplate: number;
+	warningYesNoMessage: string;
+	descValidFailedLetter: string;
+	loginIdContainer: string;
     loginIdGridData: AcIds[] = [],
-    loginIdGridConfig: TipGridConfig<AcIds>,
-	continueWithoutSaving: boolean,
-	closureCommentsModel: string,
+    loginIdGridConfig: TipGridConfig<AcIds>;
+	continueWithoutSaving: boolean;
+	closureCommentsModel: string;
     prevClsAttachGrp: number;
 	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
 	ca6mPopUpFindForm = new LazyLoadedChildHelper<Ca6mPopUpComponent>();
@@ -119,7 +119,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	@ViewChild('caTypeUpdateListGrid') caTypeUpdateListGrid: GridComponent;
 	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 	@ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-	caSupplierRecoveryPopupCodes: SupplierRecoveryDocTypeResponseDTO[],
+	caSupplierRecoveryPopupCodes: SupplierRecoveryDocTypeResponseDTO[];
 	caSupplierRecoveryPopUpLoaded: boolean;
 	@ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
 		this.dataSegmentFindForm.componentSetter(element);

@@ -8,7 +8,7 @@ import { ApqTypeRelations } from './apqTypeRelations.component';
 
   name: "app.apqtype.apqtyperelations",
   url: "/apqtyperelations",
-  component: ApqTypeRelations,
+  component: ApqTypeRelations;
   abstract: true
 };
 */

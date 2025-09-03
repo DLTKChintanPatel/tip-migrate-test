@@ -8,7 +8,7 @@ import {ProgramToPlanApprovalRelation} from './programToPlanApprovalRelation.com
 
   name: "app.programtoplanapprovalrelation",
   url: "/programtoplanapprovalrelation",
-  component: ProgramToPlanApprovalRelation,
+  component: ProgramToPlanApprovalRelation;
   abstract: true
 };*/
 

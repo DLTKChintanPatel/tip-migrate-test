@@ -41,17 +41,17 @@ type ApqValidationError = {
 }
 
 export class AdvProductQualityCommonController extends BaseComponentController {
-    focusId: string,
-    isFromUIConfig: boolean,
+    focusId: string;
+    isFromUIConfig: boolean;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    adminDrawerView: any[],
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
-    dmWhereUsedDataChanged: boolean,
-    customElementData: any,
-    goingToStateWithoutSaving: string,
-    zoomMemoForm: TipZoomMemoFormComponent,
-    zoomElement: TipQaUiElement,
+    adminDrawerView: any[];
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
+    dmWhereUsedDataChanged: boolean;
+    customElementData: any;
+    goingToStateWithoutSaving: string;
+    zoomMemoForm: TipZoomMemoFormComponent;
+    zoomElement: TipQaUiElement;
     recordLockIsProcessing: boolean;
     constructor(public name: string, public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService, private router: Router) {
         super(name, angularDataService, navigationService, domain, tipSharedService);

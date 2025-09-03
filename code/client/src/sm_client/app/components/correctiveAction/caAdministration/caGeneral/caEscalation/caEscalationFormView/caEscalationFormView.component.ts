@@ -40,31 +40,31 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     CommonModule,
     DxTextBoxModule,
     GridComponent,
-    LoginIdFindFormComponent,
+    LoginIdFindFormComponent;
     TipInfoDrilldownComponent
   ]
     
 })
 export class CaEscalationFormView extends BaseComponentController implements AfterViewInit {
-    domain: CaEscalationDomain,
-    navigationService: NavigationService,
-    record: Correct,
-    vari: any[],
+    domain: CaEscalationDomain;
+    navigationService: NavigationService;
+    record: Correct;
+    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    openFromGrid: boolean,
-    caTaskPlanGridData: CaTaskPlanDTO[],
-    orignalCaTaskPlanGridData: CaTaskPlanDTO[],
-    currentSelectedRecord: CaTaskPlanDTO,
-    currentSelectedRecordIndex: number,
+    openFromGrid: boolean;
+    caTaskPlanGridData: CaTaskPlanDTO[];
+    orignalCaTaskPlanGridData: CaTaskPlanDTO[];
+    currentSelectedRecord: CaTaskPlanDTO;
+    currentSelectedRecordIndex: number;
     taskPlanGridConfig: TipGridConfig<CaTaskPlanDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
-    taskPlanGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    taskPlanGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    taskPlanGridHelper: GridHelper,
+    taskPlanGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    taskPlanGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    taskPlanGridHelper: GridHelper;
     taskPlanIndex: number;
 
     constructor(private caEscalationFormViewService: CaEscalationFormViewService,

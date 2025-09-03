@@ -52,26 +52,26 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         RouterModule,        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,        FormsModule,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         AssetNumberFindFormComponent
     ]    
 })
 export class CheckInTransactionComponent extends CheckInTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService,
-    preventDefaultGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    preventDefaultGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    preventDefaultGridConfig: TipGridConfig<GtType>,
-    transactionDate: Date,
-    customerTabIsDisabled: boolean,
-    employeeTabIsDisabled: boolean,
-    supplierTabIsDisabled: boolean,
-    transferTabIsDisabled: boolean,
+    messageDialogBoxService: MessageDialogBoxService;
+    preventDefaultGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    preventDefaultGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    preventDefaultGridConfig: TipGridConfig<GtType>;
+    transactionDate: Date;
+    customerTabIsDisabled: boolean;
+    employeeTabIsDisabled: boolean;
+    supplierTabIsDisabled: boolean;
+    transferTabIsDisabled: boolean;
     gridHelper: TipPivotGridHelper;
     @ViewChild(GridComponent) preventDefaultGridComponent: GridComponent;
     fieldLabels: FieldLabels;
     @ViewChild("checkOutTransactionMemoContainer") checkOutTransactionMemoContainerComponent: DxHtmlEditorComponent;
     @ViewChild("checkInTransactionMemoContainer") checkInTransactionMemoContainerComponent: DxHtmlEditorComponent;
-    checkOutTransactionMemoAttachmentSettings: TipAttachmentSettings,
+    checkOutTransactionMemoAttachmentSettings: TipAttachmentSettings;
     checkInTransactionMemoAttachmentSettings: TipAttachmentSettings;
     @ViewChild("checkOutTransactionMemoAttachment") checkOutTransactionMemoAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("checkInTransactionMemoAttachment") checkInTransactionMemoAttachmentComponent: TipAttachmentBarComponent;

@@ -25,7 +25,7 @@ import { Router } from '@angular/router';
     
 })
 export class Motd extends MotdCommonController implements OnInit, OnDestroy {
-    messageDialogBoxService: MessageDialogBoxService,
+    messageDialogBoxService: MessageDialogBoxService;
     motdService: MotdService;
 
     constructor(motdService: MotdService, motdDomain: MotdDomain, tipSharedService: TipSharedService, private router: Router) {

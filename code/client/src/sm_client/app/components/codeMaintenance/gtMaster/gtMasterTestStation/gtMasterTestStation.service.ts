@@ -55,35 +55,35 @@ export class GtMasterTestStationService {
                 alignment: 'center',
                 dataField: 'toolNumDesc',
                 cssClass: 'readonly',
-                allowEditing: false,
+                allowEditing: false;
                 caption: lang['DESCRIPTION']
             },
             {
                 alignment: 'center',
                 dataField: 'gtStatusCode',
                 cssClass: 'readonly',
-                allowEditing: false,
+                allowEditing: false;
                 caption: lang['TOOL_STATUS']
             },
             {
                 alignment: 'center',
                 dataField: 'manufacturerSn',
                 cssClass: 'readonly',
-                allowEditing: false,
+                allowEditing: false;
                 caption: lang['MANUFACTURER_SERIAL_NUMBER']
             },
             {
                 alignment: 'center',
                 dataField: 'partNumber',
                 cssClass: 'readonly',
-                allowEditing: false,
+                allowEditing: false;
                 caption: lang['PART_NUMBER']
             },
             {
                 alignment: 'center',
                 dataField: 'calDueDate',
                 cssClass: 'readonly',
-                allowEditing: false,
+                allowEditing: false;
                 dataType: 'date',
                 caption: lang['DATE_NEXT_CALIBRATION_DUE']
             },
@@ -91,21 +91,21 @@ export class GtMasterTestStationService {
                 alignment: 'center',
                 dataField: 'whoModified',
                 cssClass: 'readonly',
-                allowEditing: false,
+                allowEditing: false;
                 caption: lang['REVISED_BY']
             },
             {
                 alignment: 'center',
                 dataField: 'gtype',
                 cssClass: 'readonly',
-                allowEditing: false,
+                allowEditing: false;
                 caption: lang['TOOL_TYPE']
             },
             {
                 alignment: 'center',
                 dataField: 'stockRoom',
                 cssClass: 'readonly',
-                allowEditing: false,
+                allowEditing: false;
                 caption: lang['STOCK_ROOM']
             },
             {
@@ -127,49 +127,49 @@ export class GtMasterTestStationService {
                 alignment: 'center',
                 dataField: 'custodian',
                 cssClass: 'readonly',
-                allowEditing: false,
+                allowEditing: false;
                 caption: lang['CUSTODIAN']
             },
             {
                 alignment: 'center',
                 dataField: 'owningOrganization',
                 cssClass: 'readonly',
-                allowEditing: false,
+                allowEditing: false;
                 caption: lang['CUSTOMER']
             },
             {
                 alignment: 'center',
                 dataField: 'owningDepartment',
                 cssClass: 'readonly',
-                allowEditing: false,
+                allowEditing: false;
                 caption: lang['OWNING_DEPARTMENT']
             },
             {
                 alignment: 'center',
                 dataField: 'owningContract',
                 cssClass: 'readonly',
-                allowEditing: false,
+                allowEditing: false;
                 caption: lang['OWINING_CONTRACT']
             },
             {
                 alignment: 'center',
                 dataField: 'locationCmnts',
                 cssClass: 'readonly',
-                allowEditing: false,
+                allowEditing: false;
                 caption: lang['LOCATION_COMMENTS']
             },
             {
                 alignment: 'center',
                 dataField: 'modelNum',
                 cssClass: 'readonly',
-                allowEditing: false,
+                allowEditing: false;
                 caption: lang['MODEL_NO']
             },
             {
                 alignment: 'center',
                 dataField: 'rangeNum',
                 cssClass: 'readonly',
-                allowEditing: false,
+                allowEditing: false;
                 caption: lang['RANGE']
             }
 

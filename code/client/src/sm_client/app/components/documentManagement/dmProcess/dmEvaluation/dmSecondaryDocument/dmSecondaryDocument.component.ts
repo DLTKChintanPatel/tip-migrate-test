@@ -21,13 +21,13 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         TipDownloadFileComponent
     ],})
 export class DmSecondaryDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy {
-	stateName: string,
-	relationIsScreenReadOnly: boolean,
-	fileRef: File,
+	stateName: string;
+	relationIsScreenReadOnly: boolean;
+	fileRef: File;
 	checkInFileChooser: HTMLElement;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     angularDataService: AngularDataService;

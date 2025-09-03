@@ -8,7 +8,7 @@ import {WorkShift} from "./workShift.component";
 
     name: "app.codemaintenance.workshift",
     url: "/workshift",
-    component: WorkShift,
+    component: WorkShift;
     abstract: true
 };*/
 

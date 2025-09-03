@@ -18,7 +18,7 @@ import { CommonModule } from "@angular/common";
         TipAttributeDirectivesModule,
         FormsModule,
         TipTrimSpaceModule,
-        NotificationTemplateFindFormModule,
+        NotificationTemplateFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

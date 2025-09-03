@@ -22,18 +22,18 @@ import { CommonModule } from '@angular/common';
     imports: [
         CommonModule,
         FormsModule,
-        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceComponent;
         GenericCodeMaintenanceFormViewComponent
     ]
 })
 export class CommodityCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    commodityCodeFormViewService: CommodityCodeFormViewService,
-    angularDataService: AngularDataService,
-    domain: CommodityCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    record: GCommCode,
-    vari: any[],
+    commodityCodeFormViewService: CommodityCodeFormViewService;
+    angularDataService: AngularDataService;
+    domain: CommodityCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    record: GCommCode;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

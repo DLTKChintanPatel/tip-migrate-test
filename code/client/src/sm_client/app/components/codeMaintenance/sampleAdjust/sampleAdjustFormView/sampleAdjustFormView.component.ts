@@ -27,19 +27,19 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
-    FormsModule,
+    FormsModule;
     CommonModule
   ]
 })
 export class SampleAdjustFormView extends BaseComponentController implements OnInit, OnDestroy {
-    sampleAdjustFormViewService: SampleAdjustFormViewService,
-    angularDataService: AngularDataService,
-    domain: SampleAdjustDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newSampleAdjustRecord: GAutoLevelDTO,
-    record: GAutoLevelDTO,
-    vari: any[],
+    sampleAdjustFormViewService: SampleAdjustFormViewService;
+    angularDataService: AngularDataService;
+    domain: SampleAdjustDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newSampleAdjustRecord: GAutoLevelDTO;
+    record: GAutoLevelDTO;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

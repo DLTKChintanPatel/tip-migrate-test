@@ -8,7 +8,7 @@ import {RiPriorityByPoLineNumber} from './riPriorityByPoLineNumber.component';
 
   name: "app.riprioritybypolinenumber",
   url: "/riprioritybypolinenumber",
-  component: RiPriorityByPoLineNumber,
+  component: RiPriorityByPoLineNumber;
   abstract: true
 };*/
 

@@ -33,38 +33,38 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         CommonModule,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         TipAttachmentBarComponent
     ]
 })
 export class CommodityCodeClauseCodeRelation extends BaseComponentController implements OnInit, OnDestroy {
-    commodityCodeClauseCodeRelationService: CommodityCodeClauseCodeRelationService,
-    angularDataService: AngularDataService,
-    domain: CommodityCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    record: GCommCode,
-    vari: any[],
-    readOnly: boolean,
-    clauseList: GClauseCode[],
+    commodityCodeClauseCodeRelationService: CommodityCodeClauseCodeRelationService;
+    angularDataService: AngularDataService;
+    domain: CommodityCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    record: GCommCode;
+    vari: any[];
+    readOnly: boolean;
+    clauseList: GClauseCode[];
     clauseListMap: Map<string, GClauseCode> = new Map<string, GClauseCode>();
-    screenIsViewOnly: boolean,
-    commodityCodeClauseCodeRelationListData: CommCodeClauseCodeRelationDTO[],
-    originalClauseCodeRelationData: CommCodeClauseCodeRelationDTO[],
-    selectedRelationKey: CommCodeClauseCodeRelationDTO,
-    newRelation: boolean,
-    clauseCode: string,
-    gcommCodeToClauseRelPk: number,
-    clauseCodeAttachmentSettings: TipAttachmentSettings,
-    memoLoading: boolean,
-    memoText: string,
-    memoTextEdited: boolean,
-    relationDataEdit: boolean,
+    screenIsViewOnly: boolean;
+    commodityCodeClauseCodeRelationListData: CommCodeClauseCodeRelationDTO[];
+    originalClauseCodeRelationData: CommCodeClauseCodeRelationDTO[];
+    selectedRelationKey: CommCodeClauseCodeRelationDTO;
+    newRelation: boolean;
+    clauseCode: string;
+    gcommCodeToClauseRelPk: number;
+    clauseCodeAttachmentSettings: TipAttachmentSettings;
+    memoLoading: boolean;
+    memoText: string;
+    memoTextEdited: boolean;
+    relationDataEdit: boolean;
     gridCanEdit: boolean;
 
-    gridListContainer: string,
-    gridListGenericName: string,
-    gridListHelper: GridHelper,
+    gridListContainer: string;
+    gridListGenericName: string;
+    gridListHelper: GridHelper;
     gridListConfig: TipGridConfig<CommCodeClauseCodeRelationDTO>;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

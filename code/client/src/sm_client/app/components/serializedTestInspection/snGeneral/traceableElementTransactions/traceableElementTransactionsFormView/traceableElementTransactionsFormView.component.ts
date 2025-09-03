@@ -88,78 +88,78 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
     NonconformanceFindFormComponent,
     TipLinkedNcCreationPromptComponent,
     TipInfoDrilldownComponent,
-    LanguageOptionsComponent,
+    LanguageOptionsComponent;
     DxHtmlEditorModule
   ]
 })
 export class TraceableElementTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService,
-    angularDataService: AngularDataService,
-    domain: TraceableElementTransactionsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService;
+    angularDataService: AngularDataService;
+    domain: TraceableElementTransactionsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any,
-    isFromSfe: boolean,
-    historyListGridContainer: string,
+    stateParams: any;
+    isFromSfe: boolean;
+    historyListGridContainer: string;
     historyListGenericName: string;
     @ViewChild("historyListDataGrid") historyListDataGrid: GridComponent;
-    historyListGridHelper: GridHelper,
-    sfeTimeLapseInfoGridContainer: string,
+    historyListGridHelper: GridHelper;
+    sfeTimeLapseInfoGridContainer: string;
     sfeTimeLapseInfoGridGenericName : string;
     @ViewChild("sfeTimeLapseInfoDataGrid") sfeTimeLapseInfoDataGrid: GridComponent;
-    sfeTimeLapseInfoGridHelper: GridHelper,
-    shopToolsGridContainer: string,
-    historyList: SnTransHistAudit[],
+    sfeTimeLapseInfoGridHelper: GridHelper;
+    shopToolsGridContainer: string;
+    historyList: SnTransHistAudit[];
     shopToolsGridData: SFEToolUsageDTO[];
     @ViewChild("shopToolsDataGrid") shopToolsDataGrid: GridComponent;
-    toolNumEntry: any,
-    tempPercent: number,
-    partNumberMRUValues: string[],
-    workOrderMRUValues: string[],
-    workCenterMRUValues: string[],
-    supplierMRUValues: string[],
-    commentsAttachSettings: TipAttachmentSettings,
-    commentsHistAttachSettings: TipAttachmentSettings,
-    visibleAttachmentSettings: TipAttachmentSettings,
-    snSpecInstAttachSettings: TipAttachmentSettings,
+    toolNumEntry: any;
+    tempPercent: number;
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    workCenterMRUValues: string[];
+    supplierMRUValues: string[];
+    commentsAttachSettings: TipAttachmentSettings;
+    commentsHistAttachSettings: TipAttachmentSettings;
+    visibleAttachmentSettings: TipAttachmentSettings;
+    snSpecInstAttachSettings: TipAttachmentSettings;
     overrideAttachSettings: TipAttachmentSettings;
 
-    isSfeReadOnly: boolean,
-    dateUidConfirmed: string,
-    dateModifiedString: string,
-    snComments: string,
-    snSpecInstText: string,
-    customDataCaptureInstView: any[],
-    customRecordDetail: GUiCustomRecords,
-    snCommentsHist: string,
-    traceElementTransHistoryListGridConfig: TipGridConfig<any>,
-    selectedHistRec: any,
-    siteCodeList: string[],
-    focusId: string,
-    modalYesEvent: any,
-    shopToolsGridConfig: TipGridConfig<SFEToolUsageDTO>,
-    customElementInstData: any,
-    recordIsViewOnly: boolean,
-    currentSnCustomData: any,
-    customDataCalcGridData: any,
-    currentCustomGrid: any,
-    editCustomDataRow: any,
-    elementIdSn: number,
-    sfeDomain: ShopFloorExecutionDomain,
-    numOfCustomRows: any,
-    customDataCalculationElements: any[],
-    elementIdtoCustomElement: any,
-    groupNoToAssetVal: any[],
-    groupToRequiredAssetValMap: any,
-    timeLapseInfoGridDataCollection: any,
-    timeLapseInfoGridConfig: TipGridConfig<any>,
-    record: TraceElemTransactionsQueryResponseObj,
+    isSfeReadOnly: boolean;
+    dateUidConfirmed: string;
+    dateModifiedString: string;
+    snComments: string;
+    snSpecInstText: string;
+    customDataCaptureInstView: any[];
+    customRecordDetail: GUiCustomRecords;
+    snCommentsHist: string;
+    traceElementTransHistoryListGridConfig: TipGridConfig<any>;
+    selectedHistRec: any;
+    siteCodeList: string[];
+    focusId: string;
+    modalYesEvent: any;
+    shopToolsGridConfig: TipGridConfig<SFEToolUsageDTO>;
+    customElementInstData: any;
+    recordIsViewOnly: boolean;
+    currentSnCustomData: any;
+    customDataCalcGridData: any;
+    currentCustomGrid: any;
+    editCustomDataRow: any;
+    elementIdSn: number;
+    sfeDomain: ShopFloorExecutionDomain;
+    numOfCustomRows: any;
+    customDataCalculationElements: any[];
+    elementIdtoCustomElement: any;
+    groupNoToAssetVal: any[];
+    groupToRequiredAssetValMap: any;
+    timeLapseInfoGridDataCollection: any;
+    timeLapseInfoGridConfig: TipGridConfig<any>;
+    record: TraceElemTransactionsQueryResponseObj;
     warningMessOkEvent: any;
     @ViewChild("snCommentsContainer") snCommentsContainer: DxHtmlEditorComponent;
     @ViewChild("snCommentsHistContainer") snCommentsHistContainer: DxHtmlEditorComponent;
@@ -254,7 +254,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         this.linkedNcCreationPrompt.componentSetter(element);
     }
 
-    fldName: string,
+    fldName: string;
     lookupParams: any;
     
     constructor(traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService, traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, sfeDomain: ShopFloorExecutionDomain, private router: Router) {

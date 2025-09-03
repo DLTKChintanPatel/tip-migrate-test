@@ -27,26 +27,26 @@ import { CreateUpdateDeleteNcTypeToDispCodeRequestDTO } from 'src/sm_client/app/
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         DispositionCodeFindFormComponent
     ]    
 })
 export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcTypDisCdRel, NcTypeSetupDomain, NcTypeSetupDispCodeRelationService> {
 
-    domain: NcTypeSetupDomain,
-    relationService: NcTypeSetupDispCodeRelationService,
-    selectedRelationIndex: number,
-    selectedRelation: NcTypDisCdRel,
-    selectedRelationOriginalData: NcTypDisCdRel,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: NcTypDisCdRel[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<NcTypDisCdRel>,
-    gridContainer: string,
+    domain: NcTypeSetupDomain;
+    relationService: NcTypeSetupDispCodeRelationService;
+    selectedRelationIndex: number;
+    selectedRelation: NcTypDisCdRel;
+    selectedRelationOriginalData: NcTypDisCdRel;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: NcTypDisCdRel[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<NcTypDisCdRel>;
+    gridContainer: string;
     gridContainerGenericName: string;
     @ViewChild("ncTypeSetupDispCodeRelationGrid") dataGrid: GridComponent;
     @ViewChild(DispositionCodeFindFormComponent) dispositionCodeFindFormComponent: DispositionCodeFindFormComponent;

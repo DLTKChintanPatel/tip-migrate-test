@@ -8,7 +8,7 @@ import {AcWorkDay} from './acWorkDay.component';
 
   name: "app.accesscontrol.acworkday",
   url: "/acworkday",
-  component: AcWorkDay,
+  component: AcWorkDay;
   abstract: true
 };*/
 

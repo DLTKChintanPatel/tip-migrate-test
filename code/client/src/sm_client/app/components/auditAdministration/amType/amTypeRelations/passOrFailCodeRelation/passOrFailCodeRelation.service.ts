@@ -54,13 +54,13 @@ export class PassOrFailCodeRelationService {
             {
                 alignment: 'center',
                 dataField: 'description',
-                allowEditing: false,
+                allowEditing: false;
                 caption: lang["DESCRIPTION"]
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                allowEditing: false,
+                allowEditing: false;
                 caption: lang["BUSINESS_UNIT"]
             }
         ];

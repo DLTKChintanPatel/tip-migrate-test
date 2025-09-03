@@ -37,7 +37,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         DataSegmentFindFormModule,
         TipInfoDrilldownModule,
         SurveyApprovalFindFormModule,
-        LoginIdFindFormModule,
+        LoginIdFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

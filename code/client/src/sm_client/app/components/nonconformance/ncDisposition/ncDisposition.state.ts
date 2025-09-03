@@ -8,7 +8,7 @@ import { NcDispositionComponent } from "./ncDisposition.component";
 
   name: "app.nonconformance.ncdisposition",
   url: "/ncdisposition",
-  component: NcDispositionComponent,
+  component: NcDispositionComponent;
   params: {
     "reverse":       false,
     "currentNumber": null,

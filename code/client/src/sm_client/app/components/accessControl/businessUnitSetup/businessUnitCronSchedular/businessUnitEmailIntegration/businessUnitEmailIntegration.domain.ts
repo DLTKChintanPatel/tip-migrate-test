@@ -10,7 +10,7 @@ type EventType = "INITIALIZE_ESCALATION_CRON";
 })
 export class BusinessUnitEmailIntegrationDomain extends EventQueueService<EventType,any> implements DomainInterface {
 
-    agentData: AgentInfoDTO,
+    agentData: AgentInfoDTO;
     accessType: string;
 
     constructor() {

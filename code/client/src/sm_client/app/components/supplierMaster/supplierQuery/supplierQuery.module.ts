@@ -19,7 +19,7 @@ import { TipPivotGridModule } from "src/sm_client/app/components/tipBasicCompone
         FormsModule,
         GridModule,
         QueryBuilderModule,
-        TipPivotGridModule,
+        TipPivotGridModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

@@ -20,15 +20,15 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule,
+    CommonModule;
   ]
 })
 export class FederalSupplyCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    domain: FederalSupplyCodeDomain,
-    navigationService: NavigationService,
-    record: GtFedSupplyCodeResponseDTO,
-    vari: any[],
+    angularDataService: AngularDataService;
+    domain: FederalSupplyCodeDomain;
+    navigationService: NavigationService;
+    record: GtFedSupplyCodeResponseDTO;
+    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
 

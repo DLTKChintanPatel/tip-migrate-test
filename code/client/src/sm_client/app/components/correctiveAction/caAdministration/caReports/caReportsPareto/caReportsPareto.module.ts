@@ -49,7 +49,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ReceiverFindFormModule,
         TipDateFieldModule,
         TipDownloadFileModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

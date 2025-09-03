@@ -16,7 +16,7 @@ import { CorrectiveActionCodeFormViewModule } from './correctiveActionCodeFormVi
 
 @NgModule({
     imports: [
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         CorrectiveActionCodeQueryModule, CorrectiveActionCodeListModule,

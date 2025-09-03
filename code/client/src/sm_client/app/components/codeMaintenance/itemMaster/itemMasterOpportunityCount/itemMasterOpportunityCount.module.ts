@@ -19,7 +19,7 @@ import {DxTextBoxModule} from 'devextreme-angular';
 
 @NgModule({
     imports: [
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         OperationFindFormModule, ProcessFindFormModule,

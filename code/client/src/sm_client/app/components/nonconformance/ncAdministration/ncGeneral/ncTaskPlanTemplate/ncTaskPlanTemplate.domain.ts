@@ -18,23 +18,23 @@ export type NcTaskPlanTemplateDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class NcTaskPlanTemplateDomain extends EventQueueService<NcTaskPlanTemplateDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcTaskPlanTemplateUpper, NcTaskPlanTemplateDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (NcTaskPlanTemplateUpper) [],
-    recordEdited: boolean,
-    relationDataEdited: boolean,
-    currentSelectedRecord: NcTaskPlanTemplateUpper,
+    recordEdited: boolean;
+    relationDataEdited: boolean;
+    currentSelectedRecord: NcTaskPlanTemplateUpper;
     originalGridData: (NcTaskPlanTemplateUpper) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string}; //Add properties, or create a separate type for queryData;
     userData: { active: boolean, usingChildren: boolean, templateName: string, templateDesc: string};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    lowerGridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    lowerGridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     ncTaskPlanTemplateRelationList: TaskPlanTemplateLowerDTO[];
 
     constructor () {
@@ -165,14 +165,14 @@ export class NcTaskPlanTemplateDomain extends EventQueueService<NcTaskPlanTempla
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             templateName: '',
             templateDesc: ''
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             templateName: '',
             templateDesc: ''
         };

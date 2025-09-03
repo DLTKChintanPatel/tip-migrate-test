@@ -27,27 +27,27 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule,
+        GridComponent,        FormsModule;
         BinLocationFindFormComponent
     ]
 })
 export class LocationCodeBinLocation extends BaseComponentController implements OnInit, OnDestroy {
-    locationCodeBinLocationService: LocationCodeBinLocationService,
-    angularDataService: AngularDataService,
-    domain: LocationCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    readOnly: boolean,
-    gridListContainer: string,
-    gridListGenericName: string,
-    screenIsViewOnly: boolean,
-    locationCodeBinLocationListData: LocCodeBinRelDTO[],
-    originalBinRelationData: LocCodeBinRelDTO[],
-    binKey: LocCodeBinRelDTO,
-    selectedRelation: LocCodeBinRelDTO,
-    gridListHelper: GridHelper,
-    gridListConfig: TipGridConfig<LocCodeBinRelDTO>,
+    locationCodeBinLocationService: LocationCodeBinLocationService;
+    angularDataService: AngularDataService;
+    domain: LocationCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    readOnly: boolean;
+    gridListContainer: string;
+    gridListGenericName: string;
+    screenIsViewOnly: boolean;
+    locationCodeBinLocationListData: LocCodeBinRelDTO[];
+    originalBinRelationData: LocCodeBinRelDTO[];
+    binKey: LocCodeBinRelDTO;
+    selectedRelation: LocCodeBinRelDTO;
+    gridListHelper: GridHelper;
+    gridListConfig: TipGridConfig<LocCodeBinRelDTO>;
     relationDataEdited: boolean;
     
     @ViewChild(GridComponent) dataGrid: GridComponent;

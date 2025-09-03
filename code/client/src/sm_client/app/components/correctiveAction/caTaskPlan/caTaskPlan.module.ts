@@ -30,7 +30,7 @@ import { TipTaskPlanCommonModule } from 'src/sm_client/app/components/tipProcess
         DxTextBoxModule,
         LoginIdFindFormModule,
         TipInfoDrilldownModule,
-        TipTaskPlanCommonModule,
+        TipTaskPlanCommonModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

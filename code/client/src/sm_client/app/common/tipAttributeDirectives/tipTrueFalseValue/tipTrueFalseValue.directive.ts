@@ -17,7 +17,7 @@ import {
     standalone: true,
     providers: [
       {
-        provide: NG_VALUE_ACCESSOR,
+        provide: NG_VALUE_ACCESSOR;
         useExisting: forwardRef(() => TipTrueFalseValueDirective),
         multi: true
       }

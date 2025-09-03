@@ -20,9 +20,9 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class AssetClassificationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: AssetClassificationDomain,
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AssetClassificationDomain;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 

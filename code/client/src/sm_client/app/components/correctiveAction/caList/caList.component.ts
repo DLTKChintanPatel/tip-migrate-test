@@ -57,32 +57,32 @@ export class CaListComponent extends CorrectiveActionCommonController implements
     // Angular 20 Route Parameter Input Binding - automatically injected from route
     @Input() status?: string;
     
-    passedQuery: any,
-    caListGridContainer: string,
-    caListConfigGenericName: string,
-    firstLoad: boolean,
-    caListGridData: CAListResultDTO[],
-    mapSource: DataSource,
-    filter: any,
-    sortOptions: any,
-    autoload: boolean,
+    passedQuery: any;
+    caListGridContainer: string;
+    caListConfigGenericName: string;
+    firstLoad: boolean;
+    caListGridData: CAListResultDTO[];
+    mapSource: DataSource;
+    filter: any;
+    sortOptions: any;
+    autoload: boolean;
     addCol: { showLine?: any };
-    queryArg: any,
-    caListGridConfig: TipGridConfig<CAListResultDTO>,
-    caListGridHelper: GridHelper,
-    lastRowCLickedId: number,
+    queryArg: any;
+    caListGridConfig: TipGridConfig<CAListResultDTO>;
+    caListGridHelper: GridHelper;
+    lastRowCLickedId: number;
     clickTimer: any;
     @ViewChild(GridComponent) caListGrid: GridComponent;
-    internalUser: boolean,
+    internalUser: boolean;
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper,
+    pivotGridHelper: TipPivotGridHelper;
     pivotDataSource: PivotGridDataSource;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    loadPivotGrid: boolean,
-    pivotGridContainer: string,
-    pivotGridGenericName: string,
-    caRowData: any,
-    caPwadmin: CaPwadmin,
+    loadPivotGrid: boolean;
+    pivotGridContainer: string;
+    pivotGridGenericName: string;
+    caRowData: any;
+    caPwadmin: CaPwadmin;
     paramsForRecLock: MassRecordLockRequestDTO;
 
     massReassCommForNcCa = new LazyLoadedChildHelper<MassReassCommForNcCaComponent>();
@@ -255,7 +255,7 @@ export class CaListComponent extends CorrectiveActionCommonController implements
         gridConfig.selection = {
             //mode: this.domain.getCaPwadmin().alwProcessRptPrint == 'T' ? 'multiple' : 'single'
             mode: 'multiple',
-            allowSelectAll: true,
+            allowSelectAll: true;
             showCheckBoxesMode: 'always'
         };
         let superCustomizeColumns = gridConfig.customizeColumns;

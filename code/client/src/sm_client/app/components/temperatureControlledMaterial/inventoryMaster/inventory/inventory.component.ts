@@ -68,31 +68,31 @@ interface TcmInventoryExtenedType extends TcmInventory {
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         FormsModule,
-        PoNumberFindFormComponent,
+        PoNumberFindFormComponent;
         TipInfoDrilldownComponent
     ]    
 })
 export class InventoryComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    memoEdited: boolean,
-    memoText: string,
-    poNumChanged: boolean,
-    receiverNumberList: RiRecord[],
-    gtLocationList: GtLocationResponseDTO[],
-    partNumberMRUValues: string[],
-    workOrderMRUValues: string[],
-    storageLocMRUValues: string[],
-    initContainerQtyFromModal: number,
-    prevInitialContainerQty: number,
-    inventoryMasterAttachSettings: TipAttachmentSettings,
-    prevMemoText: string,
-    inventoryList: TcmInventoryExtenedType[],
-    locationList: string[],
-    locationCodeEdited: boolean,
-    previousLocation: string,
-    shelfLifeCalcDateType: string,
-    reasonForAdjustmentText: string,
-    adjustmentQty: number,
-    newRemainingContainerQty: number,
+    memoEdited: boolean;
+    memoText: string;
+    poNumChanged: boolean;
+    receiverNumberList: RiRecord[];
+    gtLocationList: GtLocationResponseDTO[];
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    storageLocMRUValues: string[];
+    initContainerQtyFromModal: number;
+    prevInitialContainerQty: number;
+    inventoryMasterAttachSettings: TipAttachmentSettings;
+    prevMemoText: string;
+    inventoryList: TcmInventoryExtenedType[];
+    locationList: string[];
+    locationCodeEdited: boolean;
+    previousLocation: string;
+    shelfLifeCalcDateType: string;
+    reasonForAdjustmentText: string;
+    adjustmentQty: number;
+    newRemainingContainerQty: number;
     updateRemQtyFromAdjustModal: boolean = false;
 	isCommentModified: boolean;
 
@@ -327,7 +327,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         this.infoDrillDown.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
-                    drilldownValue: drilldownValue,
+                    drilldownValue: drilldownValue;
                     businessUnit: this.userData.businessUnit
                 });
             });

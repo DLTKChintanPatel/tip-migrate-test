@@ -8,7 +8,7 @@ import {SampleMethod} from './sampleMethod.component';
 
   name: "app.codemaintenance.samplemethod",
   url: "/samplemethod",
-  component: SampleMethod,
+  component: SampleMethod;
   abstract: true
 };*/
 

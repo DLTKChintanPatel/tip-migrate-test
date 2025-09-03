@@ -8,7 +8,7 @@ import {SupplierStatus} from './supplierStatus.component';
 
   name: "app.codemaintenance.supplierstatus",
   url: "/supplierstatus",
-  component: SupplierStatus,
+  component: SupplierStatus;
   abstract: true
 };*/
 

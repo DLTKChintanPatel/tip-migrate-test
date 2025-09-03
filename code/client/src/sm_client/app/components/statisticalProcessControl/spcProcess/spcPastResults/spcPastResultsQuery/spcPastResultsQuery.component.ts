@@ -35,18 +35,18 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         OperationFindFormComponent,
         ReceiverFindFormComponent,
         WorkCenterFindFormComponent,
-        TipDateFieldModule,
+        TipDateFieldModule;
         FormsModule
     ]    
 })
 export class SpcPastResultsQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
-    spcPastResultsQueryService: SpcPastResultsQueryService,
-    angularDataService: AngularDataService,
-    domain: SpcPastResultsDomain,
-    partNumberMRUValues: string[],
-    workOrderMRUValues: any,
-    workCenterMRUValues: string[],
-    messageDialogBoxService: MessageDialogBoxService,
+    spcPastResultsQueryService: SpcPastResultsQueryService;
+    angularDataService: AngularDataService;
+    domain: SpcPastResultsDomain;
+    partNumberMRUValues: string[];
+    workOrderMRUValues: any;
+    workCenterMRUValues: string[];
+    messageDialogBoxService: MessageDialogBoxService;
     tipSharedService: TipSharedService;
     @ViewChild(WorkOrderFindFormComponent) workOrderFindForm: WorkOrderFindFormComponent;
     @ViewChild(ReceiverFindFormComponent) receiverFindForm: ReceiverFindFormComponent;

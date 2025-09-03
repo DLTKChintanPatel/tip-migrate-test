@@ -37,8 +37,8 @@ export class DefectCodeDomain extends EventQueueService<DefectCodeDomainEventTyp
     gridDataResults !: any [];
     currentRecordIndex !: number;
     currentSelectedRecord !: any;
-    businessUnit: string,
-    dataGrid: GridComponent,
+    businessUnit: string;
+    dataGrid: GridComponent;
     viewOnly: boolean;
 
     constructor () {

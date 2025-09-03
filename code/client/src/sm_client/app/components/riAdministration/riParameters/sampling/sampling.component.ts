@@ -15,13 +15,13 @@ import { RiParametersService } from '../riParameters.service';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]
 })
 export class Sampling extends RiParametersCommonController implements OnInit, OnDestroy {
-    samplingService: SamplingService,
-    angularDataService: AngularDataService,
+    samplingService: SamplingService;
+    angularDataService: AngularDataService;
     domain: RiParametersDomain;
 
     constructor(riParametersDomain: RiParametersDomain, tipSharedService: TipSharedService,

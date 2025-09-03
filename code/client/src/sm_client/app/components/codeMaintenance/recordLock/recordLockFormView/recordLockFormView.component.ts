@@ -21,20 +21,20 @@ import { dateToFrmtDateDetailed } from '../../../../utils/dateUtils';
     templateUrl: './recordLockFormView.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 
 export class RecordLockFormView extends RecordLockCommonController implements OnInit, OnDestroy{
     //     this.changeRecordTo(this.domain.currentSelectedRecord); 
-    recordLockFormViewService: RecordLockFormViewService,
-    angularDataService: AngularDataService,
-    domain: RecordLockDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    record: GLockFile,
+    recordLockFormViewService: RecordLockFormViewService;
+    angularDataService: AngularDataService;
+    domain: RecordLockDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    record: GLockFile;
     focusId: string;
     warningMessOkClickAction = null;
     constructor(recordLockFormViewService: RecordLockFormViewService, angularDataService: AngularDataService,

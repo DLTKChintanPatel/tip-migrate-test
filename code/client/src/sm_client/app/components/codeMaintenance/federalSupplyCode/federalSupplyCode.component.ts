@@ -17,14 +17,14 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
     ]
   })
 export class FederalSupplyCode extends BaseComponentController implements OnInit, OnDestroy{
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: FederalSupplyCodeDomain,
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: FederalSupplyCodeDomain;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

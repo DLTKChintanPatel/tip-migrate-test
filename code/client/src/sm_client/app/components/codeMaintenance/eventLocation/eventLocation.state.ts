@@ -4,7 +4,7 @@ import { EventLocation } from './eventLocation.component';
 
 export const eventLocationRoute: Route = {
   path: 'eventlocation',
-  component: EventLocation,
+  component: EventLocation;
   children: [] // Abstract state converted to parent route with children
 };
 

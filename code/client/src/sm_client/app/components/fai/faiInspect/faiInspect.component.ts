@@ -45,25 +45,25 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         FormsModule,
         TipAttachmentBarComponent,
         PartNumberFindFormComponent,
-        StandardTextFindFormComponent,
+        StandardTextFindFormComponent;
         TipZoomMemoFormComponent
     ],})
 
 export class FaiInspectComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {
-    userCanEdit: boolean,
-    userViewOnly: boolean,
-    turnOffPartRev: boolean,
-    turnOffComplete: boolean,
-    opCodeRequired: boolean,
-    noReview: boolean,
-    faiScopeAttachSettings: TipAttachmentSettings,
-    focusId: string,
-    validData: boolean,
+    userCanEdit: boolean;
+    userViewOnly: boolean;
+    turnOffPartRev: boolean;
+    turnOffComplete: boolean;
+    opCodeRequired: boolean;
+    noReview: boolean;
+    faiScopeAttachSettings: TipAttachmentSettings;
+    focusId: string;
+    validData: boolean;
     savedDataWarningMsgs: string[][] = [];
-    ynSelect: string,
-    goingToStateWithoutSaving: string,
-    zoomElement: TipQaUiElement,
-    linkedNCExist: boolean,
+    ynSelect: string;
+    goingToStateWithoutSaving: string;
+    zoomElement: TipQaUiElement;
+    linkedNCExist: boolean;
     prevAttachGrp: number;
 
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
@@ -1316,9 +1316,9 @@ export class FaiInspectComponent extends FaiCommonController implements OnInit, 
                     attachmentGrp: this.domain.currentRecord.faiScopeAttachGrp,
                     moduleType: faiScopeAttach.settings.moduleType,
                     businessUnit: faiScopeAttach.settings.businessUnit,
-                    paramTypeCode: null,
+                    paramTypeCode: null;
                     partAssetNum: this.domain.currentRecord.partNumber,
-                    critTaskSerial: null,
+                    critTaskSerial: null;
                     attachBarName: "Scope of First Article Inspection",
                     seqSuppNum: this.domain.currentRecord.ipsn? this.domain.currentRecord.ipsn.toString(): null,
                     whereUsedModule: "IP" 

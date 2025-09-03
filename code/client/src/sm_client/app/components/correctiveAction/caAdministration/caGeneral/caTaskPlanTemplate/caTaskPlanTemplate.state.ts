@@ -8,8 +8,8 @@ import { CaTaskPlanTemplate } from "./caTaskPlanTemplate.component";
 
   name: "app.cataskplantemplate",
   url: "/cataskplantemplate",
-  component: CaTaskPlanTemplate,
-  abstract: true,
+  component: CaTaskPlanTemplate;
+  abstract: true;
   params:   {
     "accessType": null,
     "module":     null

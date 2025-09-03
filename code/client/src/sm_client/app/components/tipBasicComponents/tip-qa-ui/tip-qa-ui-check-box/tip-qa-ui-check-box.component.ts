@@ -10,7 +10,7 @@ import { TipQaUiElement } from '../tip-qa-ui.types';
   templateUrl: './tip-qa-ui-check-box.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ],})
 

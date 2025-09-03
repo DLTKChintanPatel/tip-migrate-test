@@ -8,7 +8,7 @@ import { AngularDataService } from "src/sm_client/app/common/dataservice/angular
 import { ProductSubgroupDomain } from "./productSubgroup.domain";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
 export class ProductSubgroupCommonController extends BaseComponentController {
-    navigationService: NavigationService,
+    navigationService: NavigationService;
     domain: ProductSubgroupDomain;
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, productSubgroupDomain, tipSharedService);

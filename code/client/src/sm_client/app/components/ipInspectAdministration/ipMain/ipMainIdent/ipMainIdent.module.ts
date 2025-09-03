@@ -67,7 +67,7 @@ import { LocationFindFormModule } from 'src/sm_client/app/components/common/find
         TipUiSortableModule,
         TipAuditTrailModule,
         LocationFindFormModule,
-        FactoryFindFormModule,
+        FactoryFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

@@ -44,7 +44,7 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
         CommonModule,
         FormsModule,
         TipAttributeDirectivesModule,
-        GridModule,
+        GridModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TipInfoDrilldownModule,

@@ -8,7 +8,7 @@ import {NcEscalation} from './ncEscalation.component';
 
   name: "app.ncescalation",
   url: "/ncescalation",
-  component: NcEscalation,
+  component: NcEscalation;
   abstract: true
 };*/
 

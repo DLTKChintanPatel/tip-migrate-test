@@ -8,7 +8,7 @@ import { ChTypeRelationsComponent } from "./chTypeRelations.component";
 
     name: 'app.chtype.chtyperelations',
     url: '/chtyperelations',
-    component: ChTypeRelationsComponent,
+    component: ChTypeRelationsComponent;
     abstract: true
 }*/
 

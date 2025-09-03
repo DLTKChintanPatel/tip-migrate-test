@@ -18,16 +18,16 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './fracasQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 export class FracasQuery extends FracasCommonController implements OnInit, OnDestroy {
-    fracasQueryService: FracasQueryService,
-    angularDataService: AngularDataService,
-    domain: FracasDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    fracasQueryService: FracasQueryService;
+    angularDataService: AngularDataService;
+    domain: FracasDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor(fracasQueryService: FracasQueryService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {

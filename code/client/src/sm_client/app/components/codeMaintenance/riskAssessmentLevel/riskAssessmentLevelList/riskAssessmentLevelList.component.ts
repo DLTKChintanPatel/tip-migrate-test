@@ -21,21 +21,21 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         GridComponent
     ]
 })
 export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy, AfterViewInit {
-    riskAssessmentLevelListService: RiskAssessmentLevelListService,
-    dataSerice: AngularDataService,
-    domain: RiskAssessmentLevelDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    riskAssessmentLevelListService: RiskAssessmentLevelListService;
+    dataSerice: AngularDataService;
+    domain: RiskAssessmentLevelDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    riskAssessmentLevelGridHelper: GridHelper,
-    riskAssessmentLevelGridConfig: TipGridConfig<GRiskAssessmentLevel>,
-    riskAssessmentLevelGridDataSource: TipGridDataSource<GRiskAssessmentLevel>,
-    mdRiskAssessmentLevelListGenericName: string,
+    riskAssessmentLevelGridHelper: GridHelper;
+    riskAssessmentLevelGridConfig: TipGridConfig<GRiskAssessmentLevel>;
+    riskAssessmentLevelGridDataSource: TipGridDataSource<GRiskAssessmentLevel>;
+    mdRiskAssessmentLevelListGenericName: string;
     mdRiskAssessmentLevelListGridContainer: string;
 
     constructor(riskAssessmentLevelListService: RiskAssessmentLevelListService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -101,7 +101,7 @@ export class RiskAssessmentLevelList extends RiskAssessmentLevelCommonController
             e.component.beginUpdate();
             superOnContentReady(e);
             this.riskAssessmentLevelGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.riskAssessmentLevelGridDataSource.applyFilterAndSortingChanges(e.component, {

@@ -8,7 +8,7 @@ import {RiskAssessmentLevel} from './riskAssessmentLevel.component';
 
   name: "app.mdriskassessmentlevel",
   url: "/mdriskassessmentlevel",
-  component: RiskAssessmentLevel,
+  component: RiskAssessmentLevel;
   abstract: true
 };*/
 

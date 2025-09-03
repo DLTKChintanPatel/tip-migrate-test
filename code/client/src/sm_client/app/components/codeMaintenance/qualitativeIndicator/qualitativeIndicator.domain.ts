@@ -15,19 +15,19 @@ export type QualitativeIndicatorDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class QualitativeIndicatorDomain extends EventQueueService<QualitativeIndicatorDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<SrQICCodes, QualitativeIndicatorDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (SrQICCodes) [],
-    recordEdited: boolean,
-    currentSelectedRecord: SrQICCodes,
+    recordEdited: boolean;
+    currentSelectedRecord: SrQICCodes;
     originalGridData: (SrQICCodes) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean; qicCode: string; qicDesc: string;};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -49,8 +49,8 @@ export class QualitativeIndicatorDomain extends EventQueueService<QualitativeInd
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             qicCode: "",
             qicDesc: ""
 
@@ -159,7 +159,7 @@ export class QualitativeIndicatorDomain extends EventQueueService<QualitativeInd
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             qicCode: "",
             qicDesc: ""

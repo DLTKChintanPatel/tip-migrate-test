@@ -24,7 +24,7 @@ import { DownloadModuleTypeSettingsModule } from '../../../downloadModuleTypeSet
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         SnParamsHistListModule,

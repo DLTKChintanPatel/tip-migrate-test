@@ -15,12 +15,12 @@ import {
     templateUrl: './spcParametersControl.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })
 export class SpcParametersControl extends SpcParametersCommonController implements OnInit, OnDestroy {
-    domain: SpcParametersDomain,
+    domain: SpcParametersDomain;
     loginIdFor: string;
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
 

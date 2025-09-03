@@ -19,15 +19,15 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 	templateUrl: './criteriaStatusQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ],  })
 export class CriteriaStatusQuery extends CriteriaStatusCommonController implements OnInit, OnDestroy {
-    criteriaStatusQueryService: CriteriaStatusQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CriteriaStatusDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    criteriaStatusQueryService: CriteriaStatusQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CriteriaStatusDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     constructor(criteriaStatusQueryService: CriteriaStatusQueryService, angularDataService: AngularDataService, 

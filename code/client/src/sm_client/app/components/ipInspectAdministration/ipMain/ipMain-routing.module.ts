@@ -20,7 +20,7 @@ import { IpMainList } from './ipMainList/ipMainList.component';
 const routes: Routes = [
   {
     path: '',
-    component: IpMainComponent,
+    component: IpMainComponent;
     children: [
       {
         path: '',
@@ -29,7 +29,7 @@ const routes: Routes = [
       },
       {
         path: 'serial',
-        component: IpMainSerial,
+        component: IpMainSerial;
         data: { 
           title: 'IP Main Serial',
           breadcrumb: 'Serial'
@@ -37,7 +37,7 @@ const routes: Routes = [
       },
       {
         path: 'identification',
-        component: IpMainIdent,
+        component: IpMainIdent;
         data: { 
           title: 'IP Main Identification',
           breadcrumb: 'Identification'
@@ -45,7 +45,7 @@ const routes: Routes = [
       },
       {
         path: 'list',
-        component: IpMainList,
+        component: IpMainList;
         data: { 
           title: 'IP Main List',
           breadcrumb: 'List'

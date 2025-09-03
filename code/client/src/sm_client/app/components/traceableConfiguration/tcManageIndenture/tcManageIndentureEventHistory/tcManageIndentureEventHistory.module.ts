@@ -20,7 +20,7 @@ import { LogEventsViewEventModule } from "src/sm_client/app/components/logEvents
         FormsModule,
         GridModule,
         LogEventsLogEventModule,
-        LogEventsViewEventModule,
+        LogEventsViewEventModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

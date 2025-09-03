@@ -24,16 +24,16 @@ import { FormsModule } from '@angular/forms';
     imports: [
         FormsModule,
         GenericCodeMaintenanceQueryComponent,
-        ProjectFindFormComponent,
+        ProjectFindFormComponent;
         GenericCodeMaintenanceQueryButtonRowComponent
     ]    
   })
 export class ProjectToProgramRelationQuery extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy {
-    projectToProgramRelationQueryService: ProjectToProgramRelationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ProjectToProgramRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    projectToProgramRelationQueryService: ProjectToProgramRelationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ProjectToProgramRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

@@ -18,7 +18,7 @@ import { TipQaUiCheckBoxModule } from "./tip-qa-ui-check-box/tip-qa-ui-check-box
     imports: [
         FormsModule,
         TipTrimSpaceModule,
-        CommonModule,
+        CommonModule;
         // BrowserModule removed - CommonModule is sufficient for feature modules
         TipQaUiLabelModule,
         TipAttributeDirectivesModule,

@@ -17,21 +17,21 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 	templateUrl: './tmJobTypeFormView.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
   })
 
   export class TmJobTypeFormView extends TmJobTypeCommonController implements OnInit, OnDestroy {
-    tmJobTypeFormViewService: TmJobTypeFormViewService,
-    domain: TmJobTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    record: TmJobCode,
-    vari: any[],
-    readOnly: boolean,
-    segmentRecord: any,
-    viewOnly: boolean,
+    tmJobTypeFormViewService: TmJobTypeFormViewService;
+    domain: TmJobTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    record: TmJobCode;
+    vari: any[];
+    readOnly: boolean;
+    segmentRecord: any;
+    viewOnly: boolean;
     dataChanged: boolean;
     constructor(tmJobTypeFormViewService: TmJobTypeFormViewService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,

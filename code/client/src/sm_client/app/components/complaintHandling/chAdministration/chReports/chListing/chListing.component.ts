@@ -26,48 +26,48 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 	templateUrl: './chListing.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         TipDownloadFileComponent,        TipDateFieldModule,        FormsModule
     ]    
 })
 export class ChListing extends ChReportsCommonController implements OnInit, OnDestroy {
 
-    chListingService: ChListingService,
-    statusList: statusType[],
-    openStati: string[],
-    chTypeListAll: ChType[],
-    chTypeListActive: ChType[],
-    chType: string[],
-    chTypes: ChType[],
-    status: string[],
-    chNumberMRUValues: string[],
-    partNumberMRUValues: string[],
-    customerMRUValues: string[],
-    includeInactive: boolean,
-    toDate: Date,
-    fromDate: Date,
-    groupBy: string,
-    partNumber: string,
-    customer: string,
-    assignedTo: string,
-    department: string,
-    showSql: boolean,
-    showChNumberRead: boolean,
+    chListingService: ChListingService;
+    statusList: statusType[];
+    openStati: string[];
+    chTypeListAll: ChType[];
+    chTypeListActive: ChType[];
+    chType: string[];
+    chTypes: ChType[];
+    status: string[];
+    chNumberMRUValues: string[];
+    partNumberMRUValues: string[];
+    customerMRUValues: string[];
+    includeInactive: boolean;
+    toDate: Date;
+    fromDate: Date;
+    groupBy: string;
+    partNumber: string;
+    customer: string;
+    assignedTo: string;
+    department: string;
+    showSql: boolean;
+    showChNumberRead: boolean;
     domain: ChReportsDomain;
 
-    loginIdFindFormComponent: LoginIdFindFormComponent,
-    customerFindFormComponent: CustomerFindFormComponent,
-    partNumberFindFormComponent: PartNumberFindFormComponent,
-    departmentFindFormComponent: DepartmentFindFormComponent,
+    loginIdFindFormComponent: LoginIdFindFormComponent;
+    customerFindFormComponent: CustomerFindFormComponent;
+    partNumberFindFormComponent: PartNumberFindFormComponent;
+    departmentFindFormComponent: DepartmentFindFormComponent;
     findFormLoaded: { 
-        loginId: boolean,
-        partNumber: boolean,
-        customer: boolean,
+        loginId: boolean;
+        partNumber: boolean;
+        customer: boolean;
         department: boolean
     } = {
-        loginId: false,
-        partNumber: false,
-        customer: false,
+        loginId: false;
+        partNumber: false;
+        customer: false;
         department: false
     }
 
@@ -256,7 +256,7 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
 
     validate() {
         let result = {
-            success: true,
+            success: true;
             messages: []
         };
         if (!this.chType || this.chType.length < 1) {
@@ -372,7 +372,7 @@ export class ChListing extends ChReportsCommonController implements OnInit, OnDe
 }
 
 type statusType = {
-    id: string,
+    id: string;
     display: string
 }
 

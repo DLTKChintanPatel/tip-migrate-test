@@ -88,35 +88,34 @@ export interface QueryDataType {
   })
   
 export class MotdDomain extends EventQueueService<MotdDomainEventTypes, any> implements DomainInterface{
-    businessUnit: string,
-    active: boolean,
-    includeChild: boolean,
-    queryData: QueryDataType,
-    userData: QueryDataType,
-    recordEdited: boolean,
-    newRecord: boolean,
-    saveDataDisable: boolean,
-    originalGridData: ExtendedGMotd[],
-    currentMotdGridResults: ExtendedGMotd[],
-    accessType: string,
-    readOnly: boolean,
-    assetTypeStockRoomList: string[],
-    gtAccessList: AcGtAccess[],
-    hideCheckAllBtn: boolean,
-    booleanFields: string[],
-    booleanExtFields: string[],
-    selectedRow: ExtendedGMotd,
-    motdListGridData: ExtendedGMotd[],
-    currentRecordIndex: number,
-    queryMotdTitle: string,
-    queryMotdDateExpire: string,
-    mapSource: any,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    customTabSettings: CustomTabInfoListSettings,
-    tabInfoList: TabInfo[],
-    motdDetailsAttachmentBarComponent: TipAttachmentBarComponent,
-    
+    businessUnit: string;
+    active: boolean;
+    includeChild: boolean;
+    queryData: QueryDataType;
+    userData: QueryDataType;
+    recordEdited: boolean;
+    newRecord: boolean;
+    saveDataDisable: boolean;
+    originalGridData: ExtendedGMotd[];
+    currentMotdGridResults: ExtendedGMotd[];
+    accessType: string;
+    readOnly: boolean;
+    assetTypeStockRoomList: string[];
+    gtAccessList: AcGtAccess[];
+    hideCheckAllBtn: boolean;
+    booleanFields: string[];
+    booleanExtFields: string[];
+    selectedRow: ExtendedGMotd;
+    motdListGridData: ExtendedGMotd[];
+    currentRecordIndex: number;
+    queryMotdTitle: string;
+    queryMotdDateExpire: string;
+    mapSource: any;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    customTabSettings: CustomTabInfoListSettings;
+    tabInfoList: TabInfo[];
+    motdDetailsAttachmentBarComponent: TipAttachmentBarComponent;
     constructor () {
         super();
         this.clear();

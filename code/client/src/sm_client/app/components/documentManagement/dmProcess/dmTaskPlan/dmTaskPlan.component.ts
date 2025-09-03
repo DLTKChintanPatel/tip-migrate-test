@@ -59,7 +59,7 @@ import { ReasonDateExtendedModalClosedEvent, TipTaskPlanCommonComponent } from '
         GridComponent,
         TipAttachmentBarComponent,
         TipZoomMemoFormComponent,
-        DmTaskCodeFindFormComponent,
+        DmTaskCodeFindFormComponent;
         TipTaskPlanCommonComponent
     ],})
 export class DmTaskPlanComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -74,9 +74,9 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     @ViewChild("resultsAttachment") resultsAttachment: TipAttachmentBarComponent;
     @ViewChild("dmTaskPlanCode") dmTaskPlanCode: TipAttachmentBarComponent;
     @ViewChild("dmTaskTemplateCodeAttachment") dmTaskTemplateCodeAttachment: TipAttachmentBarComponent;
-	dispoTaskInsAttachSettings: TipAttachmentSettings,
-	taskResultsAttachSettings: TipAttachmentSettings,
-	dmTaskPlanCodeAttachSettings: TipAttachmentSettings,
+	dispoTaskInsAttachSettings: TipAttachmentSettings;
+	taskResultsAttachSettings: TipAttachmentSettings;
+	dmTaskPlanCodeAttachSettings: TipAttachmentSettings;
 	dmTaskTemplateCodeAttachSettings: TipAttachmentSettings;
 
     @ViewChild("taskPlanComments") taskPlanComments: DxHtmlEditorComponent;
@@ -94,48 +94,48 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         this.taskPlanCommon.componentSetter(element);
     }
 
-	fromState: string,
+	fromState: string;
 	dmTaskPlanGridContainer: string = 'dmTaskPlanGridContainer';
 	dmTaskCodesGridContainer: string = 'dmTaskCodesGridContainer';
 	taskPlanTemplateUpperGridContainer: string = 'taskPlanTemplateUpperGridContainer';
 	taskPlanTemplateLowerGridContainer: string = 'taskPlanTemplateLowerGridContainer';
 	dmTaskPlanGridGenericName: string = 'dmtaskplan';
 	canCompleteReopen: boolean = true;
-	recordIsViewOnly: boolean,
-	gridCanEdit: boolean,
+	recordIsViewOnly: boolean;
+	gridCanEdit: boolean;
 	isRowUpdated: boolean = false;
 	currentRowIsReadOnly: boolean = false;
 	selectTask: boolean = false;
 	addDeleteDisable: boolean = false;
 	reSeqDisable: boolean = false;
 	dmRecordLocked: boolean = false;
-	taskElement: TipQaUiElement,
-	taskResultElement: TipQaUiElement,
-	dmData: ExtendedDmData,
-	dmPwAdmin: DmPwadmin,
-	dmType: DmType,
-	dmTaskCodeList: GTaskCode[],
-	dmTaskPlanGridConfig: TipGridConfig<GTaskPlanDTO>,
+	taskElement: TipQaUiElement;
+	taskResultElement: TipQaUiElement;
+	dmData: ExtendedDmData;
+	dmPwAdmin: DmPwadmin;
+	dmType: DmType;
+	dmTaskCodeList: GTaskCode[];
+	dmTaskPlanGridConfig: TipGridConfig<GTaskPlanDTO>;
 	dmTaskPlanGridData: GTaskPlanDTO[] = [];
-	selectedRowIndex: number,
-	taskPlanText: string,
-	resultsText: string,
-    taskPlanTemplates: GTaskPlanTemplateDTO[],
-    taskPlanTemplateLower: GTaskPlanTemplateLowerDetailsDTO[],
-    dmTaskCodesGridData: GTaskCode[],
-    dmTaskCodesGridConfig: TipGridConfig<GTaskCode>,
-    dmTaskCodeText: string,
-    taskPlanTemplateUpperGridConfig: TipGridConfig<GTaskPlanTemplateDTO>,
-    taskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>,
-    dmTaskTemplateCodeText: string,
-    zoomElement: TipQaUiElement,
-    gridKey: GTaskPlanDTO,
-    taskPlanGridDataCopy: GTaskPlanDTO[],
-    dateExtendedRecordIndex: number,
-    reasonDateExtended: string,
-    isSaveButtonClicked: boolean,
+	selectedRowIndex: number;
+	taskPlanText: string;
+	resultsText: string;
+    taskPlanTemplates: GTaskPlanTemplateDTO[];
+    taskPlanTemplateLower: GTaskPlanTemplateLowerDetailsDTO[];
+    dmTaskCodesGridData: GTaskCode[];
+    dmTaskCodesGridConfig: TipGridConfig<GTaskCode>;
+    dmTaskCodeText: string;
+    taskPlanTemplateUpperGridConfig: TipGridConfig<GTaskPlanTemplateDTO>;
+    taskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>;
+    dmTaskTemplateCodeText: string;
+    zoomElement: TipQaUiElement;
+    gridKey: GTaskPlanDTO;
+    taskPlanGridDataCopy: GTaskPlanDTO[];
+    dateExtendedRecordIndex: number;
+    reasonDateExtended: string;
+    isSaveButtonClicked: boolean;
     isRowFocusedAfterWarning: boolean = false;
-    islastSelectedTypeOpen: boolean,
+    islastSelectedTypeOpen: boolean;
     editableColumns: string[] = [];
 
 	constructor(private dmTaskPlanService: DmTaskPlanService, dmProcessDomain: DmProcessDomain, dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, private router: Router) {
@@ -301,7 +301,7 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
     getTaskPlanGridConfig() {
         const params: TaskPlanUtilParamsType<DmTaskPlanComponent> = {
-			parentComponent: this,
+			parentComponent: this;
 			module: "DM",
 			container: this.dmTaskPlanGridContainer,
 			gridCanEdit: this.gridCanEdit,
@@ -1184,10 +1184,10 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
         let supplierRestObj: any = this.getSupplieRestObj();
         this.domain.reassignFindFormSettings = {
             fromModule: "LOGIN_OR_APPROVAL_GROUP",
-            parentType: null,
-            showCCLoginFld: false,
-            supplierRestObj: supplierRestObj,
-            context: this,
+            parentType: null;
+            showCCLoginFld: false;
+            supplierRestObj: supplierRestObj;
+            context: this;
             approvalOnly: false
         }
         this.domain.reassignFindForm.loadComponent().then(element => {

@@ -13,11 +13,11 @@ import { DmTypeService } from '../dmType.service';
     templateUrl: './dmTypeIntegration.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ],  })
 export class DmTypeIntegration extends DmTypeCommonController implements OnInit, OnDestroy  {
-    nmpOptions: string[],
+    nmpOptions: string[];
     screenIsViewOnly: boolean;
 
    constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 

@@ -34,13 +34,13 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         CommonModule,
         TipDateFieldModule,
         FormsModule,
-        TipDownloadFileComponent,
+        TipDownloadFileComponent;
         StockRoomFindFormComponent
     ]
 })
 export class GtPMSchedule extends BaseComponentController implements OnInit, OnDestroy{
-    record: QueryValues,
-    workCenterMRUValues: string[],
+    record: QueryValues;
+    workCenterMRUValues: string[];
     reportType: ReportType = {};
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
@@ -318,7 +318,7 @@ export class GtPMSchedule extends BaseComponentController implements OnInit, OnD
 }
 
 export type ReportType = {
-    value?: string,
+    value?: string;
     text?: string
 }
 

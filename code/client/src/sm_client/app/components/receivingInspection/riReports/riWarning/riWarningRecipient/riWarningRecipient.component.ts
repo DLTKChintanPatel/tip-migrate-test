@@ -28,32 +28,32 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         LoginIdFindFormComponent
     ]})
 export class RiWarningRecipient extends RiWarningCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: RiWarningDomain,
-    riWarningRecipientService: RiWarningRecipientService,
-    messageDialogBoxService: MessageDialogBoxService,
-    isCreatingNewRecipient: boolean,
-    isDataModified: boolean,
-    selectedRelationIndex: number,
-    isScreenReadOnly: boolean,
-    originalGridData: FindFormLoginIdDTO[],
+    domain: RiWarningDomain;
+    riWarningRecipientService: RiWarningRecipientService;
+    messageDialogBoxService: MessageDialogBoxService;
+    isCreatingNewRecipient: boolean;
+    isDataModified: boolean;
+    selectedRelationIndex: number;
+    isScreenReadOnly: boolean;
+    originalGridData: FindFormLoginIdDTO[];
     btnState: { [key: string]: any};
-    tRIWarningOptions: TRIWarningOptions,
-    queryData: AgentInfoDTO,
-    selectedRelation: FindFormLoginIdDTO,
-    selectedRecordIndex: number,
+    tRIWarningOptions: TRIWarningOptions;
+    queryData: AgentInfoDTO;
+    selectedRelation: FindFormLoginIdDTO;
+    selectedRecordIndex: number;
     selectedRelationOriginalData: FindFormLoginIdDTO;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
     
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    gridContainer: string,
-    gridGenericName: string,
-    gridData: FindFormLoginIdDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<FindFormLoginIdDTO>,
+    gridContainer: string;
+    gridGenericName: string;
+    gridData: FindFormLoginIdDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<FindFormLoginIdDTO>;
     gridDataSource: TipGridDataSource<any>;
 
     constructor(riWarningRecipientService: RiWarningRecipientService, riWarningDomain: RiWarningDomain, 

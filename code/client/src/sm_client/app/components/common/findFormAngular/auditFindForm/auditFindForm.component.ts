@@ -44,7 +44,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         ProjectFindFormComponent,
         PartGroupFindFormComponent,
         SupplierFindFormComponent,
-        PartNumberFindFormComponent,
+        PartNumberFindFormComponent;
         CommodityFindFormComponent
     ]
 })
@@ -54,10 +54,10 @@ export class AuditFindFormComponent implements OnInit {
     @Input() moduleType: string;
     @Output() onOkClicked= new EventEmitter<AuditFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<AuditFindFormDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

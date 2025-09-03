@@ -23,17 +23,17 @@ import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule,
+        FormsModule;
         TipAttachmentBarComponent
     ]    
   })
 export class ApqTypeComments extends ApqTypeCommonController implements OnInit, OnDestroy {
-    apqTypeCommentsService: ApqTypeCommentsService,
-    apqTypeService: ApqTypeService,
-    domain: ApqTypeDomain,
+    apqTypeCommentsService: ApqTypeCommentsService;
+    apqTypeService: ApqTypeService;
+    domain: ApqTypeDomain;
     angularDataService: AngularDataService;
     @ViewChild("apqTypeCommentsEditor") apqTypeCommentsEditorComponent: DxHtmlEditorComponent;
-    apqTypeAttachmentSettings: TipAttachmentSettings,
+    apqTypeAttachmentSettings: TipAttachmentSettings;
     loading: boolean;
 
     @ViewChild("apqTypeCommentsAttachments") apqTypeAttachment: TipAttachmentBarComponent;

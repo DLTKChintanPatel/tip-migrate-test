@@ -26,15 +26,15 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         CommonModule,
         RouterModule,
         FormsModule,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         DownloadModuleTypeSettingsComponent
     ]
 })
 export class RiParameters extends RiParametersCommonController implements OnInit, OnDestroy{
-    riParametersService: RiParametersService,
-    angularDataService: AngularDataService,
-    domain: RiParametersDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    riParametersService: RiParametersService;
+    angularDataService: AngularDataService;
+    domain: RiParametersDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;	

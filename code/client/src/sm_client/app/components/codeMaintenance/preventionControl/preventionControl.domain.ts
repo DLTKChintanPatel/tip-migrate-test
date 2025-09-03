@@ -15,28 +15,28 @@ export type PreventionControlDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class PreventionControlDomain extends EventQueueService<PreventionControlDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<FmePreventionControl, PreventionControlDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (FmePreventionControl) [],
-    recordEdited: boolean,
-    currentSelectedRecord: FmePreventionControl,
+    recordEdited: boolean;
+    currentSelectedRecord: FmePreventionControl;
     originalGridData: (FmePreventionControl) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: {
-        usingChildren: boolean,
-        active: boolean,
+        usingChildren: boolean;
+        active: boolean;
         [key: string]: any;
     };
     userData: {
-        usingChildren: boolean,
-        active: boolean,
+        usingChildren: boolean;
+        active: boolean;
         [key: string]: any;
     };
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -57,13 +57,13 @@ export class PreventionControlDomain extends EventQueueService<PreventionControl
 
     clear () {
         this.queryData = {
-            usingChildren: false,
-            active: true,
+            usingChildren: false;
+            active: true;
             preventionControl: null
         };
         this.userData = {
-            usingChildren: false,
-            active: true,
+            usingChildren: false;
+            active: true;
             preventionControl: null
         };
         this.recordEdited = false;
@@ -171,8 +171,8 @@ export class PreventionControlDomain extends EventQueueService<PreventionControl
 
     clearQueryData(){
         this.queryData = {
-            usingChildren: false,
-            active: true,
+            usingChildren: false;
+            active: true;
             preventionControl: null
         };
     }

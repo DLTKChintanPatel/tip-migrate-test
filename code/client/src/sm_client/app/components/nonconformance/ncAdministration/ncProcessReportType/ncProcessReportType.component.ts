@@ -18,16 +18,16 @@ import {NcProcessReportTypeRequestDTO} from "src/sm_client/app/common/dataservic
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]    
   })
 export class NcProcessReportType extends NcProcessReportTypeCommonController implements OnInit, OnDestroy{
-    ncProcessReportTypeService: NcProcessReportTypeService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: NcProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    ncProcessReportTypeService: NcProcessReportTypeService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: NcProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     constructor(ncProcessReportTypeService: NcProcessReportTypeService, angularDataService: AngularDataService,

@@ -85,36 +85,36 @@ export interface IPInspectionResponseDTOExtended extends Omit<IPInspectionRespon
     providedIn: "root"
 })
 export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDomainEvents> implements DomainInterface {
-    stateToReturn: string,
-    sessionSn: number,
-    ipsn: number,
-    defaultIptype: BasicDropdownElement[],
-    externalDomain: ShopFloorExecutionDomain,
+    stateToReturn: string;
+    sessionSn: number;
+    ipsn: number;
+    defaultIptype: BasicDropdownElement[];
+    externalDomain: ShopFloorExecutionDomain;
     memoMap: Map<string, string>;
-    showIpInspectHeader: boolean,
-    isStateFromIpUIConfig: boolean,
-    ipType: any,
-    inspectDetails: IPInspectionResponseDTOExtended,
-    origDetails: IPInspectionResponseDTOExtended,
-    ipSelectRow: IPInspectRecord,
-    originalIpSelectRow: IPInspectRecord,
-    savedDataWarningMsgs: string[][],
-    ipInspectListGridData: IPInspectRecord[],
-    flagChange: boolean,
-    lockedSn: number,
-    ncPwAdmin: any,
-    ipSetup: IpSetup,
-    isShopFloorIP: boolean,
-    queryCheckBoxData: any,
-    allSelectedListRows: any[],
-    ncHoldStatusWorkflow: boolean,
+    showIpInspectHeader: boolean;
+    isStateFromIpUIConfig: boolean;
+    ipType: any;
+    inspectDetails: IPInspectionResponseDTOExtended;
+    origDetails: IPInspectionResponseDTOExtended;
+    ipSelectRow: IPInspectRecord;
+    originalIpSelectRow: IPInspectRecord;
+    savedDataWarningMsgs: string[][];
+    ipInspectListGridData: IPInspectRecord[];
+    flagChange: boolean;
+    lockedSn: number;
+    ncPwAdmin: any;
+    ipSetup: IpSetup;
+    isShopFloorIP: boolean;
+    queryCheckBoxData: any;
+    allSelectedListRows: any[];
+    ncHoldStatusWorkflow: boolean;
     validationMap: Map<string, any>;
-    processCodeByOperationStep: any,
-    recordLockStatusMessage: string,
-    currentIpInspectInspectionGridData: InspectionSaveCritDTO[],
-    selectedCriteria: InspectionSaveCritDTO,
-    selectedRowIndex: number,
-    ipInspectInspectionGridData: InspectionSaveCritDTO[],
+    processCodeByOperationStep: any;
+    recordLockStatusMessage: string;
+    currentIpInspectInspectionGridData: InspectionSaveCritDTO[];
+    selectedCriteria: InspectionSaveCritDTO;
+    selectedRowIndex: number;
+    ipInspectInspectionGridData: InspectionSaveCritDTO[];
     displayLabelID: {
         "workOrder": string,
         "ncRecNum": string,
@@ -139,39 +139,39 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
         "siteCode": string
     };
 
-    isStateFromCaUIConfig: boolean,
-    userData: any,
-    IPAccess: string,
-    lockedByOther: boolean,
-    ipPwadmin: any,
-    ipInspectMessage: string,
-    ipInspectYesNoMessage: string,
-    lookupObj: any,
-    ipDto: any,
-    ipTypes: IpType[],
-    ignoreUrl: boolean,
-    part: any,
-    locus: string,
-    woInfo: any,
-    alreadyWarnedForClockOn: boolean,
-    isSkipDone: boolean,
-    currentIpGridResults: IPInspectRecord[],
-    currentIpRecordIndex: number,
-    operation: any,
-    step: any,
-    currentOperationInfo: any,
-    selectedWorkOrderData: any,
-    selectedWorkOrderDatarouteRev: any,
-    sfePwAdmin: SfePwadmin,
-    newNcFromIP: any,
-    allAttachmentBars: TipAttachmentBarComponent[],
+    isStateFromCaUIConfig: boolean;
+    userData: any;
+    IPAccess: string;
+    lockedByOther: boolean;
+    ipPwadmin: any;
+    ipInspectMessage: string;
+    ipInspectYesNoMessage: string;
+    lookupObj: any;
+    ipDto: any;
+    ipTypes: IpType[];
+    ignoreUrl: boolean;
+    part: any;
+    locus: string;
+    woInfo: any;
+    alreadyWarnedForClockOn: boolean;
+    isSkipDone: boolean;
+    currentIpGridResults: IPInspectRecord[];
+    currentIpRecordIndex: number;
+    operation: any;
+    step: any;
+    currentOperationInfo: any;
+    selectedWorkOrderData: any;
+    selectedWorkOrderDatarouteRev: any;
+    sfePwAdmin: SfePwadmin;
+    newNcFromIP: any;
+    allAttachmentBars: TipAttachmentBarComponent[];
     savedDataConfirmMsgs: Array<string>[];
     ncWorkFlowStatus = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
     tipSfeClockComponent = new LazyLoadedChildHelper<TipSfeClockComponent>();
-    assigned: string[],
-    unassigned: string[],
-    focusId: string,
-    eventScope: string,
+    assigned: string[];
+    unassigned: string[];
+    focusId: string;
+    eventScope: string;
     ipDtoOrig: any;
     processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -197,23 +197,23 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     alternatePartFindForm = new LazyLoadedChildHelper<AlternatePartFindFormComponent>();
     ipTypeFindForm = new LazyLoadedChildHelper<IpTypeFindFormComponent>();
-    preventIPInspectionCreation: boolean,
-    preventIPInspectionCompletion: boolean,
-    clockState: any,
-    sfeOperation: ShopFloorOperationInfo,
-    qfQuery: QueryBuilderQueryType,
-    lastQuery: QueryBuilderQueryType,
-    ipSkipLotModal: ElementRef,
-    ipCreateModal: ElementRef,
-    historyModal: ElementRef,
-    ipTraceabilityModal: ElementRef,
-    dataGrid: GridComponent,
-    gridSettings: any,
+    preventIPInspectionCreation: boolean;
+    preventIPInspectionCompletion: boolean;
+    clockState: any;
+    sfeOperation: ShopFloorOperationInfo;
+    qfQuery: QueryBuilderQueryType;
+    lastQuery: QueryBuilderQueryType;
+    ipSkipLotModal: ElementRef;
+    ipCreateModal: ElementRef;
+    historyModal: ElementRef;
+    ipTraceabilityModal: ElementRef;
+    dataGrid: GridComponent;
+    gridSettings: any;
     ipInspectListGridDataSource: TipGridDataSource<IPInspectRecord>;
-    createElementComponentList: QueryList<TipQaUiComponent>,
-    ipTraceGrid: GridComponent,
-    editClosedComment: string,
-    stepQty: number,
+    createElementComponentList: QueryList<TipQaUiComponent>;
+    ipTraceGrid: GridComponent;
+    editClosedComment: string;
+    stepQty: number;
     ipStatus: Map<string, string> = new Map();
     topicSubscribers: any[] = [];
     isRecordRefreshing: boolean = false;

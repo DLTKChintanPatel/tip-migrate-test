@@ -26,16 +26,16 @@ import { Router } from '@angular/router';
         GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent,
-    FormsModule,
+    FormsModule;
         TipAttachmentBarComponent
     ]
   })
 export class TraceableElementTransactions extends BaseComponentController {
-    traceableElementTransactionsService: TraceableElementTransactionsService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: TraceableElementTransactionsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    traceableElementTransactionsService: TraceableElementTransactionsService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: TraceableElementTransactionsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

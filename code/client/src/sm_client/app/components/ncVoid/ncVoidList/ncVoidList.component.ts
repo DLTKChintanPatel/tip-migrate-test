@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     
   })
 export class NcVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    ncVoidListService: NcVoidListService,
-    domain: NcVoidDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    ncVoidListService: NcVoidListService;
+    domain: NcVoidDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcVoidDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(ncVoidListService: NcVoidListService, angularDataService: AngularDataService,
-        ncVoidDomain: NcVoidDomain,
+        ncVoidDomain: NcVoidDomain;
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("ncVoidList", angularDataService, navigationService, ncVoidDomain, tipSharedService);
 

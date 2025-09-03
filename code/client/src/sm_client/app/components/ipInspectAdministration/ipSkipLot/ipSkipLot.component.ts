@@ -22,17 +22,17 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]    
 })
 export class IpSkipLotComponent extends IpSkipLotCommonController implements OnInit, OnDestroy {
-    domain: IpSkipLotDomain,
-    vari: any[],
-    scope: any,
-    ipSkipLotPk: any,
-    businessUnit: string,
-    messageDialogBoxService: MessageDialogBoxService,
+    domain: IpSkipLotDomain;
+    vari: any[];
+    scope: any;
+    ipSkipLotPk: any;
+    businessUnit: string;
+    messageDialogBoxService: MessageDialogBoxService;
     prevState: string;
 
     constructor(ipSkipLotDomain: IpSkipLotDomain, tipSharedService: TipSharedService, private ipSkipLotService: IpSkipLotService) {

@@ -20,17 +20,17 @@ import { ProcessCodeListRequestDTO } from 'src/sm_client/app/common/dataservice/
     templateUrl: './processCodeQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 
 export class ProcessCodeQuery extends ProcessCodeCommonController implements OnInit, OnDestroy {
-    processCodeQueryService: ProcessCodeQueryService,
-    angularDataService: AngularDataService,
-    domain: ProcessCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    processCodeQueryService: ProcessCodeQueryService;
+    angularDataService: AngularDataService;
+    domain: ProcessCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor(processCodeQueryService: ProcessCodeQueryService, angularDataService: AngularDataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -67,21 +67,21 @@ export class ProcessCodeQuery extends ProcessCodeCommonController implements OnI
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.userData ={
-            processCode: null,
-            processDesc: null,
-            appliesToAm: null,
-            appliesToCa: null,
-            appliesToIp: null,
-            appliesToNcCreate: null,
-            appliesToNcIdent: null,
-            appliesToSr: null,
-            customerApproval: null,
-            processCategory: null,
-            processIntS: null,
-            processIntSRev: null,
-            processSRev: null,
-            processSpec: null,
-            specialProcess: null,
+            processCode: null;
+            processDesc: null;
+            appliesToAm: null;
+            appliesToCa: null;
+            appliesToIp: null;
+            appliesToNcCreate: null;
+            appliesToNcIdent: null;
+            appliesToSr: null;
+            customerApproval: null;
+            processCategory: null;
+            processIntS: null;
+            processIntSRev: null;
+            processSRev: null;
+            processSpec: null;
+            specialProcess: null;
             usingChildren: false
         };
         this.domain.active = true;

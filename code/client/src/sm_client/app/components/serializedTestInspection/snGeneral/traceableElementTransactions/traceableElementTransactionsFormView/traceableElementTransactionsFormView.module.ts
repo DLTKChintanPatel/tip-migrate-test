@@ -41,7 +41,7 @@ import { CommonModule } from '@angular/common';
         FormsModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,
-        GenericCodeMaintenanceFormViewModule,
+        GenericCodeMaintenanceFormViewModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // Modal component - no routing needed,
         PartNumberFindFormModule,

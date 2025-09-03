@@ -20,19 +20,19 @@ import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoReq
     templateUrl: './chLetterTypeIntroduction.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxHtmlEditorModule,        DxCheckBoxModule,        FormsModule
     ]    
 })
 
 export class ChLetterTypeIntroduction extends ChLetterTypeCommonController implements OnInit, OnDestroy, AfterViewInit{
-    chLetterTypeIntroductionService: ChLetterTypeIntroductionService,
-    angularDataService: AngularDataService,
-    domain: ChLetterTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    memoLoading: boolean,
+    chLetterTypeIntroductionService: ChLetterTypeIntroductionService;
+    angularDataService: AngularDataService;
+    domain: ChLetterTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    memoLoading: boolean;
     memoText: string;
 
     @ViewChild("htmlEditor") htmlEditor: DxHtmlEditorComponent;

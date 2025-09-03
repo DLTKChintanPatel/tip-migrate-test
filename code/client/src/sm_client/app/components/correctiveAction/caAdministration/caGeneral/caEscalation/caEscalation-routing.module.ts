@@ -20,7 +20,7 @@ import { CaEscalationFormView } from './caEscalationFormView/caEscalationFormVie
 const routes: Routes = [
   {
     path: '',
-    component: CaEscalation,
+    component: CaEscalation;
     children: [
       {
         path: '',
@@ -29,7 +29,7 @@ const routes: Routes = [
       },
       {
         path: 'query',
-        component: CaEscalationQuery,
+        component: CaEscalationQuery;
         data: { 
           title: 'CA Escalation Query',
           breadcrumb: 'Query'
@@ -37,7 +37,7 @@ const routes: Routes = [
       },
       {
         path: 'list',
-        component: CaEscalationList,
+        component: CaEscalationList;
         data: { 
           title: 'CA Escalation List',
           breadcrumb: 'List'
@@ -45,7 +45,7 @@ const routes: Routes = [
       },
       {
         path: 'form',
-        component: CaEscalationFormView,
+        component: CaEscalationFormView;
         data: { 
           title: 'CA Escalation Form',
           breadcrumb: 'Form'

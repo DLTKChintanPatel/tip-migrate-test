@@ -23,7 +23,7 @@ import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicCompon
         TipTrimSpaceModule,
         TipInfoDrilldownModule,
         TipQaUiModule,
-        TipUiSortableModule,
+        TipUiSortableModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

@@ -40,17 +40,17 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     imports: [
         CommonModule,
         FormsModule,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         TipZoomMemoFormComponent
     ]
 })
 export class FmeProcessingComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    fmeRecord: ExtendedFmeRecord,
-    processingCommentAttachSettings: TipAttachmentSettings,
-    receiving: boolean,
-    updating: boolean,
-    standardView: TipQaUiElement[],
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
+    fmeRecord: ExtendedFmeRecord;
+    processingCommentAttachSettings: TipAttachmentSettings;
+    receiving: boolean;
+    updating: boolean;
+    standardView: TipQaUiElement[];
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
     sortableOptionsStandardView: TipUiSortableOptions;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;

@@ -9,7 +9,7 @@ import { LoginIdComponent } from "./loginId.component";
 
   name: "app.accesscontrol.loginid",
   url: "/loginid",
-  component: LoginIdComponent,
+  component: LoginIdComponent;
   abstract: true
 };*/
 

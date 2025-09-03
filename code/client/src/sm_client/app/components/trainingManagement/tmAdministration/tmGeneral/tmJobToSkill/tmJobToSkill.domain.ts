@@ -16,25 +16,25 @@ export type TmJobToSkillDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TmJobCode, TmJobToSkillDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (TmJobCode) [],
-    recordEdited: boolean,
-    currentSelectedRecord: TmJobCode,
+    recordEdited: boolean;
+    currentSelectedRecord: TmJobCode;
     originalGridData: (TmJobCode) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: TmJobToSkillQuery; //Add properties, or create a separate type for queryData;
-    userData: TmJobToSkillQuery,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    originalRelationData: any[],
-    usingChildren: boolean,
-    currentSelectedRelation: any,
-    screenReadOnly: boolean,
+    userData: TmJobToSkillQuery;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    originalRelationData: any[];
+    usingChildren: boolean;
+    currentSelectedRelation: any;
+    screenReadOnly: boolean;
     currentTmJobToSkillRelationGridResults: TmJobCodeToSkillLevelRelationDetailsDTO[];
 
     constructor () {
@@ -189,15 +189,15 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
-            jobCode: null,
+            jobCode: null;
             jobCodeDesc: null
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
-            jobCode: null,
+            jobCode: null;
             jobCodeDesc: null
         };
     }
@@ -207,6 +207,6 @@ export class TmJobToSkillDomain extends EventQueueService<TmJobToSkillDomainEven
 type TmJobToSkillQuery = {
     active?: boolean,
     usingChildren?: boolean,
-    jobCode?: string,
+    jobCode?: string;
     jobCodeDesc?: string
 }

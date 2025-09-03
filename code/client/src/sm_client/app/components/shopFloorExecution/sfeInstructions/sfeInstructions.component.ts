@@ -54,38 +54,38 @@ import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         SpecInstComponent
     ]
 })
 export class SfeInstructionsComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    currentIndex: number,
-    allAttachmentBarSettings: TipAttachmentSettings[],
+    currentIndex: number;
+    allAttachmentBarSettings: TipAttachmentSettings[];
     customElementInstData: {[key: string]: any;};
-    instructionData: SFEInstructionDataResponseDTO,
-    dataSegmentSupOverrideViewOverrideGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    dataSegmentSupOverrideGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    sfeTimeLapseInfoGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    sfeTimeLapseInfoGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    instructionData: SFEInstructionDataResponseDTO;
+    dataSegmentSupOverrideViewOverrideGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    dataSegmentSupOverrideGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeTimeLapseInfoGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeTimeLapseInfoGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     materialExpirViewOverrideGridConfig: TipGridConfig<DataSegmentSupOverride | MaterialExpirSupOverride>,
     elementIdToCustomInstElemMap: Map<string, SfeTipQaUiElement[]>;
-    operationCode: string,
-    description: string,
-    stepCode: number,
-    subStepCode: number,
-    mfgComplete: number,
-    acceptedQty: number,
-    ncrQty: number,
+    operationCode: string;
+    description: string;
+    stepCode: number;
+    subStepCode: number;
+    mfgComplete: number;
+    acceptedQty: number;
+    ncrQty: number;
     retrievalMethods: {
         Method: string
     }[];
-    customeDatawarningMessage: string,
-    customElementInstSaveData: SfeSnCustomElementDataDTO[],
+    customeDatawarningMessage: string;
+    customElementInstSaveData: SfeSnCustomElementDataDTO[];
     dataSegmentSupOverrideGridHelper: GridHelper;
 
-    fillElements: any,
-    fillElementsCounter: number,
+    fillElements: any;
+    fillElementsCounter: number;
     stepQty: number;
 
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,

@@ -27,7 +27,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipAttributeDirectivesModule,
         NotificationTemplateFindFormModule,
         DxSelectBoxModule,
-        DxRadioGroupModule,
+        DxRadioGroupModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

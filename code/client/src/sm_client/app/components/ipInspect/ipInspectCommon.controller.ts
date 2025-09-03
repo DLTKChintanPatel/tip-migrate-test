@@ -58,75 +58,75 @@ export class IpInspectCommonController extends BaseComponentController {
 
     //This controller is used by the shopFloorExecution directive.  It just passes the name to shopFloorExecutionController
     //Place any required functionality for shopFloorExecution state in shopFloorExecutionController, not here.
-    myType: any,
-    newRec: any,
-    isInitiating: boolean,
-    hasCustomElement: boolean,
-    validData: boolean,
-    customDataDivArray: any[],
+    myType: any;
+    newRec: any;
+    isInitiating: boolean;
+    hasCustomElement: boolean;
+    validData: boolean;
+    customDataDivArray: any[];
     operationFindFormParams: {};
-    goingToStateWithoutSaving: string,
-    isCustomElementUpdated: boolean,
-    focusId: string,
-    showIpCreateFormValidateMessage: boolean,
-    isFromUIConfig: boolean,
+    goingToStateWithoutSaving: string;
+    isCustomElementUpdated: boolean;
+    focusId: string;
+    showIpCreateFormValidateMessage: boolean;
+    isFromUIConfig: boolean;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    adminDrawerView: any[],
-    standardAuditObjectiveAttachSettings: any,
+    adminDrawerView: any[];
+    standardAuditObjectiveAttachSettings: any;
     findFormLoaded: any = {};
-    iptypeSetFlag: boolean,
+    iptypeSetFlag: boolean;
     createFail: boolean;
 
-    tpTrans: any,
-    validatingSKillLevelValueSn: any,
-    allCreateAttachmentBarSettings: TipAttachmentSettings[],
-    allCreateAttachmentBars: TipAttachmentBarComponent[],
-    ipType: any,
-    workOrderModified: boolean,
-    partNumberModified: boolean,
+    tpTrans: any;
+    validatingSKillLevelValueSn: any;
+    allCreateAttachmentBarSettings: TipAttachmentSettings[];
+    allCreateAttachmentBars: TipAttachmentBarComponent[];
+    ipType: any;
+    workOrderModified: boolean;
+    partNumberModified: boolean;
     clockStatePromise: any;
     //traceable modal
-    traceabilityTitle: string,
-    createMessage: string,
-    ipTraceGridData: any[],
-    dateCode: string,
-    unassigned: string[],
-    lotCode: string,
-    heatCode: string,
-    createView: TipQaUiElement[],
-    traceBySerialGridData: any[],
-    customElementData: any,
-    preventIpCreationForHoldItemMaster: boolean,
-    ipTraceGridContainer: string,
-    workOrderLotInteg: boolean,
-    displayIPInspectList: boolean,
-    displayNCList: boolean,
-    savingNewIpRecord: boolean,
-    lookUpCreateElementById: any,
-    ncGridConfig: TipGridConfig<any>,
-    ipInspectGridConfig: TipGridConfig<any>,
-    ipTraceGridConfig: TipGridConfig<any>,
-    ncGridContainer: string,
-    ncGridData: any[],
-    scrapStatusBySerial: string[],
-    ipInspectGridData: any[],
-    inspectionProcessCodeGridData: any[],
-    ipInspectGridContainer: string,
-    saveFunc: Function,
-    ipInspectMessage: string,
-    ynSelect: string,
-    faiRecs: IpFirstReceipt[],
-    banner: string,
-    ipSkipLotRecord: IpSkipLot,
-    ipSkipLotRecordActual: IpSkipLot,
-    customDataDivArrayforNC: number[],
-    customElementsDataforNC: IpCustomData[],
-    attachmentGrp: number,
-    stepChanged: boolean,
-    previousOpCode: string,
-    previousTypeCode: string,
-    preventIpTypeValiadtion: boolean,
-    showLimitedRecord: boolean,
+    traceabilityTitle: string;
+    createMessage: string;
+    ipTraceGridData: any[];
+    dateCode: string;
+    unassigned: string[];
+    lotCode: string;
+    heatCode: string;
+    createView: TipQaUiElement[];
+    traceBySerialGridData: any[];
+    customElementData: any;
+    preventIpCreationForHoldItemMaster: boolean;
+    ipTraceGridContainer: string;
+    workOrderLotInteg: boolean;
+    displayIPInspectList: boolean;
+    displayNCList: boolean;
+    savingNewIpRecord: boolean;
+    lookUpCreateElementById: any;
+    ncGridConfig: TipGridConfig<any>;
+    ipInspectGridConfig: TipGridConfig<any>;
+    ipTraceGridConfig: TipGridConfig<any>;
+    ncGridContainer: string;
+    ncGridData: any[];
+    scrapStatusBySerial: string[];
+    ipInspectGridData: any[];
+    inspectionProcessCodeGridData: any[];
+    ipInspectGridContainer: string;
+    saveFunc: Function;
+    ipInspectMessage: string;
+    ynSelect: string;
+    faiRecs: IpFirstReceipt[];
+    banner: string;
+    ipSkipLotRecord: IpSkipLot;
+    ipSkipLotRecordActual: IpSkipLot;
+    customDataDivArrayforNC: number[];
+    customElementsDataforNC: IpCustomData[];
+    attachmentGrp: number;
+    stepChanged: boolean;
+    previousOpCode: string;
+    previousTypeCode: string;
+    preventIpTypeValiadtion: boolean;
+    showLimitedRecord: boolean;
     recordLockIsProcessing: boolean = false,
     ipCreationResolveFunc: () => void;
 
@@ -3987,7 +3987,7 @@ export class IpInspectCommonController extends BaseComponentController {
         return new Promise((resolve, reject) => {
             if (this.myType?.useLocationFactoryRel == "T" && lodash.size(factoryCode) && lodash.size(locateCode)) {
                 let params: LocationCodeListRequestDTO = {
-                    locateCode: locateCode,
+                    locateCode: locateCode;
                     businessUnit: this.userData.businessUnit
                 }
                 this.ipInspectService.getLocationFactoryRelList(params).subscribe(data => {

@@ -15,41 +15,41 @@ export type FactoryCodeDomainEventTypes = 'FACTORY_CODE_RECORD_CHANGED' | 'SAVE_
 })
 
 export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventTypes, any> implements DomainInterface {
-    recordEdited: boolean,
-    newRecord: boolean,
-    saveDataDisable: boolean,
-    mapSource: DataSource,
-    active: boolean,
+    recordEdited: boolean;
+    newRecord: boolean;
+    saveDataDisable: boolean;
+    mapSource: DataSource;
+    active: boolean;
     originalGridData: (GFactoryCode) [],
-    gridSettings: any,
+    gridSettings: any;
     gridDataResults: (GFactoryCode)[],
-    currentRecordIndex: number,
-    currentSelectedRecord: GFactoryCode,
+    currentRecordIndex: number;
+    currentSelectedRecord: GFactoryCode;
     viewOnly: boolean;
     
     queryData: {
-        factoryCode: string,
-        factoryDesc: string,
-        appliesToAm: string,
-        appliesToIp: string,
-        appliesToRi: string,
-        appliesToNc: string,
-        appliesToCa: string,
-        appliesToDm: string,
+        factoryCode: string;
+        factoryDesc: string;
+        appliesToAm: string;
+        appliesToIp: string;
+        appliesToRi: string;
+        appliesToNc: string;
+        appliesToCa: string;
+        appliesToDm: string;
         usingChildren: boolean
     };
     userData: {
-        factoryCode: string,
-        factoryDesc: string,
-        appliesToAm: string,
-        appliesToIp: string,
-        appliesToRi: string,
-        appliesToNc: string,
-        appliesToCa: string,
-        appliesToDm: string,
+        factoryCode: string;
+        factoryDesc: string;
+        appliesToAm: string;
+        appliesToIp: string;
+        appliesToRi: string;
+        appliesToNc: string;
+        appliesToCa: string;
+        appliesToDm: string;
         usingChildren: boolean
     };
-    businessUnit: string,
+    businessUnit: string;
     dataGrid: GridComponent;
     constructor () {
         super();
@@ -87,23 +87,23 @@ export class FactoryCodeDomain extends EventQueueService<FactoryCodeDomainEventT
         this.queryData = {
             factoryCode: "",
             factoryDesc: "",
-            appliesToAm: null,
-            appliesToIp: null,
-            appliesToRi: null,
-            appliesToNc: null,
-            appliesToCa: null,
-            appliesToDm: null,
+            appliesToAm: null;
+            appliesToIp: null;
+            appliesToRi: null;
+            appliesToNc: null;
+            appliesToCa: null;
+            appliesToDm: null;
             usingChildren: false
         };
         this.userData = {
             factoryCode: "",
             factoryDesc: "",
-            appliesToAm: null,
-            appliesToIp: null,
-            appliesToRi: null,
-            appliesToNc: null,
-            appliesToCa: null,
-            appliesToDm: null,
+            appliesToAm: null;
+            appliesToIp: null;
+            appliesToRi: null;
+            appliesToNc: null;
+            appliesToCa: null;
+            appliesToDm: null;
             usingChildren: false
         };
         this.recordEdited = false;

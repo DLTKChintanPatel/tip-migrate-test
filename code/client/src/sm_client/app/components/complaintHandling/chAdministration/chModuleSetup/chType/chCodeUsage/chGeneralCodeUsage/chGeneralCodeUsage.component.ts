@@ -15,7 +15,7 @@ import { ChGeneralCodeUsageService } from './chGeneralCodeUsage.service';
     templateUrl: './chGeneralCodeUsage.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]    
 })

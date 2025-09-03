@@ -56,41 +56,41 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     GridComponent,
     ContractFindFormComponent,
     CustomerFindFormComponent,
-    PartNumberFindFormComponent,
+    PartNumberFindFormComponent;
     AssetFamilyFindFormComponent
   ]
 })
 export class GtMasterGridViewComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridListContainer: string,
-    gridListGenericName: string,
-    gridListConfig: TipGridConfig<ExtendedGtMaster>,
-    gtTypeList: string[],
-    stockroomList: string[],
-    partNumberMRUValues: string[],
-    routingListGridData: ExtendedGtMaster[],
-    gtStockRoomListWithDups: AcGtAccess[],
-    gtStockRoomList: AcGtAccess[],
-    selectedGtMasters: ExtendedGtMaster[],
-    massUpdatePartNumber: string,
-    massUpdateOwningContract: string,
-    massUpdateContractAuthDoc: string,
-    massUpdateContractAuthDate: Date,
-    massUpdateOwningOrganization: string,
-    massUpdateLocation: string,
-    massUpdateAssetFamily: string,
-    owningContractClean: boolean,
-    contractAuthDocClean: boolean,
-    dateAuthDocClean: boolean,
-    customerClean: boolean,
-    stockRoomLocationClean: boolean,
-    partNumClean: boolean,
-    assetFamilyClean: boolean,
-    gtMasterListGridHelper: GridHelper,
-    loadPivotGrid: boolean,
-    pivotGridContainer: string,
-    pivotGridGenericName: string,
+    gridListContainer: string;
+    gridListGenericName: string;
+    gridListConfig: TipGridConfig<ExtendedGtMaster>;
+    gtTypeList: string[];
+    stockroomList: string[];
+    partNumberMRUValues: string[];
+    routingListGridData: ExtendedGtMaster[];
+    gtStockRoomListWithDups: AcGtAccess[];
+    gtStockRoomList: AcGtAccess[];
+    selectedGtMasters: ExtendedGtMaster[];
+    massUpdatePartNumber: string;
+    massUpdateOwningContract: string;
+    massUpdateContractAuthDoc: string;
+    massUpdateContractAuthDate: Date;
+    massUpdateOwningOrganization: string;
+    massUpdateLocation: string;
+    massUpdateAssetFamily: string;
+    owningContractClean: boolean;
+    contractAuthDocClean: boolean;
+    dateAuthDocClean: boolean;
+    customerClean: boolean;
+    stockRoomLocationClean: boolean;
+    partNumClean: boolean;
+    assetFamilyClean: boolean;
+    gtMasterListGridHelper: GridHelper;
+    loadPivotGrid: boolean;
+    pivotGridContainer: string;
+    pivotGridGenericName: string;
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotDataSource: PivotGridDataSource,
+    pivotDataSource: PivotGridDataSource;
     pivotGridHelper: TipPivotGridHelper;
 
     @ViewChild(GridComponent) gtMasterListGridComponent: GridComponent;

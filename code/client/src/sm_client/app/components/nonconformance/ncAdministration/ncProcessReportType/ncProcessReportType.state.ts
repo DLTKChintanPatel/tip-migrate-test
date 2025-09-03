@@ -8,7 +8,7 @@ import {NcProcessReportType} from './ncProcessReportType.component';
 
   name: "app.ncprocessreporttype",
   url: "/ncprocessreporttype",
-  component: NcProcessReportType,
+  component: NcProcessReportType;
   abstract: true
 };*/
 

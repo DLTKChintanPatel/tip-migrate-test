@@ -19,7 +19,7 @@ import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/t
         FormsModule,
         CommonModule,
         TipZoomMemoFormModule,
-        TipQaUiModule,
+        TipQaUiModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

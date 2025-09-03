@@ -33,21 +33,21 @@ import { CommonModule } from '@angular/common';
     PartNumberFindFormComponent,
     WorkOrderFindFormComponent,
     DataSegmentFindFormComponent,
-    LoginIdFindFormComponent,
+    LoginIdFindFormComponent;
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
 })
 
 export class LogEventsQuery extends LogEventsCommonController implements OnInit, OnDestroy {
 
-    logEventsQueryService: LogEventsQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: LogEventsDomain,
+    logEventsQueryService: LogEventsQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: LogEventsDomain;
     navigationService: NavigationService;
     eventTypeList = [ '' ];
-    partNumberMRUValues: string[],
-    workOrderMRUValues: string[],
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
     segmentMRUValues: string[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

@@ -15,14 +15,14 @@ import { RiParametersService } from '../riParameters.service';
 	templateUrl: './integration.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
 export class Integration extends RiParametersCommonController implements OnInit, OnDestroy {
-    integrationService: IntegrationService,
-    angularDataService: AngularDataService,
-    domain: RiParametersDomain,
+    integrationService: IntegrationService;
+    angularDataService: AngularDataService;
+    domain: RiParametersDomain;
     checkBoxes: string[];
 
     constructor(integrationService: IntegrationService, 

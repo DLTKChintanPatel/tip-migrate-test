@@ -19,15 +19,15 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
     ]
   })
 export class CostWorkType extends BaseComponentController implements OnInit, OnDestroy{
-    costWorkTypeService: CostWorkTypeService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CostWorkTypeDomain,
+    costWorkTypeService: CostWorkTypeService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CostWorkTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

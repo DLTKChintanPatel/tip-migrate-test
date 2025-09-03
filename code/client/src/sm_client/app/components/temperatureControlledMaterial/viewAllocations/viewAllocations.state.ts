@@ -8,7 +8,7 @@ import {ViewAllocations} from './viewAllocations.component';
 
   name: "app.viewallocations",
   url: "/viewallocations",
-  component: ViewAllocations,
+  component: ViewAllocations;
   abstract: true
 };*/
 

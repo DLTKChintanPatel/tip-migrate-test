@@ -14,7 +14,7 @@ import { SpecificCriteria } from 'src/sm_client/app/components/codeMaintenance/s
 
   name: "app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria",
   url: "/workinstructionstepspecificcriteria",
-  component: SpecificCriteria,
+  component: SpecificCriteria;
   abstract: true
 };
 */

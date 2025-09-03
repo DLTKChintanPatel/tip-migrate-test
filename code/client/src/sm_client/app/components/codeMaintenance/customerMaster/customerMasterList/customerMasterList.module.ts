@@ -14,7 +14,7 @@ import { GenericCodeMaintenanceListModule } from 'src/sm_client/app/components/c
 
 @NgModule({
     imports: [
-        GridModule,
+        GridModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         GenericCodeMaintenanceListModule,

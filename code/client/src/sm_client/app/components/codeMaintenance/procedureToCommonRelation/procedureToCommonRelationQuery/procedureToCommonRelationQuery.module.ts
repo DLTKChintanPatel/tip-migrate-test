@@ -21,7 +21,7 @@ import { ProcedureCodeFindFormModule } from 'src/sm_client/app/components/common
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
-        ProcedureCodeFindFormModule,
+        ProcedureCodeFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

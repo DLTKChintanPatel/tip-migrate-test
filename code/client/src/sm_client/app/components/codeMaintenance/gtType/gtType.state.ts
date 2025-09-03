@@ -4,7 +4,7 @@ import { GtType } from './gtType.component';
 
 export const gtTypeRoute: Route = {
   path: 'gttype',
-  component: GtType,
+  component: GtType;
   children: [] // Abstract state converted to parent route with children
 };
 

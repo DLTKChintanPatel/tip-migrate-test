@@ -19,17 +19,17 @@ import { DesignAuthorityUpdateRequestDTO } from 'src/sm_client/app/common/datase
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]
 })
 export class DesignAuthority extends DesignAuthorityCommonController implements OnInit, OnDestroy {
-    designAuthorityService: DesignAuthorityService,
-    angularDataService: AngularDataService,
-    domain: DesignAuthorityDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    designAuthorityService: DesignAuthorityService;
+    angularDataService: AngularDataService;
+    domain: DesignAuthorityDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     userData: any;
 
     constructor(designAuthorityService: DesignAuthorityService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

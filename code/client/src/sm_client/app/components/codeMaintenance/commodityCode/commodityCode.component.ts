@@ -22,16 +22,16 @@ import { FormsModule } from '@angular/forms';
     imports: [
         FormsModule,
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
     ]
   })
 export class CommodityCode extends BaseComponentController implements OnInit, OnDestroy{
-    commodityCodeService: CommodityCodeService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CommodityCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    commodityCodeService: CommodityCodeService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CommodityCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

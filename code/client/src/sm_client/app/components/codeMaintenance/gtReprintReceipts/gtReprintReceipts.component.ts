@@ -25,7 +25,7 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         TipDownloadFileComponent,
         LoginIdFindFormComponent,
         AssetNumberFindFormComponent,
-        LoginIdFindFormModule,
+        LoginIdFindFormModule;
         LanguageOptionsComponent
     ]
 })
@@ -152,7 +152,7 @@ export class GtReprintReceipts extends BaseComponentController implements OnInit
 }
 
 export type ReportType = {
-    value?: string,
+    value?: string;
     text?: string
 }
 

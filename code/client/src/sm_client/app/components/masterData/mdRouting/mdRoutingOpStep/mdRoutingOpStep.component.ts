@@ -34,23 +34,23 @@ import { MdRoutingCommonController } from '../mdRoutingCommon.controller';
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         MassUpdateWorkOrderComponent
     ],})
 export class MdRoutingOpStepComponent extends MdRoutingCommonController implements OnInit, OnDestroy {
-    domain: MdRoutingDomain,
-    messageDialogBoxService: any,
-    angularDataService: AngularDataService,
-    mdRoutingOpStepService: MdRoutingOpStepService,
-    operationCodes: any[],
-    opStepListGridData: any[],
-    gridListContainer: string,
-    opStepListGenericName: string,
-    opRecordedEdited: boolean,
-    opNewRecord: boolean,
-    newRec: number,
-    continueModel: any[],
-    forceNavigateToRouteTab: boolean,
+    domain: MdRoutingDomain;
+    messageDialogBoxService: any;
+    angularDataService: AngularDataService;
+    mdRoutingOpStepService: MdRoutingOpStepService;
+    operationCodes: any[];
+    opStepListGridData: any[];
+    gridListContainer: string;
+    opStepListGenericName: string;
+    opRecordedEdited: boolean;
+    opNewRecord: boolean;
+    newRec: number;
+    continueModel: any[];
+    forceNavigateToRouteTab: boolean;
     mdRoutingComponent: MdRoutingComponent;
     @ViewChild('opStepGridListComponent') opStepGridListComponent: GridComponent;
     operationFindFormComponent = new LazyLoadedChildHelper<OperationFindFormComponent>();
@@ -66,13 +66,13 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         this.workCenterFindFormComponent.componentSetter(element);
     }
     @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent : MassUpdateWorkOrderComponent;
-    opStepGridHelper: GridHelper,
-    selectedStepIndex: number,
-    selectedStep: any,
-    selectedStepCopy: any,
-    oldRouteCode: any,
-    gridListConfig: TipGridConfig<any>,
-    gridKey: any,
+    opStepGridHelper: GridHelper;
+    selectedStepIndex: number;
+    selectedStep: any;
+    selectedStepCopy: any;
+    oldRouteCode: any;
+    gridListConfig: TipGridConfig<any>;
+    gridKey: any;
     opFindFormParams: any;
 
     constructor(mdRoutingOpStepService : MdRoutingOpStepService, mdRoutingDomain: MdRoutingDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, mdRoutingComponent: MdRoutingComponent, public notificationService: NotificationService, private router: Router){
@@ -569,7 +569,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             $.each( columns, function ( index, col ) {
                 if ( col.dataField === 'launchExternalType' ) {
                     col.lookup = {
-                        dataSource: [,
+                        dataSource:  [;
                             { "key": 'N', "value": 'N' },
                             { "key": 'I', "value": 'I' },
                             { "key": 'S', "value": 'S' },

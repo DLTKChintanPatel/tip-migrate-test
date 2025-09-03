@@ -9,7 +9,7 @@ import { ViewConsumableTransactionsModule } from './viewConsumableTransactions/v
   imports: [
     CommonModule,
     ConsumableItemModule,
-    ConsumableInventoryModule,
+    ConsumableInventoryModule;
     ViewConsumableTransactionsModule]
   
 })

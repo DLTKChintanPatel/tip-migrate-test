@@ -8,8 +8,7 @@ import { TitleOccupationQueryRequestDTO } from 'src/sm_client/app/common/dataser
   providedIn: 'root'
 })
 export class TitleOccupationQueryService {
-    angularDataService: AngularDataService,
-
+    angularDataService: AngularDataService;
     constructor ( angularDataService: AngularDataService ) {
         this.angularDataService = angularDataService;
     }

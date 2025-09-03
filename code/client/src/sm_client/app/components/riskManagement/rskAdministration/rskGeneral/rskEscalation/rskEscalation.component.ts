@@ -21,16 +21,16 @@ import { CommonModule } from '@angular/common';
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceTabsComponent,
-    CommonModule,
+    CommonModule;
   ]
     
   })
 export class RskEscalation extends BaseComponentController {
-    rskEscalationService: RskEscalationService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RskEscalationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    rskEscalationService: RskEscalationService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RskEscalationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

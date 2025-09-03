@@ -5,7 +5,7 @@ import { NavigationService } from '../../services/navigation.service';
 import {TipSharedService} from "src/sm_client/app/sharedTools/tipSharedService.service";
 import {LogEventsDomain} from "./logEvents.domain";
 export class LogEventsCommonController extends BaseComponentController {
-    domain: LogEventsDomain,
+    domain: LogEventsDomain;
     navigationService: NavigationService;
 
     constructor(name: string, logEventsDomain: LogEventsDomain, tipSharedService: TipSharedService, private router: Router) {

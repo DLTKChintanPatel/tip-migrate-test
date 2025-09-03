@@ -16,20 +16,20 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 	templateUrl: './findingCodeFormView.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ],  })
 export class FindingCodeFormView extends FindingCodeCommonController implements OnInit, OnDestroy {
-    findingCodeFormViewService: FindingCodeFormViewService,
-    angularDataService: AngularDataService,
-    domain: FindingCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    record: any,
-    vari: any[],
-    readOnly: boolean,
-    segmentRecord: any,
-    viewOnly: boolean,
+    findingCodeFormViewService: FindingCodeFormViewService;
+    angularDataService: AngularDataService;
+    domain: FindingCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    record: any;
+    vari: any[];
+    readOnly: boolean;
+    segmentRecord: any;
+    viewOnly: boolean;
     dataChanged: boolean;
     constructor(findingCodeFormViewService: FindingCodeFormViewService, angularDataService: AngularDataService,
         findingCodeDomain: FindingCodeDomain, messageDialogBoxService: MessageDialogBoxService,

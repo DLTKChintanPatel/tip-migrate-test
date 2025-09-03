@@ -18,17 +18,17 @@ import {IPInspectRecord} from "src/sm_client/app/common/dataservice/dto/iPInspec
     templateUrl: './tcManageIndentureIp.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ],})
 
 export class TcManageIndentureIpComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureIpService !: TcManageIndentureIpService;
     domain !: TraceableConfigurationDomain;
-    gridContainer: string,
-    gridGenericName: string,
-    gridConfig: TipGridConfig<IPInspectRecord>,
-    gridHelper: GridHelper,
+    gridContainer: string;
+    gridGenericName: string;
+    gridConfig: TipGridConfig<IPInspectRecord>;
+    gridHelper: GridHelper;
     traceableConfigIpList: IPInspectRecord[];
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

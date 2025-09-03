@@ -23,32 +23,32 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         GridComponent
     ]    
 })
 export class AcSecurityGroupAmTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy{
-    domain: AcSecurityGroupDomain,
-    acSecurityGroupAmTypeRelService: AcSecurityGroupAmTypeRelService,
-    angularDataService: AngularDataService,
-    secGrpToAmTypeRelationGridData: any[],
-    gridDataCopyBeforeInserting: any[],
-    oldRecord: any,
-    gridListContainer: string,
-    activeAuditTypeList: any[],
-    activeInactiveAuditTypeList: any[],
-    gridListConfig: TipGridConfig<any>,
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    multiSelectFindForm: boolean,
-    newRec: number,
-    continueModel: any[],
-    acSecurityGroupComponent: AcSecurityGroupComponent,
+    domain: AcSecurityGroupDomain;
+    acSecurityGroupAmTypeRelService: AcSecurityGroupAmTypeRelService;
+    angularDataService: AngularDataService;
+    secGrpToAmTypeRelationGridData: any[];
+    gridDataCopyBeforeInserting: any[];
+    oldRecord: any;
+    gridListContainer: string;
+    activeAuditTypeList: any[];
+    activeInactiveAuditTypeList: any[];
+    gridListConfig: TipGridConfig<any>;
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    multiSelectFindForm: boolean;
+    newRec: number;
+    continueModel: any[];
+    acSecurityGroupComponent: AcSecurityGroupComponent;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToAmTypeGridComponent') secGrpToAmTypeGridComponent:GridComponent;
-    selectedRelationIndex: number,
-    selectedRelation: any,
+    selectedRelationIndex: number;
+    selectedRelation: any;
     selectedRelationCopy: any;
 
     constructor(acSecurityGroupAmTypeRelService : AcSecurityGroupAmTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){

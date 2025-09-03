@@ -8,7 +8,7 @@ import { IpTypeParamsUiConfig } from './ipTypeParamsUiConfig.component';
 
   name: "app.iptypeparams.iptypeparamsuiconfig",
   url: "/iptypeparamsuiconfig",
-  component: IpTypeParamsUiConfig,
+  component: IpTypeParamsUiConfig;
   abstract: true
 };*/
 

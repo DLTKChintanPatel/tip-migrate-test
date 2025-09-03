@@ -17,13 +17,13 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent;
     GenericCodeMaintenanceTabsComponent
   ]
     
   })
 export class CaEscalation extends BaseComponentController {
-    vari: any[],
+    vari: any[];
     domain: CaEscalationDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

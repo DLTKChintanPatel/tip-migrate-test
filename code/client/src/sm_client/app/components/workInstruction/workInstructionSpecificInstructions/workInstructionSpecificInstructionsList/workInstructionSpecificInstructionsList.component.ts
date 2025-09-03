@@ -18,16 +18,16 @@ import * as lodash from 'lodash';
     templateUrl: './workInstructionSpecificInstructionsList.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        GridModule
     ]
 })
 export class WorkInstructionSpecificInstructionsListComponent extends BaseComponentController {
 
-    domain: WorkInstructionDomain,
-    specificListGridContainer: string,
-    specificListGridGenericName: string,
-    specificListGridData: any[],
+    domain: WorkInstructionDomain;
+    specificListGridContainer: string;
+    specificListGridGenericName: string;
+    specificListGridData: any[];
     specificListGridConfig: any;
 
     @ViewChild('specificListGridComponent') specificListGridComponent: GridComponent;

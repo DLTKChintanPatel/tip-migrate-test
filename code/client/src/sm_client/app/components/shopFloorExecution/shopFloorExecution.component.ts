@@ -195,14 +195,14 @@ import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components
         ItemMasterControlFindFormComponent,
         InventoryItemNumberFindFormComponent,
         TipSfeClockComponent,
-        SpecInstComponent,
+        SpecInstComponent;
         TipSfeIncompleteOperationComponent
     ]
 })
 export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: ShopFloorExecutionDomain,
+    domain: ShopFloorExecutionDomain;
     customDataLoadStatus: Map<string, boolean> = new Map();
-    sendWoMaterialTransactToOracle: boolean,
+    sendWoMaterialTransactToOracle: boolean;
     completionsVisible: boolean = false;
     viewTimeGridContainer: string = "viewTimeGridContainer";
     viewTimeGridGenericName: string ="viewTimeGridGenericName";
@@ -212,49 +212,49 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     serialNumberGridGenericName: string = "serialNumbersGridGenericName";
     shopToolsGridContainer: string = "shopToolsGridContainer";
     shopToolGridGenericName: string = "shopToolsGridGenericName";
-    serialGroupStepSelectGridGenericName: string,
-    serialGroupStepSelectGridContainer: string,
-    sfeRequiredToolListingGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    sfeRequiredToolListingGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    promptInvItemNumberGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    promptInvItemNumberGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    materialExpirViewOverrideGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    sfeTimeLapseCommencementGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    sfeTimeLapseCommencementGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    sfeTimeLapseCompletionGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    timeLpaseCompletionGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    sfeTransactMaterialGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    sfeTransactMaterialGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    sfeBatchPartialCompletionGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    sfeBatchPartialCompletionGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    witnessHistContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    witnessHistGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    duplicateInventoryForTcLowerGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    duplicateInventoryForTcLowerGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    selectBOMPartRevContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    selectBOMPartRevGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    tcLowerLevelGridContainer: string,
+    serialGroupStepSelectGridGenericName: string;
+    serialGroupStepSelectGridContainer: string;
+    sfeRequiredToolListingGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeRequiredToolListingGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    promptInvItemNumberGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    promptInvItemNumberGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    materialExpirViewOverrideGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeTimeLapseCommencementGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeTimeLapseCommencementGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeTimeLapseCompletionGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    timeLpaseCompletionGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeTransactMaterialGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeTransactMaterialGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeBatchPartialCompletionGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeBatchPartialCompletionGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    witnessHistContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    witnessHistGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    duplicateInventoryForTcLowerGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    duplicateInventoryForTcLowerGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    selectBOMPartRevContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    selectBOMPartRevGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    tcLowerLevelGridContainer: string;
     duplicateInventoryModalGridData: DuplicateInventoryForSingleUseItemNumberResultDTO[] = [];
-    duplicateInventoryModalGridConfig: TipGridConfig<DuplicateInventoryForSingleUseItemNumberResultDTO>,
+    duplicateInventoryModalGridConfig: TipGridConfig<DuplicateInventoryForSingleUseItemNumberResultDTO>;
     skillLevelInfoGridData: UserSkillLevelAccessInfo[] = [];
-    skillLevelInfoGridConfig: TipGridConfig<UserSkillLevelAccessInfo>,
+    skillLevelInfoGridConfig: TipGridConfig<UserSkillLevelAccessInfo>;
     originalViewTimeGridData: SfeClock[] = [];
     viewTimeGridData: SfeClock[] = [];
     selectedTab: string = "";
     laborType: string = "REG";
     toolNumEntry: ToolNumberEntryType = {"toolNum": "", "toolNumDesc": "", "toolBeingValidated": false};
-    witnessAuthenticated: boolean,
+    witnessAuthenticated: boolean;
     canCreateConfig: boolean = true,
     printOneReportForEachSerial: boolean = false,
     lowerLevelRowsSelected: boolean = false,
     disableDeletePieceRow: boolean = true,
     targetRow: any = null,
     maxSequence: number = null,
-    sfeIPAccess: boolean,
-    sfeNCAccess: boolean,
-    sfeTestAccess: boolean,
-    snTcAccess: boolean,
-    allowQEPartFind: boolean,
+    sfeIPAccess: boolean;
+    sfeNCAccess: boolean;
+    sfeTestAccess: boolean;
+    snTcAccess: boolean;
+    allowQEPartFind: boolean;
     witnessComments: string = "",
     witnessQuantity: number = 0,
     witnessSerialSet: boolean = false,
@@ -278,240 +278,240 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     ignoreActionItemValidationWhenCompleting: boolean = false,
     inventoryCheckCalledInternally: boolean = false,
     lowerLevelIdToElementMap: Map<number, any>;
-    sfeEntryStateParams: any,
+    sfeEntryStateParams: any;
     allowQEFind: boolean = true,
     QEValue: string = "",
     isNcNumberDisabled: boolean = true,
     laborTypeDisable: boolean = false,
-    witnessCommentsTextElement: TipQaUiElement,
-    witnessHistCommentsTextElement: TipQaUiElement,
-    lowerLevelCommentsTextElement: TipQaUiElement,
-    lowerLevelAttachSettings: TipAttachmentSettings,
-    workOrderAttachSettings: TipAttachmentSettings,
-    woChangeCommentsAttachSettings: TipAttachmentSettings,
-    mfgChangeCommentsAttachSettings: TipAttachmentSettings,
-    mfgPlanCommentsAttachSettings: TipAttachmentSettings,
-    skillLevelResultsAttachSettings: TipAttachmentSettings,
-    dataSegmentResultsAttachSettings: TipAttachmentSettings,
-    witnessCommentAttachSettings: TipAttachmentSettings,
-    witnessHistCommentAttachSettings: TipAttachmentSettings,
-    workOrderMRUValues: string[],
-    readOnlyShopDataOperationNotes: boolean,
-    currentStateName: string,
-    woNumber: string,
-    orderQty: number,
-    partNumber: string,
-    partIsOnHold: boolean,
-    canInitiateOp: boolean,
-    canCompleteOp: boolean,
-    planNumber: number,
-    planRevision: number,
-    sfHeaderAttachImage: string,
-    sfHeaderText: string,
-    routeCode: string,
-    routeNumber: any,
-    partHoldChecks: number[],
-    mruValues: string[],
-    operationFindFormSelect: string,
-    tccData: TcCreateRequestDTO,
-    sfePwadmin: SfePwadmin,
-    woStatus: string,
-    partNumberDesc: string,
-    partRevision: string,
-    dateInSystem: string,
-    dateReleased: string,
-    mrpRevision: string,
-    alternate: string,
-    dateCompletionScheduled: string,
-    routeRevision: number,
-    isSerialized: boolean,
-    skillLevelInfoGridHelper: GridHelper,
-    serialNumberGridHelper: GridHelper,
-    viewTimeGridHelper: GridHelper,
-    pieceLevelDataCaptureGridHelper: GridHelper,
-    actionItemGridHelper: GridHelper,
-    actionItemHistoryListGridHelper: GridHelper,
-    promptInvItemNumberGridHelper: GridHelper,
-    witnessHistGridHelper: GridHelper,
-    materialExpirationViewOverrideGridHelper: GridHelper,
-    selectBOMPartRevGridHelper: GridHelper,
-    sfeTimeLapseCommencementGridHelper: GridHelper,
-    timeLapseCompletionGridHelper: GridHelper,
-    sfeTransactMaterialGridHelper: GridHelper,
-    sfeBatchPartialCompletionGridHelper: GridHelper,
-    shopToolGridHelper: GridHelper,
-    sfeRequiredToolListingGridHelper: GridHelper,
-    tcLowerLevelGridHelper: GridHelper,
-    serialGroupStepSelectGridHelper: GridHelper,
-    duplicateInventoryTcLowerGridHelper: GridHelper,
+    witnessCommentsTextElement: TipQaUiElement;
+    witnessHistCommentsTextElement: TipQaUiElement;
+    lowerLevelCommentsTextElement: TipQaUiElement;
+    lowerLevelAttachSettings: TipAttachmentSettings;
+    workOrderAttachSettings: TipAttachmentSettings;
+    woChangeCommentsAttachSettings: TipAttachmentSettings;
+    mfgChangeCommentsAttachSettings: TipAttachmentSettings;
+    mfgPlanCommentsAttachSettings: TipAttachmentSettings;
+    skillLevelResultsAttachSettings: TipAttachmentSettings;
+    dataSegmentResultsAttachSettings: TipAttachmentSettings;
+    witnessCommentAttachSettings: TipAttachmentSettings;
+    witnessHistCommentAttachSettings: TipAttachmentSettings;
+    workOrderMRUValues: string[];
+    readOnlyShopDataOperationNotes: boolean;
+    currentStateName: string;
+    woNumber: string;
+    orderQty: number;
+    partNumber: string;
+    partIsOnHold: boolean;
+    canInitiateOp: boolean;
+    canCompleteOp: boolean;
+    planNumber: number;
+    planRevision: number;
+    sfHeaderAttachImage: string;
+    sfHeaderText: string;
+    routeCode: string;
+    routeNumber: any;
+    partHoldChecks: number[];
+    mruValues: string[];
+    operationFindFormSelect: string;
+    tccData: TcCreateRequestDTO;
+    sfePwadmin: SfePwadmin;
+    woStatus: string;
+    partNumberDesc: string;
+    partRevision: string;
+    dateInSystem: string;
+    dateReleased: string;
+    mrpRevision: string;
+    alternate: string;
+    dateCompletionScheduled: string;
+    routeRevision: number;
+    isSerialized: boolean;
+    skillLevelInfoGridHelper: GridHelper;
+    serialNumberGridHelper: GridHelper;
+    viewTimeGridHelper: GridHelper;
+    pieceLevelDataCaptureGridHelper: GridHelper;
+    actionItemGridHelper: GridHelper;
+    actionItemHistoryListGridHelper: GridHelper;
+    promptInvItemNumberGridHelper: GridHelper;
+    witnessHistGridHelper: GridHelper;
+    materialExpirationViewOverrideGridHelper: GridHelper;
+    selectBOMPartRevGridHelper: GridHelper;
+    sfeTimeLapseCommencementGridHelper: GridHelper;
+    timeLapseCompletionGridHelper: GridHelper;
+    sfeTransactMaterialGridHelper: GridHelper;
+    sfeBatchPartialCompletionGridHelper: GridHelper;
+    shopToolGridHelper: GridHelper;
+    sfeRequiredToolListingGridHelper: GridHelper;
+    tcLowerLevelGridHelper: GridHelper;
+    serialGroupStepSelectGridHelper: GridHelper;
+    duplicateInventoryTcLowerGridHelper: GridHelper;
     customDataCalcGridHelper: Map<number, GridHelper> = new Map();
     invItemNumberGridHelper: Map<number, GridHelper> = new Map();
     sfeTimeLapseInfoGridHelper: Map<number, GridHelper> = new Map();
-    incompleteSerialNumbers: string[],
-    authenticateWarningMessage: string,
-    resumeIssuedQuantity: Function,
-    issuedQuantityValidation: boolean,
-    serialNumbersGridConfig: TipGridConfig<AssignedSerialNumberForWorkOrderDTO>,
-    viewTimeGridConfig: TipGridConfig<SfeClock>,
-    doExtendChecks: boolean,
-    ctWoNumber: string,
-    ctStepOrder: number,
-    ctSubStepOrder: number,
-    ctOperationCode: string,
-    dataCaptureIndex: number,
-    invItemNumberGridConfig: TipGridConfig<MaterialAllocationDTO>,
-    timeLapseInfoGridConfig: TipGridConfig<any>,
-    materialExpirViewOverrideGridConfig: TipGridConfig<any>,
+    incompleteSerialNumbers: string[];
+    authenticateWarningMessage: string;
+    resumeIssuedQuantity: Function;
+    issuedQuantityValidation: boolean;
+    serialNumbersGridConfig: TipGridConfig<AssignedSerialNumberForWorkOrderDTO>;
+    viewTimeGridConfig: TipGridConfig<SfeClock>;
+    doExtendChecks: boolean;
+    ctWoNumber: string;
+    ctStepOrder: number;
+    ctSubStepOrder: number;
+    ctOperationCode: string;
+    dataCaptureIndex: number;
+    invItemNumberGridConfig: TipGridConfig<MaterialAllocationDTO>;
+    timeLapseInfoGridConfig: TipGridConfig<any>;
+    materialExpirViewOverrideGridConfig: TipGridConfig<any>;
     materialExpirViewOverrideGridData: DataSegmentSupOverride[] | MaterialExpirSupOverride[],
-    traceableItemSelected: string,
-    valueSelected: string,
-    selectedInventoryItemNumber: string,
-    pieceLevelElementsGridCanEdit: boolean,
-    showPieceDataHistory: boolean,
-    pieceLevelElementsConfigGenericName: string,
-    pieceLevelElementsGridConfig: TipGridConfig<any>,
-    pieceLevelGridDataChanged: boolean,
+    traceableItemSelected: string;
+    valueSelected: string;
+    selectedInventoryItemNumber: string;
+    pieceLevelElementsGridCanEdit: boolean;
+    showPieceDataHistory: boolean;
+    pieceLevelElementsConfigGenericName: string;
+    pieceLevelElementsGridConfig: TipGridConfig<any>;
+    pieceLevelGridDataChanged: boolean;
     currentSelectedViewOverrideRecord: DataSegmentSupOverride | MaterialExpirSupOverride,
-    gridcanedit: boolean,
-    mapSource: any,
-    snSetup: SnSetupDTO,
-    snSetupObj: SnSetupDTO,
-    groupNoteText: string,
-    newBatchIndex: number,
-    enableTcLowerApply: boolean,
-    inGroupManagementWoTab: boolean,
-    createdGroupNumber: string,
-    currentSetWorkingQuantityParams: SetWorkingQuantityParam,
-    isFromSetQuantity: boolean,
-    setWorkingQtyBatchRow: OperationStepBatchDTO,
-    tcModifiedLowerLevelList: TcLowerLevel[],
-    isGroupAttRevised: boolean,
-    isGroupTextRevised: boolean,
-    serialGroupStepSelectGridData: GWorkOrderOperationSteps[],
-    serialGroupStepSelectGridConfig: TipGridConfig<GWorkOrderOperationSteps>,
-    actionItemLockStatusMessage: string,
-    actionItemLockedNum: number,
-    actionItemlockedByOther: boolean,
+    gridcanedit: boolean;
+    mapSource: any;
+    snSetup: SnSetupDTO;
+    snSetupObj: SnSetupDTO;
+    groupNoteText: string;
+    newBatchIndex: number;
+    enableTcLowerApply: boolean;
+    inGroupManagementWoTab: boolean;
+    createdGroupNumber: string;
+    currentSetWorkingQuantityParams: SetWorkingQuantityParam;
+    isFromSetQuantity: boolean;
+    setWorkingQtyBatchRow: OperationStepBatchDTO;
+    tcModifiedLowerLevelList: TcLowerLevel[];
+    isGroupAttRevised: boolean;
+    isGroupTextRevised: boolean;
+    serialGroupStepSelectGridData: GWorkOrderOperationSteps[];
+    serialGroupStepSelectGridConfig: TipGridConfig<GWorkOrderOperationSteps>;
+    actionItemLockStatusMessage: string;
+    actionItemLockedNum: number;
+    actionItemlockedByOther: boolean;
     selectedActionItem: ActionItem = {};
-    originalActionItem: ActionItem,
-    actionItemHistoryList: ActionItem[],
-    actionItemRecordsList: ActionItem[],
-    actionItemResultList: ActionItem[],
-    actionItemHistoryListGridConfig: TipGridConfig<ActionItem>,
-    actionItemsGridConfig: TipGridConfig<ActionItem>,
-    fromReassignFindFormExit: boolean,
-    resolutionHistAttachSettings: TipAttachmentSettings,
-    actionItemHistAttachSettings: TipAttachmentSettings,
-    resolutionHistText: string,
-    actionItemHistText: string,
-    actionItemHistoryListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    actionItemHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    actionItemsListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    actionItemsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    currentActionItemIndex: number,
-    actionItemMapSource: DataSource,
-    resolutionText: string,
-    actionItemText: string,
-    actionItemUpdated: boolean,
-    resolutionUpdated: boolean,
-    showCurrentOperationActionItemsToggle: boolean,
-    recordEditedActionItem: boolean,
-    categoryCodeList: BasicDropdownElement[],
-    stepAndSubStep: string,
-    actionItemAttachSettings: TipAttachmentSettings,
-    resolutionAttachSettings: TipAttachmentSettings,
-    actionItemCurrentTab: string,
-    modalYesEvent: Function,
-    serialNumClickOk: Function,
-    witnessHistComments: string,
-    witnessPassword: string,
-    forceSelectFirstRow: boolean,
-    ssoAuth: boolean,
-    itemRowIdx: number,
-    abortRefresh: boolean,
-    showOpenQuantityOnly: boolean,
-    showTcmItemsOnly: boolean,
-    suppressMatAllocToHost: boolean,
-    sendTransactionEmailNotification: boolean,
-    duplicateInventoryValidated: boolean,
-    lowerItemMaster: ItemMasterDTO,
-    transactMaterialPartQuantity: number,
-    makeIssuedQuantityNull: boolean,
-    transactCompleted: boolean,
-    hasInventoryNumber: boolean,
-    originalLowerTcInventoryItemNumber: string,
-    tempshelfLifeDaysWip: number,
-    isDateContainerOpenedEdit: boolean,
-    disableToalQtyToAllocate: boolean,
-    overConsumptionWarningDetail: string,
+    originalActionItem: ActionItem;
+    actionItemHistoryList: ActionItem[];
+    actionItemRecordsList: ActionItem[];
+    actionItemResultList: ActionItem[];
+    actionItemHistoryListGridConfig: TipGridConfig<ActionItem>;
+    actionItemsGridConfig: TipGridConfig<ActionItem>;
+    fromReassignFindFormExit: boolean;
+    resolutionHistAttachSettings: TipAttachmentSettings;
+    actionItemHistAttachSettings: TipAttachmentSettings;
+    resolutionHistText: string;
+    actionItemHistText: string;
+    actionItemHistoryListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    actionItemHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    actionItemsListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    actionItemsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    currentActionItemIndex: number;
+    actionItemMapSource: DataSource;
+    resolutionText: string;
+    actionItemText: string;
+    actionItemUpdated: boolean;
+    resolutionUpdated: boolean;
+    showCurrentOperationActionItemsToggle: boolean;
+    recordEditedActionItem: boolean;
+    categoryCodeList: BasicDropdownElement[];
+    stepAndSubStep: string;
+    actionItemAttachSettings: TipAttachmentSettings;
+    resolutionAttachSettings: TipAttachmentSettings;
+    actionItemCurrentTab: string;
+    modalYesEvent: Function;
+    serialNumClickOk: Function;
+    witnessHistComments: string;
+    witnessPassword: string;
+    forceSelectFirstRow: boolean;
+    ssoAuth: boolean;
+    itemRowIdx: number;
+    abortRefresh: boolean;
+    showOpenQuantityOnly: boolean;
+    showTcmItemsOnly: boolean;
+    suppressMatAllocToHost: boolean;
+    sendTransactionEmailNotification: boolean;
+    duplicateInventoryValidated: boolean;
+    lowerItemMaster: ItemMasterDTO;
+    transactMaterialPartQuantity: number;
+    makeIssuedQuantityNull: boolean;
+    transactCompleted: boolean;
+    hasInventoryNumber: boolean;
+    originalLowerTcInventoryItemNumber: string;
+    tempshelfLifeDaysWip: number;
+    isDateContainerOpenedEdit: boolean;
+    disableToalQtyToAllocate: boolean;
+    overConsumptionWarningDetail: string;
     traceableItemOptions: {value: string, label: string}[];
-    tcGridLoaded: boolean,
-    showCurrentOperationSelected: boolean,
-    tiOnly: boolean,
-    isOperationalizedBom: boolean,
-    gridCanEdit: boolean,
-    openingRecordTraceabilityModal: boolean,
-    tcLowerLevelConfigGenericName: string,
+    tcGridLoaded: boolean;
+    showCurrentOperationSelected: boolean;
+    tiOnly: boolean;
+    isOperationalizedBom: boolean;
+    gridCanEdit: boolean;
+    openingRecordTraceabilityModal: boolean;
+    tcLowerLevelConfigGenericName: string;
     snUpperLevelMap: Map<number, number>;
-    tcLowerLevelGridConfig: TipGridConfig<TcLowerLevel>,
-    lowerLevelCustomElementIds: TipQaUiElementId[],
-    lowerLevelComments: string,
-    witnessHistGridData: SfeWitnessTrans[],
-    witnessHistConfig: TipGridConfig<SfeWitnessTrans>,
-    evaluatedLowerRecord: TcLowerLevel,
-    lowerLevelView: TipQaUiElement[],
-    requiredCustomElementWarningMessage: string,
-    oldIssuedQuantity: number,
-    configurationComplete: boolean,
-    warningMessageYesNo: string,
-    massDataEntry: boolean,
-    oldSelectedLower: TcLowerLevel,
-    includeBatchData: boolean,
-    includeInstructions: boolean,
-    includeTimeCharges: boolean,
-    printRelatedAttachments: boolean,
-    printRelatedAttachmentsAndLinkedDm: boolean,
-    workOrderOperationsList: ShopFloorWorkOrderStep[],
-    sfeOperationsGridData: ShopFloorWorkOrderStep[],
-    snPwadmin: SnPwadmin,
-    barCodeInput: string,
-    configurationPartRev: string,
-    partRevWarningMessage: string,
-    snBOMUpperList: SnBomUpper[],
-    multipleTCBom: boolean,
-    bomPartRevGridConfig: TipGridConfig<SnBomUpper>,
-    BOMPartRevRowSelectedData: SnBomUpper,
-    tccTopView: TipQaUiElement[],
-    tccMiddleView: TipQaUiElement[],
-    tccBottomView: TipQaUiElement[],
+    tcLowerLevelGridConfig: TipGridConfig<TcLowerLevel>;
+    lowerLevelCustomElementIds: TipQaUiElementId[];
+    lowerLevelComments: string;
+    witnessHistGridData: SfeWitnessTrans[];
+    witnessHistConfig: TipGridConfig<SfeWitnessTrans>;
+    evaluatedLowerRecord: TcLowerLevel;
+    lowerLevelView: TipQaUiElement[];
+    requiredCustomElementWarningMessage: string;
+    oldIssuedQuantity: number;
+    configurationComplete: boolean;
+    warningMessageYesNo: string;
+    massDataEntry: boolean;
+    oldSelectedLower: TcLowerLevel;
+    includeBatchData: boolean;
+    includeInstructions: boolean;
+    includeTimeCharges: boolean;
+    printRelatedAttachments: boolean;
+    printRelatedAttachmentsAndLinkedDm: boolean;
+    workOrderOperationsList: ShopFloorWorkOrderStep[];
+    sfeOperationsGridData: ShopFloorWorkOrderStep[];
+    snPwadmin: SnPwadmin;
+    barCodeInput: string;
+    configurationPartRev: string;
+    partRevWarningMessage: string;
+    snBOMUpperList: SnBomUpper[];
+    multipleTCBom: boolean;
+    bomPartRevGridConfig: TipGridConfig<SnBomUpper>;
+    BOMPartRevRowSelectedData: SnBomUpper;
+    tccTopView: TipQaUiElement[];
+    tccMiddleView: TipQaUiElement[];
+    tccBottomView: TipQaUiElement[];
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
-    createConfigRowsData: AssignedSerialNumberForWorkOrderDTO[],
-    defaultOperationWarningMessage: string,
-    onlyCreateSNUpper: boolean,
-    bomPartRevExits: boolean,
-    skipOperationCodeValidation: boolean,
-    skipBomUpperLevelValidation: boolean,
-    failedSerialList: string[],
-    validationWarningMessage: string,
-    operationCodeField: boolean,
-    NO_TRACEABLE_BOM_FOR_PN: boolean,
-    serialNumberValidationFailed: boolean,
-    skipSerialNUmberValidation: boolean,
+    createConfigRowsData: AssignedSerialNumberForWorkOrderDTO[];
+    defaultOperationWarningMessage: string;
+    onlyCreateSNUpper: boolean;
+    bomPartRevExits: boolean;
+    skipOperationCodeValidation: boolean;
+    skipBomUpperLevelValidation: boolean;
+    failedSerialList: string[];
+    validationWarningMessage: string;
+    operationCodeField: boolean;
+    NO_TRACEABLE_BOM_FOR_PN: boolean;
+    serialNumberValidationFailed: boolean;
+    skipSerialNUmberValidation: boolean;
     groupManagementSameSegmentIdxes: [number, number[]][];
-    customeDataWarningMessage: string,
-    lang: any,
-    woNotes: string,
-    woChangeComments: string,
-    mfgChangeComments: string,
-    mfgPlanComments: string,
+    customeDataWarningMessage: string;
+    lang: any;
+    woNotes: string;
+    woChangeComments: string;
+    mfgChangeComments: string;
+    mfgPlanComments: string;
     manufacturingPlan: GManufacturingPlan = {};
-    isTcLowerGridFirstLoad: boolean,
+    isTcLowerGridFirstLoad: boolean;
     fractionDigits: number = 4,
-    highestChangeEvent: number,
-    workOrderStatus: string,
+    highestChangeEvent: number;
+    workOrderStatus: string;
     showShopDataModal: boolean = false,
     allowResolveActionItem:  boolean = true,
-    groupManagementGridInfo: SfeGridInfo<OperationStepBatchDTO>,
+    groupManagementGridInfo: SfeGridInfo<OperationStepBatchDTO>;
     softwareTypes: { ID: string; Name: string; SOFTREQ: TipBooleanType; }[];
     oldTcLowerLevel: TcLowerLevel;
     thisContext = this;
@@ -9737,7 +9737,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         });
     }
 
-    getSavedElementsInstDataByMinStepSn(minStepSn: number, elementIdList: number[], snTransHistSn: number,
+    getSavedElementsInstDataByMinStepSn(minStepSn: number, elementIdList: number[], snTransHistSn: number;
                                         groupManagementInfo?: OperationStepBatchDTO): void {
         if (minStepSn) {
             let params: CustomElementGetSaveDataRequestDTO = {
@@ -12188,8 +12188,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     openPersonApprovalGroupModal(): void {
         this.domain.reassignFindFormSettings = {
             fromModule: "SINGLE_LOGIN_OR_APPROVAL_GROUP",
-            approvalOnly: false,
-            selectionModeMultiple: false,
+            approvalOnly: false;
+            selectionModeMultiple: false;
             thisContext: this
         }
         this.domain.reassignFindFormComponent.loadComponent().then(element => {
@@ -12349,7 +12349,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return this.domain.sfeSerialListingForGroupCreationGridData && this.domain.sfeSerialListingForGroupCreationGridData.length > 0;
     }
 
-    validateLessSerialNumberInWorkOrderForGroupManagement(workOrderInput: string,
+    validateLessSerialNumberInWorkOrderForGroupManagement(workOrderInput: string;
             groupManagementCandidateDetailInfo: OpCodeSpecificSerializedGroupCreateInfoDTO[]): string {
         let specificWorkOrderCandidates = groupManagementCandidateDetailInfo.filter(candidateDetail => candidateDetail.workOrder.workOrder == workOrderInput);
         if (lodash.size(specificWorkOrderCandidates) > 0) {
@@ -12469,8 +12469,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     viewInfoDrilldown(value: string, caption: string, drilldownType: string): void {
         let params: InfoDrilldownRequestDTO = {
-            drilldownType: INFO_DRILLDOWN_TYPE[drilldownType],
-            drilldownValue: value,
+            drilldownType: INFO_DRILLDOWN_TYPE[drilldownType];
+            drilldownValue: value;
             businessUnit: this.userData.businessUnit
         }
         this.tipInfoDrilldownComponent.showInfoDrilldown(caption, params);

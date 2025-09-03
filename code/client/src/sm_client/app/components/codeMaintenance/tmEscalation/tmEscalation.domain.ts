@@ -15,20 +15,20 @@ export type TmEscalationDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class TmEscalationDomain extends EventQueueService<TmEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GSkillsToEmp, TmEscalationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GSkillsToEmp) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GSkillsToEmp,
+    recordEdited: boolean;
+    currentSelectedRecord: GSkillsToEmp;
     originalGridData: (GSkillsToEmp) [],
-    newRecord: boolean,
-    queryData: QueryType,
-    userData: QueryType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    newRecord: boolean;
+    queryData: QueryType;
+    userData: QueryType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -49,11 +49,11 @@ export class TmEscalationDomain extends EventQueueService<TmEscalationDomainEven
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -162,11 +162,11 @@ export class TmEscalationDomain extends EventQueueService<TmEscalationDomainEven
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }

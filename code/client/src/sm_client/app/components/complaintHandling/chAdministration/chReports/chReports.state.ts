@@ -9,7 +9,7 @@ import { ChReports } from "./chReports.component";
 
   name: "app.chreports",
   url: "/chreports",
-  component: ChReports,
+  component: ChReports;
   abstract: true
 };*/
 

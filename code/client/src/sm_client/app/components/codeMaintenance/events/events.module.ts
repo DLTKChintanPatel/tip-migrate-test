@@ -23,7 +23,7 @@ import {EventsUiConfigModule} from './eventsUiConfig/eventsUiConfig.module';
 
 @NgModule({
     imports: [
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         EventsQueryModule, EventsListModule,

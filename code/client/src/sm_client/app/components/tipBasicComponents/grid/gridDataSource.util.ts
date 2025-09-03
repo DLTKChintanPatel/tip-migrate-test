@@ -15,9 +15,9 @@ type ApplyFilterSortingOptions<T> = {
 
 export class TipGridDataSource<T> {
     firstLoad: boolean = true;
-    filters: any,
-    sortOptions: any,
-    mapSource: DataSource,
+    filters: any;
+    sortOptions: any;
+    mapSource: DataSource;
     afterGridSelectionCleared: (dataGrid: dxDataGrid) => any;
     constructor(
         public getOriginalList: () => T[],

@@ -24,16 +24,16 @@ import {
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule,
+        FormsModule;
         TipZoomMemoFormComponent
     ]    
 })
 export class NcProcessReportTypeBodyAndClosing extends NcProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    ncProcessReportTypeBodyAndClosingService: NcProcessReportTypeBodyAndClosingService,
-    angularDataService: AngularDataService,
-    domain: NcProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    ncProcessReportTypeBodyAndClosingService: NcProcessReportTypeBodyAndClosingService;
+    angularDataService: AngularDataService;
+    domain: NcProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
 
     @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;

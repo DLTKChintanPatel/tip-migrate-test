@@ -37,23 +37,23 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
     imports: [
         CommonModule,
         FormsModule,
-        LanguageOptionsComponent,
+        LanguageOptionsComponent;
         GenericHistory
     ]    
 })
 export class ChActionHistoryComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService,
-    stateName: string,
-    warningMessage: string,
-    chActionHistoryGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    chActionHistoryGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    chActionHistoryData: ChAging[],
-    count: number,
-    currentActionHistoryComments: string,
-    screenIsViewOnly: boolean,
-    navigationService: NavigationService,
-    chActionHistoryGridConfig: TipGridConfig<ChAging>,
-    chActionHistoryGridHelper: TipPivotGridHelper,
+    messageDialogBoxService: MessageDialogBoxService;
+    stateName: string;
+    warningMessage: string;
+    chActionHistoryGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    chActionHistoryGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    chActionHistoryData: ChAging[];
+    count: number;
+    currentActionHistoryComments: string;
+    screenIsViewOnly: boolean;
+    navigationService: NavigationService;
+    chActionHistoryGridConfig: TipGridConfig<ChAging>;
+    chActionHistoryGridHelper: TipPivotGridHelper;
     commentsAttachSettings: TipAttachmentSettings;
     @ViewChild(GridComponent) chActionHistoryDataGrid: GridComponent;
     @ViewChild('instructionsMemo') htmlEditorComponent: DxHtmlEditorComponent;

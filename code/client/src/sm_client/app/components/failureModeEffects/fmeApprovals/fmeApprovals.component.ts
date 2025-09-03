@@ -47,30 +47,30 @@ interface FmeApprovalData extends FmeData {
         CommonModule,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
-        GridComponent,
+        GridComponent;
         FormsModule
     ]
 })
 export class FmeApprovalsComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
     thisContext: FmeApprovalsComponent = this;
-    fmeApprovalsGridContainer: string,
-    fmeApprovalsGridGenericName: string,
-    fmeApprovalsGridHelper: GridHelper,
-    fmeApprovalsGridConfig: TipGridConfig<FmeAppr>,
-    fmeData: FmeApprovalData,
-    fmeRecord: ExtendedFmeRecord,
-    fmePwadmin: FmePwadmin,
-    currentRevision: string,
-    addApprovalGrp: boolean,
-    fmeApprovalsGridData: FmeAppr[],
-    fmeType: FmeTypeHist,
-    isStatusViewOnly: boolean,
-    commentsAttachSettings: TipAttachmentSettings,
-    updateCommentsAttachSettings: TipAttachmentSettings,
-    selectedRowData: FmeAppr,
-    previousDescriptionText: string,
-    previousAttachmentGrp: number,
-    ApprPassword: string,
+    fmeApprovalsGridContainer: string;
+    fmeApprovalsGridGenericName: string;
+    fmeApprovalsGridHelper: GridHelper;
+    fmeApprovalsGridConfig: TipGridConfig<FmeAppr>;
+    fmeData: FmeApprovalData;
+    fmeRecord: ExtendedFmeRecord;
+    fmePwadmin: FmePwadmin;
+    currentRevision: string;
+    addApprovalGrp: boolean;
+    fmeApprovalsGridData: FmeAppr[];
+    fmeType: FmeTypeHist;
+    isStatusViewOnly: boolean;
+    commentsAttachSettings: TipAttachmentSettings;
+    updateCommentsAttachSettings: TipAttachmentSettings;
+    selectedRowData: FmeAppr;
+    previousDescriptionText: string;
+    previousAttachmentGrp: number;
+    ApprPassword: string;
     ApprUserName: string;
 
     @ViewChild('instructionsMemo') instructionsMemo: DxHtmlEditorComponent;
@@ -620,7 +620,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
             .loadComponent().then(element => {
                 element.showInfoDrilldown(caption, {
                     drilldownType,
-                    drilldownValue: drilldownValue,
+                    drilldownValue: drilldownValue;
                     businessUnit: this.userData.businessUnit
                 });
             });

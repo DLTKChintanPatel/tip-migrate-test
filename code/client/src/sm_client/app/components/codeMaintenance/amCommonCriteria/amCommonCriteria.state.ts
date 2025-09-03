@@ -8,7 +8,7 @@ import {AmCommonCriteria} from './amCommonCriteria.component';
 
   name: "app.amcommoncriteria",
   url: "/amcommoncriteria",
-  component: AmCommonCriteria,
+  component: AmCommonCriteria;
   abstract: true
 };*/
 

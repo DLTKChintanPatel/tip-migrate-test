@@ -30,7 +30,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,
-        FormsModule,
+        FormsModule;
         TipDownloadFileComponent
     ],  })
 export class GtCalibrationHistory extends BaseComponentController implements OnInit, OnDestroy {
@@ -45,19 +45,19 @@ export class GtCalibrationHistory extends BaseComponentController implements OnI
         assetStatus?: boolean;
         assetCategory?: boolean;
     } = {};
-    vari: any[],
-    workCenterMRUValues: string[],
+    vari: any[];
+    workCenterMRUValues: string[];
     record: QueryValues = {};
-    screenIsViewOnly: boolean,
+    screenIsViewOnly: boolean;
     reportType: ReportType = {};
 
-    locationFindFormComponent: LocationFindFormComponent,
-    workCenterFindFormComponent: WorkCenterFindFormComponent,
-    assetTypeFindFormComponent: ToolTypeFindFormComponent,
-    stockRoomFindFormComponent: StockRoomFindFormComponent,
-    stockRoomLocFindFormComponent: StockRoomLocFindFormComponent,
-    assetNumberFindFormComponent: AssetNumberFindFormComponent,
-    assetStatusFindFormComponent: AssetStatusFindFormComponent,
+    locationFindFormComponent: LocationFindFormComponent;
+    workCenterFindFormComponent: WorkCenterFindFormComponent;
+    assetTypeFindFormComponent: ToolTypeFindFormComponent;
+    stockRoomFindFormComponent: StockRoomFindFormComponent;
+    stockRoomLocFindFormComponent: StockRoomLocFindFormComponent;
+    assetNumberFindFormComponent: AssetNumberFindFormComponent;
+    assetStatusFindFormComponent: AssetStatusFindFormComponent;
     assetCategoryFindFormComponent: AssetCategoryFindFormComponent;
 
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {

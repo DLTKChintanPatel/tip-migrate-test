@@ -21,16 +21,16 @@ import { FormsModule } from '@angular/forms';
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent,
+    GenericCodeMaintenanceTabsComponent;
     FormsModule
   ]
   })
 export class AmCommonCriteria extends AmCommonCriteriaCommonController implements OnInit, OnDestroy{
-    amCommonCriteriaService: AmCommonCriteriaService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: AmCommonCriteriaDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    amCommonCriteriaService: AmCommonCriteriaService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AmCommonCriteriaDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     constructor(amCommonCriteriaService: AmCommonCriteriaService, angularDataService: AngularDataService,

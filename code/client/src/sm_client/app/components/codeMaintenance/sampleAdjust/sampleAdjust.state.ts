@@ -8,7 +8,7 @@ import {SampleAdjust} from './sampleAdjust.component';
 
   name: "app.codemaintenance.sampleadjust",
   url: "/sampleadjust",
-  component: SampleAdjust,
+  component: SampleAdjust;
   abstract: true
 };*/
 

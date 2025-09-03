@@ -21,16 +21,16 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
     ]
 })
 export class EventsComponent extends EventsCommonController implements OnInit, OnDestroy{
-    eventsService: EventsService,
-    angularDataService: AngularDataService,
-    vari: anyarray,
-    domain: EventsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    eventsService: EventsService;
+    angularDataService: AngularDataService;
+    vari: anyarray;
+    domain: EventsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

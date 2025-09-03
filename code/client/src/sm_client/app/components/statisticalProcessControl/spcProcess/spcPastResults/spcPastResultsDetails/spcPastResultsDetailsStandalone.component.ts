@@ -23,67 +23,67 @@ import { NavigationService } from '../../../../../services/navigation.service';
     templateUrl: './spcPastResultsDetailsStandalone.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxChartModule,        FormsModule
     ]    
 })
 export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestroy{
-     showWorkCenter: boolean,
-     spcPastResultsDetailsService: SpcPastResultsDetailsService,
-     domain: SpcPastResultsDomain,
-     messageDialogBoxService: MessageDialogBoxService,
-     angularDataService: AngularDataService,
-     vari: any,
-     tipSharedService: any,
+     showWorkCenter: boolean;
+     spcPastResultsDetailsService: SpcPastResultsDetailsService;
+     domain: SpcPastResultsDomain;
+     messageDialogBoxService: MessageDialogBoxService;
+     angularDataService: AngularDataService;
+     vari: any;
+     tipSharedService: any;
      enums : Enums;
     @ViewChild('standalonewSpcPartResultsDetails', { static: false }) standalonewSpcPartResultsDetails: ElementRef;
    // @ViewChild(SpcPastResultsDetailsComponent) spcPastResultDetailsComponent: SpcPastResultsDetailsComponent;
-    userData: any,
-    setup: any,
-    xbarData: any[],
-    rangeData: any[],
-    runData: any[],
-    xbarBar: any,
-    rbar: any,
-    xucl: any,
-    xlcl: any,
-    rucl: any,
-    rlcl: any,
-    specMax: any,
-    target: any,
-    specMin: any,
-    cp: any,
-    cpk: any,
-    xbarGraphMax: any,
-    xbarGraphMin: any,
-    rangeGraphMax: any,
-    rangeGraphMin: any,
-    runGraphMax: any,
-    runGraphMin: any,
-    histogramYMax: any,
-    histogramXMin: any,
-    histogramXMax: any,
-    histogramBins: any[],
-    subgroupRange: any[],
-    runRange: any[],
-    subgroupData: any[],
-    pointData: any[],
-    showingXbarSigmaZones: boolean,
-    showingRangeSigmaZones: boolean,
-    xbarChartIsExpanded: boolean,
-    histogramChartIsExpanded: boolean,
-    rangeChartIsExpanded: boolean,
-    runChartIsExpanded: boolean,
-    selectedSubgroupData: any,
-    selectedPointData: any,
-    commonSeriesSettingsXbarData: any,
-    legendXbarData: any,
-    seriesXbarData: any[],
-    argumentAxisXbarData: any,
-    valueAxisXbarData: any,
-    customizePointXbarData: any,
-    adaptiveLayoutXbarData: any,
-    zoomAndPanXbar: any,
+    userData: any;
+    setup: any;
+    xbarData: any[];
+    rangeData: any[];
+    runData: any[];
+    xbarBar: any;
+    rbar: any;
+    xucl: any;
+    xlcl: any;
+    rucl: any;
+    rlcl: any;
+    specMax: any;
+    target: any;
+    specMin: any;
+    cp: any;
+    cpk: any;
+    xbarGraphMax: any;
+    xbarGraphMin: any;
+    rangeGraphMax: any;
+    rangeGraphMin: any;
+    runGraphMax: any;
+    runGraphMin: any;
+    histogramYMax: any;
+    histogramXMin: any;
+    histogramXMax: any;
+    histogramBins: any[];
+    subgroupRange: any[];
+    runRange: any[];
+    subgroupData: any[];
+    pointData: any[];
+    showingXbarSigmaZones: boolean;
+    showingRangeSigmaZones: boolean;
+    xbarChartIsExpanded: boolean;
+    histogramChartIsExpanded: boolean;
+    rangeChartIsExpanded: boolean;
+    runChartIsExpanded: boolean;
+    selectedSubgroupData: any;
+    selectedPointData: any;
+    commonSeriesSettingsXbarData: any;
+    legendXbarData: any;
+    seriesXbarData: any[];
+    argumentAxisXbarData: any;
+    valueAxisXbarData: any;
+    customizePointXbarData: any;
+    adaptiveLayoutXbarData: any;
+    zoomAndPanXbar: any;
     adaptiveLayoutXbarDataExtended: any;
     @ViewChild('xbarChart', { static: false }) xbarChartComponent: DxChartComponent;
     @ViewChild('xbarChartExpanded', { static: false }) xbarChartExpandedComponent: DxChartComponent;
@@ -93,31 +93,31 @@ export class SpcPastResultsDetailsStandaloneComponent implements OnInit, OnDestr
     @ViewChild('rangeChartExpanded', { static: false }) rangeChartExpandedComponent: DxChartComponent;
     @ViewChild('runChart', { static: false }) runChartComponent: DxChartComponent;
     @ViewChild('runChartExpanded', { static: false }) runChartExpandedComponent: DxChartComponent;
-    commonSeriesSettingsHistogramBins: any,
-    legendHistogramBins: any,
-    seriesHistogramBins: any[],
-    argumentAxisHistogramBins: any,
-    valueAxisHistogramBins: any,
-    adaptiveLayoutHistogramBins: any,
-    adaptiveLayoutHistogramBinsExpanded: any,
-    commonSeriesSettingsRangeData: any,
-    legendRangeData: any,
-    seriesRangeData: any[],
-    argumentAxisRangeData: any,
-    valueAxisRangeData: any,
-    customizePointRangeData: any,
-    adaptiveLayoutRangeData: any,
-    zoomAndPanRangeChart: any,
-    adaptiveLayoutRangeDataExpanded: any,
-    commonSeriesSettingsRunData: any,
-    legendRunData: any,
-    seriesRunData: any[],
-    argumentAxisRunData: any,
-    valueAxisRunData: any,
-    customizePointRunData: any,
-    adaptiveLayoutRunData: any,
-    zoomAndPanRunChart: any,
-    adaptiveLayoutRunDataExpanded: any,
+    commonSeriesSettingsHistogramBins: any;
+    legendHistogramBins: any;
+    seriesHistogramBins: any[];
+    argumentAxisHistogramBins: any;
+    valueAxisHistogramBins: any;
+    adaptiveLayoutHistogramBins: any;
+    adaptiveLayoutHistogramBinsExpanded: any;
+    commonSeriesSettingsRangeData: any;
+    legendRangeData: any;
+    seriesRangeData: any[];
+    argumentAxisRangeData: any;
+    valueAxisRangeData: any;
+    customizePointRangeData: any;
+    adaptiveLayoutRangeData: any;
+    zoomAndPanRangeChart: any;
+    adaptiveLayoutRangeDataExpanded: any;
+    commonSeriesSettingsRunData: any;
+    legendRunData: any;
+    seriesRunData: any[];
+    argumentAxisRunData: any;
+    valueAxisRunData: any;
+    customizePointRunData: any;
+    adaptiveLayoutRunData: any;
+    zoomAndPanRunChart: any;
+    adaptiveLayoutRunDataExpanded: any;
     domainStandalone: SpcPastResultsCodeDomain;
     constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, spcPastResultsCodeDomain:SpcPastResultsCodeDomain){
          this.domain = spcPastResultsDomain;
@@ -1108,7 +1108,7 @@ export type StandaloneSpcPastResultDetailParams = {
     "machine":       string,
     "businessUnit":  string,
     "workCenter"?:    string,
-    "operationCode"?: string,
+    "operationCode"?: string;
     "critSn"?:        any[],
     "workOrder"?:  string
 }

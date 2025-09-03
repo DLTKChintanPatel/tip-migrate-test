@@ -34,39 +34,39 @@ import { FormsModule } from '@angular/forms';
         CommonModule,
         FormsModule,
         GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceFormViewComponent,
+    GenericCodeMaintenanceFormViewComponent;
         GridComponent
     ]
 })
 export class RiMasterRelationSampling extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    riMasterRelationSamplingService: RiMasterRelationSamplingService,
-    angularDataService: AngularDataService,
-    domain: RiMasterRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    riMasterRelationSamplingService: RiMasterRelationSamplingService;
+    angularDataService: AngularDataService;
+    domain: RiMasterRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild('samplingDataGrid') dataGrid: GridComponent;
     @ViewChild('samplingDataGridHist') dataGridHist: GridComponent;
-    riMasterRelationSamplingGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    riMasterRelationSamplingGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    riMasterRelationSamplingHistoryGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    riMasterRelationSamplingHistoryGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    riMasterRelationSamplingGridHelper: GridHelper,
-    riMasterRelationSamplingHistoryGridHelper: GridHelper,
-    readOnly: boolean,
-    gAutoLevelList: GAutoLevel[],
-    riMasterRelationSamplingListGridConfig: TipGridConfig<RiSampLevel>,
-    samplingHistoryListGridConfig: TipGridConfig<RiSampLevelHist>,
-    samplingHistoryList: RiSampLevelHist[],
-    selectedRelation: RiSampLevel,
-    selectedRelationIndex: number,
-    gridDataSource: TipGridDataSource<RiSampLevel>,
-    disabledDeleteRelationBtn: boolean,
-    selectedRelationCopy: RiSampLevel,
-    relationNewRecord: boolean,
-    currentRiMasterRelationRelationGridData: RiSampLevel[],
-    riMasterRelationRelationGridData: RiSampLevel[],
+    riMasterRelationSamplingGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    riMasterRelationSamplingGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    riMasterRelationSamplingHistoryGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    riMasterRelationSamplingHistoryGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    riMasterRelationSamplingGridHelper: GridHelper;
+    riMasterRelationSamplingHistoryGridHelper: GridHelper;
+    readOnly: boolean;
+    gAutoLevelList: GAutoLevel[];
+    riMasterRelationSamplingListGridConfig: TipGridConfig<RiSampLevel>;
+    samplingHistoryListGridConfig: TipGridConfig<RiSampLevelHist>;
+    samplingHistoryList: RiSampLevelHist[];
+    selectedRelation: RiSampLevel;
+    selectedRelationIndex: number;
+    gridDataSource: TipGridDataSource<RiSampLevel>;
+    disabledDeleteRelationBtn: boolean;
+    selectedRelationCopy: RiSampLevel;
+    relationNewRecord: boolean;
+    currentRiMasterRelationRelationGridData: RiSampLevel[];
+    riMasterRelationRelationGridData: RiSampLevel[];
     record: RiMasterQueryResultRecordDTO;
 
     constructor(riMasterRelationSamplingService: RiMasterRelationSamplingService, riMasterRelationDomain: RiMasterRelationDomain, 
@@ -415,8 +415,8 @@ export class RiMasterRelationSampling extends RiMasterRelationCommonController i
         this.convertDataForServer(recordCopy);
         this.convertDataForServer(relationCopy);
         let params: RiSampleLevelSaveUpdateRequestDTO = {
-            riMaster: recordCopy,
-            isCreatingRiMaster: false,
+            riMaster: recordCopy;
+            isCreatingRiMaster: false;
             riSampleLevelList: [ relationCopy ],
             businessUnit: this.domain.record.businessUnit
         };

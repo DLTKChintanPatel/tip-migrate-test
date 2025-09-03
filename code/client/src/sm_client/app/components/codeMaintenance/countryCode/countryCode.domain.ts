@@ -15,20 +15,20 @@ export type CountryCodeDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GCountryCode, CountryCodeDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GCountryCode) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GCountryCode,
+    recordEdited: boolean;
+    currentSelectedRecord: GCountryCode;
     originalGridData: (GCountryCode) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; countryName: string; countryCode: string};
     userData: { active: boolean; countryName: string; countryCode: string; rstatus?: string};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -49,13 +49,13 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
 
     clear () {
         this.queryData = {
-            active: true,
-            countryName: null,
+            active: true;
+            countryName: null;
             countryCode: null
         };
         this.userData = {
-            active: true,
-            countryName: null,
+            active: true;
+            countryName: null;
             countryCode: null
         };
         this.recordEdited = false;
@@ -161,13 +161,13 @@ export class CountryCodeDomain extends EventQueueService<CountryCodeDomainEventT
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            countryName: null,
+            active: true;
+            countryName: null;
             countryCode: null
         };
         this.userData = {
-            active: true,
-            countryName: null,
+            active: true;
+            countryName: null;
             countryCode: null
         };
     }

@@ -17,16 +17,16 @@ import { ApprGroupsRequestDTO } from "src/sm_client/app/common/dataservice/dto/a
     templateUrl: './apprGrpRelationOverview.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class ApprGrpRelationOverviewComponent extends ApprovalGroupCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    apprGrpRelationOverviewGridData: ApprGroupsOverviewDTO[],
-    gridListContainer: string,
-    gridListGenericName: string,
-    gridListConfig: TipGridConfig<ApprGroupsOverviewDTO>,
+    apprGrpRelationOverviewGridData: ApprGroupsOverviewDTO[];
+    gridListContainer: string;
+    gridListGenericName: string;
+    gridListConfig: TipGridConfig<ApprGroupsOverviewDTO>;
     gridHelper: GridHelper;
 
     @ViewChild(GridComponent) gridComponent: GridComponent;

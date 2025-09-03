@@ -8,7 +8,7 @@ import { CaListComponent } from "./caList.component";
 
   name: "app.correctiveaction.calist",
   url: "/calist",
-  component: CaListComponent,
+  component: CaListComponent;
   params:   {
     "data": null
   }

@@ -19,17 +19,17 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
     ]
   })
 export class ProcedureCode extends BaseComponentController implements OnInit, OnDestroy{
-    procedureCodeService: ProcedureCodeService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ProcedureCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    procedureCodeService: ProcedureCodeService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ProcedureCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     statusFieldName: string;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

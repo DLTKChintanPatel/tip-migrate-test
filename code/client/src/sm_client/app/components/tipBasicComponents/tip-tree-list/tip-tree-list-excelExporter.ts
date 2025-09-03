@@ -14,7 +14,7 @@ const PIXELS_PER_EXCEL_WIDTH_UNIT = 8;
 const CELL_PADDING = 2;
 
 interface TreeListExcelProps {
-  component: TreeList,
+  component: TreeList;
   worksheet: Worksheet;
 }
 
@@ -61,7 +61,7 @@ class TreeListHelpers {
     // bug: check ExcelJS's GitHub issues #1352 & #2218
     const properties: any = this.worksheet.properties;
     properties.outlineProperties = {
-      summaryBelow: false,
+      summaryBelow: false;
       summaryRight: false
     };
   }
@@ -183,7 +183,7 @@ class TreeListHelpers {
   private generateColumns(): void {
     this.worksheet.columns = this.columns.map(
       ({ caption, dataField }: Column) => ({
-        header: caption,
+        header: caption;
         key: dataField
       }),
     );
@@ -319,7 +319,7 @@ class TreeListHelpers {
         let rowDepth = this.depthMap.get(rowNumber) * 2;
         let indentationNumber = this.depthMap.get(rowNumber);
         cell.alignment = {
-          indent: rowDepth,
+          indent: rowDepth;
           vertical!: 'top', horizontal: 'left';
         }
         if (rowNumber > 1) {

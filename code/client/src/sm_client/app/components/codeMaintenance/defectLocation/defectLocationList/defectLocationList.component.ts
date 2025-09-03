@@ -23,21 +23,21 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,
+        GridComponent;
         FormsModule
     ]
 })
 export class DefectLocationList extends DefectLocationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    defectLocationListService: DefectLocationListService,
-    gridListContainer: string,
-    gridListGenericName: string,
-    defectLocationGridData: any[],
-    defectLocationGridDataSource: TipGridDataSource<any>,
-    domain: DefectLocationDomain,
-    gridListConfig: TipGridConfig<any>,
-    defectLocationGridHelper: GridHelper,
-    angularDataService: AngularDataService,
-    navigationService: NavigationService,
+    defectLocationListService: DefectLocationListService;
+    gridListContainer: string;
+    gridListGenericName: string;
+    defectLocationGridData: any[];
+    defectLocationGridDataSource: TipGridDataSource<any>;
+    domain: DefectLocationDomain;
+    gridListConfig: TipGridConfig<any>;
+    defectLocationGridHelper: GridHelper;
+    angularDataService: AngularDataService;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -126,7 +126,7 @@ export class DefectLocationList extends DefectLocationCommonController implement
             e.component.beginUpdate();
             superOnContentReady(e);
             this.defectLocationGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.defectLocationGridDataSource.applyFilterAndSortingChanges(e.component, {

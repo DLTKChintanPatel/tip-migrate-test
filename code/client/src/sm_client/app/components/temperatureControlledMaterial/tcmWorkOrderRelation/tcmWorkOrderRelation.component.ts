@@ -32,12 +32,12 @@ type currentMetaType = {
         RouterModule,
         FormsModule,
         TipDownloadFileComponent,
-        WorkOrderFindFormComponent,
+        WorkOrderFindFormComponent;
         GridComponent
     ]    
 })
 export class TcmWorkOrderRelationComponent extends TcmWorkOrderRelationCommonController implements OnInit, OnDestroy {
-    isCreatingNew: boolean,
+    isCreatingNew: boolean;
     isScreenReadOnly: boolean;
     @ViewChild(GridComponent) tcmWorkOrderRelationListComponent: GridComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;

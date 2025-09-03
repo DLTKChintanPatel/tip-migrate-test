@@ -27,7 +27,7 @@ import { isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         CommonCriteriaFindFormComponent
     ]
 })
@@ -36,25 +36,25 @@ export class RiPartGroupToCommonCrit extends BaseComponentController implements 
 
     domain !: PartGroupToCommonRelationDomain;
     angularDataService !: AngularDataService;
-    riPartGroupToCommonCritListGridContainer: string,
-    riPartGroupToCommonCritListGenericName: string,
-    queryInactiveCriterias: boolean,
-    isScreenReadOnly: boolean,
-    riPartGroupToCommonCritService: RiPartGroupToCommonCritService,
-    originalGridData: RiPgrpToComCritDTO[],
-    relationDataEdited: boolean,
-    gridcanupdate: boolean,
-    relationNewRecord: boolean,
-    commonCritDescription: string,
-    commonCritCode: string,
-    multiSelectCommonCritFindForm: boolean,
-    oldData: RiPgrpToComCritDTO,
-    commonCritListGridContainer: string,
-    riPGCritGridDataSource: TipGridDataSource<any>,
-    riPGCritGridHelper: GridHelper,
-    riPartGroupToCommonCritListGridConfig: TipGridConfig<any>,
-    gridDataCopyBeforeInserting: RiPgrpToComCritDTO[],
-    locationGridKey: RiPgrpToComCritDTO,
+    riPartGroupToCommonCritListGridContainer: string;
+    riPartGroupToCommonCritListGenericName: string;
+    queryInactiveCriterias: boolean;
+    isScreenReadOnly: boolean;
+    riPartGroupToCommonCritService: RiPartGroupToCommonCritService;
+    originalGridData: RiPgrpToComCritDTO[];
+    relationDataEdited: boolean;
+    gridcanupdate: boolean;
+    relationNewRecord: boolean;
+    commonCritDescription: string;
+    commonCritCode: string;
+    multiSelectCommonCritFindForm: boolean;
+    oldData: RiPgrpToComCritDTO;
+    commonCritListGridContainer: string;
+    riPGCritGridDataSource: TipGridDataSource<any>;
+    riPGCritGridHelper: GridHelper;
+    riPartGroupToCommonCritListGridConfig: TipGridConfig<any>;
+    gridDataCopyBeforeInserting: RiPgrpToComCritDTO[];
+    locationGridKey: RiPgrpToComCritDTO;
     oldRecord: RiPgrpToComCritDTO;
     warehouseFindForm = new LazyLoadedChildHelper<WarehouseFindFormComponent>();
     @ViewChild(WarehouseFindFormComponent) set WarehouseFindFormInit(e: WarehouseFindFormComponent) {

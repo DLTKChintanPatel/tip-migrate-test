@@ -30,12 +30,12 @@ import { CommonModule } from '@angular/common';
         FormsModule,
         CommonModule,
         GenericCodeMaintenanceQueryComponent,
-        CorrectiveActionFindFormComponent,
+        CorrectiveActionFindFormComponent;
         GenericCodeMaintenanceQueryButtonRowComponent]
     
   })
 export class CaEscalationQuery extends BaseComponentController {
-    vari: any[],
+    vari: any[];
     domain: CaEscalationDomain;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(CorrectiveActionFindFormComponent) correctiveActionFindFormComponent: CorrectiveActionFindFormComponent;

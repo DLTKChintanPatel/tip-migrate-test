@@ -35,18 +35,18 @@ import { CommonModule } from '@angular/common';
     CommonModule,
     PartNumberFindFormComponent,
     PartGroupFindFormComponent,
-    OperationFindFormComponent,
+    OperationFindFormComponent;
     GenericCodeMaintenanceQueryComponent
   ]
   })
 export class ViewDpmResultsQuery extends BaseComponentController implements OnInit, OnDestroy {
-    viewDpmResultsQueryService: ViewDpmResultsQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ViewDpmResultsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    partNumberMRUValues: string[],
+    viewDpmResultsQueryService: ViewDpmResultsQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ViewDpmResultsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    partNumberMRUValues: string[];
     lookupParams: any;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

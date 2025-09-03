@@ -10,7 +10,7 @@ import { MdRoutingComponent } from "./mdRouting.component";
 
   name: "app.masterdata.mdrouting",
   url: "/mdrouting",
-  component: MdRoutingComponent,
+  component: MdRoutingComponent;
   params: {
     "accessType":               null
   }

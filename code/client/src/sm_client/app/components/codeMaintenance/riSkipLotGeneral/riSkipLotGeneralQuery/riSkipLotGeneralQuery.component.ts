@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         GenericCodeMaintenanceComponent, 
         FormsModule, 
         GenericCodeMaintenanceQueryComponent, 
-        PartGroupFindFormComponent,
+        PartGroupFindFormComponent;
         GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class RiSkipLotGeneralQuery extends BaseComponentController {
-    riSkipLotGeneralQueryService: RiSkipLotGeneralQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RiSkipLotGeneralDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    riSkipLotGeneralQueryService: RiSkipLotGeneralQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RiSkipLotGeneralDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(PartGroupFindFormComponent) partGroupFindFormComponent: PartGroupFindFormComponent;

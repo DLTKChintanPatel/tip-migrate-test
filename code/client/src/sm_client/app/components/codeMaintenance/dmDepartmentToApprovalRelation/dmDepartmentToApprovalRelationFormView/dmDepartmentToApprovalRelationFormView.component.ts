@@ -32,24 +32,24 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
     DxTextBoxModule,
-    GridComponent,
+    GridComponent;
     ReassigneeFindFormComponent
   ]
 })
 export class DmDepartmentToApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dmDepartmentToApprovalRelationFormViewService: DmDepartmentToApprovalRelationFormViewService,
-    angularDataService: AngularDataService,
-    domain: DmDepartmentToApprovalRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    record: GDepartments,
-    vari: any[],
-    readOnly: boolean,
+    dmDepartmentToApprovalRelationFormViewService: DmDepartmentToApprovalRelationFormViewService;
+    angularDataService: AngularDataService;
+    domain: DmDepartmentToApprovalRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    record: GDepartments;
+    vari: any[];
+    readOnly: boolean;
     relationGridInfo: CodeMaintenanceGridInfo<GDepartmentToAprovalRelationsDetailsDTO> = {};
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    editorPrepared: boolean,
-    gridConfig: TipGridConfig<GDepartmentToAprovalRelationsDetailsDTO>,
-    oldData: GDepartmentToAprovalRelationsDetailsDTO,
+    editorPrepared: boolean;
+    gridConfig: TipGridConfig<GDepartmentToAprovalRelationsDetailsDTO>;
+    oldData: GDepartmentToAprovalRelationsDetailsDTO;
     insertMultiple: boolean;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     mapSource: DataSource<GDepartmentToAprovalRelationsDetailsDTO, GDepartmentToAprovalRelationsDetailsDTO>;

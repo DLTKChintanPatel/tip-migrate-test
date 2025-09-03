@@ -17,26 +17,26 @@ export type AssetRepairDomainEventTypes = DomainEventTypes;
 
 //const AP = new WeakMap();
 export class AssetRepairDomain extends EventQueueService<AssetRepairDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtRepair, AssetRepairDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GtRepair) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GtRepair,
+    recordEdited: boolean;
+    currentSelectedRecord: GtRepair;
     originalGridData: (GtRepair) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; toolNum: string; workOrder: string; repairStartDate: string; repairHrs: string; repairEndDate: string; repairCost: number; repairCode: string; loginid: string; repairedBy: string; ncsn: number; categoryCode: string; purchaseOrder: string; replaceByToolNum: string; ncRequired: boolean; replaceAction: boolean};
     userData: { active: boolean; toolNum: string; workOrder: string; repairStartDate: string; repairHrs: string; repairEndDate: string; repairCost: number; repairCode: string; loginid: string; repairedBy: string; ncsn: number; categoryCode: string; purchaseOrder: string; replaceByToolNum: string; ncRequired: boolean; replaceAction: boolean};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     gtSetup: any;
     
     recordToSave: any;
     repairCodeListFormatted?: (objType)[];
-    repairCodeList: any,
+    repairCodeList: any;
     active: boolean;
 
     constructor () {
@@ -58,39 +58,39 @@ export class AssetRepairDomain extends EventQueueService<AssetRepairDomainEventT
 
     clear () {
         this.queryData = {
-            active: true,
-            toolNum: null,
-            workOrder: null,
-            repairStartDate: null,
-            repairHrs: null,
-            repairEndDate: null,
-            repairCost: null,
-            repairCode: null,
-            loginid: null,
-            repairedBy: null,
-            ncsn: null,
-            categoryCode: null,
-            purchaseOrder: null,
-            replaceByToolNum: null,
-            ncRequired: null,
+            active: true;
+            toolNum: null;
+            workOrder: null;
+            repairStartDate: null;
+            repairHrs: null;
+            repairEndDate: null;
+            repairCost: null;
+            repairCode: null;
+            loginid: null;
+            repairedBy: null;
+            ncsn: null;
+            categoryCode: null;
+            purchaseOrder: null;
+            replaceByToolNum: null;
+            ncRequired: null;
             replaceAction: null
         };
         this.userData = {
-            active: true,
-            toolNum: null,
-            workOrder: null,
-            repairStartDate: null,
-            repairHrs: null,
-            repairEndDate: null,
-            repairCost: null,
-            repairCode: null,
-            loginid: null,
-            repairedBy: null,
-            ncsn: null,
-            categoryCode: null,
-            purchaseOrder: null,
-            replaceByToolNum: null,
-            ncRequired: null,
+            active: true;
+            toolNum: null;
+            workOrder: null;
+            repairStartDate: null;
+            repairHrs: null;
+            repairEndDate: null;
+            repairCost: null;
+            repairCode: null;
+            loginid: null;
+            repairedBy: null;
+            ncsn: null;
+            categoryCode: null;
+            purchaseOrder: null;
+            replaceByToolNum: null;
+            ncRequired: null;
             replaceAction: null
         };
         this.recordEdited = false;
@@ -164,39 +164,39 @@ export class AssetRepairDomain extends EventQueueService<AssetRepairDomainEventT
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            toolNum: null,
-            workOrder: null,
-            repairStartDate: null,
-            repairHrs: null,
-            repairEndDate: null,
-            repairCost: null,
-            repairCode: null,
-            loginid: null,
-            repairedBy: null,
-            ncsn: null,
-            categoryCode: null,
-            purchaseOrder: null,
-            replaceByToolNum: null,
-            ncRequired: null,
+            active: true;
+            toolNum: null;
+            workOrder: null;
+            repairStartDate: null;
+            repairHrs: null;
+            repairEndDate: null;
+            repairCost: null;
+            repairCode: null;
+            loginid: null;
+            repairedBy: null;
+            ncsn: null;
+            categoryCode: null;
+            purchaseOrder: null;
+            replaceByToolNum: null;
+            ncRequired: null;
             replaceAction: null
         };
         this.userData = {
-            active: true,
-            toolNum: null,
-            workOrder: null,
-            repairStartDate: null,
-            repairHrs: null,
-            repairEndDate: null,
-            repairCost: null,
-            repairCode: null,
-            loginid: null,
-            repairedBy: null,
-            ncsn: null,
-            categoryCode: null,
-            purchaseOrder: null,
-            replaceByToolNum: null,
-            ncRequired: null,
+            active: true;
+            toolNum: null;
+            workOrder: null;
+            repairStartDate: null;
+            repairHrs: null;
+            repairEndDate: null;
+            repairCost: null;
+            repairCode: null;
+            loginid: null;
+            repairedBy: null;
+            ncsn: null;
+            categoryCode: null;
+            purchaseOrder: null;
+            replaceByToolNum: null;
+            ncRequired: null;
             replaceAction: null
         };
     }

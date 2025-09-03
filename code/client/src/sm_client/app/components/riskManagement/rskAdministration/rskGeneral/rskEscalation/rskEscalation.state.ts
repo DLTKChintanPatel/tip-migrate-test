@@ -8,7 +8,7 @@ import {RskEscalation} from './rskEscalation.component';
 
   name: "app.rskescalation",
   url: "/rskescalation",
-  component: RskEscalation,
+  component: RskEscalation;
   abstract: true
 };*/
 

@@ -22,14 +22,14 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         TipDateFieldModule,
         DxHtmlEditorModule,
         FormsModule,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         TipAttributeDirectivesModule
     ],})
 
 export class TipPopupUiElements implements AfterViewInit {
     @Input() element: TipQaUiElement;
     @Input() lang: any;
-    name: string,
+    name: string;
     vari!: Array<Map<string, string>>;
     
     @ViewChild(TipAttachmentBarComponent) attachmentBarComponent: TipAttachmentBarComponent;

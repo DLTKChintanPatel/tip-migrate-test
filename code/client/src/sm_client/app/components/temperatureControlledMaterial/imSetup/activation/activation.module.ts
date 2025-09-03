@@ -20,7 +20,7 @@ import {StockRoomFindFormModule} from "src/sm_client/app/components/common/findF
         FormsModule,
         TipTrimSpaceModule,
         CommonModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DxHtmlEditorModule,

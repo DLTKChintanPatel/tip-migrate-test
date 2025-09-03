@@ -19,16 +19,16 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 	templateUrl: './tmPersonnelTypeFormView.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })
 
 export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController implements OnInit, OnDestroy {
    
-    tmPersonnelTypeFormViewService: TmPersonnelTypeFormViewService,
-    domain: TmPersonnelTypeDomain,
-    record: TmPersonnelType,
+    tmPersonnelTypeFormViewService: TmPersonnelTypeFormViewService;
+    domain: TmPersonnelTypeDomain;
+    record: TmPersonnelType;
     messageDialogBoxService: MessageDialogBoxService;
    
     constructor(tmPersonnelTypeFormViewService: TmPersonnelTypeFormViewService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {

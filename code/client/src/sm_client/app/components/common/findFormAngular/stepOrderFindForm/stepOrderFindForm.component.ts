@@ -21,7 +21,7 @@ import { FindFormGWorkOrderOperationStepsDTO } from 'src/sm_client/app/common/da
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent,
+        FindFormButtonRowComponent;
         FormsModule
     ]
 })
@@ -30,10 +30,10 @@ export class StepOrderFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<StepOrderFindFormEventType>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<FindFormGWorkOrderOperationStepsDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -99,8 +99,8 @@ export class StepOrderFindFormComponent implements OnInit {
         // Add query method here
         this.gridInfo.gridData = [];
         let params : GetGWorkOrderOperationStepsListRequestDTO = {
-            workOrder: workOrder,
-            operationCode: operationCode,
+            workOrder: workOrder;
+            operationCode: operationCode;
             businessUnit: this.userData.businessUnit,
             fromWorkOrderHoldStep: additionalParams.fromWorkorderHoldStep,
             appliesToIp: additionalParams?.appliesToIp === true ? 'T' : additionalParams?.appliesToIp === false ? 'F' !: undefined;

@@ -26,88 +26,88 @@ let standaloneController:any = null;
     standalone: true,
     imports: [
         CommonModule,
-        DxChartModule,
+        DxChartModule;
         FormsModule
     ]    
 })
 export class SpcPastResultsDetailsComponent extends BaseComponentController implements OnInit, OnDestroy{
-    spcPastResultsDetailsService: SpcPastResultsDetailsService,
-    domain: SpcPastResultsDomain,
-    xbarData: any[],
-    rangeData: any[],
-    runData: any[],
-    xbarBar: number,
-    rbar: number,
-    xucl: number,
-    xlcl: number,
-    rucl: number,
-    rlcl: number,
-    specMax: number,
-    target: number,
-    specMin: number,
-    cp: number,
-    cpk: number,
-    xbarGraphMax: number,
-    xbarGraphMin: number,
-    rangeGraphMax: number,
-    rangeGraphMin: number,
-    runGraphMax: number,
-    runGraphMin: number,
-    histogramYMax: number,
-    histogramXMin: number,
-    histogramXMax: number,
-    histogramBins: any[],
-    subgroupRange: number[],
-    runRange: number[],
-    subgroupData: any[],
-    pointData: any[],
-    showingXbarSigmaZones: boolean,
-    showingRangeSigmaZones: boolean,
-    xbarChartIsExpanded: boolean,
-    histogramChartIsExpanded: boolean,
-    rangeChartIsExpanded: boolean,
-    runChartIsExpanded: boolean,
-    selectedSubgroupData: any,
-    selectedPointData: any,
-    messageDialogBoxService: MessageDialogBoxService,
-    setup: any,
-    xbarChart: any,
-    xbarChartExpanded: any,
-    histogramChart: any,
-    histogramChartExpanded: any,
-    rangeChart: any,
-    rangeChartExpanded: any,
-    runChart: any,
-    runChartExpanded: any,
+    spcPastResultsDetailsService: SpcPastResultsDetailsService;
+    domain: SpcPastResultsDomain;
+    xbarData: any[];
+    rangeData: any[];
+    runData: any[];
+    xbarBar: number;
+    rbar: number;
+    xucl: number;
+    xlcl: number;
+    rucl: number;
+    rlcl: number;
+    specMax: number;
+    target: number;
+    specMin: number;
+    cp: number;
+    cpk: number;
+    xbarGraphMax: number;
+    xbarGraphMin: number;
+    rangeGraphMax: number;
+    rangeGraphMin: number;
+    runGraphMax: number;
+    runGraphMin: number;
+    histogramYMax: number;
+    histogramXMin: number;
+    histogramXMax: number;
+    histogramBins: any[];
+    subgroupRange: number[];
+    runRange: number[];
+    subgroupData: any[];
+    pointData: any[];
+    showingXbarSigmaZones: boolean;
+    showingRangeSigmaZones: boolean;
+    xbarChartIsExpanded: boolean;
+    histogramChartIsExpanded: boolean;
+    rangeChartIsExpanded: boolean;
+    runChartIsExpanded: boolean;
+    selectedSubgroupData: any;
+    selectedPointData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    setup: any;
+    xbarChart: any;
+    xbarChartExpanded: any;
+    histogramChart: any;
+    histogramChartExpanded: any;
+    rangeChart: any;
+    rangeChartExpanded: any;
+    runChart: any;
+    runChartExpanded: any;
     commonSeriesSettingsRunData !: any;
-    seriesRunData: any[],
-    argumentAxisRunData: any,
-    valueAxisRunData: any,
-    customizePointRunData: any,
-    adaptiveLayoutRunData: any,
-    legendRunData: any,
-    commonSeriesSettingsRangeData: any,
-    legendRangeData: any,
-    seriesRangeData: any[],
-    argumentAxisRangeData: any,
-    valueAxisRangeData: any,
-    customizePointRangeData: any,
+    seriesRunData: any[];
+    argumentAxisRunData: any;
+    valueAxisRunData: any;
+    customizePointRunData: any;
+    adaptiveLayoutRunData: any;
+    legendRunData: any;
+    commonSeriesSettingsRangeData: any;
+    legendRangeData: any;
+    seriesRangeData: any[];
+    argumentAxisRangeData: any;
+    valueAxisRangeData: any;
+    customizePointRangeData: any;
     adaptiveLayoutRangeData !: any;
-    commonSeriesSettingsHistogramBins: any,
-    legendHistogramBins: any,
-    seriesHistogramBins: any[],
-    argumentAxisHistogramBins: any,
-    valueAxisHistogramBins: any,
-    customizePointHistogramBins: any,
-    adaptiveLayoutHistogramBins: any,
-    commonSeriesSettingsXbarData: any,
-    legendXbarData: any,
-    seriesXbarData: any[],
-    argumentAxisXbarData: any,
-    valueAxisXbarData: any,
-    adaptiveLayoutXbarData: any,
-    customizePointXbarData: any,
-    adaptiveLayoutXbarDataExtended: any,
+    commonSeriesSettingsHistogramBins: any;
+    legendHistogramBins: any;
+    seriesHistogramBins: any[];
+    argumentAxisHistogramBins: any;
+    valueAxisHistogramBins: any;
+    customizePointHistogramBins: any;
+    adaptiveLayoutHistogramBins: any;
+    commonSeriesSettingsXbarData: any;
+    legendXbarData: any;
+    seriesXbarData: any[];
+    argumentAxisXbarData: any;
+    valueAxisXbarData: any;
+    adaptiveLayoutXbarData: any;
+    customizePointXbarData: any;
+    adaptiveLayoutXbarDataExtended: any;
     zoomAndPanXbar: any;
     @ViewChild('xbarChart', { static: false }) xbarChartComponent: DxChartComponent;
     @ViewChild('xbarChartExpanded', { static: false }) xbarChartExpandedComponent: DxChartComponent;
@@ -117,10 +117,10 @@ export class SpcPastResultsDetailsComponent extends BaseComponentController impl
     @ViewChild('rangeChartExpanded', { static: false }) rangeChartExpandedComponent: DxChartComponent;
     @ViewChild('runChart', { static: false }) runChartComponent: DxChartComponent;
     @ViewChild('runChartExpanded', { static: false }) runChartExpandedComponent: DxChartComponent;
-    adaptiveLayoutHistogramBinsExpanded: any,
-    adaptiveLayoutRangeDataExpanded: any,
-    zoomAndPanRangeChart: any,
-    adaptiveLayoutRunDataExpanded: any,
+    adaptiveLayoutHistogramBinsExpanded: any;
+    adaptiveLayoutRangeDataExpanded: any;
+    zoomAndPanRangeChart: any;
+    adaptiveLayoutRunDataExpanded: any;
     zoomAndPanRunChart: any;
 
     constructor(spcPastResultsDetailsService : SpcPastResultsDetailsService, angularDataService: AngularDataService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){

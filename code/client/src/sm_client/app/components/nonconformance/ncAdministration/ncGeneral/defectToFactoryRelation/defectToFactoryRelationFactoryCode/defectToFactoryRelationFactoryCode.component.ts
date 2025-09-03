@@ -28,37 +28,37 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
     DxTextBoxModule,
-    GridComponent,
+    GridComponent;
     FactoryFindFormComponent
   ]
     
 })
 export class DefectToFactoryRelationFactoryCode extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy {
-    defectToFactoryRelationFactoryCodeService: DefectToFactoryRelationFactoryCodeService,
-    angularDataService: AngularDataService,
-    domain: DefectToFactoryRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    readOnly: boolean,
-    defectToFactoryRelationFactoryCodeGridContainer: string,
-    defectToFactoryRelationFactoryCodeGridGenericName: string,
-    defectToFactoryRelationFactoryCodeGridConfig: TipGridConfig<DefectListRequestDTO>,
+    defectToFactoryRelationFactoryCodeService: DefectToFactoryRelationFactoryCodeService;
+    angularDataService: AngularDataService;
+    domain: DefectToFactoryRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    readOnly: boolean;
+    defectToFactoryRelationFactoryCodeGridContainer: string;
+    defectToFactoryRelationFactoryCodeGridGenericName: string;
+    defectToFactoryRelationFactoryCodeGridConfig: TipGridConfig<DefectListRequestDTO>;
     defectToFactoryRelationFactoryCodeGridHelper: GridHelper;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(FactoryFindFormComponent) factoryFindFormComponent:FactoryFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    disableDeleteButton: boolean,
-    defectToFactoryRelationGridData: NcGeneralDefectDataDTO[],
-    relationNewRecord: boolean,
-    selectedRelationIndex: number,
-    selectedRelation: NcGeneralDefectDataDTO,
-    newRec: number,
-    multiSelectFactoryFindForm: boolean,
-    LocationGridkey: NcGeneralDefectDataDTO,
-    oldRecord: NcGeneralDefectDataDTO,
-    selectedRelationCopy: NcGeneralDefectDataDTO,
+    disableDeleteButton: boolean;
+    defectToFactoryRelationGridData: NcGeneralDefectDataDTO[];
+    relationNewRecord: boolean;
+    selectedRelationIndex: number;
+    selectedRelation: NcGeneralDefectDataDTO;
+    newRec: number;
+    multiSelectFactoryFindForm: boolean;
+    LocationGridkey: NcGeneralDefectDataDTO;
+    oldRecord: NcGeneralDefectDataDTO;
+    selectedRelationCopy: NcGeneralDefectDataDTO;
     multiSelectProgramFindForm: boolean;
 
     constructor(defectToFactoryRelationFactoryCodeService: DefectToFactoryRelationFactoryCodeService, angularDataService: AngularDataService,

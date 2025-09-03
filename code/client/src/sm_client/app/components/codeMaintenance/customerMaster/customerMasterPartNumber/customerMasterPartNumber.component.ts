@@ -29,30 +29,30 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     templateUrl: './customerMasterPartNumber.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class CustomerMasterPartNumber extends CustomerMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: CustomerMasterDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    domain: CustomerMasterDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     customerMasterPartNumberService: CustomerMasterPartNumberService;
 
     dispData: { [key: string]: any; };
-    dataEdited: boolean,
-    accessType: string,
-    curPart: ItemMasterDTO,
-    curFamily: ItemMasterDTO,
-    selectedPartNumberIndex: number,
-    selectedPartNumber: CustomerPartNumberRelDTO,
-    partNumberDataObj: CustomerPartNumberRelDTO[],
-    currentScreenViewOnly: boolean,
-    cancelling: boolean,
+    dataEdited: boolean;
+    accessType: string;
+    curPart: ItemMasterDTO;
+    curFamily: ItemMasterDTO;
+    selectedPartNumberIndex: number;
+    selectedPartNumber: CustomerPartNumberRelDTO;
+    partNumberDataObj: CustomerPartNumberRelDTO[];
+    currentScreenViewOnly: boolean;
+    cancelling: boolean;
     relationNewRecord: boolean;
 
-    gridListContainer: string,
-    gridListGenericName: string,
-    gridHelper: GridHelper,
+    gridListContainer: string;
+    gridListGenericName: string;
+    gridHelper: GridHelper;
     gridListConfig: TipGridConfig<CustomerPartNumberRelDTO>;
     
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();

@@ -23,15 +23,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     
   })
 export class RskEscalationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    rskEscalationListService: RskEscalationListService,
-    domain: RskEscalationDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    rskEscalationListService: RskEscalationListService;
+    domain: RskEscalationDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<RskRecord> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(rskEscalationListService: RskEscalationListService, angularDataService: AngularDataService,
-        rskEscalationDomain: RskEscalationDomain,
+        rskEscalationDomain: RskEscalationDomain;
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("rskEscalationList", angularDataService, navigationService, rskEscalationDomain, tipSharedService);
 

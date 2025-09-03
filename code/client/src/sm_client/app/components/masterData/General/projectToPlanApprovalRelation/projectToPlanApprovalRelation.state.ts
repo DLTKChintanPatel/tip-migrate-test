@@ -8,7 +8,7 @@ import {ProjectToPlanApprovalRelation} from './projectToPlanApprovalRelation.com
 
   name: "app.masterdata.projecttoplanapprovalrelation",
   url: "/projecttoplanapprovalrelation",
-  component: ProjectToPlanApprovalRelation,
+  component: ProjectToPlanApprovalRelation;
   abstract: true
 };*/
 

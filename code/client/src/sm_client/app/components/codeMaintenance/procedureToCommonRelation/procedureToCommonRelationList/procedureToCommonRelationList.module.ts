@@ -14,7 +14,7 @@ import { FormsModule } from '@angular/forms';
     imports: [
         GenericCodeMaintenanceListModule,
         CommonModule,
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

@@ -30,17 +30,17 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     FormsModule,
     DxCheckBoxModule,
     GenericCodeMaintenanceQueryComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent;
     LoginIdFindFormComponent
   ]
   })
 export class LocationCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
-    locationCodeQueryService: LocationCodeQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: LocationCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    locationCodeQueryService: LocationCodeQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: LocationCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     contactLoginFind: string;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

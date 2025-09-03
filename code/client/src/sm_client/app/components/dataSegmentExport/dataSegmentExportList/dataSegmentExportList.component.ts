@@ -23,10 +23,10 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 })
 
 export class DataSegmentExportListComponent extends DataSegmentExportCommonController implements OnInit, OnDestroy, AfterViewInit {
-    dataSegmentExportListGridHelper: GridHelper,
-    gridListConfig: TipGridConfig<DataSegmentExportDTO>,
-    dataSegmentExportGridListContainer: string,
-    dataSegmentExportListGridGenericName: string,
+    dataSegmentExportListGridHelper: GridHelper;
+    gridListConfig: TipGridConfig<DataSegmentExportDTO>;
+    dataSegmentExportGridListContainer: string;
+    dataSegmentExportListGridGenericName: string;
     startingIdentifier: number;
     @ViewChild(GridComponent) dataSegmentExportListGrid: GridComponent;
 

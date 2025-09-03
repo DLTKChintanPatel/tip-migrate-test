@@ -49,32 +49,32 @@ export interface StateInfoObjectType  {
         PartNumberFindFormComponent,
         OperationFindFormComponent,
         WorkOrderFindFormComponent,
-        RouteCodeFindFormComponent,
+        RouteCodeFindFormComponent;
         TipAttributeDirectivesModule
     ]
 })
 export class SpecificInstructionComponent extends SpecificInstructionCommonController implements OnInit, AfterViewInit, OnDestroy {
-  mdManufacturingPlanDomain: MdManufacturingPlanDomain,
-  messageDialogBoxService: any,
-  tipSharedService: TipSharedService,
-  angularDataService: AngularDataService,
-  domain: SpecificInstructionDomain,
-  specificInstructionService: SpecificInstructionService,
-  displayDetail: boolean,
-  partNumberMRUValues: string[],
-  workOrderMRUValues: string[],
-  isFromMfgPlan: boolean,
-  approvalStateUrl: string,
-  hideRefreshBtn: boolean,
-  hideAddToPlan: boolean,
-  hideCurrentOpFilter: boolean,
-  urlNavigateToQuery: string,
-  urlNavigateToList: string,
-  urlNavigateToDetails: string,
+  mdManufacturingPlanDomain: MdManufacturingPlanDomain;
+  messageDialogBoxService: any;
+  tipSharedService: TipSharedService;
+  angularDataService: AngularDataService;
+  domain: SpecificInstructionDomain;
+  specificInstructionService: SpecificInstructionService;
+  displayDetail: boolean;
+  partNumberMRUValues: string[];
+  workOrderMRUValues: string[];
+  isFromMfgPlan: boolean;
+  approvalStateUrl: string;
+  hideRefreshBtn: boolean;
+  hideAddToPlan: boolean;
+  hideCurrentOpFilter: boolean;
+  urlNavigateToQuery: string;
+  urlNavigateToList: string;
+  urlNavigateToDetails: string;
   findFormParams: any = {};
-  showSpecificInstruction: boolean,
-  operationStepsGridContainer: string,
-  operationStepsGridGenericName: string,
+  showSpecificInstruction: boolean;
+  operationStepsGridContainer: string;
+  operationStepsGridGenericName: string;
   operationStepsGridConfig: any;
   @ViewChild('operationStepsGridComponent') operationStepsGridComponent: GridComponent;
   @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent: PartNumberFindFormComponent;

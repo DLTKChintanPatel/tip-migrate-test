@@ -9,8 +9,8 @@ import MessageDialogBoxService from '../../../../messageDialogBox/messageDialogB
 import { dateToFrmtDateDetailed } from '../../../../../utils/dateUtils';
 
 export class TmPersonnelClassCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService,
-    tmPersonnelClassService: any,
+    messageDialogBoxService: MessageDialogBoxService;
+    tmPersonnelClassService: any;
     domain: TmPersonnelClassDomain;
  
     constructor(name: string, tmPersonnelClassService: any, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tmPersonnelClassDomain: TmPersonnelClassDomain, tipSharedService: TipSharedService, private router: Router) {

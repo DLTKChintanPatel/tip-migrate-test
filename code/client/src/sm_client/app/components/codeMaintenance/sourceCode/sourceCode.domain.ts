@@ -15,19 +15,19 @@ export type SourceCodeDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class SourceCodeDomain extends EventQueueService<SourceCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<ChSource, SourceCodeDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (ChSource) [],
-    recordEdited: boolean,
-    currentSelectedRecord: ChSource,
+    recordEdited: boolean;
+    currentSelectedRecord: ChSource;
     originalGridData: (ChSource) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean;sourceCode: string; sourceDesc: string;};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -48,8 +48,8 @@ export class SourceCodeDomain extends EventQueueService<SourceCodeDomainEventTyp
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             sourceCode: "",
             sourceDesc: ""
         };
@@ -158,7 +158,7 @@ export class SourceCodeDomain extends EventQueueService<SourceCodeDomainEventTyp
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             sourceCode: "",
             sourceDesc: ""

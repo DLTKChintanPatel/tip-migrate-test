@@ -48,30 +48,30 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     DxTextBoxModule,
     GridComponent,
     TipAttachmentBarComponent,
-    ReassigneeFindFormComponent,
+    ReassigneeFindFormComponent;
     NcTaskCodeFindFormComponent
   ]
     
 })
 export class NcTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
-    ncTaskPlanTemplateFormViewService: NcTaskPlanTemplateFormViewService,
-    angularDataService: AngularDataService,
-    domain: NcTaskPlanTemplateDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    ncTaskPlanTemplateLowerGridConfig: TipGridConfig<TaskPlanTemplateLowerDTO>,
-    ncTaskPlanTemplateLowerGridHelper: GridHelper,
-    selectedRelation: TaskPlanTemplateLowerDTO,
-    selectedRelationCopy: TaskPlanTemplateLowerDTO,
-    currentNcTaskPlanTemplateRelationGridData: TaskPlanTemplateLowerDTO[],
-    updatedNcTaskPlanTemplateRelationGridData: TaskPlanTemplateLowerDTO[],
-    ncTaskPlanTemplateRelationGridData: TaskPlanTemplateLowerDTO[],
-    relationNewRecord: boolean,
+    ncTaskPlanTemplateFormViewService: NcTaskPlanTemplateFormViewService;
+    angularDataService: AngularDataService;
+    domain: NcTaskPlanTemplateDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    ncTaskPlanTemplateLowerGridConfig: TipGridConfig<TaskPlanTemplateLowerDTO>;
+    ncTaskPlanTemplateLowerGridHelper: GridHelper;
+    selectedRelation: TaskPlanTemplateLowerDTO;
+    selectedRelationCopy: TaskPlanTemplateLowerDTO;
+    currentNcTaskPlanTemplateRelationGridData: TaskPlanTemplateLowerDTO[];
+    updatedNcTaskPlanTemplateRelationGridData: TaskPlanTemplateLowerDTO[];
+    ncTaskPlanTemplateRelationGridData: TaskPlanTemplateLowerDTO[];
+    relationNewRecord: boolean;
     selectedRelationIndex: number;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    ncTaskPlanTemplateLowerGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    ncTaskPlanTemplateLowerGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    ncTaskPlanTemplateLowerGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    ncTaskPlanTemplateLowerGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     templateTextUpdated: boolean;
     reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     disabledDeleteRelationBtn: boolean = false;
@@ -86,11 +86,11 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("ncTaskCodeAttachment") ncTaskCodeAttachment: TipAttachmentBarComponent;
     @ViewChild("ncTaskCodeHtmlEditor") ncTaskCodeHtmlEditorComponent: DxHtmlEditorComponent;
-    ncTaskCodeAttachmentSettings: TipAttachmentSettings,
-    memoText: string,
-    record: NcTaskPlanTemplateUpper,
-    readOnly: boolean,
-    gridDataSource: TipGridDataSource<TaskPlanTemplateLowerDTO>,
+    ncTaskCodeAttachmentSettings: TipAttachmentSettings;
+    memoText: string;
+    record: NcTaskPlanTemplateUpper;
+    readOnly: boolean;
+    gridDataSource: TipGridDataSource<TaskPlanTemplateLowerDTO>;
     multiSelectFormViewFindForm: boolean;
 
     constructor(ncTaskPlanTemplateFormViewService: NcTaskPlanTemplateFormViewService, angularDataService: AngularDataService,
@@ -196,10 +196,10 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
         this.ncTaskCodeAttachmentSettings = {
             isViewOnly: this.readOnly || this.domain.isRecordEdited(),
             moduleType: "NC",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: true,
+            canInsertAttachment: true;
+            maxAttachmentSize:  0;
+            allowProprietary: false;
+            canShowProprietary: true;
             businessUnit:        lodash.get(this.selectedRelation, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.selectedRelation, 'attachGrpTaskPlan', 0),
             viewingDoc: false
@@ -452,7 +452,7 @@ export class NcTaskPlanTemplateFormView extends BaseComponentController implemen
 
     prepareSaveRequestParams(recordsToSave: TaskPlanTemplateLowerDTO[]) {
         let params: NcTaskPlanTaskCodeTemplateSaveRequestDTO = {
-            taskPlanTemplateLowerData: [],
+            taskPlanTemplateLowerData: [];
             templateUlsn: this.domain.currentSelectedRecord.templateUlsn
         }
         let warningMessage: string | null = null;

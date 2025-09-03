@@ -8,7 +8,7 @@ import {DefectLocationToDefectRelation} from './defectLocationToDefectRelation.c
 
   name: "app.defectlocationtodefectrelation",
   url: "/defectlocationtodefectrelation",
-  component: DefectLocationToDefectRelation,
+  component: DefectLocationToDefectRelation;
   abstract: true
 };*/
 

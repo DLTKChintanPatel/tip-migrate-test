@@ -37,32 +37,32 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     FormsModule,
     CommonModule,
     DxTextBoxModule,
-    GridComponent,
+    GridComponent;
     ReassigneeFindFormComponent
   ]
 })
 export class DmCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dmCategoryFormViewService: DmCategoryFormViewService,
-    angularDataService: AngularDataService,
-    domain: DmCategoryDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    dmCategoryApprovalGridConfig: TipGridConfig<DmCatToAprovals>,
-    dmCategoryApprovalGridHelper: GridHelper,
-    selectedRelation: DmCatToAprovals,
-    selectedRelationCopy: DmCatToAprovals,
-    currentDmCategoryApprovalGridData: DmCatToAprovals[],
-    dmCategoryApprovalGridData: DmCatToAprovals[],
-    relationNewRecord: boolean,
+    dmCategoryFormViewService: DmCategoryFormViewService;
+    angularDataService: AngularDataService;
+    domain: DmCategoryDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    dmCategoryApprovalGridConfig: TipGridConfig<DmCatToAprovals>;
+    dmCategoryApprovalGridHelper: GridHelper;
+    selectedRelation: DmCatToAprovals;
+    selectedRelationCopy: DmCatToAprovals;
+    currentDmCategoryApprovalGridData: DmCatToAprovals[];
+    dmCategoryApprovalGridData: DmCatToAprovals[];
+    relationNewRecord: boolean;
     selectedRelationIndex: number;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    dmCategoryApprovalGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    dmCategoryApprovalGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     dmCategoryApprovalGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     @ViewChild(ReassigneeFindFormComponent) reassigneeFindFormComponent: ReassigneeFindFormComponent;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    record: DmCategory,
-    readOnly: boolean,
+    record: DmCategory;
+    readOnly: boolean;
     gridDataSource: TipGridDataSource<DmCatToAprovals>;
 
     constructor(dmCategoryFormViewService: DmCategoryFormViewService, angularDataService: AngularDataService,
@@ -323,7 +323,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
 
     prepareSaveRequestParams(recordToSave: DmCatToAprovals) {
         let params: DMCatToApprovalsUpdateRequestDTO = {
-            dmCatToAprovals: null,
+            dmCatToAprovals: null;
             isNew: this.relationNewRecord
         }
         let exists = false;
@@ -345,7 +345,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
             this.setParamOnError();
         }
         return {
-            exists: exists,
+            exists: exists;
             params: params
         }
     }

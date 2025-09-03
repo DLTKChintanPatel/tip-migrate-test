@@ -21,16 +21,16 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule,
+        FormsModule;
         LocationFindFormComponent
     ],})
 
 export class WarehouseQuery extends WarehouseCommonController implements OnInit, OnDestroy{
-    warehouseQueryService: WarehouseQueryService,
-    angularDataService: AngularDataService,
-    domain: WarehouseDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    warehouseQueryService: WarehouseQueryService;
+    angularDataService: AngularDataService;
+    domain: WarehouseDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
 
     @ViewChild(LocationFindFormComponent) locationFindForm: LocationFindFormComponent;

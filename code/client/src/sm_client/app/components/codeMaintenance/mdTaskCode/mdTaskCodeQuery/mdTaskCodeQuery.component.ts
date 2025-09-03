@@ -27,15 +27,15 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     FormsModule,
     CommonModule,
     DxCheckBoxModule,
-    GenericCodeMaintenanceQueryComponent,
+    GenericCodeMaintenanceQueryComponent;
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class MdTaskCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
-    mdTaskCodeQueryService: MdTaskCodeQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: MdTaskCodeDomain,
+    mdTaskCodeQueryService: MdTaskCodeQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: MdTaskCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

@@ -19,7 +19,7 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
         FormsModule,
         TipTrimSpaceModule,
         LoginIdFindFormModule,
-        AssetNumberFindFormModule,
+        AssetNumberFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

@@ -20,21 +20,21 @@ import { GWorkOrders } from 'src/sm_client/app/common/dataservice/domain/gWorkOr
 	templateUrl: './repairOrderWorkOrders.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class RepairOrderWorkOrders extends RepairOrderCommonController implements OnInit, OnDestroy {
-    repairOrderWorkOrdersService: RepairOrderWorkOrdersService,
-    domain: RepairOrderDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    repairOrderWorkOrdersListGridContainer: string,
-    repairOrderWorkOrdersListGridGenericName: string,
-    repairOrderWorkOrdersListData: GWorkOrders[],
-    clickOkAction: any,
+    repairOrderWorkOrdersService: RepairOrderWorkOrdersService;
+    domain: RepairOrderDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    repairOrderWorkOrdersListGridContainer: string;
+    repairOrderWorkOrdersListGridGenericName: string;
+    repairOrderWorkOrdersListData: GWorkOrders[];
+    clickOkAction: any;
     gridCanEdit: boolean;
     @ViewChild('repairOrderWorkOrder') dataGrid: GridComponent;
-    repairOrderWorkOrdersListGridConfig: TipGridConfig<any>,
+    repairOrderWorkOrdersListGridConfig: TipGridConfig<any>;
     repairOrderWorkOrdersGridHelper: GridHelper;
 
     constructor(repairOrderWorkOrdersService: RepairOrderWorkOrdersService, repairOrderDomain: RepairOrderDomain, tipSharedService: TipSharedService) {

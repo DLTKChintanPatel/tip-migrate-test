@@ -63,19 +63,19 @@ export interface gtPwadminExtended extends Omit<GtPwadmin, gtPwadminKeys> {
     templateUrl: './gageAndToolModule.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 export class GageAndToolModuleComponent {
     @Input() lang: any;
-    userData: any,
-    vari: any,
-    viewOnlyUser: boolean,
-    name: string,
-    parentScope: any,
-    angularDataService: AngularDataService,
-    gageAndToolModuleService: GageAndToolModuleService,
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    parentScope: any;
+    angularDataService: AngularDataService;
+    gageAndToolModuleService: GageAndToolModuleService;
     gageAndTool: gtPwadminExtended;
 
     constructor(angularDataService: AngularDataService,

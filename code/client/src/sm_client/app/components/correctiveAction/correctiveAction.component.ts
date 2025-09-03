@@ -79,48 +79,48 @@ type ProcessReportOption = {
         TipAuditTrailComponent,
         TipInfoDrilldownComponent,
         GridComponent,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         TipEmailReportComponent
     ]    
 })
 export class CorrectiveActionComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	nextTaskAfterApprovalGroupFindFormClickOk: string;
 	findFormLoaded = { infoDrillDown: false, };
-	processReport: ProcessReportOption,
-	reportTypeList: CaTypeRptTypeRel[],
-    caProcessReport: CaProcessReport,
-	reportTypeDisable: boolean,
-	taskPlanningDisable: boolean,
-	requireGroupForProcess: boolean,
-	documentReversalCaStatus: string,
-	documentReversalCommentModel: string,
-	documentReversalAskComments: boolean,
+	processReport: ProcessReportOption;
+	reportTypeList: CaTypeRptTypeRel[];
+    caProcessReport: CaProcessReport;
+	reportTypeDisable: boolean;
+	taskPlanningDisable: boolean;
+	requireGroupForProcess: boolean;
+	documentReversalCaStatus: string;
+	documentReversalCommentModel: string;
+	documentReversalAskComments: boolean;
 	caStatus: string | null,
-	casn: number,
-	canumber: string,
-	caWhoResp: string,
-	whoModified: string,
+	casn: number;
+	canumber: string;
+	caWhoResp: string;
+	whoModified: string;
 	okAction: () => void,
-    caSubscriptionListGridConfig: TipGridConfig<unknown>,
-    caSubscriptionListGridHelper: GridHelper,
-    caSubscriptionGridConfig: TipGridConfig<CaSubscriptionInfoDTO>,
-    caSubscriptionModified: boolean,
-    caSubscriptionSavedRow: any,
-    caSubscriptionGridData: CaSubscriptionInfoDTO[],
-    caSubscriptionModifiedRow: any,
-    caSubscriptionGridContainer: string,
-    caSubscriptionGridGenericName: string,
-    currentCaSubIndex: any,
-    addCaSubTemplate: boolean,
+    caSubscriptionListGridConfig: TipGridConfig<unknown>;
+    caSubscriptionListGridHelper: GridHelper;
+    caSubscriptionGridConfig: TipGridConfig<CaSubscriptionInfoDTO>;
+    caSubscriptionModified: boolean;
+    caSubscriptionSavedRow: any;
+    caSubscriptionGridData: CaSubscriptionInfoDTO[];
+    caSubscriptionModifiedRow: any;
+    caSubscriptionGridContainer: string;
+    caSubscriptionGridGenericName: string;
+    currentCaSubIndex: any;
+    addCaSubTemplate: boolean;
     subscriptionIdentifiers: GSubscriptionIdent[];
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
-    thisContext: any,
-    loginIdRowIndex: any,
-    loginIdRecords: any[],
-    reassignmentSiteCode: string,
-    reassignmentSupplier: string,
-    isCreateApprovalGroup: boolean,
-    caTaskPlanGridData: CaTaskPlanDTO[],
+    thisContext: any;
+    loginIdRowIndex: any;
+    loginIdRecords: any[];
+    reassignmentSiteCode: string;
+    reassignmentSupplier: string;
+    isCreateApprovalGroup: boolean;
+    caTaskPlanGridData: CaTaskPlanDTO[];
     moduleName: string;
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
@@ -170,10 +170,10 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.domain.caProcessTypeList = [];
         this.reportTypeList = [];
         this.processReport = {
-            useEmail: false,
-            headerImage: true,
+            useEmail: false;
+            headerImage: true;
             reportOption: "selectedCurCa",
-            printRelatedAttachments: false,
+            printRelatedAttachments: false;
             businessUnit: this.userData.businessUnit
         };
 	    this.domain.allAttachmentBarSettings = [];
@@ -453,8 +453,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
                         let supplierRestObj = this.getRestrictSupplierParamInfoObj(selectedListRow.caSupplier, selectedListRow.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         this.reassignFindFormSettings = {
                             fromModule: "CA_APPROVALS",
-                            approvalOnly: false,
-                            selectionModeMultiple: false,
+                            approvalOnly: false;
+                            selectionModeMultiple: false;
                             supplierRestObj: supplierRestObj
                         }
                         this.reassignFindForm.loadComponent().then(element => {

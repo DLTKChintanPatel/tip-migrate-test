@@ -27,7 +27,7 @@ import { ComplaintHandlingComponent } from './complaintHandling.component';
 export const routes: Routes = [
   {
     path: '',
-    component: ComplaintHandlingComponent,
+    component: ComplaintHandlingComponent;
     children: [
       {
         path: '',

@@ -24,7 +24,7 @@ import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgr
         FindFormButtonRowComponent,
         DxCheckBoxModule,
         FormsModule,
-        FindFormComponent,
+        FindFormComponent;
         FindFormGridComponent
     ]
 })
@@ -34,10 +34,10 @@ export class ProgramFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<ProgramFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<GProgramCode> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

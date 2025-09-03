@@ -14,16 +14,16 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 	templateUrl: './ncTypeSetupValidation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
   })
 export class NcTypeSetupValidation extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    domain: NcTypeSetupDomain,
-    screenIsViewOnly: boolean,
-    messageDialogBoxService: MessageDialogBoxService,
-    validationTypes: NcTypeSetupValidationDropDownType[],
-    nmpOptions: NcTypeSetupValidationDropDownType[],
+    domain: NcTypeSetupDomain;
+    screenIsViewOnly: boolean;
+    messageDialogBoxService: MessageDialogBoxService;
+    validationTypes: NcTypeSetupValidationDropDownType[];
+    nmpOptions: NcTypeSetupValidationDropDownType[];
     cdbOptions: NcTypeSetupValidationDropDownType[];
 
     constructor(public ncTypeSetupValidationService: NcTypeSetupValidationService, ncTypeSetupDomain: NcTypeSetupDomain, 
@@ -133,6 +133,6 @@ export class NcTypeSetupValidation extends NcTypeSetupCommonController implement
 }
 
 export type NcTypeSetupValidationDropDownType = {
-    "name": string,
+    "name": string;
     "id": string;
 }// Missing CommonModule export

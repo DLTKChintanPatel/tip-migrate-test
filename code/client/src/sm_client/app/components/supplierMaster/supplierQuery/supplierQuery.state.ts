@@ -8,7 +8,7 @@ import { SupplierQueryComponent } from "./supplierQuery.component";
 
     name: "app.suppliermaster.supplierquery",
     url: "/supplierquery",
-    component: SupplierQueryComponent,
+    component: SupplierQueryComponent;
     params: {
       "data": null
     }

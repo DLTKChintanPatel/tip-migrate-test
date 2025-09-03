@@ -52,30 +52,30 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     TipAttachmentBarComponent,
     ReassigneeFindFormComponent,
     DmTaskCodeFindFormComponent,
-    DxRadioGroupModule,
+    DxRadioGroupModule;
     DxHtmlEditorModule
   ]
 })
 export class DmTaskPlanTemplateFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dmTaskPlanTemplateFormViewService: DmTaskPlanTemplateFormViewService,
-    angularDataService: AngularDataService,
-    domain: DmTaskPlanTemplateDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    relationDataEdited: boolean,
-    dmTaskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>,
-    dmTaskPlanTemplateLowerGridHelper: GridHelper,
-    selectedRelation: GTaskPlanTemplateLowerDetailsDTO,
-    selectedRelationCopy: GTaskPlanTemplateLowerDetailsDTO,
-    currentDmTaskPlanTemplateRelationGridData: GTaskPlanTemplateLowerDetailsDTO[],
-    updatedDmTaskPlanTemplateRelationGridData: GTaskPlanTemplateLowerDetailsDTO[],
-    dmTaskPlanTemplateRelationGridData: GTaskPlanTemplateLowerDetailsDTO[],
-    relationNewRecord: boolean,
+    dmTaskPlanTemplateFormViewService: DmTaskPlanTemplateFormViewService;
+    angularDataService: AngularDataService;
+    domain: DmTaskPlanTemplateDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    relationDataEdited: boolean;
+    dmTaskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>;
+    dmTaskPlanTemplateLowerGridHelper: GridHelper;
+    selectedRelation: GTaskPlanTemplateLowerDetailsDTO;
+    selectedRelationCopy: GTaskPlanTemplateLowerDetailsDTO;
+    currentDmTaskPlanTemplateRelationGridData: GTaskPlanTemplateLowerDetailsDTO[];
+    updatedDmTaskPlanTemplateRelationGridData: GTaskPlanTemplateLowerDetailsDTO[];
+    dmTaskPlanTemplateRelationGridData: GTaskPlanTemplateLowerDetailsDTO[];
+    relationNewRecord: boolean;
     selectedRelationIndex: number;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    dmTaskPlanTemplateLowerGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    dmTaskPlanTemplateLowerGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    dmTaskPlanTemplateLowerGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    dmTaskPlanTemplateLowerGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     templateTextUpdated: boolean;
     reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(e: ReassigneeFindFormComponent) {
@@ -88,12 +88,12 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("instructionAttachment") instructionAttachment: TipAttachmentBarComponent;
     @ViewChild("instructionHtmlEditor") instructionHtmlEditorComponent: DxHtmlEditorComponent;
-    instructionAttachmentSettings: TipAttachmentSettings,
-    memoText: string,
-    record: GTaskPlanTemplateUpper,
-    readOnly: boolean,
-    gridDataSource: TipGridDataSource<GTaskPlanTemplateLowerDetailsDTO>,
-    multiSelectFormViewFindForm: boolean,
+    instructionAttachmentSettings: TipAttachmentSettings;
+    memoText: string;
+    record: GTaskPlanTemplateUpper;
+    readOnly: boolean;
+    gridDataSource: TipGridDataSource<GTaskPlanTemplateLowerDetailsDTO>;
+    multiSelectFormViewFindForm: boolean;
     memoLoading: boolean;
 
     constructor(dmTaskPlanTemplateFormViewService: DmTaskPlanTemplateFormViewService, angularDataService: AngularDataService,
@@ -199,10 +199,10 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
         this.instructionAttachmentSettings = {
             isViewOnly:          this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.domain.isRecordEdited(),
             moduleType: "G",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: true,
+            canInsertAttachment: true;
+            maxAttachmentSize:  0;
+            allowProprietary: false;
+            canShowProprietary: true;
             businessUnit:        lodash.get(this.selectedRelation, 'businessUnit', this.userData.businessUnit),
             attachmentGrp:       lodash.get(this.selectedRelation, 'attachGrpTaskPlan', 0),
             viewingDoc: false
@@ -479,7 +479,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
             }
         }
         return {
-            valid: valid,
+            valid: valid;
             params: params
         }
     }
@@ -915,7 +915,7 @@ export class DmTaskPlanTemplateFormView extends BaseComponentController implemen
                     prevAttachGrp: prevRow ? prevRow.attachGrpTaskPlan : 0,
                     attachmentGrp: savedRow.attachGrpTaskPlan ?? 0,
                     moduleType: this.instructionAttachment.settings.moduleType,
-                    whereUsedModule: whereUsedModule,
+                    whereUsedModule: whereUsedModule;
                     businessUnit: this.instructionAttachment.settings.businessUnit,
                     critTaskSerial: savedRow.taskCode,
                     attachBarName: "Task Instructions"

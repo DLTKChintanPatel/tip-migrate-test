@@ -15,16 +15,16 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './fmeProcessReportTypeGeneral.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
 export class FmeProcessReportTypeGeneral extends FmeProcessReportTypeCommonController implements OnInit, OnDestroy {
-    fmeProcessReportTypeGeneralService: FmeProcessReportTypeGeneralService,
-    domain: FmeProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    record: any,
+    fmeProcessReportTypeGeneralService: FmeProcessReportTypeGeneralService;
+    domain: FmeProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    record: any;
     vari: any[];
 
     constructor(fmeProcessReportTypeGeneralService: FmeProcessReportTypeGeneralService, angularDataService: AngularDataService,

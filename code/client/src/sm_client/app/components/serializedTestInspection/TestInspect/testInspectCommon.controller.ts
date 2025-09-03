@@ -7,7 +7,7 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
 import { TestInspectDomain } from "./testInspect.domain";
 
 export class TestInspectCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService,
+    messageDialogBoxService: MessageDialogBoxService;
     angularDataService: AngularDataService;
     constructor(public name: string, public domain: TestInspectDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public navigationService: NavigationService) {

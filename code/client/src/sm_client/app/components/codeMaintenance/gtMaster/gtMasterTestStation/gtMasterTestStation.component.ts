@@ -39,36 +39,36 @@ export interface GtTstStationResponseDTOExtendedType extends GtTstStationRespons
     templateUrl: './gtMasterTestStation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class GtMasterTestStationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridTestStationListContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    gridTestStationListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    testStationAuditTrailGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    testStationAuditTrailGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    gridDataCopyBeforeInserting: GtTstStationResponseDTO[],
-    relationDataEdited: boolean,
-    tabViewOnly: boolean,
-    gridCanEdit: boolean,
-    gtMasterTestStationListGridData: GtTstStationResponseDTO[],
-    useAsTestStation: boolean,
+    gridTestStationListContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    gridTestStationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    testStationAuditTrailGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    testStationAuditTrailGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    gridDataCopyBeforeInserting: GtTstStationResponseDTO[];
+    relationDataEdited: boolean;
+    tabViewOnly: boolean;
+    gridCanEdit: boolean;
+    gtMasterTestStationListGridData: GtTstStationResponseDTO[];
+    useAsTestStation: boolean;
     testStationNewRecord: boolean = false;
-    currentTestStationSelectedRecord: GtTstStationResponseDTOExtendedType,
-    multiSelectProgramFindForm: boolean,
-    disableDeleteButton: boolean,
-    relationNewRecord: boolean,
-    masterTestStationRecordIndex: number,
-    currentTestStationSelectedRecordCopy: GtTstStationResponseDTO,
-    LocationGridkey: GtTstStationResponseDTOExtendedType,
-    oldRecord: GtTstStationResponseDTOExtendedType,
-    goingToStateWithoutSaving: string,
-    testStationAuditTrailData: GtTestStaionAuditTrailObj[],
-    assetNumberList: GtMaster[],
-    testStationListGridHelper: GridHelper,
-    testStationAuditTrailGridHelper: GridHelper,
-    testStationListConfig: TipGridConfig<GtTstStationResponseDTO>,
+    currentTestStationSelectedRecord: GtTstStationResponseDTOExtendedType;
+    multiSelectProgramFindForm: boolean;
+    disableDeleteButton: boolean;
+    relationNewRecord: boolean;
+    masterTestStationRecordIndex: number;
+    currentTestStationSelectedRecordCopy: GtTstStationResponseDTO;
+    LocationGridkey: GtTstStationResponseDTOExtendedType;
+    oldRecord: GtTstStationResponseDTOExtendedType;
+    goingToStateWithoutSaving: string;
+    testStationAuditTrailData: GtTestStaionAuditTrailObj[];
+    assetNumberList: GtMaster[];
+    testStationListGridHelper: GridHelper;
+    testStationAuditTrailGridHelper: GridHelper;
+    testStationListConfig: TipGridConfig<GtTstStationResponseDTO>;
     testStationAuditTrailGridConfig: TipGridConfig<GtTstStationResponseDTO>;
     
     @ViewChild('testStationListGrid') testStationListGridComponent: GridComponent;

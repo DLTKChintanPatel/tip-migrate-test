@@ -19,27 +19,27 @@ export type ProductSubgroupDomainEventTypes =
 })
 
 export class ProductSubgroupDomain extends EventQueueService<ProductSubgroupDomainEventTypes, any> implements DomainInterface {
-    active: boolean,
+    active: boolean;
     queryData: {
-        usingChildren: boolean,
-        productSubgroup: string,
+        usingChildren: boolean;
+        productSubgroup: string;
         productSubgroupDesc: string
     };
     userData: {
-        usingChildren: boolean,
-        productSubgroup: string,
+        usingChildren: boolean;
+        productSubgroup: string;
         productSubgroupDesc: string
     };
-    recordEdited: boolean,
-    newRecord: boolean,
-    saveDataDisable: boolean,
-    originalGridData: ChProductSubgroup [],
-    gridDataResults: ChProductSubgroup [],
-    productSubgroupGridState: any,
-    currentRecordIndex: number,
-    currentSelectedRecord: ChProductSubgroup,
-    businessUnit: string,
-    viewOnly: boolean,
+    recordEdited: boolean;
+    newRecord: boolean;
+    saveDataDisable: boolean;
+    originalGridData: ChProductSubgroup [];
+    gridDataResults: ChProductSubgroup [];
+    productSubgroupGridState: any;
+    currentRecordIndex: number;
+    currentSelectedRecord: ChProductSubgroup;
+    businessUnit: string;
+    viewOnly: boolean;
     dataGrid: GridComponent;
     constructor () {
         super();
@@ -74,12 +74,12 @@ export class ProductSubgroupDomain extends EventQueueService<ProductSubgroupDoma
     clear () {
         this.active = true;
         this.queryData = {
-            usingChildren: false,
+            usingChildren: false;
             productSubgroup: "",
             productSubgroupDesc: ""
         };
         this.userData = {
-            usingChildren: false,
+            usingChildren: false;
             productSubgroup: "",
             productSubgroupDesc: ""
         };

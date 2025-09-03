@@ -33,7 +33,7 @@ import { TipConditionFormatModule } from 'src/sm_client/app/components/tipBasicC
         DxCheckBoxModule,
         MassReassCommForNcCaModule,
         CopyMultiNcFormModule,
-        TipConditionFormatModule,
+        TipConditionFormatModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

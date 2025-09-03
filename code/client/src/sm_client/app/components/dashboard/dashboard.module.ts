@@ -28,7 +28,7 @@ import { SfeDashboardModule } from '../sfeDashboard/sfeDashboard.module';
         LoginIdFindFormModule,
         DataManagerModule,
         ChartWizardModule,
-        SfeDashboardModule,
+        SfeDashboardModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

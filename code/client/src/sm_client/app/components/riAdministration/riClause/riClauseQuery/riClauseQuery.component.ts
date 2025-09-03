@@ -21,16 +21,16 @@ import { FormsModule } from '@angular/forms';
     imports: [
         GenericCodeMaintenanceComponent, 
         FormsModule, 
-        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryComponent;
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
 })
 export class RiClauseQuery extends BaseComponentController {
-    riClauseQueryService: RiClauseQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RiClauseDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    riClauseQueryService: RiClauseQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RiClauseDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(riClauseQueryService: RiClauseQueryService, angularDataService: AngularDataService, 

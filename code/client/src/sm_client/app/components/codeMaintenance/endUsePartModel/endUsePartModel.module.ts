@@ -15,7 +15,7 @@ import { EndUsePartModelLoginIdRelationModule } from './endUsePartModelLoginIdRe
 
 @NgModule({
     imports: [
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         EndUsePartModelQueryModule,

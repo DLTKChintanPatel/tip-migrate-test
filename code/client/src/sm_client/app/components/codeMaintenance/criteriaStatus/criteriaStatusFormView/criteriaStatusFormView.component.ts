@@ -30,26 +30,26 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         GridComponent,
-        TipInfoDrilldownComponent,
+        TipInfoDrilldownComponent;
         FormsModule
     ]
 })
 export class CriteriaStatusFormView extends CriteriaStatusCommonController implements OnInit, OnDestroy {
-    criteriaStatusFormViewService: CriteriaStatusFormViewService,
-    criteriaStatusService: CriteriaStatusService,
-    angularDataService: AngularDataService,
-    domain: CriteriaStatusDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newCriteriaStatusRecord: any,
-    record: GOperationStatus,
+    criteriaStatusFormViewService: CriteriaStatusFormViewService;
+    criteriaStatusService: CriteriaStatusService;
+    angularDataService: AngularDataService;
+    domain: CriteriaStatusDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newCriteriaStatusRecord: any;
+    record: GOperationStatus;
     vari: any[];
 
-    criteriaStatusAuditTrailGridContainer: string,
-    criteriaStatusAuditTrailGridGenericName: string,
-    criteriaStatusAuditTrailGridData: any[],
-    criteriaStatusAuditTrailGridDataSource: TipGridDataSource<any>,
-    criteriaStatusAuditTrailGridConfig: TipGridConfig<any>,
+    criteriaStatusAuditTrailGridContainer: string;
+    criteriaStatusAuditTrailGridGenericName: string;
+    criteriaStatusAuditTrailGridData: any[];
+    criteriaStatusAuditTrailGridDataSource: TipGridDataSource<any>;
+    criteriaStatusAuditTrailGridConfig: TipGridConfig<any>;
     criteriaStatusAuditTrailGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(TipInfoDrilldownComponent) infoDrilldown: TipInfoDrilldownComponent;
@@ -264,7 +264,7 @@ export class CriteriaStatusFormView extends CriteriaStatusCommonController imple
             e.component.beginUpdate();
             superOnContentReady(e);
             this.criteriaStatusAuditTrailGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.criteriaStatusAuditTrailGridDataSource.applyFilterAndSortingChanges(e.component, {

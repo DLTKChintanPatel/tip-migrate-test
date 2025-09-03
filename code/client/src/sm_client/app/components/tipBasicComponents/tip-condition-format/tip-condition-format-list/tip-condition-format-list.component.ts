@@ -14,7 +14,7 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
   templateUrl: './tip-condition-format-list.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ],})
 export class TipConditionFormatListComponent {

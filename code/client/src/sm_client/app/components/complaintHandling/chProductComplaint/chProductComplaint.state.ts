@@ -8,7 +8,7 @@ import { ChProductComplaintComponent } from "./chProductComplaint.component";
 
   name: "app.complainthandling.chproductcomplaint",
   url: "/chproductcomplaint",
-  component: ChProductComplaintComponent,
+  component: ChProductComplaintComponent;
   params: {
     "autoDisplayPopup83": false
   }

@@ -66,67 +66,67 @@ import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/ti
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        TipZoomMemoFormComponent,
+        TipZoomMemoFormComponent;
         TipQaUiLabelComponent
     ]
 })
 export class TraceableResult extends RIResultController implements OnInit, OnDestroy, AfterViewInit {
-    uidEnabled: boolean,
-    RITraceableResultGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    RITraceableResultGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    riFaiCompleteGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    RITraceableResultGridConfig: TipGridConfig<RiTransactDTO>,
-    riFaiCompleteGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    traceGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    traceGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    assignGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    uidEnabled: boolean;
+    RITraceableResultGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    RITraceableResultGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    riFaiCompleteGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    RITraceableResultGridConfig: TipGridConfig<RiTransactDTO>;
+    riFaiCompleteGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    traceGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    traceGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    assignGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     assignGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
 
     riTraceabilityModal = new LazyLoadedChildHelper<RITraceability>();
-    snPwadmin: SnPwadmin,
-    selectBOMPartRevContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    selectBOMPartRev: GRID_CONTAINERS_GENERIC_NAMES,
-    splitQty: number,
-    RITraceableResultGridHelper: GridHelper,
-    riTraceableResultGridDataSource: TipGridDataSource<RiTransactDTO>,
-    canCreateConfig: boolean,
+    snPwadmin: SnPwadmin;
+    selectBOMPartRevContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    selectBOMPartRev: GRID_CONTAINERS_GENERIC_NAMES;
+    splitQty: number;
+    RITraceableResultGridHelper: GridHelper;
+    riTraceableResultGridDataSource: TipGridDataSource<RiTransactDTO>;
+    canCreateConfig: boolean;
     inspectionRemarksLabelElement: TipQaUiElement = {};
     inspectionApprovedLabelElement: TipQaUiElement = {};
     approvedByLabelElement: TipQaUiElement = {};
     dateApprovedLabelElement: TipQaUiElement = {};
-    riFaiCompleteGridConfig: TipGridConfig<RiFirstArticleTransact>,
-    assignGridData: RiFirstArticleTransact[],
-    traceGridData: RiTransactDTO[],
-    traceGridConfig: TipGridConfig<RiFirstArticleTransact>,
-    assignGridConfig: TipGridConfig<RiFirstArticleTransact>,
-    configurationPartRev: string,
-    snBOMUpperList: SnBomUpper[],
-    BOMPartRevRowSelectedData: SnBomUpper,
+    riFaiCompleteGridConfig: TipGridConfig<RiFirstArticleTransact>;
+    assignGridData: RiFirstArticleTransact[];
+    traceGridData: RiTransactDTO[];
+    traceGridConfig: TipGridConfig<RiFirstArticleTransact>;
+    assignGridConfig: TipGridConfig<RiFirstArticleTransact>;
+    configurationPartRev: string;
+    snBOMUpperList: SnBomUpper[];
+    BOMPartRevRowSelectedData: SnBomUpper;
     multipleTCBom: boolean = false,
-    bomPartRevGridConfig: TipGridConfig<SnBomUpper>,
-    snSetup: SnSetupDTO,
+    bomPartRevGridConfig: TipGridConfig<SnBomUpper>;
+    snSetup: SnSetupDTO;
     inspectionViewOnly: boolean = false,
     tccTopView: TipQaUiElement[] = [],
     tccMiddleView: TipQaUiElement[] = [],
     tccBottomView: TipQaUiElement[] = [],
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    createConfigRowsData: RiTransactDTO[],
-    tccData: TcCreateRequestDTO,
-    defaultOperationWarningMessage: string,
-    enableDefaultOperationCodeForNewTC: boolean,
-    promptWhenSNAssignTCCreateIsInited: boolean,
-    partRevWarningMessage: string,
-    onlyCreateSNUpper: boolean,
-    defaultOperationCode: string,
-    bomPartRevExits: boolean,
-    skipOperationCodeValidation: boolean,
-    skipBomUpperLevelValidation: boolean,
-    operationCodeField: boolean,
-    NO_TRACEABLE_BOM_FOR_PN: boolean,
-    failedSerialList: string[],
-    serialNumberValidationFailed: boolean,
-    sortableOptionsRIDrawer: any,
-    sortableOptionsCriticalView: any,
+    createConfigRowsData: RiTransactDTO[];
+    tccData: TcCreateRequestDTO;
+    defaultOperationWarningMessage: string;
+    enableDefaultOperationCodeForNewTC: boolean;
+    promptWhenSNAssignTCCreateIsInited: boolean;
+    partRevWarningMessage: string;
+    onlyCreateSNUpper: boolean;
+    defaultOperationCode: string;
+    bomPartRevExits: boolean;
+    skipOperationCodeValidation: boolean;
+    skipBomUpperLevelValidation: boolean;
+    operationCodeField: boolean;
+    NO_TRACEABLE_BOM_FOR_PN: boolean;
+    failedSerialList: string[];
+    serialNumberValidationFailed: boolean;
+    sortableOptionsRIDrawer: any;
+    sortableOptionsCriticalView: any;
     sortableOptionsQualityView: any;
     @ViewChild(RITraceability) set RITraceabilityInit(element: RITraceability) {
         this.riTraceabilityModal.componentSetter(element);

@@ -8,7 +8,7 @@ import { TcDetail } from "../../../traceableConfiguration/tcDetail/tcDetail.comp
 
   name: 'app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail',
   url:  '/sfetcdetail',
-  component: TcDetail,
+  component: TcDetail;
   params: {
     "serialNum":  null,
     "partNumber": null,

@@ -20,12 +20,12 @@ import { FormsModule } from '@angular/forms';
         CommonModule,
         FormsModule,
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
     ]
   })
 export class ProgramToPlanApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
-    vari: any[],
+    vari: any[];
     domain: ProgramToPlanApprovalRelationDomain;
 
     constructor(programToPlanApprovalRelationDomain: ProgramToPlanApprovalRelationDomain,

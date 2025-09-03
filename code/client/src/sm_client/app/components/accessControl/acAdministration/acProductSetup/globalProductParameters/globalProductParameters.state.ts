@@ -11,7 +11,7 @@ import {GlobalProductParametersComponent} from "./globalProductParameters.compon
 
     name: "app.accesscontrol.globalproductparameters",
     url: "/globalproductparameters",
-    component: GlobalProductParametersComponent,
+    component: GlobalProductParametersComponent;
     abstract: true
 };*/
 

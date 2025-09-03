@@ -8,7 +8,7 @@ import {ProcessToCommonRelation} from './processToCommonRelation.component';
 
   name: "app.processtocommonrelation",
   url: "/processtocommonrelation",
-  component: ProcessToCommonRelation,
+  component: ProcessToCommonRelation;
   abstract: true
 };*/
 

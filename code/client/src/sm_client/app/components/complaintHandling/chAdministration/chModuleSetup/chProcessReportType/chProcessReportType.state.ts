@@ -8,7 +8,7 @@ import {ChProcessReportType} from './chProcessReportType.component';
 
   name: "app.chprocessreporttype",
   url: "/chprocessreporttype",
-  component: ChProcessReportType,
+  component: ChProcessReportType;
   abstract: true
 };*/
 

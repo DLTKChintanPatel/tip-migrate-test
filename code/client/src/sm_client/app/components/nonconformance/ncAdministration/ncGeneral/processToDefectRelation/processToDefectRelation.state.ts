@@ -8,7 +8,7 @@ import {ProcessToDefectRelation} from './processToDefectRelation.component';
 
   name: "app.processtodefectrelation",
   url: "/processtodefectrelation",
-  component: ProcessToDefectRelation,
+  component: ProcessToDefectRelation;
   abstract: true
 };*/
 

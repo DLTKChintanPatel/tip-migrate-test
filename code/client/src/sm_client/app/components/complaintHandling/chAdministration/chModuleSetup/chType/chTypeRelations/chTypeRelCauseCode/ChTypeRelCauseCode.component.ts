@@ -33,25 +33,25 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule,
+        GridComponent,        FormsModule;
         CauseCodeFindFormComponent
     ]    
 })
 export class ChTypeRelCauseCodeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToCauseDTO, ChTypeDomain, ChTypeRelCauseCodeService> {
 
-    messageDialogBoxService: MessageDialogBoxService,
-    selectedRelationIndex: number,
-    selectedRelation: ChTypeToCauseDTO,
-    selectedRelationOriginalData: ChTypeToCauseDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: ChTypeToCauseDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<ChTypeToCauseDTO>,
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    messageDialogBoxService: MessageDialogBoxService;
+    selectedRelationIndex: number;
+    selectedRelation: ChTypeToCauseDTO;
+    selectedRelationOriginalData: ChTypeToCauseDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: ChTypeToCauseDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<ChTypeToCauseDTO>;
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     gridContainerGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 

@@ -35,7 +35,7 @@ import { WOOpStepRelComponent } from "./woOpStepRel.component";
         TipAttachmentBarModule,
         GridModule,
         DxTextBoxModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([]),
         WOOpStepRelComponent

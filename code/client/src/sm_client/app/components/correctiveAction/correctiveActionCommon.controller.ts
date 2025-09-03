@@ -87,45 +87,45 @@ export interface CaTaskPlanExtended extends CaTaskPlanDTO {
 }
 
 export class CorrectiveActionCommonController extends BaseComponentController {
-    focusId: string,
-    caRecord: ExtendedCaRecord,
-    caType: CaTypeHist,
-    caLineItem: CaLineItem,
-    caData: CaData,
-    caDataCopy: CaData,
-    caPwadmin: CaPwadmin,
-    isFromCaUIConfig: boolean,
+    focusId: string;
+    caRecord: ExtendedCaRecord;
+    caType: CaTypeHist;
+    caLineItem: CaLineItem;
+    caData: CaData;
+    caDataCopy: CaData;
+    caPwadmin: CaPwadmin;
+    isFromCaUIConfig: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
-    customElementData: any,
-    goingToStateWithoutSaving: string,
-    zoomMemoForm: TipZoomMemoFormComponent,
-    zoomElement: TipQaUiElement,
-    customDataDivArray: any[],
-    popupView: any,
-    isStatusViewOnly: boolean,
-    saveCustomDataFromOtherModule: boolean,
-    caTypeDomain: CaTypeDomain,
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
+    customElementData: any;
+    goingToStateWithoutSaving: string;
+    zoomMemoForm: TipZoomMemoFormComponent;
+    zoomElement: TipQaUiElement;
+    customDataDivArray: any[];
+    popupView: any;
+    isStatusViewOnly: boolean;
+    saveCustomDataFromOtherModule: boolean;
+    caTypeDomain: CaTypeDomain;
     adminDrawerView: TipQaUiElement[] = [];
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    receiving: boolean,
-    updating: boolean,
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    receiving: boolean;
+    updating: boolean;
     originalAdminDrawerView: TipQaUiElement[] = [];
-    caTypeSelect: CaType,
-    caTypeListConfigGenericName: string,
-    caTypeListGridContainer: string,
+    caTypeSelect: CaType;
+    caTypeListConfigGenericName: string;
+    caTypeListGridContainer: string;
 	caTypeListGridConfig: TipGridConfig<CaType>;
 	caTypeListGridData?: CaType[] = [];
-	caTypeListGridHelper: GridHelper,
+	caTypeListGridHelper: GridHelper;
     customElementDataByLetter: Map<string, any>;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    validData: boolean,
-    loginIdContainer: string,
+    validData: boolean;
+    loginIdContainer: string;
     loginIdGridData: AcIds[] = [];
-    loginIdGridConfig: TipGridConfig<AcIds>,
-    assignToTemp: any,
-    internalUser: boolean,
+    loginIdGridConfig: TipGridConfig<AcIds>;
+    assignToTemp: any;
+    internalUser: boolean;
     reassignFindFormSettings: {
         fromModule?!: string;
         approvalOnly?!: boolean;
@@ -135,8 +135,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         parentType?: any;
     } = {}
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
-    fiveWhyPopUpTitle: string,
-    moduleName: string,
+    fiveWhyPopUpTitle: string;
+    moduleName: string;
     recordLockIsProcessing: boolean = false;
 
     constructor(public name: string, public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService, private router: Router) {
@@ -1727,13 +1727,13 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         return new Promise((resolve) => {
             this.loadPopupCodeSetupData(this.isPopupSetupDataNeeded(popupId)).then(() => {
                 let params = {
-                    popupId: popupId,
-                    screenIsViewOnly: isScreenViewOnly,
-                    isPreview: false,
+                    popupId: popupId;
+                    screenIsViewOnly: isScreenViewOnly;
+                    isPreview: false;
                     moduleSn: caRecord.casn,
-                    letter: letter,
-                    record: caRecord,
-                    isRequired: isRequired,
+                    letter: letter;
+                    record: caRecord;
+                    isRequired: isRequired;
                     additionalParams: this.prepareAdditionalParamsforTipPopup(popupId)
                 };
                 this.domain.tipPopupComponent.loadComponent().then((element) => {

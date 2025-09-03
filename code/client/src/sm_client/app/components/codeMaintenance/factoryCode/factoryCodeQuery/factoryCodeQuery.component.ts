@@ -20,17 +20,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './factoryCodeQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 
 export class FactoryCodeQuery extends FactoryCodeCommonController implements OnInit, OnDestroy {
-    factoryCodeQueryService: FactoryCodeQueryService,
-    angularDataService: AngularDataService,
-    domain: FactoryCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    factoryCodeQueryService: FactoryCodeQueryService;
+    angularDataService: AngularDataService;
+    domain: FactoryCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor(factoryCodeQueryService: FactoryCodeQueryService, angularDataService: AngularDataService, factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
         super('factoryCodeQuery', angularDataService, navigationService, factoryCodeDomain, tipSharedService);
@@ -59,12 +59,12 @@ export class FactoryCodeQuery extends FactoryCodeCommonController implements OnI
         this.domain.userData = {
             factoryCode: "",
             factoryDesc: "",
-            appliesToAm: null,
-            appliesToIp: null,
-            appliesToRi: null,
-            appliesToNc: null,
-            appliesToCa: null,
-            appliesToDm: null,
+            appliesToAm: null;
+            appliesToIp: null;
+            appliesToRi: null;
+            appliesToNc: null;
+            appliesToCa: null;
+            appliesToDm: null;
             usingChildren: false
         };
         this.domain.active = true;

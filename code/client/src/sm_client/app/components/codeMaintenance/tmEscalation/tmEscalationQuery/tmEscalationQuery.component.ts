@@ -29,16 +29,16 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     TipDateFieldModule,
     FormsModule,
     GenericCodeMaintenanceQueryComponent,
-    LoginIdFindFormComponent,
+    LoginIdFindFormComponent;
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class TmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    tmEscalationQueryService: TmEscalationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: TmEscalationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    tmEscalationQueryService: TmEscalationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: TmEscalationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

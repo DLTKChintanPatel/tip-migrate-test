@@ -42,24 +42,24 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        PersonnelIdFindFormComponent,
+        PersonnelIdFindFormComponent;
         ExpiredSkillSearchFormComponent
     ]    
 })
 export class TmSchedulingComponent extends TmClassSchedulingCommonController implements OnInit, OnDestroy, AfterViewInit {
-    tmClassSchedulingListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    tmClassSchedulingListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    tmClassSchedulingListGridHelper: GridHelper,
-    tmClassSchedulingListGridConfig: TipGridConfig<TmSchedulingDTO>,
-    tmClassSchedulingListDataSource: TipGridDataSource<TmSchedulingDTO>,
-    tmClassSchedulingListData: TmSchedulingDTO[],
-    originalClassSchedulingListData: TmSchedulingDTO[],
-    newlyCreatedTmClassSchedulingListData: TmSchedulingDTO[],
-    gridDataKey: TmSchedulingDTO,
-    selectedRelationKey: TmSchedulingDTO,
-    gridcanedit: boolean,
-    newRelation: boolean,
-    numScheduled: number,
+    tmClassSchedulingListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    tmClassSchedulingListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    tmClassSchedulingListGridHelper: GridHelper;
+    tmClassSchedulingListGridConfig: TipGridConfig<TmSchedulingDTO>;
+    tmClassSchedulingListDataSource: TipGridDataSource<TmSchedulingDTO>;
+    tmClassSchedulingListData: TmSchedulingDTO[];
+    originalClassSchedulingListData: TmSchedulingDTO[];
+    newlyCreatedTmClassSchedulingListData: TmSchedulingDTO[];
+    gridDataKey: TmSchedulingDTO;
+    selectedRelationKey: TmSchedulingDTO;
+    gridcanedit: boolean;
+    newRelation: boolean;
+    numScheduled: number;
     numRegisted: number;
     personnelIdFindForm = new LazyLoadedChildHelper<PersonnelIdFindFormComponent>();
     expiredSkillSearchForm = new LazyLoadedChildHelper<ExpiredSkillSearchFormComponent>();
@@ -75,8 +75,8 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
 
     @ViewChild("tmSchedulingAttachment") tmSchedulingAttachment: TipAttachmentBarComponent;
     @ViewChild("tmSchedulingHtmlEditor") tmSchedulingHtmlEditorComponent: DxHtmlEditorComponent;
-    tmSchedulingAttachmentSettings: TipAttachmentSettings,
-    memoText: string,
+    tmSchedulingAttachmentSettings: TipAttachmentSettings;
+    memoText: string;
     readOnly: boolean;
     
     constructor(public, tmSchedulingService: TmSchedulingService, tmClassSchedulingService: TmClassSchedulingService, tmClassSchedulingDomain: TmClassSchedulingDomain, tipSharedService: TipSharedService) {
@@ -609,10 +609,10 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
         this.tmSchedulingAttachmentSettings = {
             isViewOnly: this.isScreenReadOnly() || ( this.domain.isRecordEdited() && !this.newRelation ) || isObjectNullOrEmpty(this.selectedRelationKey),
             moduleType: "TM",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: true,
+            canInsertAttachment: true;
+            maxAttachmentSize:  0;
+            allowProprietary: false;
+            canShowProprietary: true;
             businessUnit:        lodash.get(this.selectedRelationKey, 'businessUnit', this.userData.businessUnit),
             attachmentGrp:       lodash.get(this.selectedRelationKey, 'attachmentGrp', 0),
             viewingDoc: false

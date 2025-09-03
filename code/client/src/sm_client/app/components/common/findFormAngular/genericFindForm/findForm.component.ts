@@ -11,7 +11,7 @@ import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/object
   templateUrl: './findForm.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
@@ -36,7 +36,7 @@ export class FindFormComponent implements AfterViewInit {
 	@ViewChild('gridOnly', { static: false }) gridOnlyElement: ElementRef;
 	@ViewChild('gridOnlyMenuItem', { static: false }) gridOnlyMenuElement: ElementRef;
 
-	findFormService: FindFormService,
+	findFormService: FindFormService;
 	selectFirstRow: boolean = true;
 	preserveSelection: boolean = false;
 

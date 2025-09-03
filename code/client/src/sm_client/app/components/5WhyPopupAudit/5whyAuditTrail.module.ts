@@ -13,7 +13,7 @@ import { WhyPopUpAuditComponent  } from './5whyAuditTrail.component';
         FormsModule,
         TipAttributeDirectivesModule,
         GridModule,
-        DxHtmlEditorModule,
+        DxHtmlEditorModule;
         RouterModule.forChild([])  // Modal component - no routing needed
     ],
     declarations: [

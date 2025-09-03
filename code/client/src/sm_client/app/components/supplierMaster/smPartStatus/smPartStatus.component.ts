@@ -46,34 +46,34 @@ import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto
         CommonModule,
         PartNumberFindFormComponent,
         TipInfoDrilldownComponent,
-        GridComponent,
+        GridComponent;
         FormsModule
     ]    
 })
 export class SmPartStatusComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smPartStatusGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    smPartStatusGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    smPartStatusGridConfig: TipGridConfig<PartStatusResponseDTO>,
-    smPartStatusGridHelper: GridHelper,
-    smPartStatusGridData: PartStatusResponseDTO[],
-    originalGridData: PartStatusResponseDTO[],
-    srSetup: SrSetup,
-    massUpdateRecords: PartStatusSaveRequestDTO[],
-    buRecord: GBusinessUnit,
-    hostOrganizationList: any[],
-    supplierStatusList: SrValidStatus[],
-    multiStatus: string,
-    stateName: string,
-    gridCanEdit: boolean,
-    userCanEdit: boolean,
-    isSmPartStatusViewOnly: boolean,
+    smPartStatusGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    smPartStatusGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    smPartStatusGridConfig: TipGridConfig<PartStatusResponseDTO>;
+    smPartStatusGridHelper: GridHelper;
+    smPartStatusGridData: PartStatusResponseDTO[];
+    originalGridData: PartStatusResponseDTO[];
+    srSetup: SrSetup;
+    massUpdateRecords: PartStatusSaveRequestDTO[];
+    buRecord: GBusinessUnit;
+    hostOrganizationList: any[];
+    supplierStatusList: SrValidStatus[];
+    multiStatus: string;
+    stateName: string;
+    gridCanEdit: boolean;
+    userCanEdit: boolean;
+    isSmPartStatusViewOnly: boolean;
     multipleSelection: boolean;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    dmDocumentGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    dmDocumentGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    dmDocumentGridConfig: TipGridConfig<DmDocumentResultDTO>,
-    dmDocumentGridData: DmDocumentResultDTO[],
+    dmDocumentGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    dmDocumentGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    dmDocumentGridConfig: TipGridConfig<DmDocumentResultDTO>;
+    dmDocumentGridData: DmDocumentResultDTO[];
     isPartStatusDeleting: boolean;
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {

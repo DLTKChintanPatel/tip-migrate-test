@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class AssetStatusList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    assetStatusListService: AssetStatusListService,
-    domain: AssetStatusDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    assetStatusListService: AssetStatusListService;
+    domain: AssetStatusDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<AssetStatusResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(assetStatusListService: AssetStatusListService, angularDataService: AngularDataService,
-        assetStatusDomain: AssetStatusDomain,
+        assetStatusDomain: AssetStatusDomain;
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("assetStatusList", angularDataService, navigationService, assetStatusDomain, tipSharedService);
 

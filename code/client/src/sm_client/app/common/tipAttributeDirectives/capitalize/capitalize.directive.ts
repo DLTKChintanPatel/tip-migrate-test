@@ -7,7 +7,7 @@ import * as lodash from 'lodash';
     standalone: true
 })
 export class CapitalizeDirective {
-    @Input() capitalize: boolean;
+    @Input() capitalize: boolean,
 
     constructor(private el: ElementRef, private control: NgControl) { }
 

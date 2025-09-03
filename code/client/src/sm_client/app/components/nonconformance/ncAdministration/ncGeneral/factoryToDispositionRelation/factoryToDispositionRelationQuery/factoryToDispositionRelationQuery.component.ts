@@ -20,7 +20,7 @@ import { FormsModule } from '@angular/forms';
         GenericCodeMaintenanceComponent,
         FormsModule,
         GenericCodeMaintenanceQueryComponent,
-        FactoryFindFormComponent,
+        FactoryFindFormComponent;
         GenericCodeMaintenanceQueryButtonRowComponent
     ]    
 })
@@ -28,7 +28,7 @@ import { FormsModule } from '@angular/forms';
 export class FactoryToDispositionRelationQuery extends FactoryToDispositionRelationCommonController implements OnInit, OnDestroy {
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(FactoryFindFormComponent) factoryFindFormComponent: FactoryFindFormComponent;
-    factoryToDispositionRelationQueryService: FactoryToDispositionRelationQueryService,
+    factoryToDispositionRelationQueryService: FactoryToDispositionRelationQueryService;
     domain: FactoryToDispositionRelationDomain;
 
     constructor(factoryToDispositionRelationQueryService: FactoryToDispositionRelationQueryService, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, factoryToDispositionRelationService: FactoryToDispositionRelationService, tipSharedService: TipSharedService) {

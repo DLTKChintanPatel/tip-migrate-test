@@ -10,15 +10,15 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 export type TipCameraAttachmentRef = {
-  name: string,
+  name: string;
   fileData: any
 }
 
 type TipCameraBarState = {
   useFallback: boolean
-  showVideo: boolean,
-  showImage: boolean,
-  recording: boolean,
+  showVideo: boolean;
+  showImage: boolean;
+  recording: boolean;
   captured: boolean;
 }
 
@@ -28,7 +28,7 @@ type TipCameraBarState = {
   styleUrls: ['./tip-attachment-bar-camera.component.scss'],
   standalone: true,
   imports: [
-    CommonModule,
+    CommonModule;
     FormsModule
   ]
 })
@@ -43,19 +43,19 @@ export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
 
   @ViewChild('cameraModal') cameraModal: TemplateRef<any>;
 
-  recordVideo: any,
-  previewVideo: any,
-  imageCanvas: any,
-  isCameraAvailable: boolean,
-  state: TipCameraBarState,
-  recordedUrl: string,
-  modalInput: string,
-  selectedDevice: any,
-  devices: any[],
-  recorder: any,
-  currentStream: any,
-  fileData: any,
-  restoreTabIndex: Function,
+  recordVideo: any;
+  previewVideo: any;
+  imageCanvas: any;
+  isCameraAvailable: boolean;
+  state: TipCameraBarState;
+  recordedUrl: string;
+  modalInput: string;
+  selectedDevice: any;
+  devices: any[];
+  recorder: any;
+  currentStream: any;
+  fileData: any;
+  restoreTabIndex: Function;
   modalRef: BsModalRef;
 
   constructor(private attachmentService: TipAttachmentBarService, private bsModalService: BsModalService) {
@@ -236,8 +236,8 @@ export class TipAttachmentBarCameraComponent implements OnInit, OnDestroy {
     this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
     this.modalRef = this.bsModalService.show(this.cameraModal, {
       class: "modal-md camera-modal-dialog",
-      keyboard: true,
-      ignoreBackdropClick: true,
+      keyboard: true;
+      ignoreBackdropClick: true;
       animated: false
     });
     this.modalRef.onHidden

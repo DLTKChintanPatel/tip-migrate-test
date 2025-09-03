@@ -30,30 +30,30 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './acSecurityGroupGtTypeRel.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class AcSecurityGroupGtTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    domain: AcSecurityGroupDomain,
-    acSecurityGroupGtTypeRelService: AcSecurityGroupGtTypeRelService,
-    angularDataService: AngularDataService,
-    secGrpToGtTypeRelationGridData: AcGtAccess[],
-    gridDataCopyBeforeInserting: AcGtAccess[],
-    gridListContainer: string,
-    oldRecord: AcGtAccess,
-    gridListConfig: TipGridConfig<AcGtAccess>,
-    gtypeList: GtType[],
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    multiSelectFindForm: boolean,
-    acSecurityGroupComponent: AcSecurityGroupComponent,
-    messageDialogBoxService: MessageDialogBoxService,
-    selectedRelationIndex: number,
+    domain: AcSecurityGroupDomain;
+    acSecurityGroupGtTypeRelService: AcSecurityGroupGtTypeRelService;
+    angularDataService: AngularDataService;
+    secGrpToGtTypeRelationGridData: AcGtAccess[];
+    gridDataCopyBeforeInserting: AcGtAccess[];
+    gridListContainer: string;
+    oldRecord: AcGtAccess;
+    gridListConfig: TipGridConfig<AcGtAccess>;
+    gtypeList: GtType[];
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    multiSelectFindForm: boolean;
+    acSecurityGroupComponent: AcSecurityGroupComponent;
+    messageDialogBoxService: MessageDialogBoxService;
+    selectedRelationIndex: number;
     selectedRelation: AcGtAccess;
     @ViewChild('secGrpToGtTypeGridComponent') secGrpToGtTypeGridComponent: GridComponent;
-    selectedRelationCopy: AcGtAccess,
+    selectedRelationCopy: AcGtAccess;
     stockRoomList: GtStockRoomResponseDTO[];
 
     constructor(acSecurityGroupGtTypeRelService : AcSecurityGroupGtTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){

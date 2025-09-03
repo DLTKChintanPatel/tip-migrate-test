@@ -55,19 +55,19 @@ export interface caPwadminEXtended extends Omit<CaPwadmin, caPwadminBooleanKeys>
     templateUrl: './correctiveActionModule.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 export class CorrectiveActionModuleComponent {
     @Input() lang: any;
-    userData: any,
-    vari: any,
-    viewOnlyUser: boolean,
-    name: string,
-    parentScope: any,
-    angularDataService: AngularDataService,
-    correctiveActionModuleService: CorrectiveActionModuleService,
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    parentScope: any;
+    angularDataService: AngularDataService;
+    correctiveActionModuleService: CorrectiveActionModuleService;
     correctiveAction: caPwadminEXtended;
 
     constructor(correctiveActionModuleService: CorrectiveActionModuleService,

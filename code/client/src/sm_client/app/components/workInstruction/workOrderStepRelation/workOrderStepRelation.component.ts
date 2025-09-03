@@ -53,74 +53,74 @@ import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
         WorkCenterFindFormComponent,
         DepartmentFindFormComponent,
         RouteCodeFindFormComponent,
-        WorkOrderFindFormComponent,
+        WorkOrderFindFormComponent;
         TipAttachmentBarComponent
     ]
 })
 export class WorkOrderStepRelationComponent extends WorkInstructionCommonController {
 
     //vari: any[];
-    deletedStepRelationList: any,
-    allAttachmentBarSettings: any,
-    firstPaneVisible: boolean,
-    secondPaneVisible: boolean,
-    selectCopyStepsGridContainer: string,
-    initOpStepListGridData: WoOpStepResultTextDTO[],
+    deletedStepRelationList: any;
+    allAttachmentBarSettings: any;
+    firstPaneVisible: boolean;
+    secondPaneVisible: boolean;
+    selectCopyStepsGridContainer: string;
+    initOpStepListGridData: WoOpStepResultTextDTO[];
     isScreenReadOnly: boolean;isFetchByStep: boolean;
 ;
-    viewOnly: boolean,
-    stepOrderAttachSettings: TipAttachmentSettings,
-    woOpStepRelGridCanEdit: boolean,
-    gridCanEdit: boolean,
-    workOrderStepGridContainer: string,
-    workOrderStepGridGenericName: string,
-    operationCodes: GOperation[],
-    gridListConfig: TipGridConfig<WoOpStepResultTextDTO>,
-    allowEditRouteFromHost: boolean,
-    opStepListGridData: WoOpStepResultTextDTO[],
-    opRecordedEdited: boolean,
-    opNewRecord: boolean,
-    newRec: number,
-    continueModel: Function,
-    updatedOpSteps: WoOpStepResultTextDTO[],
-    selectedStepIndex: number,
-    operationNotes: string,
+    viewOnly: boolean;
+    stepOrderAttachSettings: TipAttachmentSettings;
+    woOpStepRelGridCanEdit: boolean;
+    gridCanEdit: boolean;
+    workOrderStepGridContainer: string;
+    workOrderStepGridGenericName: string;
+    operationCodes: GOperation[];
+    gridListConfig: TipGridConfig<WoOpStepResultTextDTO>;
+    allowEditRouteFromHost: boolean;
+    opStepListGridData: WoOpStepResultTextDTO[];
+    opRecordedEdited: boolean;
+    opNewRecord: boolean;
+    newRec: number;
+    continueModel: Function;
+    updatedOpSteps: WoOpStepResultTextDTO[];
+    selectedStepIndex: number;
+    operationNotes: string;
     selectedStep: WoOpStepResultTextDTO = {};
-    workOrderStepGridHelper: GridHelper,
-    selectCopyStepsGridHelper: GridHelper,
+    workOrderStepGridHelper: GridHelper;
+    selectCopyStepsGridHelper: GridHelper;
     selectedStepCopy: WoOpStepResultTextDTO = {};
-    gridKey: WoOpStepResultTextDTO,
-    index: number,
+    gridKey: WoOpStepResultTextDTO;
+    index: number;
     lookUpParams: any = {};
-    copyStepsOption: string,
-    isAutoSaving: boolean,
-    currentSelectedIndex: any,
-    defaultSelectAll: boolean,
-    originalSelectCopySteps: any,
-    hasEditedSelectedStep: boolean,
-    currentSelectedStep: any,
-    enableEditOption: boolean,
-    selectCopyStepsGridData: any,
-    saveCopyStepsGridData: any,
-    launchExternalTypeList: any,
-    messageDialogBoxService: any,
-    checkIfNewRecord: boolean,
-    selectCopyStepsGridModalHeader: string,
-    selectCopyStepsGridConfig: any,
+    copyStepsOption: string;
+    isAutoSaving: boolean;
+    currentSelectedIndex: any;
+    defaultSelectAll: boolean;
+    originalSelectCopySteps: any;
+    hasEditedSelectedStep: boolean;
+    currentSelectedStep: any;
+    enableEditOption: boolean;
+    selectCopyStepsGridData: any;
+    saveCopyStepsGridData: any;
+    launchExternalTypeList: any;
+    messageDialogBoxService: any;
+    checkIfNewRecord: boolean;
+    selectCopyStepsGridModalHeader: string;
+    selectCopyStepsGridConfig: any;
     selectCopyStepsGridGenericName: string;
 
     // 4619
-    serialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[],
-    hasDestroyedSerial: boolean,
-    serialNumbersGridConfig: TipGridConfig<AssignedSerialNumberForWorkOrderDTO>,
-    canCreateConfig: boolean,
-    serialNumbersGridContainer: string,
-    isCopyStepOperation: boolean,
-    assignSerialPkList: any,
-    serialOperationStepRelationList: any,
-    stepQuantity: number,
-    prevStepQuantity: number,
-    assignedSerialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[],
+    serialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[];
+    hasDestroyedSerial: boolean;
+    serialNumbersGridConfig: TipGridConfig<AssignedSerialNumberForWorkOrderDTO>;
+    canCreateConfig: boolean;
+    serialNumbersGridContainer: string;
+    isCopyStepOperation: boolean;
+    assignSerialPkList: any;
+    serialOperationStepRelationList: any;
+    stepQuantity: number;
+    prevStepQuantity: number;
+    assignedSerialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[];
     stepsToCopy: any;
 
     @ViewChild('workOrderStepGrid') workOrderStepGridComponent: GridComponent;

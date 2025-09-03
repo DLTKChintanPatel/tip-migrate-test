@@ -31,17 +31,17 @@ import { CommonModule } from '@angular/common';
         CommonModule,
         GenericCodeMaintenanceQueryComponent,
         LoginIdFindFormComponent,
-        DepartmentFindFormComponent,
+        DepartmentFindFormComponent;
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
     
   })
 export class ChPersonOrApprovalGroupQuery extends BaseComponentController implements OnInit, OnDestroy {
-    chPersonOrApprovalGroupQueryService: ChPersonOrApprovalGroupQueryService,
-    vari: any[],
-    domain: ChPersonOrApprovalGroupDomain,
-    loginIdFindForm: LoginIdFindFormComponent,
-    departmentFindForm: DepartmentFindFormComponent,
+    chPersonOrApprovalGroupQueryService: ChPersonOrApprovalGroupQueryService;
+    vari: any[];
+    domain: ChPersonOrApprovalGroupDomain;
+    loginIdFindForm: LoginIdFindFormComponent;
+    departmentFindForm: DepartmentFindFormComponent;
     findFormLoaded: { loginId: boolean, department: boolean } = { loginId: false, department: false }
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

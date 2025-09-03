@@ -29,36 +29,36 @@ import { PartGroupClauseCodeRelationDTO } from "src/sm_client/app/common/dataser
     templateUrl: './partGroupClauseCodeRelation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]
 })
 
 export class PartGroupClauseCodeRelation extends PartGroupCommonController implements OnInit, OnDestroy, AfterViewInit{
-    partGroupClauseCodeRelationService: PartGroupClauseCodeRelationService,
-    angularDataService: AngularDataService,
-    domain: PartGroupDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    gridCanEdit: boolean,
-    clauseCodeAttachmentSettings: TipAttachmentSettings,
-    activeClauseList: string[],
-    partGroupClauseCodeRelationListGridContainer: string,
-    partGroupClauseCodeRelationListGenericName: string,
-    screenIsViewOnly: boolean,
-    newRelation: boolean,
-    memoLoading: boolean,
-    commentChanged: boolean,
-    warningMessage: string,
-    activeInactiveClauseList: string[],
-    clauseCode: string,
-    clauseCodeCommentsModel: string,
-    partGroupClauseCodeRelationDataGrid: any,
-    partGroupClauseCodeRelationGridHelper: GridHelper,
-    partGroupClauseCodeRelationListData: PartGroupClauseCodeRelationDTO[],
-    partGroupClauseCodeRelationListGridConfig: TipGridConfig<PartGroupClauseCodeRelationDTO>,
-    originalClauseCodeRelationData: PartGroupClauseCodeRelationDTO[],
+    partGroupClauseCodeRelationService: PartGroupClauseCodeRelationService;
+    angularDataService: AngularDataService;
+    domain: PartGroupDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    gridCanEdit: boolean;
+    clauseCodeAttachmentSettings: TipAttachmentSettings;
+    activeClauseList: string[];
+    partGroupClauseCodeRelationListGridContainer: string;
+    partGroupClauseCodeRelationListGenericName: string;
+    screenIsViewOnly: boolean;
+    newRelation: boolean;
+    memoLoading: boolean;
+    commentChanged: boolean;
+    warningMessage: string;
+    activeInactiveClauseList: string[];
+    clauseCode: string;
+    clauseCodeCommentsModel: string;
+    partGroupClauseCodeRelationDataGrid: any;
+    partGroupClauseCodeRelationGridHelper: GridHelper;
+    partGroupClauseCodeRelationListData: PartGroupClauseCodeRelationDTO[];
+    partGroupClauseCodeRelationListGridConfig: TipGridConfig<PartGroupClauseCodeRelationDTO>;
+    originalClauseCodeRelationData: PartGroupClauseCodeRelationDTO[];
     selectedRelationKey: PartGroupClauseCodeRelationDTO;
    
     @ViewChild(GridComponent) dataGrid: GridComponent;

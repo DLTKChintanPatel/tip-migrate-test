@@ -8,7 +8,7 @@ import {CapabilityCode} from './capabilityCode.component';
 
   name: "app.codemaintenance.capabilitycode",
   url: "/capabilitycode",
-  component: CapabilityCode,
+  component: CapabilityCode;
   abstract: true
 };*/
 

@@ -71,24 +71,24 @@ type ProcessReportOption = {
         FormsModule,
         TipAuditTrailComponent,
         TipAttachmentBarComponent,
-        TipDownloadFileComponent,
+        TipDownloadFileComponent;
         CmSubscriptionComponent
     ]    
 })
 export class ChangeManagementComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cmTypeListGridContainer: string,
-    cmTypeListConfigGenericName: string,
-    cmTypeListGridData: CmType[],
-    cmTypeSelect: CmType,
-    cmTypeListGridHelper: GridHelper,
+    cmTypeListGridContainer: string;
+    cmTypeListConfigGenericName: string;
+    cmTypeListGridData: CmType[];
+    cmTypeSelect: CmType;
+    cmTypeListGridHelper: GridHelper;
     cmTypeListGridConfig: TipGridConfig<CmType>;
     @ViewChild('cmTypeGrid') cmTypeGrid: GridComponent;
     dmDocumentFindForm = new LazyLoadedChildHelper<DmDocumentFindFormComponent>();
-    documentReversalCmStatus: string,
-    documentReversalComment: string,
+    documentReversalCmStatus: string;
+    documentReversalComment: string;
     documentReversalAskComments: boolean;
     @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
-    cmRecord: any,
+    cmRecord: any;
     cmTaskPlanGridData: CmTaskPlan[];
     @ViewChild(DmDocumentFindFormComponent) set dmDocumentFindFormInit(element: DmDocumentFindFormComponent) {
         this.dmDocumentFindForm.componentSetter(element);
@@ -105,8 +105,8 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         this.auditTrailComponent.componentSetter(element);
     }
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    requireGroupForProcess: boolean,
-    nextTaskAfterApprovalGroupFindFormClickOk: string,
+    requireGroupForProcess: boolean;
+    nextTaskAfterApprovalGroupFindFormClickOk: string;
     reassignFindFormSettings: {
         fromModule?!: string;
         approvalOnly?!: boolean;
@@ -119,24 +119,24 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }
-    cmProcessReportTypeList: CmProcessReport[],
-    cmProcessReport: CmProcessReport,
-    cmTypeToCmProcessReportList: CmTypeRptTypeRel[],
-    reportTypeList: string[],
-    reportTypeDisable: boolean,
-    printRelAttachDisable: boolean,
-    processReport: ProcessReportOption,
-    thisContext: any,
-    reassignmentSiteCode: string,
-    reassignmentSupplier: string,
-    nextStatusAssignee: string,
-    loginIdGridData: GApprGroupsToLoginRel[],
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
-    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    loginIdGridHelper: GridHelper,
-    assignToTemp: string,
-    forceLoginidUse: boolean,
+    cmProcessReportTypeList: CmProcessReport[];
+    cmProcessReport: CmProcessReport;
+    cmTypeToCmProcessReportList: CmTypeRptTypeRel[];
+    reportTypeList: string[];
+    reportTypeDisable: boolean;
+    printRelAttachDisable: boolean;
+    processReport: ProcessReportOption;
+    thisContext: any;
+    reassignmentSiteCode: string;
+    reassignmentSupplier: string;
+    nextStatusAssignee: string;
+    loginIdGridData: GApprGroupsToLoginRel[];
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    loginIdGridHelper: GridHelper;
+    assignToTemp: string;
+    forceLoginidUse: boolean;
     isCreateApprovalGroup: boolean;
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
     @ViewChild(TipLinkedCaCreationPromptComponent) set linkedCaCreationPromptInit(element: TipLinkedCaCreationPromptComponent) {
@@ -660,7 +660,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     let isApproval = cmStatus == "WP";
                     this.reassignFindFormSettings = {
                         fromModule: "CM_APPROVAL",
-                        approvalOnly: false,
+                        approvalOnly: false;
                         supplierRestObj
                     }
                     this.reassignFindForm
@@ -870,7 +870,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     this.isCreateApprovalGroup = false;
                     this.reassignFindFormSettings = {
                         fromModule: "CM",
-                        parentType: cmType,
+                        parentType: cmType;
                         showCCLoginFld: true
                     }
 

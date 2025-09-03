@@ -19,14 +19,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class CapabilityCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    capabilityCodeFormViewService: CapabilityCodeFormViewService,
-    angularDataService: AngularDataService,
-    domain: CapabilityCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newCapabilityCodeRecord: any,
-    record: any,
-    vari: any[],
+    capabilityCodeFormViewService: CapabilityCodeFormViewService;
+    angularDataService: AngularDataService;
+    domain: CapabilityCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newCapabilityCodeRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

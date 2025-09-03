@@ -31,34 +31,34 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
     DxTextBoxModule,
-    GridComponent,
+    GridComponent;
     SkillLevelFindFormComponent
   ]
     
 })
 export class TmJobToSkillRelation extends BaseComponentController implements OnInit, OnDestroy {
-    tmJobToSkillRelationService: TmJobToSkillRelationService,
-    angularDataService: AngularDataService,
-    domain: TmJobToSkillDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    tmJobToSkillRelationService: TmJobToSkillRelationService;
+    angularDataService: AngularDataService;
+    domain: TmJobToSkillDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     readOnly: boolean;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    tmJobToSkillRelationGridContainer: string,
-    tmJobToSkillRelationGenericName: string,
-    tmJobToSkillRelationGridHelper: GridHelper,
-    oldData: TmJobCodeToSkillLevelRelationDetailsDTO,
-    editorPrepared: boolean,
-    tmJobToSkillRelationListData: TmJobCodeToSkillLevelRelationDetailsDTO[],
-    tmJobToSkillRelationGridConfig: TipGridConfig<GetJobCodeToSkillRelRequestDTO>,
-    recordUpdated: boolean,
-    targetInput: TmJobCodeToSkillLevelRelationDetailsDTO,
+    tmJobToSkillRelationGridContainer: string;
+    tmJobToSkillRelationGenericName: string;
+    tmJobToSkillRelationGridHelper: GridHelper;
+    oldData: TmJobCodeToSkillLevelRelationDetailsDTO;
+    editorPrepared: boolean;
+    tmJobToSkillRelationListData: TmJobCodeToSkillLevelRelationDetailsDTO[];
+    tmJobToSkillRelationGridConfig: TipGridConfig<GetJobCodeToSkillRelRequestDTO>;
+    recordUpdated: boolean;
+    targetInput: TmJobCodeToSkillLevelRelationDetailsDTO;
     mapSource: DataSource<TmJobCodeToSkillLevelRelationDetailsDTO, TmJobCodeToSkillLevelRelationDetailsDTO>;
     tmJobToSkillRowData: TmJobCodeToSkillLevelRelationDetailsDTO[] & Promise<any[]>,
-    moduleType: string,
+    moduleType: string;
     multipleRecordsInsert: boolean;
 
     constructor(tmJobToSkillRelationService: TmJobToSkillRelationService,

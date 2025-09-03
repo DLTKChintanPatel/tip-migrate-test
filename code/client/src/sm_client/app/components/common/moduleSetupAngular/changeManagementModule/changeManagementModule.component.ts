@@ -49,26 +49,26 @@ export interface cmPwadminExtended extends Omit<CmPwadmin, cmPwadminBooleanKeys>
     templateUrl: './changeManagementModule.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 export class ChangeManagementModuleComponent {
     @Input() lang: any;
-    userData: any,
-    vari: any,
-    viewOnlyUser: boolean,
-    name: string,
-    parantScope: any,
-    angularDataService: AngularDataService,
-    changeManagementModuleService: ChangeManagementModuleService,
-    dataToConvert: string[],
-    parentScope: any,
-    changeManagement: cmPwadminExtended,
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    parantScope: any;
+    angularDataService: AngularDataService;
+    changeManagementModuleService: ChangeManagementModuleService;
+    dataToConvert: string[];
+    parentScope: any;
+    changeManagement: cmPwadminExtended;
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(changeManagementModuleService: ChangeManagementModuleService,
-        angularDataService: AngularDataService,
+        angularDataService: AngularDataService;
         messageDialogBoxService: MessageDialogBoxService) {
         this.name = 'changeManagementModule';
         this.angularDataService = angularDataService;

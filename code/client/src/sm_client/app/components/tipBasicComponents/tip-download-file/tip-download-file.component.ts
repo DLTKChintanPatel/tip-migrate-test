@@ -7,8 +7,8 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 type SUPPORTED_METHOD = "POST" | "PUT";
 type FileDataTypeEssentials = { filename?: string }
 export type DownloadAttachmentHttpParams = {
-  name: string,
-  method: SUPPORTED_METHOD,
+  name: string;
+  method: SUPPORTED_METHOD;
   fields: any
 }
 
@@ -18,7 +18,7 @@ export type DownloadAttachmentHttpParams = {
   standalone: true
 })
 export class TipDownloadFileComponent implements OnInit {
-  @Input() public vari: any[];
+  @Input() public vari: any[],
 
   private enums = new Enums();
   private savedFiles: any[] = [];
@@ -105,10 +105,10 @@ export class TipDownloadFileComponent implements OnInit {
   }
 
   private trySaveFileToDirectory<T extends FileDataTypeEssentials>(
-    downloadParams: DownloadAttachmentHttpParams,
-    fileInfo: T,
-    blob: any,
-    preserveOnLogout: boolean,
+    downloadParams: DownloadAttachmentHttpParams;
+    fileInfo:  T;
+    blob: any;
+    preserveOnLogout: boolean;
     forEdit: boolean) {
     if (this.angularDataService.getDefinedDownloadDirectoryHandle()) {
       return this.saveFileToDirectory(downloadParams, fileInfo, blob, preserveOnLogout, forEdit);
@@ -157,7 +157,7 @@ export class TipDownloadFileComponent implements OnInit {
         this.angularDataService.getBaseApiUrl() + downloadParams.name,
         this.convertFieldsIntoString(downloadParams.fields),
         {
-          headers: headers,
+          headers: headers;
           responseType: "blob",
           observe: "response"
         }
@@ -180,9 +180,9 @@ export class TipDownloadFileComponent implements OnInit {
   }
 
   private async downloadFileToDirectory<T extends FileDataTypeEssentials>(
-    downloadParams: DownloadAttachmentHttpParams,
-    overrideFilename: string,
-    preserveOnLogout: boolean,
+    downloadParams: DownloadAttachmentHttpParams;
+    overrideFilename: string;
+    preserveOnLogout: boolean;
     forEdit?!: boolean;
     fileInfo?!: T;
     afterSavingFileToDirectory?: (forEdit: boolean) => any) {
@@ -266,9 +266,9 @@ export class TipDownloadFileComponent implements OnInit {
   }
 
   private async saveFileToDirectory<T extends FileDataTypeEssentials>(
-    downloadParams: DownloadAttachmentHttpParams,
+    downloadParams: DownloadAttachmentHttpParams;
     fileInfo: T,
-    blob,
+    blob;
     preserveOnLogout: boolean = false;
     forEdit: boolean) {
     try {
@@ -339,7 +339,7 @@ export class TipDownloadFileComponent implements OnInit {
    * @returns 
    */
   public downloadFileFromServer<T extends FileDataTypeEssentials>(
-    downloadParams: DownloadAttachmentHttpParams,
+    downloadParams: DownloadAttachmentHttpParams;
     overrideFilename?!: string;
     preserveOnLogout: boolean = false;
     forEdit?!: boolean;

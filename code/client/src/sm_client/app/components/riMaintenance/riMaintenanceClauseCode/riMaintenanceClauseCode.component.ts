@@ -25,28 +25,28 @@ import { RiMaintenanceClauseCodeService } from './riMaintenanceClauseCode.servic
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,        GridComponent,        FormsModule,
+        DxHtmlEditorModule,        GridComponent,        FormsModule;
         TipAttachmentBarComponent
     ],  })
 export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
-    firstLoad: boolean,
-    queryButton: boolean,
-    riMaintenanceClauseCodeListGridContainer: string,
-    riMaintenanceClauseCodeListGenericName: string,
-    new: boolean,
-    selectedKey: any,
-    clauseCode: any,
-    gcommCodeToClauseRelPk: number,
-    clickOkAction: any,
-    clauseCodeAttachmentSettings: TipAttachmentSettings,
-    riMaintenanceClauseCodeData: any,
-    clauseCodeCommentsModel: string,
-    originalClauseCodeData: any,
+    firstLoad: boolean;
+    queryButton: boolean;
+    riMaintenanceClauseCodeListGridContainer: string;
+    riMaintenanceClauseCodeListGenericName: string;
+    new: boolean;
+    selectedKey: any;
+    clauseCode: any;
+    gcommCodeToClauseRelPk: number;
+    clickOkAction: any;
+    clauseCodeAttachmentSettings: TipAttachmentSettings;
+    riMaintenanceClauseCodeData: any;
+    clauseCodeCommentsModel: string;
+    originalClauseCodeData: any;
     mapSource: DataSource;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild("clauseCodeToolbar") clauseCodeAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("clauseCodeNotes") clauseCodeHtmlEditor: DxHtmlEditorComponent;
-    gridHelper: GridHelper,
+    gridHelper: GridHelper;
     riMaintenanceClauseCodeListGridConfig: TipGridConfig<any>;
     
     constructor(public riMaintenanceClauseCodeService: RiMaintenanceClauseCodeService, public receivingInspectionService: ReceivingMaintenanceService,public riMaintenanceDomain:RiMaintenanceDomain,public  tipSharedService:TipSharedService) {
@@ -149,7 +149,7 @@ export class RiMaintenanceClauseCodeComponent extends RiMaintenanceCommonControl
         //     let dataGrid = getGridInstance(this.riMaintenanceClauseCodeListGridContainer);
         if (this.domain.riMaintenanceClauseCodeListData.length > 0) {
             this.domain.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             })
             this.domain.gridDataSource.applyFilterAndSortingChanges(e.component, {

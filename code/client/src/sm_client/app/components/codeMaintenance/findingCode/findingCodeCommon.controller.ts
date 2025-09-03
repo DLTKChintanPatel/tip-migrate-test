@@ -10,8 +10,8 @@ import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.ser
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 export class FindingCodeCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService,
-    findingCodeService: any,
+    messageDialogBoxService: MessageDialogBoxService;
+    findingCodeService: any;
     domain: FindingCodeDomain;
  
     constructor(name: string, findingCodeService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, findingCodeDomain: FindingCodeDomain, tipSharedService: TipSharedService, private router: Router) {

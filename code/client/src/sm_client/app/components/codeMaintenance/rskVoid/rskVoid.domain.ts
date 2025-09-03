@@ -16,20 +16,20 @@ export type RskVoidDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class RskVoidDomain extends EventQueueService<RskVoidDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RskVoidDTO, RskVoidDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (RskVoidDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: RskVoidDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: RskVoidDTO;
     originalGridData: (RskVoidDTO) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean;};
     userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData;
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -167,11 +167,11 @@ export class RskVoidDomain extends EventQueueService<RskVoidDomainEventTypes, an
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }

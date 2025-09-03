@@ -20,7 +20,7 @@ import { TipTreeListModule } from 'src/sm_client/app/components/tipBasicComponen
     GenericCodeMaintenanceListModule,
     TipTreeListModule,
     TipNodeViewModule,
-    TipDownloadFileModule,
+    TipDownloadFileModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule
     ]

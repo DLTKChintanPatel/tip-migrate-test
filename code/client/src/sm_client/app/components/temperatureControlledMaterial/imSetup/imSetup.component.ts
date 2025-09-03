@@ -18,15 +18,15 @@ import { CommonModule } from '@angular/common';
     imports: [
         GenericCodeMaintenanceTabsComponent,
         CommonModule,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         DownloadModuleTypeSettingsComponent
     ]
     
 })
 export class ImSetup extends ImSetupCommonController implements OnInit, OnDestroy {
-    imSetupService: ImSetupService,
-    domain: ImSetupDomain,
-    tipSharedService: TipSharedService,
+    imSetupService: ImSetupService;
+    domain: ImSetupDomain;
+    tipSharedService: TipSharedService;
     validStockRoomTypeCombination: boolean;
     
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;

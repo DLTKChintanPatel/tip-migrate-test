@@ -12,7 +12,7 @@ import { NavigationService } from '../../services/navigation.service';
     templateUrl: './error.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ],  })
 export class ErrorComponent extends BaseComponentController implements OnInit, OnDestroy {

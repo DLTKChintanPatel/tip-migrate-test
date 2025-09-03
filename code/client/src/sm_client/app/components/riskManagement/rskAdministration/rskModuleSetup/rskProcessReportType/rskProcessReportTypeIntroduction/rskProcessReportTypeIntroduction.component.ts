@@ -27,16 +27,16 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule,
+        FormsModule;
         TipZoomMemoFormComponent
     ]    
   })
 export class RskProcessReportTypeIntroduction extends RskProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    rskProcessReportTypeIntroductionService: RskProcessReportTypeIntroductionService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RskProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    rskProcessReportTypeIntroductionService: RskProcessReportTypeIntroductionService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RskProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild("introHtmlEditor") introHtmlEditorComponent: DxHtmlEditorComponent;

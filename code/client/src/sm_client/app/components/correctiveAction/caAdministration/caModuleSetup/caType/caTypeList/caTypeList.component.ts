@@ -27,24 +27,24 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 	templateUrl: './caTypeList.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DownloadModuleTypeSettingsComponent,        GridComponent,        FormsModule
     ]    
   })
 export class CaTypeList extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    caTypeListService: CaTypeListService,
-    caTypeService: CaTypeService,
-    caTypeListGridContainer: string,
-    caTypeListGenericName: string,
-    caTypeGridData: any[],
-    caTypeGridDataSource: TipGridDataSource<any>,
-    domain: CaTypeDomain,
-    caTypeListCurrentGridConfig: TipGridConfig<any>,
-    caTypeGridHelper: GridHelper,
-    angularDataService: AngularDataService,
-    navigationService: NavigationService,
-    vari: any[],
-    userData: any,
+    caTypeListService: CaTypeListService;
+    caTypeService: CaTypeService;
+    caTypeListGridContainer: string;
+    caTypeListGenericName: string;
+    caTypeGridData: any[];
+    caTypeGridDataSource: TipGridDataSource<any>;
+    domain: CaTypeDomain;
+    caTypeListCurrentGridConfig: TipGridConfig<any>;
+    caTypeGridHelper: GridHelper;
+    angularDataService: AngularDataService;
+    navigationService: NavigationService;
+    vari: any[];
+    userData: any;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;

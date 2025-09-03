@@ -44,26 +44,26 @@ import { isNullOrEmptyZeroAsNotNull, objectIsEmpty } from "src/sm_client/app/uti
         CommonModule,
         GridComponent,
         FormsModule,
-        SfeQueryBuilderComponent,
+        SfeQueryBuilderComponent;
         TipConditionFormatComponent
     ]
 })
 export class SfeListComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    fromState: String,
-    sfeListgridCanEdit: boolean,
-    formattingConditions: ConditionalFormatItem[],
-    clickTimer: any,
+    fromState: String;
+    sfeListgridCanEdit: boolean;
+    formattingConditions: ConditionalFormatItem[];
+    clickTimer: any;
     loadFunction: Function;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any,
-    currentDate: Date,
-    sfeRowData: ShopFloorWorkOrderItem,
-    queryResultPromise: Promise<any>,
-    lastRowCLickedId: number,
-    internalUserOrAdmin: boolean,
-    queryPromise: Promise<any>,
-    isExecutingQuery: boolean,
+    stateParams: any;
+    currentDate: Date;
+    sfeRowData: ShopFloorWorkOrderItem;
+    queryResultPromise: Promise<any>;
+    lastRowCLickedId: number;
+    internalUserOrAdmin: boolean;
+    queryPromise: Promise<any>;
+    isExecutingQuery: boolean;
     showDataCapture: boolean = false;
 
     @ViewChild(SfeQueryBuilderComponent) sfeQueryBuilderComponet: SfeQueryBuilderComponent;

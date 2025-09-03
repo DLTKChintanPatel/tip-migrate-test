@@ -8,7 +8,7 @@ import {SubscriptionIdentifier} from './subscriptionIdentifier.component';
 
   name: "app.codemaintenance.subscriptionidentifier",
   url: "/subscriptionidentifier",
-  component: SubscriptionIdentifier,
+  component: SubscriptionIdentifier;
   abstract: true
 };*/
 

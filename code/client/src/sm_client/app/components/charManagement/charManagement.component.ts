@@ -36,20 +36,20 @@ import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.servic
         OperationFindFormComponent,
         PartNumberFindFormComponent,
         PoNumberFindFormComponent,
-        ProcessFindFormComponent,
+        ProcessFindFormComponent;
         SupplierFindFormComponent
     ]
 })
 export class CharManagement extends CharManagementCommonController implements OnInit, OnDestroy{
 
-    charManagementService: CharManagementService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CharManagementDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    charManagementService: CharManagementService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CharManagementDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
-    fromModule: string,
+    fromModule: string;
     usedIp: boolean = false;
    
     @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {

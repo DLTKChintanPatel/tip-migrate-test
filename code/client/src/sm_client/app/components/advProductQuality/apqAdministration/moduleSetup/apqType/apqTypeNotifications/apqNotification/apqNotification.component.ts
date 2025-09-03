@@ -17,14 +17,14 @@ import { NotificationTemplateFindFormComponent } from 'src/sm_client/app/compone
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         NotificationTemplateFindFormComponent
     ]    
   })
 export class ApqNotification extends ApqTypeCommonController implements OnInit, OnDestroy {
-    apqNotificationService: ApqNotificationService,
-    apqTypeService: ApqTypeService,
-    domain: ApqTypeDomain,
+    apqNotificationService: ApqNotificationService;
+    apqTypeService: ApqTypeService;
+    domain: ApqTypeDomain;
     moduleType: string;
     @ViewChild(NotificationTemplateFindFormComponent) notificationTemplateFindForm: NotificationTemplateFindFormComponent;
 

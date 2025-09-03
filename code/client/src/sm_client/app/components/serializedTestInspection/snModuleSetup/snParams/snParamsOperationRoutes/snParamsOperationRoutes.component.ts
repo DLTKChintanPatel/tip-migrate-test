@@ -15,7 +15,7 @@ import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_clien
     templateUrl: './snParamsOperationRoutes.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })

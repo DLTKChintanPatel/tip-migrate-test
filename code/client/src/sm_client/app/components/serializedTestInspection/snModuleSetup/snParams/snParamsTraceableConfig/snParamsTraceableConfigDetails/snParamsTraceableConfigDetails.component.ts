@@ -18,14 +18,14 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     templateUrl: './snParamsTraceableConfigDetails.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
 export class SnParamsTraceableConfigDetails extends SnParamsCommonController implements OnInit, OnDestroy {
-	nmpOptions: BasicDropdownElement[],
-    trnOptions: BasicDropdownElement[],
-    templateSelect: string,
+	nmpOptions: BasicDropdownElement[];
+    trnOptions: BasicDropdownElement[];
+    templateSelect: string;
     operationLookupParams: any;
 
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();

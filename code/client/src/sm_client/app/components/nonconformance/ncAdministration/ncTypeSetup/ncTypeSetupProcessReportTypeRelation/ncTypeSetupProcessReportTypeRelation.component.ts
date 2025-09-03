@@ -23,26 +23,26 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
     templateUrl: './ncTypeSetupProcessReportTypeRelation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GetNcTypeToNcProcessReportTypeDTO, NcTypeSetupDomain, NcTypeSetupProcessReportTypeRelationService> {
 
-    domain: NcTypeSetupDomain,
-    relationService: NcTypeSetupProcessReportTypeRelationService,
-    selectedRelationIndex: number,
-    selectedRelation: GetNcTypeToNcProcessReportTypeDTO,
-    selectedRelationOriginalData: GetNcTypeToNcProcessReportTypeDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: GetNcTypeToNcProcessReportTypeDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<GetNcTypeToNcProcessReportTypeDTO>,
-    gridContainer: string,
+    domain: NcTypeSetupDomain;
+    relationService: NcTypeSetupProcessReportTypeRelationService;
+    selectedRelationIndex: number;
+    selectedRelation: GetNcTypeToNcProcessReportTypeDTO;
+    selectedRelationOriginalData: GetNcTypeToNcProcessReportTypeDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: GetNcTypeToNcProcessReportTypeDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<GetNcTypeToNcProcessReportTypeDTO>;
+    gridContainer: string;
     gridContainerGenericName: string;
     @ViewChild("ncTypeSetupProcessReportTypeRelationGrid") dataGrid: GridComponent;
 

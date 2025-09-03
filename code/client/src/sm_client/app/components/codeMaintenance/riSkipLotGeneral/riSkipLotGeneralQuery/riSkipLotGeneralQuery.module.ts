@@ -21,7 +21,7 @@ import { PartGroupFindFormModule } from 'src/sm_client/app/components/common/fin
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
-        PartGroupFindFormModule,
+        PartGroupFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

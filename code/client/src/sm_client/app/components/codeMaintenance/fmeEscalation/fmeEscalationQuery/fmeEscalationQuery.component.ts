@@ -31,15 +31,15 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
     FormsModule,
     CommonModule,
     GenericCodeMaintenanceQueryComponent,
-    GenericCodeMaintenanceQueryButtonRowComponent,
+    GenericCodeMaintenanceQueryButtonRowComponent;
     TipInfoDrilldownComponent
   ]
   })
 export class FmeEscalationQuery extends BaseComponentController {
-    fmeEscalationQueryService: FmeEscalationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: FmeEscalationDomain,
+    fmeEscalationQueryService: FmeEscalationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: FmeEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     fmeTypeList?: FmeType[];
 

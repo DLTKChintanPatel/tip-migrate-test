@@ -8,7 +8,7 @@ import {CommodityToCommonRelation} from './commodityToCommonRelation.component';
 
   name: "app.ipcommoditytocommonrelation",
   url: "/ipcommoditytocommonrelation",
-  component: CommodityToCommonRelation,
+  component: CommodityToCommonRelation;
   abstract: true
 };*/
 

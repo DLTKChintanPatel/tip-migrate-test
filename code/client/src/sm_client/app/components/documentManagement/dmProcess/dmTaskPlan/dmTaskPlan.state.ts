@@ -8,7 +8,7 @@ import { DmTaskPlanComponent } from "./dmTaskPlan.component";
 
   name: "app.documentmanagement.dmprocess.dmtaskplan",
   url: "/dmtaskplan",
-  component: DmTaskPlanComponent,
+  component: DmTaskPlanComponent;
   params: {
     "currentLetter":    null,
     "fromState":        null,

@@ -26,25 +26,25 @@ import { ApprGrSuppRelRecordDTO } from "src/sm_client/app/common/dataservice/dto
 	templateUrl: './approvalGroupSupplierAccess.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class ApprovalGroupSupplierAccessComponent extends ApprovalGroupCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    approvalGroupSupplierAccessGridContainer: string,
-    approvalGroupSupplierAccessGenericName: string,
-    supplierHistoryGridContainer: string,
-    supplierHistoryGenericName: string,
-    approvalGroupSupplierAccessGridData: ApprovalGroupSuppRelDTO[],
-    supplierHistoryData: ApprovalGroupSuppRelDTO[],
-    addOrDeleteSupplierAccessData: ApprGrSuppRelRecordDTO[],
-    approvalGroupSupplierAccessGridConfig: TipGridConfig<ApprovalGroupSuppRelDTO>,
-    activateBySiteCode: boolean,
-    mapSource: DataSource,
-    currentSelectedSupplierAccessRecord: ApprovalGroupSuppRelDTO,
-    supplierHistoryGridConfig: TipGridConfig<ApprovalGroupSuppRelDTO>,
-    supplierAccessGridHelper: GridHelper,
+    approvalGroupSupplierAccessGridContainer: string;
+    approvalGroupSupplierAccessGenericName: string;
+    supplierHistoryGridContainer: string;
+    supplierHistoryGenericName: string;
+    approvalGroupSupplierAccessGridData: ApprovalGroupSuppRelDTO[];
+    supplierHistoryData: ApprovalGroupSuppRelDTO[];
+    addOrDeleteSupplierAccessData: ApprGrSuppRelRecordDTO[];
+    approvalGroupSupplierAccessGridConfig: TipGridConfig<ApprovalGroupSuppRelDTO>;
+    activateBySiteCode: boolean;
+    mapSource: DataSource;
+    currentSelectedSupplierAccessRecord: ApprovalGroupSuppRelDTO;
+    supplierHistoryGridConfig: TipGridConfig<ApprovalGroupSuppRelDTO>;
+    supplierAccessGridHelper: GridHelper;
     supplierHistoryGridHelper: GridHelper;
 
     @ViewChild(GridComponent) supplierAccessGridComponent: GridComponent;

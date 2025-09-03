@@ -26,7 +26,7 @@ import { triStateCheckBoxToggled } from '../../../../utils/dxUtils/dxCheckboxUti
         FindFormComponent,
         FindFormGridComponent,
         FindFormButtonRowComponent,        
-        DxCheckBoxModule,        
+        DxCheckBoxModule;
         FormsModule
     ]
 })
@@ -38,10 +38,10 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
     @Input() planApprovalStatus: string;
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     listGridInfo: FindFormGridInfo<any> = {};
     relationGridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
@@ -49,9 +49,9 @@ export class RouteCodeFindFormComponent implements OnInit, AfterViewInit {
     @ViewChild('relationGrid') findFormRelationGridComponent: FindFormGridComponent;
     
     isBUOracleERPIntegrated?: boolean = false;
-    partNumberMRUValues: string[],
-    ncNumberMRUValues: string[],
-    routeCodeRowData: FindFormDataType,
+    partNumberMRUValues: string[];
+    ncNumberMRUValues: string[];
+    routeCodeRowData: FindFormDataType;
     parentPlanNumber: number;
     currentBusinessUnitOnly?: boolean;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {

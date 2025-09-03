@@ -18,7 +18,7 @@ import {PartNumberFindFormModule} from '../../../../components/common/findFormAn
 @NgModule({
     imports: [
         FormsModule,
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         GridModule, TipAttributeDirectivesModule,

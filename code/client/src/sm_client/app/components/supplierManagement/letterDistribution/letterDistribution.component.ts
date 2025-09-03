@@ -17,7 +17,7 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent,
+    GenericCodeMaintenanceTabsComponent;
   ]
 })
 export class LetterDistributionComponent extends LetterDistributionCommonController implements OnInit, OnDestroy {

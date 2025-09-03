@@ -20,7 +20,7 @@ import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/cod
 	templateUrl: './genericCodeMaintenanceList.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ],  })
 export class GenericCodeMaintenanceListComponent extends GenericCodeMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -29,8 +29,8 @@ export class GenericCodeMaintenanceListComponent extends GenericCodeMaintenanceC
     @Input() gridInfo: CodeMaintenanceGridInfo<any> = {};
     @Input() templates?: TipGridDxTemplates[];
 
-    gridDataSource: TipGridDataSource<any>,
-    gridHelper: GridHelper,
+    gridDataSource: TipGridDataSource<any>;
+    gridHelper: GridHelper;
     angularDataService: AngularDataService;
     
     @ViewChild(GridComponent) dataGrid: GridComponent;

@@ -8,7 +8,7 @@ import { AuditListComponent } from "./auditList.component";
 
     name: 'app.auditprocess.auditlist',
     url: '/auditlist',
-    component: AuditListComponent,
+    component: AuditListComponent;
     params: {
         "data": null
       }

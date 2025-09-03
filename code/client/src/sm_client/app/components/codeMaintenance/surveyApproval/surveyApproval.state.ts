@@ -8,7 +8,7 @@ import {SurveyApproval} from './surveyApproval.component';
 
   name: "app.codemaintenance.surveyapproval",
   url: "/surveyapproval",
-  component: SurveyApproval,
+  component: SurveyApproval;
   abstract: true
 };*/
 

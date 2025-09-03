@@ -26,16 +26,16 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule,
+        FormsModule;
         TipZoomMemoFormComponent
     ]    
   })
 export class NcProcessReportTypeIntroduction extends NcProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    ncProcessReportTypeIntroductionService: NcProcessReportTypeIntroductionService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: NcProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    ncProcessReportTypeIntroductionService: NcProcessReportTypeIntroductionService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: NcProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild("introHtmlEditor") introHtmlEditorComponent: DxHtmlEditorComponent;

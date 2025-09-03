@@ -26,7 +26,7 @@ import { ManufacturerFindFormModule } from 'src/sm_client/app/components/common/
         DxHtmlEditorModule,
         ManufacturerFindFormModule,
         TipAttachmentBarModule,
-        GenericCodeMaintenanceFormViewModule,
+        GenericCodeMaintenanceFormViewModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ConsumableItemFormView

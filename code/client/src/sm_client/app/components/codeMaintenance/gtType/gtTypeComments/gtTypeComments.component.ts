@@ -19,15 +19,15 @@ import { GtTypeService } from '../gtType.service';
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule,
+        FormsModule;
         TipAttachmentBarComponent
     ],  })
 export class GtTypeComments extends GtTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-	hasSavedAttachmentBars: boolean,
-    commentAttachmentSetting: TipAttachmentSettings,
-    screenIsViewOnly: boolean,
-    gridCanEdit: boolean,
-    isScreenReadOnlyGrid: boolean,
+	hasSavedAttachmentBars: boolean;
+    commentAttachmentSetting: TipAttachmentSettings;
+    screenIsViewOnly: boolean;
+    gridCanEdit: boolean;
+    isScreenReadOnlyGrid: boolean;
     commentsForType: string;
     @ViewChild("gtTypeCommentsAttachment") gtTypeCommentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("commentsTextContainer") commentsHtmlEditorComponent: DxHtmlEditorComponent;

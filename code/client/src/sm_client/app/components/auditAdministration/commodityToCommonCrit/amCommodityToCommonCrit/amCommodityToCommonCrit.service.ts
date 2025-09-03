@@ -33,7 +33,7 @@ export class AmCommodityToCommonCritService {
                 dataField: 'critDesc',
                 caption: lang['DESCRIPTION'],
                 allowEditing: false
-            }, 
+            };
             {
 				"id": 'amCommodityToCommonCritGrid3',
                 alignment: 'center',
@@ -46,14 +46,14 @@ export class AmCommodityToCommonCritService {
                 dataField: 'origBusinessUnit',
                 caption: lang['ORIGINATING_BUSINESS_UNIT'],
                 allowEditing: false
-            },
+            };
             {
 				"id": 'amCommodityToCommonCritGrid5',
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang['BUSINESS_UNIT'],
                 allowEditing: false
-            },
+            };
             {
 				"id": 'amCommodityToCommonCritGrid6',
                 alignment: 'center',
@@ -62,7 +62,7 @@ export class AmCommodityToCommonCritService {
                 dataType: 'date',
                 format: 'M/d/yyyy',
                 allowEditing: false
-            },
+            };
             {
 				"id": 'amCommodityToCommonCritGrid7',
                 alignment: 'center',

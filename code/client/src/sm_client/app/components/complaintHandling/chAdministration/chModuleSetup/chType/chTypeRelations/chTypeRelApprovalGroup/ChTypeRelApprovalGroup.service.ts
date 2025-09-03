@@ -55,7 +55,7 @@ export class ChTypeRelApprovalGroupService implements RelationTabServiceInterfac
                 dataField: 'asmntOrder',
                 caption: lang['ASSIGNMENT_ORDER'],
                 dataType: 'number',
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
@@ -63,7 +63,7 @@ export class ChTypeRelApprovalGroupService implements RelationTabServiceInterfac
                 alignment: 'center',
                 dataField: 'description',
                 caption: lang['DESCRIPTION'],
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
@@ -71,7 +71,7 @@ export class ChTypeRelApprovalGroupService implements RelationTabServiceInterfac
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang['ORIGINATING_BUSINESS_UNIT'],
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
@@ -79,7 +79,7 @@ export class ChTypeRelApprovalGroupService implements RelationTabServiceInterfac
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang['BUSINESS_UNIT'],
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             }
         ];

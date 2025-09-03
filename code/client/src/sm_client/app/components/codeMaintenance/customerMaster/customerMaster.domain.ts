@@ -16,24 +16,24 @@ export type CustomerMasterDomainEventTypes = DomainEventTypes | "SET_CURRENT_SCR
     providedIn: 'root'
 })
 export class CustomerMasterDomain extends EventQueueService<CustomerMasterDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GCustomer, CustomerMasterDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GCustomer) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GCustomer,
+    recordEdited: boolean;
+    currentSelectedRecord: GCustomer;
     originalGridData: (GCustomer) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { [key: string]: any; };
     userData: { [key: string]: any; };
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
-    selectedCustomerSiteData: GCustomerSites[],
-    selectedCustomerPartRel: CustomerPartNumberRelDTO[],
+    selectedCustomerSiteData: GCustomerSites[];
+    selectedCustomerPartRel: CustomerPartNumberRelDTO[];
     agencyCodeList: {id: string}[];
 
     constructor () {
@@ -55,11 +55,11 @@ export class CustomerMasterDomain extends EventQueueService<CustomerMasterDomain
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -201,11 +201,11 @@ export class CustomerMasterDomain extends EventQueueService<CustomerMasterDomain
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }

@@ -8,7 +8,7 @@ import { TcmWorkOrderRelationComponent } from './tcmWorkOrderRelation.component'
 
     name: 'app.tcmworkorderrelation',
     url: '/tcmworkorderrelation',
-    component: TcmWorkOrderRelationComponent,
+    component: TcmWorkOrderRelationComponent;
     abstract: true
 };*/
 

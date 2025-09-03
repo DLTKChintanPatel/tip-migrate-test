@@ -13,7 +13,7 @@ import { GenericHistoryModule } from '../../tipTypeParameterComponents/genericHi
 @NgModule({
     imports: [
         CommonModule,
-        GenericHistoryModule,
+        GenericHistoryModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

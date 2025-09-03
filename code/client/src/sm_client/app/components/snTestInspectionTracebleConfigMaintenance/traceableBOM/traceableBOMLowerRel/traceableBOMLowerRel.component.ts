@@ -31,27 +31,27 @@ import { objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
         PartNumberFindFormComponent,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
-        GridComponent,
+        GridComponent;
         FormsModule
     ]    
 })
 export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController implements OnInit, AfterViewInit, OnDestroy {
 
-    traceableBOMLowerRelService: TraceableBOMLowerRelService,
-    domain: TraceableBOMDomain,
-    gridContainer: string,
-    gridGenericName: string,
-    isFilteredOrSorted: boolean,
+    traceableBOMLowerRelService: TraceableBOMLowerRelService;
+    domain: TraceableBOMDomain;
+    gridContainer: string;
+    gridGenericName: string;
+    isFilteredOrSorted: boolean;
     firstLoad: boolean = true;
-    sortOptions: any,
-    filter: any,
-    gridConfig: TipGridConfig<SnBomLower>,
-    mapSource: DataSource,
-    commentsAttachSettings: TipAttachmentSettings,
-    orgSelectRowStatus: SnBomLower,
-    traceableOnly: any,
-    gridHelper: GridHelper,
-    rowIndex: number,
+    sortOptions: any;
+    filter: any;
+    gridConfig: TipGridConfig<SnBomLower>;
+    mapSource: DataSource;
+    commentsAttachSettings: TipAttachmentSettings;
+    orgSelectRowStatus: SnBomLower;
+    traceableOnly: any;
+    gridHelper: GridHelper;
+    rowIndex: number;
     partFindDataField: string;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

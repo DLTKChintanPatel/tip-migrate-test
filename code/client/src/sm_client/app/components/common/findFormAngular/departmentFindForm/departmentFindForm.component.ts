@@ -21,7 +21,7 @@ import { GDepartments } from 'src/sm_client/app/common/dataservice/domain/gDepar
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent,
+        FindFormButtonRowComponent;
         FormsModule
     ]
 })
@@ -31,10 +31,10 @@ export class DepartmentFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<DepartmentFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

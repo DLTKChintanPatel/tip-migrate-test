@@ -34,23 +34,23 @@ import { ApqActionHistoryService } from "./apqActionHistory.svc";
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         TipInfoDrilldownComponent
     ]
 })
 
 export class ApqActionHistoryComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    apqActionHistoryGridContainer: string,
-    apqActionHistoryGenericName: string,
-    apqActionHistoryData: ApqAging[],
+    apqActionHistoryGridContainer: string;
+    apqActionHistoryGenericName: string;
+    apqActionHistoryData: ApqAging[];
     apqActionHistoryGridHelper: GridHelper;
     @ViewChild(GridComponent) apqActionHistoryGrid: GridComponent;
     @ViewChild(DxHtmlEditorComponent) commentHtmlEditor: DxHtmlEditorComponent;
-    apqActionHistoryGridConfig: TipGridConfig<ApqAging>,
-    apqRecord: ExtendedApqRecord,
+    apqActionHistoryGridConfig: TipGridConfig<ApqAging>;
+    apqRecord: ExtendedApqRecord;
     departmentMap: Map<string, string>;
-    currentActionHistoryComments: string,
-    commentsAttachSettings: TipAttachmentSettings,
+    currentActionHistoryComments: string;
+    commentsAttachSettings: TipAttachmentSettings;
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
@@ -193,7 +193,7 @@ export class ApqActionHistoryComponent extends AdvProductQualityCommonController
         this.infoDrillDown.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
-                    drilldownValue: drilldownValue,
+                    drilldownValue: drilldownValue;
                     businessUnit: this.userData.businessUnit
                 });
             });

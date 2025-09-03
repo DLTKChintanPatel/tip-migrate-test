@@ -22,17 +22,17 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         TipAttributeDirectivesModule
     ]
 })
 export class ItemMasterSnControl extends ItemMasterCommonController implements OnInit, OnDestroy {
-    domain: ItemMasterDomain,
+    domain: ItemMasterDomain;
     itemMasterSnControlService: ItemMasterSnControlService;
 
-    isDataModified: boolean,
-    dataLoading: boolean,
-    isScreenReadOnly: boolean,
+    isDataModified: boolean;
+    dataLoading: boolean;
+    isScreenReadOnly: boolean;
     itemMasterRecord: GetItemMasterQueryResponseObject;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();

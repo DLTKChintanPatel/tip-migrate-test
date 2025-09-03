@@ -15,16 +15,16 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './caProcessReportTypeGeneral.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })
 export class CaProcessReportTypeGeneral extends CaProcessReportTypeCommonController implements OnInit, OnDestroy {
-    caProcessReportTypeGeneralService: CaProcessReportTypeGeneralService,
-    domain: CaProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    record: any,
+    caProcessReportTypeGeneralService: CaProcessReportTypeGeneralService;
+    domain: CaProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    record: any;
     vari: any[];
 
     constructor(caProcessReportTypeGeneralService: CaProcessReportTypeGeneralService, angularDataService: AngularDataService,

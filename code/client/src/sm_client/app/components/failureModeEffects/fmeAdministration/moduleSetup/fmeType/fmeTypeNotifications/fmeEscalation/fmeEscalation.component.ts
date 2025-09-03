@@ -14,12 +14,12 @@ import { LazyLoadedChildHelper } from './../../../../../../../sharedTools/LazyLo
     templateUrl: './fmeEscalation.html' ,
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
 export class FmeEscalationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
-    moduleType: string,
+    moduleType: string;
     templateFindFormDataField: string;
 
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();

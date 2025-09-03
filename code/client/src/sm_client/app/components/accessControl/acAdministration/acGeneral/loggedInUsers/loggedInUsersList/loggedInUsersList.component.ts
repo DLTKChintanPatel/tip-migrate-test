@@ -22,7 +22,7 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     standalone: true,
     imports: [
     GenericCodeMaintenanceListComponent,
-    FormsModule,
+    FormsModule;
     DxCheckBoxModule
   ]
     
@@ -30,17 +30,17 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 
 export class LoggedInUsersListComponent extends LoggedInUsersCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    loggedInUsersListService: LoggedInUsersListService,
-    domain: LoggedInUsersDomain,
+    loggedInUsersListService: LoggedInUsersListService;
+    domain: LoggedInUsersDomain;
     vari: any[];
 
-    currentAvg: number,
-    currentPeak: number,
-    weekAvg: number,
-    weekPeak: number,
-    monthAvg: number,
-    monthPeak: number,
-    totalUserCount: number,
+    currentAvg: number;
+    currentPeak: number;
+    weekAvg: number;
+    weekPeak: number;
+    monthAvg: number;
+    monthPeak: number;
+    totalUserCount: number;
     firstLoad !: boolean;
     userCountObjects: UserCountType[];
 
@@ -48,7 +48,7 @@ export class LoggedInUsersListComponent extends LoggedInUsersCommonController im
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(loggedInUsersListService: LoggedInUsersListService,
-        loggedInUsersDomain: LoggedInUsersDomain,
+        loggedInUsersDomain: LoggedInUsersDomain;
         tipSharedService: TipSharedService) {
 
         super("loggedInUsersList",  loggedInUsersDomain, tipSharedService);

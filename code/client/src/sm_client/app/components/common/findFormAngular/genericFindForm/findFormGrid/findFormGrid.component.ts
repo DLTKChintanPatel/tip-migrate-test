@@ -13,7 +13,7 @@ import { FindFormService } from '../findForm.service';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         GridComponent
     ]
 })
@@ -25,8 +25,8 @@ export class FindFormGridComponent implements AfterViewInit {
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @Input() gridContainer?: string;
     @Input() gridGenericName?: string;
-    angularDataService: AngularDataService,
-    gridHelper: GridHelper,
+    angularDataService: AngularDataService;
+    gridHelper: GridHelper;
     findFormService: FindFormService;
     
     constructor(angularDataService: AngularDataService, findFormService: FindFormService) {

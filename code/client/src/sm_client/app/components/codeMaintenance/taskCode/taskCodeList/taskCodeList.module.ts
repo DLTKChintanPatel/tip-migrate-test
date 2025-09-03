@@ -18,7 +18,7 @@ import { DxDataGridModule } from 'devextreme-angular';
         FormsModule,
         DxCheckBoxModule,
         CommonModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TaskCodeList

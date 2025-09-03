@@ -19,16 +19,16 @@ import { CommonModule } from '@angular/common';
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
-    FormsModule,
+    FormsModule;
     CommonModule
   ]
 })
 export class AssetCategoryFormView extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    domain: AssetCategoryDomain,
-    navigationService: NavigationService,
-    record: GtCategoryResponseDTO,
-    vari: any[],
+    angularDataService: AngularDataService;
+    domain: AssetCategoryDomain;
+    navigationService: NavigationService;
+    record: GtCategoryResponseDTO;
+    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     constructor(private assetCategoryFormViewService: AssetCategoryFormViewService, angularDataService: AngularDataService,

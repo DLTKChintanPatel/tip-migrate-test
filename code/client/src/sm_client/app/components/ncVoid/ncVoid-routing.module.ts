@@ -16,7 +16,7 @@ import { NcVoid } from './ncVoid.component';
 export const routes: Routes = [
   {
     path: '',
-    component: NcVoid,
+    component: NcVoid;
     children: [
       {
         path: '',

@@ -10,7 +10,7 @@ import { SpecificInstructionDetailsComponent } from "./specificInstructionDetail
 
   name: "app.codemaintenance.specificinstruction.specificinstructiondetails",
   url: "/specificinstructiondetails",
-  component: SpecificInstructionDetailsComponent,
+  component: SpecificInstructionDetailsComponent;
   "params":   {
     "invokeCreateNew": false,
     "initialValues":   null

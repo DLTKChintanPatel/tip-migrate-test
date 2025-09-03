@@ -8,7 +8,7 @@ import { WorkOrderApprovalComponent } from '../../workOrderApproval/workOrderApp
 
   name: "app.workinstruction.workordersteprelation.workorderworkorderapproval",
   url: "/workorderstepworkorderapproval",
-  component: WorkOrderApprovalComponent,
+  component: WorkOrderApprovalComponent;
   abstract: true
 };
 */

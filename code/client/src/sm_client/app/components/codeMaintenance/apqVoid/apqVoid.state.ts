@@ -8,7 +8,7 @@ import { ApqVoid }  from './apqVoid.component';
 
   name: "app.apqvoid",
   url: "/apqvoid",
-  component: ApqVoid,
+  component: ApqVoid;
   abstract: true
 };*/
 

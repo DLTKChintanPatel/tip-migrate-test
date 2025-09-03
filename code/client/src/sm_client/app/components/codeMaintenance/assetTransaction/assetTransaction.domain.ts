@@ -12,19 +12,19 @@ const AP = new WeakMap();
     providedIn: 'root'
 })
 export class AssetTransactionDomain extends EventQueueService<AssetInstructionEventTypes, any> implements DomainInterface{
-    mapSource: DataSource,
-    active: boolean,
-    queryData: any,
-    userData: any,
-    recordEdited: boolean,
-    newRecord: boolean,
-    saveDataDisable: boolean,
-    originalGridData: GtTransRecordDTO[],
-    currentSelectedRecord: any,
-    currentGridResults: any[],
-    viewOnly: boolean,
-    currentRecordIndex: any,
-    qfQuery: any,
+    mapSource: DataSource;
+    active: boolean;
+    queryData: any;
+    userData: any;
+    recordEdited: boolean;
+    newRecord: boolean;
+    saveDataDisable: boolean;
+    originalGridData: GtTransRecordDTO[];
+    currentSelectedRecord: any;
+    currentGridResults: any[];
+    viewOnly: boolean;
+    currentRecordIndex: any;
+    qfQuery: any;
     screenIsViewOnly: any;
     
     constructor () {

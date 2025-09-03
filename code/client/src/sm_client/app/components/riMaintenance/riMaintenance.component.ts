@@ -42,21 +42,21 @@ import { hideModal, showModal } from '../../utils/htmlComponentUtils';
         CommodityFindFormComponent,
         SupplierFindFormComponent,
         ManufacturerFindFormComponent,
-        CustomerFindFormComponent,
+        CustomerFindFormComponent;
         PartFamilyFindFormComponent
     ],  })
 export class RiMaintenanceComponent extends RiMaintenanceCommonController implements OnInit,OnDestroy, AfterViewInit  {
 
-    riMaintenanceService: ReceivingMaintenanceService,
-    findFormLoaded: any,
-    createInspOrigin: string,
-    canCreateSiModule: boolean,
-    userAcceptedWarnings: string[],
-    validData: boolean,
-    confirmMessage: string,
-    thisContext: any,
-    documentReversalWarning: string,
-    documentReversalCommentModel: string,
+    riMaintenanceService: ReceivingMaintenanceService;
+    findFormLoaded: any;
+    createInspOrigin: string;
+    canCreateSiModule: boolean;
+    userAcceptedWarnings: string[];
+    validData: boolean;
+    confirmMessage: string;
+    thisContext: any;
+    documentReversalWarning: string;
+    documentReversalCommentModel: string;
     documentReversalAskComments: boolean;
   
     @ViewChild(WarehouseFindFormComponent) set WarehouseFindFormInit(e: WarehouseFindFormComponent) {

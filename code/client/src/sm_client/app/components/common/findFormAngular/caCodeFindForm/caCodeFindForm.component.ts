@@ -24,7 +24,7 @@ import { GCaCode } from 'src/sm_client/app/common/dataservice/domain/gCaCode.mod
         DxCheckBoxModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent,
+        FindFormButtonRowComponent;
         FormsModule
     ]
 })
@@ -33,10 +33,10 @@ export class CaCodeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<CaCodeFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: CaFindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: CaFindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<GCaCode> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

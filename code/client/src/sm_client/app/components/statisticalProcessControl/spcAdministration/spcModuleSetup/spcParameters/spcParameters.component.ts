@@ -16,14 +16,14 @@ import { CommonModule } from '@angular/common';
     templateUrl: './spcParameters.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent, CommonModule, DownloadModuleTypeSettingsComponent,
+        GenericCodeMaintenanceComponent, GenericCodeMaintenanceTabsComponent, CommonModule, DownloadModuleTypeSettingsComponent;
         TipAttachmentBarComponent
     ]
     
 })
 export class SpcParameters extends SpcParametersCommonController implements OnInit, OnDestroy {
-    spcParametersService: SpcParametersService,
-    domain: SpcParametersDomain,
+    spcParametersService: SpcParametersService;
+    domain: SpcParametersDomain;
     tipSharedService: TipSharedService;
 
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;

@@ -24,7 +24,7 @@ import { TipDownloadFileModule } from 'src/sm_client/app/components/tipBasicComp
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @NgModule({
-    imports: [TipTrimSpaceModule, CommonModule,
+    imports: [TipTrimSpaceModule, CommonModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         GenericCodeMaintenanceTabsModule,

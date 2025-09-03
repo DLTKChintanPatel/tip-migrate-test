@@ -37,26 +37,26 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         CommodityFindFormComponent,
         PartFamilyFindFormComponent,
         PartGroupFindFormComponent,
-        PartCriticalityFindFormComponent,
+        PartCriticalityFindFormComponent;
         RouteCodeFindFormComponent
     ],})
 
 export class QueryBuild extends PurchasingDetailCommonController implements OnInit, OnDestroy{
-    queryBuildService: QueryBuildService,
-    angularDataService: AngularDataService,
-    domain: PurchasingDetailDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    purchasingDetailService: PurchasingDetailService,
-    siteCodeArray: string[],
-    purchaseData: any,
-    partNumberMRUValues: any,
-    supplierMRUValues: any,
-    commodityCodeMRUValues: any,
-    poLineStatus: any,
-    purchaseType: any,
-    transactionStatusMap: any,
+    queryBuildService: QueryBuildService;
+    angularDataService: AngularDataService;
+    domain: PurchasingDetailDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    purchasingDetailService: PurchasingDetailService;
+    siteCodeArray: string[];
+    purchaseData: any;
+    partNumberMRUValues: any;
+    supplierMRUValues: any;
+    commodityCodeMRUValues: any;
+    poLineStatus: any;
+    purchaseType: any;
+    transactionStatusMap: any;
     partNumber: any;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();

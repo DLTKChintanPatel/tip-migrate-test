@@ -17,14 +17,14 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     
 })
 export class MassDocReassignmentFormView extends BaseComponentController implements OnInit, OnDestroy {
-    massDocReassignmentFormViewService: MassDocReassignmentFormViewService,
-    angularDataService: AngularDataService,
-    domain: MassDocReassignmentDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newMassDocReassignmentRecord: any,
-    record: any,
-    vari: any[],
+    massDocReassignmentFormViewService: MassDocReassignmentFormViewService;
+    angularDataService: AngularDataService;
+    domain: MassDocReassignmentDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newMassDocReassignmentRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

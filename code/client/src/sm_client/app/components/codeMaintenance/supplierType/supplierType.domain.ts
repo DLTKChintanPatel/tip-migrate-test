@@ -15,19 +15,19 @@ export type SupplierTypeDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class SupplierTypeDomain extends EventQueueService<SupplierTypeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<SrVendorType, SupplierTypeDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (SrVendorType) [],
-    recordEdited: boolean,
-    currentSelectedRecord: SrVendorType,
+    recordEdited: boolean;
+    currentSelectedRecord: SrVendorType;
     originalGridData: (SrVendorType) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean; vendorType: string; vendorTypeDesc: string;};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -48,8 +48,8 @@ export class SupplierTypeDomain extends EventQueueService<SupplierTypeDomainEven
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             vendorType: "",
             vendorTypeDesc: ""
         };
@@ -158,7 +158,7 @@ export class SupplierTypeDomain extends EventQueueService<SupplierTypeDomainEven
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             vendorType: "",
             vendorTypeDesc: ""

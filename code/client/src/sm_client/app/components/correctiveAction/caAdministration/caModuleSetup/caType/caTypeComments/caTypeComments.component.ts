@@ -21,21 +21,21 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule,
+        FormsModule;
         TipAttachmentBarComponent
     ]    
 })
 export class CaTypeComments extends CaTypeCommonController implements OnInit, OnDestroy {
-	caTypeCommentsService: CaTypeCommentsService,
-	caTypeService: CaTypeService,
-	domain: CaTypeDomain,
+	caTypeCommentsService: CaTypeCommentsService;
+	caTypeService: CaTypeService;
+	domain: CaTypeDomain;
 	angularDataService: AngularDataService;
 
 	@ViewChild("caTypeCommentsEditor") caTypeCommentsEditorComponent: DxHtmlEditorComponent;
     @ViewChild("caTypeCommentsAttachments") caTypeAttachment: TipAttachmentBarComponent;
-	caTypeAttachmentSettings: TipAttachmentSettings,
-    loading: boolean,
-	suppressSave: any,
+	caTypeAttachmentSettings: TipAttachmentSettings;
+    loading: boolean;
+	suppressSave: any;
 	vari: any;
 
 	constructor(caTypeCommentsService: CaTypeCommentsService,

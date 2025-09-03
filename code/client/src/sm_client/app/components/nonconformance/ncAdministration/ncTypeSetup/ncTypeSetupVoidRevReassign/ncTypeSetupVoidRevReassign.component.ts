@@ -14,13 +14,13 @@ import MessageDialogBoxService from 'src/sm_client/app/components/messageDialogB
 	templateUrl: './ncTypeSetupVoidRevReassign.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
   })
 export class NcTypeSetupVoidRevReassign extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    domain: NcTypeSetupDomain,
-    screenIsViewOnly: boolean,
+    domain: NcTypeSetupDomain;
+    screenIsViewOnly: boolean;
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(public ncTypeSetupVoidRevReassignService: NcTypeSetupVoidRevReassignService, ncTypeSetupDomain: NcTypeSetupDomain, 

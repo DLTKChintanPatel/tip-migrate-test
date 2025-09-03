@@ -17,18 +17,18 @@ import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
     templateUrl: './trainingManagementModule.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 export class TrainingManagementModuleComponent {
     @Input() lang: any;
-    userData: any,
-    vari: any,
-    viewOnlyUser: boolean,
-    name: string,
-    securityGroup: string,
-    selectedModule: string,
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    securityGroup: string;
+    selectedModule: string;
     trainingManagement: TmPwadmin = {};
     checkboxFields: CheckboxFieldsType = {};
     @ViewChild('trainingManagementModule') trainingManagementModule: ElementRef;

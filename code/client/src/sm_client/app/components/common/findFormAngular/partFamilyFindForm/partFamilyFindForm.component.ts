@@ -20,7 +20,7 @@ import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMa
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent,        
+        FindFormButtonRowComponent;
         FormsModule
     ]
 })
@@ -29,8 +29,8 @@ export class PartFamilyFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<GItemMaster[]>();
     multiSelect: boolean = false;
-    findFormData: PartFamilyFindFormType,
-    userData: any,
+    findFormData: PartFamilyFindFormType;
+    userData: any;
     gridInfo: FindFormGridInfo<GItemMaster> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

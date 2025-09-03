@@ -24,7 +24,7 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         FindFormButtonRowComponent,
         FormsModule,
         FindFormComponent,
-        FindFormGridComponent,
+        FindFormGridComponent;
         LoginIdFindFormComponent
     ]
 })
@@ -35,16 +35,16 @@ export class LocationFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<LocationFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent : LoginIdFindFormComponent;
 
-    findFormParams: any,
+    findFormParams: any;
     loginIdType: string;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}

@@ -18,7 +18,7 @@ import { GeneralModule } from './general/general.module';
         CommonModule,
         AutomaticSamplingModule,
         GeneralModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

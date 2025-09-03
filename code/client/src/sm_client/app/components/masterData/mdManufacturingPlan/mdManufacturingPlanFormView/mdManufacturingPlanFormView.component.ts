@@ -43,43 +43,43 @@ import { MdManufacturingPlanCommonController } from "../mdManufacturingPlanCommo
         DxCheckBoxModule,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         PartNumberFindFormComponent
     ],  })
 export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCommonController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    domain: MdManufacturingPlanDomain,
-    mdManufacturingPlanFormViewService: MdManufacturingPlanFormViewService,
-    userData: any,
-    vari: any,
-    partNumberMRUValues: any,
-    manufacturingPlanListGridData: any[],
-    mdManufacturingPlanAuditTrailListGridContainer: string,
-    mdManufacturingPlanAuditTrailListGenericName: string,
-    mdManufacturingPlanAuditTrailListGridData: any[],
-    summaryChangeGridContainer: string,
-    summaryChangeGridGenericName: string,
-    queryButton: boolean,
-    hasSavedAttachmentBars: boolean,
-    loading: boolean,
-    changeCommentsAttachmentSettings: any,
-    planCommentsAttachmentSettings: any,
-    sfHeaderAttachmentSettings: any,
-    sfHeaderEnableState: any,
-    demoModel1: any,
-    demoModel2: any,
-    demoModel3: any,
-    mdManufacturingPlanComponent: MdManufacturingPlanComponent,
-    selectedPlanningApprovalType: any,
-    mdManufacturingPlanAuditTrailListGridConfig: any,
-    summaryChangeGridHelper: GridHelper,
+    angularDataService: AngularDataService;
+    domain: MdManufacturingPlanDomain;
+    mdManufacturingPlanFormViewService: MdManufacturingPlanFormViewService;
+    userData: any;
+    vari: any;
+    partNumberMRUValues: any;
+    manufacturingPlanListGridData: any[];
+    mdManufacturingPlanAuditTrailListGridContainer: string;
+    mdManufacturingPlanAuditTrailListGenericName: string;
+    mdManufacturingPlanAuditTrailListGridData: any[];
+    summaryChangeGridContainer: string;
+    summaryChangeGridGenericName: string;
+    queryButton: boolean;
+    hasSavedAttachmentBars: boolean;
+    loading: boolean;
+    changeCommentsAttachmentSettings: any;
+    planCommentsAttachmentSettings: any;
+    sfHeaderAttachmentSettings: any;
+    sfHeaderEnableState: any;
+    demoModel1: any;
+    demoModel2: any;
+    demoModel3: any;
+    mdManufacturingPlanComponent: MdManufacturingPlanComponent;
+    selectedPlanningApprovalType: any;
+    mdManufacturingPlanAuditTrailListGridConfig: any;
+    summaryChangeGridHelper: GridHelper;
     mdManufactruingAuditTrailHelper: GridHelper;
     @ViewChild('summaryChangeGrid') summaryChangeGrid:GridComponent;
     @ViewChild('mdManufactruingAuditGrid') mdManufactruingAuditGrid:GridComponent;
     gridListConfig: TipGridConfig<unknown>;
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    checkBoxVal: any,
-    changeEventLevel: any,
+    checkBoxVal: any;
+    changeEventLevel: any;
     checkBoxTitle: string;
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDownComponent.componentSetter(element);
@@ -569,7 +569,7 @@ export class MdManufacturingPlanFormViewComponent extends MdManufacturingPlanCom
             .loadComponent().then(element => {
                 element.showInfoDrilldown(caption, {
                     drilldownType,
-                    drilldownValue: drilldownValue,
+                    drilldownValue: drilldownValue;
                     businessUnit: this.domain.currentSelectedRecord.businessUnit
                 });
             });

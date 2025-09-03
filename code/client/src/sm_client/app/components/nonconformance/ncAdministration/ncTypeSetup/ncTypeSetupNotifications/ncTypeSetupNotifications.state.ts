@@ -8,7 +8,7 @@ import { NcTypeSetupNotifications } from './ncTypeSetupNotifications.component';
 
   name: "app.nctypesetup.nctypesetupnotifications",
   url: "/notifications",
-  component: NcTypeSetupNotifications,
+  component: NcTypeSetupNotifications;
   abstract: true
 };*/
 

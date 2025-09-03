@@ -36,19 +36,19 @@ export type CADomainEvents = "CA_RECORD_CREATE" | "CA_RECORD_SAVE" | "CA_RECORD_
                         | "OPEN_FORCE_LOGIN_MODAL" | "REVERSE_CA";
 
 export type CaProcessHeaderInfo = {
-    canumber?: string,
-    caStatus?: string,
-    caWhoResp?: string,
-    casn?: number,
-    caRev?: string,
-    revision?: number,
-    whoModified?: string,
+    canumber?: string;
+    caStatus?: string;
+    caWhoResp?: string;
+    casn?: number;
+    caRev?: string;
+    revision?: number;
+    whoModified?: string;
     dateModified?: string | Date,
-    caSupplier?: string,
-    siteCode?: string,
-    businessUnit?: string,
-    modLinkFrom?: string,
-    modLinkSn?: number,
+    caSupplier?: string;
+    siteCode?: string;
+    businessUnit?: string;
+    modLinkFrom?: string;
+    modLinkSn?: number;
     caSubscriptionCasn?: number
 }
 
@@ -88,64 +88,64 @@ export interface ExtendedCaRecord extends Correct {
     providedIn: "root"
 })
 export class CorrectiveActionDomain extends EventQueueService<CADomainEvents,any> implements DomainInterface{
-    userData: any,
-    currentGridResults: CAListResultDTO[],
-    originalCaGridData: CAListResultDTO[],
-    selectedListRow: CAListResultDTO,
-    allSelectedListRows: CAListResultDTO[],
-    currentCaRecordIndex: number,
-    headerInfo: CaProcessHeaderInfo,
-    originalCurrentSelectedRow: CAListResultDTO,
-    caPwadmin: CaPwadmin,
-    lockedSn: number,
-    lockedByOther: boolean,
-    recordLockStatusMessage: string,
-    caData: CaData,
-    currentTab: string,
-    processEnabled: boolean,
-    userHasEditAccess: boolean,
-    subscribedRecords: number[],
+    userData: any;
+    currentGridResults: CAListResultDTO[];
+    originalCaGridData: CAListResultDTO[];
+    selectedListRow: CAListResultDTO;
+    allSelectedListRows: CAListResultDTO[];
+    currentCaRecordIndex: number;
+    headerInfo: CaProcessHeaderInfo;
+    originalCurrentSelectedRow: CAListResultDTO;
+    caPwadmin: CaPwadmin;
+    lockedSn: number;
+    lockedByOther: boolean;
+    recordLockStatusMessage: string;
+    caData: CaData;
+    currentTab: string;
+    processEnabled: boolean;
+    userHasEditAccess: boolean;
+    subscribedRecords: number[];
     userHasViewAccessCaType: boolean;
     
-    caProcessTypeList: CaTypeRptTypeRel[],
-    caTypeToCaProcessReportList: CaTypeRptTypeRel[],
-    allAttachmentBarSettings: any[],
+    caProcessTypeList: CaTypeRptTypeRel[];
+    caTypeToCaProcessReportList: CaTypeRptTypeRel[];
+    allAttachmentBarSettings: any[];
     allAttachmentBarComponents: TipAttachmentBarComponent[] = []
-    supplierRestrictionObj: any,
-    isStateFromCaUIConfig: boolean,
+    supplierRestrictionObj: any;
+    isStateFromCaUIConfig: boolean;
     memoMap: Map<any, any>;
-    amIdentificationParams: any,
-    allowPreviousModule: boolean,
-    gridList: CAListResultDTO[],
-    reassignEnabled: any,
-    caReturnState: string,
+    amIdentificationParams: any;
+    allowPreviousModule: boolean;
+    gridList: CAListResultDTO[];
+    reassignEnabled: any;
+    caReturnState: string;
     relatedCaTypeAllowsEdit: any;
 	sName?: string;
-	pwadminLoaded: Promise<any>,
-	isCAFromAM: boolean,
-    showDetailed: boolean,
-    qfQuery: QueryBuilderQueryType,
-    query: CaProcessQueryParams,
-    startMs: number,
+	pwadminLoaded: Promise<any>;
+	isCAFromAM: boolean;
+    showDetailed: boolean;
+    qfQuery: QueryBuilderQueryType;
+    query: CaProcessQueryParams;
+    startMs: number;
     updateCaType: () => void;
-	caReturnStateCasn: any,
-	factoryListCache: any,
-	locationCodeList: string[],
+	caReturnStateCasn: any;
+	factoryListCache: any;
+	locationCodeList: string[];
     defaultContacts: SupplierContactDTO[] = [];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-	canLoadFollowUpCommentData: boolean,
+	canLoadFollowUpCommentData: boolean;
     gridSettings: any;
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
-	firstLetterAdded: boolean,
-	addedNewLine: boolean,
+	firstLetterAdded: boolean;
+	addedNewLine: boolean;
     topicSubscribers: any[] = [];
     popupCodeSetupData: PopupSetupResponseDTO;
     tipPopupComponent = new LazyLoadedChildHelper<TipPopupComponent>();
-    popupOkClickedData: popupOkClickType,
+    popupOkClickedData: popupOkClickType;
     isRecordRefreshing: boolean = false;
     previousLock: boolean = false;
     nextRowIndex: number = -1;
-    reverseComments: string,
+    reverseComments: string;
     stateToReturnFromParent: string = null;
 
     constructor () {

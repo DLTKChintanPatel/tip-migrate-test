@@ -36,7 +36,7 @@ export type SubscriptionParentInfo = {
     imports: [
         CommonModule,
         FormsModule,
-        GridComponent,
+        GridComponent;
         LoginIdFindFormComponent
     ]
 })
@@ -48,21 +48,21 @@ export class TipProcessSubscriptionComponent implements OnInit {
     @Input() loginIdFieldName: string = 'loginid';
     @Input() dataSource: TipProcessSubscriptionDataSource<SubscriptionRelationRecord, SubscriptionParentInfo>;
     enums = new Enums();
-    processSubscriptionGridHelper: GridHelper,
-    userData: any,
-    processSubscriptionGridData: SubscriptionRelationRecord[],
-    currentGridResults: SubscriptionRelationRecord[],
-    currentSubscriptionIndex: number,
-    sortOptions: any,
-    filter: any,
-    mapSource: any,
-    modified: boolean,
-    modifiedRow: SubscriptionRelationRecord,
-    savedRow: SubscriptionRelationRecord,
-    firstLoad: boolean,
-    processSubscriptionGridConfig: TipGridConfig<SubscriptionRelationRecord>,
-    parentInfo: SubscriptionParentInfo,
-    subscriptionIdentifiers: GSubscriptionIdent[],
+    processSubscriptionGridHelper: GridHelper;
+    userData: any;
+    processSubscriptionGridData: SubscriptionRelationRecord[];
+    currentGridResults: SubscriptionRelationRecord[];
+    currentSubscriptionIndex: number;
+    sortOptions: any;
+    filter: any;
+    mapSource: any;
+    modified: boolean;
+    modifiedRow: SubscriptionRelationRecord;
+    savedRow: SubscriptionRelationRecord;
+    firstLoad: boolean;
+    processSubscriptionGridConfig: TipGridConfig<SubscriptionRelationRecord>;
+    parentInfo: SubscriptionParentInfo;
+    subscriptionIdentifiers: GSubscriptionIdent[];
     processSubscriptionGrid: GridComponent;
     @ViewChild(GridComponent) set subscriptionGridInit(element: GridComponent) {
         this.processSubscriptionGrid = element;
@@ -81,8 +81,8 @@ export class TipProcessSubscriptionComponent implements OnInit {
     @ViewChild(LoginIdFindFormComponent) set loginFindFormInit(e: LoginIdFindFormComponent) {
         this.loginFindForm.componentSetter(e);
     };
-    loginIdRowIndex: any,
-    loginIdRecords: any[],
+    loginIdRowIndex: any;
+    loginIdRecords: any[];
     subscriptionIdentifierLoaded: Promise<void>;
     constructor(private messageDialogBoxService: MessageDialogBoxService,
         private angularDataService: AngularDataService) {
@@ -151,7 +151,7 @@ export class TipProcessSubscriptionComponent implements OnInit {
                 "dataField": 'subscriptionIdent',
                 "caption": lang.SUBSCRIPTION_IDENTIFIER,
                 "lookup": {
-                    dataSource: subscriptionIdentList,
+                    dataSource: subscriptionIdentList;
                     valueExpr: 'subscriptionIdent',
                     displayExpr: 'subscriptionIdent'
                 }

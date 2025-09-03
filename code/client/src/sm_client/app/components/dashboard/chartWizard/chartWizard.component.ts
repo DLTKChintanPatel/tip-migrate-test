@@ -24,23 +24,23 @@ import { Observable } from "rxjs";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         GridComponent
     ]
 })
 export class ChartWizardComponent extends BaseComponentController implements OnInit, OnDestroy {
-    canSaveChart: boolean,
-    addingChart: boolean,
-    chartWizardGridConfig: TipGridConfig<DashboardResponseDTO>,
-    chartWizardGridContainer: string,
-    chartWizardGridData: DashboardResponseDTO[],
-    chartWizardConfigGenericName: string,
-    isRstatus: boolean,
-    addChart: ChartType,
-    lastClickedCell: CellClickEvent,
-    queries: DashboardResponseDTO[],
-    dataSetQueries: DashboardResponseDTO[],
-    fieldsForQueryType: QFieldDTO[],
+    canSaveChart: boolean;
+    addingChart: boolean;
+    chartWizardGridConfig: TipGridConfig<DashboardResponseDTO>;
+    chartWizardGridContainer: string;
+    chartWizardGridData: DashboardResponseDTO[];
+    chartWizardConfigGenericName: string;
+    isRstatus: boolean;
+    addChart: ChartType;
+    lastClickedCell: CellClickEvent;
+    queries: DashboardResponseDTO[];
+    dataSetQueries: DashboardResponseDTO[];
+    fieldsForQueryType: QFieldDTO[];
     chartTypes: { displayLabel: string; value: string; }[];
     yAxisColumn: any;
 

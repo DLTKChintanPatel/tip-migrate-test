@@ -26,18 +26,18 @@ export default class MessageDialogBoxService {
                 modalMessage = this.vari[0][modalMessage];
             }
             const currentInitialState = {
-                message: modalMessage,
-                modalMode: modalMode,
-                modalHeader: modalHeader,
-                isHtmlMessage: isHtmlMessage,
+                message: modalMessage;
+                modalMode: modalMode;
+                modalHeader: modalHeader;
+                isHtmlMessage: isHtmlMessage;
                 vari: this.vari,
                 preserveSpace: preserveSpace
             };
 
             this.bsModalRef = this.modalService.show(MessageDialogBox, {
-                keyboard: true,
-                ignoreBackdropClick: false,
-                animated: false,
+                keyboard: true;
+                ignoreBackdropClick: false;
+                animated: false;
                 initialState: currentInitialState
             });
 

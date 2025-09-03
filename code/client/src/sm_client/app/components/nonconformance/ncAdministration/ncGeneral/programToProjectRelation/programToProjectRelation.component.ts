@@ -17,21 +17,21 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent;
     GenericCodeMaintenanceTabsComponent
   ]
     
   })
 export class ProgramToProjectRelation extends BaseComponentController implements OnInit, OnDestroy{
-    programToProjectRelationService: ProgramToProjectRelationService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ProgramToProjectRelationDomain,
+    programToProjectRelationService: ProgramToProjectRelationService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ProgramToProjectRelationDomain;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(programToProjectRelationService: ProgramToProjectRelationService, angularDataService: AngularDataService,
-        programToProjectRelationDomain: ProgramToProjectRelationDomain,
+        programToProjectRelationDomain: ProgramToProjectRelationDomain;
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("programToProjectRelation", angularDataService, navigationService, programToProjectRelationDomain, tipSharedService);
 

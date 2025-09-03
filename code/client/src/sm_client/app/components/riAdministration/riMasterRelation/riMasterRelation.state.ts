@@ -8,7 +8,7 @@ import {RiMasterRelation} from './riMasterRelation.component';
 
   name: "app.rimasterrelation",
   url: "/rimasterrelation",
-  component: RiMasterRelation,
+  component: RiMasterRelation;
   abstract: true
 };*/
 

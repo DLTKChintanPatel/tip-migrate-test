@@ -19,7 +19,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         FormsModule,
         GridModule,
         PartNumberFindFormModule,
-        TipInfoDrilldownModule,
+        TipInfoDrilldownModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

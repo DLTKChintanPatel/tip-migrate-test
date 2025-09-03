@@ -26,31 +26,31 @@ import {DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES} from "src/sm_client/a
     templateUrl: './eventsSegmentRelation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ],})
 export class EventsSegmentRelationComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: EventsDomain,
+    domain: EventsDomain;
     eventsSegmentRelationService: EventsSegmentRelationService;
 
-    eventSegmentRelListGridContainer: string,
-    eventSegmentRelListGenericName: string,
-    segRelationGridHelper: GridHelper,
-    eventSegmentRelListGridConfig: TipGridConfig<EventSegmentRelDTO>,
-    eventSegmentRelList: EventSegmentRelDTOarray,
+    eventSegmentRelListGridContainer: string;
+    eventSegmentRelListGenericName: string;
+    segRelationGridHelper: GridHelper;
+    eventSegmentRelListGridConfig: TipGridConfig<EventSegmentRelDTO>;
+    eventSegmentRelList: EventSegmentRelDTOarray;
     segmentRelationGridSetting: any;
 
-    eventSegmentRelPartsListGridContainer: string,
-    eventSegmentRelPartsListGenericName: string,
-    partRelationGridHelper: GridHelper,
-    eventSegmentRelPartsListGridConfig: TipGridConfig<GItemMaster>,
-    eventSegmentRelPartsList: GItemMasterarray,
+    eventSegmentRelPartsListGridContainer: string;
+    eventSegmentRelPartsListGenericName: string;
+    partRelationGridHelper: GridHelper;
+    eventSegmentRelPartsListGridConfig: TipGridConfig<GItemMaster>;
+    eventSegmentRelPartsList: GItemMasterarray;
     partRelationGridSetting: any;
 
     eventRecord: SnEvent;
 
-    isDataModified: boolean,
-    dataLoading: boolean,
+    isDataModified: boolean;
+    dataLoading: boolean;
     isScreenReadOnly: boolean;
 
     messageDialogBoxService: MessageDialogBoxService;

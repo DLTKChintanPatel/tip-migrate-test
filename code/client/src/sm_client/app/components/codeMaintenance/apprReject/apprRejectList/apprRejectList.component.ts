@@ -25,20 +25,20 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         GridComponent
     ],})
 export class ApprRejectList extends ApprRejectCommonController implements OnInit, OnDestroy {
 
-    apprRejectListService: ApprRejectListService,
-    apprRejectGridContainer: string,
-    apprRejectListGridGenericName: string,
+    apprRejectListService: ApprRejectListService;
+    apprRejectGridContainer: string;
+    apprRejectListGridGenericName: string;
     apprRejectListGridData: GApprReject[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    apprRejectGridConfig: TipGridConfig<any>,
-    apprRejectGridHelper: GridHelper,
-    domain: ApprRejectDomain,
-    apprRejectGridDataSource: any,
+    apprRejectGridConfig: TipGridConfig<any>;
+    apprRejectGridHelper: GridHelper;
+    domain: ApprRejectDomain;
+    apprRejectGridDataSource: any;
     firstLoad: boolean;
 
     constructor(apprRejectListService: ApprRejectListService, angularDataService: AngularDataService, apprRejectdomain: ApprRejectDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

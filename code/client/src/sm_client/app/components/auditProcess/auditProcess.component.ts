@@ -61,14 +61,14 @@ type ProcessReportOption = {
         TipInfoDrilldownComponent,
         TipAuditTrailComponent,
         TipDownloadFileComponent,
-        TipEmailReportComponent,
+        TipEmailReportComponent;
         TipAttachmentBarComponent
     ],})
 export class AuditProcessComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
-    amTypeListGridContainer: string,
-    amTypeListGridConfig: TipGridConfig<AmType>,
-    amTypeListGridData: AmType[],
-    processReport: ProcessReportOption,
+    amTypeListGridContainer: string;
+    amTypeListGridConfig: TipGridConfig<AmType>;
+    amTypeListGridData: AmType[];
+    processReport: ProcessReportOption;
     isSubscribed: boolean = false;
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
@@ -97,10 +97,10 @@ export class AuditProcessComponent extends AuditProcessCommonController implemen
         this.vari = this.angularDataService.returnLanguage();
         this.domain.allAttachmentBarSettings = [];
         this.processReport = {
-            useEmail: false,
-            headerImage: true,
+            useEmail: false;
+            headerImage: true;
             reportOption: "selectedAm",
-            printRelatedAttachments: false,
+            printRelatedAttachments: false;
             businessUnit: this.userData.businessUnit
         };
 

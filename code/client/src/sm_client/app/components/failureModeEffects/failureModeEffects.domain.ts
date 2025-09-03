@@ -21,21 +21,21 @@ import { FmeRecord } from "src/sm_client/app/common/dataservice/domain/fmeRecord
 import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type FmeHeaderProcessInfo = {
-    fmenumber?: string,
-    fmeStatus?: string,
-    fmeWhoResp?: string,
-    fmesn?: number,
-    fmeRev?: string,
-    revision?: number,
-    whoModified?: string,
-    dateModified?: string,
-    fmeSupplier?: string,
-    siteCode?: string,
+    fmenumber?: string;
+    fmeStatus?: string;
+    fmeWhoResp?: string;
+    fmesn?: number;
+    fmeRev?: string;
+    revision?: number;
+    whoModified?: string;
+    dateModified?: string;
+    fmeSupplier?: string;
+    siteCode?: string;
     businessUnit?: string
 }
 
 export type subscriptionType = {
-    topic?: string,
+    topic?: string;
     scope?: any
 }
 
@@ -67,38 +67,38 @@ export interface ExtendedFmeRecord extends Omit<FmeRecord, FmeDateTypeKeys>, Fme
     providedIn: 'root'
 })
 export class FailureModeEffectsDomain extends EventQueueService<FailureModeEffectsDomainEventType, any> implements DomainInterface {
-    userData: any,
-    currentGridResults: FmeListResultDTO[],
-    originalFmeGridData: FmeListResultDTO[],
-    selectedFmeListRow: FmeListResultDTO,
-    allSelectedFmeListRows: FmeListResultDTO[],
-    currentFmeRecordIndex: number,
-    query: QueryRequestDTO,
-    isFmeCreating: boolean,
-    isFmeUpdating: boolean,
-    headerInfo: FmeHeaderProcessInfo,
-    originalCurrentSelectedRow: FmeListResultDTO,
-    fmePwadmin: FmePwadmin,
-    lockedSnInCurrentSession: number,
-    currentRecordLockedByOther: boolean,
-    recordLockStatusMessage: string,
-    fmeData: FmeData,
-    categoryList: GCategory[],
-    defaultContacts: SupplierContactDTO[],
-    currentTab: string,
-    processEnabled: boolean,
-    userHasEditAccess: boolean,
-    subscribedRecords: subscriptionType[],
-    allAttachmentBarSettings: TipAttachmentSettings[],
+    userData: any;
+    currentGridResults: FmeListResultDTO[];
+    originalFmeGridData: FmeListResultDTO[];
+    selectedFmeListRow: FmeListResultDTO;
+    allSelectedFmeListRows: FmeListResultDTO[];
+    currentFmeRecordIndex: number;
+    query: QueryRequestDTO;
+    isFmeCreating: boolean;
+    isFmeUpdating: boolean;
+    headerInfo: FmeHeaderProcessInfo;
+    originalCurrentSelectedRow: FmeListResultDTO;
+    fmePwadmin: FmePwadmin;
+    lockedSnInCurrentSession: number;
+    currentRecordLockedByOther: boolean;
+    recordLockStatusMessage: string;
+    fmeData: FmeData;
+    categoryList: GCategory[];
+    defaultContacts: SupplierContactDTO[];
+    currentTab: string;
+    processEnabled: boolean;
+    userHasEditAccess: boolean;
+    subscribedRecords: subscriptionType[];
+    allAttachmentBarSettings: TipAttachmentSettings[];
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
-    editAfterNavigation: boolean,
-    lockedByOther: boolean,
-    supplierRestrictionObj: SupplierRestrictionObj,
-    fmeProcessReportTypeList: FmeProcessReport[],
-    fmeTypeToFmeProcessReportList: FmeTypeRptTypeRel[],
+    editAfterNavigation: boolean;
+    lockedByOther: boolean;
+    supplierRestrictionObj: SupplierRestrictionObj;
+    fmeProcessReportTypeList: FmeProcessReport[];
+    fmeTypeToFmeProcessReportList: FmeTypeRptTypeRel[];
     showDetailed: boolean;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    uiLayout: LoadLayoutResponseDTO,
+    uiLayout: LoadLayoutResponseDTO;
     doNotCheckRecordLockStatus: boolean;
     isRecordRefreshing?: boolean = false;
     gridSettings: any;

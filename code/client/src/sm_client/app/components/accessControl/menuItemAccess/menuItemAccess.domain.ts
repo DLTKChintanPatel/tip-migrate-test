@@ -20,30 +20,30 @@ export type MenuItemAccessDomainEventTypes = "MODULE_TYPE_CHANGED"
   providedIn: 'root'
 })
 export class MenuItemAccessDomain extends EventQueueService<MenuItemAccessDomainEventTypes, any> implements DomainInterface {
-    buIndependent: boolean,
-    currentRecordIndex: number,
-    currentSelectedSecurityGroupRecord: AcSecurityGroupDTO,
-    originalSecurityGroupRecord: AcSecurityGroupDTO,
-    currentSecurityGroupGridResults: AcSecurityGroupDTO[],
-    securityGroupGridData: AcSecurityGroupDTO[],
-    securityGroupGridDataSource: TipGridDataSource<AcSecurityGroupDTO>,
-    gridSettings: any,
-    saveDataDisable: boolean,
-    isDataModified: boolean,
-    deleteDisable: boolean,
-    createNewDisable: boolean,
-    isCopyHeaderDisable: boolean,
-    reactivateDisable: boolean,
-    auditTrailDisable: boolean,
-    isCreatingNewSpecificInstruction: boolean,
-    moduleList: string[],
-    currentSelectedModule: string,
-    accessTypeChanged: boolean,
-    businessUnit: string,
-    securityGroupListGenericName: boolean,
-    isCreatingNewSecurityGroup: boolean,
-    dataGrid: GridComponent,
-    viewOnlyUser: boolean,
+    buIndependent: boolean;
+    currentRecordIndex: number;
+    currentSelectedSecurityGroupRecord: AcSecurityGroupDTO;
+    originalSecurityGroupRecord: AcSecurityGroupDTO;
+    currentSecurityGroupGridResults: AcSecurityGroupDTO[];
+    securityGroupGridData: AcSecurityGroupDTO[];
+    securityGroupGridDataSource: TipGridDataSource<AcSecurityGroupDTO>;
+    gridSettings: any;
+    saveDataDisable: boolean;
+    isDataModified: boolean;
+    deleteDisable: boolean;
+    createNewDisable: boolean;
+    isCopyHeaderDisable: boolean;
+    reactivateDisable: boolean;
+    auditTrailDisable: boolean;
+    isCreatingNewSpecificInstruction: boolean;
+    moduleList: string[];
+    currentSelectedModule: string;
+    accessTypeChanged: boolean;
+    businessUnit: string;
+    securityGroupListGenericName: boolean;
+    isCreatingNewSecurityGroup: boolean;
+    dataGrid: GridComponent;
+    viewOnlyUser: boolean;
     firstLoad: boolean;
     
     gtTool: MenuItemAccessGtToolType;
@@ -91,7 +91,7 @@ export class MenuItemAccessDomain extends EventQueueService<MenuItemAccessDomain
 
     populateGtToolSetup () {
         this.gtTool = {
-            hideTool: true,
+            hideTool: true;
             disabledbtn!: {};
             menuGtAccessRecord: { 
                                 gtype: '',
@@ -100,8 +100,8 @@ export class MenuItemAccessDomain extends EventQueueService<MenuItemAccessDomain
                                 stockRoomDesc: '',
                                 acGtsn: -1
                             },
-            menuGtAccessList: [],
-            currentRecordIndex: 0,
+            menuGtAccessList: [];
+            currentRecordIndex:  0;
             init: this.initGtTool.bind(this),
             updateGTModuleState: this.updateGTModuleState.bind(this),
             reset: this.resetGtTool.bind(this);
@@ -156,9 +156,9 @@ export class MenuItemAccessDomain extends EventQueueService<MenuItemAccessDomain
         };
         this.gtTool.hideTool = true;
         this.gtTool.disabledbtn = {
-            firstBtn: true,
-            prevBtn: true,
-            nextBtn: true,
+            firstBtn: true;
+            prevBtn: true;
+            nextBtn: true;
             lastBtn: true
         };
     }
@@ -211,13 +211,13 @@ export class MenuItemAccessDomain extends EventQueueService<MenuItemAccessDomain
 }
 
 export type MenuItemAccessGtToolType = {
-    hideTool: boolean,
-    disabledbtn: NavigationBtnType,
-    menuGtAccessRecord: MenuGtAccessDTO,
-    menuGtAccessList: MenuGtAccessDTO[],
+    hideTool: boolean;
+    disabledbtn: NavigationBtnType;
+    menuGtAccessRecord: MenuGtAccessDTO;
+    menuGtAccessList: MenuGtAccessDTO[];
     currentRecordIndex: number
-    init: Function,
-    updateGTModuleState: Function, 
+    init: Function;
+    updateGTModuleState: Function;
     reset: Function
 }
 

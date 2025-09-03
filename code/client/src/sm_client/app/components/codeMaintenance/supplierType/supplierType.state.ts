@@ -8,7 +8,7 @@ import {SupplierType} from './supplierType.component';
 
   name: "app.codemaintenance.suppliertype",
   url: "/suppliertype",
-  component: SupplierType,
+  component: SupplierType;
   abstract: true
 };*/
 

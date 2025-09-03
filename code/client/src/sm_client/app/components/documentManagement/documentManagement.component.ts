@@ -15,7 +15,7 @@ import { DocumentManagementService } from "./documentManagement.service";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ],  })
 export class DocumentManagement extends DocumentManagementController implements OnInit, OnDestroy {

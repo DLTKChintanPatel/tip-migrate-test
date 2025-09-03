@@ -19,22 +19,22 @@ import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supp
     templateUrl: './bySupplier.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ],})
 export class BySupplier extends ViewMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit{
-    bySupplierService: BySupplierService,
-    angularDataService: AngularDataService,
-    domain: ViewMonthlyResultsDomain,
-    navigationService: NavigationService,
-    vari: any[],
-    viewMonthlyResultsService: ViewMonthlyResultsService,
-    gridContainer: string,
-    viewMonthBySupGenericName: string,
+    bySupplierService: BySupplierService;
+    angularDataService: AngularDataService;
+    domain: ViewMonthlyResultsDomain;
+    navigationService: NavigationService;
+    vari: any[];
+    viewMonthlyResultsService: ViewMonthlyResultsService;
+    gridContainer: string;
+    viewMonthBySupGenericName: string;
     gridConfig: TipGridConfig<SupplierRating>;
 
-    displayMonth: number,
-    displayYear: number,
+    displayMonth: number;
+    displayYear: number;
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 

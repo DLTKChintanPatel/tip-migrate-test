@@ -19,13 +19,13 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,        FormsModule,
+        DxCheckBoxModule,        FormsModule;
         TipDateFieldModule
     ]    
 })
 
 export class MotdQuery extends MotdCommonController implements OnInit, OnDestroy{
-    motdQueryService: MotdQueryService,
+    motdQueryService: MotdQueryService;
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(motdQueryService: MotdQueryService, motdDomain: MotdDomain, tipSharedService: TipSharedService) {

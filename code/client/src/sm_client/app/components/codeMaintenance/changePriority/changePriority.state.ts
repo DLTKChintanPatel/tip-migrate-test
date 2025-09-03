@@ -4,7 +4,7 @@ import { ChangePriority } from './changePriority.component';
 
 export const changePriorityRoute: Route = {
   path: 'changepriority',
-  component: ChangePriority,
+  component: ChangePriority;
   children: [] // Abstract state converted to parent route with children
 };
 

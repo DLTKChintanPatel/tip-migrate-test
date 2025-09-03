@@ -27,22 +27,22 @@ import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,        GridComponent,        FormsModule,
+        RouterModule,        GridComponent,        FormsModule;
         TipAttachmentBarComponent
     ],})
 export class PurchasingDetail extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
-    purchasingDetailService: PurchasingDetailService,
-    angularDataService: AngularDataService,
-    domain: PurchasingDetailDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    router: Router,
-    vari: any[],
-    hasOracleInterface: boolean,
-    poAuditGridContainer: string,
-    poAuditGenericName: string,
-    poAuditGridData: PurchasingDetailAuditTrailDTO[],
-    poAuditGridConfig: TipGridConfig<PurchasingDetailAuditTrailDTO>,
-    currentShipmentIndex: number,
+    purchasingDetailService: PurchasingDetailService;
+    angularDataService: AngularDataService;
+    domain: PurchasingDetailDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    router: Router;
+    vari: any[];
+    hasOracleInterface: boolean;
+    poAuditGridContainer: string;
+    poAuditGenericName: string;
+    poAuditGridData: PurchasingDetailAuditTrailDTO[];
+    poAuditGridConfig: TipGridConfig<PurchasingDetailAuditTrailDTO>;
+    currentShipmentIndex: number;
     purchaseData: any;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('poAuditTrailModal', { static: false }) poAuditTrailModal: ElementRef;

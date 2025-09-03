@@ -32,7 +32,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         TipTrimSpaceModule,
         GridModule,
-        TipDateFieldModule,
+        TipDateFieldModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TipZoomMemoFormModule, DataSegmentFindFormModule,

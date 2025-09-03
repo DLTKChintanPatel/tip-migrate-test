@@ -24,7 +24,7 @@ import { FindFormTextAttachmentComponent } from 'src/sm_client/app/components/co
         CommonModule,
         FormsModule,
         FindFormGridComponent,
-        GridComponent,
+        GridComponent;
         FindFormTextAttachmentComponent
     ]
 })
@@ -33,18 +33,18 @@ export class CaStdTextsFindFormComponent implements OnInit{
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<GStandardText[]>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<any> = {};
     editorConfig: Properties;
     @ViewChild('findFormElement', { static: false }) findFormElement: ElementRef;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
-    currentStdTextCode: string,
-    caStdTextCommentsModel: string,
+    currentStdTextCode: string;
+    caStdTextCommentsModel: string;
     caStdTextAttachmentSettings: TipAttachmentSettings;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}

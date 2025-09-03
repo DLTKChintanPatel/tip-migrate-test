@@ -8,7 +8,7 @@ import {TmSkillLevel} from './tmSkillLevel.component';
 
   name: "app.trainingmanagement.tmskilllevel",
   url: "/tmskilllevel",
-  component: TmSkillLevel,
+  component: TmSkillLevel;
   abstract: true
 };*/
 

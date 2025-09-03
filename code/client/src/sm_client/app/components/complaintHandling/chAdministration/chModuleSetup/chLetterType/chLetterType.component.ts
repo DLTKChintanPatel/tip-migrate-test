@@ -21,18 +21,18 @@ import { FormsModule } from '@angular/forms';
     imports: [
         CommonModule,
         FormsModule,
-        GenericCodeMaintenanceComponent,
+        GenericCodeMaintenanceComponent;
         GenericCodeMaintenanceTabsComponent
     ]
     
 })
 
 export class ChLetterTypeComponent extends ChLetterTypeCommonController {
-    chLetterTypeService: ChLetterTypeService,
-    angularDataService: AngularDataService,
-    domain: ChLetterTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    chLetterTypeService: ChLetterTypeService;
+    angularDataService: AngularDataService;
+    domain: ChLetterTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
 
     constructor(chLetterTypeService: ChLetterTypeService, angularDataService: AngularDataService, chLetterTypeDomain: ChLetterTypeDomain,

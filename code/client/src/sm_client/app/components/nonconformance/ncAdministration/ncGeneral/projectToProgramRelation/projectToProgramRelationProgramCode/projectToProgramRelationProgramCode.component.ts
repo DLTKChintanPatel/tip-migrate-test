@@ -34,17 +34,17 @@ interface ProgramCodeToSave extends GProgramCode {
     imports: [
         CommonModule,
         GridComponent,        
-        FormsModule,
+        FormsModule;
         ProgramFindFormComponent
     ]   
 })
 export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy {
-    projectToProgramRelationProgramCodeService: ProjectToProgramRelationProgramCodeService,
-    angularDataService: AngularDataService,
-    domain: ProjectToProgramRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    projectToProgramRelationProgramCodeService: ProjectToProgramRelationProgramCodeService;
+    angularDataService: AngularDataService;
+    domain: ProjectToProgramRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     relationDataEdited: boolean = false;
     relationNewRecord: boolean = false;
     programGridkey: ProjectProgramRelDTO = null;
@@ -54,12 +54,12 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
     programCodeList: (GProgramCode) [],
     originalProjectToProgramRelationGridData: (ProjectProgramRelDTO) [] = [],
     projectToProgramRelationGridData: (ProjectProgramRelDTO) [] = [],
-    selectedRelationCopy: ProjectProgramRelDTO,
-    selectedRelationIndex: number,
+    selectedRelationCopy: ProjectProgramRelDTO;
+    selectedRelationIndex: number;
     disableDeleteButton: boolean = false,
-    projectToProgramRelGridHelper: GridHelper,
-    projectToProgramRelGridContainer: string,
-    projectToProgramRelGridConfig: TipGridConfig<ProjectProgramRelDTO>,
+    projectToProgramRelGridHelper: GridHelper;
+    projectToProgramRelGridContainer: string;
+    projectToProgramRelGridConfig: TipGridConfig<ProjectProgramRelDTO>;
     projectToProgramRelGridGenericName: string;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

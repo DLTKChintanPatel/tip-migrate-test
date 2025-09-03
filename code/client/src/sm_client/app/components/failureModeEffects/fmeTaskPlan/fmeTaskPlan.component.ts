@@ -53,42 +53,42 @@ import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/ti
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         TipZoomMemoFormComponent
     ]
 })
 export class FmeTaskPlanComponent extends FailureModeEffectsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    fmeTaskPlanGridContainer: string,
-    fmeTaskPlanGridGenericName: string,
-    fmeTaskPlanRecordsForCaGridContainer: string,
-    fmeTaskPlanRecordsForCaGridGenericName: string,
-    isModified: boolean,
-    fmeRecord: ExtendedFmeRecord,
-    detectionControlList: FmeDetectionControl[],
-    preventionControlList: FmePreventionControl[],
-    failureModeList: FmeFailureMode[],
-    fmeTaskPlanRecordsForCaList: FmeTaskPlanDTO[],
-    fmeTaskPlanGridData: FmeTaskPlanDTO[],
-    originalFmeTaskPlanGridData: FmeTaskPlanDTO[],
-    gridCanEdit: boolean,
-    isScreenViewOnly: boolean,
-    isTaskPlanRestrictToClose: boolean,
-    enableFmeTaskPlanRecordsForCaOk: boolean,
-    selectedFmeTaskPlanRowIndex: number,
-    fmeTaskPlanGridConfig: TipGridConfig<FmeTaskPlanDTO>,
-    fmeTaskPlanRecordsForCaGridConfig: TipGridConfig<FmeTaskPlanDTO>,
-    loginIdFindFormClickIndex: number,
-    rowIndexForFindForm: number,
-    fmeTaskPlanGridHelper: GridHelper,
-    fmeTaskPlanRecordsForCaGridHelper: GridHelper,
+    fmeTaskPlanGridContainer: string;
+    fmeTaskPlanGridGenericName: string;
+    fmeTaskPlanRecordsForCaGridContainer: string;
+    fmeTaskPlanRecordsForCaGridGenericName: string;
+    isModified: boolean;
+    fmeRecord: ExtendedFmeRecord;
+    detectionControlList: FmeDetectionControl[];
+    preventionControlList: FmePreventionControl[];
+    failureModeList: FmeFailureMode[];
+    fmeTaskPlanRecordsForCaList: FmeTaskPlanDTO[];
+    fmeTaskPlanGridData: FmeTaskPlanDTO[];
+    originalFmeTaskPlanGridData: FmeTaskPlanDTO[];
+    gridCanEdit: boolean;
+    isScreenViewOnly: boolean;
+    isTaskPlanRestrictToClose: boolean;
+    enableFmeTaskPlanRecordsForCaOk: boolean;
+    selectedFmeTaskPlanRowIndex: number;
+    fmeTaskPlanGridConfig: TipGridConfig<FmeTaskPlanDTO>;
+    fmeTaskPlanRecordsForCaGridConfig: TipGridConfig<FmeTaskPlanDTO>;
+    loginIdFindFormClickIndex: number;
+    rowIndexForFindForm: number;
+    fmeTaskPlanGridHelper: GridHelper;
+    fmeTaskPlanRecordsForCaGridHelper: GridHelper;
     editableColumns: string[] = [];
 
     @ViewChild('fmeTaskPlanGrid') fmeTaskPlanGridComponent: GridComponent;
     @ViewChild('fmeTaskPlanRecordsForCaGrid') fmeTaskPlanRecordsForCaGridComponent: GridComponent;
     
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
-    reasonDateExtended: any,
-    dateExtendedRecordIndex: number,
+    reasonDateExtended: any;
+    dateExtendedRecordIndex: number;
     isRowFocusedAfterWarning: boolean;
     @ViewChild(TipLinkedCaCreationPromptComponent) set linkedCaCreationPromptInit(element: TipLinkedCaCreationPromptComponent) {
         this.linkedCaCreationPrompt.componentSetter(element);

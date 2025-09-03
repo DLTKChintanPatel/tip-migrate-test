@@ -43,7 +43,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         SfeLoginIdRelationModule,
         RskLoginIdRelationModule,
         CmLoginIdRelationModule,
-        TmLoginIdRelationModule,
+        TmLoginIdRelationModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ApprovalGroupFormViewComponent

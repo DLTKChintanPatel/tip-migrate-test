@@ -8,7 +8,7 @@ import {RskProcessReportType} from './rskProcessReportType.component';
 
   name: "app.rskprocessreporttype",
   url: "/rskprocessreporttype",
-  component: RskProcessReportType,
+  component: RskProcessReportType;
   abstract: true
 };*/
 

@@ -8,7 +8,7 @@ import { SpecificCriteria } from 'src/sm_client/app/components/codeMaintenance/s
 
   name: "app.workinstruction.workinstructionspecificcriteria",
   url: "/workinstructionspecificcriteria",
-  component: SpecificCriteria,
+  component: SpecificCriteria;
   abstract: true
 };
 

@@ -30,22 +30,22 @@ import { RITraceability } from '../RITraceability/RITraceability.component';
     imports: [
         CommonModule,
         FormsModule,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         TipUiSortableComponent
     ]
 })
 export class RISkipLot extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     @Input() fieldReadOnly: boolean;
     @Input() parentScope: ReceivingInspection;
-    messageDialogBoxService: MessageDialogBoxService,
-    inspectorsRemarksSettings: TipAttachmentSettings,
+    messageDialogBoxService: MessageDialogBoxService;
+    inspectorsRemarksSettings: TipAttachmentSettings;
     misc: any;
     @ViewChild('riSkipLotModal') riSkipLotModal: ElementRef;
-    attachmentGrp: number,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    receiving: boolean,
-    remarkWarned: boolean,
-    printWarned: boolean,
+    attachmentGrp: number;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    receiving: boolean;
+    remarkWarned: boolean;
+    printWarned: boolean;
     resultText: string;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {

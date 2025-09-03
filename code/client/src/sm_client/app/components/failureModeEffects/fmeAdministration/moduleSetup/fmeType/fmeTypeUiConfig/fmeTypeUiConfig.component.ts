@@ -15,14 +15,14 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule,
+        FormsModule;
         LanguageOptionsComponent
     ]
 })
 
 export class FmeTypeUiConfigComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
-    languageOptionClassName: string,
-    generalUiConfig: string,
+    languageOptionClassName: string;
+    generalUiConfig: string;
     autoAssign: string;
 
     constructor(public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {

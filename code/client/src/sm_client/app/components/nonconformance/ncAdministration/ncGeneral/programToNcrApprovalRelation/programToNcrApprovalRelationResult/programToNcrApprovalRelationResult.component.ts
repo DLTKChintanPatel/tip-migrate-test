@@ -39,33 +39,33 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     LoginIdFindFormModule,
     CommonModule,
     DxTextBoxModule,
-    GridComponent,
+    GridComponent;
     LoginIdFindFormComponent
   ]
     
 })
 export class ProgramToNcrApprovalRelationResult extends BaseComponentController implements OnInit, OnDestroy {
-    programToNcrApprovalRelationResultService: ProgramToNcrApprovalRelationResultService,
-    angularDataService: AngularDataService,
-    domain: ProgramToNcrApprovalRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    record: NcGeneralProgramDataDTO,
-    vari: any[],
-    readOnly: boolean,
-    programToNcrApprovalRelationGridData: ProgramLoginRelDTO[],
-    selectedRelationIndex: number,
-    selectedRelation: ProgramLoginRelDTO,
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    multiSelectloginidFindForm: boolean,
-    newRec: number,
-    gridDataCopyBeforeInserting: ProgramLoginRelDTO[],
-    oldRecord: ProgramLoginRelDTO,
-    selectedRelationCopy: ProgramLoginRelDTO,
-    LocationGridkey: any,
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    programToNcrApprovalRelationResultService: ProgramToNcrApprovalRelationResultService;
+    angularDataService: AngularDataService;
+    domain: ProgramToNcrApprovalRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    record: NcGeneralProgramDataDTO;
+    vari: any[];
+    readOnly: boolean;
+    programToNcrApprovalRelationGridData: ProgramLoginRelDTO[];
+    selectedRelationIndex: number;
+    selectedRelation: ProgramLoginRelDTO;
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    multiSelectloginidFindForm: boolean;
+    newRec: number;
+    gridDataCopyBeforeInserting: ProgramLoginRelDTO[];
+    oldRecord: ProgramLoginRelDTO;
+    selectedRelationCopy: ProgramLoginRelDTO;
+    LocationGridkey: any;
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     gridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
@@ -73,7 +73,7 @@ export class ProgramToNcrApprovalRelationResult extends BaseComponentController 
     }
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    gridHelper: GridHelper,
+    gridHelper: GridHelper;
     gridConfig: TipGridConfig<ProgramLoginRelDTO>;
     constructor(programToNcrApprovalRelationResultService: ProgramToNcrApprovalRelationResultService,
             programToNcrApprovalRelationDomain: ProgramToNcrApprovalRelationDomain, tipSharedService: TipSharedService,

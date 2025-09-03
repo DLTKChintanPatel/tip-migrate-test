@@ -31,7 +31,7 @@ import { NcWorkOrderSpecificRouterModule } from "./ncWorkOrderSpecificRouter/ncW
         NcReportsAgingModule,
         NcDailyActivityLogModule,
         FormsModule,
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

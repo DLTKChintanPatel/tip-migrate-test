@@ -30,7 +30,7 @@ import { DxColorBoxModule } from 'devextreme-angular/ui/color-box';
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         DxColorBoxModule
     ],})
 export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit {
@@ -40,35 +40,35 @@ export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit 
     @Output() cancel = new EventEmitter();
     @Output() save = new EventEmitter<ConditionalFormatItem>();
 
-    conditionFormatEmailGridContainer: string,
-    conditionFormatEmailGridGenericName: string,
-	conditionFormatEmailGridConfig: TipGridConfig<ConditionalFormatEmailRecipientDTO>,
-	emailRecipientList: ConditionalFormatEmailRecipientDTO[],
-	currentSelectedRecipientRecord: ConditionalFormatEmailRecipientDTO,
-	cancelDisable: boolean,
-	deleteDisable: boolean,
+    conditionFormatEmailGridContainer: string;
+    conditionFormatEmailGridGenericName: string;
+	conditionFormatEmailGridConfig: TipGridConfig<ConditionalFormatEmailRecipientDTO>;
+	emailRecipientList: ConditionalFormatEmailRecipientDTO[];
+	currentSelectedRecipientRecord: ConditionalFormatEmailRecipientDTO;
+	cancelDisable: boolean;
+	deleteDisable: boolean;
     savedConditions: ConditionalFormatItem[] = [];
-	conditionFormatTemplate: string,
-	userData: any,
-	originalEmailRecipient: ConditionalFormatEmailRecipientDTO[],
+	conditionFormatTemplate: string;
+	userData: any;
+	originalEmailRecipient: ConditionalFormatEmailRecipientDTO[];
 	currentCondition: ConditionalFormatItem = {};
-	showMessage: boolean,
-	currChanged: boolean,
-	fillOn: boolean,
-	textOn: boolean,
-	rows: QueryBuilderRowType[],
-	rowCounter: number,
-	counter: number,
-	level: number,
+	showMessage: boolean;
+	currChanged: boolean;
+	fillOn: boolean;
+	textOn: boolean;
+	rows: QueryBuilderRowType[];
+	rowCounter: number;
+	counter: number;
+	level: number;
     conditionView: TipQaUiElement[] = [],
 	relSrc: RelationSrcType = {};
 	colSrc: ConditionFormatColumnSrcType = {};
 	valSrc: ValueSourceType = {};
 	opSrc: OperationSourceType = {};
 	lookUpUIElementById: Map<string | number, TipQaUiElement>;
-	column: TipQaUiElement,
-	operation: TipQaUiElement,
-	criteria: TipQaUiElement,
+	column: TipQaUiElement;
+	operation: TipQaUiElement;
+	criteria: TipQaUiElement;
     ogDefaults: Map<string, string> = new Map<string, string>(); 
     columns: ConditionalFieldItem[] = [],
     operations: Map<string, QueryOperationType[]> = new Map<string, QueryOperationType[]>(); 

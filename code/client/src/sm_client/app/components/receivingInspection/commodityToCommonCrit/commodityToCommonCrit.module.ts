@@ -18,7 +18,7 @@ import { RiCommodityToCommonCritModule } from "./riCommodityToCommonCrit/riCommo
 
 @NgModule({
     imports: [
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         RiCommodityQueryModule,

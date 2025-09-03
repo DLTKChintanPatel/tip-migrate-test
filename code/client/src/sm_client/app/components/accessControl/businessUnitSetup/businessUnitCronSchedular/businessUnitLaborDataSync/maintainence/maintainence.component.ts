@@ -29,14 +29,14 @@ import dxDataGrid from "devextreme/ui/data_grid";
     templateUrl: "./maintainence.html",
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonController implements OnInit, AfterViewInit, OnDestroy {
     
     interfaceServer: string[] = [];
-    queryData: AgentInfoDTO,
+    queryData: AgentInfoDTO;
     agentGrids: {grid: string}[] = [];
     agentMaintenanceGrid: Map<string,any>;
     mapOfGridColumns: Map<string,any>;
@@ -45,20 +45,20 @@ export class MaintainenceComponent extends BusinessUnitLaborDataSyncCommonContro
     editedGridRows: Map<string, number>;
     gridAgentMaintenanceContainer: Map<string, string>;
     gridAgentMaintenanceConfig: Map<string, TipGridConfig<any>>;
-    boundType: string,
+    boundType: string;
     gridLabel: Map<string, string>;
-    basicGridContainerName: string,
-    showPendingRecords: boolean,
-    showSentRecords: boolean,
-    showTimeoutsRecords: boolean,
-    showErrorRecords: boolean,
-    showAllRecords: boolean,
+    basicGridContainerName: string;
+    showPendingRecords: boolean;
+    showSentRecords: boolean;
+    showTimeoutsRecords: boolean;
+    showErrorRecords: boolean;
+    showAllRecords: boolean;
     agentStatFilter: {fieldName: string, fieldType: string}[] = [];
-    agentStatSort: any,
+    agentStatSort: any;
     totalCountList: Map<string, number>;
-    allSelected: boolean,
-    gridHelperList: GridHelper[],
-    editedNow: boolean,
+    allSelected: boolean;
+    gridHelperList: GridHelper[];
+    editedNow: boolean;
     isExporting: boolean = false;
 
     @ViewChildren(GridComponent) gridComponents: QueryList<GridComponent>;

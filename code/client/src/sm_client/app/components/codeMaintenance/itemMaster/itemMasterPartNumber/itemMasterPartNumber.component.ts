@@ -82,7 +82,7 @@ import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMast
 import { AppEvent } from 'src/sm_client/app/appEvent/event.class';
 
 type keyValueType = {
-    displayValue: string,
+    displayValue: string;
     displayKey: string
 }
 
@@ -93,31 +93,31 @@ type keyValueType = {
     imports: [
         CommonModule,
         FormsModule,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         TipZoomMemoFormComponent
     ]
 })
 export class ItemMasterPartNumber extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: ItemMasterDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    domain: ItemMasterDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     itemMasterPartNumberService: ItemMasterPartNumberService;
 
-    accessType: string,
-    selectedPartNumber: CustomerPartNumberRelDTO,
-    cancelling: boolean,
-    relationNewRecord: boolean,
-    stateInfoService: StateInfoService,
+    accessType: string;
+    selectedPartNumber: CustomerPartNumberRelDTO;
+    cancelling: boolean;
+    relationNewRecord: boolean;
+    stateInfoService: StateInfoService;
     mslLevelArray: TipQaDropDownSelectOptions[] = this.getMslLevelObjectArray();
     partTypeArray: TipQaDropDownSelectOptions[] = this.getPartTypeObjectArray();
 
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    sortableOptionsGeneralView: TipUiSortableOptions,
-    sortableOptionsRevisionView: TipUiSortableOptions,
-    sortableOptionsDurationView: TipUiSortableOptions,
-    sortableOptionsTraceView: TipUiSortableOptions,
-    sortableOptionsExtraView: TipUiSortableOptions,
-    sortableOptionsTemperatureControlView: TipUiSortableOptions,
-    sortableOptionsFleetManagementView: TipUiSortableOptions,
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsGeneralView: TipUiSortableOptions;
+    sortableOptionsRevisionView: TipUiSortableOptions;
+    sortableOptionsDurationView: TipUiSortableOptions;
+    sortableOptionsTraceView: TipUiSortableOptions;
+    sortableOptionsExtraView: TipUiSortableOptions;
+    sortableOptionsTemperatureControlView: TipUiSortableOptions;
+    sortableOptionsFleetManagementView: TipUiSortableOptions;
     durationView: TipQaUiElement[] = [];
     temperatureControlView: TipQaUiElement[] = [];
     revisionView: TipQaUiElement[] = [];
@@ -133,33 +133,32 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     adminDrawerView: TipQaUiElement[] = [];
     fleetManagementView: TipQaUiElement[] = [];
 
-    isFromUIConfiguration: boolean,
-    isDataModified: boolean,
-    itemMasterRecord: GetItemMasterQueryResponseObject,
-    itemMasterRecordOrig: GetItemMasterQueryResponseObject,
-    customElementData: any,
-    isCustomElementUpdated: boolean,
-    hasCustomElement: boolean,
-    isScreenReadOnly: boolean,
-    syncFieldEnabled: boolean,
-    dateModified: Date,
+    isFromUIConfiguration: boolean;
+    isDataModified: boolean;
+    itemMasterRecord: GetItemMasterQueryResponseObject;
+    itemMasterRecordOrig: GetItemMasterQueryResponseObject;
+    customElementData: any;
+    isCustomElementUpdated: boolean;
+    hasCustomElement: boolean;
+    isScreenReadOnly: boolean;
+    syncFieldEnabled: boolean;
+    dateModified: Date;
     dataLoading: boolean;
 
-    intervalControlListGridResults: GItemMasterIntControl[],
-    intervalControlListGridConfig: TipGridConfig<GItemMasterIntControl>,
-    gridDataSource: TipGridDataSource<GItemMasterIntControl>,
-
-    cureTypeArray: keyValueType[],
-    itemTypeArray: keyValueType[],
-    softwareTypeArray: keyValueType[],
-    shelfLifeCalcDateTypeArray: keyValueType[],
-    gridHelper: GridHelper,
-    gridListConfig: TipGridConfig<CustomerPartNumberRelDTO>,
-    attachmentSetting: TipAttachmentSettings,
+    intervalControlListGridResults: GItemMasterIntControl[];
+    intervalControlListGridConfig: TipGridConfig<GItemMasterIntControl>;
+    gridDataSource: TipGridDataSource<GItemMasterIntControl>;
+    cureTypeArray: keyValueType[];
+    itemTypeArray: keyValueType[];
+    softwareTypeArray: keyValueType[];
+    shelfLifeCalcDateTypeArray: keyValueType[];
+    gridHelper: GridHelper;
+    gridListConfig: TipGridConfig<CustomerPartNumberRelDTO>;
+    attachmentSetting: TipAttachmentSettings;
     zoomElement: TipQaUiElement;
 
-    focusId: string,
-    validData: boolean,
+    focusId: string;
+    validData: boolean;
     intervalControlGridSetting: any;
 
     itemmasteruiconfigdomain: ItemMasterUiConfigDomain; /// this need to update after migrate AC > Security Group;
@@ -358,7 +357,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             superOnContentReady(e);
             if (this.domain.intervalControlListGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                    forceSelection: true,
+                    forceSelection: true;
                     changeRecordSelection: this.changeSelectedRow.bind(this)
                 })
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {

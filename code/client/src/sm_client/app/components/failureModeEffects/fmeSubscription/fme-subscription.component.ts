@@ -16,17 +16,17 @@ import { FmePwadmin } from 'src/sm_client/app/common/dataservice/domain/fmePwadm
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         TipProcessSubscriptionComponent
     ]
 })
 export class FmeSubscriptionComponent {
     enums = new Enums();
-    fmeSubscriptionGridContainer: string,
-    fmeSubscriptionGridGenericName: string,
+    fmeSubscriptionGridContainer: string;
+    fmeSubscriptionGridGenericName: string;
     userData: any;
     @Input() vari: any;
-    parentInfo: FmeSubscriptionParentInfo,
+    parentInfo: FmeSubscriptionParentInfo;
     fmeProcessSubscriptionDataSource: FmeSubscriptionDataSource;
     @ViewChild(TipProcessSubscriptionComponent) processSubscriptionComponent: TipProcessSubscriptionComponent;
     constructor(private angularDataService: AngularDataService) {

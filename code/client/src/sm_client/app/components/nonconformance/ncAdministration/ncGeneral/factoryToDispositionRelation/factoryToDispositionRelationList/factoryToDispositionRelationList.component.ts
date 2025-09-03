@@ -21,8 +21,8 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
 
 export class FactoryToDispositionRelationList extends FactoryToDispositionRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
-    factoryToDispositionRelationListService: FactoryToDispositionRelationListService,
-    domain: FactoryToDispositionRelationDomain,
+    factoryToDispositionRelationListService: FactoryToDispositionRelationListService;
+    domain: FactoryToDispositionRelationDomain;
     gridInfo: CodeMaintenanceGridInfo<NcGeneralFactoryDataDTO> = {};
 
     constructor(factoryToDispositionRelationListService: FactoryToDispositionRelationListService, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, factoryToDispositionRelationService: FactoryToDispositionRelationService, tipSharedService: TipSharedService) {

@@ -25,22 +25,22 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule,
+    CommonModule;
     GridComponent
   ]
 })
 export class RiMasterRelationSkipLot extends RiMasterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService,
-    domain: RiMasterRelationDomain,
-    navigationService: NavigationService,
-    vari: any[],
+    angularDataService: AngularDataService;
+    domain: RiMasterRelationDomain;
+    navigationService: NavigationService;
+    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild('historyDataGrid') historyDataGrid: GridComponent;
-    auditRiMasterRelationSkipLotGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    auditRiMasterRelationSkipLotGridGenericeName: GRID_CONTAINERS_GENERIC_NAMES,
-    auditRiMasterRelationListGridHelper: GridHelper,
-    skipLotHistoryListGridConfig: TipGridConfig<RiSkipLotHist>,
+    auditRiMasterRelationSkipLotGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    auditRiMasterRelationSkipLotGridGenericeName: GRID_CONTAINERS_GENERIC_NAMES;
+    auditRiMasterRelationListGridHelper: GridHelper;
+    skipLotHistoryListGridConfig: TipGridConfig<RiSkipLotHist>;
     skipLotHistoryList: RiSkipLotHist[];
 
     constructor(private riMasterRelationSkipLotService: RiMasterRelationSkipLotService, riMasterRelationDomain: RiMasterRelationDomain, 

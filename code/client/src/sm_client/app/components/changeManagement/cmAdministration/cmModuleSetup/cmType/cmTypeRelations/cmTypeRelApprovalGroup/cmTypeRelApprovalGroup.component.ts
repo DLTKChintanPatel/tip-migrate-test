@@ -30,25 +30,25 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
     templateUrl: './cmTypeRelApprovalGroup.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class CmTypeRelApprovalGroupComponent extends CmTypeCommonController implements OnInit, OnDestroy, AfterViewInit, 
     RelationTabInterface<CmTypeApprGroupRelDTO, CmTypeDomain, CmTypeRelApprovalGroupService> {
 
-    selectedRelationIndex: number,
-    selectedRelation: CmTypeApprGroupRelDTO,
-    selectedRelationOriginalData: CmTypeApprGroupRelDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    isAddingApprovalGroupRelation: boolean,
-    gridData: CmTypeApprGroupRelDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<CmTypeApprGroupRelDTO>,
-    gridContainer: string,
+    selectedRelationIndex: number;
+    selectedRelation: CmTypeApprGroupRelDTO;
+    selectedRelationOriginalData: CmTypeApprGroupRelDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    isAddingApprovalGroupRelation: boolean;
+    gridData: CmTypeApprGroupRelDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<CmTypeApprGroupRelDTO>;
+    gridContainer: string;
     gridContainerGenericName: string;
     thisContext = this;
     locationCodeFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();

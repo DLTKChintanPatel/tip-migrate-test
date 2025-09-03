@@ -26,7 +26,7 @@ export type TipAttachmentMaintenanceType = "insert" | "remove" | "linkUrl" | "li
     DxPopoverModule,
     TipAttachmentBarLinkUrlComponent,
     TipAttachmentBarFileInsertComponent,
-    TipAttachmentBarDmInsertComponent,
+    TipAttachmentBarDmInsertComponent;
   ]
 })
 export class TipAttachmentBarMaintenanceComponent implements OnInit {
@@ -37,10 +37,10 @@ export class TipAttachmentBarMaintenanceComponent implements OnInit {
   @ViewChild(TipAttachmentBarLinkUrlComponent) urlModal: TipAttachmentBarLinkUrlComponent;
   @ViewChild(TipAttachmentBarDmInsertComponent) dmInsertComponent: TipAttachmentBarDmInsertComponent;
   maintenanceVisible: boolean = false;
-  popOverPosition: PositionConfig,
+  popOverPosition: PositionConfig;
   showDelete: boolean = false;
-  maintenanceType: TipAttachmentMaintenanceType,
-  userData: any,
+  maintenanceType: TipAttachmentMaintenanceType;
+  userData: any;
   businessUnitObj: any;
   selectedAttachment?: ExtendedTipAttachment;
   forFileUrl: boolean= false;

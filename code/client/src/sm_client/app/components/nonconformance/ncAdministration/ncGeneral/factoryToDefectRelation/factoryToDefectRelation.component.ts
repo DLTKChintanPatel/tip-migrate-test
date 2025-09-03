@@ -21,14 +21,14 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
         CommonModule,
         FormsModule,
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
     ]
     
   })
 export class FactoryToDefectRelation extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy{
-    angularDataService: AngularDataService,
-    vari: any[],
+    angularDataService: AngularDataService;
+    vari: any[];
     domain: FactoryToDefectRelationDomain;
 
     constructor(factoryToDefectRelationService: FactoryToDefectRelationService, angularDataService: AngularDataService,

@@ -21,7 +21,7 @@ import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode
         CommonModule,
         FindFormButtonRowComponent,
         FindFormComponent,
-        FindFormGridComponent,
+        FindFormGridComponent;
         FormsModule
     ]
 })
@@ -31,15 +31,15 @@ export class CommodityFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<CommodityFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: CommodityFindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: CommodityFindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<GCommCode> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     
-    commodityCodeMRUValues: string[],
+    commodityCodeMRUValues: string[];
     isOKDisabled: boolean;
 	constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.findFormData = {}

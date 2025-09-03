@@ -17,7 +17,7 @@ import { DataSegmentFindFormModule } from 'src/sm_client/app/components/common/f
 @NgModule({
     imports: [
         FormsModule,
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DataSegmentFindFormModule, GridModule,

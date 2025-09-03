@@ -18,16 +18,16 @@ import {SaveCodeMaintenanceDepartmentListRequestDTO} from "src/sm_client/app/com
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]
 })
 
 export class Department extends DepartmentCommonController implements OnInit, OnDestroy {
-    departmentService: DepartmentService,
-    angularDataService: AngularDataService,
-    domain: DepartmentDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    departmentService: DepartmentService;
+    angularDataService: AngularDataService;
+    domain: DepartmentDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
     constructor( departmentService: DepartmentService, angularDataService: AngularDataService, navigationService: NavigationService,
                 tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService) {

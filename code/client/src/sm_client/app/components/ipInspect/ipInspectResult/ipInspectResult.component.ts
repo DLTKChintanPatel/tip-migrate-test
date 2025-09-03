@@ -113,33 +113,33 @@ export interface NonconformanceListDto  {
         MemoTextFindFormComponent,
         TipZoomMemoFormComponent,
         TipAuditTrailComponent,
-        TipUidFormComponent,
+        TipUidFormComponent;
         SpcPastResultsDetailsStandaloneComponent
     ]
 })
 export class IpInspectResultComponent extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit, AfterViewChecked {
-    angularDataService: AngularDataService,
-    ipListService: ipInspectResultService,
-    messageDialogBoxService: MessageDialogBoxService,
-    stateInfoService: StateInfoService,
-    ipInspectResultGridContainer: string,
-    ipInspectResultNonTraceGridContainer: string,
-    selectCriteriaGridContainer: string,
-    createNcPromptGridContainer: string,
-    ncTypeListGridContainer: string,
-    traceableHistoryListGridContainer: string,
-    traceableRecord: boolean,
-    modalContinue: Function,
-    modalNo: Function,
-    allowPrintLabel: boolean,
-    inspectionViewOnly: boolean,
-    serializedRecord: boolean,
-    isCreateNcDisable: boolean,
-    originalInspectorRemarks: string,
-    currentInspectorRemarks: string,
-    findFormLoaded: any,
-    totalNcQtyInLinkedNC: number,
-    disableIpCompletionButtons: boolean,
+    angularDataService: AngularDataService;
+    ipListService: ipInspectResultService;
+    messageDialogBoxService: MessageDialogBoxService;
+    stateInfoService: StateInfoService;
+    ipInspectResultGridContainer: string;
+    ipInspectResultNonTraceGridContainer: string;
+    selectCriteriaGridContainer: string;
+    createNcPromptGridContainer: string;
+    ncTypeListGridContainer: string;
+    traceableHistoryListGridContainer: string;
+    traceableRecord: boolean;
+    modalContinue: Function;
+    modalNo: Function;
+    allowPrintLabel: boolean;
+    inspectionViewOnly: boolean;
+    serializedRecord: boolean;
+    isCreateNcDisable: boolean;
+    originalInspectorRemarks: string;
+    currentInspectorRemarks: string;
+    findFormLoaded: any;
+    totalNcQtyInLinkedNC: number;
+    disableIpCompletionButtons: boolean;
     quantities: {
         "openQuantity": number,
         "qtyAcceptedChanged": number,
@@ -150,7 +150,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         "qtyMrbNew": number
     }
 
-    ncExists: boolean,
+    ncExists: boolean;
     serialList: SerialDTO[] = [];
     failedCriteria: ExtendedInspectionCriteriaDTO[] = [];
     criteriaSelectGridData: ExtendedInspectionCriteriaDTO[] = [];
@@ -158,49 +158,49 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     failedCritList: any[] = [];
     selectedCriteria: ExtendedInspectionCriteriaDTO[] = [];
     openNcList: Nonconform[] = [];
-    hasSelected: boolean,
-    ipInspectResultgridCanEdit: boolean,
-    ipInspectResultGridConfig: TipGridConfig<SerialDTO>,
-    ipInspectResultGridData: SerialDTO[],
-    createConfigRowsData: ExtendedSerialDTO[],
-    ipInspectResultNonTracegridCanEdit: boolean,
-    ipInspectResultNonTraceGridConfig: TipGridConfig<LinkedNcDTO>,
+    hasSelected: boolean;
+    ipInspectResultgridCanEdit: boolean;
+    ipInspectResultGridConfig: TipGridConfig<SerialDTO>;
+    ipInspectResultGridData: SerialDTO[];
+    createConfigRowsData: ExtendedSerialDTO[];
+    ipInspectResultNonTracegridCanEdit: boolean;
+    ipInspectResultNonTraceGridConfig: TipGridConfig<LinkedNcDTO>;
     ipInspectResultNonTraceGridData: LinkedNcDTO[] = [];
-    tOpen: boolean,
-    tScrap: boolean,
-    tNcr: boolean,
-    tAccept: boolean,
-    canCreateConfig: boolean,
+    tOpen: boolean;
+    tScrap: boolean;
+    tNcr: boolean;
+    tAccept: boolean;
+    canCreateConfig: boolean;
     uidEnabled: boolean;
 
-    faiPartTypes: BasicDropdownElement[],
-    faiFaiTypes: BasicDropdownElement[],
-    saveFai: boolean,
-    instructionRemarksEdited: Function,
+    faiPartTypes: BasicDropdownElement[];
+    faiFaiTypes: BasicDropdownElement[];
+    saveFai: boolean;
+    instructionRemarksEdited: Function;
     ignoreActionItemValidationWhenCompleting: boolean;
 
-    selectBOMPartRevContainer: string,
-    bomPartRevGridConfig: TipGridConfig<any>,
-    inspectionData: IPInspectionResponseDTOExtended,
-    specificCriteriaDTOList: InspectionCriteriaDTO[],
-    inspectorRemarksAttachSettings: TipAttachmentSettings,
-    traceHistoryAttachSettings: TipAttachmentSettings,
-    ipResultTransRow: SerialDTO,
-    multipleSelected: number,
-    BOMPartRevRowSelectedData: any,
-    multipleTCBom: boolean,
-    configurationPartRev: string,
-    splitCount: number,
-    warnDispatch: string,
-    isFromIpUiConfig: boolean,
-    combinedArrayofAllSection: any,
-    traceableViewList: any[],
-    nonTraceableViewList: any[],
-    viewList: any[],
-    traceableView1: TipQaUiElement[],
-    traceableView2: TipQaUiElement[],
-    nonTraceableView1: TipQaUiElement[],
-    nonTraceableView2: TipQaUiElement[],
+    selectBOMPartRevContainer: string;
+    bomPartRevGridConfig: TipGridConfig<any>;
+    inspectionData: IPInspectionResponseDTOExtended;
+    specificCriteriaDTOList: InspectionCriteriaDTO[];
+    inspectorRemarksAttachSettings: TipAttachmentSettings;
+    traceHistoryAttachSettings: TipAttachmentSettings;
+    ipResultTransRow: SerialDTO;
+    multipleSelected: number;
+    BOMPartRevRowSelectedData: any;
+    multipleTCBom: boolean;
+    configurationPartRev: string;
+    splitCount: number;
+    warnDispatch: string;
+    isFromIpUiConfig: boolean;
+    combinedArrayofAllSection: any;
+    traceableViewList: any[];
+    nonTraceableViewList: any[];
+    viewList: any[];
+    traceableView1: TipQaUiElement[];
+    traceableView2: TipQaUiElement[];
+    nonTraceableView1: TipQaUiElement[];
+    nonTraceableView2: TipQaUiElement[];
     nonTraceableView3: TipQaUiElement[];
     @ViewChild(TipSfeClockComponent) set tipSfeClockInit(element: TipSfeClockComponent) {
         this.domain.tipSfeClockComponent.componentSetter(element);
@@ -243,63 +243,63 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     @ViewChild("inspectorRemarks") inspectorRemarks: TipAttachmentBarComponent;
     @ViewChild("traceHistoryAttach") traceHistoryAttach: TipAttachmentBarComponent;
     @ViewChild("ncTypeGrid") ncTypeGrid: GridComponent;
-    snSetup: any,
-    inspByFlag: boolean,
-    critListMessage: string,
-    warnMessage: string,
-    faiComplete: boolean,
-    faiPartType: string,
-    faiFaiType: string,
-    faiSerialNumber: string,
-    spcSetup: SpcSetupDTO,
-    faiPartialReason: string,
-    faiSupplierCode: string,
-    faiPONumber: string,
-    ClockOffCompletingSFEOP: boolean,
-    savedDataWarningMsgs: string[],
-    serialUpdated: boolean,
-    createNcPromptGridConfiguration: TipGridConfig<Nonconform>,
-    saveMode: string,
-    processMode: string,
-    ncStatus: string,
-    ncNumber: string,
-    ncsn: number,
-    selectCriteriaGridConfig: TipGridConfig<InspectionCriteriaDTO>,
-    allCriteriaUsed: boolean,
-    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>,
-    selectedNcType: NcTypeExtDTO,
-    lotQty: number,
-    inspectionQty: number,
-    ncQty: number,
-    tempNonconformanceListDto: NonconformanceListDto,
-    snPwadmin: SnPwadmin,
-    fromState: string,
-    tccTopView: TipQaUiElement[],
-    tccMiddleView: TipQaUiElement[],
-    tccBottomView: TipQaUiElement[],
-    tccData: any,
-    defaultOperationWarningMessage: string,
-    enableDefaultOperationCodeForNewTC: boolean,
-    defaultOperationCode: string,
-    promptWhenSNAssignTCCreateIsInited: boolean,
-    partRevWarningMessage: string,
-    snBOMUpperList: SnBomUpper[],
-    onlyCreateSNUpper: boolean,
-    bomPartRevExits: boolean,
-    skipOperationCodeValidation: boolean,
-    skipBomUpperLevelValidation: boolean,
-    failedSerialList: string[],
-    validationWarningMessage: string,
-    operationCodeField: boolean,
-    NO_TRACEABLE_BOM_FOR_PN: boolean,
-    serialNumberValidationFailed: boolean,
-    traceableHistoryListGridConfig: TipGridConfig<IpTraceableHistoryResponseDTO>,
-    traceableHistoryListGridData: IpTraceableHistoryResponseDTO[],
-    selectTraceHistRow: IpTraceableHistoryResponseDTO,
-    traceHistoryMemoText: string,
-    moduleTypeForStandardRemark: string,
-    inspectorRemarkFirstLoad: boolean,
-    linkedNCExist: boolean,
+    snSetup: any;
+    inspByFlag: boolean;
+    critListMessage: string;
+    warnMessage: string;
+    faiComplete: boolean;
+    faiPartType: string;
+    faiFaiType: string;
+    faiSerialNumber: string;
+    spcSetup: SpcSetupDTO;
+    faiPartialReason: string;
+    faiSupplierCode: string;
+    faiPONumber: string;
+    ClockOffCompletingSFEOP: boolean;
+    savedDataWarningMsgs: string[];
+    serialUpdated: boolean;
+    createNcPromptGridConfiguration: TipGridConfig<Nonconform>;
+    saveMode: string;
+    processMode: string;
+    ncStatus: string;
+    ncNumber: string;
+    ncsn: number;
+    selectCriteriaGridConfig: TipGridConfig<InspectionCriteriaDTO>;
+    allCriteriaUsed: boolean;
+    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>;
+    selectedNcType: NcTypeExtDTO;
+    lotQty: number;
+    inspectionQty: number;
+    ncQty: number;
+    tempNonconformanceListDto: NonconformanceListDto;
+    snPwadmin: SnPwadmin;
+    fromState: string;
+    tccTopView: TipQaUiElement[];
+    tccMiddleView: TipQaUiElement[];
+    tccBottomView: TipQaUiElement[];
+    tccData: any;
+    defaultOperationWarningMessage: string;
+    enableDefaultOperationCodeForNewTC: boolean;
+    defaultOperationCode: string;
+    promptWhenSNAssignTCCreateIsInited: boolean;
+    partRevWarningMessage: string;
+    snBOMUpperList: SnBomUpper[];
+    onlyCreateSNUpper: boolean;
+    bomPartRevExits: boolean;
+    skipOperationCodeValidation: boolean;
+    skipBomUpperLevelValidation: boolean;
+    failedSerialList: string[];
+    validationWarningMessage: string;
+    operationCodeField: boolean;
+    NO_TRACEABLE_BOM_FOR_PN: boolean;
+    serialNumberValidationFailed: boolean;
+    traceableHistoryListGridConfig: TipGridConfig<IpTraceableHistoryResponseDTO>;
+    traceableHistoryListGridData: IpTraceableHistoryResponseDTO[];
+    selectTraceHistRow: IpTraceableHistoryResponseDTO;
+    traceHistoryMemoText: string;
+    moduleTypeForStandardRemark: string;
+    inspectorRemarkFirstLoad: boolean;
+    linkedNCExist: boolean;
     acceptedIpTransactPkList: number[];
     prevInspectorsAttachGrp; number;
     memoTextFindForm = new LazyLoadedChildHelper<MemoTextFindFormComponent>();
@@ -3051,7 +3051,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
                 attachListToCombine.push(attachment);
             }
             let list: CombineAttachmentRequestDTO = {
-                attachListToCombine: attachListToCombine,
+                attachListToCombine: attachListToCombine;
                 destBusinessUnit: criterion.businessUnit,
                 destModuleType: "NC"
             }

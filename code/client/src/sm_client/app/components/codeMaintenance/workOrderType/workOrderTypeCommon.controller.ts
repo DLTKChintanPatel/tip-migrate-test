@@ -8,7 +8,7 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
 import {WorkOrderTypeDomain} from "./workOrderType.domain";
 
 export class WorkOrderTypeCommonController extends BaseComponentController {
-    navigationService: NavigationService,
+    navigationService: NavigationService;
     domain: WorkOrderTypeDomain;
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, workOrderTypeDomain, tipSharedService);

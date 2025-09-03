@@ -22,15 +22,15 @@ import $log from 'hlog'
     imports: [
         GenericCodeMaintenanceComponent, 
         FormsModule, 
-        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryComponent;
     GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class RepairQuery extends BaseComponentController {
-    repairQueryService: RepairQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RepairDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    repairQueryService: RepairQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RepairDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(repairQueryService: RepairQueryService, angularDataService: AngularDataService, 

@@ -25,16 +25,16 @@ import { FormsModule } from '@angular/forms';
         GenericCodeMaintenanceComponent,
         FormsModule,
         GenericCodeMaintenanceQueryComponent,
-        ProcessFindFormComponent,
+        ProcessFindFormComponent;
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
   })
 export class ProcessToDefectRelationQuery extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy {
-    processToDefectRelationQueryService: ProcessToDefectRelationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ProcessToDefectRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    processToDefectRelationQueryService: ProcessToDefectRelationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ProcessToDefectRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(ProcessFindFormComponent) processFindFormComponent: ProcessFindFormComponent;

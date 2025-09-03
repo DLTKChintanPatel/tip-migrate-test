@@ -14,20 +14,20 @@ export type AssetCriticalityCodeDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class AssetCriticalityCodeDomain extends EventQueueService<AssetCriticalityCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtToolCriticalityResponseDTO, AssetCriticalityCodeDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GtToolCriticalityResponseDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GtToolCriticalityResponseDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: GtToolCriticalityResponseDTO;
     originalGridData: (GtToolCriticalityResponseDTO) [],
-    newRecord: boolean,
-    queryData: AssetCriticalityCodeQueryData,
-    userData: AssetCriticalityCodeQueryData,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    newRecord: boolean;
+    queryData: AssetCriticalityCodeQueryData;
+    userData: AssetCriticalityCodeQueryData;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {

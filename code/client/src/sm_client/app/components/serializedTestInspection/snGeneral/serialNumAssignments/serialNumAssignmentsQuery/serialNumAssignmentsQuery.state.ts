@@ -8,7 +8,7 @@ import {SerialNumAssignmentsQuery} from './serialNumAssignmentsQuery.component';
 
   name: "app.serialnumassignments.serialnumassignmentsquery",
   url: "/serialnumassignmentsquery",
-  component: SerialNumAssignmentsQuery,
+  component: SerialNumAssignmentsQuery;
   params:   {
     "accessType": null
   }

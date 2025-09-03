@@ -31,7 +31,7 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
         RouteCodeFindFormModule,
         OperationFindFormModule,
         ReassigneeFindFormModule,
-        DxCheckBoxModule,
+        DxCheckBoxModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

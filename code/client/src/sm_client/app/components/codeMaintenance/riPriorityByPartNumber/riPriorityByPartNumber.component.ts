@@ -21,16 +21,16 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
-    GenericCodeMaintenanceTabsComponent,
+    GenericCodeMaintenanceTabsComponent;
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class RiPriorityByPartNumber extends BaseComponentController implements OnInit, OnDestroy{
-    riPriorityByPartNumberService: RiPriorityByPartNumberService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RiPriorityByPartNumberDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    riPriorityByPartNumberService: RiPriorityByPartNumberService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RiPriorityByPartNumberDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

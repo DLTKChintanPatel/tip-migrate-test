@@ -32,15 +32,15 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         FormsModule,
         CommonModule,
         GenericCodeMaintenanceQueryComponent,
-        GenericCodeMaintenanceQueryButtonRowComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent;
     ]
 })
 export class RskEscalationQuery extends BaseComponentController {
-    rskEscalationQueryService: RskEscalationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RskEscalationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    rskEscalationQueryService: RskEscalationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RskEscalationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

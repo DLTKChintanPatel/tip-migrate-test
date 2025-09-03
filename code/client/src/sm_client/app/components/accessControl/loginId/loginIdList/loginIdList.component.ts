@@ -44,32 +44,32 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     CommonModule,
     DxCheckBoxModule,
     GridComponent,
-    LoginIdFindFormComponent,
+    LoginIdFindFormComponent;
     DepartmentFindFormComponent
   ]
     
 })
 export class LoginIdListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy  {
-    loginIdListGridContainer: string,
-    loginIdListGenericName: string,
-    mapSource: DataSource,
-    gridHelper: GridHelper,
-    loginIdListGridConfig: TipGridConfig<LoginIdDTO>,
-    loginIdGridData: LoginIdDTO[],
-    loginIdRowData: LoginIdDTO,
-    selectedLoginids: LoginIdDTO[],
-    doubleClickDelay: boolean,
-    massUpdateDepartmentNumber: string,
-    massUpdateSupervisor: string,
-    massUpdateWhenViewingScreen: boolean,
-    massUpdateWhenPrintingReport: boolean,
+    loginIdListGridContainer: string;
+    loginIdListGenericName: string;
+    mapSource: DataSource;
+    gridHelper: GridHelper;
+    loginIdListGridConfig: TipGridConfig<LoginIdDTO>;
+    loginIdGridData: LoginIdDTO[];
+    loginIdRowData: LoginIdDTO;
+    selectedLoginids: LoginIdDTO[];
+    doubleClickDelay: boolean;
+    massUpdateDepartmentNumber: string;
+    massUpdateSupervisor: string;
+    massUpdateWhenViewingScreen: boolean;
+    massUpdateWhenPrintingReport: boolean;
     loginIdListGridCanEdit: boolean;
 
-    customStore: CustomStore,
-    pivotGridContainer: string,
-    pivotGridGenericName: string,
+    customStore: CustomStore;
+    pivotGridContainer: string;
+    pivotGridGenericName: string;
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper,
+    pivotGridHelper: TipPivotGridHelper;
     pivotDataSource: PivotGridDataSource;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
 

@@ -25,7 +25,7 @@ import { IpTypeParamsUiConfigModule } from './ipTypeParamsUiConfig/ipTypeParamsU
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         IpTypeParamsListModule,

@@ -8,7 +8,7 @@ import {AssetCategory} from './assetCategory.component';
 
   name: "app.codemaintenance.assetcategory",
   url: "/assetcategory",
-  component: AssetCategory,
+  component: AssetCategory;
   abstract: true
 };*/
 

@@ -12,14 +12,14 @@ import { RiParametersService } from '../riParameters.service';
     templateUrl: './activation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
 export class Activation extends RiParametersCommonController implements OnInit, OnDestroy {
-    activationService: ActivationService,
-    domain: RiParametersDomain,
-    checkBoxes: string[],
+    activationService: ActivationService;
+    domain: RiParametersDomain;
+    checkBoxes: string[];
     dispRiNcBthHstOptions: { option: string; label: string; }[];
     srStatusNotifyOptions: { option: string; label: string; }[];
 

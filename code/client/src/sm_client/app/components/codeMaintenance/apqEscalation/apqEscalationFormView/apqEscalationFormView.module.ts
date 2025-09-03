@@ -25,7 +25,7 @@ import { TipInfoDrilldownModule } from 'src/sm_client/app/components/common/tipI
         GenericCodeMaintenanceFormViewModule,
         LoginIdFindFormModule,
         TipInfoDrilldownModule,
-        TipDateFieldModule,
+        TipDateFieldModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ApqEscalationFormView

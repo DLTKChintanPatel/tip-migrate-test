@@ -15,20 +15,20 @@ export type RiPriorityByPoLineNumberDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class RiPriorityByPoLineNumberDomain extends EventQueueService<RiPriorityByPoLineNumberDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiPriorityWithNamesDTO, RiPriorityByPoLineNumberDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (RiPriorityWithNamesDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: RiPriorityWithNamesDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: RiPriorityWithNamesDTO;
     originalGridData: (RiPriorityWithNamesDTO) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: queryDataType; //Add properties, or create a separate type for queryData;
-    userData: queryDataType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    userData: queryDataType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
     numberOfRecords?: number;
 
@@ -50,11 +50,11 @@ export class RiPriorityByPoLineNumberDomain extends EventQueueService<RiPriority
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -163,7 +163,7 @@ export class RiPriorityByPoLineNumberDomain extends EventQueueService<RiPriority
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }

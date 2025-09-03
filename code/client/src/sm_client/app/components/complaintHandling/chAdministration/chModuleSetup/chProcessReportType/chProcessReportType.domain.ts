@@ -13,18 +13,18 @@ export type ChProcessReportTypeDomainEventTypes =
   providedIn: 'root'
 })
 export class ChProcessReportTypeDomain extends EventQueueService<ChProcessReportTypeDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (ChProcessReportFullDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: ChProcessReportFullDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: ChProcessReportFullDTO;
     originalGridData: (ChProcessReportFullDTO) [],
-    newRecord: boolean,
-    saveDataDisable: boolean,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    viewOnly: boolean,
-    record: any,
+    newRecord: boolean;
+    saveDataDisable: boolean;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    viewOnly: boolean;
+    record: any;
     isFieldReadOnly: boolean;
 
     constructor () {

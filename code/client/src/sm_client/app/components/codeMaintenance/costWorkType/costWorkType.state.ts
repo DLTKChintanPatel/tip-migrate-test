@@ -4,7 +4,7 @@ import { CostWorkType } from './costWorkType.component';
 
 export const costWorkTypeRoute: Route = {
   path: 'costworktype',
-  component: CostWorkType,
+  component: CostWorkType;
   children: [] // Abstract state converted to parent route with children
 };
 

@@ -18,16 +18,16 @@ import {PartGroupToCommonRelationDomain} from "../riPartGroupToCommonRelation.do
     templateUrl: './riPartGroupQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
  export class RiPartGroupQuery extends BaseComponentController implements OnInit, OnDestroy {
 
-    riPartGroupQueryService: RiPartGroupQueryService,
-    angularDataService: AngularDataService,
-    domain: PartGroupToCommonRelationDomain,
-    partGroupDesc: string,
+    riPartGroupQueryService: RiPartGroupQueryService;
+    angularDataService: AngularDataService;
+    domain: PartGroupToCommonRelationDomain;
+    partGroupDesc: string;
     partGroup:string;
 
     constructor(riPartGroupQueryService: RiPartGroupQueryService, ripartgrouptocommonrelationdomain: PartGroupToCommonRelationDomain, tipSharedService: TipSharedService, private router: Router) {

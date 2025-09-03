@@ -27,17 +27,17 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
         CommonModule,
         RouterModule,
         FormsModule,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         AssetNumberFindFormComponent
     ],})
 
 export class SpecificCalibrationComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy {
-    messageDialogBoxService: MessageDialogBoxService,
-    warningYesNoMessage: string,
-    focusId: string,
-    yesAction: any,
-    saveFunc: any,
-    validData: boolean,
+    messageDialogBoxService: MessageDialogBoxService;
+    warningYesNoMessage: string;
+    focusId: string;
+    yesAction: any;
+    saveFunc: any;
+    validData: boolean;
     lookupObj: any;
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {

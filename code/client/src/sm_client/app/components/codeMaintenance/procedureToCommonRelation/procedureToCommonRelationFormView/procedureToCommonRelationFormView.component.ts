@@ -28,33 +28,33 @@ import { GtCommToCritRequestListDTO } from 'src/sm_client/app/common/dataservice
     templateUrl: './procedureToCommonRelationFormView.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelationCommonController implements OnInit, OnDestroy {
-    procedureToCommonRelationFormViewService: ProcedureToCommonRelationFormViewService,
-    angularDataService: AngularDataService,
-    domain: ProcedureToCommonRelationDomain,
-    newProcedureToCommonRelationRecord: any,
-    readOnly: boolean,
-    procedureToCommonCodeRelGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    procedureToCommonCodeRelGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    procedureToCommCodeRelGridConfig: TipGridConfig<GtCommToCritResponseDTO>,
+    procedureToCommonRelationFormViewService: ProcedureToCommonRelationFormViewService;
+    angularDataService: AngularDataService;
+    domain: ProcedureToCommonRelationDomain;
+    newProcedureToCommonRelationRecord: any;
+    readOnly: boolean;
+    procedureToCommonCodeRelGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    procedureToCommonCodeRelGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    procedureToCommCodeRelGridConfig: TipGridConfig<GtCommToCritResponseDTO>;
     procedureToCommCodeRelGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    selectedRelationIndex: number,
-    oldRecord: GtCommToCritResponseDTO,
-    selectedRelation: GtCommToCritResponseDTO,
-    selectedRelationCopy: GtCommToCritResponseDTO,
-    procedureToCommonRelationGridData: GtCommToCritResponseDTO[],
-    gridDataCopyBeforeInserting: GtCommToCritResponseDTO[],
-    originalProcedureToCommonRelationGridData: GtCommToCritResponseDTO[],
-    relationDataEdited: boolean,
-    newRec: number,
-    multiSelectCommonCritFindForm: boolean,
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    selectedRelationIndex: number;
+    oldRecord: GtCommToCritResponseDTO;
+    selectedRelation: GtCommToCritResponseDTO;
+    selectedRelationCopy: GtCommToCritResponseDTO;
+    procedureToCommonRelationGridData: GtCommToCritResponseDTO[];
+    gridDataCopyBeforeInserting: GtCommToCritResponseDTO[];
+    originalProcedureToCommonRelationGridData: GtCommToCritResponseDTO[];
+    relationDataEdited: boolean;
+    newRec: number;
+    multiSelectCommonCritFindForm: boolean;
     commonCodeGridKey: GtCommToCritResponseDTO;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -64,7 +64,7 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
     }
 
     constructor(procedureToCommonRelationFormViewService: ProcedureToCommonRelationFormViewService,
-        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain,
+        procedureToCommonRelationDomain: ProcedureToCommonRelationDomain;
         tipSharedService: TipSharedService, procedureToCommonRelationService: ProcedureToCommonRelationService) {
         super("procedureToCommonRelationFormView", procedureToCommonRelationService, procedureToCommonRelationDomain, tipSharedService);
         this.procedureToCommonRelationFormViewService = procedureToCommonRelationFormViewService;

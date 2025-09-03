@@ -13,7 +13,7 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     templateUrl: './snParamsCodeUsage.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })

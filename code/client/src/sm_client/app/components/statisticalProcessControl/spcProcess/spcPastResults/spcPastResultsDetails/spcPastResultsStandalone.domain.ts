@@ -8,17 +8,17 @@ const AP = new WeakMap();
     providedIn: 'root'
 })
 export class SpcPastResultsCodeDomain implements DomainInterface{
-    currentSelectedRecord: any,
-    currentRecordIndex: number,
-    gridData: any[],
-    originalData: any[],
-    gridDataResults: any[],
-    points: any[],
-    firstLoad: boolean,
-    mapSource: any,
-    readOnly: boolean,
+    currentSelectedRecord: any;
+    currentRecordIndex: number;
+    gridData: any[];
+    originalData: any[];
+    gridDataResults: any[];
+    points: any[];
+    firstLoad: boolean;
+    mapSource: any;
+    readOnly: boolean;
     standalone: boolean,
-    query: any,
+    query: any;
     userData: any;
 
     constructor () {

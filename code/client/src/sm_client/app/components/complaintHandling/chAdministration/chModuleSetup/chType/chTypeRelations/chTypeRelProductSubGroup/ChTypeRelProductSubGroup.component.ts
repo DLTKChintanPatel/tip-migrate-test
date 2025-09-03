@@ -30,25 +30,25 @@ import { ChProductSubgroup } from 'src/sm_client/app/common/dataservice/domain/c
     templateUrl: './ChTypeRelProductSubGroup.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class ChTypeRelProductSubgroupComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToProductSubgroupDTO, ChTypeDomain, ChTypeRelProductSubgroupService> {
 
-    selectedRelationIndex: number,
-    selectedRelation: ChTypeToProductSubgroupDTO,
-    selectedRelationOriginalData: ChTypeToProductSubgroupDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    messageDialogBoxService: MessageDialogBoxService,
-    gridData: ChTypeToProductSubgroupDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<ChTypeToProductSubgroupDTO>,
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    selectedRelationIndex: number;
+    selectedRelation: ChTypeToProductSubgroupDTO;
+    selectedRelationOriginalData: ChTypeToProductSubgroupDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridData: ChTypeToProductSubgroupDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<ChTypeToProductSubgroupDTO>;
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     gridContainerGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 

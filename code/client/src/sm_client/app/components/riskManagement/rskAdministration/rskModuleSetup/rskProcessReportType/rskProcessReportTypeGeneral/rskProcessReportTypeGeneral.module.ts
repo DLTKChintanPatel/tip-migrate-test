@@ -13,7 +13,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     imports: [
         FormsModule,
         TipTrimSpaceModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         RskProcessReportTypeGeneral]
 })
 class RskProcessReportTypeGeneralModule { }

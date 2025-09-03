@@ -19,17 +19,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './customerTypeQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 
 export class CustomerTypeQuery extends CustomerTypeCommonController implements OnInit, OnDestroy {
-    customerTypeQueryService: CustomerTypeQueryService,
-    angularDataService: AngularDataService,
-    domain: CustomerTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    customerTypeQueryService: CustomerTypeQueryService;
+    angularDataService: AngularDataService;
+    domain: CustomerTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor(customerTypeQueryService: CustomerTypeQueryService, angularDataService: AngularDataService, customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router){
         super('customerTypeQuery', angularDataService, navigationService, customerTypeDomain, tipSharedService);
@@ -57,8 +57,8 @@ export class CustomerTypeQuery extends CustomerTypeCommonController implements O
     clearQuery() {
         // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.userData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             customerType: "",
             customerTypeDesc: ""
         };

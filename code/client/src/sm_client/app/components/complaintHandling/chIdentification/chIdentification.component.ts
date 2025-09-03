@@ -71,7 +71,7 @@ interface TraceSerialGridRecod extends ChSerialMaster {
         TipZoomMemoFormComponent,        
         GridComponent,        
         FormsModule,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         TipTwoPaneFormComponent
     ]
 })
@@ -79,39 +79,39 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
 
     chsn: number;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any,
-    goToApprovals: boolean,
-    chPwAdmin: ChPwadmin,
-    stateName: string,
-    traceBySerialGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    traceBySerialGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    traceBySerialGridData: TraceSerialGridRecod[],
-    traceBySerialGridConfig: TipGridConfig<TraceSerialGridRecod>,
-    traceBySerialGridSelectedData: string[],
-    traceBySerialGridSelectedDataByTransSn: string[],
-    traceBySerialGridHelper: GridHelper,
-    continueWithoutSaving: boolean,
-    isSerialRemoved: boolean,
-    isTraceBySerialDisabled: boolean,
-    isTraceByLotDateHeatDisabled: boolean,
-    isTraceByNoneDisabled: boolean,
-    savedDataWarningMsgs: string[],
-    userAcceptedAllWarnings: boolean,
+    stateParams: any;
+    goToApprovals: boolean;
+    chPwAdmin: ChPwadmin;
+    stateName: string;
+    traceBySerialGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    traceBySerialGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    traceBySerialGridData: TraceSerialGridRecod[];
+    traceBySerialGridConfig: TipGridConfig<TraceSerialGridRecod>;
+    traceBySerialGridSelectedData: string[];
+    traceBySerialGridSelectedDataByTransSn: string[];
+    traceBySerialGridHelper: GridHelper;
+    continueWithoutSaving: boolean;
+    isSerialRemoved: boolean;
+    isTraceBySerialDisabled: boolean;
+    isTraceByLotDateHeatDisabled: boolean;
+    isTraceByNoneDisabled: boolean;
+    savedDataWarningMsgs: string[];
+    userAcceptedAllWarnings: boolean;
     repaintGrid !: boolean;
     dataLoading !: boolean;
     canEditWithoutReverse !: boolean;
     canEditThisStatus !: boolean;
     serialsAlreadyAssigned !: boolean;
-    hasDependency: boolean,
-    workOrder: string,
-    paDateCheckedStatus: string,
-    isPaCommentsUpdating: boolean,
-    paUpdatedComments: string[],
-    isTraceByNone: boolean,
+    hasDependency: boolean;
+    workOrder: string;
+    paDateCheckedStatus: string;
+    isPaCommentsUpdating: boolean;
+    paUpdatedComments: string[];
+    isTraceByNone: boolean;
     isTraceBySerial !: boolean | string;
     isTraceByLotDateHeat: boolean | string,
-    serialMasterList: ChSerialMaster[],
-    chTypeObject: ChType,
+    serialMasterList: ChSerialMaster[];
+    chTypeObject: ChType;
     sortableOptionsCriticalView !: TipUiSortableOptions;
     sortableOptionsQuantityView !: TipUiSortableOptions;
     sortableOptionsCustomerIdentificationView !: TipUiSortableOptions;
@@ -120,22 +120,22 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     quantityView: TipQaUiElement[] = [];
     customerIdentificationView: TipQaUiElement[] = [];
     reportedByView: TipQaUiElement[] = [];
-    chRecordOrig: ChIdentification,
-    validData: boolean,
-    isChUpdating: boolean,
-    isStatusViewOnly: boolean,
-    disOkRemoveSerialBtn: boolean,
-    chPn: string,
-    chSerialProductList: ChSerialProductDTO[],
-    disSerial: boolean,
-    serialPattern: string,
-    startSerialNum: string,
-    endSerialNum: string,
-    invalidSerialRange: boolean,
-    invalidSerialRangeMessage: string,
-    numberOfSn: number,
-    warningMessForSerial: string,
-    workOrderSerials: TraceSerialGridRecod[],
+    chRecordOrig: ChIdentification;
+    validData: boolean;
+    isChUpdating: boolean;
+    isStatusViewOnly: boolean;
+    disOkRemoveSerialBtn: boolean;
+    chPn: string;
+    chSerialProductList: ChSerialProductDTO[];
+    disSerial: boolean;
+    serialPattern: string;
+    startSerialNum: string;
+    endSerialNum: string;
+    invalidSerialRange: boolean;
+    invalidSerialRangeMessage: string;
+    numberOfSn: number;
+    warningMessForSerial: string;
+    workOrderSerials: TraceSerialGridRecod[];
     selectedRowIndex: number;
 
     @ViewChild('traceBySerialGrid') traceBySerialDataGrid: GridComponent;

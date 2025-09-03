@@ -11,7 +11,7 @@ export type TipUiSortableEvent = {
   moved?: any,
   cancel: () => void,
   isCanceled: () => boolean,
-  _isCanceled: false,
+  _isCanceled: false;
   received: boolean
 }
 
@@ -127,7 +127,7 @@ export class TipUiSortableComponent implements OnInit, AfterViewInit, OnChanges 
     const index = this.getItemIndex(ui.item);
     ui.item.sortable = {
       model: this.list[index],
-      index: index,
+      index: index;
       source: this.sortable.nativeElement,
       sourceList: ui.item.parent(),
       sourceModel: this.list,

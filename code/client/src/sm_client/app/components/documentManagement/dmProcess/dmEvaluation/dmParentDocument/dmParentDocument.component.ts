@@ -114,7 +114,7 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     DataSegmentFindFormComponent,
     TipLinkedNcCreationPromptComponent,
     TipDownloadFileComponent,
-    FileFormComponent,
+    FileFormComponent;
         TipAttachmentBarComponent
     ]
 })
@@ -190,15 +190,15 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
 	confManagementView: TipQaUiElement[] = [];
 	nonconfomView: TipQaUiElement[] = [];
     
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionsProjectView: TipUiSortableOptions,
-    sortableOptionsClassificationView: TipUiSortableOptions,
-    sortableOptionsLinkView: TipUiSortableOptions,
-    sortableOptionsNonconformView: TipUiSortableOptions,
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsProjectView: TipUiSortableOptions;
+    sortableOptionsClassificationView: TipUiSortableOptions;
+    sortableOptionsLinkView: TipUiSortableOptions;
+    sortableOptionsNonconformView: TipUiSortableOptions;
     sortableOptionsConfManagementView: TipUiSortableOptions;
 
-    stateName: string,
+    stateName: string;
     keywordDmGridContainer: string = "keywordDmGridContainer";
     treeViewListGridContainer: string = "treeViewListGridContainer";
     dmDocumentToKeywordList: DmDocumentToKeyword[] = [];
@@ -206,37 +206,37 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
     dropAutoLink: boolean = false;
     keywordEditable: boolean = false;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any,
-    dmsn: number,
-    keywordDmGridConfig: TipGridConfig<DmDocumentToKeyword>,
-    createdNcsn: number,
-    ncPwadmin: NcPwadmin,
-    screenIsViewOnly: boolean,
-    idSwitch: string,
-    selectedRelationIndex: number,
-    keywordGridEdited: boolean,
-    keywordGridNew: boolean,
-    keyWordRow: DmDocumentToKeyword,
-    userAcceptedAllWarnings: boolean,
-	commentAttachmentSetting: TipAttachmentSettings,
-    commentsForType: string,
-    focusId: string,
-    checkInReqDto: DmDocumentCheckInOutRequestDTO,
-    agingCommentModel: string,
-    activateCheckOut: boolean,
-    activateCheckIn: boolean,
-    attachedDocuments: any[],
-    documentNames: any[],
-    checkInFileChooser: HTMLElement,
-    fileRef: File,
-    disableSubmitBtn: boolean,
-    dmTreeGridList: DocumentFamilyTreeView[],
-    parentDmNumber: number,
-    dmNodeView: DocumentFamilyNodeView,
-    treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>,
-    zoomElement: TipQaUiElement,
+    stateParams: any;
+    dmsn: number;
+    keywordDmGridConfig: TipGridConfig<DmDocumentToKeyword>;
+    createdNcsn: number;
+    ncPwadmin: NcPwadmin;
+    screenIsViewOnly: boolean;
+    idSwitch: string;
+    selectedRelationIndex: number;
+    keywordGridEdited: boolean;
+    keywordGridNew: boolean;
+    keyWordRow: DmDocumentToKeyword;
+    userAcceptedAllWarnings: boolean;
+	commentAttachmentSetting: TipAttachmentSettings;
+    commentsForType: string;
+    focusId: string;
+    checkInReqDto: DmDocumentCheckInOutRequestDTO;
+    agingCommentModel: string;
+    activateCheckOut: boolean;
+    activateCheckIn: boolean;
+    attachedDocuments: any[];
+    documentNames: any[];
+    checkInFileChooser: HTMLElement;
+    fileRef: File;
+    disableSubmitBtn: boolean;
+    dmTreeGridList: DocumentFamilyTreeView[];
+    parentDmNumber: number;
+    dmNodeView: DocumentFamilyNodeView;
+    treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>;
+    zoomElement: TipQaUiElement;
     chartWidth: string = "col-md-12";
-    fileParams: FileFormParamsType,
+    fileParams: FileFormParamsType;
     displayCheckOutModalResolve: (value: {success: boolean, comment: string}) => void;
     displayCheckInModalResolve:(value: {success: boolean, comment: string}) => void;
     displayUndoCheckOutModalResolve:(value: boolean) => void;
@@ -580,9 +580,9 @@ export class DmParentDocumentComponent extends DmProcessCommonController impleme
         let supplierRestObj: any = this.getSupplieRestObj();
         this.domain.reassignFindFormSettings = {
             fromModule: "DM_OWNER",
-            parentType: null,
-            showCCLoginFld: false,
-            supplierRestObj: supplierRestObj,
+            parentType: null;
+            showCCLoginFld: false;
+            supplierRestObj: supplierRestObj;
             context: this
         }
         this.domain.reassignFindForm.loadComponent().then(element => {

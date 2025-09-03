@@ -8,7 +8,7 @@ import { CommonModule } from '@angular/common';
 import { DxPopoverModule } from 'devextreme-angular';
 
 type NameValue = {
-  name: string,
+  name: string;
   value: any
 }
 
@@ -18,7 +18,7 @@ type NameValue = {
   styleUrls: ['./tip-attachment-bar-list.component.scss'],
   standalone: true,
   imports: [
-    CommonModule,
+    CommonModule;
     DxPopoverModule
   ]
 })
@@ -31,11 +31,11 @@ export class TipAttachmentBarListComponent implements OnInit, OnDestroy {
 
   @ViewChild('dmInfo') dmInfo: TemplateRef<any>;
 
-  selectedAttachment: any,
+  selectedAttachment: any;
   listVisible: boolean = false;
-  popOverPosition: PositionConfig,
+  popOverPosition: PositionConfig;
   dmModalData: NameValue[] = [];
-  modalRef: BsModalRef,
+  modalRef: BsModalRef;
   restoreTabIndex: Function;
 
   constructor(private bsModalService: BsModalService) {
@@ -87,8 +87,8 @@ export class TipAttachmentBarListComponent implements OnInit, OnDestroy {
     this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
     this.modalRef = this.bsModalService.show(this.dmInfo, {
       class: "modal-md",
-      keyboard: true,
-      ignoreBackdropClick: true,
+      keyboard: true;
+      ignoreBackdropClick: true;
       animated: false
     });
     this.modalRef.onHidden

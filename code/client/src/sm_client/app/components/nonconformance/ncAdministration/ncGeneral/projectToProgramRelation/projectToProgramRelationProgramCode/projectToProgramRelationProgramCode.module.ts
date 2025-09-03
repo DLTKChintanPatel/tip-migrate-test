@@ -20,7 +20,7 @@ import { CommonModule } from '@angular/common';
         ProgramFindFormModule,
         GridModule,
         DxTextBoxModule,
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

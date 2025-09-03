@@ -60,7 +60,7 @@ import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/d
         TipAdminUiDrawerComponent,
         DataSegmentFindFormComponent,
         TipQaUiComponent,
-        ReassigneeFindFormComponent,
+        ReassigneeFindFormComponent;
         Ca6mPopUpComponent,
         CaSupplierRecoveryPopUpComponent
     ]    
@@ -68,8 +68,8 @@ import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/d
 export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any,
-	caRecord: ExtendedCaRecord,
+	stateParams: any;
+	caRecord: ExtendedCaRecord;
 	currentLetterScope: { currentNumber?: number; letterHighest?: string; } = { "currentNumber": 0, "letterHighest": "A" };
 	canEditWithoutReverse: boolean = false,
 	canEditThisStatus: boolean = false,
@@ -77,12 +77,12 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	userAcceptedAllWarnings: boolean = false,
 	deleteTaskplanData: boolean = false,
 	isCreateApprovalGroup: boolean = false,
-	disStdTextElement: any,
-	causeAttachSettings: TipAttachmentSettings,
-	correctiveActionAttachSettings: TipAttachmentSettings,
-	preventiveActionAttachSettings: TipAttachmentSettings,
-	standardTextAttachSettings: TipAttachmentSettings,
-	containmentAttachSettings: TipAttachmentSettings,
+	disStdTextElement: any;
+	causeAttachSettings: TipAttachmentSettings;
+	correctiveActionAttachSettings: TipAttachmentSettings;
+	preventiveActionAttachSettings: TipAttachmentSettings;
+	standardTextAttachSettings: TipAttachmentSettings;
+	containmentAttachSettings: TipAttachmentSettings;
 	generalView: TipQaUiElement[] = [],
 	subTierSupplierView: TipQaUiElement[] = [],
 	causeDescriptionView: TipQaUiElement[] = [],
@@ -94,28 +94,28 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	humanFactorView: TipQaUiElement[] = [],
 	permanentView: TipQaUiElement[] = [],
 	popupView: TipQaUiElement[] = [],
-	sortableOptionsGeneralView: TipUiSortableOptions,
-	sortableOptionsSubTierSupplierView: TipUiSortableOptions,
-	sortableOptionsCauseDescriptionView: TipUiSortableOptions,
-	sortableOptionsCorrectiveActionDescView: TipUiSortableOptions,
-	sortableOptionsPreventiveActionDescView: TipUiSortableOptions,
-	sortableOptionsFirstPassYieldView: TipUiSortableOptions,
-	sortableOptionsRootCauseView: TipUiSortableOptions,
-	sortableOptionsHumanFactorView: TipUiSortableOptions,
-	sortableOptionsPermanentView: TipUiSortableOptions,
-	sortableOptionsPopupView: TipUiSortableOptions,
-	sortableOptionsContainmentActionView: TipUiSortableOptions,
+	sortableOptionsGeneralView: TipUiSortableOptions;
+	sortableOptionsSubTierSupplierView: TipUiSortableOptions;
+	sortableOptionsCauseDescriptionView: TipUiSortableOptions;
+	sortableOptionsCorrectiveActionDescView: TipUiSortableOptions;
+	sortableOptionsPreventiveActionDescView: TipUiSortableOptions;
+	sortableOptionsFirstPassYieldView: TipUiSortableOptions;
+	sortableOptionsRootCauseView: TipUiSortableOptions;
+	sortableOptionsHumanFactorView: TipUiSortableOptions;
+	sortableOptionsPermanentView: TipUiSortableOptions;
+	sortableOptionsPopupView: TipUiSortableOptions;
+	sortableOptionsContainmentActionView: TipUiSortableOptions;
 	standardTextGridContainer: string = 'standardTextGridContainer',
-	standardTextGridConfig: TipGridConfig<GStandardText>,
-	standardTextGridData: GStandardText[],
-	zoomElement: TipQaUiElement,
+	standardTextGridConfig: TipGridConfig<GStandardText>;
+	standardTextGridData: GStandardText[];
+	zoomElement: TipQaUiElement;
 	firstPassYieldOptions: { displayKey: string; displayValue: any; }[];
-	caLineItemOrig: CaLineItem,
-	lockHumanFactorCategory: string,
-	savedDataWarningMsgs: any[],
-	continueWithoutSaving: boolean,
-	standardTextModalValue: string,
-    standardTextAttachTemplate: number,
+	caLineItemOrig: CaLineItem;
+	lockHumanFactorCategory: string;
+	savedDataWarningMsgs: any[];
+	continueWithoutSaving: boolean;
+	standardTextModalValue: string;
+    standardTextAttachTemplate: number;
     thisContext: any;
 
 	reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
@@ -124,7 +124,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	@ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
 	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 	@ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    caSupplierRecoveryPopupCodes: SupplierRecoveryDocTypeResponseDTO[],
+    caSupplierRecoveryPopupCodes: SupplierRecoveryDocTypeResponseDTO[];
     caSupplierRecoveryPopUpLoaded: boolean;
 	@ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
 		this.dataSegmentFindForm.componentSetter(element);
@@ -1699,8 +1699,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                         let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.caRecord.caSupplier, this.caRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
 						this.reassignFindFormSettings = {
                             fromModule: "CA_APPROVALS",
-                            approvalOnly: false,
-                            selectionModeMultiple: false,
+                            approvalOnly: false;
+                            selectionModeMultiple: false;
                             supplierRestObj: supplierRestObj
                         }
                         this.reassignFindForm.loadComponent().then(element => {

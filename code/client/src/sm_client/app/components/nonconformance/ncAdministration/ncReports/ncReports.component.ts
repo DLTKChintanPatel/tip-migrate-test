@@ -20,22 +20,22 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule,
+        FormsModule;
         TipDownloadFileComponent
     ]    
   })
 export class NcReports extends NcReportsCommonController implements OnInit, OnDestroy{
-    ncReportsService: NcReportsService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: NcReportsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    ncReportsService: NcReportsService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: NcReportsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     
     constructor(ncReportsService: NcReportsService, angularDataService: AngularDataService,ncReportsDomain: NcReportsDomain,
-         messageDialogBoxService: MessageDialogBoxService,
+         messageDialogBoxService: MessageDialogBoxService;
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("ncReports", ncReportsService, angularDataService, messageDialogBoxService, navigationService, ncReportsDomain, tipSharedService);
         this.ncReportsService = ncReportsService;

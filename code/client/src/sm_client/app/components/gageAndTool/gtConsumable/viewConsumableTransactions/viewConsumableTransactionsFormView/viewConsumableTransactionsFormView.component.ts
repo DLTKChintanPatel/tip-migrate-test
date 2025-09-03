@@ -22,20 +22,20 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
-    FormsModule,
+    FormsModule;
     DxHtmlEditorModule
   ]
     
 })
 export class ViewConsumableTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    viewConsumableTransactionsFormViewService: ViewConsumableTransactionsFormViewService,
-    angularDataService: AngularDataService,
-    domain: ViewConsumableTransactionsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newViewConsumableTransactionsRecord: any,
-    record: any,
-    vari: any[],
+    viewConsumableTransactionsFormViewService: ViewConsumableTransactionsFormViewService;
+    angularDataService: AngularDataService;
+    domain: ViewConsumableTransactionsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newViewConsumableTransactionsRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

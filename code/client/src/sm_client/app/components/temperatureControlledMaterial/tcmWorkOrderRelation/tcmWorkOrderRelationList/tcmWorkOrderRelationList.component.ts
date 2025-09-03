@@ -21,19 +21,19 @@ import { dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
     templateUrl: './tcmWorkOrderRelationList.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]     
 })
 
 export class TcmWorkOrderRelationListComponent extends TcmWorkOrderRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    tcmWorkOrderRelationListGridHelper: GridHelper,
-    tcmWorkOrderGridData: TCMWORelationDTO[],
-    firstLoad: boolean,
-    gridListContainer: string,
-    gridListGenericName: string,
-    gridListConfig: TipGridConfig<TCMWORelationDTO>,
-    mapSource: DataSource,
+    tcmWorkOrderRelationListGridHelper: GridHelper;
+    tcmWorkOrderGridData: TCMWORelationDTO[];
+    firstLoad: boolean;
+    gridListContainer: string;
+    gridListGenericName: string;
+    gridListConfig: TipGridConfig<TCMWORelationDTO>;
+    mapSource: DataSource;
     tcmWorkOrderRowData: TCMWORelationDTO;
     @ViewChild(GridComponent) tcmWorkOrderRelationListGrid: GridComponent;
 

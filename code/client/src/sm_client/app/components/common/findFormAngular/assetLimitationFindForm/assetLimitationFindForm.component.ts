@@ -20,7 +20,7 @@ import { AssetLimitationResponseDTO } from 'src/sm_client/app/common/dataservice
         CommonModule,
         FindFormButtonRowComponent,
         FormsModule,
-        FindFormComponent,
+        FindFormComponent;
         FindFormGridComponent
     ]
 })
@@ -29,8 +29,8 @@ export class AssetLimitationFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<AssetLimitationResponseDTO[]>();
     multiSelect: boolean = false;
-    findFormData: AssetLimitationFindFormType,
-    userData: any,
+    findFormData: AssetLimitationFindFormType;
+    userData: any;
     gridInfo: FindFormGridInfo<AssetLimitationResponseDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

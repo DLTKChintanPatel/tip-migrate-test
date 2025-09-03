@@ -15,12 +15,12 @@ import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEven
     templateUrl: './amTypeEscalation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
 export class AmTypeEscalationComponent extends AmTypeCommonController implements OnInit, OnDestroy {
-    moduleType: string,
+    moduleType: string;
     templateFindFormDataField: string;
     
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();

@@ -17,14 +17,14 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent;
     GenericCodeMaintenanceTabsComponent
   ]
   })
 export class AssetCategory extends BaseComponentController implements OnInit, OnDestroy{
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: AssetCategoryDomain,
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AssetCategoryDomain;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     constructor(private assetCategoryService: AssetCategoryService, angularDataService: AngularDataService,

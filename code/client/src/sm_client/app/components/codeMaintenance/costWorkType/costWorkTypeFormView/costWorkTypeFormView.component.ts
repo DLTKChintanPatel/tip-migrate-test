@@ -18,19 +18,19 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     GenericCodeMaintenanceFormViewComponent,
-    FormsModule,
+    FormsModule;
     CommonModule
   ]
 })
 export class CostWorkTypeFormView extends BaseComponentController {
-    costWorkTypeFormViewService: CostWorkTypeFormViewService,
-    angularDataService: AngularDataService,
-    domain: CostWorkTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newCostWorkTypeRecord: any,
-    record: any,
-    vari: any[],
+    costWorkTypeFormViewService: CostWorkTypeFormViewService;
+    angularDataService: AngularDataService;
+    domain: CostWorkTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newCostWorkTypeRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

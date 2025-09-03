@@ -23,7 +23,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         ReassigneeFindFormModule,
         NotificationTemplateFindFormModule,
         TipAttributeDirectivesModule,
-        LoginIdFindFormModule,
+        LoginIdFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

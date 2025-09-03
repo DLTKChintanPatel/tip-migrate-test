@@ -31,7 +31,7 @@ import { BusinessUnitEmailIntegrationModule } from './businessUnitEmailIntegrati
         BusinessUnitPoDetailModule,
         BusinessUnitLaborDataSyncModule,
         BusinessUnitEmailIntegrationModule,
-        BusinessUnitLetterDistributionModule,
+        BusinessUnitLetterDistributionModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
             {
@@ -43,4 +43,4 @@ import { BusinessUnitEmailIntegrationModule } from './businessUnitEmailIntegrati
     ]
 })
 
-export class BusinessUnitCronSchedularModule {};
+export class BusinessUnitCronSchedularModule {},

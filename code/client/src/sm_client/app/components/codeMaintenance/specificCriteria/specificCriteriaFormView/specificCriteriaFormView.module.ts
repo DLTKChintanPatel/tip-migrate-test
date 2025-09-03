@@ -38,7 +38,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         AssetFamilyFindFormModule,
         PartNumberFindFormModule,
         TipInfoDrilldownModule,
-        TipDateFieldModule,
+        TipDateFieldModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild(array)  // Modal component - no routing needed,
         SpecificCriteriaFormView

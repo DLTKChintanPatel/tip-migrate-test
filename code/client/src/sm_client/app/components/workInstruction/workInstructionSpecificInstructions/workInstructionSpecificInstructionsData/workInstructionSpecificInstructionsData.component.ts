@@ -45,70 +45,70 @@ import { FormsModule } from '@angular/forms';
         AssetFamilyFindFormComponent,
         AssetNumberFindFormComponent,
         TipAttachmentBarModule,
-        GridModule,
+        GridModule;
         TipAttachmentBarComponent
     ]
 })
 export class WorkInstructionSpecificInstructionsDataComponent extends BaseComponentController {
 
-    workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService,
-    customElementData: any,
-    domain: WorkInstructionDomain,
-    recordAssetGroupsGridContainer: string,
-    customDataCaptureView: any,
-    visibleAttachSettings: any,
-    specificAttachSettings: any,
-    auditTrailVisibleAttachmentSettings: any,
-    specificInstructionAuditTrailAttachmentSettings: any,
-    isFromMfgPlan: boolean,
-    specificInstructionAuditTrailSelectedRecord: any,
-    mdManufacturingPlanDomain: any,
-    isDataModified: boolean,
-    messageDialogBoxService: MessageDialogBoxService,
-    originalTimeLapseEvents: any,
-    auditTrailCustomDataCaptureView: any,
-    retrievalMethods: any,
-    assetSegmentRecordToAdd: any,
-    segmentRecord: any,
-    customDataCalcGridData: any,
-    enableCustomDataCaptureOriginal: boolean,
-    enableCustomDataCapture: boolean,
+    workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService;
+    customElementData: any;
+    domain: WorkInstructionDomain;
+    recordAssetGroupsGridContainer: string;
+    customDataCaptureView: any;
+    visibleAttachSettings: any;
+    specificAttachSettings: any;
+    auditTrailVisibleAttachmentSettings: any;
+    specificInstructionAuditTrailAttachmentSettings: any;
+    isFromMfgPlan: boolean;
+    specificInstructionAuditTrailSelectedRecord: any;
+    mdManufacturingPlanDomain: any;
+    isDataModified: boolean;
+    messageDialogBoxService: MessageDialogBoxService;
+    originalTimeLapseEvents: any;
+    auditTrailCustomDataCaptureView: any;
+    retrievalMethods: any;
+    assetSegmentRecordToAdd: any;
+    segmentRecord: any;
+    customDataCalcGridData: any;
+    enableCustomDataCaptureOriginal: boolean;
+    enableCustomDataCapture: boolean;
     dateModified: Date | string,
-    whoModified: string,
+    whoModified: string;
     customRecordRev: number | null,
-    assetTypePromtLabel: string,
-    assetTypePromtHeader: string,
-    assetTypeLabel: string,
-    currentRecordIndex: number,
-    timeLapseEventListData: any,
-    selectedRecordAssetRowIndex: number,
-    currentInstOperation: GOperation,
-    recordAssetGroupsGridConfig: any,
-    htmlElementTemp: any,
-    buildElementsList: any,
-    specificInstructionAuditTrailListGridContainer: string,
-    specificInstructionAuditTrailListGenericName: string,
-    specificInstructionAuditTrailListGridData: any,
-    specificInstructionAuditTrailListGridCanEdit: boolean,
-    qyeryButton: boolean,
-    auditTrailFirstLoad: boolean,
-    mapSource: any,
-    customDataCalcGridContainer: string,
-    operationCodeCollections: any,
-    currentSpecificInstructionAuditTrailGridResults: any,
-    customDataCalcGridInstance: any,
-    customDataCalcGridConfig: any,
-    specificInstructionAuditListHelper: GridHelper,
-    opCodeCustomDataCalcGridHelper: GridHelper,
-    customDataCalcGridGenericName: string,
-    timeLapseEventListGridConainer: string,
-    specificInstructionAuditTrailListGridConfig: any,
-    partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds,
-    tinyMceDisabled: boolean,
-    tinyMceLoaded: boolean,
-    tinyMceConfig: any,
-    tinymceFirstLoad: boolean,
-    isAuditTrailGridContentReady: boolean,
+    assetTypePromtLabel: string;
+    assetTypePromtHeader: string;
+    assetTypeLabel: string;
+    currentRecordIndex: number;
+    timeLapseEventListData: any;
+    selectedRecordAssetRowIndex: number;
+    currentInstOperation: GOperation;
+    recordAssetGroupsGridConfig: any;
+    htmlElementTemp: any;
+    buildElementsList: any;
+    specificInstructionAuditTrailListGridContainer: string;
+    specificInstructionAuditTrailListGenericName: string;
+    specificInstructionAuditTrailListGridData: any;
+    specificInstructionAuditTrailListGridCanEdit: boolean;
+    qyeryButton: boolean;
+    auditTrailFirstLoad: boolean;
+    mapSource: any;
+    customDataCalcGridContainer: string;
+    operationCodeCollections: any;
+    currentSpecificInstructionAuditTrailGridResults: any;
+    customDataCalcGridInstance: any;
+    customDataCalcGridConfig: any;
+    specificInstructionAuditListHelper: GridHelper;
+    opCodeCustomDataCalcGridHelper: GridHelper;
+    customDataCalcGridGenericName: string;
+    timeLapseEventListGridConainer: string;
+    specificInstructionAuditTrailListGridConfig: any;
+    partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds;
+    tinyMceDisabled: boolean;
+    tinyMceLoaded: boolean;
+    tinyMceConfig: any;
+    tinymceFirstLoad: boolean;
+    isAuditTrailGridContentReady: boolean;
     isAuditTrailScreen: boolean;
 
     @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;

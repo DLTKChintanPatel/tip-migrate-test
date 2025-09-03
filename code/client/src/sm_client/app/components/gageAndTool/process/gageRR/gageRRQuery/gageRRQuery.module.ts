@@ -20,7 +20,7 @@ import { AssetNumberFindFormModule } from "src/sm_client/app/components/common/f
 import { AssetFamilyFindFormModule } from "src/sm_client/app/components/common/findFormAngular/assetFamilyFindForm/assetFamilyFindForm.module";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 @NgModule({
-    imports: [TipTrimSpaceModule, CommonModule,
+    imports: [TipTrimSpaceModule, CommonModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         FormsModule,

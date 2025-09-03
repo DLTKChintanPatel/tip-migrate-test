@@ -117,75 +117,75 @@ import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components
         PartCriticalityFindFormComponent,
         ProductGroupFindFormComponent,
         ProductSubGroupFindFormComponent,
-        TipInfoDrilldownComponent,
+        TipInfoDrilldownComponent;
         TipSfeIncompleteOperationComponent
     ],  })
 export class IpInspectComponent extends IpInspectCommonController  implements OnInit, AfterViewInit, OnDestroy {
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    performNextOperation: any,
-    inspectionProcessCodeGridContainer: string,
-    keyDataGridContainer: string,
-    currentKeyDataResults: any[],
-    traceBySerialGridContainer: string,
-    disableProcessCodeDelete: boolean,
-    findFormLoaded: any,
-    navigationService: NavigationService,
-    stateInfoService: StateInfoService,
-    disableIncludeInspectionCriteria: boolean,
-    disableIncludeDetailedManagementResult: boolean,
-    disableMeasurements: boolean,
-    isInitiating: boolean,
-    ipTraceGenericName: string,
-    gridContainer: string,
-    ipTraceGridCanEdit: boolean,
-    ipTraceGridConfig: TipGridConfig<any>,
-    adminDrawerView: any,
-    lookUpCreateElementById: any,
-    myType: any,
-    lookUpUIElementById: any,
-    customElementData: any,
-    validData: any,
-    failedOpCodeList: any[],
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
-    inspectionProcessCodeGridConfig: TipGridConfig<any>,
-    traceBySerialGridConfig: TipGridConfig<any>,
-    faiRecs: IpFirstReceipt[],
-    createFail: boolean,
-    incompleteOpCodeGridId: string,
-    zoomElement: any,
-    invalidSerialRange: boolean,
-    invalidSerialRangeMessage: string,
-    additionalDataMessage: string,
-    ipInspectIdent: any,
-    partNumber: string,
-    numberOfSn: number,
-    serialPattern: any,
-    startSerialNum: string,
-    endSerialNum: string,
-    traceBySerialGridSelectedData: string,
-    selectedRowIndex: number,
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    performNextOperation: any;
+    inspectionProcessCodeGridContainer: string;
+    keyDataGridContainer: string;
+    currentKeyDataResults: any[];
+    traceBySerialGridContainer: string;
+    disableProcessCodeDelete: boolean;
+    findFormLoaded: any;
+    navigationService: NavigationService;
+    stateInfoService: StateInfoService;
+    disableIncludeInspectionCriteria: boolean;
+    disableIncludeDetailedManagementResult: boolean;
+    disableMeasurements: boolean;
+    isInitiating: boolean;
+    ipTraceGenericName: string;
+    gridContainer: string;
+    ipTraceGridCanEdit: boolean;
+    ipTraceGridConfig: TipGridConfig<any>;
+    adminDrawerView: any;
+    lookUpCreateElementById: any;
+    myType: any;
+    lookUpUIElementById: any;
+    customElementData: any;
+    validData: any;
+    failedOpCodeList: any[];
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
+    inspectionProcessCodeGridConfig: TipGridConfig<any>;
+    traceBySerialGridConfig: TipGridConfig<any>;
+    faiRecs: IpFirstReceipt[];
+    createFail: boolean;
+    incompleteOpCodeGridId: string;
+    zoomElement: any;
+    invalidSerialRange: boolean;
+    invalidSerialRangeMessage: string;
+    additionalDataMessage: string;
+    ipInspectIdent: any;
+    partNumber: string;
+    numberOfSn: number;
+    serialPattern: any;
+    startSerialNum: string;
+    endSerialNum: string;
+    traceBySerialGridSelectedData: string;
+    selectedRowIndex: number;
     processReport: any = {};
     customDataDivArray: any[];
 
-    disOkRemoveSerialBtn: boolean,
-    warningMessForSerial: string,
+    disOkRemoveSerialBtn: boolean;
+    warningMessForSerial: string;
     warningMessForSerialRequired: string;
 
-    keyDataList: any[],
-    currentSelectedKeyData: any,
-    currentSelectedKeyDataIndex: number,
-    keyDataModified: boolean,
-    firstKeyResultLoad: boolean,
-    keyDataMapSource: DataSource,
-    keyDataGridConfig: TipGridConfig<any>,
+    keyDataList: any[];
+    currentSelectedKeyData: any;
+    currentSelectedKeyDataIndex: number;
+    keyDataModified: boolean;
+    firstKeyResultLoad: boolean;
+    keyDataMapSource: DataSource;
+    keyDataGridConfig: TipGridConfig<any>;
     ipTabUrlMap: Map<string, string> = new Map();
-    documentReversalAskComments: boolean,
-    documentReversalCommentModel: string,
+    documentReversalAskComments: boolean;
+    documentReversalCommentModel: string;
     documentReversalWarning: string;
     @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
-    changeStatusTo: string,
+    changeStatusTo: string;
     documentEditClosedCommentModel: string;
 
     @ViewChild('historyModal') historyModal: ElementRef;

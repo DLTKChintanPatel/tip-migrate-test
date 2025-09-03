@@ -16,20 +16,20 @@ export type RskEscalationDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_
   providedIn: 'root'
 })
 export class RskEscalationDomain extends EventQueueService<RskEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RskRecord, RskEscalationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (RskRecord) [],
-    recordEdited: boolean,
-    currentSelectedRecord: RskRecord,
+    recordEdited: boolean;
+    currentSelectedRecord: RskRecord;
     originalGridData: (RskRecord) [],
-    newRecord: boolean,
-    queryData: queryDataType,
-    userData: queryDataType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    newRecord: boolean;
+    queryData: queryDataType;
+    userData: queryDataType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
     numberOfRecords?: number;
 
@@ -51,11 +51,11 @@ export class RskEscalationDomain extends EventQueueService<RskEscalationDomainEv
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -164,11 +164,11 @@ export class RskEscalationDomain extends EventQueueService<RskEscalationDomainEv
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.dispatchEvent("QUERY_TAB_CLEAR_CLICKED");

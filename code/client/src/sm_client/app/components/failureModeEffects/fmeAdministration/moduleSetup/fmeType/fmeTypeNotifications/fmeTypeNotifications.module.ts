@@ -16,7 +16,7 @@ import { FmeEscalationModule } from './fmeEscalation/fmeEscalation.module';
     imports: [
         CommonModule,
         TipAttributeDirectivesModule,
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         FmeEscalationModule,

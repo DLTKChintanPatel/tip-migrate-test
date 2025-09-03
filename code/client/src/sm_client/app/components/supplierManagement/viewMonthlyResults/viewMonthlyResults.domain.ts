@@ -10,9 +10,9 @@ export type ViewMonthlyResultsDomainEventTypes = DomainEventTypes | 'SELECTED_SU
     providedIn: 'root'
 })
 export class ViewMonthlyResultsDomain extends EventQueueService<ViewMonthlyResultsDomainEventTypes, any> implements DomainInterface{
-    businessUnit: string,
-    tabInfoList: TabInfo[],
-    readOnly: boolean,
+    businessUnit: string;
+    tabInfoList: TabInfo[];
+    readOnly: boolean;
     recordEdited: boolean;
     
     constructor() {

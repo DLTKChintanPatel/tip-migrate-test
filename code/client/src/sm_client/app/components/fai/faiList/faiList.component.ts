@@ -22,17 +22,16 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 	templateUrl: './faiList.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ],})
 
 export class FaiListComponent extends FaiCommonController implements OnInit, OnDestroy, AfterViewInit {
-    faiListGridHelper: GridHelper,
-    gridListConfig: TipGridConfig<FaiDTO>,
-    gridContainer: string,
-    faiListGridName: string,
-    gridDataSource: TipGridDataSource<FaiDTO>,
-    
+    faiListGridHelper: GridHelper;
+    gridListConfig: TipGridConfig<FaiDTO>;
+    gridContainer: string;
+    faiListGridName: string;
+    gridDataSource: TipGridDataSource<FaiDTO>;
     @ViewChild(GridComponent) faiListGrid: GridComponent;
 
     constructor(public faiListService: FaiListService, public domain: FaiDomain, public faiService: FaiService, public tipSharedService: TipSharedService, public notificationService: NotificationService, private router: Router) {
@@ -96,7 +95,7 @@ export class FaiListComponent extends FaiCommonController implements OnInit, OnD
             superOnContentReady( e );
             if (this.domain.faiListData.length > 0) {
 				this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-					forceSelection: true,
+					forceSelection: true;
 					changeRecordSelection: this.changeSelectedRow.bind(this)
 				})
 				this.gridDataSource.applyFilterAndSortingChanges(e.component, {

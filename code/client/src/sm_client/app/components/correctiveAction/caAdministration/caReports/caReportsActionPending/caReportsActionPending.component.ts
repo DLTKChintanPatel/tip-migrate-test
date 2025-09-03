@@ -39,7 +39,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        FormsModule,
+        TipDateFieldModule,        FormsModule;
         TipDownloadFileComponent
     ]    
   })
@@ -58,26 +58,26 @@ export class CaReportsActionPending extends CaReportsCommonController implements
         workCenter?: boolean;
         reassignee?: boolean;
     } = {};
-    caReportsActionPendingService: CaReportsActionPendingService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CaReportsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    caNumberMRUValues: string [],
-    partNumberMRUValues: string [],
-    commodityCodeMRUValues: string [],
-    locationMRUValues: string [],
-    supplierMRUValues: string [],
-    customerNumberMRUValues: string [],
-    poNumberMRUValues: string [],
-    contractMRUValues: string [],
-    factoryCodeMRUValues: string [],
-    assignedToMRUValues: string [],
-    projectMRUValues: string [],
-    workCenterMRUValues: string [],
-    programCodeMRUValues: string [],
-    caTypes: string[],
+    caReportsActionPendingService: CaReportsActionPendingService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CaReportsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    caNumberMRUValues: string [];
+    partNumberMRUValues: string [];
+    commodityCodeMRUValues: string [];
+    locationMRUValues: string [];
+    supplierMRUValues: string [];
+    customerNumberMRUValues: string [];
+    poNumberMRUValues: string [];
+    contractMRUValues: string [];
+    factoryCodeMRUValues: string [];
+    assignedToMRUValues: string [];
+    projectMRUValues: string [];
+    workCenterMRUValues: string [];
+    programCodeMRUValues: string [];
+    caTypes: string[];
     record: QueryValues = {};
 
     locationFindFormComponent: LocationFindFormComponent;

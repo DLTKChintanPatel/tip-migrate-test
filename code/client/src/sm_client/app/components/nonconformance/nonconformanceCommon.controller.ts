@@ -185,40 +185,40 @@ export type WorkFlowDataType = {
     reworkStepOrderSub?: number;
 }
 export class NonconformanceCommonController extends BaseComponentController {
-    siState: string,
+    siState: string;
     ncRecord: ExtendedNonconform = {};
-    ncLineItem: NcLineItem,
-    gDllFormsRec: GDllForms,
-    popup67Obj: NcCostPopup,
-    goingToStateWithoutSaving: string,
-    goingToStateParam: any,
-    alreadyWarnedForClockOn: boolean,
-    doExtendChecks: boolean,
-    currentWorkflow: WorkFlowDataType,
-	customElementData: any,
+    ncLineItem: NcLineItem;
+    gDllFormsRec: GDllForms;
+    popup67Obj: NcCostPopup;
+    goingToStateWithoutSaving: string;
+    goingToStateParam: any;
+    alreadyWarnedForClockOn: boolean;
+    doExtendChecks: boolean;
+    currentWorkflow: WorkFlowDataType;
+	customElementData: any;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
-    customElementMemoUpdating: boolean,
-    saveCustomDataFromOtherModule: boolean,
-    customDataDivArray: TipQaUiElementId[],
-    ncType: NcTypeExtDTO,
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
+    customElementMemoUpdating: boolean;
+    saveCustomDataFromOtherModule: boolean;
+    customDataDivArray: TipQaUiElementId[];
+    ncType: NcTypeExtDTO;
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
     NCDrawerView: TipQaUiElement[] = [],
     popupView: TipQaUiElement[] = [],
-	isFromNcUIConfig: boolean,
-    refToMemoText: string,
+	isFromNcUIConfig: boolean;
+    refToMemoText: string;
     customElementDataByLetter: Map<string, any>;
-    validData: boolean,
-    focusId: string,
+    validData: boolean;
+    focusId: string;
     originalNCDrawerView: TipQaUiElement[] = [],
-	ncTypeSetupDomain: NcTypeSetupDomain,
-    hasDestroyedSerial: boolean,
-    ncData: ExtendedNonconformanceDTO,
-    ncDataCopy: ExtendedNonconformanceDTO,
-    ncPwAdmin: NcPwadmin,
-    sortableOptionsNCDrawer: TipUiSortableOptions,
-    receiving: boolean,
-    updating: boolean,
+	ncTypeSetupDomain: NcTypeSetupDomain;
+    hasDestroyedSerial: boolean;
+    ncData: ExtendedNonconformanceDTO;
+    ncDataCopy: ExtendedNonconformanceDTO;
+    ncPwAdmin: NcPwadmin;
+    sortableOptionsNCDrawer: TipUiSortableOptions;
+    receiving: boolean;
+    updating: boolean;
     reassignFindFormSettings: {
         fromModule?!: string;
         approvalOnly?!: boolean;
@@ -227,17 +227,17 @@ export class NonconformanceCommonController extends BaseComponentController {
         showCCLoginFld?!: boolean;
         parentType?: any;
     } = {}
-	internalUser: boolean,
+	internalUser: boolean;
 	ncWorkflowUpdated: boolean = false;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
-    fiveWhyPopUpTitle: string,
-    moduleName: string,
-    dmWhereUsedDataChanged: boolean,
+    fiveWhyPopUpTitle: string;
+    moduleName: string;
+    dmWhereUsedDataChanged: boolean;
     recordLockIsProcessing: boolean = false,
-    zoomMemoForm: TipZoomMemoFormComponent,
-    zoomElement: TipQaUiElement,
-	ncLineItemOrig: NcLineItem,
+    zoomMemoForm: TipZoomMemoFormComponent;
+    zoomElement: TipQaUiElement;
+	ncLineItemOrig: NcLineItem;
     combinedArrayOfAllSection: TipQaUiElement[][];    
 
 	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private router: Router) {
@@ -2028,13 +2028,13 @@ export class NonconformanceCommonController extends BaseComponentController {
         return new Promise((resolve, reject) => {
             this.domain.tipPopupComponent.loadComponent().then((element) => {
                 let params = {
-                    popupId: popupId,
+                    popupId: popupId;
                     screenIsViewOnly !: isScreenViewOnly;
                     moduleSn !: ncRecord.ncsn;
                     letter !: letter;
                     record !: ncRecord;
                     isRequired !: isRequired;
-                    lineNumber: lineNumber,
+                    lineNumber: lineNumber;
                     additionalParams: additionalParams ? additionalParams : {}	
                 };
                 params.additionalParams.popupCodeSetupData = this.domain.popupCodeSetupData;

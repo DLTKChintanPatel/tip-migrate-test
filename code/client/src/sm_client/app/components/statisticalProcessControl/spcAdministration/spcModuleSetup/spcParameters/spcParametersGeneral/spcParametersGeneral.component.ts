@@ -10,7 +10,7 @@ import {SpcParametersCommonController} from "../spcParametersCommon.controller";
     templateUrl: './spcParametersGeneral.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })
@@ -42,6 +42,6 @@ export class SpcParametersGeneral extends SpcParametersCommonController implemen
 }
 
 type nmpOptionsType = {
-    id: string,
+    id: string;
     name: string
 }

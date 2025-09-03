@@ -4,7 +4,7 @@ import { DetectionControl } from './detectionControl.component';
 
 export const detectionControlRoute: Route = {
   path: 'detectioncontrol',
-  component: DetectionControl,
+  component: DetectionControl;
   children: [] // Abstract state converted to parent route with children
 };
 

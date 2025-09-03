@@ -35,53 +35,53 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class PurchasingDetailService {
-    angularDataService: AngularDataService,
-    shipFirst: boolean,
-    shipPrev: boolean,
-    shipNext: boolean,
-    shipLast: boolean,
-    firstLoad: boolean,
-    opLineIndex: number,
-    clauseList: PurchasingDetailClauseListResponseDTO[],
-    poLineList: PurchasingDetailListResponseDTO[],
-    anyPurchaseOrders: boolean,
-    anyCurrentShipments: boolean,
-    massUpdateData: PurchasingDetailMassUpdateResponseDTO,
-    unprocessedMassUpdateMessage: string,
-    listLoaded: boolean,
-    currentlyActive: boolean,
-    multipleSelection: boolean,
-    riPwAdmin: RiPwadmin,
-    warningMessage: string,
-    vari: any[],
+    angularDataService: AngularDataService;
+    shipFirst: boolean;
+    shipPrev: boolean;
+    shipNext: boolean;
+    shipLast: boolean;
+    firstLoad: boolean;
+    opLineIndex: number;
+    clauseList: PurchasingDetailClauseListResponseDTO[];
+    poLineList: PurchasingDetailListResponseDTO[];
+    anyPurchaseOrders: boolean;
+    anyCurrentShipments: boolean;
+    massUpdateData: PurchasingDetailMassUpdateResponseDTO;
+    unprocessedMassUpdateMessage: string;
+    listLoaded: boolean;
+    currentlyActive: boolean;
+    multipleSelection: boolean;
+    riPwAdmin: RiPwadmin;
+    warningMessage: string;
+    vari: any[];
     messageDialogBoxService: MessageDialogBoxService;
     // MIGRATION: NavigationService removed, using Angular Router instead
     // navigationService: NavigationService;
     riSetupData !: RiSetup;
-    canEditAndIsActivePO: boolean,
-    userCanEdit: boolean,
-    shipIndex: number,
-    shipLastIdx: number,
-    canSave: boolean,
-    activeNew: boolean,
-    activeDelete: boolean,
-    activeCancel: boolean,
-    activeSave: boolean,
-    canDelete: boolean,
-    newInspRequired: boolean,
-    currentPoActiveStatus: boolean,
-    activeStatusToggle: boolean,
-    origPoLineNotes: string,
-    UpdatePDData: PurchasingDetailUpdateResponseDTO,
-    routeCodeList: GRouteCodeResponseDTO[],
-    allAttachmentBarSettings: TipAttachmentBarComponent[],
-    purchaseData: any,
-    origPoLine: any,
-    clauseValues: any[],
-    sortedFilteredGpoLineList: PurchasingDetailListResponseDTO[],
-    currentPOLine: any,
-    newRouteCode: any,
-    newPlanningStatus: any,
+    canEditAndIsActivePO: boolean;
+    userCanEdit: boolean;
+    shipIndex: number;
+    shipLastIdx: number;
+    canSave: boolean;
+    activeNew: boolean;
+    activeDelete: boolean;
+    activeCancel: boolean;
+    activeSave: boolean;
+    canDelete: boolean;
+    newInspRequired: boolean;
+    currentPoActiveStatus: boolean;
+    activeStatusToggle: boolean;
+    origPoLineNotes: string;
+    UpdatePDData: PurchasingDetailUpdateResponseDTO;
+    routeCodeList: GRouteCodeResponseDTO[];
+    allAttachmentBarSettings: TipAttachmentBarComponent[];
+    purchaseData: any;
+    origPoLine: any;
+    clauseValues: any[];
+    sortedFilteredGpoLineList: PurchasingDetailListResponseDTO[];
+    currentPOLine: any;
+    newRouteCode: any;
+    newPlanningStatus: any;
     poLineNoteAttachment: TipAttachmentBarComponent; 
   
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, private router: Router, private activatedRoute: ActivatedRoute) {

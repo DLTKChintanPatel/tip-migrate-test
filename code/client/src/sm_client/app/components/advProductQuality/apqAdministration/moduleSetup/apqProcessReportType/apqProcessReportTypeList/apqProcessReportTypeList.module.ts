@@ -15,7 +15,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 @NgModule({
     imports: [
         GridModule,
-        GenericCodeMaintenanceListModule,
+        GenericCodeMaintenanceListModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ApqProcessReportTypeList

@@ -28,19 +28,19 @@ import { FormsModule } from '@angular/forms';
     imports: [
         CommonModule,
         FormsModule,
-        GenericCodeMaintenanceListComponent,
+        GenericCodeMaintenanceListComponent;
         TipDateFieldModule
     ]
     
   })
 export class AcWorkDayList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    acWorkDayListService: AcWorkDayListService,
-    domain: AcWorkDayDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
-    dateStart: string,
-    dateEnd: string,
-    messageDialogBoxService: MessageDialogBoxService,
+    acWorkDayListService: AcWorkDayListService;
+    domain: AcWorkDayDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
+    dateStart: string;
+    dateEnd: string;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

@@ -8,7 +8,7 @@ import {AssetStatus} from './assetStatus.component';
 
   name: "app.codemaintenance.assetstatus",
   url: "/assetstatus",
-  component: AssetStatus,
+  component: AssetStatus;
   abstract: true
 };*/
 

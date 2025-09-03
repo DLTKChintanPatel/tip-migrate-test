@@ -4,7 +4,7 @@ import { DmCategory } from './dmCategory.component';
 
 export const dmCategoryRoute: Route = {
   path: 'dmcategory',
-  component: DmCategory,
+  component: DmCategory;
   children: [] // Abstract state converted to parent route with children
 };
 

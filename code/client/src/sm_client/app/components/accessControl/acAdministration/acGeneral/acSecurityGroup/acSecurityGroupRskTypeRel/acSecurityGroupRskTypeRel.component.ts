@@ -21,29 +21,29 @@ import { AcSecurityGroupRskTypeRelService } from "./acSecurityGroupRskTypeRel.se
     templateUrl: './acSecurityGroupRskTypeRel.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class AcSecurityGroupRskTypeRelComponent  extends BaseComponentController implements OnInit, OnDestroy{
-    acSecurityGroupRskTypeRelService: AcSecurityGroupRskTypeRelService,
-    secGrpToRskTypeRelationGridData: any[],
-    gridDataCopyBeforeInserting: any[],
-    oldRecord: any,
-    gridListContainer: string,
-    domain: AcSecurityGroupDomain,
-    rskTypeList: any[],
-    gridListConfig: TipGridConfig<any>,
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    continueModel: any[],
-    newRec: number,
-    acSecurityGroupComponent: AcSecurityGroupComponent,
+    acSecurityGroupRskTypeRelService: AcSecurityGroupRskTypeRelService;
+    secGrpToRskTypeRelationGridData: any[];
+    gridDataCopyBeforeInserting: any[];
+    oldRecord: any;
+    gridListContainer: string;
+    domain: AcSecurityGroupDomain;
+    rskTypeList: any[];
+    gridListConfig: TipGridConfig<any>;
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    continueModel: any[];
+    newRec: number;
+    acSecurityGroupComponent: AcSecurityGroupComponent;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToRskTypeGridComponent') secGrpToRskTypeGridComponent:GridComponent;
-    selectedRelationIndex: any,
-    selectedRelation: any,
+    selectedRelationIndex: any;
+    selectedRelation: any;
     selectedRelationCopy: any;
 
     constructor(acSecurityGroupRskTypeRelService : AcSecurityGroupRskTypeRelService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, acSecurityGroupComponent: AcSecurityGroupComponent){

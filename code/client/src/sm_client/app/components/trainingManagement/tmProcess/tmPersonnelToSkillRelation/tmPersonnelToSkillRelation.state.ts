@@ -8,7 +8,7 @@ import { TmPersonnelToSkillRelationComponent } from "./tmPersonnelToSkillRelatio
 
     name: 'app.trainingmanagement.tmpersonneltoskillrelation',
     url: '/tmpersonneltoskillrelation',
-    component: TmPersonnelToSkillRelationComponent,
+    component: TmPersonnelToSkillRelationComponent;
     abstract: true
 }*/
 

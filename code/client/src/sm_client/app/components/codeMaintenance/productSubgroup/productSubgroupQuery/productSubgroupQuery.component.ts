@@ -17,17 +17,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './productSubgroupQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 
 export class ProductSubgroupQuery extends ProductSubgroupCommonController implements OnInit, OnDestroy {
-    productSubgroupQueryService: ProductSubgroupQueryService,
-    angularDataService: AngularDataService,
-    domain: ProductSubgroupDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    productSubgroupQueryService: ProductSubgroupQueryService;
+    angularDataService: AngularDataService;
+    domain: ProductSubgroupDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor(productSubgroupQueryService: ProductSubgroupQueryService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -57,7 +57,7 @@ export class ProductSubgroupQuery extends ProductSubgroupCommonController implem
     clearQuery() {
         // TODO: Fix hlog usage - $log.info( 'clearQuery' );
         this.domain.userData = {
-            usingChildren: false,
+            usingChildren: false;
             productSubgroup: "",
             productSubgroupDesc: ""
         };

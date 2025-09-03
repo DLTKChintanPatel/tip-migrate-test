@@ -47,15 +47,15 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
         FormsModule,
         TipAuditTrailComponent,
         SupplierFindFormComponent,
-        PoNumberFindFormComponent,
+        PoNumberFindFormComponent;
         ManufacturerFindFormComponent
     ]
 })
 export class SourceInspectionComponent extends SourceInspectionCommonController implements OnInit, OnDestroy {
 
     poDetailGridContainer !: string;
-    inspectionQty: number,
-    poDetailGridConfig: TipGridConfig<PoClauseDetailDTO>,
+    inspectionQty: number;
+    poDetailGridConfig: TipGridConfig<PoClauseDetailDTO>;
     poDetailGridData !: PoClauseDetailDTO[];
     defaultContacts !: SupplierContactDTO[];
     poNumber !: string;
@@ -65,62 +65,62 @@ export class SourceInspectionComponent extends SourceInspectionCommonController 
     disPartTraceBySerialNumber !: boolean;
     siScheduleDate !: Date;
     minusQty !: boolean;
-    zeroQty: boolean,
+    zeroQty: boolean;
     InspQtyError !: boolean;
-    shipmentQty: number,
-    availableQty: number,
+    shipmentQty: number;
+    availableQty: number;
     inspQty !: number;
     siPoPartRevision !: string;
-    releaseNum: number,
+    releaseNum: number;
     createHide !: boolean;
     deleteHide !: boolean;
     saveHide !: boolean;
     cancelHide !: boolean;
-    userData: any,
+    userData: any;
     poResolve !: any;
     poReject !: any;
-    internalUser: boolean,
+    internalUser: boolean;
     siUserAuth: any = {};
-    poDetailAttachSettings: TipAttachmentSettings,
-    poLineAttachSettings: TipAttachmentSettings,
-    siConfigData: RiSetup,
-    supplierLength: number,
-    supplier: string,
-    disableSupplierField: boolean,
-    siteCode: string,
-    poNumberValidate: string,
-    siPoLock: boolean,
-    reqPoLineSI: boolean,
-    siPoLineLock: boolean,
-    appliesToSiPoNumber: boolean,
-    siPomfgPartNumber: string,
-    disManDropDown: boolean,
-    invalidSiteCode: boolean,
-    poLineReq: string,
+    poDetailAttachSettings: TipAttachmentSettings;
+    poLineAttachSettings: TipAttachmentSettings;
+    siConfigData: RiSetup;
+    supplierLength: number;
+    supplier: string;
+    disableSupplierField: boolean;
+    siteCode: string;
+    poNumberValidate: string;
+    siPoLock: boolean;
+    reqPoLineSI: boolean;
+    siPoLineLock: boolean;
+    appliesToSiPoNumber: boolean;
+    siPomfgPartNumber: string;
+    disManDropDown: boolean;
+    invalidSiteCode: boolean;
+    poLineReq: string;
     siPoRecord: any; // RiPoLineItem
-    invalidPO: boolean,
-    invalidPOLine: boolean,
-    invalidInput: boolean,
+    invalidPO: boolean;
+    invalidPOLine: boolean;
+    invalidInput: boolean;
     siPartRecord: GItemMaster = {};
-    shipmentList: RiPoLineShipment[],
-    createdQty: number,
-    siPartTraceBySerialNumber: string,
-    vendorDetail: any,
-    newWhoResp: string,
-    infoMessage: string,
-    invalidSupplier: boolean,
-    siteCodeList: string[],
-    manufactureReq: boolean,
-    requiredInspQty: boolean,
-    siResultData: SiIdentificationResponseDTO,
-    fromState: string,
-    API_BASE_URL: string,
-    businessUnit: string,
-    poDetailObj: PoClauseDetailDTO,
-    poDetailNotes: string,
-    poLineNotes: string,
-    poHeaderNotes: string,
-    canCreate: boolean,
+    shipmentList: RiPoLineShipment[];
+    createdQty: number;
+    siPartTraceBySerialNumber: string;
+    vendorDetail: any;
+    newWhoResp: string;
+    infoMessage: string;
+    invalidSupplier: boolean;
+    siteCodeList: string[];
+    manufactureReq: boolean;
+    requiredInspQty: boolean;
+    siResultData: SiIdentificationResponseDTO;
+    fromState: string;
+    API_BASE_URL: string;
+    businessUnit: string;
+    poDetailObj: PoClauseDetailDTO;
+    poDetailNotes: string;
+    poLineNotes: string;
+    poHeaderNotes: string;
+    canCreate: boolean;
     poValidate: any; // usage only in html
     appliesToSiNumber: any // usage only in html,
     invalidContacts: any; // usage olny in html

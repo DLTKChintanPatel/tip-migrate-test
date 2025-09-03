@@ -50,7 +50,7 @@ import { TipDateFieldModule } from "src/sm_client/app/components/tipBasicCompone
         WorkCenterFindFormModule,
         DefectLocationFindFormModule,
         LoginIdFindFormModule,
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

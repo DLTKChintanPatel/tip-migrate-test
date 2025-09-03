@@ -54,7 +54,7 @@ import { TaskPlanEmailRequestDTO } from "src/sm_client/app/common/dataservice/dt
         TipZoomMemoFormComponent,        
         TipAttachmentBarComponent,        
         DxHtmlEditorModule,        
-        FormsModule,
+        FormsModule;
         GridComponent
     ]    
 })
@@ -70,9 +70,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     @ViewChild("resultsAttachment") resultsAttachment: TipAttachmentBarComponent;
     @ViewChild("ncTaskPlanCode") ncTaskPlanCode: TipAttachmentBarComponent;
     @ViewChild("ncTaskTemplateCodeAttachment") ncTaskTemplateCodeAttachment: TipAttachmentBarComponent;
-	dispoTaskInsAttachSettings: TipAttachmentSettings,
-	resultsAttachSettings: TipAttachmentSettings,
-	ncTaskPlanCodeAttachSettings: TipAttachmentSettings,
+	dispoTaskInsAttachSettings: TipAttachmentSettings;
+	resultsAttachSettings: TipAttachmentSettings;
+	ncTaskPlanCodeAttachSettings: TipAttachmentSettings;
 	ncTaskTemplateCodeAttachSettings: TipAttachmentSettings;
 
     @ViewChild("taskPlanComments") taskPlanComments: DxHtmlEditorComponent;
@@ -92,7 +92,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         this.taskPlanCommonComponent.componentSetter(element);
     }
 
-	fromState: string,
+	fromState: string;
 	ncTaskPlanGridContainer: string = 'ncTaskPlanGridContainer';
 	ncTaskPlanGridGenericName: string = 'nctaskplan';
 	ncTaskCodesGridContainer: string = 'ncTaskCodesGridContainer';
@@ -101,9 +101,9 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 	canCompleteReopen: boolean = true;
 	ncDomainData: ExtendedNonconformanceDTO;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any,
-	recordIsViewOnly: boolean,
-	gridCanEdit: boolean,
+	stateParams: any;
+	recordIsViewOnly: boolean;
+	gridCanEdit: boolean;
 	isRowUpdated: boolean = false;
 	currentRowIsReadOnly: boolean = false;
 	selectTask: boolean = false;
@@ -113,51 +113,51 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 	instructionReadOnly: boolean = true;
 	resultReadOnly: boolean = true;
 	performActionBasedOnSetup: boolean = false;
-	currentLetter: string,
-	lineNumber: number,
-	currentNumber: number,
-	currentDisp: string,
+	currentLetter: string;
+	lineNumber: number;
+	currentNumber: number;
+	currentDisp: string;
 	oldRow: NcTaskPlanExtended = null;
 	taskPlanAttachmentBarComponents: TipAttachmentBarComponent[] = [];
-	taskElement: TipQaUiElement,
-	resultElement: TipQaUiElement,
+	taskElement: TipQaUiElement;
+	resultElement: TipQaUiElement;
 	letterList: {letter: string}[];
-	ncTaskPlanGridData: NcTaskPlanExtended[],
-    currentGridResults: NcTaskPlanExtended[],
-    firstLoad: boolean,
-	ncTaskPlanGridConfig: TipGridConfig<NcTaskPlanExtended>,
-    skillLevels: string[],
-    skipDateActionDueValidation: boolean,
-    selectedRowIndex: number,
-    validFail: boolean,
-    validationMessage: string,
-    taskPlanMtsnInProgress: number,
-    taskPlanText: string,
-    resultMtsnInProgress: number,
-    resultsText: string,
-    canAddResultsComments: boolean,
-    taskPlanTemplates: NcTaskPlanTemplateResponseDTO[],
-    taskPlanTemplateLower: NcTaskPlanTemplateLower[],
-    taskPlanTemplateUpperGridConfig: TipGridConfig<NcTaskPlanTemplateResponseDTO>,
-    taskPlanTemplateLowerGridConfig: TipGridConfig<NcTaskPlanTemplateLower>,
-    ncTaskTemplateCodeText: string,
-    ncTaskCodeText: string,
-    zoomElement: TipQaUiElement,
-    ncTaskCodesGridData: NcTaskCode[],
-    ncTaskCodesGridConfig: TipGridConfig<NcTaskCode>,
-    gridKey: NcTaskPlanExtended,
-    thisContext: any,
+	ncTaskPlanGridData: NcTaskPlanExtended[];
+    currentGridResults: NcTaskPlanExtended[];
+    firstLoad: boolean;
+	ncTaskPlanGridConfig: TipGridConfig<NcTaskPlanExtended>;
+    skillLevels: string[];
+    skipDateActionDueValidation: boolean;
+    selectedRowIndex: number;
+    validFail: boolean;
+    validationMessage: string;
+    taskPlanMtsnInProgress: number;
+    taskPlanText: string;
+    resultMtsnInProgress: number;
+    resultsText: string;
+    canAddResultsComments: boolean;
+    taskPlanTemplates: NcTaskPlanTemplateResponseDTO[];
+    taskPlanTemplateLower: NcTaskPlanTemplateLower[];
+    taskPlanTemplateUpperGridConfig: TipGridConfig<NcTaskPlanTemplateResponseDTO>;
+    taskPlanTemplateLowerGridConfig: TipGridConfig<NcTaskPlanTemplateLower>;
+    ncTaskTemplateCodeText: string;
+    ncTaskCodeText: string;
+    zoomElement: TipQaUiElement;
+    ncTaskCodesGridData: NcTaskCode[];
+    ncTaskCodesGridConfig: TipGridConfig<NcTaskCode>;
+    gridKey: NcTaskPlanExtended;
+    thisContext: any;
     taskPlanTextChanged: boolean = false;
     resultTextChanged: boolean = false;
-    taskPlanGridDataCopy: NcTaskPlanExtended[],
-    dateExtendedRecordIndex: number,
-    hideLoadPanel: boolean,
-    cleanUp: boolean,
-    isSaveButtonClicked: boolean,
-    mapSource: DataSource,
+    taskPlanGridDataCopy: NcTaskPlanExtended[];
+    dateExtendedRecordIndex: number;
+    hideLoadPanel: boolean;
+    cleanUp: boolean;
+    isSaveButtonClicked: boolean;
+    mapSource: DataSource;
     assignToChangedTaskPlanList: TaskPlanEmailRequestDTO = {ncTaskPlans: []};
     ncTaskPlanListBeforeSendingEmail: NcTaskPlanExtended[] = [],
-    islastSelectedTypeOpen: boolean,
+    islastSelectedTypeOpen: boolean;
     editableColumns: string[] = [];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private ncTaskPlanService: NcTaskPlanService, private router: Router) {
@@ -351,7 +351,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     getTaskPlanGridConfig(): TipGridConfig<NcTaskPlanExtended> {
         const params: TaskPlanUtilParamsType<NcTaskPlanComponent> = {
-			parentComponent: this,
+			parentComponent: this;
 			module: "NC",
 			container: this.ncTaskPlanGridContainer,
 			gridCanEdit: this.gridCanEdit,

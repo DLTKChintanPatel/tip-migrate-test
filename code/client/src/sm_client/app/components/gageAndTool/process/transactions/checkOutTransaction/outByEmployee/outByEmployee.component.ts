@@ -56,18 +56,18 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     ContractFindFormComponent,
     WorkOrderFindFormComponent,
     ProgramFindFormComponent,
-    WorkCenterFindFormComponent,
+    WorkCenterFindFormComponent;
     TipDownloadFileComponent
   ]
     
 })
 export class OutByEmployeeComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    workOrderMRUValues: string[],
-    workCenterMRUValues: string[],
-    employeeCheckedOutGridContainer: string,
-    printSelection: string,
-    employeeCheckedOutGridConfig: TipGridConfig<any>,
-    API_BASE_URL: string,
+    workOrderMRUValues: string[];
+    workCenterMRUValues: string[];
+    employeeCheckedOutGridContainer: string;
+    printSelection: string;
+    employeeCheckedOutGridConfig: TipGridConfig<any>;
+    API_BASE_URL: string;
     gridHelper: GridHelper;
 
     @ViewChild("checkOutEmployeeCommentsContainer") checkOutCommentsHtmlEditorComponent: DxHtmlEditorComponent;

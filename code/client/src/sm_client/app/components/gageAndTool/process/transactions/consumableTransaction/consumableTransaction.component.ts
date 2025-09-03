@@ -27,14 +27,14 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         CommonModule,
         RouterModule,
         FormsModule,
-        LoginIdFindFormComponent,
+        LoginIdFindFormComponent;
         ConsumableInventoryFindFormComponent
     ]    
 })
 
 export class ConsumableTransaction extends ConsumableTransactionCommonController  implements OnInit, OnDestroy, AfterViewInit {
 
-    duplicateFound: Boolean,
+    duplicateFound: Boolean;
     multiSelectItemNumber: Boolean;
 
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;

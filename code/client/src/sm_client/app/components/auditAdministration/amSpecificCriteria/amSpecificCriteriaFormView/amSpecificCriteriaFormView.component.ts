@@ -41,36 +41,36 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     CommonModule,
     TipAttachmentBarComponent,
     GridComponent,
-    DxHtmlEditorModule,
+    DxHtmlEditorModule;
     TipAttributeDirectivesModule
   ]
 })
 export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService,
-    domain: AmSpecificCriteriaDomain,
-    navigationService: NavigationService,
-    vari: any[],
+    angularDataService: AngularDataService;
+    domain: AmSpecificCriteriaDomain;
+    navigationService: NavigationService;
+    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("instructionAttachment") instructionAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("dmTemplateAttachment") dmTemplateAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("instructionHtmlEditor") instructionHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    prevMemoText: string,
-    memoLoading: boolean,
-    instructionAttachSettings: TipAttachmentSettings,
-    dmTemplateAttachSettings: TipAttachmentSettings,
-    auditTextHistAttachSettings: TipAttachmentSettings,
-    gridHistoryContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    gridHistoryGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    skillLevelElementArrayList: string[],
-    skillLevelList: GInspSkillLevel,
-    skillLevelDesc: string,
-    auditMemoText: string,
-    amSpecificCriteriaHistoryListGridConfig: TipGridConfig<AmCriteria>,
-    amSpecificCriteriaHistoryList: AmCriteria[],
-    expanded: boolean,
-    amSpecificCriteriaHistoryListGridHelper: GridHelper,
+    prevMemoText: string;
+    memoLoading: boolean;
+    instructionAttachSettings: TipAttachmentSettings;
+    dmTemplateAttachSettings: TipAttachmentSettings;
+    auditTextHistAttachSettings: TipAttachmentSettings;
+    gridHistoryContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    gridHistoryGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    skillLevelElementArrayList: string[];
+    skillLevelList: GInspSkillLevel;
+    skillLevelDesc: string;
+    auditMemoText: string;
+    amSpecificCriteriaHistoryListGridConfig: TipGridConfig<AmCriteria>;
+    amSpecificCriteriaHistoryList: AmCriteria[];
+    expanded: boolean;
+    amSpecificCriteriaHistoryListGridHelper: GridHelper;
     dxTextBoxHeight: number;
 
     constructor(private amSpecificCriteriaFormViewService: AmSpecificCriteriaFormViewService, angularDataService: AngularDataService,
@@ -144,10 +144,10 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
         this.instructionAttachSettings = {
             isViewOnly: this.readOnly,
             moduleType: "AM",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: true,
+            canInsertAttachment: true;
+            maxAttachmentSize:  0;
+            allowProprietary: false;
+            canShowProprietary: true;
             businessUnit:        lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.domain.record, 'attachmentGrp', 0),
             viewingDoc: false
@@ -155,23 +155,23 @@ export class AmSpecificCriteriaFormView extends AmSpecificCriteriaCommonControll
         this.dmTemplateAttachSettings = {
             isViewOnly: this.readOnly,
             moduleType: "AM",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: true,
+            canInsertAttachment: true;
+            maxAttachmentSize:  0;
+            allowProprietary: false;
+            canShowProprietary: true;
             businessUnit:        lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.domain.record, 'attachmentGrpTemplate', 0),
-            viewingDoc: false,
-            useDmTemplate: true,
+            viewingDoc: false;
+            useDmTemplate: true;
             excludeDocRev: true
         };
         this.auditTextHistAttachSettings = {
-            isViewOnly: true,
+            isViewOnly: true;
             moduleType: "AM",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: true,
+            canInsertAttachment: true;
+            maxAttachmentSize:  0;
+            allowProprietary: false;
+            canShowProprietary: true;
             businessUnit:        lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.domain.record, 'attachmentGrpTemplate', 0),
             viewingDoc: false

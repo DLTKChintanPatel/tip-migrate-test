@@ -19,23 +19,23 @@ export type LoggedInUsersDomainEventTypes = DomainEventTypes | "LOGGED_IN_USERS_
 
 export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<LoggedInUsersList, LoggedInUsersDomainEventTypes> {
 
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (LoggedInUsersList) [],
-    recordEdited: boolean,
-    currentSelectedRecord: LoggedInUsersList,
+    recordEdited: boolean;
+    currentSelectedRecord: LoggedInUsersList;
     originalGridData: (LoggedInUsersList) [],
-    newRecord: boolean,
-    userData: queryDataType,
-    queryData: queryDataType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    showAllBu: boolean,
-    customTabInfoListSettings: CustomTabInfoListSettings,
+    newRecord: boolean;
+    userData: queryDataType;
+    queryData: queryDataType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    showAllBu: boolean;
+    customTabInfoListSettings: CustomTabInfoListSettings;
     loggedInUsersListGridData !: LoggedInUsersList[];
     accessType: string ;
     
@@ -78,11 +78,11 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
 
     clear (): void {
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -185,11 +185,11 @@ export class LoggedInUsersDomain extends EventQueueService<LoggedInUsersDomainEv
 
     clearQueryData(): void {
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
     }

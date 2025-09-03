@@ -16,7 +16,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         DxChartModule
     ]
 })

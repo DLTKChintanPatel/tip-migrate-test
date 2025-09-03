@@ -44,30 +44,30 @@ import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common
         TipAttachmentBarComponent,
         CustomerFindFormComponent,
         SupplierFindFormComponent,
-        TipAuditTrailComponent,
+        TipAuditTrailComponent;
         ReassigneeFindFormComponent
     ]
 })
 export class DmRelease extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-	stateName: string,
-	saveDataDisable: boolean,
+	stateName: string;
+	saveDataDisable: boolean;
 	todayDate: Date | string,
-	processClick: boolean,
+	processClick: boolean;
 	currentDate: Date | string,
-	notificationEdited: boolean,
-	isStatusViewOnly: boolean,
-	notificationSelectedIndex: number,
-	selectedRelationIndex: number,
-	notificationSelectedData: DmNotifications,
-	commentAttachSettings: TipAttachmentSettings,
-	dmReleaseGridConfig: TipGridConfig<DmNotifications>,
-	dmReleaseGridContainer: string,
-	dmReleaseGridData: DmNotifications[],
+	notificationEdited: boolean;
+	isStatusViewOnly: boolean;
+	notificationSelectedIndex: number;
+	selectedRelationIndex: number;
+	notificationSelectedData: DmNotifications;
+	commentAttachSettings: TipAttachmentSettings;
+	dmReleaseGridConfig: TipGridConfig<DmNotifications>;
+	dmReleaseGridContainer: string;
+	dmReleaseGridData: DmNotifications[];
 	gridKey: DmNotifications;
 	@ViewChild('dmReleaseGrid') dataGrid: GridComponent;
 	@ViewChild("dmReleaseAttachment") dmReleaseAttachmentComponent: TipAttachmentBarComponent;
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
-    userData: any,
+    userData: any;
     releaseScreenReadOnly: boolean;
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
         this.auditTrailComponent.componentSetter(element);
@@ -432,7 +432,7 @@ export class DmRelease extends DmProcessCommonController implements OnInit, OnDe
 		if (this.domain.dmData && this.domain.dmData.dmRecord && fieldValue) {
 			this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
 				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: fieldValue,
+				drilldownValue: fieldValue;
 				businessUnit: this.userData.businessUnit
 			});
 		}

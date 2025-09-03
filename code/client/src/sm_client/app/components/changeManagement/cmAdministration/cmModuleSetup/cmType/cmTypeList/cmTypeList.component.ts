@@ -27,15 +27,15 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         CommonModule,
         GridComponent,
         FormsModule,
-        LanguageOptionsComponent,
+        LanguageOptionsComponent;
         DownloadModuleTypeSettingsComponent
     ]    
 })
 export class CmTypeListComponent extends CmTypeCommonController implements OnInit, OnDestroy {
-    cmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    cmTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    cmTypeListGridHelper: GridHelper,
-    cmTypeListGridDataSource: TipGridDataSource<CmType>,
+    cmTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    cmTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    cmTypeListGridHelper: GridHelper;
+    cmTypeListGridDataSource: TipGridDataSource<CmType>;
     cmTypeListGridConfig: TipGridConfig<CmType>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;
@@ -138,7 +138,7 @@ export class CmTypeListComponent extends CmTypeCommonController implements OnIni
                 superOnContentReady(e);
             }
             this.cmTypeListGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.cmTypeListGridDataSource.applyFilterAndSortingChanges(e.component, {

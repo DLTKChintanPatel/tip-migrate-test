@@ -69,13 +69,13 @@ interface CmProcessingRecord extends ExtendedCmRecord {
     changeDispositionList?: TipQaDropDownSelectOptions[],
     changeClassificationList?: TipQaDropDownSelectOptions[],
     changePriorityList?: TipQaDropDownSelectOptions[],
-    processingComment?: string,
-    changeDescComment?: string,
-    reasonForChangeComment?: string,
-    dmStatus?: string,
-    ncStatus?: string,
-    caStatus?: string,
-    chStatus?: string,
+    processingComment?: string;
+    changeDescComment?: string;
+    reasonForChangeComment?: string;
+    dmStatus?: string;
+    ncStatus?: string;
+    caStatus?: string;
+    chStatus?: string;
     cmNumStatus?: string
 }
 
@@ -88,36 +88,36 @@ interface CmProcessingRecord extends ExtendedCmRecord {
         GridComponent,
         FormsModule,
         TipDownloadFileComponent,
-        TipZoomMemoFormComponent,
+        TipZoomMemoFormComponent;
         TipAttachmentBarComponent
     ]    
 })
 export class CmProcessingComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cmRecord: CmProcessingRecord,
-    standardView: TipQaUiElement[],
-    engineeringSectionView: TipQaUiElement[],
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    sortableOptionsStandardView: TipUiSortableOptions,
-    sortableOptionsEngineeringSectionView: TipUiSortableOptions,
-    changeDescCommentAttachSettings: TipAttachmentSettings,
-    processingCommentAttachSettings: TipAttachmentSettings,
-    reasonForChangeCommentAttachSettings: TipAttachmentSettings,
-    receiving: boolean,
-    updating: boolean,
-    cmProcessingGridHelper: GridHelper,
-    cmProcessingGridConfig: TipGridConfig<CmEngChngReqRelDTO>,
-    cmProcessingGridData: CmEngChngReqRelDTO[],
-    cmProcessingGridContainer: string,
-    cmProcessingGridGenericName: string,
-    currentProcessingGridRecord: CmEngChngReqRelDTO,
-    currentProcessingGridOriginalRecord: CmEngChngReqRelDTO,
-    currentProcessingGridRecordIndex: number,
-    isCreatingNewGridRecord: boolean,
-    filter: any,
-    sortOptions: any,
-    gridSettings: any,
-    gridCanEdit: boolean,
-    validationWarningMessage: string,
+    cmRecord: CmProcessingRecord;
+    standardView: TipQaUiElement[];
+    engineeringSectionView: TipQaUiElement[];
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsStandardView: TipUiSortableOptions;
+    sortableOptionsEngineeringSectionView: TipUiSortableOptions;
+    changeDescCommentAttachSettings: TipAttachmentSettings;
+    processingCommentAttachSettings: TipAttachmentSettings;
+    reasonForChangeCommentAttachSettings: TipAttachmentSettings;
+    receiving: boolean;
+    updating: boolean;
+    cmProcessingGridHelper: GridHelper;
+    cmProcessingGridConfig: TipGridConfig<CmEngChngReqRelDTO>;
+    cmProcessingGridData: CmEngChngReqRelDTO[];
+    cmProcessingGridContainer: string;
+    cmProcessingGridGenericName: string;
+    currentProcessingGridRecord: CmEngChngReqRelDTO;
+    currentProcessingGridOriginalRecord: CmEngChngReqRelDTO;
+    currentProcessingGridRecordIndex: number;
+    isCreatingNewGridRecord: boolean;
+    filter: any;
+    sortOptions: any;
+    gridSettings: any;
+    gridCanEdit: boolean;
+    validationWarningMessage: string;
     thisContext: CmProcessingComponent = this;
     dmNumberFindFormParams: {};
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();

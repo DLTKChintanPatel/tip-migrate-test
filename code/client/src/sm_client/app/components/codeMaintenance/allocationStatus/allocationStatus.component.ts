@@ -21,16 +21,16 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent;
     GenericCodeMaintenanceTabsComponent
   ]
   })
 export class AllocationStatus extends BaseComponentController implements OnInit, OnDestroy{
-    allocationStatusService: AllocationStatusService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: AllocationStatusDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    allocationStatusService: AllocationStatusService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AllocationStatusDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

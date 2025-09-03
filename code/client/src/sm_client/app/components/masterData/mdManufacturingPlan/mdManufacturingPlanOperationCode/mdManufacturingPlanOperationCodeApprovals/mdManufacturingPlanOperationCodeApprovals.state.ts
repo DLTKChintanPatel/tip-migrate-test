@@ -8,7 +8,7 @@ import { OperationCodeApprovalsComponent } from "src/sm_client/app/components/co
 
   name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodeapprovals",
   url: "/mdmanufacturingplanoperationcodeapprovals",
-  component: OperationCodeApprovalsComponent,
+  component: OperationCodeApprovalsComponent;
   params: {
     "moduleName":       'SFE'
   }

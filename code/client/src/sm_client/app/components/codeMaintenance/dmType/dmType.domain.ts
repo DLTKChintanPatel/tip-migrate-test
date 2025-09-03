@@ -29,28 +29,28 @@ export interface ExtendedDmType extends Omit<DmType, "revisionDate"> {
     providedIn: 'root'
   })
 export class DmTypeDomain extends EventQueueService<NcTypeDomainEventTypes, any> implements DomainInterface, RelationTabDomainInterface {
-    businessUnit: string,
-    userData: any,
-    screenIsViewOnly: boolean,
-    createNewDisable: boolean,
-    deleteDisable: boolean,
-    saveDataDisable: boolean,
-    localizationService: LocalizationService,
-    dmType: ExtendedDmType,
-    editedDMType: ExtendedDmType,
-    edited: boolean,
-    originalGridData: ExtendedDmType[],
-    dmTypeListGridData: ExtendedDmType[],
-    validNotificationTemplate: boolean,
-    allAttachmentBarComponent: TipAttachmentBarComponent[],
-    saveDataWarningModalActive: boolean,
-    relationDataEdited: boolean,
-    dmTypeOriginal: ExtendedDmType,
-    currentRecordIndex: number,
-    accessType: string,
-    rptHeaderList: string[],
-    gridSettings: any,
-    autoAssignDocOwnerChanged: boolean,
+    businessUnit: string;
+    userData: any;
+    screenIsViewOnly: boolean;
+    createNewDisable: boolean;
+    deleteDisable: boolean;
+    saveDataDisable: boolean;
+    localizationService: LocalizationService;
+    dmType: ExtendedDmType;
+    editedDMType: ExtendedDmType;
+    edited: boolean;
+    originalGridData: ExtendedDmType[];
+    dmTypeListGridData: ExtendedDmType[];
+    validNotificationTemplate: boolean;
+    allAttachmentBarComponent: TipAttachmentBarComponent[];
+    saveDataWarningModalActive: boolean;
+    relationDataEdited: boolean;
+    dmTypeOriginal: ExtendedDmType;
+    currentRecordIndex: number;
+    accessType: string;
+    rptHeaderList: string[];
+    gridSettings: any;
+    autoAssignDocOwnerChanged: boolean;
     isUIConfigLabelEditable: boolean;
 
     constructor() {

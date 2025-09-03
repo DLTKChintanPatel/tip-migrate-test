@@ -22,7 +22,7 @@ import { LocationFindFormModule } from 'src/sm_client/app/components/common/find
         TipTrimSpaceModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
-        LocationFindFormModule,
+        LocationFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         LocationToFactoryRelationQueryComponent

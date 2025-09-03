@@ -10,7 +10,7 @@ import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.cont
     templateUrl: './chart.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ],})
 export class Chart extends SupplierCommAdminCommonController implements OnInit, OnDestroy {

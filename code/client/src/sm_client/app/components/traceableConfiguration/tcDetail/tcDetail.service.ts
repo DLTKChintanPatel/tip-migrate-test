@@ -53,8 +53,8 @@ type TcComponent = TcDetail | ShopFloorExecutionComponent;
     providedIn: 'root' 
 })
 export class TcDetailService {
-    nextId: number,
-    focusId: string,
+    nextId: number;
+    focusId: string;
     rowUpdatingResolveFunc: (shouldContinue: boolean) => void;
     dataFieldMap: { [key: string]: string } = {
         LOT_CODE: "lotCode",

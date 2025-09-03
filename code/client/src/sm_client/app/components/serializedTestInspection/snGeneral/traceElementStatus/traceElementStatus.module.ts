@@ -25,7 +25,7 @@ import { WorkOrderFindFormModule } from 'src/sm_client/app/components/common/fin
         GenericCodeMaintenanceModule,
         GenericCodeMaintenanceHeaderButtonRowModule,
         GenericCodeMaintenanceTabsModule,
-        WorkOrderFindFormModule,
+        WorkOrderFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

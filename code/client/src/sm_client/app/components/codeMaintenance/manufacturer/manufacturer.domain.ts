@@ -14,39 +14,39 @@ export type ManufacturerEventTypes = 'MANUFACTURER_RECORD_CHANGED' | 'CANCEL_MAN
 })
 
 export class ManufacturerDomain extends EventQueueService<ManufacturerEventTypes, any> implements DomainInterface {
-    active: boolean,
+    active: boolean;
     queryData: {
-        manufacturer: string,
-        manufacturerDesc: string,
-        city: string,
-        state: string,
-        zip: string,
-        country: string,
-        issuingAgencyCode: string,
-        enterpriseIdentifier: string,
+        manufacturer: string;
+        manufacturerDesc: string;
+        city: string;
+        state: string;
+        zip: string;
+        country: string;
+        issuingAgencyCode: string;
+        enterpriseIdentifier: string;
         usingChildren: boolean
     }
     userData: {
-        manufacturer: string,
-        manufacturerDesc: string,
-        city: string,
-        state: string,
-        zip: string,
-        country: string,
-        issuingAgencyCode: string,
-        enterpriseIdentifier: string,
+        manufacturer: string;
+        manufacturerDesc: string;
+        city: string;
+        state: string;
+        zip: string;
+        country: string;
+        issuingAgencyCode: string;
+        enterpriseIdentifier: string;
         usingChildren: boolean
     }
-    recordEdited: boolean,
-    newRecord: boolean,
-    saveDataDisable: boolean,
+    recordEdited: boolean;
+    newRecord: boolean;
+    saveDataDisable: boolean;
     originalGridData: (GManufacturer)[],
-    currentRecordIndex: number,
-    currentSelectedRecord: GManufacturer,
+    currentRecordIndex: number;
+    currentSelectedRecord: GManufacturer;
     currentManufacturerGridResults: (GManufacturer)[],
-    businessUnit: string,
-    screenReadOnly: boolean,
-    gridSettings: any,
+    businessUnit: string;
+    screenReadOnly: boolean;
+    gridSettings: any;
     dataGrid: GridComponent;
     constructor() {
         super();

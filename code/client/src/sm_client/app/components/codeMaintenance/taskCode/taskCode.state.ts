@@ -9,7 +9,7 @@ import { TaskCode } from './taskCode.component'
 
   name: "app.codemaintenance.taskcode",
   url: "/taskcode",
-  component: TaskCode,
+  component: TaskCode;
   abstract: true
 };*/
 

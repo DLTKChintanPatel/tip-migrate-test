@@ -8,7 +8,7 @@ import { ChIdentificationComponent } from "./chIdentification.component";
 
   name: "app.complainthandling.chidentification",
   url: "/chidentification",
-  component: ChIdentificationComponent,
+  component: ChIdentificationComponent;
   params: {
     "data": null,
     "chsn": null

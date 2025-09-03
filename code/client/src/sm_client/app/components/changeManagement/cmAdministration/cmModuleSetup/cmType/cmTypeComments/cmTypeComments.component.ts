@@ -21,7 +21,7 @@ import { CmTypeCommentsService } from "./cmTypeComments.svc";
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule,
+        FormsModule;
         TipAttachmentBarComponent
     ]    
 })

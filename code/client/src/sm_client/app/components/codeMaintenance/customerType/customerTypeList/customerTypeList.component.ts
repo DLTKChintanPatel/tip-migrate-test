@@ -21,23 +21,23 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './customerTypeList.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 
 export class CustomerTypeList extends CustomerTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    customerTypeListService: CustomerTypeListService,
-    angularDataService: AngularDataService,
-    domain: CustomerTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    customerTypeListGridContainer: string,
-    customerTypeListGridGenericName: string,
-    currentCustomerTypeGridResults: any[],
-    customerTypeGridConfig: TipGridConfig<any>,
-    customerTypeGridDataSource: TipGridDataSource<any>,
+    customerTypeListService: CustomerTypeListService;
+    angularDataService: AngularDataService;
+    domain: CustomerTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    customerTypeListGridContainer: string;
+    customerTypeListGridGenericName: string;
+    currentCustomerTypeGridResults: any[];
+    customerTypeGridConfig: TipGridConfig<any>;
+    customerTypeGridDataSource: TipGridDataSource<any>;
     customerTypeGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(customerTypeListService: CustomerTypeListService, angularDataService: AngularDataService, customerTypeDomain: CustomerTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -122,7 +122,7 @@ export class CustomerTypeList extends CustomerTypeCommonController implements On
             if (this.domain.originalGridData.length > 0) {
                 if (this.domain.originalGridData.length > 0) {
                     this.customerTypeGridDataSource.initializeSelectionOnContentReady(e.component, {
-                        forceSelection: true,
+                        forceSelection: true;
                         changeRecordSelection: this.changeSelectedRow.bind(this);
                     });
                     this.customerTypeGridDataSource.applyFilterAndSortingChanges(e.component, {

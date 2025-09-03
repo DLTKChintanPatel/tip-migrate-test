@@ -8,7 +8,7 @@ import {TmRoomSetup} from './tmRoomSetup.component';
 
   name: "app.codemaintenance.tmroomsetup",
   url: "/tmroomsetup",
-  component: TmRoomSetup,
+  component: TmRoomSetup;
   abstract: true
 };*/
 

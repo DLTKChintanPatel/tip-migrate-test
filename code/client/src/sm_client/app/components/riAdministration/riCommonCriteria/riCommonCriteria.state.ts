@@ -8,7 +8,7 @@ import { RiCommonCriteria } from "./riCommonCriteria.component";
 
     name: "app.ricommoncriteria",
     url: "/ricommoncriteria",
-    component: RiCommonCriteria,
+    component: RiCommonCriteria;
     abstract: true
 };*/
 

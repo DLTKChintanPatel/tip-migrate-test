@@ -17,7 +17,7 @@ import { NcTypeSetupEscalationModule } from "./ncTypeSetupEscalation/ncTypeSetup
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         NcTypeSetupNotificationModule,

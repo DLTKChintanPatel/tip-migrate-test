@@ -21,14 +21,14 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [
         GenericCodeMaintenanceComponent, 
         FormsModule, 
-        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryComponent;
     GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class SourceCodeQuery extends BaseComponentController {
-    sourceCodeQueryService: SourceCodeQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: SourceCodeDomain,
+    sourceCodeQueryService: SourceCodeQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: SourceCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(sourceCodeQueryService: SourceCodeQueryService, angularDataService: AngularDataService, 

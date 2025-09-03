@@ -4,7 +4,7 @@ import { InventoryStatus } from './inventoryStatus.component';
 
 export const inventoryStatusRoute: Route = {
   path: 'inventorystatus',
-  component: InventoryStatus,
+  component: InventoryStatus;
   children: [] // Abstract state converted to parent route with children
 };
 

@@ -24,22 +24,22 @@ const NAN_VALUE = NaN;
     templateUrl: './schedule.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })
 export class ScheduleComponent extends BusinessUnitLetterDistributionCommonController implements  OnInit, OnDestroy {
 
-    interfaceAgentOptionsData: TSRLetterDistributionOptions,
-    ScheduleDay: string,
-    daysList: string[],
-    ScheduleTime: string,
-    ScheduleDate: number,
-    ScheduleIntervalNumber: number,
-    queryData: AgentInfoDTO,
-    interfaceServer: string[],
-    scheduledTypes: string[],
-    monthList: number[],
+    interfaceAgentOptionsData: TSRLetterDistributionOptions;
+    ScheduleDay: string;
+    daysList: string[];
+    ScheduleTime: string;
+    ScheduleDate: number;
+    ScheduleIntervalNumber: number;
+    queryData: AgentInfoDTO;
+    interfaceServer: string[];
+    scheduledTypes: string[];
+    monthList: number[];
     loggingLevel: string[];
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

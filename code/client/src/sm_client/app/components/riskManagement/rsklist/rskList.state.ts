@@ -8,7 +8,7 @@ import { RskListComponent } from "./rskList.component";
 
   name: "app.riskmanagement.rsklist",
   url: "/rsklist",
-  component: RskListComponent,
+  component: RskListComponent;
   params: {
     "data": null
   }

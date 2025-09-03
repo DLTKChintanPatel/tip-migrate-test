@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class CaHumanFactoryCategoryList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    caHumanFactoryCategoryListService: CaHumanFactoryCategoryListService,
-    domain: CaHumanFactoryCategoryDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    caHumanFactoryCategoryListService: CaHumanFactoryCategoryListService;
+    domain: CaHumanFactoryCategoryDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<CaHumanFactorCategory> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(caHumanFactoryCategoryListService: CaHumanFactoryCategoryListService, angularDataService: AngularDataService,
-        caHumanFactoryCategoryDomain: CaHumanFactoryCategoryDomain,
+        caHumanFactoryCategoryDomain: CaHumanFactoryCategoryDomain;
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("caHumanFactoryCategoryList", angularDataService, navigationService, caHumanFactoryCategoryDomain, tipSharedService);
 

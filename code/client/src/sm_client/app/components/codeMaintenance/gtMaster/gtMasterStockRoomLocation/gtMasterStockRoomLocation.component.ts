@@ -30,36 +30,36 @@ import { GtTypeDomain } from '../../gtType/gtType.domain';
     templateUrl: './gtMasterStockRoomLocation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class GtMasterStockRoomLocationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    assetToStockRoomLocationGridContainer: string,
-    assetToStockRoomLocationGridGenericName: string,
-    gtAssetToStockRoomLocationGridData: GtAssetToStockRoomDTO[],
-    assetToStockRoomLocationGridConfig: TipGridConfig<GtAssetToStockRoomDTO>,
-    gridCanEdit: boolean,
-    gridSettings: any,
-    originalGridData: GtAssetToStockRoomDTO[],
-    firstLoad: boolean,
-    currentStockLocationSelectedRecord: GtAssetToStockRoomDTO,
-    mapSource: DataSource,
-    sortOptions: any,
-    filter: any,
-    currentRecordIndex: number,
-    isMultiSelect: boolean,
-    stockRoomLocationGridKey: GtAssetToStockRoomDTO,
-    isNewRecord: boolean,
-    relationDataEdited: boolean,
-    isDeleting: boolean,
-    deletedRow: GtAssetToStockRoomDTO,
-    deletedIndex: number,
-    deletedIriginalGridIndex: number,
-    stockRoomLocationRecordCopy: GtAssetToStockRoomDTO,
-    originalGridIndex: number,
-    gtLocationList: GtLocationResponseDTO[],
-    assetToStockRoomLocationGridHelper: GridHelper,
+    assetToStockRoomLocationGridContainer: string;
+    assetToStockRoomLocationGridGenericName: string;
+    gtAssetToStockRoomLocationGridData: GtAssetToStockRoomDTO[];
+    assetToStockRoomLocationGridConfig: TipGridConfig<GtAssetToStockRoomDTO>;
+    gridCanEdit: boolean;
+    gridSettings: any;
+    originalGridData: GtAssetToStockRoomDTO[];
+    firstLoad: boolean;
+    currentStockLocationSelectedRecord: GtAssetToStockRoomDTO;
+    mapSource: DataSource;
+    sortOptions: any;
+    filter: any;
+    currentRecordIndex: number;
+    isMultiSelect: boolean;
+    stockRoomLocationGridKey: GtAssetToStockRoomDTO;
+    isNewRecord: boolean;
+    relationDataEdited: boolean;
+    isDeleting: boolean;
+    deletedRow: GtAssetToStockRoomDTO;
+    deletedIndex: number;
+    deletedIriginalGridIndex: number;
+    stockRoomLocationRecordCopy: GtAssetToStockRoomDTO;
+    originalGridIndex: number;
+    gtLocationList: GtLocationResponseDTO[];
+    assetToStockRoomLocationGridHelper: GridHelper;
     tabViewOnly: boolean;
 
     @ViewChild(GridComponent) assetToStockRoomLocationGridComponent: GridComponent;

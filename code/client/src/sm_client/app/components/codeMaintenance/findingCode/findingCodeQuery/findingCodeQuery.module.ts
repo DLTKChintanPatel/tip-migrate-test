@@ -16,7 +16,7 @@ import { CommonModule } from '@angular/common';
         TipTrimSpaceModule,
         DxCheckBoxModule,
         CommonModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         FindingCodeQuery

@@ -19,10 +19,10 @@ import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dt
     
   })
 export class ProjectToNcrApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    projectToNcrApprovalRelationListService: ProjectToNcrApprovalRelationListService,
-    domain: ProjectToNcrApprovalRelationDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    projectToNcrApprovalRelationListService: ProjectToNcrApprovalRelationListService;
+    domain: ProjectToNcrApprovalRelationDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcGeneralProjectDataDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

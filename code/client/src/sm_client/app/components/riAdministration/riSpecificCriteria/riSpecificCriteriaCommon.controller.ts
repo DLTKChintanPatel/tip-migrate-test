@@ -16,14 +16,14 @@ import { frmtDateToDate } from '../../../utils/dateUtils';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
  
 export class RiSpecificCriteriaCommonController extends BaseComponentController {
-    domain: RiSpecificCriteriaDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    dateTypes: string[],
-    riSpecificCriteriaService: any,
-    displayToleranceWarning: boolean,
-    validData: boolean,
+    domain: RiSpecificCriteriaDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    dateTypes: string[];
+    riSpecificCriteriaService: any;
+    displayToleranceWarning: boolean;
+    validData: boolean;
     lookupObj: { partNumber: string; operationCode: string; processCode: string; supplier: string; manufacturer: string; };
-    readOnly: boolean,
+    readOnly: boolean;
     inspectionLevelDisable: boolean;
 
     constructor(name: string, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, riSpecificCriteriaService: any) {
@@ -280,7 +280,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
         recordCopy.instText = this.domain.memoText;
         this.convertDataForServer(recordCopy);
         let params: SaveDeleteRiSpecCritRequestDTO = {
-            critRecord: recordCopy,
+            critRecord: recordCopy;
             requiredToolsList: this.domain.requiredToolsList,
             businessUnit: this.userData.businessUnit,
             isCreating: this.domain.isNewRecord(),

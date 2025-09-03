@@ -25,7 +25,7 @@ import { PoNumberFindFormModule } from 'src/sm_client/app/components/common/find
         TipTrimSpaceModule,
         SupplierFindFormModule,
         PartNumberFindFormModule,
-        PoNumberFindFormModule,
+        PoNumberFindFormModule;
         // ReceiverFindFormModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,

@@ -24,7 +24,7 @@ import { StepOrderFindFormModule } from 'src/sm_client/app/components/common/fin
         AssetNumberFindFormModule,
         OperationFindFormModule,
         StepOrderFindFormModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         RecordToolUsage]
 })
 export class RecordToolUsageModule {}

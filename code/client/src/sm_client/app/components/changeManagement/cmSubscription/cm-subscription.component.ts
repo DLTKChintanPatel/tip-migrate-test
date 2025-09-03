@@ -16,17 +16,17 @@ import { CmSubscriptionDataSource, CmSubscriptionParentInfo } from "./cm-subscri
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         TipProcessSubscriptionComponent
     ]
 })
 export class CmSubscriptionComponent {
     enums = new Enums();
-    cmSubscriptionGridContainer: string,
-    cmSubscriptionGridGenericName: string,
+    cmSubscriptionGridContainer: string;
+    cmSubscriptionGridGenericName: string;
     userData: any;
     @Input() vari: any;
-    parentInfo: CmSubscriptionParentInfo,
+    parentInfo: CmSubscriptionParentInfo;
     cmProcessSubscriptionDataSource: CmSubscriptionDataSource;
     @ViewChild(TipProcessSubscriptionComponent) processSubscriptionComponent: TipProcessSubscriptionComponent;
     constructor(private angularDataService: AngularDataService) {

@@ -24,29 +24,29 @@ import { AcSecurityGroupApqTypeRelService } from "./acSecurityGroupApqTypeRel.se
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         GridComponent
     ]    
 })
 export class AcSecurityGroupApqTypeRelComponent extends BaseComponentController implements OnInit, OnDestroy {
-    acSecurityGroupApqTypeRelService: AcSecurityGroupApqTypeRelService,
-    secGrpToApqTypeRelationGridData: any[],
-    gridDataCopyBeforeInserting: any[],
-    oldRecord: any,
-    gridListContainer: string,
-    domain: AcSecurityGroupDomain,
-    apqTypeList: any[],
-    gridListConfig: TipGridConfig<any>,
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    newRec: number,
-    continueModel: any[],
-    acSecurityGroupComponent: AcSecurityGroupComponent,
+    acSecurityGroupApqTypeRelService: AcSecurityGroupApqTypeRelService;
+    secGrpToApqTypeRelationGridData: any[];
+    gridDataCopyBeforeInserting: any[];
+    oldRecord: any;
+    gridListContainer: string;
+    domain: AcSecurityGroupDomain;
+    apqTypeList: any[];
+    gridListConfig: TipGridConfig<any>;
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    newRec: number;
+    continueModel: any[];
+    acSecurityGroupComponent: AcSecurityGroupComponent;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToApqTypeGridComponent') secGrpToApqTypeGridComponent: GridComponent;
-    selectedRelationIndex: number,
-    selectedRelation: any,
+    selectedRelationIndex: number;
+    selectedRelation: any;
     selectedRelationCopy: any;
 
     constructor(acSecurityGroupApqTypeRelService : AcSecurityGroupApqTypeRelService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, acSecurityGroupComponent: AcSecurityGroupComponent){

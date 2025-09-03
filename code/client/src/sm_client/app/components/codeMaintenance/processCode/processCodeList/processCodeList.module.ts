@@ -15,7 +15,7 @@ import { CommonModule } from '@angular/common';
 @NgModule({
     imports: [
         GridModule,
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

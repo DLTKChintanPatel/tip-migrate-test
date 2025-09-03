@@ -8,7 +8,7 @@ import {CaEscalation} from './caEscalation.component';
 
   name: "app.caescalation",
   url: "/caescalation",
-  component: CaEscalation,
+  component: CaEscalation;
   abstract: true
 };*/
 

@@ -26,18 +26,18 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         DownloadModuleTypeSettingsComponent
     ]
 })
 
 export class AmTypeListComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    amTypeListGridHelper: GridHelper,
-    gridListConfig: TipGridConfig<AmType>,
-    amTypeListGridContainer: string,
-    amTypeListGenericName: string,
-    amTypeHistoryGridContainer: string,
-    amTypeHistoryGenericName: string,
+    amTypeListGridHelper: GridHelper;
+    gridListConfig: TipGridConfig<AmType>;
+    amTypeListGridContainer: string;
+    amTypeListGenericName: string;
+    amTypeHistoryGridContainer: string;
+    amTypeHistoryGenericName: string;
     amTypeRowData: AmType;
     @ViewChild(GridComponent) amTypeListGrid: GridComponent;
     @ViewChild(DownloadModuleTypeSettingsComponent) downloadModuleTypeSettingsComponent: DownloadModuleTypeSettingsComponent;

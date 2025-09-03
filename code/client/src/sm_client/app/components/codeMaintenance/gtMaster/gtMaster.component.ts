@@ -38,13 +38,13 @@ type ProcessReportOption = {
         FormsModule,
         TipAuditTrailComponent,
         TipDownloadFileComponent,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         TipEmailReportComponent
     ]
 })
 export class GtMasterComponent extends GtMasterCommonController implements OnInit, OnDestroy, DoCheck {
     processReport: ProcessReportOption = {};
-    watchValue: string,
+    watchValue: string;
     isCopyWizardToolNumEditable: boolean;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;

@@ -17,23 +17,23 @@ const AP = new WeakMap();
     providedIn: 'root'
 })
 export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GageRRAnalysisObjDTO, GageRRDomainEventTypes>{
-    businessUnit: string,
-    customTabSettings: CustomTabInfoListSettings,
-    tabInfoList: TabInfo[],
-    dataChanged: boolean,
-    originalGridData: GageRRAnalysisObjDTO[],
+    businessUnit: string;
+    customTabSettings: CustomTabInfoListSettings;
+    tabInfoList: TabInfo[];
+    dataChanged: boolean;
+    originalGridData: GageRRAnalysisObjDTO[];
     queryData: any; //$$ make sure;
-    userData: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    currentGridResults: GageRRAnalysisObjDTO[],
-    currentSelectedRecord: GageRRAnalysisObjDTO,
+    userData: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    currentGridResults: GageRRAnalysisObjDTO[];
+    currentSelectedRecord: GageRRAnalysisObjDTO;
     originalRecord: GageRRAnalysisObjDTO; //$$ make sure;
-    currentRecordIndex: number,
-    gridSettings: any,
-    newRecord: boolean,
-    dataGrid: GridComponent,
-    viewOnly: boolean,
+    currentRecordIndex: number;
+    gridSettings: any;
+    newRecord: boolean;
+    dataGrid: GridComponent;
+    viewOnly: boolean;
     details: GtRrDetailsResultsDTO[]; //$$ make sure;
     origDetails: GtRrDetailsResultsDTO[]; //$$ make sure;
     recordCreationInProcess: boolean;
@@ -101,11 +101,11 @@ export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any>
     }
     clearQueryData(): void {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }
@@ -162,11 +162,11 @@ export class GageRRDomain extends EventQueueService<GageRRDomainEventTypes, any>
 
     clear () {  
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.dataChanged = false;

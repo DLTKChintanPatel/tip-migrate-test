@@ -20,7 +20,7 @@ import { MdManufacturingPlanSpecificInstructionDetailsModule } from "./MdMfgSpec
     FormsModule,
     MdManufacturingPlanSpecificInstructionQueryModule,
     MdManufacturingPlanSpecificInstructionListModule,
-    MdManufacturingPlanSpecificInstructionDetailsModule,
+    MdManufacturingPlanSpecificInstructionDetailsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

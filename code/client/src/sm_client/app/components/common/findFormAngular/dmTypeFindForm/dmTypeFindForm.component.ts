@@ -20,7 +20,7 @@ import { DmType } from 'src/sm_client/app/common/dataservice/domain/dmType.model
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent,
+        FindFormButtonRowComponent;
         FormsModule
     ]
 })
@@ -28,8 +28,8 @@ export class DmTypeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<DmType[]>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    userData: any,
+    findFormData: FindFormDataType;
+    userData: any;
     gridInfo: FindFormGridInfo<DmType> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

@@ -30,32 +30,32 @@ import { AmCommodityToCommonCritService } from './amCommodityToCommonCrit.servic
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         CommonCriteriaFindFormComponent
     ]
 })
 export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonController implements OnInit, OnDestroy, AfterViewInit {
-    amCommodityToCommonCritGridConfig: TipGridConfig<any>,
-    amCommodityToCommonCritListGridContainer: string,
-    amCommodityToCommonCritListGridData: AmCommToCrit[],
-    amCommodityToCommonCritListGridGenericName: string,
-    amCommodityToCommonCritService: AmCommodityToCommonCritService,
-    commonCritCode: string,
-    commonCritDescription: string,
+    amCommodityToCommonCritGridConfig: TipGridConfig<any>;
+    amCommodityToCommonCritListGridContainer: string;
+    amCommodityToCommonCritListGridData: AmCommToCrit[];
+    amCommodityToCommonCritListGridGenericName: string;
+    amCommodityToCommonCritService: AmCommodityToCommonCritService;
+    commonCritCode: string;
+    commonCritDescription: string;
     currentSelectedRecord: AmCommToCrit = {};
-    domain: AmCommodityToCommonRealtionDomain,
-    gridcanupdate: boolean,
-    gridDataCopyBeforeInserting: AmCommToCrit[],
-    gridHelper: GridHelper,
-    isScreenReadOnly: boolean,
-    locationGridKey: AmCommToCrit,
-    mapSource: DataSource,
-    messageDialogBoxService: MessageDialogBoxService,
-    multiSelectCommonCritFindForm: boolean,
-    oldData: AmCommToCrit,
-    originalGridData: AmCommToCrit[],
-    queryInactiveCriterias: boolean,
-    relationDataEdited: boolean,
+    domain: AmCommodityToCommonRealtionDomain;
+    gridcanupdate: boolean;
+    gridDataCopyBeforeInserting: AmCommToCrit[];
+    gridHelper: GridHelper;
+    isScreenReadOnly: boolean;
+    locationGridKey: AmCommToCrit;
+    mapSource: DataSource;
+    messageDialogBoxService: MessageDialogBoxService;
+    multiSelectCommonCritFindForm: boolean;
+    oldData: AmCommToCrit;
+    originalGridData: AmCommToCrit[];
+    queryInactiveCriterias: boolean;
+    relationDataEdited: boolean;
     relationNewRecord: boolean;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -66,9 +66,9 @@ export class AmCommodityToCommonCrit extends AmCommodityToCommoncritCommonContro
     }
 
     constructor(
-        amCommodityToCommonCritService: AmCommodityToCommonCritService,
-        domain: AmCommodityToCommonRealtionDomain,
-        tipSharedService: TipSharedService,
+        amCommodityToCommonCritService: AmCommodityToCommonCritService;
+        domain: AmCommodityToCommonRealtionDomain;
+        tipSharedService: TipSharedService;
     ) {
         super('amCommodityToCommonCrit', domain, tipSharedService);
 

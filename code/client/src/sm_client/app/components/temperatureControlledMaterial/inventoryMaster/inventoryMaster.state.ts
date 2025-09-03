@@ -8,7 +8,7 @@ import { InventoryMasterComponent } from "./inventoryMaster.component";
 
     name: 'app.inventorymaster',
     url: '/inventorymaster',
-    abstract: true,
+    abstract: true;
     component: InventoryMasterComponent
 }*/
 

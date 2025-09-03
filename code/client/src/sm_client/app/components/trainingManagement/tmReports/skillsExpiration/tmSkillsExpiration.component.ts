@@ -35,17 +35,17 @@ import { PersonnelIdFindFormModule } from 'src/sm_client/app/components/common/f
         SkillLevelFindFormComponent,
         PersonnelIdFindFormComponent,
         LoginIdFindFormComponent,
-        TipDateFieldModule,
+        TipDateFieldModule;
     ]
 })
 export class TmSkillsExpiration extends TmReportsCommonController implements OnInit, OnDestroy {
-    tmSkillsExpirationService: TmSkillsExpirationService,
-    angularDataService: AngularDataService,
-    domain: TmReportsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    record: TmSkillsReportRequestDTO,
-    vari: any[],
+    tmSkillsExpirationService: TmSkillsExpirationService;
+    angularDataService: AngularDataService;
+    domain: TmReportsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    record: TmSkillsReportRequestDTO;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
@@ -53,7 +53,7 @@ export class TmSkillsExpiration extends TmReportsCommonController implements OnI
     @ViewChild(PersonnelIdFindFormComponent) personnelIdFindFormComponent: PersonnelIdFindFormComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
 
-    screenIsViewOnly: boolean,
+    screenIsViewOnly: boolean;
     isSupervisorFindForm: boolean;
 
     constructor(tmSkillsExpirationService: TmSkillsExpirationService,

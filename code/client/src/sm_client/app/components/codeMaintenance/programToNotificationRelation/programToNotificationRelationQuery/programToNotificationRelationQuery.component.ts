@@ -24,7 +24,7 @@ import { CommonModule } from '@angular/common';
     FormsModule,
     CommonModule,
     GenericCodeMaintenanceQueryComponent,
-    ProgramFindFormComponent,
+    ProgramFindFormComponent;
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
 })

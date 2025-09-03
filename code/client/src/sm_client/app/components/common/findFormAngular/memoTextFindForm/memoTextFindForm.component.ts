@@ -20,8 +20,8 @@ import { AttachmentCopyRequestDTO } from 'src/sm_client/app/common/dataservice/d
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 export interface MemoTextFindFormResponse {
-    memoText?: string,
-    textAction?: string,
+    memoText?: string;
+    textAction?: string;
     attachmentGrp?: number
 }
 
@@ -34,7 +34,7 @@ export interface MemoTextFindFormResponse {
         FindFormComponent,
         FindFormGridComponent,
         FindFormButtonRowComponent,
-        FormsModule,
+        FormsModule;
         FindFormTextAttachmentComponent
     ]
 })
@@ -44,23 +44,23 @@ export class MemoTextFindFormComponent implements OnInit {
     @Input() moduleType: string | undefined;
     @Output() onOkClicked= new EventEmitter<MemoTextFindFormResponse>();
     multiSelect: boolean = false;
-    copyToAttachmentDTO: AttachmentRequestDTO,
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    copyToAttachmentDTO: AttachmentRequestDTO;
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     @ViewChild(FindFormTextAttachmentComponent) findFormTextAttachmentComponent : FindFormTextAttachmentComponent; // To access components 
     
-    modalTitle: string,
-    attachmentSettings: TipAttachmentSettings,
-    editorConfig: any,
+    modalTitle: string;
+    attachmentSettings: TipAttachmentSettings;
+    editorConfig: any;
     memoText: string | undefined,
     memoResponseObj: MemoRequestDTO | null,
-    textAction: string,
-    addCheckBoxForTextAction: boolean,
+    textAction: string;
+    addCheckBoxForTextAction: boolean;
     attachmentGrpTemplate: number;
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
 		this.findFormData = {}

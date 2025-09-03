@@ -19,7 +19,7 @@ import { map } from 'rxjs/operators';
     templateUrl: './RIInventoryMaster.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
@@ -27,8 +27,8 @@ export class RIInventoryMaster extends BaseComponentController implements OnInit
     @Input() lang: any;
     @Output() okfunction= new EventEmitter<any>();
     @Output() cancelfunction= new EventEmitter<any>();
-    riInventoryListGridContainer: string,
-    riInventoryListGridConfig: TipGridConfig<any>,
+    riInventoryListGridContainer: string;
+    riInventoryListGridConfig: TipGridConfig<any>;
     riInventoryListGridData: AssociatedInventoryRecordDTO[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('riinventorymastermodal', { static: false }) riinventorymastermodal: ElementRef;

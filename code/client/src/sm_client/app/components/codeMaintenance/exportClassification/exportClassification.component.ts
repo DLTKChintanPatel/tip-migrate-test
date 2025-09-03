@@ -19,16 +19,16 @@ import {AcExportClassificationSaveRequestDTO} from "src/sm_client/app/common/dat
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]
 })
 
 export class ExportClassification extends ExportClassificationCommonController implements OnInit, OnDestroy{
-    exportClassificationService: ExportClassificationService,
-    angularDataService: AngularDataService,
-    domain: ExportClassificationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    exportClassificationService: ExportClassificationService;
+    angularDataService: AngularDataService;
+    domain: ExportClassificationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
     constructor(exportClassificationService: ExportClassificationService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {

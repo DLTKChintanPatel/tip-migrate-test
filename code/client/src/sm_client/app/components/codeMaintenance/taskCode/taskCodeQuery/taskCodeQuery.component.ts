@@ -20,15 +20,15 @@ import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/fi
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule,
+        FormsModule;
         SkillLevelFindFormModule
     ]
 })
 
 export class TaskCodeQuery extends TaskCodeCommonController implements OnInit, OnDestroy {
 
-    taskCodeQueryService: TaskCodeQueryService,
-    domain: TaskCodeDomain,
+    taskCodeQueryService: TaskCodeQueryService;
+    domain: TaskCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
 

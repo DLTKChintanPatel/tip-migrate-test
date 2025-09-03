@@ -18,16 +18,16 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent;
     GenericCodeMaintenanceTabsComponent
   ]
   })
 export class Action extends BaseComponentController implements OnInit, OnDestroy{
-    actionService: ActionService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ActionDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    actionService: ActionService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ActionDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

@@ -22,7 +22,7 @@ import { UiConfigRskProcessingModule } from './uiConfigRskProcessing/uiConfigRsk
         LanguageOptionsModule,
         UiConfigRskIdentificationModule,
         UiConfigRskProcessingModule,
-        UiConfigRskClosureModule,
+        UiConfigRskClosureModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         RskTypeUiConfigComponent

@@ -27,7 +27,7 @@ export class LogEventsList extends LogEventsCommonController implements OnInit, 
     logEventsListService !: LogEventsListService;
     domain !: LogEventsDomain;
     angularDataService !: AngularDataService;
-    vari: any[],
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<SnLogEventSummaryDTO> = {};
 
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;

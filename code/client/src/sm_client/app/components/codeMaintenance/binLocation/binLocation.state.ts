@@ -9,7 +9,7 @@ import { BinLocation } from './binLocation.component'
 
   name: "app.codemaintenance.binlocation",
   url: "/binlocation",
-  component: BinLocation,
+  component: BinLocation;
   abstract: true
 };*/
 

@@ -73,35 +73,35 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         ManufacturerFindFormComponent,
         PartFamilyFindFormComponent,
         DataSegmentFindFormComponent,
-        GenericCodeMaintenanceQueryButtonRowComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent;
         TipEmailReportComponent
     ]
 })
 export class ReceivingInspection extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    findFormLoaded: any,
-    RIPurchasingDetailsGridContainer: string,
-    keyDataGridContainer: string,
-    inspectionTypeList: any,
-    resolveInventoryPromise: any,
-    invalidInventoryListGridContainer: string,
-    isModifyKeyDataOkClicked: boolean,
-    skipUsingSourceInspection: boolean,
-    skipUsingCertifiedSupPart: boolean,
-    sourceInspectionUsed: string,
-    keyDataGridDataSource: TipGridDataSource<RiTransactDTO>,
-    purchaseDetailsGridDataSource: TipGridDataSource<any>,
-    keyDataGridData: RiTransactDTO[],
-    keyDataModified: boolean,
-    keyDataModifiedRow: any,
-    keyDataSavedRow: any,
-    keyDataGridConfig: TipGridConfig<RiTransactDTO>,
-    thisContext: any,
-    receivingInspectionModifyKeyResultRowData: any[],
-    documentReversalAskComments: boolean,
-    documentReversalCommentModel: string,
-    documentEditClosedCommentModel: string,
-    documentReversalWarning: string,
-    inspectionRequiredModalWarning: string,
+    findFormLoaded: any;
+    RIPurchasingDetailsGridContainer: string;
+    keyDataGridContainer: string;
+    inspectionTypeList: any;
+    resolveInventoryPromise: any;
+    invalidInventoryListGridContainer: string;
+    isModifyKeyDataOkClicked: boolean;
+    skipUsingSourceInspection: boolean;
+    skipUsingCertifiedSupPart: boolean;
+    sourceInspectionUsed: string;
+    keyDataGridDataSource: TipGridDataSource<RiTransactDTO>;
+    purchaseDetailsGridDataSource: TipGridDataSource<any>;
+    keyDataGridData: RiTransactDTO[];
+    keyDataModified: boolean;
+    keyDataModifiedRow: any;
+    keyDataSavedRow: any;
+    keyDataGridConfig: TipGridConfig<RiTransactDTO>;
+    thisContext: any;
+    receivingInspectionModifyKeyResultRowData: any[];
+    documentReversalAskComments: boolean;
+    documentReversalCommentModel: string;
+    documentEditClosedCommentModel: string;
+    documentReversalWarning: string;
+    inspectionRequiredModalWarning: string;
     deltekUnitOfMeasure:boolean = false;
     @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
     @ViewChild('documentEditClosedCommentsContainer') documentEditClosedCommentsContainer: DxHtmlEditorComponent;
@@ -1073,7 +1073,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         this.receivingInspectionService.getRiCriteriaList(params).subscribe(data => {
             console.log("🚀 [Main] Calling getRiCriteriaList from handlePreviewCriteria", {
                 timestamp: new Date().toISOString(),
-                params: params,
+                params: params;
                 hasInitialize: 'initialize' in params,
                 hasAutoChangeStatus: 'autoChangeStatusToStarted' in params,
                 initializeValue: params.initialize,

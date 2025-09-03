@@ -25,14 +25,14 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule,
+        FormsModule;
         TipAttachmentBarComponent
     ]    
   })
 export class IpTypeParams extends IpTypeParamsCommonController implements OnInit, OnDestroy {
-    domain: IpTypeParamsDomain,
-    navigationService: NavigationService,
-    angularDataService: AngularDataService,
+    domain: IpTypeParamsDomain;
+    navigationService: NavigationService;
+    angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(public ipTypeParamsService: IpTypeParamsService, ipTypeParamsDomain: IpTypeParamsDomain, tipSharedService: TipSharedService, private router: Router) {

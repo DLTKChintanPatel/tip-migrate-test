@@ -28,29 +28,29 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
         CommonModule,
         GridComponent,
         FormsModule,
-        ReassigneeFindFormComponent,
+        ReassigneeFindFormComponent;
         LocationFindFormComponent
     ]    
 })
 export class CaTypeRelApprovalGroup extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
 	RelationTabInterface<CaTypeApprGroupRelDTO, CaTypeDomain, CaTypeRelApprovalGroupService> {
 
-	domain: CaTypeDomain,
-	relationService: CaTypeRelApprovalGroupService,
-	fromModule: string,
-	selectedRelationIndex: number,
-	selectedRelation: CaTypeApprGroupRelDTO,
-	selectedRelationOriginalData: CaTypeApprGroupRelDTO,
-	relationIsScreenReadOnly: boolean,
-	isCreatingNewRelation: boolean,
-	disableDeleteButton: boolean,
-	selectMultipleRelation: boolean,
-	gridData: CaTypeApprGroupRelDTO[],
-	gridHelper: GridHelper,
-	gridConfig: TipGridConfig<CaTypeApprGroupRelDTO>,
-	gridContainer: string,
-	gridContainerGenericName: string,
-	isAddingApprovalGroupRelation: boolean,
+	domain: CaTypeDomain;
+	relationService: CaTypeRelApprovalGroupService;
+	fromModule: string;
+	selectedRelationIndex: number;
+	selectedRelation: CaTypeApprGroupRelDTO;
+	selectedRelationOriginalData: CaTypeApprGroupRelDTO;
+	relationIsScreenReadOnly: boolean;
+	isCreatingNewRelation: boolean;
+	disableDeleteButton: boolean;
+	selectMultipleRelation: boolean;
+	gridData: CaTypeApprGroupRelDTO[];
+	gridHelper: GridHelper;
+	gridConfig: TipGridConfig<CaTypeApprGroupRelDTO>;
+	gridContainer: string;
+	gridContainerGenericName: string;
+	isAddingApprovalGroupRelation: boolean;
 	parentScope: CaTypeRelApprovalGroup;
 
 	@ViewChild("caTypeRelApprovalGroupGrid") dataGrid: GridComponent;

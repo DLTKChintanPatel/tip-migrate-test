@@ -20,7 +20,7 @@ import { RiSkipLotGeneralFormView } from './riSkipLotGeneralFormView/riSkipLotGe
 const routes: Routes = [
   {
     path: '',
-    component: RiSkipLotGeneral,
+    component: RiSkipLotGeneral;
     children: [
       {
         path: '',
@@ -29,7 +29,7 @@ const routes: Routes = [
       },
       {
         path: 'query',
-        component: RiSkipLotGeneralQuery,
+        component: RiSkipLotGeneralQuery;
         data: { 
           title: 'RI Skip Lot General Query',
           breadcrumb: 'Query'
@@ -37,7 +37,7 @@ const routes: Routes = [
       },
       {
         path: 'list',
-        component: RiSkipLotGeneralList,
+        component: RiSkipLotGeneralList;
         data: { 
           title: 'RI Skip Lot General List',
           breadcrumb: 'List'
@@ -45,7 +45,7 @@ const routes: Routes = [
       },
       {
         path: 'form',
-        component: RiSkipLotGeneralFormView,
+        component: RiSkipLotGeneralFormView;
         data: { 
           title: 'RI Skip Lot General Form',
           breadcrumb: 'Form'

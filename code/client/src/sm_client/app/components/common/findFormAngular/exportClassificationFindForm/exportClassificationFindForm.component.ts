@@ -21,7 +21,7 @@ import { AcExportClassification } from 'src/sm_client/app/common/dataservice/dom
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent,        
+        FindFormButtonRowComponent;
         FormsModule
     ]
 })
@@ -30,11 +30,11 @@ export class ExportClassificationFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<AcExportClassificationFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: ExportClassificationFindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
-    exportClassificationFindFormService: ExportClassificationFindFormService,
+    findFormData: ExportClassificationFindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    exportClassificationFindFormService: ExportClassificationFindFormService;
     gridInfo: FindFormGridInfo<AcExportClassification> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

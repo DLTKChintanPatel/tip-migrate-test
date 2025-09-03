@@ -25,21 +25,21 @@ import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         GenericHistory
     ]    
 })
 export class NcActionHistoryComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 
     @ViewChild(GenericHistory) genericHistoryComponent : GenericHistory;
-    stateName: string,
-    ncRec: ExtendedNonconform,
-    ncActionHistoryGridContainer: string,
-    ncActionHistoryGenericName: string,
-    ncActionHistoryData: NcAging[],
-    ncActionHistoryGridConfig: TipGridConfig<NcAging>,
-    selectedActionHistory: NcAging,
-    latestActionHistoryRecord: NcAging,
+    stateName: string;
+    ncRec: ExtendedNonconform;
+    ncActionHistoryGridContainer: string;
+    ncActionHistoryGenericName: string;
+    ncActionHistoryData: NcAging[];
+    ncActionHistoryGridConfig: TipGridConfig<NcAging>;
+    selectedActionHistory: NcAging;
+    latestActionHistoryRecord: NcAging;
     canEditActionHistory: boolean = false;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private ncActionHistoryService: NcActionHistoryService, private router: Router) {

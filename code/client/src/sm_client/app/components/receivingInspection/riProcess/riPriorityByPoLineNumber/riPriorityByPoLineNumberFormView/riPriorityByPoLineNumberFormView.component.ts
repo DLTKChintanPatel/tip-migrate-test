@@ -26,19 +26,19 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
-    CommonModule,
+    CommonModule;
     PoNumberFindFormComponent
   ]
 })
 export class RiPriorityByPoLineNumberFormView extends BaseComponentController {
-    riPriorityByPoLineNumberFormViewService: RiPriorityByPoLineNumberFormViewService,
-    angularDataService: AngularDataService,
-    domain: RiPriorityByPoLineNumberDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newRiPriorityByPoLineNumberRecord: any,
-    record: any,
-    vari: any[],
+    riPriorityByPoLineNumberFormViewService: RiPriorityByPoLineNumberFormViewService;
+    angularDataService: AngularDataService;
+    domain: RiPriorityByPoLineNumberDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newRiPriorityByPoLineNumberRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

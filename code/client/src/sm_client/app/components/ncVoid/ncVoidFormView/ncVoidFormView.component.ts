@@ -29,20 +29,20 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     GenericCodeMaintenanceFormViewComponent,
     CommonModule,
     TipQaUiComponent,
-    TipAttachmentBarComponent,
+    TipAttachmentBarComponent;
     DxHtmlEditorModule
   ]
     
 })
 export class NcVoidFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    ncVoidFormViewService: NcVoidFormViewService,
-    angularDataService: AngularDataService,
-    domain: NcVoidDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newNcVoidRecord: any,
-    record: any,
-    vari: any[],
+    ncVoidFormViewService: NcVoidFormViewService;
+    angularDataService: AngularDataService;
+    domain: NcVoidDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newNcVoidRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -464,14 +464,14 @@ export class NcVoidFormView extends BaseComponentController implements OnInit, O
 
     setAttachmentSettings() {
         this.attachmentSettings = {
-            isViewOnly: false,
+            isViewOnly: false;
             moduleType: "NC",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
+            canInsertAttachment: false;
+            maxAttachmentSize:  0;
+            allowProprietary: false;
+            canShowProprietary: false;
             businessUnit: "",
-            attachmentGrp: 0,
+            attachmentGrp:  0;
             viewingDoc: false
         };
         this.setupAttachBars(this.attachmentSettings);

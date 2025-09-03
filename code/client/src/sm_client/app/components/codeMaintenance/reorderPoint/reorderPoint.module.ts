@@ -22,7 +22,7 @@ import { ReorderPoint }  from './reorderPoint.component';
         TipDownloadFileModule,
         ToolTypeFindFormModule,
         StockRoomFindFormModule,
-        ConsumableInventoryFindFormModule,
+        ConsumableInventoryFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ReorderPoint

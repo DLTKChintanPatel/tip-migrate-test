@@ -15,16 +15,16 @@ import {NcProcessReportTypeCommonController} from "../ncProcessReportTypeCommon.
     templateUrl: './ncProcessReportTypeGeneral.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })
 export class NcProcessReportTypeGeneral extends NcProcessReportTypeCommonController implements OnInit, OnDestroy {
-    ncProcessReportTypeGeneralService: NcProcessReportTypeGeneralService,
-    domain: NcProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    record: any,
+    ncProcessReportTypeGeneralService: NcProcessReportTypeGeneralService;
+    domain: NcProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    record: any;
     vari: any[];
 
     constructor(ncProcessReportTypeGeneralService: NcProcessReportTypeGeneralService, angularDataService: AngularDataService,

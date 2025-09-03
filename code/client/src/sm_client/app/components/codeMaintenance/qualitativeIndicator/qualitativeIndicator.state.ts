@@ -8,7 +8,7 @@ import {QualitativeIndicator} from './qualitativeIndicator.component';
 
   name: "app.codemaintenance.qualitativeindicator",
   url: "/qualitativeindicator",
-  component: QualitativeIndicator,
+  component: QualitativeIndicator;
   abstract: true
 };*/
 

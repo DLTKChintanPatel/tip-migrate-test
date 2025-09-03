@@ -26,17 +26,17 @@ import { LoadOptions } from "devextreme/data";
     templateUrl: './agentLog.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ],})
 export class AgentLogComponent extends ConfigurationInterfaceCommonController implements OnInit, OnDestroy {
 
-    agentLogList: AgentLogDTO[],
-    queryData: ExtAgentInfoDTO,
-    gridAgentLogContainer: string,
-    gridAgentLogGenericName: string,
-    customStore: CustomStore,
-    agentLogGridHelper: GridHelper,
+    agentLogList: AgentLogDTO[];
+    queryData: ExtAgentInfoDTO;
+    gridAgentLogContainer: string;
+    gridAgentLogGenericName: string;
+    customStore: CustomStore;
+    agentLogGridHelper: GridHelper;
     gridAgentLogConfig: TipGridConfig<AgentLogDTO>;
 
     @ViewChild("agentLog") gridComponent: GridComponent;

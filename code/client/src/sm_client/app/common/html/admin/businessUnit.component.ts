@@ -14,7 +14,7 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         GridComponent
     ]
 })
@@ -23,8 +23,8 @@ export class BusinessUnitComponent implements OnInit {
     @Input() scope: AppComponent;
     selectBuGridContainer: string = "selectBuGridContainer";
     detailBuGridContainer: string = "detailBuGridContainer";
-    selectBuGridConfig: TipGridConfig<MasterBUDTO>,
-    detailBuGridConfig: TipGridConfig<ChildBUDTO>,
+    selectBuGridConfig: TipGridConfig<MasterBUDTO>;
+    detailBuGridConfig: TipGridConfig<ChildBUDTO>;
     firstLoad: boolean = true;
 
     @ViewChild("selectBuGrid") selectBuGrid: GridComponent;

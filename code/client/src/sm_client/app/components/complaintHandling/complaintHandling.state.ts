@@ -8,7 +8,7 @@ import { ComplaintHandlingComponent } from "./complaintHandling.component";
 
   name: "app.complainthandling",
   url: "/complainthandling",
-  component: ComplaintHandlingComponent,
+  component: ComplaintHandlingComponent;
   abstract: true
 };*/
 

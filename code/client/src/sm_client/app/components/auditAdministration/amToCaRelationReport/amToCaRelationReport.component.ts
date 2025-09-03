@@ -40,24 +40,24 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         PartNumberFindFormComponent,
         ProcessFindFormComponent,
         ProgramFindFormComponent,
-        ProjectFindFormComponent,
+        ProjectFindFormComponent;
         ReassigneeFindFormComponent
     ]
 })
 
 export class AmToCaRelationReport extends AmToCaRelationReportCommonController implements OnInit, OnDestroy{
-    amToCaRelationReportService: AmToCaRelationReportService,
-    angularDataService: AngularDataService,
-    domain: AmToCaRelationReportDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    amToCaRelationReportService: AmToCaRelationReportService;
+    angularDataService: AngularDataService;
+    domain: AmToCaRelationReportDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
 
-    record: RecordType,
-    auditTypes: any[],
-    siteCodeList: any[],
-    supplierMRUValues: any[],
-    partNumberMRUValues: any[],
+    record: RecordType;
+    auditTypes: any[];
+    siteCodeList: any[];
+    supplierMRUValues: any[];
+    partNumberMRUValues: any[];
     loginIdFind: string;
 
     @ViewChild(SupplierFindFormComponent) supplierFindForm: SupplierFindFormComponent;

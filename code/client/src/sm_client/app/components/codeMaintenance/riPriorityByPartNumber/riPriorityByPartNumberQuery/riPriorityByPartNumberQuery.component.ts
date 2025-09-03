@@ -26,17 +26,17 @@ import { CommonModule } from '@angular/common';
     FormsModule,
     CommonModule,
     GenericCodeMaintenanceQueryComponent,
-    PartNumberFindFormComponent,
+    PartNumberFindFormComponent;
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class RiPriorityByPartNumberQuery extends BaseComponentController implements OnInit, OnDestroy {
-    riPriorityByPartNumberQueryService: RiPriorityByPartNumberQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RiPriorityByPartNumberDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    riPriorityByPartNumberQueryService: RiPriorityByPartNumberQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RiPriorityByPartNumberDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     partNumberMRUValues: string[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

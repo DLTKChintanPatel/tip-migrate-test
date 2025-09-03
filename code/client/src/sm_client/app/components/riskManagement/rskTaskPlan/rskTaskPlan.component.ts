@@ -55,39 +55,39 @@ export interface LinkedCaCreationRskRecordType extends ExtendedRskRecord {
         CommonModule,
         DxHtmlEditorModule,        
         GridComponent,        
-        FormsModule,
+        FormsModule;
         TipZoomMemoFormComponent
     ]
 })
 export class RskTaskPlanComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    rskTaskPlanGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    rskTaskPlanGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    rskTaskPlanGridConfig: TipGridConfig<RskTaskPlanDTO>,
-    rskTaskPlanGridHelper: GridHelper,
-    rskTaskPlanGridData: RskTaskPlanDTO[],
-    originalRskTaskPlanGridData: RskTaskPlanDTO[],
-    rskTaskPlanForCaGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    rskTaskPlanForCaGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    rskTaskPlanForCaGridConfig: TipGridConfig<RskTaskPlanDTO>,
-    rskTaskPlanForCaGridHelper: GridHelper,
-    rskTaskPlanForCaList: RskTaskPlanDTO[],
-    rskRecord: ExtendedRskRecord,
-    gridCanEdit: boolean,
-    isScreenViewOnly: boolean,
-    isModified: boolean,
-    isTaskPlanRestrictToClose: boolean,
-    forceLoadRskTaskRelatedMemo: boolean,
-    enableRskTaskPlanRecordsForCaOk: boolean,
-    selectedRskTaskPlanRowIndex: number,
-    loginIdFindFormClickIndex: number,
-    taskDescriptionComment: TipQaUiElement,
-    taskDescText: string,
-    assignToField: string,
+    rskTaskPlanGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    rskTaskPlanGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    rskTaskPlanGridConfig: TipGridConfig<RskTaskPlanDTO>;
+    rskTaskPlanGridHelper: GridHelper;
+    rskTaskPlanGridData: RskTaskPlanDTO[];
+    originalRskTaskPlanGridData: RskTaskPlanDTO[];
+    rskTaskPlanForCaGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    rskTaskPlanForCaGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    rskTaskPlanForCaGridConfig: TipGridConfig<RskTaskPlanDTO>;
+    rskTaskPlanForCaGridHelper: GridHelper;
+    rskTaskPlanForCaList: RskTaskPlanDTO[];
+    rskRecord: ExtendedRskRecord;
+    gridCanEdit: boolean;
+    isScreenViewOnly: boolean;
+    isModified: boolean;
+    isTaskPlanRestrictToClose: boolean;
+    forceLoadRskTaskRelatedMemo: boolean;
+    enableRskTaskPlanRecordsForCaOk: boolean;
+    selectedRskTaskPlanRowIndex: number;
+    loginIdFindFormClickIndex: number;
+    taskDescriptionComment: TipQaUiElement;
+    taskDescText: string;
+    assignToField: string;
     thisContext: RskTaskPlanComponent = this;
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     linkedCaCreationPrompt = new LazyLoadedChildHelper<TipLinkedCaCreationPromptComponent>();
-    dateExtendedRecordIndex: number,
-    isRowFocusedAfterWarning: boolean,
+    dateExtendedRecordIndex: number;
+    isRowFocusedAfterWarning: boolean;
     editableColumns: string[] = [];
     
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {

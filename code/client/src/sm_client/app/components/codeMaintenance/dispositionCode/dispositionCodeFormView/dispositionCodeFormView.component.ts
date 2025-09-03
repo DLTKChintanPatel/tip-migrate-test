@@ -18,16 +18,16 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     GenericCodeMaintenanceFormViewComponent,
-    FormsModule,
+    FormsModule;
     CommonModule
   ]
 })
 export class DispositionCodeFormView extends BaseComponentController {
-    angularDataService: AngularDataService,
-    domain: DispositionCodeDomain,
-    navigationService: NavigationService,
-    record: GDispCodes,
-    vari: any[],
+    angularDataService: AngularDataService;
+    domain: DispositionCodeDomain;
+    navigationService: NavigationService;
+    record: GDispCodes;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

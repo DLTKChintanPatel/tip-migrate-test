@@ -21,10 +21,10 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
     })
 export class ProcessToCommonRelationQuery extends BaseComponentController {
-    processToCommonRelationQueryService: ProcessToCommonRelationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ProcessToCommonRelationDomain,
+    processToCommonRelationQueryService: ProcessToCommonRelationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ProcessToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(processToCommonRelationQueryService: ProcessToCommonRelationQueryService, 

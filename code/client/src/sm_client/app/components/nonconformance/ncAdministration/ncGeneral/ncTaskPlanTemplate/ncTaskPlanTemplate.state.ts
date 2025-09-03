@@ -8,8 +8,8 @@ import { NcTaskPlanTemplate } from "./ncTaskPlanTemplate.component";
 
   name: "app.nctaskplantemplate",
   url: "/nctaskplantemplate",
-  component: NcTaskPlanTemplate,
-  abstract: true,
+  component: NcTaskPlanTemplate;
+  abstract: true;
   params:   {
     "accessType": null,
     "module":     null

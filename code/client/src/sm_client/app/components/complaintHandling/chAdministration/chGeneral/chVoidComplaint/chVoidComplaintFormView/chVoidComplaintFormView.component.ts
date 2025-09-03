@@ -28,21 +28,21 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
-    CommonModule,
+    CommonModule;
     TipAttachmentBarComponent
   ]
     
 })
 export class ChVoidComplaintFormView extends BaseComponentController {
-    chVoidComplaintFormViewService: ChVoidComplaintFormViewService,
-    angularDataService: AngularDataService,
-    domain: ChVoidComplaintDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newChVoidComplaintRecord: any,
-    record: any,
-    vari: any[],
-    readOnly: boolean,
+    chVoidComplaintFormViewService: ChVoidComplaintFormViewService;
+    angularDataService: AngularDataService;
+    domain: ChVoidComplaintDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newChVoidComplaintRecord: any;
+    record: any;
+    vari: any[];
+    readOnly: boolean;
     partNumberMRUValues: string[];
     commentsAttachSettings?: TipAttachmentSettings;
     chDateAware?: string;
@@ -124,14 +124,14 @@ export class ChVoidComplaintFormView extends BaseComponentController {
 
     getVoidAttachmentSetting() {
         this.commentsAttachSettings = {
-            isViewOnly: false,
+            isViewOnly: false;
             moduleType: "CH",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
+            canInsertAttachment: false;
+            maxAttachmentSize:  0;
+            allowProprietary: false;
+            canShowProprietary: false;
             businessUnit: "",
-            attachmentGrp: 0,
+            attachmentGrp:  0;
             viewingDoc: false
         };
         this.setupAttachBars(this.commentsAttachSettings);

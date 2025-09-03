@@ -9,8 +9,8 @@ import BaseComponentController from '../baseComponent.controller';
 import MessageDialogBoxService from '../messageDialogBox/messageDialogBox.service';
 
 export class SnReportsCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService,
-    snReportsService: any,
+    messageDialogBoxService: MessageDialogBoxService;
+    snReportsService: any;
     domain: SnReportsDomain;
 
     constructor(name: string, navigationService : NavigationService, tipSharedService: TipSharedService) {

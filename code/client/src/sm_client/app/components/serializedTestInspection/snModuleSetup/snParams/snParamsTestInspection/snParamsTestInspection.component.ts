@@ -14,15 +14,15 @@ import { SnParamsTestInspectionService } from './snParamsTestInspection.service'
     templateUrl: './snParamsTestInspection.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
 export class SnParamsTestInspection extends SnParamsCommonController implements OnInit, OnDestroy {
-    screenIsViewOnly: boolean,
-    isScreenReadOnlyGrid: boolean,
-    gridCanEdit: boolean,
-    templateFindFormDataField: string,
+    screenIsViewOnly: boolean;
+    isScreenReadOnlyGrid: boolean;
+    gridCanEdit: boolean;
+    templateFindFormDataField: string;
     alreadySelectedTemplateDescription: string;
 
     constructor(domain: SnParamsDomain, public tipSharedService: TipSharedService, 

@@ -15,20 +15,20 @@ export type CostWorkTypeDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class CostWorkTypeDomain extends EventQueueService<CostWorkTypeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, CostWorkTypeDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (TempEmptyModel) [],
-    recordEdited: boolean,
-    currentSelectedRecord: TempEmptyModel,
+    recordEdited: boolean;
+    currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: CostWorkTypeQueryData; //Add properties, or create a separate type for queryData;
-    userData: CostWorkTypeQueryData,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    userData: CostWorkTypeQueryData;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -55,12 +55,12 @@ export class CostWorkTypeDomain extends EventQueueService<CostWorkTypeDomainEven
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             costWorkType: "",
             costWorkTypeDesc: ""
         };
         this.userData = {
-            active: true,
+            active: true;
             costWorkType: "",
             costWorkTypeDesc: ""
         };
@@ -167,12 +167,12 @@ export class CostWorkTypeDomain extends EventQueueService<CostWorkTypeDomainEven
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             costWorkType: "",
             costWorkTypeDesc: ""
         };
         this.userData = {
-            active: true,
+            active: true;
             costWorkType: "",
             costWorkTypeDesc: ""
         };
@@ -181,8 +181,8 @@ export class CostWorkTypeDomain extends EventQueueService<CostWorkTypeDomainEven
 }
 
 type CostWorkTypeQueryData = {
-    active: boolean,
-    costWorkType: string,
+    active: boolean;
+    costWorkType: string;
     costWorkTypeDesc: string;
     usingChildren?: boolean;
 }

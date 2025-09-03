@@ -15,22 +15,22 @@ export type NcEscalationDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class NcEscalationDomain extends EventQueueService<NcEscalationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<Nonconform, NcEscalationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (Nonconform) [],
-    recordEdited: boolean,
-    currentSelectedRecord: Nonconform,
+    recordEdited: boolean;
+    currentSelectedRecord: Nonconform;
     originalGridData: (Nonconform) [],
-    newRecord: boolean,
-    queryData: NcEscalationQueryData,
-    userData: NcEscalationQueryData,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    ncTypeList: NcTypeExtDTO[],
+    newRecord: boolean;
+    queryData: NcEscalationQueryData;
+    userData: NcEscalationQueryData;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    ncTypeList: NcTypeExtDTO[];
     allOpenStatusSelected: boolean;
 
     constructor () {

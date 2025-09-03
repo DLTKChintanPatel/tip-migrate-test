@@ -29,29 +29,29 @@ import { DmTypeService } from '../dmType.service';
     templateUrl: './dmTypeCategoryRelation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class DmTypeCategoryRelation extends DmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<DmTypeToCategoryRelRequestDTO, DmTypeDomain, DmTypeCategoryRelationService> {
 
-    domain: DmTypeDomain,
-    relationService: DmTypeCategoryRelationService,
-    selectedRelationIndex: number,
-    selectedRelation: DmTypeToCategoryRelRequestDTO,
-    selectedRelationOriginalData: DmTypeToCategoryRelRequestDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: DmTypeToCategoryRelRequestDTO[],
-    originalGridData: DmTypeToCategoryRelRequestDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<DmTypeToCategoryRelRequestDTO>,
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    gridContainerGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    thisContext: DmTypeCategoryRelation,
+    domain: DmTypeDomain;
+    relationService: DmTypeCategoryRelationService;
+    selectedRelationIndex: number;
+    selectedRelation: DmTypeToCategoryRelRequestDTO;
+    selectedRelationOriginalData: DmTypeToCategoryRelRequestDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: DmTypeToCategoryRelRequestDTO[];
+    originalGridData: DmTypeToCategoryRelRequestDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<DmTypeToCategoryRelRequestDTO>;
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    gridContainerGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    thisContext: DmTypeCategoryRelation;
     invalidDMCategoryCode: boolean;
     @ViewChild("dmTypeCategoryRelationGrid") dataGrid: GridComponent;
     dmCategoryFindForm = new LazyLoadedChildHelper<DmCategoryFindFormComponent>();

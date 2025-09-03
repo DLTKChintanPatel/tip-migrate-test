@@ -19,17 +19,17 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent;
     GenericCodeMaintenanceTabsComponent
   ]
     
   })
 export class CaVoid extends BaseComponentController implements OnInit, OnDestroy{
-    caVoidService: CaVoidService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CaVoidDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    caVoidService: CaVoidService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CaVoidDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

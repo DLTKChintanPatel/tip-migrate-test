@@ -31,7 +31,7 @@ import { AssigneeRecordDataDTO } from 'src/sm_client/app/common/dataservice/dto/
     imports: [
         CommonModule,
         ReassigneeFindFormComponent,
-        FormsModule,
+        FormsModule;
         TipDownloadFileComponent
     ]    
   })
@@ -47,19 +47,19 @@ export class CaReportsLateLetter extends CaReportsCommonController implements On
         supplier?: boolean;
         reassignee?: boolean;
     } = {};
-    caReportsLateLetterService: CaReportsLateLetterService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CaReportsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    caReportsLateLetterService: CaReportsLateLetterService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CaReportsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     record: (QueryValues) = {};
-    siteCodes: string[],
-    partNumberMRUValues: string [],
-    supplierMRUValues: string [],
-    contractMRUValues: string [],
-    assignedToMRUValues: string [],
-    projectMRUValues: string [],
+    siteCodes: string[];
+    partNumberMRUValues: string [];
+    supplierMRUValues: string [];
+    contractMRUValues: string [];
+    assignedToMRUValues: string [];
+    projectMRUValues: string [];
     programCodeMRUValues: string [];
 
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;

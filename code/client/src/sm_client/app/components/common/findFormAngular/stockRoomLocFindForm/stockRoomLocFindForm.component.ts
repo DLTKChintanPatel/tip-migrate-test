@@ -21,7 +21,7 @@ import { GtLocationResponseDTO } from 'src/sm_client/app/common/dataservice/dto/
         CommonModule,
         FindFormButtonRowComponent,
         FormsModule,
-        FindFormComponent,
+        FindFormComponent;
         FindFormGridComponent
     ]
 })
@@ -30,10 +30,10 @@ export class StockRoomLocFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<StockRoomLocFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<GtLocationResponseDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

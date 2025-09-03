@@ -11,7 +11,7 @@ import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/g
 })
 
 export class RiWarningRecipientService {
-    angularDataService: AngularDataService,
+    angularDataService: AngularDataService;
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
     }

@@ -31,25 +31,25 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
         CommonModule,
         GridComponent,
         FormsModule,
-        GenericCodeMaintenanceQueryButtonRowComponent,
+        GenericCodeMaintenanceQueryButtonRowComponent;
         LoginIdFindFormComponent
     ]
 })
 export class ProjectToPlanApprovalRelationFormView extends BaseComponentController implements OnInit, OnDestroy {
-    projectToPlanApprovalRelationFormViewService: ProjectToPlanApprovalRelationFormViewService,
-    domain: ProjectToPlanApprovalRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newProjectToPlanApprovalRelationRecord: any,
-    record: GdProjectToLoginDTO,
-    vari: any[],
-    readOnly: boolean,
-    loginIdApprovalRelationGridHelper: GridHelper,
-    loginIdApprovalRelationGridContainer: string,
-    loginIdApprovalRelationGridGenericName: string,
-    loginIdApprovalRelationGridConfig: TipGridConfig<GdProjectToLoginDTO>,
+    projectToPlanApprovalRelationFormViewService: ProjectToPlanApprovalRelationFormViewService;
+    domain: ProjectToPlanApprovalRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newProjectToPlanApprovalRelationRecord: any;
+    record: GdProjectToLoginDTO;
+    vari: any[];
+    readOnly: boolean;
+    loginIdApprovalRelationGridHelper: GridHelper;
+    loginIdApprovalRelationGridContainer: string;
+    loginIdApprovalRelationGridGenericName: string;
+    loginIdApprovalRelationGridConfig: TipGridConfig<GdProjectToLoginDTO>;
     loginIdApprovalGridData: (GdProjectToLoginDTO) [] = [];
-    selectedRelation: GdProjectToLoginDTO,
+    selectedRelation: GdProjectToLoginDTO;
     relationDataEdited: boolean = false;
     isCreatingNewRelation: boolean = false;
     selectMultipleRelation: boolean = false;

@@ -18,16 +18,16 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent;
     GenericCodeMaintenanceTabsComponent
   ]
   })
 export class RiMaintainLocByInspection extends BaseComponentController implements OnInit, OnDestroy{
-    riMaintainLocByInspectionService: RiMaintainLocByInspectionService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RiMaintainLocByInspectionDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    riMaintainLocByInspectionService: RiMaintainLocByInspectionService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RiMaintainLocByInspectionDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

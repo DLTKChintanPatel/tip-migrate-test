@@ -23,24 +23,24 @@ import dxDataGrid from 'devextreme/ui/data_grid';
     templateUrl: './specificCalibrationList.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ],})
 
 export class SpecificCalibrationListComponent extends SpecificCalibrationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    specificCalibrationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    specificCalibrationListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    specificCalibrationHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    specificCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    specificCalibrationList: GtCalCriteriaExt[],
-    gridCanEdit: boolean,
-    queryButton: boolean,
-    repaintGrid: boolean,
-    firstLoad: boolean,
-    specificCalibrationListGridConfig: TipGridConfig<GtCalCriteriaExt>,
-    angularDataService: AngularDataService,
-    gridHelper: GridHelper,
-    dataSource: TipGridDataSource<GtCalCriteriaExt>,
+    specificCalibrationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    specificCalibrationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    specificCalibrationHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    specificCalibrationHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    specificCalibrationList: GtCalCriteriaExt[];
+    gridCanEdit: boolean;
+    queryButton: boolean;
+    repaintGrid: boolean;
+    firstLoad: boolean;
+    specificCalibrationListGridConfig: TipGridConfig<GtCalCriteriaExt>;
+    angularDataService: AngularDataService;
+    gridHelper: GridHelper;
+    dataSource: TipGridDataSource<GtCalCriteriaExt>;
     critRowData: GtCalCriteriaExt;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -138,7 +138,7 @@ export class SpecificCalibrationListComponent extends SpecificCalibrationCommonC
             if ( lodash.size(this.domain.criteriaGridData) > 0 ) {
                 this.firstLoad = false;
                 this.dataSource.initializeSelectionOnContentReady(e.component, {
-                    forceSelection: true,
+                    forceSelection: true;
                     changeRecordSelection: this.changeSelectedRow.bind(this)
                 });
                 this.dataSource.applyFilterAndSortingChanges(e.component, {

@@ -23,7 +23,7 @@ import { FactoryToDispositionRelationResult } from './factoryToDispositionRelati
         DxTextBoxModule,
         DxHtmlEditorModule,
         StandardDispositionFindFormModule,
-        TipAttachmentBarModule,
+        TipAttachmentBarModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         FactoryToDispositionRelationResult

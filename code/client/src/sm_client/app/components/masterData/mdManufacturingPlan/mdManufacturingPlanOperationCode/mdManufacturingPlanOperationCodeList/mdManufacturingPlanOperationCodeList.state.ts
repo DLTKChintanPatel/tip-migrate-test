@@ -8,7 +8,7 @@ import { OperationCodeListComponent } from "src/sm_client/app/components/codeMai
 
   name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist",
   url: "/mdmanufacturingplanoperationcodelist",
-  component: OperationCodeListComponent,
+  component: OperationCodeListComponent;
   params: {
     "accessType": null
   }

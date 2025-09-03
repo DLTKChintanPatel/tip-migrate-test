@@ -53,7 +53,7 @@ import { CmTaskPlanModule } from './cmTaskPlan/cmTaskPlan.module';
         CmSubscriptionModule,
         CmEscalationModule,
         CmProcessReportTypeModule,
-        CmNotificationTemplateModule,
+        CmNotificationTemplateModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

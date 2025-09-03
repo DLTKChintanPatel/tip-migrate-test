@@ -43,25 +43,25 @@ import { CommonModule } from '@angular/common';
     SupplierFindFormComponent,
     WarehouseFindFormComponent,
     FactoryFindFormComponent,
-    ReceiverFindFormComponent,
+    ReceiverFindFormComponent;
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class RiMaintainLocByInspectionQuery extends BaseComponentController implements OnInit, OnDestroy {
-    riMaintainLocByInspectionQueryService: RiMaintainLocByInspectionQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RiMaintainLocByInspectionDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    riMaintainLocByInspectionQueryService: RiMaintainLocByInspectionQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RiMaintainLocByInspectionDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    partNumberMRUValues: string[],
-    supplierMRUValues: string[],
-    poNumberMRUValues: string[],
-    locationMRUValues: string[],
-    warehouseMRUValues: string[],
-    factoryCodeMRUValues: string[],
-    receiverNumberMRUValues: string[],
+    partNumberMRUValues: string[];
+    supplierMRUValues: string[];
+    poNumberMRUValues: string[];
+    locationMRUValues: string[];
+    warehouseMRUValues: string[];
+    factoryCodeMRUValues: string[];
+    receiverNumberMRUValues: string[];
     siteCodes: string[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

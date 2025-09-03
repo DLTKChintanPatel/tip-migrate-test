@@ -60,27 +60,27 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         StandardTextFindFormComponent
     ],})
 
 export class GtProcessPmResultsComponent extends GtResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    maintSchedulingContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    maintSchedulingGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    maintSchedulingGridData: GtPreventMaintenance[],
-    historyList: StandardToolUsedHistoryObj[],
-    loadDataFlag: boolean,
-    maintSchedulingGridConfig: TipGridConfig<any>,
-    savedDataWarningMsgs: string[],
-    userAcceptedAllWarnings: boolean,
-    skipPassFailValidation: boolean,
-    toolValidWarningAccepted: boolean,
-    pmResultDataModified: boolean,
-    orignalPrevMaintRec: GtUpdateCaliResultsRequestObj,
-    gtMaster: GtMaster,
-    inspectorsRemarksSettings: TipAttachmentSettings,
-    lookUpUIElementById: any,
+    maintSchedulingContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    maintSchedulingGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    maintSchedulingGridData: GtPreventMaintenance[];
+    historyList: StandardToolUsedHistoryObj[];
+    loadDataFlag: boolean;
+    maintSchedulingGridConfig: TipGridConfig<any>;
+    savedDataWarningMsgs: string[];
+    userAcceptedAllWarnings: boolean;
+    skipPassFailValidation: boolean;
+    toolValidWarningAccepted: boolean;
+    pmResultDataModified: boolean;
+    orignalPrevMaintRec: GtUpdateCaliResultsRequestObj;
+    gtMaster: GtMaster;
+    inspectorsRemarksSettings: TipAttachmentSettings;
+    lookUpUIElementById: any;
     generalFields: TipQaUiElement[];
     @ViewChild("inspectorsRemarks") inspectorsRemarksAttachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild('inspRemarkContainer') inspRemarkContainerEditorComponent: DxHtmlEditorComponent;
@@ -93,17 +93,17 @@ export class GtProcessPmResultsComponent extends GtResultsCommonController imple
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     reassigneeFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     maintenanceDetails = new LazyLoadedChildHelper<MaintenanceDetailsComponent>();
-    remarkText: string,
-    warningYesNoMessage: string,
-    critCodeString: string,
-    focusId: string,
-    warningYesNoMessage2: string,
+    remarkText: string;
+    warningYesNoMessage: string;
+    critCodeString: string;
+    focusId: string;
+    warningYesNoMessage2: string;
     validData: boolean;
     @ViewChild('stdToolNum') stdToolNumDataGrid: GridComponent;
     @ViewChild('maintScheduling') maintSchedulingDataGrid: GridComponent; 
-    gridKey: any,
-    selectedRelationIndex: number,
-    isContentLoaded: boolean,
+    gridKey: any;
+    selectedRelationIndex: number;
+    isContentLoaded: boolean;
     prevAttachGrp: number;
     
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {

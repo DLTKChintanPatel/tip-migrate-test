@@ -21,18 +21,18 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule,
+    CommonModule;
   ]
 })
 export class DetectionControlFormView extends BaseComponentController implements OnInit, OnDestroy {
-    detectionControlFormViewService: DetectionControlFormViewService,
-    angularDataService: AngularDataService,
-    domain: DetectionControlDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newDetectionControlRecord: any,
-    record: any,
-    vari: any[],
+    detectionControlFormViewService: DetectionControlFormViewService;
+    angularDataService: AngularDataService;
+    domain: DetectionControlDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newDetectionControlRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

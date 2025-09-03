@@ -21,7 +21,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         CommonModule,
         FormsModule,
         TipTrimSpaceModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         Popup5WhyModule,
         TipPopupModule,
         GridModule,

@@ -17,7 +17,7 @@ import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule,
+        FormsModule;
         LanguageOptionsComponent
     ]    
   })

@@ -16,20 +16,20 @@ export type ProjectToPlanApprovalRelationDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class ProjectToPlanApprovalRelationDomain extends EventQueueService<ProjectToPlanApprovalRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ProjectToPlanApprovalRelationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GProject) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GProject,
+    recordEdited: boolean;
+    currentSelectedRecord: GProject;
     originalGridData: (GProject) [],
-    newRecord: boolean,
-    queryData: QueryData,
-    userData: QueryData,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    newRecord: boolean;
+    queryData: QueryData;
+    userData: QueryData;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -51,16 +51,16 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             project: "",
             contract: "",
             priorityRating: "",
             loginId: ""
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             project: "",
             contract: "",
             priorityRating: "",
@@ -170,7 +170,7 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             project: "",
             contract: "",
@@ -178,7 +178,7 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
             loginId: ""
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             project: "",
             contract: "",
@@ -190,7 +190,7 @@ export class ProjectToPlanApprovalRelationDomain extends EventQueueService<Proje
 }
 
 interface QueryData { 
-    active: boolean,
+    active: boolean;
     usingChildren: boolean;
     project?: string;
     contract?: string;

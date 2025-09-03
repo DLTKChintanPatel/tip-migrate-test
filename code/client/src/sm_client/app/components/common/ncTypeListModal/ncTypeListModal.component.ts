@@ -20,7 +20,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
     templateUrl: "./ncTypeListModal.html",
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
@@ -33,15 +33,15 @@ export class NcTypeListModal implements AfterViewInit {
 
     @ViewChild('ncTypeListGrid') ncTypeListGrid: GridComponent;
 
-    angularDataService: AngularDataService,
-    firstLoad: boolean,
-    messageDialogBoxService: MessageDialogBoxService,
-    modalTitle: string,
-	ncTypeListGenericName: string,
-    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>,
-	ncTypeListGridContainer: string,
+    angularDataService: AngularDataService;
+    firstLoad: boolean;
+    messageDialogBoxService: MessageDialogBoxService;
+    modalTitle: string;
+	ncTypeListGenericName: string;
+    ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>;
+	ncTypeListGridContainer: string;
     ncTypeListGridData: NcTypeExtDTO[] = [];
-    ncTypeListGridHelper: GridHelper,
+    ncTypeListGridHelper: GridHelper;
     userData: any;
 
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {

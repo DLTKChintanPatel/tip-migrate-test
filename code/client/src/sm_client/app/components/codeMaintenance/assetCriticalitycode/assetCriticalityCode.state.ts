@@ -8,7 +8,7 @@ import {AssetCriticalityCode} from './assetCriticalityCode.component';
 
   name: "app.codemaintenance.assetcriticalitycode",
   url: "/assetcriticalitycode",
-  component: AssetCriticalityCode,
+  component: AssetCriticalityCode;
   abstract: true
 };*/
 

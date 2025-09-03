@@ -24,25 +24,25 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 	templateUrl: './riMaintenanceTraceableCodes.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ],  })
 export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit  {
-    fromState: string,
-    riMaintenanceTraceableCodesListGridContainer: string,
-    riMaintenanceTraceableCodesListGenericName: string,
-    currentTraceableCodesIndex: number,
-    commentsSaved: boolean,
-    riMaintenanceTraceableCodesListGridConfig: TipGridConfig<any>,
-    origTraceableCode: any,
-    editAccessBasedOnModuleSetup: boolean,
-    firstLoad: boolean,
-    qyeryButton: boolean,
-    editedTraceableCode: any,
-    stateParams: any,
-    editableTraceableCode: any,
-    gridHelper: GridHelper,
-    gridDataSource: TipGridDataSource<any>,
+    fromState: string;
+    riMaintenanceTraceableCodesListGridContainer: string;
+    riMaintenanceTraceableCodesListGenericName: string;
+    currentTraceableCodesIndex: number;
+    commentsSaved: boolean;
+    riMaintenanceTraceableCodesListGridConfig: TipGridConfig<any>;
+    origTraceableCode: any;
+    editAccessBasedOnModuleSetup: boolean;
+    firstLoad: boolean;
+    qyeryButton: boolean;
+    editedTraceableCode: any;
+    stateParams: any;
+    editableTraceableCode: any;
+    gridHelper: GridHelper;
+    gridDataSource: TipGridDataSource<any>;
     findFormLoaded:any;
    
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
@@ -204,7 +204,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
             superOnContentReady(e);
             if (this.domain.riMaintenanceTraceableCodesListData) {
             this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             })
             this.gridDataSource.applyFilterAndSortingChanges(e.component, {

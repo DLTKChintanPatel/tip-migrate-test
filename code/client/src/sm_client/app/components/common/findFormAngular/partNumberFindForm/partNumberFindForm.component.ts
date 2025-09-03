@@ -27,7 +27,7 @@ import { UserData } from 'src/sm_client/app/common/user/user';
         DxCheckBoxModule,
         FormsModule,
         FindFormComponent,
-        FindFormGridComponent,
+        FindFormGridComponent;
         FindFormButtonRowComponent
     ]
 })
@@ -40,18 +40,18 @@ export class PartNumberFindFormComponent implements AfterViewInit {
     params: any = {};
     partNumberMRUValues: string[] = [],
     commodityCodeMRUValues: string[] = [],
-    disableTraceBySerialNumber: boolean,
-    disableIntervalControlledItem: boolean,
-    disableAvailableForMtbf: boolean,
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: UserData,
-    messageDialogBoxService: MessageDialogBoxService,
+    disableTraceBySerialNumber: boolean;
+    disableIntervalControlledItem: boolean;
+    disableAvailableForMtbf: boolean;
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: UserData;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<GItemMaster> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
     auxillaryDataLoaded = false;
-    pnFindFormCustomStore: CustomStore,
+    pnFindFormCustomStore: CustomStore;
 	isExporting: boolean = false;
     @Input() modalClass: string = "modal";
     private readonly FIND_FORM_GRID_ROW_KEY: string = "partNumber";

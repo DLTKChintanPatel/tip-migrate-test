@@ -17,18 +17,18 @@ import { NavigationService } from '../../../../../services/navigation.service';
     templateUrl: './automaticSampling.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
 export class AutomaticSampling extends RiParametersCommonController implements OnInit, OnDestroy {
-    automaticSamplingService: AutomaticSamplingService,
-    angularDataService: AngularDataService,
-    domain: RiParametersDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    readOnly: boolean,
-    checkBoxes: string[],
+    automaticSamplingService: AutomaticSamplingService;
+    angularDataService: AngularDataService;
+    domain: RiParametersDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    readOnly: boolean;
+    checkBoxes: string[];
     dispRiNcBthHstOptions: { option: string; label: string; }[];
     srStatusNotifyOptions: { option: string; label: string; }[];
     riInitAutoLevelOptions: { label: string; level: string; }[];

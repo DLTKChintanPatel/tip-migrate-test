@@ -24,7 +24,7 @@ import { GWarehouse } from 'src/sm_client/app/common/dataservice/domain/gWarehou
         FindFormComponent,
         FindFormGridComponent,
         FormsModule,
-        DxCheckBoxModule,
+        DxCheckBoxModule;
         FindFormButtonRowComponent
     ]
 })
@@ -33,10 +33,10 @@ export class WarehouseFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<WarehouseFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

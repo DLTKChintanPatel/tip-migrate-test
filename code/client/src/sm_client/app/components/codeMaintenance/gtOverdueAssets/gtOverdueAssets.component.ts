@@ -29,16 +29,16 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,
-        FormsModule,
+        FormsModule;
         TipDownloadFileComponent
     ],  })
 export class GtOverdueAssets extends BaseComponentController implements OnInit, OnDestroy {
-    vari: any[],
-    siteCodeList: string[],
-    workCenterMRUValues: string[],
-    supplierMRUValues: string[],
+    vari: any[];
+    siteCodeList: string[];
+    workCenterMRUValues: string[];
+    supplierMRUValues: string[];
     record: QueryValues = {};
-    screenIsViewOnly: boolean,
+    screenIsViewOnly: boolean;
     reportType: ReportType = {};
 
     stockRoomLocFindForm = new LazyLoadedChildHelper<StockRoomLocFindFormComponent>();
@@ -243,7 +243,7 @@ export class GtOverdueAssets extends BaseComponentController implements OnInit, 
 }
 
 export type ReportType = {
-    value?: string,
+    value?: string;
     text?: string
 }
 

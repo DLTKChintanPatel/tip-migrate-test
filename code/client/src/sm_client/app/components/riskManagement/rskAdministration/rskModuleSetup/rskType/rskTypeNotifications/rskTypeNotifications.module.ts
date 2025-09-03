@@ -18,7 +18,7 @@ import { RskTypeNotificationsComponent } from "./rskTypeNotifications.component"
         CommonModule,
         FormsModule,
         RskTypeNotificationModule,
-        RskTypeEscalationModule,
+        RskTypeEscalationModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         RskTypeNotificationsComponent

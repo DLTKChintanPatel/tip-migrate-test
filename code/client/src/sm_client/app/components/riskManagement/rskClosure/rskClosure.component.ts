@@ -42,17 +42,17 @@ interface RskClosureApqRecord extends ExtendedRskRecord {
         TipQaUiComponent,
         TipInfoDrilldownComponent,
         DataSegmentFindFormComponent,
-        TipAdminUiDrawerComponent,
+        TipAdminUiDrawerComponent;
         TipZoomMemoFormComponent
     ]
 })
 export class RskClosureComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    rskRecord: RskClosureApqRecord,
-    generalView: TipQaUiElement[],
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    sortableOptionsGeneralView: TipUiSortableOptions,
-    closureAttachSettings: TipAttachmentSettings,
-    receiving: boolean,
+    rskRecord: RskClosureApqRecord;
+    generalView: TipQaUiElement[];
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsGeneralView: TipUiSortableOptions;
+    closureAttachSettings: TipAttachmentSettings;
+    receiving: boolean;
     updating: boolean;
     
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {

@@ -22,7 +22,7 @@ import { GenericCodeMaintenanceTabsModule } from "src/sm_client/app/components/c
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         AssetFamilyQueryModule, AssetFamilyListModule,

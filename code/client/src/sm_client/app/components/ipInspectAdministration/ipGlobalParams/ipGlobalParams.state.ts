@@ -8,7 +8,7 @@ import { IpGlobalParams } from "./ipGlobalParams.component";
 
     name: "app.ipglobalparams",
     url: "/ipglobalparams",
-    component: IpGlobalParams,
+    component: IpGlobalParams;
     abstract: true
   };*/
 

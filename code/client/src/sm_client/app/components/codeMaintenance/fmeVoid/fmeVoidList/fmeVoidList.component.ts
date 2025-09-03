@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class FmeVoidList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    fmeVoidListService: FmeVoidListService,
-    domain: FmeVoidDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    fmeVoidListService: FmeVoidListService;
+    domain: FmeVoidDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<FmeVoidDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(fmeVoidListService: FmeVoidListService, angularDataService: AngularDataService,
-        fmeVoidDomain: FmeVoidDomain,
+        fmeVoidDomain: FmeVoidDomain;
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("fmeVoidList", angularDataService, navigationService, fmeVoidDomain, tipSharedService);
 

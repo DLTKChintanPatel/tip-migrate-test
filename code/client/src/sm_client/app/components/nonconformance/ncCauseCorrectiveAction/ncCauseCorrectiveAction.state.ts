@@ -8,7 +8,7 @@ import { NcCauseCorrectiveActionComponent } from "./ncCauseCorrectiveAction.comp
 
   name: "app.nonconformance.nccausecorrectiveaction",
   url: "/nccausecorrectiveaction",
-  component: NcCauseCorrectiveActionComponent,
+  component: NcCauseCorrectiveActionComponent;
   params: {
     "reverse":        false,
     "autoDisplayPopup84": false,

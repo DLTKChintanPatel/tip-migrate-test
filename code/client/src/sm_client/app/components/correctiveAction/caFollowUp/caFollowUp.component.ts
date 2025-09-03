@@ -45,15 +45,15 @@ import { TIP_POPUP_IDS } from 'src/sm_client/app/components/common/enums-angular
 	templateUrl: './caFollowUp.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         TipAttachmentBarComponent,        TipZoomMemoFormComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]    
 })
 export class CaFollowUpComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any,
-	caRecord: ExtendedCaRecord,
+	stateParams: any;
+	caRecord: ExtendedCaRecord;
 	currentLetterScope: { currentNumber?: number; letterHighest?: string; } = { "currentNumber": 0, "letterHighest": "A" };
 	canEditWithoutReverse: boolean = false,
 	canEditThisStatus: boolean = false,
@@ -62,32 +62,32 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	deleteTaskplanData: boolean = false,
 	isCreateApprovalGroup: boolean = false,
 	userAcceptedClientWarnings: boolean = false,
-	disStdTextElement: any,
-	sortableOptionsFollowUpView: TipUiSortableOptions,
-	sortableOptionsReinspectionResultView: TipUiSortableOptions,
-	sortableOptionsEffectivityView: TipUiSortableOptions,
-	sortableOptionsD6PermanentCorrectiveView: TipUiSortableOptions,
-	sortableOptionsPopupView: TipUiSortableOptions,
+	disStdTextElement: any;
+	sortableOptionsFollowUpView: TipUiSortableOptions;
+	sortableOptionsReinspectionResultView: TipUiSortableOptions;
+	sortableOptionsEffectivityView: TipUiSortableOptions;
+	sortableOptionsD6PermanentCorrectiveView: TipUiSortableOptions;
+	sortableOptionsPopupView: TipUiSortableOptions;
 	standardTextGridContainer: string = 'standardTextGridContainer',
-	standardTextGridConfig: TipGridConfig<GStandardText>,
-	standardTextGridData: GStandardText[],
-	savedDataWarningMsgs: any[],
-	followupAttachSettings: TipAttachmentSettings,
-	standardTextAttachSettings: TipAttachmentSettings,
+	standardTextGridConfig: TipGridConfig<GStandardText>;
+	standardTextGridData: GStandardText[];
+	savedDataWarningMsgs: any[];
+	followupAttachSettings: TipAttachmentSettings;
+	standardTextAttachSettings: TipAttachmentSettings;
 	followUpView: TipQaUiElement[] = [],
 	reinspectionResultView: TipQaUiElement[] = [],
 	effectivityView: TipQaUiElement[] = [],
 	d6PermanentCorrectiveView: TipQaUiElement[] = [],
-	thisContext: any,
+	thisContext: any;
 	lookUp: {};
-	folStdTextElement: any,
-	caFlwUpPrevStatus: any,
-	hasTaskPlans: boolean,
-	caRecordOrig: ExtendedCaRecord,
-	standardTextModalValue: string,
-    standardTextAttachTemplate: number,
-	continueWithoutSaving: boolean,
-	prevFollowUpAttachGrp: number,
+	folStdTextElement: any;
+	caFlwUpPrevStatus: any;
+	hasTaskPlans: boolean;
+	caRecordOrig: ExtendedCaRecord;
+	standardTextModalValue: string;
+    standardTextAttachTemplate: number;
+	continueWithoutSaving: boolean;
+	prevFollowUpAttachGrp: number;
     comingfromProcess: boolean = false;
 
 	@ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
@@ -1623,8 +1623,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
         this.domain.infoDrillDown.loadComponent().then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
-                    drilldownValue: drilldownValue,
-                    drilldownValue2: drilldownValue2,
+                    drilldownValue: drilldownValue;
+                    drilldownValue2: drilldownValue2;
                     businessUnit: this.userData.businessUnit
                 });
             });

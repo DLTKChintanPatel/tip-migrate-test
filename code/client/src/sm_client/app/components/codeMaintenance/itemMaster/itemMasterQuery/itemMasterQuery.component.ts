@@ -54,7 +54,7 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 
 type cureType = {
-    displayValue: string,
+    displayValue: string;
     displayKey: string
 }
 
@@ -65,32 +65,32 @@ type cureType = {
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule,
+        FormsModule;
         TipZoomMemoFormComponent
     ]
 })
 export class ItemMasterQuery extends ItemMasterCommonController implements OnInit, OnDestroy {
-    domain: ItemMasterDomain,
+    domain: ItemMasterDomain;
     itemMasterQueryService: ItemMasterQueryService;
 
-    cureTypeArray: cureType[],
+    cureTypeArray: cureType[];
     mslLevelArray: TipQaDropDownSelectOptions[] = this.getMslLevelObjectArray();
     partTypeArray: TipQaDropDownSelectOptions[] = this.getPartTypeObjectArray();
-    handlingEnter: boolean,
+    handlingEnter: boolean;
     itemMasterdata: GetItemMasterQueryResponseDTO;
 
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    sortableOptionsGeneralView: TipUiSortableOptions,
-    sortableOptionsRevisionView: TipUiSortableOptions,
-    sortableOptionsDurationView: TipUiSortableOptions,
-    sortableOptionsTraceView: TipUiSortableOptions,
-    sortableOptionsExtraView: TipUiSortableOptions,
-    sortableOptionsTemperatureControlView: TipUiSortableOptions,
-    sortableOptionsRiPlanningView: TipUiSortableOptions,
-    sortableOptionsSoftwareTypeView: TipUiSortableOptions,
-    sortableOptionsItemTypeView: TipUiSortableOptions,
-    sortableOptionsExportView: TipUiSortableOptions,
-    sortableOptionsSnControlView: TipUiSortableOptions,
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsGeneralView: TipUiSortableOptions;
+    sortableOptionsRevisionView: TipUiSortableOptions;
+    sortableOptionsDurationView: TipUiSortableOptions;
+    sortableOptionsTraceView: TipUiSortableOptions;
+    sortableOptionsExtraView: TipUiSortableOptions;
+    sortableOptionsTemperatureControlView: TipUiSortableOptions;
+    sortableOptionsRiPlanningView: TipUiSortableOptions;
+    sortableOptionsSoftwareTypeView: TipUiSortableOptions;
+    sortableOptionsItemTypeView: TipUiSortableOptions;
+    sortableOptionsExportView: TipUiSortableOptions;
+    sortableOptionsSnControlView: TipUiSortableOptions;
     sortableOptionsPrvntWoCloseView: TipUiSortableOptions;
 
     durationView: TipQaUiElement[] = [];
@@ -110,12 +110,12 @@ export class ItemMasterQuery extends ItemMasterCommonController implements OnIni
     itemmasteruiconfigdomain: ItemMasterUiConfigDomain; /// this need to update after migrate AC > Security Group TWJ-8949;
     acsecuritygroupdomain: AcSecurityGroupDomain; /// this need to update after migrate AC > Security Group;
 
-    isScreenReadOnly: boolean,
-    receiving: boolean,
+    isScreenReadOnly: boolean;
+    receiving: boolean;
     stateInfoService: StateInfoService;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    vari: any[],
+    vari: any[];
     zoomElement: TipQaUiElement;
 
     @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {

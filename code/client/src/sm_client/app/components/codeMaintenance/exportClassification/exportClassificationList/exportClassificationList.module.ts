@@ -6,7 +6,7 @@ import {ExportClassificationList} from './exportClassificationList.component';
 
 @NgModule({
     imports: [
-        GridModule,
+        GridModule;
         ExportClassificationList]
 })
 class ExportClassificationListModule { }

@@ -50,36 +50,36 @@ export class SourceNcCriteriaSelectService {
         let columns: TipGridColumn[] = [
             {
                 caption: 'Serial Number',
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: "center",
                 dataField: 'serialNumber',
-                sortIndex: 0,
+                sortIndex:  0;
                 sortOrder: "asc",
                 // visible: this.isSerialized
             }, {
                 caption: 'Criteria Code',
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: "center",
                 dataField: 'critCode',
-                sortIndex: 1,
+                sortIndex:  1;
                 sortOrder: "asc"
             }, {
                 caption: 'Description',
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: "center",
                 dataField: 'critDesc'
             }, {
                 caption: 'Quantity',
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: "center",
                 dataField: 'failQty'
             }, {
                 caption: 'Defect Code',
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: "center",
                 dataField: 'defectCode'

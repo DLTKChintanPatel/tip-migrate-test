@@ -22,7 +22,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
     templateUrl: './riAssociatedSubTierSuppliersListing.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
@@ -31,15 +31,15 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
     @Input() lang: any;
     @Output() cancelfunction= new EventEmitter<any>();
     @Output() okfunction= new EventEmitter<any>();
-    assocaitedSubTierSuppliersGridConfig: TipGridConfig<any>,
-    associatedSubTierSuppliersGridContainer: string,
-    associatedSubTierSuppliersGridGenericName: string,
-    isCreatingNewRecord: boolean,
-    allValidSupplier: any[],
-    screenName: string,
-    selectedSubTierRecordIndex: number,
-    selectedSubTierRecord: any,
-    id: number,
+    assocaitedSubTierSuppliersGridConfig: TipGridConfig<any>;
+    associatedSubTierSuppliersGridContainer: string;
+    associatedSubTierSuppliersGridGenericName: string;
+    isCreatingNewRecord: boolean;
+    allValidSupplier: any[];
+    screenName: string;
+    selectedSubTierRecordIndex: number;
+    selectedSubTierRecord: any;
+    id: number;
     isFirstTime: boolean;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>()

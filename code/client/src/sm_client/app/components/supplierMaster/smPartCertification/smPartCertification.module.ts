@@ -23,7 +23,7 @@ import { PartNumberFindFormModule } from "src/sm_client/app/components/common/fi
         GridModule,
         DxHtmlEditorModule,
         TipAttachmentBarModule,
-        PartNumberFindFormModule,
+        PartNumberFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

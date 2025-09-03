@@ -18,16 +18,16 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     GenericCodeMaintenanceFormViewComponent,
-    FormsModule,
+    FormsModule;
     CommonModule
   ]
 })
 export class IndustrialSecurityClassificationFormView extends BaseComponentController {
-    angularDataService: AngularDataService,
-    domain: IndustrialSecurityClassificationDomain,
-    navigationService: NavigationService,
-    record: GtIndustrialSecClassResponseDTO,
-    vari: any[],
+    angularDataService: AngularDataService;
+    domain: IndustrialSecurityClassificationDomain;
+    navigationService: NavigationService;
+    record: GtIndustrialSecClassResponseDTO;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

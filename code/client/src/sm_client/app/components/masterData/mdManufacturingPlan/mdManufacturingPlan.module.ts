@@ -29,7 +29,7 @@ import { MdManufacturingPlanSpecificInstructionsModule } from './mdManufacturing
         CommonModule,
         FormsModule,
         TipTrimSpaceModule,
-        GridModule,
+        GridModule;
         //child modules
         MdManufacturingPlanListModule,
         MdManufacturingPlanFormViewModule,

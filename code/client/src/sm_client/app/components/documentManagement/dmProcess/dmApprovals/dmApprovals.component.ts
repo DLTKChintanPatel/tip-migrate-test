@@ -45,31 +45,31 @@ export type changeApprType = {
         CommonModule,
         DxHtmlEditorModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         TipAttachmentBarComponent
     ]
 })
 export class DmApprovals extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-	stateName: string,
-	dmApprovalsGridContainer: string,
-	todayDate: Date,
-	internalUser: boolean,
-	dmApprovalsgridCanEdit: boolean,
-	changeAppr: changeApprType,
-	nextOrder: number,
-	commentsAttachSettings: TipAttachmentSettings,
-	updatecommentsAttachSettings: TipAttachmentSettings,
-	isStatusViewOnly: boolean,
-	selectedRowData: DmAppr,
-	selectedRowIndex: number,
-	addApprovalGrp: boolean,
-	showInvalidLogin: boolean,
-	descriptionText: string,
-	memoChanged: boolean,
-	descriptionTextUpdate: string,
-	currentRevision: string,
-	dmApprovalsGridConfig: TipGridConfig<DmAppr>,
-    gridHelper: GridHelper,
+	stateName: string;
+	dmApprovalsGridContainer: string;
+	todayDate: Date;
+	internalUser: boolean;
+	dmApprovalsgridCanEdit: boolean;
+	changeAppr: changeApprType;
+	nextOrder: number;
+	commentsAttachSettings: TipAttachmentSettings;
+	updatecommentsAttachSettings: TipAttachmentSettings;
+	isStatusViewOnly: boolean;
+	selectedRowData: DmAppr;
+	selectedRowIndex: number;
+	addApprovalGrp: boolean;
+	showInvalidLogin: boolean;
+	descriptionText: string;
+	memoChanged: boolean;
+	descriptionTextUpdate: string;
+	currentRevision: string;
+	dmApprovalsGridConfig: TipGridConfig<DmAppr>;
+    gridHelper: GridHelper;
     previousMemoAttachement: number;
     @ViewChild('dmApprovalsGrid') dataGrid: GridComponent;
     @ViewChild("dmApprovalsAttachment") dmApprovalsAttachmentComponent: TipAttachmentBarComponent;

@@ -14,20 +14,20 @@ export type ChangeDispositionDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class ChangeDispositionDomain extends EventQueueService<ChangeDispositionDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<CmChangeDisposition, ChangeDispositionDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (CmChangeDisposition) [],
-    recordEdited: boolean,
-    currentSelectedRecord: CmChangeDisposition,
+    recordEdited: boolean;
+    currentSelectedRecord: CmChangeDisposition;
     originalGridData: (CmChangeDisposition) [],
-    newRecord: boolean,
-    queryData: ChangeDispositionQueryData,
-    userData: ChangeDispositionQueryData,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    newRecord: boolean;
+    queryData: ChangeDispositionQueryData;
+    userData: ChangeDispositionQueryData;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -48,11 +48,11 @@ export class ChangeDispositionDomain extends EventQueueService<ChangeDisposition
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -159,11 +159,11 @@ export class ChangeDispositionDomain extends EventQueueService<ChangeDisposition
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
     }

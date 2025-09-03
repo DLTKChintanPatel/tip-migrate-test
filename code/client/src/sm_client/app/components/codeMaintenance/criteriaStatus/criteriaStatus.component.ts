@@ -20,16 +20,16 @@ import { CriteriaStatusDeleteOrReactivateRequestDTO } from 'src/sm_client/app/co
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ],  })
 export class CriteriaStatus extends CriteriaStatusCommonController implements OnInit, OnDestroy{
-    criteriaStatusService: CriteriaStatusService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CriteriaStatusDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    criteriaStatusService: CriteriaStatusService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CriteriaStatusDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     readOnly: boolean;
 
     constructor(criteriaStatusService: CriteriaStatusService, angularDataService: AngularDataService,

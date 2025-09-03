@@ -24,7 +24,7 @@ import { ProjectToNcrApprovalRelationResult } from './projectToNcrApprovalRelati
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceFormViewModule,
         LoginIdFindFormModule,
-        GridModule,
+        GridModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ProjectToNcrApprovalRelationResult

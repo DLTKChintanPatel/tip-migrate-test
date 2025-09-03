@@ -16,7 +16,7 @@ import { IpGlobalParamsHistory } from './ipGlobalParamsHistory/ipGlobalParamsHis
 const routes: Routes = [
   {
     path: '',
-    component: IpGlobalParams,
+    component: IpGlobalParams;
     children: [
       {
         path: '',
@@ -25,7 +25,7 @@ const routes: Routes = [
       },
       {
         path: 'params',
-        component: IpGlobalParams,
+        component: IpGlobalParams;
         data: { 
           title: 'IP Global Parameters',
           breadcrumb: 'Parameters'
@@ -33,7 +33,7 @@ const routes: Routes = [
       },
       {
         path: 'history',
-        component: IpGlobalParamsHistory,
+        component: IpGlobalParamsHistory;
         data: { 
           title: 'IP Global Parameters History',
           breadcrumb: 'History'

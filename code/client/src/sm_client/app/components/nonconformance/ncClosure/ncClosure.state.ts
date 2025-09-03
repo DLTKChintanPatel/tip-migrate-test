@@ -8,7 +8,7 @@ import { NcClosureComponent } from "./ncClosure.component";
 
   name: "app.nonconformance.ncclosure",
   url: "/ncclosure",
-  component: NcClosureComponent,
+  component: NcClosureComponent;
   params: {
     "reverse":           false,
     "currentNumber":     null,

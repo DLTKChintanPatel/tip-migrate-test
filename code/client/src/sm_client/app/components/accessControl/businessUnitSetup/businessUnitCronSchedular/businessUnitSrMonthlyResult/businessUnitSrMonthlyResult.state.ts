@@ -8,7 +8,7 @@ import { BusinessUnitSrMonthlyResultComponent } from "./businessUnitSrMonthlyRes
 
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitsrmonthlyresult',
     url: '/businessunitsrmonthlyresult',
-    component: BusinessUnitSrMonthlyResultComponent,
+    component: BusinessUnitSrMonthlyResultComponent;
     abstract: true
 }*/
 

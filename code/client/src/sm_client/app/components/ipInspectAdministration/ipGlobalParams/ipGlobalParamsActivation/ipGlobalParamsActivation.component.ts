@@ -12,7 +12,7 @@ import { IpGlobalParamsActivationService } from "./ipGlobalParamsActivation.serv
     templateUrl: './ipGlobalParamsActivation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })

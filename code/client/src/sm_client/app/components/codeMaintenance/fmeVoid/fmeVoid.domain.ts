@@ -16,20 +16,20 @@ export type FmeVoidDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class FmeVoidDomain extends EventQueueService<FmeVoidDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<FmeVoidDTO, FmeVoidDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (FmeVoidDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: FmeVoidDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: FmeVoidDTO;
     originalGridData: (FmeVoidDTO) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean;};
     userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData;
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -167,11 +167,11 @@ export class FmeVoidDomain extends EventQueueService<FmeVoidDomainEventTypes, an
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }

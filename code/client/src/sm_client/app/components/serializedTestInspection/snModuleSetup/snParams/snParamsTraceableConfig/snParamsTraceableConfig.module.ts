@@ -15,7 +15,7 @@ import { SnParamsTraceableConfigDetailsModule } from "./snParamsTraceableConfigD
     imports: [
         CommonModule,
         FormsModule,
-        SnParamsTraceableConfigDetailsModule,
+        SnParamsTraceableConfigDetailsModule;
         // SnParamsTraceableConfigReportModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([

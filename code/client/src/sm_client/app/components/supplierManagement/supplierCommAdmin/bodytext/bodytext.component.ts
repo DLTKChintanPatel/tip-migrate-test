@@ -13,7 +13,7 @@ import {SupplierCommAdminCommonController} from "../supplierCommAdminCommon.cont
     templateUrl: './bodytext.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxHtmlEditorModule,        FormsModule
     ],})
 export class Bodytext extends SupplierCommAdminCommonController implements OnInit, OnDestroy, AfterViewInit {

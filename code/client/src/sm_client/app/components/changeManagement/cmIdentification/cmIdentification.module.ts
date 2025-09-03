@@ -47,7 +47,7 @@ import { TipValidationTypeInfoModule } from "src/sm_client/app/components/tipBas
         SupplierFindFormModule,
         TipZoomMemoFormModule,
         DataSegmentFindFormModule,
-        TipInfoDrilldownModule,
+        TipInfoDrilldownModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

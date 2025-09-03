@@ -15,7 +15,7 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
     imports: [
         CommonModule,
         FormsModule,
-        GridModule,
+        GridModule;
         //child modules
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([

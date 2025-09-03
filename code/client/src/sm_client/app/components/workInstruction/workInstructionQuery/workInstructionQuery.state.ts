@@ -9,9 +9,9 @@ import { WorkInstructionQueryComponent } from "./workInstructionQuery.component"
 
   name: "app.workinstruction.workinstructionquery",
   url: "/workInstructionQuery",
-  component: WorkInstructionQueryComponent,
+  component: WorkInstructionQueryComponent;
   params: {
-    module: null,
+    module: null;
     data: null
   }
 };*/

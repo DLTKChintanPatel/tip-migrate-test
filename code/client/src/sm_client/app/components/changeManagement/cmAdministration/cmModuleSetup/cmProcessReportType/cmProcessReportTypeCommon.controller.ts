@@ -11,10 +11,10 @@ import * as lodash from 'lodash';
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 export class CmProcessReportTypeCommonController extends BaseComponentController {
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CmProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CmProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     constructor(name, angularDataService: AngularDataService, cmProcessReportTypeDomain: CmProcessReportTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {

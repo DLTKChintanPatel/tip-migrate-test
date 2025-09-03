@@ -41,29 +41,29 @@ import {firstValueFrom} from "../../../../../utils/observableUtils";
         LocationFindFormComponent,
         ProjectFindFormComponent,
         ContractFindFormComponent,
-        CustomerFindFormComponent,
+        CustomerFindFormComponent;
         TipZoomMemoFormComponent
     ]
 })
 export class InternalCustSerialNumRelFormView extends InternalCustSerialNumRelCommonController implements OnInit, OnDestroy,AfterViewInit {
-    domain: InternalCustSerialNumRelDomain,
-    internalCustSerialNumRelFormViewService: internalCustSerialNumRelFormViewService,
-    historyListGenericName: string,
+    domain: InternalCustSerialNumRelDomain;
+    internalCustSerialNumRelFormViewService: internalCustSerialNumRelFormViewService;
+    historyListGenericName: string;
     historyListGridContainer:string;
     LocationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
     internalCustSerialNumRelViewOnly: boolean;
     findFormParams = "SN";
-    customerNumberMRUValues: any,
-    internalCustSnRelHistoryListGridHelper: GridHelper,
-    internalCustSnRelHistoryListGridConfig: TipGridConfig<GSerialAssignAudit>,
-    historyList: GSerialAssignAudit[],
-    currentAuditTrailSelectedRow: any,
-    snAttachmentSettings: TipAttachmentSettings,
-    snAuditTrailAttachmentSettings: TipAttachmentSettings,
-    stdTextElement: any,
-    stdAuditTrailTextElement: any,
-    snComments: string,
-    snAuditTrailComments: string,
+    customerNumberMRUValues: any;
+    internalCustSnRelHistoryListGridHelper: GridHelper;
+    internalCustSnRelHistoryListGridConfig: TipGridConfig<GSerialAssignAudit>;
+    historyList: GSerialAssignAudit[];
+    currentAuditTrailSelectedRow: any;
+    snAttachmentSettings: TipAttachmentSettings;
+    snAuditTrailAttachmentSettings: TipAttachmentSettings;
+    stdTextElement: any;
+    stdAuditTrailTextElement: any;
+    snComments: string;
+    snAuditTrailComments: string;
     fromModule:string;
 
     @ViewChild("commentsAttachment") internalCustRelAttachments: TipAttachmentBarComponent;

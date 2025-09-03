@@ -39,14 +39,14 @@ import { CommonModule } from '@angular/common';
     LocationFindFormComponent,
     SupplierFindFormComponent,
     PartNumberFindFormComponent,
-    ProcessFindFormComponent,
+    ProcessFindFormComponent;
     TipInfoDrilldownComponent
   ]
   })
 export class AmSpecificCriteria extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy{
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: AmSpecificCriteriaDomain,
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AmSpecificCriteriaDomain;
     navigationService: NavigationService;
     processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
     @ViewChild(ProcessFindFormComponent) set processFindFormInit(e: ProcessFindFormComponent) {

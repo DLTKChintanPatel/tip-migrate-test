@@ -37,7 +37,7 @@ import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMast
     templateUrl: './RIInitiation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
@@ -45,22 +45,22 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     @Input() lang: any;
     @Output() okfunction= new EventEmitter<any>();
     @Output() RIInitiationClickCancel= new EventEmitter<any>();
-    parentScope: RIInitiation,
-    modalHeader: string,
-    headerList: any,
-    inspectionTypeList: any,
-    savedManufacturer: string,
+    parentScope: RIInitiation;
+    modalHeader: string;
+    headerList: any;
+    inspectionTypeList: any;
+    savedManufacturer: string;
     inspectionParams: any = {};
-    okOrCancelClickedInInitiationModal: boolean,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    criticalView: TipQaUiElement[],
-    receiving: boolean,
-    transactList: RiTransactDTO[],
-    isFieldsReadOnly: boolean,
-    oldIitype: string,
-    oldIiType: string,
-    originalTransactList: RiTransactDTO[],
-    defaultInspectionTypeSet: boolean,
+    okOrCancelClickedInInitiationModal: boolean;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    criticalView: TipQaUiElement[];
+    receiving: boolean;
+    transactList: RiTransactDTO[];
+    isFieldsReadOnly: boolean;
+    oldIitype: string;
+    oldIiType: string;
+    originalTransactList: RiTransactDTO[];
+    defaultInspectionTypeSet: boolean;
     itemMasterData: ItemMasterDTO;
     @ViewChild('riinitiationmodal', { static: false }) riinitiationmodal: ElementRef;
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
@@ -334,7 +334,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 }).catch((error) => {
                     // Save failed - user saw error dialog, reject to keep modal open
                     console.log("❌ [Initiation] Transact data save failed:", {
-                        error: error,
+                        error: error;
                         timestamp: new Date().toISOString();
                     });
                     reject(error);
@@ -1087,7 +1087,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         $("#" + modalId).on("hide.bs.modal", () => {
             console.log("⚠️ [RIInitiation] Modal hide event triggered", {
                 timestamp: new Date().toISOString(),
-                modalId: modalId,
+                modalId: modalId;
                 okOrCancelClicked: this.okOrCancelClickedInInitiationModal,
                 isInitiationStarted: this.domain.isInitiationStarted,
                 willCallCancelChanges: !this.okOrCancelClickedInInitiationModal && !this.domain.isInitiationStarted

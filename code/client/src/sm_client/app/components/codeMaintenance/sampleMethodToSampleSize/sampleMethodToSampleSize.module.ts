@@ -17,7 +17,7 @@ import { SampleMethodToSampleSizeQueryModule } from './sampleMethodToSampleSizeQ
 
 @NgModule({
     imports: [
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately
         FormsModule,
         // MIGRATION: Angular Router will be configured separately

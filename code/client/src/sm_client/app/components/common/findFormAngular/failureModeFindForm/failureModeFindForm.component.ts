@@ -20,7 +20,7 @@ import { FmeFailureMode } from 'src/sm_client/app/common/dataservice/domain/fmeF
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent,        
+        FindFormButtonRowComponent;
         FormsModule
     ]
 })
@@ -29,11 +29,11 @@ export class FailureModeFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<FailureModeFindFormEvent>();
     multiSelect: boolean = false;
-    findForm: FailureModeFindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
-    failureModeMRUValues: string[],
+    findForm: FailureModeFindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    failureModeMRUValues: string[];
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

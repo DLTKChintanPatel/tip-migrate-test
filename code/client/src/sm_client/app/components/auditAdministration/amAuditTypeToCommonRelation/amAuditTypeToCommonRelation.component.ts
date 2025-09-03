@@ -21,14 +21,14 @@ import { FormsModule } from '@angular/forms';
         CommonModule,
         FormsModule,
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
     ]
   })
 export class AmAuditTypeToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
-    amAuditTypeToCommonRelationService: AmAuditTypeToCommonRelationService,
-    angularDataService: AngularDataService,
-    vari: any[],
+    amAuditTypeToCommonRelationService: AmAuditTypeToCommonRelationService;
+    angularDataService: AngularDataService;
+    vari: any[];
     domain: AmAuditTypeToCommonRelationDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

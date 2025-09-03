@@ -21,7 +21,7 @@ import { QueryBuilderModule } from "src/sm_client/app/components/tipBasicCompone
         GridModule,
         AssetNumberFindFormModule,
         PartNumberFindFormModule,
-        QueryBuilderModule,
+        QueryBuilderModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // No component found
     ]

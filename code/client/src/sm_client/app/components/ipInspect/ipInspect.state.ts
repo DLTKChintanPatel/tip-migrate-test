@@ -8,7 +8,7 @@ import { IpInspectComponent } from "./ipInspect.component";
 
   name: "app.ipinspect",
   url: "/ipinspect",
-  component: IpInspectComponent,
+  component: IpInspectComponent;
   abstract: true
 };*/
 

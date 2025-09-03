@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [
         GenericCodeMaintenanceComponent, 
         FormsModule, 
-        GenericCodeMaintenanceQueryComponent,
+        GenericCodeMaintenanceQueryComponent;
     GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class SfeWorkOrderPriorityQuery extends BaseComponentController implements OnInit, OnDestroy {
-    sfeWorkOrderPriorityQueryService: SfeWorkOrderPriorityQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: SfeWorkOrderPriorityDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    sfeWorkOrderPriorityQueryService: SfeWorkOrderPriorityQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: SfeWorkOrderPriorityDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

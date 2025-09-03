@@ -12,13 +12,13 @@ import { IpGlobalParamsDefaultService } from "./ipGlobalParamsDefault.service";
     templateUrl: './ipGlobalParamsDefault.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })
 export class IpGlobalParamsDefault extends IpGlobalParamsController implements OnInit, OnDestroy {
 
-  ipGlobalParamsDefaultService: IpGlobalParamsDefaultService,
+  ipGlobalParamsDefaultService: IpGlobalParamsDefaultService;
   domain: IpGlobalParamsDomain;
 
   constructor(ipGlobalParamsCriteriaService: IpGlobalParamsDefaultService, domain: IpGlobalParamsDomain, tipSharedService: TipSharedService, ipGlobalParamsService: IpGlobalParamsService) {

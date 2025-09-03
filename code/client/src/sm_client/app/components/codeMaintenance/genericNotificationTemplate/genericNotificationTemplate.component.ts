@@ -33,7 +33,7 @@ interface ModGNotificationTemplate extends GNotificationTemplate {
     standalone: true,
     imports: [
         CommonModule,
-        DxHtmlEditorModule,
+        DxHtmlEditorModule;
         FormsModule
     ]
 })
@@ -42,18 +42,18 @@ export class GenericNotificationTemplate extends BaseComponentController impleme
     @Input() moduleType: string;
     @Input() readOnly: boolean;
 
-    currentSelectedTemplate: ModGNotificationTemplate,
-    templateList: ModGNotificationTemplate[],
+    currentSelectedTemplate: ModGNotificationTemplate;
+    templateList: ModGNotificationTemplate[];
     insertFieldList: {displayKey: string , displayValue: string}[];
-    recordEdited: boolean,
-    newRecord: boolean,
-    contentEdited: boolean,
-    editorOptions: Properties,
-    currentFocusElement: string,
-    selectedField: string,
-    template: ModGNotificationTemplate,
-    notificationTemplate: ModGNotificationTemplate,
-    myValue: number,
+    recordEdited: boolean;
+    newRecord: boolean;
+    contentEdited: boolean;
+    editorOptions: Properties;
+    currentFocusElement: string;
+    selectedField: string;
+    template: ModGNotificationTemplate;
+    notificationTemplate: ModGNotificationTemplate;
+    myValue: number;
     memoLoading: boolean;
 
     @ViewChild("templateEditorContainer") templateEditor: DxHtmlEditorComponent;

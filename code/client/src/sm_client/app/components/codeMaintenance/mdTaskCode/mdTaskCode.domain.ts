@@ -15,20 +15,20 @@ export type MdTaskCodeDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GTaskCode, MdTaskCodeDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GTaskCode) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GTaskCode,
+    recordEdited: boolean;
+    currentSelectedRecord: GTaskCode;
     originalGridData: (GTaskCode) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: queryDataType = {usingChildren: false}; //Add properties, or create a separate type for queryData
-    userData: queryDataType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    userData: queryDataType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     // app.controller not migrated, hard coding to mock coming from DM until migration of app.controller is complete. MUST BE REMOVED UPON FULL MIGRATION.
@@ -51,14 +51,14 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         // Hardcoding until App controller is migrated. check clearQueryData() below for more information.
         this.queryData.appliesToDM = true;
         
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData.appliesToDM = true;
@@ -175,11 +175,11 @@ export class MdTaskCodeDomain extends EventQueueService<MdTaskCodeDomainEventTyp
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
 

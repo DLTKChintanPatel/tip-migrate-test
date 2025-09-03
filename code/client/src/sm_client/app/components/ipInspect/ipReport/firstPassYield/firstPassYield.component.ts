@@ -44,17 +44,17 @@ interface QueryParamsType extends IpFirstPassYieldReportRequestDTO {
         CommodityFindFormComponent,
         PartGroupFindFormComponent,
         LocationFindFormComponent,
-        ProjectFindFormComponent,
+        ProjectFindFormComponent;
         ProgramFindFormComponent
     ],})
 export class FirstPassYield extends BaseComponentController implements OnInit, OnDestroy {
-  workOrderMRUValues: string[],
-  partNumberMRUValues: string[],
-  workCenterMRUValues: string[],
-  commodityCodeMRUValues: string[],
-  params: QueryParamsType,
+  workOrderMRUValues: string[];
+  partNumberMRUValues: string[];
+  workCenterMRUValues: string[];
+  commodityCodeMRUValues: string[];
+  params: QueryParamsType;
   operationFindFormParams: any = {
-        unsetAll: true,
+        unsetAll: true;
         appliesTo: "APPLIES_TO_IP"
   };
 

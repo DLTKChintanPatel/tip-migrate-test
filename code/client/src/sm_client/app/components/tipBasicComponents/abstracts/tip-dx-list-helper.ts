@@ -25,17 +25,17 @@ export type CommonToolbarConfig = {
 }
 
 export class TipDxListHelper {
-    container: string,
-    genericConfigName: string,
-    lang: any,
-    configList: any[],
+    container: string;
+    genericConfigName: string;
+    lang: any;
+    configList: any[];
     configListMap: Map<number, any>;
-    userData: any,
-    selectBoxInstance: dxSelectBox,
-    securityGroups: any,
-    selectedLayoutConfig: any,
+    userData: any;
+    selectBoxInstance: dxSelectBox;
+    securityGroups: any;
+    selectedLayoutConfig: any;
     instance: dxDataGrid | dxTreeList | dxPivotGrid,
-    warningMessage: string,
+    warningMessage: string;
     selectedGridColumnsWithOriginalOrder: any;
     
     // MEMORY LEAK FIX: Track all subscriptions for proper cleanup

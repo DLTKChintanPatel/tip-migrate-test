@@ -18,18 +18,18 @@ import { WorkCenterFormViewService } from './workCenterFormView.service';
     templateUrl: './workCenterFormView.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ],  })
 export class WorkCenterFormView extends WorkCenterCommonController implements OnInit, OnDestroy {
-    workCenterFormViewService: WorkCenterFormViewService,
-    dataSerice: AngularDataService,
-    domain: WorkCenterDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    workCenterMRUValues: any,
-    record: GWorkCenter,
-    newRecord: GWorkCenter,
+    workCenterFormViewService: WorkCenterFormViewService;
+    dataSerice: AngularDataService;
+    domain: WorkCenterDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    workCenterMRUValues: any;
+    record: GWorkCenter;
+    newRecord: GWorkCenter;
     readOnly: boolean;
 
     constructor(workCenterFormViewService: WorkCenterFormViewService, angularDataService: AngularDataService, workCenterDomain: WorkCenterDomain,
@@ -80,8 +80,8 @@ export class WorkCenterFormView extends WorkCenterCommonController implements On
 
     setCurrentRecord() {
         this.newRecord = {
-            workCenter: null,
-            wcDesc: null,
+            workCenter: null;
+            wcDesc: null;
             businessUnit: this.userData.businessUnit
         };
         if (this.domain.newRecord) {

@@ -19,7 +19,7 @@ const AGENT_OPTION_KEY = 'TLaborDataSyncOptions.Data';
     templateUrl: "./options.html",
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })

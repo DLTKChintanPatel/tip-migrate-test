@@ -43,7 +43,7 @@ export class CaTypeRelCorrectiveActionService implements RelationTabServiceInter
                 alignment: 'center',
                 dataField: 'correctLongDesc',
                 caption: lang.DESCRIPTION,
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
@@ -51,7 +51,7 @@ export class CaTypeRelCorrectiveActionService implements RelationTabServiceInter
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang.ORIGINATING_BUSINESS_UNIT,
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {

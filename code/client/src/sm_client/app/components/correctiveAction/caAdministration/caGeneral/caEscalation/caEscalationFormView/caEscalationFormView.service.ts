@@ -12,7 +12,7 @@ import { CaEscalationDomain } from '../caEscalation.domain';
     providedIn: 'root'
 })
 export class CaEscalationFormViewService {
-    angularDataService: AngularDataService,
+    angularDataService: AngularDataService;
     domain: CaEscalationDomain;
 
     constructor(angularDataService: AngularDataService, caEscalationDomain: CaEscalationDomain) {

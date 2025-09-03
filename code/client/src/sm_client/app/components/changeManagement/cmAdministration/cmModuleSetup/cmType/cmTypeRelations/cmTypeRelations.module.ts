@@ -18,7 +18,7 @@ import { CmTypeRelTaskPlanTemplateModule } from './cmTypeRelTaskPlanTemplate/cmT
         CmTypeRelApprovalGroupModule,
         CmTypeRelTaskPlanTemplateModule,
         CmTypeRelProcessReportModule,
-        CmTypeRelCaTypeModule,
+        CmTypeRelCaTypeModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         CmTypeRelationsComponent

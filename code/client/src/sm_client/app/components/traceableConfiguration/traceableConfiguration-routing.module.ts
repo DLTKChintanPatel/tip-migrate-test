@@ -22,7 +22,7 @@ import { TraceableConfiguration } from './traceableConfiguration.component';
 export const routes: Routes = [
   {
     path: '',
-    component: TraceableConfiguration,
+    component: TraceableConfiguration;
     children: [
       {
         path: '',
@@ -55,7 +55,7 @@ export const routes: Routes = [
       }
     ]
   }
-];
+],
 
 // Angular 20 Standalone Routes Export - NgModule pattern removed for optimization
 // Routes are now exported directly for use with provideRouter() in app.config.ts

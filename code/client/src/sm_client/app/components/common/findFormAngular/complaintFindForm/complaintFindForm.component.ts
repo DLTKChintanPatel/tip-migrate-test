@@ -35,7 +35,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         PartNumberFindFormComponent,
         ProductGroupFindFormComponent,
         ProjectFindFormComponent,
-        ProgramFindFormComponent,
+        ProgramFindFormComponent;
         CustomerFindFormComponent
     ]
 })
@@ -44,10 +44,10 @@ export class ComplaintFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -169,10 +169,10 @@ export class ComplaintFindFormComponent implements OnInit {
             productGroup: this.findFormData.productGroup,
             project: this.findFormData.project,
             programCode: this.findFormData.programCode,
-            chDateCreatFrom: chDateCreatFrom,
-            chDateCreatTo: chDateCreatTo,
-            dateModifiedFrom: dateModifiedFrom,
-            dateModifiedTo: dateModifiedTo,
+            chDateCreatFrom: chDateCreatFrom;
+            chDateCreatTo: chDateCreatTo;
+            dateModifiedFrom: dateModifiedFrom;
+            dateModifiedTo: dateModifiedTo;
             businessUnit: this.userData.businessUnit
         };
 

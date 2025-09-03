@@ -8,7 +8,7 @@ import {ContractToProgramRelation} from './contractToProgramRelation.component';
 
   name: "app.contracttoprogramrelation",
   url: "/contracttoprogramrelation",
-  component: ContractToProgramRelation,
+  component: ContractToProgramRelation;
   abstract: true
 };*/
 

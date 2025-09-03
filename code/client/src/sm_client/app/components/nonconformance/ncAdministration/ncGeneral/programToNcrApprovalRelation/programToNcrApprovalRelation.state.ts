@@ -8,7 +8,7 @@ import {ProgramToNcrApprovalRelation} from './programToNcrApprovalRelation.compo
 
   name: "app.programtoncrapprovalrelation",
   url: "/programtoncrapprovalrelation",
-  component: ProgramToNcrApprovalRelation,
+  component: ProgramToNcrApprovalRelation;
   abstract: true
 };*/
 

@@ -12,16 +12,16 @@ import * as lodash from 'lodash';
     templateUrl: './tmSetupValidation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })
 export class TmSetupValidation extends TmSetupCommonController implements OnInit, OnDestroy {
-    tmSetupValidationService: TmSetupValidationService,
-    domain: TmSetupDomain,
-    validationTypes: string[],
-    testInfoTypes: string[],
-    vari: any,
+    tmSetupValidationService: TmSetupValidationService;
+    domain: TmSetupDomain;
+    validationTypes: string[];
+    testInfoTypes: string[];
+    vari: any;
     warningMessage: any;
     constructor(tmSetupValidationService: TmSetupValidationService, tmSetupDomain: TmSetupDomain, tipSharedService: TipSharedService) {
     super('tmSetupValidation', tmSetupDomain, tipSharedService);

@@ -33,14 +33,14 @@ import { CommonModule } from '@angular/common';
     PartNumberFindFormComponent,
     SupplierFindFormComponent,
     LocationFindFormComponent,
-    AuditTypeFindFormComponent,
+    AuditTypeFindFormComponent;
     ProcessFindFormComponent
   ]
   })
 export class AmSpecificCriteriaQuery extends AmSpecificCriteriaCommonController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: AmSpecificCriteriaDomain,
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AmSpecificCriteriaDomain;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(AuditTypeFindFormComponent) auditTypeFindFormComponent: AuditTypeFindFormComponent;

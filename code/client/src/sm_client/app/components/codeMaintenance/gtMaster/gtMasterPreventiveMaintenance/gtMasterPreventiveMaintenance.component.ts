@@ -43,25 +43,25 @@ interface ExtendedGtPreventMaintenance extends GtPreventMaintenance {
         FormsModule,
         SupplierFindFormComponent,
         ProcedureCodeFindFormComponent,
-        MaintenanceDetailsComponent,
+        MaintenanceDetailsComponent;
         TipDownloadFileComponent
     ]
 })
 export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    tabViewOnly: boolean,
-    preventiveMaintenanceDataEdited: boolean,
-    preventiveMaintenanceGridContainer: string,
-    preventiveMaintenanceGridGenericName: string,
-    gridPreventiveMaintenanceConfig: TipGridConfig<ExtendedGtPreventMaintenance>,
-    gridCanEdit: boolean,
-    preventiveMaintenanceListGridData: ExtendedGtPreventMaintenance[],
-    currentRecordIndex: number,
-    currentSelectedRecord: ExtendedGtPreventMaintenance,
-    currentSelectedRecordCopy: ExtendedGtPreventMaintenance,
-    intervalTypeList: GtIntervalResponseDTO[],
-    preventiveMaintenanceNewRecord: boolean,
-    gridDataCopyBeforeInserting: ExtendedGtPreventMaintenance[],
-    goingToStateWithoutSaving: string,
+    tabViewOnly: boolean;
+    preventiveMaintenanceDataEdited: boolean;
+    preventiveMaintenanceGridContainer: string;
+    preventiveMaintenanceGridGenericName: string;
+    gridPreventiveMaintenanceConfig: TipGridConfig<ExtendedGtPreventMaintenance>;
+    gridCanEdit: boolean;
+    preventiveMaintenanceListGridData: ExtendedGtPreventMaintenance[];
+    currentRecordIndex: number;
+    currentSelectedRecord: ExtendedGtPreventMaintenance;
+    currentSelectedRecordCopy: ExtendedGtPreventMaintenance;
+    intervalTypeList: GtIntervalResponseDTO[];
+    preventiveMaintenanceNewRecord: boolean;
+    gridDataCopyBeforeInserting: ExtendedGtPreventMaintenance[];
+    goingToStateWithoutSaving: string;
     preventiveMaintenanceListGridHelp: GridHelper;
 
     @ViewChild(GridComponent) preventiveMaintenanceGridCompopnent: GridComponent;

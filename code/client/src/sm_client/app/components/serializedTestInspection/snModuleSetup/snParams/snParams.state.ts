@@ -8,7 +8,7 @@ import { SnParams } from './snParams.component';
 
   name: "app.snparams",
   url: "/snparams",
-  component: SnParams,
+  component: SnParams;
   abstract: true
 };*/
 

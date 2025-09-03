@@ -20,7 +20,7 @@ import { GenericCodeMaintenanceQueryButtonRowModule } from 'src/sm_client/app/co
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
-        GenericCodeMaintenanceQueryButtonRowModule,
+        GenericCodeMaintenanceQueryButtonRowModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ChangePriorityQuery

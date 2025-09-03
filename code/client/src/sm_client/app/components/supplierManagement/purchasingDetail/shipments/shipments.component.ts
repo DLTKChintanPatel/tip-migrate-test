@@ -20,22 +20,22 @@ import * as lodash from 'lodash';
     templateUrl: './shipments.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ],})
 
 export class Shipments extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
-    shipmentsService: ShipmentsService,
-    angularDataService: AngularDataService,
-    domain: PurchasingDetailDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    purchasingDetailService: PurchasingDetailService,
-    shipmentsList: any[],
-    gridContainer: string,
-    shipmentsGenericName: string,
-    gridConfig: TipGridConfig<any>,
+    shipmentsService: ShipmentsService;
+    angularDataService: AngularDataService;
+    domain: PurchasingDetailDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    purchasingDetailService: PurchasingDetailService;
+    shipmentsList: any[];
+    gridContainer: string;
+    shipmentsGenericName: string;
+    gridConfig: TipGridConfig<any>;
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     warningMessage: any;

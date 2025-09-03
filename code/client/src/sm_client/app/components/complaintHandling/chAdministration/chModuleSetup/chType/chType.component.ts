@@ -26,13 +26,13 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule,
+        FormsModule;
         TipAttachmentBarComponent
     ]    
 })
 export class ChTypeComponent extends ChTypeCommonController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
     goingToStateParam: StateTransitionInfo["goingToStateParams"],
     hasSavedAttachmentBars: boolean;
     

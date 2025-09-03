@@ -19,19 +19,19 @@ import { ShopFloorExecutionModuleService } from "./shopFloorExecutionModule.serv
     templateUrl: './shopFloorExecutionModule.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 export class ShopFloorExecutionModuleComponent {
 
     @Input() lang: any;
-    userData: any,
-    vari: any,
-    viewOnlyUser: boolean,
-    name: string,
-    securityGroup: string,
-    selectedModule: string,
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    securityGroup: string;
+    selectedModule: string;
     shopFloorExecution: sfePwadminExtended;
 
     @ViewChild('shopFloorExecutionModule') shopFloorExecutionModule: ElementRef;

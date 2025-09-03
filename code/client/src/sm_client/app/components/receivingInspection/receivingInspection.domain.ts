@@ -75,59 +75,59 @@ export interface ExtendedLinkedNcDTO extends LinkedNcDTO{
     providedIn: 'root'
   })
 export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInspectionRecordDTO, ReceivingInspectionDomainEventTypes > implements DomainInterface{
-    stateToReturn: string,
-    sessionSn: number,
-    isScreenReadOnly: boolean,
-    riSetup: RiSetup,
-    riPwAdmin: any,
-    allowViewEditInspections: boolean,
-    lockedSn: number,
-    uiLayout: any,
-    saveRiSubTiersFromInitiation: boolean,
-    requireRiInspection: string,
-    queryCheckBoxData: any,
-    validationMap: any,
-    recordIsEdited: boolean,
-    receivingInspectionListData: ReceivingInspectionRecordDTO[],
-    currentReceivingInspectionGridResults: ReceivingInspectionRecordDTO[],
-    currentRIIndex: number,
-    firstRILoad: boolean,
-    currentSelectedRI: RiRecord,
-    RIIdentDeliveryDateDetailListData: any[],
-    isIdentificationTabEdited: boolean,
-    isResultsTabEdited: boolean,
-    drawRedBorderRiIdent: any,
-    customElementData: any,
+    stateToReturn: string;
+    sessionSn: number;
+    isScreenReadOnly: boolean;
+    riSetup: RiSetup;
+    riPwAdmin: any;
+    allowViewEditInspections: boolean;
+    lockedSn: number;
+    uiLayout: any;
+    saveRiSubTiersFromInitiation: boolean;
+    requireRiInspection: string;
+    queryCheckBoxData: any;
+    validationMap: any;
+    recordIsEdited: boolean;
+    receivingInspectionListData: ReceivingInspectionRecordDTO[];
+    currentReceivingInspectionGridResults: ReceivingInspectionRecordDTO[];
+    currentRIIndex: number;
+    firstRILoad: boolean;
+    currentSelectedRI: RiRecord;
+    RIIdentDeliveryDateDetailListData: any[];
+    isIdentificationTabEdited: boolean;
+    isResultsTabEdited: boolean;
+    drawRedBorderRiIdent: any;
+    customElementData: any;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
     
-    displayLabelID: any,
-    savedDataConfirmMsgs: any,
-    suffixFocusId: string,
-    readOnlyRiRecord: boolean,
-    startMs: any,
-    riPwadmin: any,
-    recordLockStatusMessage: string,
-    lockedByOther: boolean,
-    focusId: string,
-    query: any,
-    skipMaster: any,
-    initiationRecordsSavedLocally: boolean,
-    skipLotParamsCashed: any,
-    associatedSubtiersIndices: any[],
-    qfQuery: QueryBuilderQueryType,
-    userData: any,
+    displayLabelID: any;
+    savedDataConfirmMsgs: any;
+    suffixFocusId: string;
+    readOnlyRiRecord: boolean;
+    startMs: any;
+    riPwadmin: any;
+    recordLockStatusMessage: string;
+    lockedByOther: boolean;
+    focusId: string;
+    query: any;
+    skipMaster: any;
+    initiationRecordsSavedLocally: boolean;
+    skipLotParamsCashed: any;
+    associatedSubtiersIndices: any[];
+    qfQuery: QueryBuilderQueryType;
+    userData: any;
     tipEmailReportComponent: TipEmailReportComponent;
 
     // non-traceable Result
-    RINonTraceableResultData: ExtendedLinkedNcDTO[],
-    currentRINonTraceableResultRecord: ExtendedLinkedNcDTO,
-    currentRINonTraceableResultResults: ExtendedLinkedNcDTO[],
-    firstRINonTraceableResultLoad: boolean,
+    RINonTraceableResultData: ExtendedLinkedNcDTO[];
+    currentRINonTraceableResultRecord: ExtendedLinkedNcDTO;
+    currentRINonTraceableResultResults: ExtendedLinkedNcDTO[];
+    firstRINonTraceableResultLoad: boolean;
     currentRINonTraceableResultIndex: number;
 
     // Traceable Result
     originalRiTraceableResultList !: RiTransactDTO [];
-    currentRITraceableResultList: RiTransactDTO[],
+    currentRITraceableResultList: RiTransactDTO[];
     currentRiTraceableResultRecord !: RiTransactDTO;
     currentRITraceableResultIndex !: number;
     firstRITraceableResultLoad: boolean;
@@ -140,9 +140,9 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     currentSelectedAssociatedSubTierSuppliers : any[];
 
     //keyData grid
-    keyDataCurrentData: keyDataType[],
-    currentKeyDataResults: keyDataType[],
-    currentSelectedKeyData: keyDataType,
+    keyDataCurrentData: keyDataType[];
+    currentKeyDataResults: keyDataType[];
+    currentSelectedKeyData: keyDataType;
     currentSelectedKeyDataIndex: number;
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
@@ -163,29 +163,29 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     riSelectSIModal = new LazyLoadedChildHelper<RiSelectSI>();
     traceableElementSelectModal = new LazyLoadedChildHelper<RiTraceableElementSelect>();
     // Criteria tab data
-    riFirstArticle: RiFirstArticle,
-    riFirstArticleTransact: RiFirstArticleTransact[],
-    originalCriteriaGridData: RICriteriaRecordDTO[],
-    selectedCriteriaIndex: number,
-    RICriteriaListData: RICriteriaRecordDTO[],
-    actualCriteriaGridData: RICriteriaRecordDTO[],
-    selectedCriteria: RICriteriaRecordDTO,
-    riIdentRec: RIIdentificationRecordDTO,
-    modifiedRiIdentRec: ExtendedRIIdentificationRecordDTO,
-    initiationCriteria: boolean,
-    previewCriteria: boolean,
-    performNextStepParams: any[],
-    editClosedComment: string,
-    setIdentificationToEditMode: boolean,
-    integrationPromptShown: boolean,
+    riFirstArticle: RiFirstArticle;
+    riFirstArticleTransact: RiFirstArticleTransact[];
+    originalCriteriaGridData: RICriteriaRecordDTO[];
+    selectedCriteriaIndex: number;
+    RICriteriaListData: RICriteriaRecordDTO[];
+    actualCriteriaGridData: RICriteriaRecordDTO[];
+    selectedCriteria: RICriteriaRecordDTO;
+    riIdentRec: RIIdentificationRecordDTO;
+    modifiedRiIdentRec: ExtendedRIIdentificationRecordDTO;
+    initiationCriteria: boolean;
+    previewCriteria: boolean;
+    performNextStepParams: any[];
+    editClosedComment: string;
+    setIdentificationToEditMode: boolean;
+    integrationPromptShown: boolean;
     topicSubscribers: any[] = [];
     isRecordRefreshing: boolean = false;
     lastQuery: QueryBuilderQueryType = {};
-    isInitiationStarted: boolean,
-    isInitiationCompleting: boolean,
-    isInitiationCanceled: boolean,
+    isInitiationStarted: boolean;
+    isInitiationCompleting: boolean;
+    isInitiationCanceled: boolean;
     isPendingInitialization: boolean; // New flag to track initialization state across tab navigation
-    gridSettings: any,
+    gridSettings: any;
     queryBuilderUsed: boolean;
 
     constructor() {

@@ -8,7 +8,7 @@ import {ClauseToCommonCrit} from './clauseToCommonCrit.component';
 
   name: "app.riclausetocommonrelation",
   url: "/riclausetocommonrelation",
-  component: ClauseToCommonCrit,
+  component: ClauseToCommonCrit;
   abstract: true
 };*/
 

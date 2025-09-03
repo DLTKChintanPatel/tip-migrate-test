@@ -18,14 +18,14 @@ export class ReceivingDeliveryService {
         let columns: Array<TipGridColumn> = [
             {
 				"id": 'receivingDeliveryGrid1',
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'daysEarlyLate',
                 caption: lang['DAYS_EARLY_LATE'],
                 width: '55%'
             }, {
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'scaleFactor',
@@ -40,13 +40,13 @@ export class ReceivingDeliveryService {
         let columns: Array<TipGridColumn> = [
             {
 				"id": 'receivingDeliveryGrid2',
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'supplier',
                 caption: lang['SUPPLIER']
             }, {
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'siteCode',
@@ -54,7 +54,7 @@ export class ReceivingDeliveryService {
             },
             {
 				"id": 'receivingDeliveryGrid3',
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'receiverNum',
@@ -62,114 +62,114 @@ export class ReceivingDeliveryService {
             },
             {
 				"id": 'receivingDeliveryGrid4',
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'partNumber',
                 caption: lang['PART_NUMBER']
             }, {
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'poNumber',
                 caption: lang['PO_NUMBER']
             }, {
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'lineNumber',
                 caption: lang['PO_LINE_NUMBER']
             }, {
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'status',
                 caption: lang['STATUS']
             }, {
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'dateRec',
                 dataType !: 'date';
                 caption: lang['DATE_RECEIVED']
             }, {
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'dueDate',
                 dataType !: 'date';
                 caption: lang['DATE_MRP_NEEDED']
             }, {
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'scheduleDate',
                 dataType !: 'date';
                 caption: lang['DATE_SCHEDULED']
             }, {
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'dateOrgPromised',
                 dataType !: 'date';
                 caption: lang['DATE_ORIGINALLY_PROMISED']
             }, {
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'dateCompleted',
                 dataType !: 'date';
                 caption: lang['DATE_COMPLETED']
             }, {
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'ratingFactor',
                 caption: lang['RATING_FACTOR']
             }, {
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'daysEarly',
                 caption: lang['DAYS_EARLY']
             }, {
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'daysLate',
                 caption: lang['DAYS_LATE']
             }, {
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'qtyEarly',
                 caption: lang['QUANTITY_EARLY']
             }, {
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'qtyLate',
                 caption: lang['QUANTITY_LATE']
             }, {
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'srLotQty',
                 caption: lang['LOT_QUANTITY']
             }, {
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'lotEarly',
                 caption: lang['LOTS_EARLY']
             }, {
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'lotLate',
                 caption: lang['LOTS_LATE']
             }, {
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly',
                 alignment: 'center',
                 dataField: 'businessUnit',

@@ -18,15 +18,15 @@ import { IpGlobalParamsCommentsService } from "./ipGlobalParamsComments.service"
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule,
+        FormsModule;
         TipAttachmentBarComponent
     ]    
 })
 export class IpGlobalParamsComments extends IpGlobalParamsController implements OnInit, AfterViewInit, OnDestroy {
 
-    ipGlobalParamsCommentsService: IpGlobalParamsCommentsService,
-    domain: IpGlobalParamsDomain,
-    ipSetupAttachmentSettings: TipAttachmentSettings,
+    ipGlobalParamsCommentsService: IpGlobalParamsCommentsService;
+    domain: IpGlobalParamsDomain;
+    ipSetupAttachmentSettings: TipAttachmentSettings;
     ipSetupComments: string;
 
     @ViewChild("ipGlobalParamsCommentsAttachment") ipSetupAttachmentBarComponent: TipAttachmentBarComponent;

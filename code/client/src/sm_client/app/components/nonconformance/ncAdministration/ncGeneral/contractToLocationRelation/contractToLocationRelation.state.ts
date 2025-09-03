@@ -8,7 +8,7 @@ import {ContractToLocationRelation} from './contractToLocationRelation.component
 
   name: "app.contracttolocationrelation",
   url: "/contracttolocationrelation",
-  component: ContractToLocationRelation,
+  component: ContractToLocationRelation;
   abstract: true
 };*/
 

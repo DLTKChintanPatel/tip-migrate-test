@@ -22,7 +22,7 @@ import { ToolTypeFindFormModule } from "src/sm_client/app/components/common/find
         TipTrimSpaceModule,
         DxCheckBoxModule,
         SkillLevelFindFormModule,
-        ToolTypeFindFormModule,
+        ToolTypeFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

@@ -33,17 +33,17 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     GenericCodeMaintenanceQueryComponent,
     TipDateFieldComponent,
     WorkOrderFindFormComponent,
-    ConsumableInventoryFindFormComponent,
+    ConsumableInventoryFindFormComponent;
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
     
   })
 export class ViewConsumableTransactionsQuery extends BaseComponentController implements OnInit, OnDestroy {
-    viewConsumableTransactionsQueryService: ViewConsumableTransactionsQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ViewConsumableTransactionsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    viewConsumableTransactionsQueryService: ViewConsumableTransactionsQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ViewConsumableTransactionsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

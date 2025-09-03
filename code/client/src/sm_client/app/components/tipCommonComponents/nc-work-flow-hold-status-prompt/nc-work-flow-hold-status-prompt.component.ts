@@ -14,18 +14,18 @@ import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBa
   templateUrl: './nc-work-flow-hold-status-prompt.component.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })
 export class NcWorkFlowHoldStatusPromptComponent extends BaseComponentController {
 	@Input() lang: Map<string, string>;
     @Output() promptOkClicked= new EventEmitter();
-	ncWorkflowHoldStatusGridContainer: string,
+	ncWorkflowHoldStatusGridContainer: string;
 	parentInfo: NcWorkflowHoldStatusRequestDTO;
     private workFlowResolveFn: () => any;
     private workFlowRejectFn: () => any;
-	ncWorkflowHoldStatusGridData: NcWorkflowHoldSerialsDTO[],
+	ncWorkflowHoldStatusGridData: NcWorkflowHoldSerialsDTO[];
 	ncWorkflowHoldStatusGridConfig: TipGridConfig<NcWorkflowHoldSerialsDTO>; 
     @ViewChild('ncWorkflowHoldStatusGrid') ncWorkflowHoldStatusGrid: GridComponent;
 

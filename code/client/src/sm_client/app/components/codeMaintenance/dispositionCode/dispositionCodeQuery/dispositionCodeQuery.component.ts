@@ -24,14 +24,14 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     FormsModule,
     CommonModule,
     DxCheckBoxModule,
-    GenericCodeMaintenanceQueryComponent,
+    GenericCodeMaintenanceQueryComponent;
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class DispositionCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: DispositionCodeDomain,
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: DispositionCodeDomain;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 

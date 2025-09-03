@@ -8,7 +8,7 @@ import { AmTypeComponent } from './amType.component';
 
     name: 'app.amtype',
     url: '/amtype',
-    component: AmTypeComponent,
+    component: AmTypeComponent;
     abstract: true
 };*/
 

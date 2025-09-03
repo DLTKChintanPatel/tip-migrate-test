@@ -12,11 +12,11 @@ import { DefectToFactoryRelationDomain } from './defectToFactoryRelation.domain'
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
  
 export class DefectToFactoryRelationCommonController extends BaseComponentController {
-    defectToFactoryRelationService: DefectToFactoryRelationService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: DefectToFactoryRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    defectToFactoryRelationService: DefectToFactoryRelationService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: DefectToFactoryRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     constructor(name: string, defectToFactoryRelationService: any, angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, defectToFactoryRelationDomain: DefectToFactoryRelationDomain, tipSharedService: TipSharedService, private router: Router) {

@@ -8,7 +8,7 @@ import {AssetClassification} from './assetClassification.component';
 
   name: "app.codemaintenance.assetclassification",
   url: "/assetclassification",
-  component: AssetClassification,
+  component: AssetClassification;
   abstract: true
 };*/
 

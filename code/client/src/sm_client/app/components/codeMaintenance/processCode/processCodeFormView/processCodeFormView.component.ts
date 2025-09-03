@@ -18,18 +18,18 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
     templateUrl: './processCodeFormView.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
 
 export class ProcessCodeFormView extends ProcessCodeCommonController implements OnInit, OnDestroy {
-    processCodeFormViewService: ProcessCodeFormViewService,
-    angularDataService: AngularDataService,
-    domain: ProcessCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    processCodeFormViewService: ProcessCodeFormViewService;
+    angularDataService: AngularDataService;
+    domain: ProcessCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     record: any;
     warningMessOkClickAction = null;
     constructor(processCodeFormViewService: ProcessCodeFormViewService, angularDataService: AngularDataService,

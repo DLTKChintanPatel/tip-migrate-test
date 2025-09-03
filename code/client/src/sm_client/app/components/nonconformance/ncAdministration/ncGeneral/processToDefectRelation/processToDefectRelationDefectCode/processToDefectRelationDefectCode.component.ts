@@ -31,33 +31,33 @@ interface DefectCodeToSave extends GDefectCodes {
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule,
+        GridComponent,        FormsModule;
         DefectCodeFindFormComponent
     ]    
 })
 export class ProcessToDefectRelationDefectCode extends ProcessToDefectRelationCommonController implements OnInit, OnDestroy {
-    processToDefectRelationDefectCodeService: ProcessToDefectRelationDefectCodeService,
-    angularDataService: AngularDataService,
-    domain: ProcessToDefectRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    processToDefectRelationDefectCodeService: ProcessToDefectRelationDefectCodeService;
+    angularDataService: AngularDataService;
+    domain: ProcessToDefectRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
 
-    gridListContainer: string,
-    gridListGenericName: string,
-    gridListConfig: TipGridConfig<ProcessToDefectRelDTO>,
-    gridListHelper: GridHelper,
-    processToDefectRelationGridData: ProcessToDefectRelDTO[],
-    gridDataCopyBeforeInserting: ProcessToDefectRelDTO[],
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    multiSelectDefectCodeFindForm: boolean,
-    oldRecord: ProcessToDefectRelDTO,
-    selectedRelation: ProcessToDefectRelDTO,
-    selectedRelationCopy: ProcessToDefectRelDTO,
-    selectedRelationIndex: number,
-    defectGridkey: ProcessToDefectRelDTO,
+    gridListContainer: string;
+    gridListGenericName: string;
+    gridListConfig: TipGridConfig<ProcessToDefectRelDTO>;
+    gridListHelper: GridHelper;
+    processToDefectRelationGridData: ProcessToDefectRelDTO[];
+    gridDataCopyBeforeInserting: ProcessToDefectRelDTO[];
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    multiSelectDefectCodeFindForm: boolean;
+    oldRecord: ProcessToDefectRelDTO;
+    selectedRelation: ProcessToDefectRelDTO;
+    selectedRelationCopy: ProcessToDefectRelDTO;
+    selectedRelationIndex: number;
+    defectGridkey: ProcessToDefectRelDTO;
     newRec: number;
 
     @ViewChild(DefectCodeFindFormComponent) defectCodeFindFormComponent : DefectCodeFindFormComponent;

@@ -16,25 +16,25 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
     providedIn: 'root'
 })
 export class ViewMonthlyResultsService {
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    resultsFilters: any,
-    supplierType: SrVendorType,
-    supplierCategory: SrCategoryDTO,
-    parentSupplierId: string,
-    surveyApprovalClass: string,
-    supplier: string,
-    warningMessage: string,
-    vari: any[],
-    sortedFilteredSupplierList: SupplierMonthlyResult[],
-    monthlyResultList: SupplierMonthlyResult[],
-    monthlyResultBySupplier: SupplierRating[],
-    monthlyResultByPart: SupplierRating[],
-    monthlyResultByCommodity: SupplierRating[],
-    supplierIndex: number,
-    multipleSuppliers: boolean,
-    currentlySelectedSupplierRow: SupplierMonthlyResult,
-    listLoaded: boolean,
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    resultsFilters: any;
+    supplierType: SrVendorType;
+    supplierCategory: SrCategoryDTO;
+    parentSupplierId: string;
+    surveyApprovalClass: string;
+    supplier: string;
+    warningMessage: string;
+    vari: any[];
+    sortedFilteredSupplierList: SupplierMonthlyResult[];
+    monthlyResultList: SupplierMonthlyResult[];
+    monthlyResultBySupplier: SupplierRating[];
+    monthlyResultByPart: SupplierRating[];
+    monthlyResultByCommodity: SupplierRating[];
+    supplierIndex: number;
+    multipleSuppliers: boolean;
+    currentlySelectedSupplierRow: SupplierMonthlyResult;
+    listLoaded: boolean;
     multipleSelection: boolean;
     
     constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {

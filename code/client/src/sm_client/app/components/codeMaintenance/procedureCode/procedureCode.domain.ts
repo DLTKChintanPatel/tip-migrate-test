@@ -15,19 +15,19 @@ export type ProcedureCodeDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class ProcedureCodeDomain extends EventQueueService<ProcedureCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GtCommCodeReponseDTO, ProcedureCodeDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GtCommCodeReponseDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GtCommCodeReponseDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: GtCommCodeReponseDTO;
     originalGridData: (GtCommCodeReponseDTO) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: ProcedurecodeQuery; //Add properties, or create a separate type for queryData;
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -54,7 +54,7 @@ export class ProcedureCodeDomain extends EventQueueService<ProcedureCodeDomainEv
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -161,7 +161,7 @@ export class ProcedureCodeDomain extends EventQueueService<ProcedureCodeDomainEv
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }
@@ -169,10 +169,10 @@ export class ProcedureCodeDomain extends EventQueueService<ProcedureCodeDomainEv
 }
 
 type ProcedurecodeQuery = {
-    active?: boolean,
-    usingChildren?: boolean,
-    commRefNum?: string,
-    commDesc?: string,
-    appliesToCalibration?: boolean,
+    active?: boolean;
+    usingChildren?: boolean;
+    commRefNum?: string;
+    commDesc?: string;
+    appliesToCalibration?: boolean;
     appliesToPm?: boolean
 }

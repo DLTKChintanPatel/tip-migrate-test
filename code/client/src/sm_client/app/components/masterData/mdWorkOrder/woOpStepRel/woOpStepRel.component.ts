@@ -47,37 +47,37 @@ export type WoOpStepRelAuditParam = {
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule,
+        GridComponent,        FormsModule;
         TipAttachmentBarComponent
     ],})
 export class WOOpStepRelComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     
     isScreenReadOnly: boolean;;
-    viewOnly: boolean,
-    stepOrderAttachSettings: TipAttachmentSettings,
-    auditTrailRouteRev: number,
-    maxRouteRev: number,
-    woOpStepRelGridCanEdit: boolean,
-    gridCanEdit: boolean,
-    workOrderStepGridContainer: string,
-    workOrderStepGridGenericName: string,
-    operationCodes: GOperation[],
-    gridListConfig: TipGridConfig<WoOpStepResultTextDTO>,
-    allowEditRouteFromHost: boolean,
-    opStepListGridData: WoOpStepResultTextDTO[],
-    opStepListGridDataCopy: WoOpStepResultTextDTO[],
-    opRecordedEdited: boolean,
-    opNewRecord: boolean,
-    newRec: number,
-    continueModel: Function,
-    updatedOpSteps: WoOpStepResultTextDTO[],
-    selectedStepIndex: number,
-    operationNotes: string,
+    viewOnly: boolean;
+    stepOrderAttachSettings: TipAttachmentSettings;
+    auditTrailRouteRev: number;
+    maxRouteRev: number;
+    woOpStepRelGridCanEdit: boolean;
+    gridCanEdit: boolean;
+    workOrderStepGridContainer: string;
+    workOrderStepGridGenericName: string;
+    operationCodes: GOperation[];
+    gridListConfig: TipGridConfig<WoOpStepResultTextDTO>;
+    allowEditRouteFromHost: boolean;
+    opStepListGridData: WoOpStepResultTextDTO[];
+    opStepListGridDataCopy: WoOpStepResultTextDTO[];
+    opRecordedEdited: boolean;
+    opNewRecord: boolean;
+    newRec: number;
+    continueModel: Function;
+    updatedOpSteps: WoOpStepResultTextDTO[];
+    selectedStepIndex: number;
+    operationNotes: string;
     selectedStep: WoOpStepResultTextDTO = {};
-    workOrderStepGridHelper: GridHelper,
+    workOrderStepGridHelper: GridHelper;
     selectedStepCopy: WoOpStepResultTextDTO = {};
-    gridKey: WoOpStepResultTextDTO,
-    index: number,
+    gridKey: WoOpStepResultTextDTO;
+    index: number;
     lookUpParams: any = {};
     isApplied: boolean;
     // We use a negative placeholderGroupId to uniquely track the order of newly added steps, ensuring they don't conflict with the group ids of already saved steps.

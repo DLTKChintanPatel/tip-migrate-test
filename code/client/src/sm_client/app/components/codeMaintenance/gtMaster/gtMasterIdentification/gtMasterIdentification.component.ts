@@ -51,37 +51,37 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         FormsModule,
-        TipUiSortableComponent,
+        TipUiSortableComponent;
         TipZoomMemoFormComponent
     ]
 })
 export class GtMasterIdentificationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    stateName: string,
-    dataLoading: boolean,
-    creationInitiated: boolean,
-    currentScreenName: string,
-    tabViewOnly: boolean,
-    receiving: boolean,
-    criticalView: TipQaUiElement[],
-    poDetailView: TipQaUiElement[],
-    contractView: TipQaUiElement[],
-    inventoryView: TipQaUiElement[],
-    commentsView: TipQaUiElement[],
-    revisionHistoryView: TipQaUiElement[],
-    sortableOptionsGTDrawer: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionsPoDetailView: TipUiSortableOptions,
-    sortableOptionsContractView: TipUiSortableOptions,
-    sortableOptionsInventoryView: TipUiSortableOptions,
-    sortableOptionsCommentsView: TipUiSortableOptions,
-    sortableOptionsRevisionHistoryView: TipUiSortableOptions,
-    commentAttachSettings: TipAttachmentSettings,
-    isStatusViewOnly: boolean,
-    focusId: string,
-    validData: boolean,
-    goingToStateWithoutSaving: string,
-    gtLabelVersion: any,
-    API_BASE_URL: any,
+    stateName: string;
+    dataLoading: boolean;
+    creationInitiated: boolean;
+    currentScreenName: string;
+    tabViewOnly: boolean;
+    receiving: boolean;
+    criticalView: TipQaUiElement[];
+    poDetailView: TipQaUiElement[];
+    contractView: TipQaUiElement[];
+    inventoryView: TipQaUiElement[];
+    commentsView: TipQaUiElement[];
+    revisionHistoryView: TipQaUiElement[];
+    sortableOptionsGTDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsPoDetailView: TipUiSortableOptions;
+    sortableOptionsContractView: TipUiSortableOptions;
+    sortableOptionsInventoryView: TipUiSortableOptions;
+    sortableOptionsCommentsView: TipUiSortableOptions;
+    sortableOptionsRevisionHistoryView: TipUiSortableOptions;
+    commentAttachSettings: TipAttachmentSettings;
+    isStatusViewOnly: boolean;
+    focusId: string;
+    validData: boolean;
+    goingToStateWithoutSaving: string;
+    gtLabelVersion: any;
+    API_BASE_URL: any;
     isToolNumDisabled: boolean;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;

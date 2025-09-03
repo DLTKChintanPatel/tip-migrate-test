@@ -47,7 +47,7 @@ export interface ExtendedTipAttachment extends AttachmentResponseDTO {
     TipAttachmentBarCameraComponent,
     TipAttachmentBarListComponent,
     TipAttachmentBarContentComponent,
-    TipDownloadFileComponent,
+    TipDownloadFileComponent;
   ]
 })
 export class TipAttachmentBarCoreComponent implements OnChanges {
@@ -86,7 +86,7 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
 
   maintenanceVisible: boolean = false;
   attachments: ExtendedTipAttachment[] = [];
-  userData: any,
+  userData: any;
   settings: TipAttachmentSettings;
   private lastLoadingRequestId: number = 0;
   private loadedAttachmentCoreSettings: TipAttachmentCoreSetting;
@@ -98,7 +98,7 @@ export class TipAttachmentBarCoreComponent implements OnChanges {
     }
     this.loadedAttachmentCoreSettings = {
       businessUnit: "",
-      attachmentGrp: 0,
+      attachmentGrp:  0;
       moduleType: "G"
     }
     this.changeSettings();

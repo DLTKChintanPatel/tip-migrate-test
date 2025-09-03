@@ -33,7 +33,7 @@ import { NcTypeSetupUiConfigModule } from "./ncTypeSetupUiConfig/ncTypeSetupUiCo
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         NcTypeSetupNcTypeListModule,

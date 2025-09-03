@@ -18,7 +18,7 @@ import { DxCheckBoxModule } from 'devextreme-angular';
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,
         DxCheckBoxModule,
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // Modal component - no routing needed,
         CustomerTypeFormView

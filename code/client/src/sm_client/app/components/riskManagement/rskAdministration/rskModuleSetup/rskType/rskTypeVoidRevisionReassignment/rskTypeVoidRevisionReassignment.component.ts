@@ -13,7 +13,7 @@ import { RskTypeVoidRevisionReassignmentService } from "./rskTypeVoidRevisionRea
 	templateUrl: './rskTypeVoidRevisionReassignment.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })

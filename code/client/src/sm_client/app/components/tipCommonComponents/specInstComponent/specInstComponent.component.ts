@@ -15,7 +15,7 @@ let specInstComponentScope: any;
     templateUrl: "./specInstComponent.html",
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })
@@ -25,7 +25,7 @@ export class SpecInstComponent implements OnInit {
     @Input() screenName: string;
     @Input() parentScope: any;
     specInstWithDsComponents: SpecInstWithDataSegmentsComponent[] = [];
-    customDataCaptureInstView: SfeTipQaUiElement[],
+    customDataCaptureInstView: SfeTipQaUiElement[];
     customDataCalInstDataGrids: GridComponent[] = [];
     timeLapseInstDataGrids: GridComponent[] = [];
 

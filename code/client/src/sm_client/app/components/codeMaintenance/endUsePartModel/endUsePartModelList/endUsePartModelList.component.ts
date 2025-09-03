@@ -28,22 +28,22 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         GridComponent
     ]
 })
 export class EndUsePartModelList extends EndUsePartModelCommonController implements OnInit, OnDestroy, AfterViewInit {
-    endUsePartModelListService: EndUsePartModelListService,
-    endUsePartModelGridContainer: string,
-    endUsePartModelListGridGenericName: string,
+    endUsePartModelListService: EndUsePartModelListService;
+    endUsePartModelGridContainer: string;
+    endUsePartModelListGridGenericName: string;
     endUsePartModelListData: GModelNumber[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    endUsePartModelGridConfig: TipGridConfig<any>,
-    endUsePartModelGridHelper: GridHelper,
-    endUsePartModelGridDataSource: any,
+    endUsePartModelGridConfig: TipGridConfig<any>;
+    endUsePartModelGridHelper: GridHelper;
+    endUsePartModelGridDataSource: any;
     massUpdateLoginIdFind !: string;
-    modelNumbers: string[],
-    massUpLoginIdFrm: string,
+    modelNumbers: string[];
+    massUpLoginIdFrm: string;
     massUpLoginIdTo: string;
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {

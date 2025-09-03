@@ -43,25 +43,25 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
         GridComponent,
         FormsModule,
         PartNumberFindFormComponent,
-        WorkOrderFindFormComponent,
+        WorkOrderFindFormComponent;
         TipInfoDrilldownComponent
     ]    
 })
 export class TraceableBOMComponent extends TraceableBOMCommonController implements OnInit, AfterViewInit, OnDestroy {
 
-    domain: TraceableBOMDomain,
-    traceableBOMService: TraceableBOMService,
-    traceableBOMUpperHistoryGridContainer: string,
-    traceableBOMUpperHistoryGenericName: string,
-    traceableBOMLowerHistoryGridContainer: string,
-    traceableBOMLowerHistoryGenericName: string,
-    copyBomMemoText: string,
-    upperHistoryGridConfig: TipGridConfig<SnBomUpper>,
-    lowerHistoryGridConfig: TipGridConfig<SnBomLower>,
-    ulHistoryCommentsAttachSettings: TipAttachmentSettings,
+    domain: TraceableBOMDomain;
+    traceableBOMService: TraceableBOMService;
+    traceableBOMUpperHistoryGridContainer: string;
+    traceableBOMUpperHistoryGenericName: string;
+    traceableBOMLowerHistoryGridContainer: string;
+    traceableBOMLowerHistoryGenericName: string;
+    copyBomMemoText: string;
+    upperHistoryGridConfig: TipGridConfig<SnBomUpper>;
+    lowerHistoryGridConfig: TipGridConfig<SnBomLower>;
+    ulHistoryCommentsAttachSettings: TipAttachmentSettings;
     llHistoryCommentsAttachSettings: TipAttachmentSettings;
 
-    traceableBOMUppderHistoryGridHelper: GridHelper,
+    traceableBOMUppderHistoryGridHelper: GridHelper;
     traceableBOMLowerHistoryGridHelper: GridHelper;
     @ViewChild(GridComponent) traceableBOMUppderHistoryDataGrid: GridComponent;
     @ViewChild(GridComponent)  traceableBOMLowerHistoryDataGrid: GridComponent;

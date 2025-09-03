@@ -66,86 +66,86 @@ var inputElem = null;
         TipSkillLevelOverrideComponent,
         CommonCriteriaFindFormComponent,
         AssetNumberFindFormComponent,
-        TipCritRecMeasurementPopUpComponent,
+        TipCritRecMeasurementPopUpComponent;
         CritAssetUsageEntryComponent
     ],})
 export class IpInspectInspect extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit {
-    resultRemarksAttachSettings: TipAttachmentSettings,
-    instructionAttachSettings: TipAttachmentSettings,
-    faiAttachSettings: TipAttachmentSettings,
-    instructionEditAttachSettings: TipAttachmentSettings,
-    ipInspectInspectionGridContainer: string,
-    ipInspectInspectionGridGenericName: string,
-    ipFaiDetailGridContainer: string,
-    ipToolUsageGridContainer: string,
-    RIToolListingGridContainer: string,
-    RIToolUsageGridGenericName: string,
-    isReload: boolean,
-    sfeRO: boolean,
+    resultRemarksAttachSettings: TipAttachmentSettings;
+    instructionAttachSettings: TipAttachmentSettings;
+    faiAttachSettings: TipAttachmentSettings;
+    instructionEditAttachSettings: TipAttachmentSettings;
+    ipInspectInspectionGridContainer: string;
+    ipInspectInspectionGridGenericName: string;
+    ipFaiDetailGridContainer: string;
+    ipToolUsageGridContainer: string;
+    RIToolListingGridContainer: string;
+    RIToolUsageGridGenericName: string;
+    isReload: boolean;
+    sfeRO: boolean;
     moduleType:string= "appliesToIpCriteria";
-    showInspectionText: boolean,
-    validatingSkillLevel: boolean,
-    validationData: any,
-    validatingSkillLevelValue: any,
-    validatingSkillLevelValueSn: any,
-    criteriaAccountabilityType: any,
-    reqToolListingData: any,
-    zoom: number,
-    inspectionImage: any,
-    transparentImage: any,
-    ipInspectInspectiongridCanEdit: boolean,
-    critRequiredTools: IpCritRequiredToolsExtended[],
-    ipToolUsageData: IpToolUsageDTO[],
-    toolNumEntry: any,
-    criteriaToolUsageData: any[],
+    showInspectionText: boolean;
+    validatingSkillLevel: boolean;
+    validationData: any;
+    validatingSkillLevelValue: any;
+    validatingSkillLevelValueSn: any;
+    criteriaAccountabilityType: any;
+    reqToolListingData: any;
+    zoom: number;
+    inspectionImage: any;
+    transparentImage: any;
+    ipInspectInspectiongridCanEdit: boolean;
+    critRequiredTools: IpCritRequiredToolsExtended[];
+    ipToolUsageData: IpToolUsageDTO[];
+    toolNumEntry: any;
+    criteriaToolUsageData: any[];
     isInAutoAcceptMode:boolean;
     //inspectionData:IPInspectionResponseDTOExtended;
-    inspectionData: any,
-    instructionsEditMemo: string,
-    customDataCalcGridContainer: string,
-    retrievalMethods: any,
-     actionList: GActionCodes[],
+    inspectionData: any;
+    instructionsEditMemo: string;
+    customDataCalcGridContainer: string;
+    retrievalMethods: any;
+     actionList: GActionCodes[];
      findingList:GFindingCodes[];
     // actionList:any;
     // findingList:any;
-    serialList: SerialDTO[],
-    isUpDownOrEnterKeyPressed: boolean,
-    isViewOnly: boolean,
-    validatedCriteria: boolean,
-    insertCriteriaObj: any,
-    updateBlankCriteria: boolean,
-    resultEditor: any,
-    ipFaiDetailGridData: IpFirstReceipt[],
-    faiTextArea: string,
-    customDataMachineFunctioning: boolean,
-    isInPollingMode: boolean,
-    currentCritCodeDeviceId: string,
-    currentCritCodeMachineDataRetrievalMethod: string,
-    machineVariableActual: string,
-    editCustomDataRow: boolean,
-    instructionsExpanded: boolean,
-    resultEditorHeight: number,
-    instructionEditorHeight: number,
-    resultRemarksExpanded: boolean,
-    autoAcceptMachineStartIndex: number,
-    currentIpNumCustomData: IpNumCustDataCalcHistDTO,
-    customDataCalcGridData: any,
-    currentCustomGrid: any,
-    critCodeDesc: string,
-    numOfCustomRows: number,
-    customDataCalcIndex: number,
-    restrictCriteriaOpForNotWaitingInsp: boolean,
-    ipInspectInspectWarningData: string[],
-    customDataCalcGridInstance: any,
-    image: any,
-    tmpSelectedCriteria: InspectionCriteriaDTO,
-    ipInspectInspectionGridDataCopy: InspectionSaveCritDTO[],
-    ipOperationToCommRelGridDataSource: TipGridDataSource<InspectionCriteriaDTO>,
-    ipInspectInspectionGridHelper: GridHelper,
-    ipInspectInspectionGridConfig: TipGridConfig<InspectionCriteriaDTO>,
-    customDataCalcGridConfig: TipGridConfig<any>,
-    ipFaiDetailGridConfig: TipGridConfig<IpFirstReceipt>,
-    isCriteriaChangesValidated: boolean,
+    serialList: SerialDTO[];
+    isUpDownOrEnterKeyPressed: boolean;
+    isViewOnly: boolean;
+    validatedCriteria: boolean;
+    insertCriteriaObj: any;
+    updateBlankCriteria: boolean;
+    resultEditor: any;
+    ipFaiDetailGridData: IpFirstReceipt[];
+    faiTextArea: string;
+    customDataMachineFunctioning: boolean;
+    isInPollingMode: boolean;
+    currentCritCodeDeviceId: string;
+    currentCritCodeMachineDataRetrievalMethod: string;
+    machineVariableActual: string;
+    editCustomDataRow: boolean;
+    instructionsExpanded: boolean;
+    resultEditorHeight: number;
+    instructionEditorHeight: number;
+    resultRemarksExpanded: boolean;
+    autoAcceptMachineStartIndex: number;
+    currentIpNumCustomData: IpNumCustDataCalcHistDTO;
+    customDataCalcGridData: any;
+    currentCustomGrid: any;
+    critCodeDesc: string;
+    numOfCustomRows: number;
+    customDataCalcIndex: number;
+    restrictCriteriaOpForNotWaitingInsp: boolean;
+    ipInspectInspectWarningData: string[];
+    customDataCalcGridInstance: any;
+    image: any;
+    tmpSelectedCriteria: InspectionCriteriaDTO;
+    ipInspectInspectionGridDataCopy: InspectionSaveCritDTO[];
+    ipOperationToCommRelGridDataSource: TipGridDataSource<InspectionCriteriaDTO>;
+    ipInspectInspectionGridHelper: GridHelper;
+    ipInspectInspectionGridConfig: TipGridConfig<InspectionCriteriaDTO>;
+    customDataCalcGridConfig: TipGridConfig<any>;
+    ipFaiDetailGridConfig: TipGridConfig<IpFirstReceipt>;
+    isCriteriaChangesValidated: boolean;
     gridConfigInitialized: boolean = false;
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
@@ -3571,7 +3571,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             // Add dto for Skill Override attchments
             if (!prevRow || savedRow.overrideAttachmentGrp != prevRow.overrideAttachmentGrp) {
                 this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: 0,
+                    prevAttachGrp:  0;
                     attachmentGrp: savedRow.overrideAttachmentGrp,
                     moduleType: this.resultsCommentsAttachment.settings.moduleType,
                     businessUnit: this.resultsCommentsAttachment.settings.businessUnit

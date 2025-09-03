@@ -18,7 +18,7 @@ import { LanguageOptionsModule } from 'src/sm_client/app/components/common/langu
     imports: [
     CommonModule,
     FormsModule,
-    GridModule,
+    GridModule;
     //child modules
     // DxCheckBoxModule,
     // TipAttachmentBarModule,

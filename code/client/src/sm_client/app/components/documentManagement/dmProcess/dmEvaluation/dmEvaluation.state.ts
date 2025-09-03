@@ -8,7 +8,7 @@ import { DmEvaluationComponent } from "./dmEvaluation.component";
 
   name: "app.documentmanagement.dmprocess.dmevaluation",
   url: "/dmevaluation",
-  component: DmEvaluationComponent,
+  component: DmEvaluationComponent;
   abstract: true
 };*/
 

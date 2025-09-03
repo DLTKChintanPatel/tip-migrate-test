@@ -29,34 +29,34 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
     templateUrl: './sfeTestInspectNcCreate.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
-	siRecordData: any,
-	serialNums: any,
-	sourceNcGridContainer: string,
-	ncTypeListGridContainer: string,
-	hasSelected: boolean,
-	sourceNcgridCanEdit: boolean,
-	isSerialized: any,
-	sourceNCGenericName: string,
-	gridConfiguration: TipGridConfig<any>,
-	ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>,
-	isNcCreating: boolean,
-	ncRecord: Nonconform,
-	ncLineItem: Ncline,
-	ncRecordParams: NcCreateAndUpdateRequestDTO,
-	ncType: any,
-	serialMaster: any[],
-	defectList: any[],
-	entryStateParams: any,
-	ncTypeListGridData: NcTypeExtDTO[],
-	validData: boolean,
+	siRecordData: any;
+	serialNums: any;
+	sourceNcGridContainer: string;
+	ncTypeListGridContainer: string;
+	hasSelected: boolean;
+	sourceNcgridCanEdit: boolean;
+	isSerialized: any;
+	sourceNCGenericName: string;
+	gridConfiguration: TipGridConfig<any>;
+	ncTypeListGridConfig: TipGridConfig<NcTypeExtDTO>;
+	isNcCreating: boolean;
+	ncRecord: Nonconform;
+	ncLineItem: Ncline;
+	ncRecordParams: NcCreateAndUpdateRequestDTO;
+	ncType: any;
+	serialMaster: any[];
+	defectList: any[];
+	entryStateParams: any;
+	ncTypeListGridData: NcTypeExtDTO[];
+	validData: boolean;
 	warningYesNoMessage: any;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any,
+    stateParams: any;
 	ncdefects: { ncsn: any; defectCode: any; modLinkFrom: string; modLinkSn: number; };
     defects: any[];
     @ViewChild('ncTypeListGrid') ncTypeListDataGrid: GridComponent;

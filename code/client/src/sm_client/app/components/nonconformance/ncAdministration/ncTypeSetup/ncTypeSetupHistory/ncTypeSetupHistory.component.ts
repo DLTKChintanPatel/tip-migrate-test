@@ -19,19 +19,19 @@ import { GenericHistory } from 'src/sm_client/app/components/tipTypeParameterCom
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         GenericHistory
     ]    
   })
 export class NcTypeSetupHistory extends NcTypeSetupCommonController implements OnInit, OnDestroy {
-    domain: NcTypeSetupDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    moduleType: string,
-    commentMtsnFieldName: string,
-    gridColumns: TipGridColumn[],
-    gridScrollingMode: string,
-    ncTypeHistoryListGridContainer: string,
-    ncTypeHistoryListGenericName: string,
+    domain: NcTypeSetupDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    moduleType: string;
+    commentMtsnFieldName: string;
+    gridColumns: TipGridColumn[];
+    gridScrollingMode: string;
+    ncTypeHistoryListGridContainer: string;
+    ncTypeHistoryListGenericName: string;
     ncTypeHistoryList: NcTypeHist[];
     @ViewChild(GenericHistory) genericHistoryComponent: GenericHistory;
 

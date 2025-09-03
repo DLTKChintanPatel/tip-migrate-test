@@ -22,7 +22,7 @@ import { FormsModule } from '@angular/forms';
         TipTrimSpaceModule,
         GridModule,
         TipAttachmentBarModule,
-        DxHtmlEditorModule,
+        DxHtmlEditorModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

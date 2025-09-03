@@ -13,7 +13,7 @@ import { DmTypeService } from '../dmType.service';
     templateUrl: './dmTypeVoidRevReassign.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ],  })
 export class DmTypeVoidRevReassign extends  DmTypeCommonController implements OnInit, OnDestroy {

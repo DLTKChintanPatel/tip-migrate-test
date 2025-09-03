@@ -14,39 +14,39 @@ type businessUnitSetupEvent = "RECORD_SAVED" | "CANCEL_DATA" | "RECORD_CHANGED";
 })
 export class BusinessUnitSetupDomain extends EventQueueService<businessUnitSetupEvent,any> implements DomainInterface {
 
-   showBuHistory: boolean,
-   currentBuMaxRev: number,
-   screenIsViewOnly: boolean,
-   createNewDisable: boolean,
-   deleteDisable: boolean,
-   saveDataDisable: boolean,
-   edited: boolean,
-   businessUnitList: BusinessUnitDTO[],
-   currentBuRecord: BusinessUnitDTOExt,
-   originalRecord: BusinessUnitDTOExt,
-   accessType: string,
+   showBuHistory: boolean;
+   currentBuMaxRev: number;
+   screenIsViewOnly: boolean;
+   createNewDisable: boolean;
+   deleteDisable: boolean;
+   saveDataDisable: boolean;
+   edited: boolean;
+   businessUnitList: BusinessUnitDTO[];
+   currentBuRecord: BusinessUnitDTOExt;
+   originalRecord: BusinessUnitDTOExt;
+   accessType: string;
    currentRecordIndex !: number;
    currentGridPointer !: number;
-   newRec: boolean,
-   buTypeList: string[],
-   navigateList: GBusinessUnit[],
-   isControlInspectionsAtMbuModified: boolean,
-   allAttachmentBarComponents: TipAttachmentBarComponent[],
-   allTimeZoneList: TimeZoneInfo[],
-   sfeActionItemEmailTemplate: string,
-   agentServers: string[],
-   toggledAutoClock: boolean,
-   toggledAutoPrompt: boolean,
-   newGtType: string,
-   newGtTypeBusUnit: string,
-   originalNcType: BusinessUnitDTOExt,
-   currentServerTimeZone: string,
-   recordEdited: boolean,
-   buHeaderImage: any,
-   hasDeltekInterfaceProfile: number,
-   hasOracleInterfaceProfile: number,
-   currentSelectedRecordOriginal: GSetupDTO,
-   currentSelectedRecord: GSetupDTO,
+   newRec: boolean;
+   buTypeList: string[];
+   navigateList: GBusinessUnit[];
+   isControlInspectionsAtMbuModified: boolean;
+   allAttachmentBarComponents: TipAttachmentBarComponent[];
+   allTimeZoneList: TimeZoneInfo[];
+   sfeActionItemEmailTemplate: string;
+   agentServers: string[];
+   toggledAutoClock: boolean;
+   toggledAutoPrompt: boolean;
+   newGtType: string;
+   newGtTypeBusUnit: string;
+   originalNcType: BusinessUnitDTOExt;
+   currentServerTimeZone: string;
+   recordEdited: boolean;
+   buHeaderImage: any;
+   hasDeltekInterfaceProfile: number;
+   hasOracleInterfaceProfile: number;
+   currentSelectedRecordOriginal: GSetupDTO;
+   currentSelectedRecord: GSetupDTO;
    isScreenReadOnly: boolean;
 
     constructor() {

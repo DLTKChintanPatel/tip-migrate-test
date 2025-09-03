@@ -33,7 +33,7 @@ import { TipDownloadFileModule } from 'src/sm_client/app/components/tipBasicComp
         PartNumberFindFormModule,
         ProcessFindFormModule,
         ProgramFindFormModule,
-        ReassigneeFindFormModule,
+        ReassigneeFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TipDateFieldModule,

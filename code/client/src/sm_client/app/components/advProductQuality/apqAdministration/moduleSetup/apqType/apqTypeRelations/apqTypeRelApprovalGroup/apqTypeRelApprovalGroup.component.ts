@@ -28,29 +28,29 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
         CommonModule,
         GridComponent,
         FormsModule,
-        LocationFindFormComponent,
+        LocationFindFormComponent;
         ReassigneeFindFormComponent
     ]    
 })
 export class ApqTypeRelApprovalGroup extends ApqTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ApqTypeApprGroupRelDTO, ApqTypeDomain, ApqTypeRelApprovalGroupService> {
 
-    domain: ApqTypeDomain,
-    relationService: ApqTypeRelApprovalGroupService,
-    fromModule: string,
-    selectedRelationIndex: number,
-    selectedRelation: ApqTypeApprGroupRelDTO,
-    selectedRelationOriginalData: ApqTypeApprGroupRelDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: ApqTypeApprGroupRelDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<ApqTypeApprGroupRelDTO>,
-    gridContainer: string,
-    gridContainerGenericName: string,
-    parentScope: ApqTypeRelApprovalGroup,
+    domain: ApqTypeDomain;
+    relationService: ApqTypeRelApprovalGroupService;
+    fromModule: string;
+    selectedRelationIndex: number;
+    selectedRelation: ApqTypeApprGroupRelDTO;
+    selectedRelationOriginalData: ApqTypeApprGroupRelDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: ApqTypeApprGroupRelDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<ApqTypeApprGroupRelDTO>;
+    gridContainer: string;
+    gridContainerGenericName: string;
+    parentScope: ApqTypeRelApprovalGroup;
     isAddingApprovalGroupRelation: boolean;
     @ViewChild("apqTypeRelApprovalGroupGrid") dataGrid: GridComponent;
     @ViewChild(LocationFindFormComponent) locationFindForm: LocationFindFormComponent;

@@ -21,7 +21,7 @@ import { DispositionCodeFindFormModule } from "src/sm_client/app/components/comm
         CommonModule,
         FormsModule,
         TipTrimSpaceModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         StandardDispositionFindFormModule,

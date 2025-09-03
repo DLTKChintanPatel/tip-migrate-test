@@ -19,18 +19,18 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]
 })
 
 export class RecordLock extends RecordLockCommonController implements OnInit, OnDestroy {
-    recordLockService: RecordLockService,
-    angularDataService: AngularDataService,
-    domain: RecordLockDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    recordLockService: RecordLockService;
+    angularDataService: AngularDataService;
+    domain: RecordLockDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     confirmDelete: any;
     constructor(recordLockService: RecordLockService, angularDataService: AngularDataService,
         recordLockDomain: RecordLockDomain, messageDialogBoxService: MessageDialogBoxService,

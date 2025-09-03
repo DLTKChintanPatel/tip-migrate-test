@@ -20,18 +20,18 @@ import { TabInfo } from "../genericCodeMaintenance/genericCodeMaintenance.types"
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]
 })
 
 export class Warehouse extends WarehouseCommonController implements OnInit, OnDestroy{
-    warehouseService: WarehouseService,
-    angularDataService: AngularDataService,
-    domain: WarehouseDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    warehouseService: WarehouseService;
+    angularDataService: AngularDataService;
+    domain: WarehouseDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     showPartNumberRelation: boolean;
 
     constructor(warehouseService: WarehouseService, angularDataService: AngularDataService, warehouseDomain: WarehouseDomain,

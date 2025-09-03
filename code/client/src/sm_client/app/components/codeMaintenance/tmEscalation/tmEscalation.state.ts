@@ -8,7 +8,7 @@ import {TmEscalation} from './tmEscalation.component';
 
   name: "app.tmescalation",
   url: "/tmescalation",
-  component: TmEscalation,
+  component: TmEscalation;
   abstract: true
 };*/
 

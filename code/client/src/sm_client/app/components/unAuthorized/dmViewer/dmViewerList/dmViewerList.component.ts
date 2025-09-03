@@ -12,7 +12,7 @@ import BaseComponentController from '../../../baseComponent.controller';
     template: '<div>Document Viewer List</div>',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })

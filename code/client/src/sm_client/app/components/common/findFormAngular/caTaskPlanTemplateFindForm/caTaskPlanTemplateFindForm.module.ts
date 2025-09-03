@@ -14,7 +14,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
         FindFormModule,
         CommonModule,
         FindFormButtonRowModule,
-        GridModule,
+        GridModule;
         CaTaskPlanTemplateFindFormComponent  // Import standalone component
     ],
     declarations: [

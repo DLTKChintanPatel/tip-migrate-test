@@ -22,7 +22,7 @@ import { FormsModule } from "@angular/forms";
 @NgModule({
     imports: [
         FormsModule,
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ProgramToNcrApprovalRelationQueryModule,

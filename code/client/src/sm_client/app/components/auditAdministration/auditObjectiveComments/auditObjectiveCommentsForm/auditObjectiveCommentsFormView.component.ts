@@ -30,22 +30,22 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    TipDateFieldComponent,
+    TipDateFieldComponent;
     DxHtmlEditorModule
   ]
 })
 export class AuditObjectiveCommentsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    auditObjectiveCommentsFormViewService: AuditObjectiveCommentsFormViewService,
-    angularDataService: AngularDataService,
-    domain: AuditObjectiveCommentsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newAuditObjectiveCommentsRecord: any,
-    record: any,
-    vari: any[],
-    readOnly: boolean,
-    memoLoading: boolean,
-    commentChanged: boolean,
+    auditObjectiveCommentsFormViewService: AuditObjectiveCommentsFormViewService;
+    angularDataService: AngularDataService;
+    domain: AuditObjectiveCommentsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newAuditObjectiveCommentsRecord: any;
+    record: any;
+    vari: any[];
+    readOnly: boolean;
+    memoLoading: boolean;
+    commentChanged: boolean;
     memoText: string;
 
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;

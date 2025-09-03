@@ -54,7 +54,7 @@ import { SfeNcTaskPlanModule } from "./sfeNcTaskPlan/sfeNcTaskPlan.module";
         NcSubscriptionModule,
         PartNumberFindFormModule,
         TipLinkedCaCreationPromptModule,
-        NcUworkUflowUholdUstatusUpromptModule,
+        NcUworkUflowUholdUstatusUpromptModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

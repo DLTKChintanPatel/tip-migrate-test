@@ -23,7 +23,7 @@ import { DxPivotGridFieldChooserModule } from 'devextreme-angular/ui/pivot-grid-
     DxSelectBoxModule,
     DxPivotGridModule,
     DxPivotGridFieldChooserModule,
-    DxChartModule,
+    DxChartModule;
     TipListCommonConfigComponent
   ]
 })
@@ -82,7 +82,7 @@ export class TipPivotGridComponent implements OnInit, AfterViewInit {
 
   static makePivotGridDataSource(data: any[], columns: any[]) {
     return new PivotGridDataSource({
-      fields: columns,
+      fields: columns;
       store: data
     });
   }

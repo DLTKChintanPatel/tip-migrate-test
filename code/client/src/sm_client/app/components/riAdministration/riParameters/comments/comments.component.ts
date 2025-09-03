@@ -26,22 +26,22 @@ import { RiParametersService } from '../riParameters.service';
         CommonModule,
         DxHtmlEditorModule,
         FormsModule,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         TipZoomMemoFormComponent
     ]
 })
 export class Comments extends RiParametersCommonController implements OnInit, OnDestroy {
-    commentsService: CommentsService,
-    angularDataService: AngularDataService,
-    domain: RiParametersDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    commentsService: CommentsService;
+    angularDataService: AngularDataService;
+    domain: RiParametersDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     commentsAttachSettings?: TipAttachmentSettings;
     attachmentGrp?: number;
     @ViewChild("attachmentsComponent") attachmentBarComponent: TipAttachmentBarComponent;
-    suppressSave: boolean,
-    memoLoading: boolean,
+    suppressSave: boolean;
+    memoLoading: boolean;
     unusedHeaderModel: string;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;

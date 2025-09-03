@@ -18,17 +18,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]
 })
 
 export class Fracas extends FracasCommonController implements OnInit, OnDestroy {
-    fracasService: FracasService,
-    angularDataService: AngularDataService,
-    domain: FracasDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    fracasService: FracasService;
+    angularDataService: AngularDataService;
+    domain: FracasDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor(fracasService: FracasService, angularDataService: AngularDataService, fracasDomain: FracasDomain,
                 messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {

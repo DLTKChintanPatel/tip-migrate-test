@@ -38,17 +38,17 @@ interface CmClosureApqRecord extends ExtendedCmRecord {
         TipAttachmentBarComponent,
         TipQaUiComponent,
         TipInfoDrilldownComponent,
-        DataSegmentFindFormComponent,
+        DataSegmentFindFormComponent;
         TipZoomMemoFormComponent
     ]
 })
 export class CmClosureComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cmRecord: CmClosureApqRecord,
-    closureAttachSettings: TipAttachmentSettings,
+    cmRecord: CmClosureApqRecord;
+    closureAttachSettings: TipAttachmentSettings;
     generalView: TipQaUiElement[] = [];
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    sortableOptionsGeneralView: TipUiSortableOptions,
-    receiving: boolean,
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsGeneralView: TipUiSortableOptions;
+    receiving: boolean;
     updating: boolean;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();

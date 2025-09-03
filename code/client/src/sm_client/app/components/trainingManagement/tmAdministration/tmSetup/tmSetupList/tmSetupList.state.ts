@@ -8,9 +8,9 @@ import { TmSetupList } from "./tmSetupList.component";
 
     name: 'app.trainingmanagement.tmsetup.tmsetuplist',
     url: '/tmsetup',
-    component: TmSetupList,
+    component: TmSetupList;
     params: {
-    accessType: null,
+    accessType: null;
         module: null
     }
 }*/

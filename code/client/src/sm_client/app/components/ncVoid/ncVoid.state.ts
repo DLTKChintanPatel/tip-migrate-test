@@ -8,7 +8,7 @@ import {NcVoid} from './ncVoid.component';
 
   name: "app.ncvoid",
   url: "/ncvoid",
-  component: NcVoid,
+  component: NcVoid;
   abstract: true
 };*/
 

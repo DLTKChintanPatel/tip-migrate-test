@@ -29,33 +29,33 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         FormsModule,
-        GridComponent,
+        GridComponent;
         ReassigneeFindFormComponent
     ]    
 })
 export class AcSecurityGroupApprovalRelComponent extends BaseComponentController implements OnInit, OnDestroy {
-    domain: AcSecurityGroupDomain,
-    acSecurityGroupApprovalRelService: AcSecurityGroupApprovalRelService,
-    angularDataService: AngularDataService,
-    secGrpToApprRelationGridData: any[],
-    gridDataCopyBeforeInserting: any[],
-    oldRecord: any,
-    gridListContainer: string,
-    gridListConfig: TipGridConfig<any>,
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    multiSelectFindForm: boolean,
-    newRec: number,
-    continueModel: any[],
-    acSecurityGroupComponent: AcSecurityGroupComponent,
+    domain: AcSecurityGroupDomain;
+    acSecurityGroupApprovalRelService: AcSecurityGroupApprovalRelService;
+    angularDataService: AngularDataService;
+    secGrpToApprRelationGridData: any[];
+    gridDataCopyBeforeInserting: any[];
+    oldRecord: any;
+    gridListContainer: string;
+    gridListConfig: TipGridConfig<any>;
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    multiSelectFindForm: boolean;
+    newRec: number;
+    continueModel: any[];
+    acSecurityGroupComponent: AcSecurityGroupComponent;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild('secGrpToApprRelationGridComponent') secGrpToApprRelationGridComponent:GridComponent;
-    selectedRelationIndex: number,
-    selectedRelation: any,
-    selectedRelationCopy: any,
-    gridKey: any,
-    fromModuleScreen: string,
+    selectedRelationIndex: number;
+    selectedRelation: any;
+    selectedRelationCopy: any;
+    gridKey: any;
+    fromModuleScreen: string;
     thisContext: AcSecurityGroupApprovalRelComponent = this;
     reassigneeFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFormInit(element: ReassigneeFindFormComponent) {

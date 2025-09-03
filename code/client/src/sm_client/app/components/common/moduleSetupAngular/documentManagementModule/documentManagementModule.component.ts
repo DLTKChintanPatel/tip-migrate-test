@@ -55,20 +55,20 @@ export interface dmPwadminExtended extends Omit<DmPwadmin, dmPwadminBooleanKeys>
     templateUrl: './documentManagementModule.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 export class DocumentManagementModuleComponent {
     @Input() lang: any;
-    userData: any,
-    vari: any,
-    viewOnlyUser: boolean,
-    name: string,
-    parentScope: any,
-    angularDataService: AngularDataService,
-    documentManagementModuleService: DocumentManagementModuleService,
-    dataToConvert: string[],
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    parentScope: any;
+    angularDataService: AngularDataService;
+    documentManagementModuleService: DocumentManagementModuleService;
+    dataToConvert: string[];
     documentManagement: dmPwadminExtended;
 
     constructor(documentManagementModuleService: DocumentManagementModuleService,

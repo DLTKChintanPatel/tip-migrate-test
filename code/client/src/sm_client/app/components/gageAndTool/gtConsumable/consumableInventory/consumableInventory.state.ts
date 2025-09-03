@@ -8,7 +8,7 @@ import {ConsumableInventory} from './consumableInventory.component';
 
   name: "app.consumableinventory",
   url: "/consumableinventory",
-  component: ConsumableInventory,
+  component: ConsumableInventory;
   abstract: true
 };*/
 

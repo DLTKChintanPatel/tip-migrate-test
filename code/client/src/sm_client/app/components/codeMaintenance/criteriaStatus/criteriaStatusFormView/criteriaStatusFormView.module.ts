@@ -23,7 +23,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
         FormsModule,
         TipTrimSpaceModule,
         GridModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         // TipInfoDrilldownModule, // MIGRATION: Module disabled during Angular 20 upgrade
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // Modal component - no routing needed,

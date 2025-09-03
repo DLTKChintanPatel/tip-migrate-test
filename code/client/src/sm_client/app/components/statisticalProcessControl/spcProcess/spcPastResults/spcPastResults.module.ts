@@ -24,7 +24,7 @@ import { SpcPastResultsDetailsModule } from './spcPastResultsDetails/spcPastResu
         FindFormModule,
         SpcPastResultsQueryModule,
         SpcPastResultsListModule,
-        SpcPastResultsDetailsModule,
+        SpcPastResultsDetailsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

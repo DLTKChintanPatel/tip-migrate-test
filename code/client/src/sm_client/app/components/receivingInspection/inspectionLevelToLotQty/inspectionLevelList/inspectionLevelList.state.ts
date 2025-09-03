@@ -8,7 +8,7 @@ import { InspectionLevelList } from "./inspectionLevelList.component";
 
     name: 'app.riinspectionleveltolotqty.inspectionlevellist',
     url: '/inspectionlevellist',
-    component: InspectionLevelList,
+    component: InspectionLevelList;
     params: {
         "accessType": null
     }

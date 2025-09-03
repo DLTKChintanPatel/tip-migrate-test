@@ -50,17 +50,17 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     AssetNumberFindFormComponent,
     PoNumberFindFormComponent,
     CategoryCodeFindFormComponent,
-    TipLinkedNcCreationPromptComponent,
+    TipLinkedNcCreationPromptComponent;
     DxHtmlEditorModule
   ]
 })
 
 export class AssetRepairFormView extends BaseComponentController implements OnInit, OnDestroy {
-    assetRepairFormViewService: AssetRepairFormViewService,
-    domain: AssetRepairDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    workOrderMRUValues: string[],
-    record: any,
+    assetRepairFormViewService: AssetRepairFormViewService;
+    domain: AssetRepairDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    workOrderMRUValues: string[];
+    record: any;
     allowNavigationOnSaveButtonEnabled: boolean;
     commentsAttachmentSettings?: TipAttachmentSettings;
     fieldLabels: any;

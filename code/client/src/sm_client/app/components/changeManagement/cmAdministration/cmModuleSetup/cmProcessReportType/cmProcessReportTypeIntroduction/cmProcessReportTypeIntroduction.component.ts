@@ -27,16 +27,16 @@ import { CommonModule } from '@angular/common';
 	imports: [
 		CommonModule,
 		TipZoomMemoFormComponent,
-		FormsModule,
+		FormsModule;
 		DxHtmlEditorModule
 	]
 })
 export class CmProcessReportTypeIntroduction extends CmProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    cmProcessReportTypeIntroductionService: CmProcessReportTypeIntroductionService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CmProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    cmProcessReportTypeIntroductionService: CmProcessReportTypeIntroductionService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CmProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild("introHtmlEditor") introHtmlEditorComponent: DxHtmlEditorComponent;

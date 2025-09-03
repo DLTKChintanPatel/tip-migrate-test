@@ -20,11 +20,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class DetectionControlQuery extends BaseComponentController {
-    detectionControlQueryService: DetectionControlQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: DetectionControlDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    detectionControlQueryService: DetectionControlQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: DetectionControlDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(detectionControlQueryService: DetectionControlQueryService, angularDataService: AngularDataService, 

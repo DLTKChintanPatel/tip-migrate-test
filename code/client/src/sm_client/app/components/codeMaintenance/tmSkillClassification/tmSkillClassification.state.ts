@@ -8,7 +8,7 @@ import {TmSkillClassification} from './tmSkillClassification.component';
 
   name: "app.codemaintenance.tmskillclassification",
   url: "/tmskillclassification",
-  component: TmSkillClassification,
+  component: TmSkillClassification;
   abstract: true
 };*/
 

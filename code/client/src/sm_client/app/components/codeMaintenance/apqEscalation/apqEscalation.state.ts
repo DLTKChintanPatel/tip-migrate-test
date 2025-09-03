@@ -8,7 +8,7 @@ import {ApqEscalation} from './apqEscalation.component';
 
   name: "app.apqescalation",
   url: "/apqescalation",
-  component: ApqEscalation,
+  component: ApqEscalation;
   abstract: true
 };*/
 

@@ -74,83 +74,83 @@ let inputElem = null;
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        MemoTextFindFormComponent,
+        MemoTextFindFormComponent;
         TipSkillLevelOverrideComponent
     ]
 })
 export class ReceivingInspectionCriteria extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    resultAttachSettings: TipAttachmentSettings,
-    instructionAttachSettings: TipAttachmentSettings,
-    faiAttachSettings: TipAttachmentSettings,
-    instructionEditAttachSettings: TipAttachmentSettings,
-    receivingInspectionCriteriaGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    receivingInspectionCriteriaGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    riToolUsageGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    RIToolUsageGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    riFaiDetailGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    RIToolListingGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    resultAttachSettings: TipAttachmentSettings;
+    instructionAttachSettings: TipAttachmentSettings;
+    faiAttachSettings: TipAttachmentSettings;
+    instructionEditAttachSettings: TipAttachmentSettings;
+    receivingInspectionCriteriaGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    receivingInspectionCriteriaGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    riToolUsageGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    RIToolUsageGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    riFaiDetailGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    RIToolListingGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     moduleType:string= "appliesToRiCriteria";
     showInspectionText: boolean = true;
-    validatingSkillLevel: boolean,
-    validationData: RICriteriaRecordDTO,
-    validatingSkillLevelValue: string,
-    validatingSkillLevelValueSn: number,
-    criteriaAccountabilityType: string,
-    zoom: number,
-    inspectionImage: any,
-    transparentImage: any,
-    receivingInspectionCriteriaGridCanEdit: boolean,
-    isInAutoAcceptMode: boolean,
-    instructionsEditMemo: string,
-    customDataCalcGridContainer: string,
-    actionList: GActionCodes[],
-    findingList: GFindingCodes[],
-    isUpDownOrEnterKeyPressed: boolean,
-    validatedCriteria: boolean,
-    insertCriteriaObj: any,
-    resultEditor: any,
-    faiTextArea: string,
-    customDataMachineFunctioning: boolean,
-    isInPollingMode: boolean,
-    currentCritCodeDeviceId: string,
-    currentCritCodeMachineDataRetrievalMethod: string,
-    machineVariableActual: string,
-    editCustomDataRow: boolean,
-    instructionsExpanded: boolean,
-    resultEditorHeight: number,
-    instructionEditorHeight: number,
-    autoAcceptMachineStartIndex: number,
-    customDataCalcGridData: any,
-    currentCustomGrid: any,
-    critCodeDesc: string,
-    numOfCustomRows: number,
-    customDataCalcIndex: number,
-    customDataCalcGridInstance: any,
-    riCriteriaGridDataSource: TipGridDataSource<RICriteriaRecordDTO>,
-    receivingInspectionCriteriaGridHelper: GridHelper,
-    receivingInspectionCriteriaGridConfig: TipGridConfig<RICriteriaRecordDTO>,
+    validatingSkillLevel: boolean;
+    validationData: RICriteriaRecordDTO;
+    validatingSkillLevelValue: string;
+    validatingSkillLevelValueSn: number;
+    criteriaAccountabilityType: string;
+    zoom: number;
+    inspectionImage: any;
+    transparentImage: any;
+    receivingInspectionCriteriaGridCanEdit: boolean;
+    isInAutoAcceptMode: boolean;
+    instructionsEditMemo: string;
+    customDataCalcGridContainer: string;
+    actionList: GActionCodes[];
+    findingList: GFindingCodes[];
+    isUpDownOrEnterKeyPressed: boolean;
+    validatedCriteria: boolean;
+    insertCriteriaObj: any;
+    resultEditor: any;
+    faiTextArea: string;
+    customDataMachineFunctioning: boolean;
+    isInPollingMode: boolean;
+    currentCritCodeDeviceId: string;
+    currentCritCodeMachineDataRetrievalMethod: string;
+    machineVariableActual: string;
+    editCustomDataRow: boolean;
+    instructionsExpanded: boolean;
+    resultEditorHeight: number;
+    instructionEditorHeight: number;
+    autoAcceptMachineStartIndex: number;
+    customDataCalcGridData: any;
+    currentCustomGrid: any;
+    critCodeDesc: string;
+    numOfCustomRows: number;
+    customDataCalcIndex: number;
+    customDataCalcGridInstance: any;
+    riCriteriaGridDataSource: TipGridDataSource<RICriteriaRecordDTO>;
+    receivingInspectionCriteriaGridHelper: GridHelper;
+    receivingInspectionCriteriaGridConfig: TipGridConfig<RICriteriaRecordDTO>;
     customDataCalcGridConfig:TipGridConfig<any>;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    riFaiDetailGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    loadingFirstArticle: boolean,
-    riInspectInspectWarningData: string[],
+    riFaiDetailGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    loadingFirstArticle: boolean;
+    riInspectInspectWarningData: string[];
     inspectionData: any = {};
-    riToolUsageData: any,
-    canEditCriteriaGridAndResults: boolean,
-    actualInstructionsEditMemo: string,
-    currentRiNumCustomData: RiNumCustDataCalcHistDTO,
+    riToolUsageData: any;
+    canEditCriteriaGridAndResults: boolean;
+    actualInstructionsEditMemo: string;
+    currentRiNumCustomData: RiNumCustDataCalcHistDTO;
     retrievalMethods: { Method: string; }[];
-    riFaiDetailGridConfig: TipGridConfig<RiFirstArticleTransact>,
-    fieldReadOnly: boolean,
-    editAccessBasedOnModuleSetup: boolean,
-    firstLoad: boolean,
+    riFaiDetailGridConfig: TipGridConfig<RiFirstArticleTransact>;
+    fieldReadOnly: boolean;
+    editAccessBasedOnModuleSetup: boolean;
+    firstLoad: boolean;
     faiFaiTypes: { id: string; name: string; }[];
     faiPartTypes: { id: string; name: string; }[];
     toolNumEntry: { toolNum: string; toolNumDesc: string; toolBeingValidated: boolean; };
-    image: any,
-    sanitizer: DomSanitizer,
-    currentModifiedRICriteriaPKList: number[],
-    lastEditedRow: RICriteriaRecordDTO,
+    image: any;
+    sanitizer: DomSanitizer;
+    currentModifiedRICriteriaPKList: number[];
+    lastEditedRow: RICriteriaRecordDTO;
     handlingSelection: any;
 
     @ViewChild(TipInfoDrilldownComponent) set InfoDrilDownFindFormInit(e: TipInfoDrilldownComponent) {
@@ -3288,7 +3288,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             // Add dto for Skill Override attchments
             if (!prevRow || savedRow.overrideAttachmentGrp != prevRow.overrideAttachmentGrp) {
                 this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: 0,
+                    prevAttachGrp:  0;
                     attachmentGrp: savedRow.overrideAttachmentGrp,
                     moduleType: this.resultsCommentsAttachment.settings.moduleType,
                     businessUnit: this.resultsCommentsAttachment.settings.businessUnit

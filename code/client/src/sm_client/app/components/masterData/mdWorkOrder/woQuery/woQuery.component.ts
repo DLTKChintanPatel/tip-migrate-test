@@ -34,19 +34,19 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     templateUrl: './woQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         TipDateFieldModule,        DxCheckBoxModule,        FormsModule
     ],})
 export class  WOQueryComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
-    partNumberMRUValues: string[],
-    workOrderMRUValues: string[],
-    customerNumberMRUValues: string[],
-    allOpenStatusSelected: boolean,
-    toggleBtn: string,
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    customerNumberMRUValues: string[];
+    allOpenStatusSelected: boolean;
+    toggleBtn: string;
     dataObject: QueryType = {};
-    selectedWOStatusList: string[],
-    workOrderQueryResult: WorkOrderQueryResult[],
-    woFindField: string,
+    selectedWOStatusList: string[];
+    workOrderQueryResult: WorkOrderQueryResult[];
+    woFindField: string;
     workOrderStatusList: WoStatusType[];
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
@@ -546,7 +546,7 @@ export class  WOQueryComponent extends MdWorkOrderCommonController implements On
 }
 
 type WoStatusType = {
-    key: string,
+    key: string;
     display: string;
 }
 

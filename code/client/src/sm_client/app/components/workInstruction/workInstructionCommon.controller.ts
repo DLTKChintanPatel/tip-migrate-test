@@ -11,7 +11,7 @@ import { WoOpStepResultTextDTO } from 'src/sm_client/app/common/dataservice/dto/
 
 export class WorkInstructionCommonController extends  BaseComponentController  {
 
-    pnData: GItemMaster,
+    pnData: GItemMaster;
     pnQueryRouteCode: string;
 
     //@ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;

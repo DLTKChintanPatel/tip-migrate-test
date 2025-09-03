@@ -12,7 +12,7 @@ import { ProductGroupQueryModule } from '../productGroup/productGroupQuery/produ
 
 @NgModule({
     imports: [
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         ProductGroupFormViewModule,

@@ -64,57 +64,57 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         AssetNumberFindFormComponent,
         TipSkillValidationComponent,
         TipSkillLevelOverrideComponent,
-        TipAuditTrailComponent,
+        TipAuditTrailComponent;
         CritAssetUsageEntryComponent
     ],  })
 export class GtProcessToolCriteria extends GtProcessCommonController implements OnInit, OnDestroy {
-    gtProcessToolCriteriaService: GtProcessToolCriteriaService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: GtProcessDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    gtProcessToolCriteriaService: GtProcessToolCriteriaService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: GtProcessDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    gtToolCriteriaGridContainer: string,
-    gtToolCriteriaGenericName: string,
-    gtToolCriteriaGridData: any[],
-    transparentImage: string,
-    inspectionImage: any,
-    futureRowIndex: number,
-    gtToolUsageGridContainer: string,
-    gtCriteriaGridContainer: string,
-    gtToolListingGridContainer: string,
-    reqToolListingData: any[],
+    gtToolCriteriaGridContainer: string;
+    gtToolCriteriaGenericName: string;
+    gtToolCriteriaGridData: any[];
+    transparentImage: string;
+    inspectionImage: any;
+    futureRowIndex: number;
+    gtToolUsageGridContainer: string;
+    gtCriteriaGridContainer: string;
+    gtToolListingGridContainer: string;
+    reqToolListingData: any[];
     toolNumEntry: { toolNum: string; toolNumDesc: string; toolBeingValidated: boolean; };
-    criteriaToolUsageData: GtResultToolUsage[],
-    gtCritToolData: GtResultToolUsage[],
-    validationData: any,
-    validatingSkillLevel: boolean,
-    validatingSkillLevelValue: any,
-    validatingSkillLevelValueSn: any,
-    findFormLoaded: any,
+    criteriaToolUsageData: GtResultToolUsage[];
+    gtCritToolData: GtResultToolUsage[];
+    validationData: any;
+    validatingSkillLevel: boolean;
+    validatingSkillLevelValue: any;
+    validatingSkillLevelValueSn: any;
+    findFormLoaded: any;
     selectedCriteria: any = {};
-    screenViewOnly: boolean,
-    loggedInUserSkillLevels: string[],
-    resultRemarksAttachSettings: TipAttachmentSettings,
-    gtToolCriteriaGridConfig: TipGridConfig<any>,
-    gtToolCriteriagridCanEdit: boolean,
+    screenViewOnly: boolean;
+    loggedInUserSkillLevels: string[];
+    resultRemarksAttachSettings: TipAttachmentSettings;
+    gtToolCriteriaGridConfig: TipGridConfig<any>;
+    gtToolCriteriagridCanEdit: boolean;
     gridInstance : dxDataGrid<any, any>;
-    selectedRowIndex: number,
-    findingList: GFindingCodes[],
-    actionList: GActionCodes[],
-    showInspectionText: boolean,
-    instructionAttachSettings: TipAttachmentSettings,
-    instructionEditAttachSettings: TipAttachmentSettings,
-    zoom: number,
-    validatingSKillLevelValueSn: any,
-    validatedCriteria: any,
-    selectedGtToolCriteria: any,
+    selectedRowIndex: number;
+    findingList: GFindingCodes[];
+    actionList: GActionCodes[];
+    showInspectionText: boolean;
+    instructionAttachSettings: TipAttachmentSettings;
+    instructionEditAttachSettings: TipAttachmentSettings;
+    zoom: number;
+    validatingSKillLevelValueSn: any;
+    validatedCriteria: any;
+    selectedGtToolCriteria: any;
     insertCriteriaObj: any = {};
-    updateBlankCriteria: boolean,
-    instructionsEditMemo: any,
-    imageSrc: any,
+    updateBlankCriteria: boolean;
+    instructionsEditMemo: any;
+    imageSrc: any;
     sanitizer: DomSanitizer;
 
     gtToolCriteriaGridDataGridHelper:  GridHelper;
@@ -1256,13 +1256,13 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
 
         let memoRequest: MemoRequestDTO = {
             moduleType: "GT",
-            message: overrideComments,
+            message: overrideComments;
             businessUnit: this.domain.gtSelectRow.businessUnit
 
         }
 
         let requestDTO: SaveGSkillLevelOverrideRequestDTO = {
-            skillLevelOverride: skillLevelOverride,
+            skillLevelOverride: skillLevelOverride;
             memoRequest: memoRequest
         }
 

@@ -26,18 +26,18 @@ import { Router } from '@angular/router';
     FormsModule,
     CommonModule,
     GenericCodeMaintenanceQueryButtonRowComponent,
-    GenericCodeMaintenanceQueryComponent,
+    GenericCodeMaintenanceQueryComponent;
     CommodityFindFormComponent
   ]
     
   })
 export class CommodityToCommonQuery extends IpCommodityToCommonRelationController implements OnInit, OnDestroy {
-    commodityToCommonQueryService: CommodityToCommonRelationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: IpCommodityToCommonRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    commodityToCommonQueryService: CommodityToCommonRelationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: IpCommodityToCommonRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     commodityCodeMRUValues: string[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

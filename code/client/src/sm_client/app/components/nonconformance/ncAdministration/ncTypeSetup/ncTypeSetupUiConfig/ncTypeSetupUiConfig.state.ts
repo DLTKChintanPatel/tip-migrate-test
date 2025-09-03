@@ -8,7 +8,7 @@ import { NcTypeSetupUiConfig } from './ncTypeSetupUiConfig.component';
 
   name: "app.nctypesetup.nctypesetupuiconfig",
   url: "/nctypesetup/nctypesetupuiconfig",
-  component: NcTypeSetupUiConfig,
+  component: NcTypeSetupUiConfig;
   abstract: true
 };*/
 

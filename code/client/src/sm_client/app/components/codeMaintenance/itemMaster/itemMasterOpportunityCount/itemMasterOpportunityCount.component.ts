@@ -36,37 +36,36 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     templateUrl: './itemMasterOpportunityCount.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class ItemMasterOpportunityCount extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: ItemMasterDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    domain: ItemMasterDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     itemMasterOpportunityCountService: ItemMasterOpportunityCountService;
 
-    opportunityCountListGridContainer: string,
-    opportunityCountListGenericName: string,
-    gridHelper: GridHelper,
-    opportunityCountListGridConfig: TipGridConfig<GPnToOperation>,
-    itemMasterRecord: GetItemMasterQueryResponseObject,
-    opportunityCountList: GPnToOperation[],
-    orignalGridData: GPnToOperation[],
-    selectedRelation: GPnToOperation,
-    newRecIndex: number,
-    selectedRelationIndex: number,
+    opportunityCountListGridContainer: string;
+    opportunityCountListGenericName: string;
+    gridHelper: GridHelper;
+    opportunityCountListGridConfig: TipGridConfig<GPnToOperation>;
+    itemMasterRecord: GetItemMasterQueryResponseObject;
+    opportunityCountList: GPnToOperation[];
+    orignalGridData: GPnToOperation[];
+    selectedRelation: GPnToOperation;
+    newRecIndex: number;
+    selectedRelationIndex: number;
     gridDataKey: any;
 
-    isScreenReadOnly: boolean,
-    disableDeleteButton: boolean,
-    isDataModified: boolean,
-    dataLoading: boolean,
-    gridCanEdit: boolean,
-    focusId: string,
-    oppertunityCountGridSetting: any,
-
+    isScreenReadOnly: boolean;
+    disableDeleteButton: boolean;
+    isDataModified: boolean;
+    dataLoading: boolean;
+    gridCanEdit: boolean;
+    focusId: string;
+    oppertunityCountGridSetting: any;
     locationCodeParams = {
-        appliesTo: [],
+        appliesTo: [];
         unsetAll: true
     };
 

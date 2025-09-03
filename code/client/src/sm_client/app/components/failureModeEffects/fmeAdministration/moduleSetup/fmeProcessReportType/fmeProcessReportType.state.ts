@@ -8,7 +8,7 @@ import {FmeProcessReportType} from './fmeProcessReportType.component';
 
   name: "app.fmeprocessreporttype",
   url: "/fmeprocessreporttype",
-  component: FmeProcessReportType,
+  component: FmeProcessReportType;
   abstract: true
 };*/
 

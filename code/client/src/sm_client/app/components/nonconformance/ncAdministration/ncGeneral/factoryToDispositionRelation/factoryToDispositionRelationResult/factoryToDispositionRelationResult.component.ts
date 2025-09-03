@@ -35,33 +35,33 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         FormsModule,
-        GridComponent,
+        GridComponent;
         StandardDispositionFindFormComponent
     ]    
 })
 export class FactoryToDispositionRelationResult extends FactoryToDispositionRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild(StandardDispositionFindFormComponent) standardDispositionFindForm: StandardDispositionFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    factoryToDispositionRelationResultService: FactoryToDispositionRelationResultService,
-    domain: FactoryToDispositionRelationDomain,
+    factoryToDispositionRelationResultService: FactoryToDispositionRelationResultService;
+    domain: FactoryToDispositionRelationDomain;
     gridInfo: CodeMaintenanceGridInfo<NcGeneralFactoryDataDTO> = {};
-    gridListContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    gridListConfig: TipGridConfig<FactoryDisposionCommentRelDTO>,
-    gridListHelper: GridHelper,
-    factoryToDispositionRelationGridData: FactoryDisposionCommentRelDTO,
-    gridDataCopyBeforeInserting: FactoryDisposionCommentRelDTO,
-    oldRecord: FactoryDisposionCommentRelDTO,
-    disableDeleteButton: boolean,
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    multiSelectDispCommentFindForm: boolean,
-    newRec: number,
-    dispCommentAttachSettings: TipAttachmentSettings,
-    selectedRelation: FactoryDisposionCommentRelDTO,
-    selectedRelationCopy: FactoryDisposionCommentRelDTO,
-    selectedRelationIndex: number,
-    dispositionGridkey: FactoryDisposionCommentRelDTO,
+    gridListContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    gridListConfig: TipGridConfig<FactoryDisposionCommentRelDTO>;
+    gridListHelper: GridHelper;
+    factoryToDispositionRelationGridData: FactoryDisposionCommentRelDTO;
+    gridDataCopyBeforeInserting: FactoryDisposionCommentRelDTO;
+    oldRecord: FactoryDisposionCommentRelDTO;
+    disableDeleteButton: boolean;
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    multiSelectDispCommentFindForm: boolean;
+    newRec: number;
+    dispCommentAttachSettings: TipAttachmentSettings;
+    selectedRelation: FactoryDisposionCommentRelDTO;
+    selectedRelationCopy: FactoryDisposionCommentRelDTO;
+    selectedRelationIndex: number;
+    dispositionGridkey: FactoryDisposionCommentRelDTO;
     dispCommentNotes: string;
 
     constructor(factoryToDispositionRelationResultService: FactoryToDispositionRelationResultService, factoryToDispositionRelationDomain: FactoryToDispositionRelationDomain, factoryToDispositionRelationService: FactoryToDispositionRelationService, tipSharedService: TipSharedService) {

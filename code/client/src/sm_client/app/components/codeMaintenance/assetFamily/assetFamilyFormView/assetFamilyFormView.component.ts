@@ -25,19 +25,19 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     GenericCodeMaintenanceFormViewComponent,
     TipDateFieldModule,
     FormsModule,
-    CommonModule,
+    CommonModule;
     DxCheckBoxModule
   ]
 })
 export class AssetFamilyFormView extends BaseComponentController implements OnInit, OnDestroy {
-    assetFamilyFormViewService: AssetFamilyFormViewService,
-    angularDataService: AngularDataService,
-    domain: AssetFamilyDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newAssetFamilyRecord: any,
-    record: any,
-    vari: any[],
+    assetFamilyFormViewService: AssetFamilyFormViewService;
+    angularDataService: AngularDataService;
+    domain: AssetFamilyDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newAssetFamilyRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

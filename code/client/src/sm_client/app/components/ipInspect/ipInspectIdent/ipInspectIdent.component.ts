@@ -66,7 +66,7 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
         WorkOrderFindFormComponent,
         WarehouseFindFormComponent,
         FactoryFindFormComponent,
-        LocationFindFormComponent,
+        LocationFindFormComponent;
         TipQaUiLabelComponent
     ],})
 export class IpInspectIdent  extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit{
@@ -74,19 +74,19 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     criticalView: TipQaUiElement[] = [];
     partView: TipQaUiElement[] = [];
     standardView: TipQaUiElement[] = [];
-    receiving: boolean,
-    updating: boolean,
-    goingToStateWithoutSaving: string,
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionsPartView: TipUiSortableOptions,
-    sortableOptionsStandardView: TipUiSortableOptions,
-    findFormLoaded: any,
-    isFromIpUiConfig: boolean,
-    customElementData: any,
-    customDataDivArray: any,
-    isFromAmUIConfig: boolean,
-    hasCustomElement: boolean,
+    receiving: boolean;
+    updating: boolean;
+    goingToStateWithoutSaving: string;
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsPartView: TipUiSortableOptions;
+    sortableOptionsStandardView: TipUiSortableOptions;
+    findFormLoaded: any;
+    isFromIpUiConfig: boolean;
+    customElementData: any;
+    customDataDivArray: any;
+    isFromAmUIConfig: boolean;
+    hasCustomElement: boolean;
     tipUiSortableOptions: TipUiSortableOptions;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
@@ -146,20 +146,20 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('inspectionIdentProcessCodeModal', { static: false }) processCodeElement: ElementRef;
     @ViewChild('inspectionIdentSerialModal', { static: false }) inspSerialElement: ElementRef;
-    inspectionIdentSerialGridContainer: string,
-    inspectionIdentSerialGridData: SerialDTO[],
-    inspectionIdentSerialGridConfig: TipGridConfig<SerialDTO>,
-    inspectionIdentProcessCodeGridConfig: TipGridConfig<IpRecordToProcDTO>,
-    canEditIpUiConfig: boolean,
-    historyRecord: boolean,
-    focusId: string,
-    ipIdentService: IpInspectIdentService,
-    sfeRO: boolean,
-    inspectionIdentProcessCodeGridContainer: string,
-    inspectionIdentProcessCodeGridData: IpRecordToProcDTO[],
-    revisionLabelElement: TipQaUiElement,
-    revisedByLabelElement: TipQaUiElement,
-    dateRevisedLabelElement: TipQaUiElement,
+    inspectionIdentSerialGridContainer: string;
+    inspectionIdentSerialGridData: SerialDTO[];
+    inspectionIdentSerialGridConfig: TipGridConfig<SerialDTO>;
+    inspectionIdentProcessCodeGridConfig: TipGridConfig<IpRecordToProcDTO>;
+    canEditIpUiConfig: boolean;
+    historyRecord: boolean;
+    focusId: string;
+    ipIdentService: IpInspectIdentService;
+    sfeRO: boolean;
+    inspectionIdentProcessCodeGridContainer: string;
+    inspectionIdentProcessCodeGridData: IpRecordToProcDTO[];
+    revisionLabelElement: TipQaUiElement;
+    revisedByLabelElement: TipQaUiElement;
+    dateRevisedLabelElement: TipQaUiElement;
     viewlooker: TipQaUiElement[];
     @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
         if(element) {

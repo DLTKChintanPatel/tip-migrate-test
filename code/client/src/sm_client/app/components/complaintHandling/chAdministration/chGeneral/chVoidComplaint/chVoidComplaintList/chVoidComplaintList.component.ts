@@ -23,15 +23,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     
   })
 export class ChVoidComplaintList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    chVoidComplaintListService: ChVoidComplaintListService,
-    domain: ChVoidComplaintDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    chVoidComplaintListService: ChVoidComplaintListService;
+    domain: ChVoidComplaintDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<ChVoidComplaintResponseDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(chVoidComplaintListService: ChVoidComplaintListService, angularDataService: AngularDataService,
-        chVoidComplaintDomain: ChVoidComplaintDomain,
+        chVoidComplaintDomain: ChVoidComplaintDomain;
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("chVoidComplaintList", angularDataService, navigationService, chVoidComplaintDomain, tipSharedService);
 

@@ -22,7 +22,7 @@ import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
     templateUrl: './commonCalibrationQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })

@@ -8,7 +8,7 @@ import { AdvProductQualityComponent } from "./advProductQuality.component";
 
   name: "app.advproductquality",
   url: "/advproductquality",
-  component: AdvProductQualityComponent,
+  component: AdvProductQualityComponent;
   abstract: true
 };*/
 

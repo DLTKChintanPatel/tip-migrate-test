@@ -16,18 +16,18 @@ import { ReceivingInspectionModuleService } from "./receivingInspectionModule.se
     templateUrl: './receivingInspectionModule.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 export class ReceivingInspectionModuleComponent {
 
     @Input() lang: any;
-    userData: any,
-    vari: any,
-    viewOnlyUser: boolean,
-    name: string,
-    securityGroup: string,
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    securityGroup: string;
     selectedModule: string;
 
     @ViewChild('receivingInspectionModule') receivingInspectionModule: ElementRef;

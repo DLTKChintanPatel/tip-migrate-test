@@ -8,7 +8,7 @@ import {AmEscalation} from './amEscalation.component';
 
   name: "app.amescalation",
   url: "/amescalation",
-  component: AmEscalation,
+  component: AmEscalation;
   abstract: true
 };*/
 

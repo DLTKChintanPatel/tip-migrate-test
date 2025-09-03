@@ -50,65 +50,65 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
     template: ''
 })
 export class RIResultController extends ReceivingInspectionCommonController implements OnInit, OnDestroy {
-    messageDialogBoxService: MessageDialogBoxService,
-    isInspectionComplete: boolean,
-    resultAcceptedWarnings: string[],
-    failedCriteriaListGridContainer: string,
-    failedCriteriaGenericName: string,
-    failedCriteriaListGridConfig: TipGridConfig<any>,
-    failedCriteriaListGridData: any[],
-    riCritRequiredToolsList: any[],
-    riCriteriaRecordList: any[],
-    riToolUsageList: any[],
-    quantities: any,
-    previousQuantity: any,
-    inventoryGridContainer: string,
-    faiPartTypes: BasicDropdownElement[],
-    faiFaiTypes: BasicDropdownElement[],
+    messageDialogBoxService: MessageDialogBoxService;
+    isInspectionComplete: boolean;
+    resultAcceptedWarnings: string[];
+    failedCriteriaListGridContainer: string;
+    failedCriteriaGenericName: string;
+    failedCriteriaListGridConfig: TipGridConfig<any>;
+    failedCriteriaListGridData: any[];
+    riCritRequiredToolsList: any[];
+    riCriteriaRecordList: any[];
+    riToolUsageList: any[];
+    quantities: any;
+    previousQuantity: any;
+    inventoryGridContainer: string;
+    faiPartTypes: BasicDropdownElement[];
+    faiFaiTypes: BasicDropdownElement[];
     inspectorRemarksTextEdit: Function;
     // Should be assigned in the child (Needs test)
-    clearQuantities: Function,
-    updateGrid: Function,
-    loadGridData: Function,
-    defaultUiFields: Function,
-    getUILayoutView: Function,
-    initUISortingOptions: Function,
+    clearQuantities: Function;
+    updateGrid: Function;
+    loadGridData: Function;
+    defaultUiFields: Function;
+    getUILayoutView: Function;
+    initUISortingOptions: Function;
     setRIResultScreenViewOnly: Function; //setScreenViewOnly;
     initializeFaiCompleteGrid: Function;
     @ViewChild("failedInventory") failedInventory: ElementRef;
     @ViewChild("faiCompletionModal") faiCompletionModal: ElementRef;
-    scopeMemoTextEditor: DxHtmlEditorComponent,
-    inventoryGridConfig: TipGridConfig<AssociatedInventoryRecordDTO>,
+    scopeMemoTextEditor: DxHtmlEditorComponent;
+    inventoryGridConfig: TipGridConfig<AssociatedInventoryRecordDTO>;
     inventoryGridData: AssociatedInventoryRecordDTO[];
     @ViewChild('failedCriteriaModal') failedCriteriaModal: ElementRef;
-    selectedFailedCriteria: any,
+    selectedFailedCriteria: any;
     getSelectedMrbSerials: Function;
     @ViewChild("adjustQtysModal") adjustQtysModal: ElementRef;
-    editAccessBasedOnModuleSetup: boolean,
-    fieldReadOnly: boolean,
+    editAccessBasedOnModuleSetup: boolean;
+    fieldReadOnly: boolean;
     inspectedQuantityView: TipQaUiElement[] = [];
     quantityView: TipQaUiElement[] = [];
     RIDrawerView: TipQaUiElement[] = [];
     criticalView: TipQaUiElement[] = [];
-    inspectorsRemarksSettings: TipAttachmentSettings,
-    faiScopeSettings: TipAttachmentSettings,
+    inspectorsRemarksSettings: TipAttachmentSettings;
+    faiScopeSettings: TipAttachmentSettings;
     riFirstArticle: RiFirstArticle = {};
-    riFaTrans: RiFirstArticleTransact[],
-    spcSetup: SpcSetupDTO,
-    siteCodeList: string[],
-    scopeMemoText: string,
-    actualScopeMemoText: string,
-    faiSave: boolean,
+    riFaTrans: RiFirstArticleTransact[];
+    spcSetup: SpcSetupDTO;
+    siteCodeList: string[];
+    scopeMemoText: string;
+    actualScopeMemoText: string;
+    faiSave: boolean;
     failedCriteriaListGridHelper: GridHelper;
     @ViewChild('failedCriteriaListGrid') failedCriteriaListGrid: GridComponent;
-    failedCriteriaQtyInsp: number,
-    failedCriteriaQtyMrb: number,
-    memoTextModuleType: string,
-    prevInspectorsAttachGrp: number,
-    inspectorRemarkElement: ZoomElementDataType,
-    zoomElement: ZoomElementDataType,
-    acceptingRiTransactPkList: number[],
-    changedNonTraceableOpenQuantity: number,
+    failedCriteriaQtyInsp: number;
+    failedCriteriaQtyMrb: number;
+    memoTextModuleType: string;
+    prevInspectorsAttachGrp: number;
+    inspectorRemarkElement: ZoomElementDataType;
+    zoomElement: ZoomElementDataType;
+    acceptingRiTransactPkList: number[];
+    changedNonTraceableOpenQuantity: number;
     linkedNCExist: boolean;
     
     zoomMemo = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
@@ -1706,7 +1706,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             }
             if(!listNullOrEmpty(attachListToCombine)) {
                 let list: CombineAttachmentRequestDTO = {
-                    attachListToCombine: attachListToCombine,
+                    attachListToCombine: attachListToCombine;
                     destBusinessUnit: criterion.businessUnit,
                     destModuleType: "NC"
                 }

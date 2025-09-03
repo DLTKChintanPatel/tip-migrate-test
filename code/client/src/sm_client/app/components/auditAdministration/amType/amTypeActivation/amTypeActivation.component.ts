@@ -17,13 +17,13 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     templateUrl: './amTypeActivation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
 export class AmTypeActivationComponent extends AmTypeCommonController implements OnInit, OnDestroy {
-    frequencyTypeList: string[],
-    templateFindFormDataField: string,
+    frequencyTypeList: string[];
+    templateFindFormDataField: string;
     moduleType: string;
 
     notificationTemplateFindForm = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();

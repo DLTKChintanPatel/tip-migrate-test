@@ -13,7 +13,7 @@ import { RskTypeCommentsComponent } from "./rskTypeComments.component";
 @NgModule({
     imports: [
         DxHtmlEditorModule,
-        TipAttachmentBarModule,
+        TipAttachmentBarModule;
         RskTypeCommentsComponent]
 })
 class RskTypeCommentsModule { }

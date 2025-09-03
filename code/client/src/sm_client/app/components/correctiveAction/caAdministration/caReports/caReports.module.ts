@@ -32,7 +32,7 @@ import { CaReportsListingModule } from "./caReportsListing/caReportsListing.modu
         CaReportsLateLetterModule,
         CaReportsToChRelationModule,
         CaReportsToAmRelationModule,
-        CaResponsePendingModule,
+        CaResponsePendingModule;
         // CaReportsParetoModule removed - was an empty class, not a real NgModule
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([

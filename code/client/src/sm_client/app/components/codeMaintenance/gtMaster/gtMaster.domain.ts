@@ -31,7 +31,7 @@ type modifiedProperties = "dateModified" | "lastActivityDate" | "lastCalDate" | 
     | "statusCodeDate" | "delinqNoticeDate" | "escCalibDate" | "escTransDate" | "dateConfirmed";
 
 export interface StroageType {
-    storageType: string,
+    storageType: string;
     storageTypeDesc: string;
 }
 
@@ -86,59 +86,59 @@ export interface ExtendedGtMaster extends Omit<GtMasterResponseDTO, modifiedProp
     providedIn: 'root'
 })
 export class GtMasterDomain extends EventQueueService<GtMasterDomainEventType, any> implements DomainInterface {
-    userData: any,
-    mapSource: DataSource,
-    active: boolean,
-    recordEdited: boolean,
-    newRecord: boolean,
-    saveDataDisable: boolean,
-    originalGridData: ExtendedGtMaster[],
-    currentGridResults: ExtendedGtMaster[],
-    currentSelectedRecord: ExtendedGtMaster,
-    activeRecords: boolean,
-    isGtMasterRecReadOnly: boolean,
-    copyWizardNewRecordAssetNumber: string,
-    copyWizardNewRecordList: GtMasterRequestDTO[],
+    userData: any;
+    mapSource: DataSource;
+    active: boolean;
+    recordEdited: boolean;
+    newRecord: boolean;
+    saveDataDisable: boolean;
+    originalGridData: ExtendedGtMaster[];
+    currentGridResults: ExtendedGtMaster[];
+    currentSelectedRecord: ExtendedGtMaster;
+    activeRecords: boolean;
+    isGtMasterRecReadOnly: boolean;
+    copyWizardNewRecordAssetNumber: string;
+    copyWizardNewRecordList: GtMasterRequestDTO[];
     lockedToolNum: number | string,
-    enablePrintLable: boolean,
-    gtMaster: ExtendedGtMaster,
-    allAttachmentBarSettings: TipAttachmentSettings[],
-    commentUpdated: boolean,
-    attachmentUpdated: boolean,
+    enablePrintLable: boolean;
+    gtMaster: ExtendedGtMaster;
+    allAttachmentBarSettings: TipAttachmentSettings[];
+    commentUpdated: boolean;
+    attachmentUpdated: boolean;
     lookUpField: {[key: string]: string};
-    gtType: GtType,
-    viewOnly: boolean,
-    userHasEditAccess: boolean,
-    userHasViewAccess: boolean,
-    userHasViewAccessGtType: boolean,
-    gtDescriptionList: string[],
+    gtType: GtType;
+    viewOnly: boolean;
+    userHasEditAccess: boolean;
+    userHasViewAccess: boolean;
+    userHasViewAccessGtType: boolean;
+    gtDescriptionList: string[];
     addCol: {[key: string]: QueryBuilderField;};
     assetClassificationList: GtToolClass[] | GtToolClassResponseDTO[],
-    GtMasterStnRelationData: GtStdUsedResponeDTO[],
-    assetStatusList: GtStatus[],
-    fedSupplyCodeList: GtFedSupplyCodeResponseDTO[],
-    fedSupplyClassificationList: GtFedSupplyClassResponseDTO[],
-    securityClassificationList: GtIndustrialSecClassResponseDTO[],
-    multipleSelectedRecords: ExtendedGtMaster[],
-    currentRecordIndex: number,
-    gtMasterOrig: ExtendedGtMaster,
-    lockedByOther: boolean,
-    recordLockStatusMessage: any,
-    gtLocations: GtLocationResponseDTO[],
-    queryArg: QueryBuilderConfig,
-    lastQuery: QueryBuilderQueryType,
-    qfQuery: QueryBuilderQueryType,
-    viewTransactionListGridData: GtTransRecordDTO[],
-    isGtMasterUpdating: boolean,
-    gtCategoryList: GtCategoryResponseDTO[],
-    RevisionHistoryData: GtMasterHistResponseDTO[],
+    GtMasterStnRelationData: GtStdUsedResponeDTO[];
+    assetStatusList: GtStatus[];
+    fedSupplyCodeList: GtFedSupplyCodeResponseDTO[];
+    fedSupplyClassificationList: GtFedSupplyClassResponseDTO[];
+    securityClassificationList: GtIndustrialSecClassResponseDTO[];
+    multipleSelectedRecords: ExtendedGtMaster[];
+    currentRecordIndex: number;
+    gtMasterOrig: ExtendedGtMaster;
+    lockedByOther: boolean;
+    recordLockStatusMessage: any;
+    gtLocations: GtLocationResponseDTO[];
+    queryArg: QueryBuilderConfig;
+    lastQuery: QueryBuilderQueryType;
+    qfQuery: QueryBuilderQueryType;
+    viewTransactionListGridData: GtTransRecordDTO[];
+    isGtMasterUpdating: boolean;
+    gtCategoryList: GtCategoryResponseDTO[];
+    RevisionHistoryData: GtMasterHistResponseDTO[];
     gtMasterPreventMaintenanceData: GtPreventMaintenance[];
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    testStationData: GtTstStationResponseDTO[],
+    testStationData: GtTstStationResponseDTO[];
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
-    headerToolNum: string,
-    commentAttachment: TipAttachmentBarComponent,
-    toolLimitationAttachment: TipAttachmentBarComponent,
+    headerToolNum: string;
+    commentAttachment: TipAttachmentBarComponent;
+    toolLimitationAttachment: TipAttachmentBarComponent;
     topicSubscribers: any[] = [];
     isRecordRefreshing?: boolean = false;
     wasRecordLockedbyOther?: boolean = false;

@@ -29,52 +29,52 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
  export class ReceivingInspectionCommonController extends BaseComponentController{
     loading: boolean;
    //$q: any;
-    partNumberMRUValues: any,
-    validMatchingSiWithReceiver: boolean,
-    selectSIDeferResolve: any,
-    autoFillWithSelectedSI: boolean,
-    selectedSIRecord: any,
-    riSelectSIModalHasClosed: boolean,
-    canCreateSiModule: boolean,
-    canCreateSiSetup: boolean,
-    isCustomElementUpdated: boolean,
-    saveFunction: Function,
-    transactList: RiTransactDTO[],
-    siteCodes: string[],
-    userAcceptedWarnings: string[],
-    reinspectionConfirmed: any,
-    validData: boolean,
-    confirmMessage: string,
-    messageKey: string,
+    partNumberMRUValues: any;
+    validMatchingSiWithReceiver: boolean;
+    selectSIDeferResolve: any;
+    autoFillWithSelectedSI: boolean;
+    selectedSIRecord: any;
+    riSelectSIModalHasClosed: boolean;
+    canCreateSiModule: boolean;
+    canCreateSiSetup: boolean;
+    isCustomElementUpdated: boolean;
+    saveFunction: Function;
+    transactList: RiTransactDTO[];
+    siteCodes: string[];
+    userAcceptedWarnings: string[];
+    reinspectionConfirmed: any;
+    validData: boolean;
+    confirmMessage: string;
+    messageKey: string;
     processReport: any = {};
-    detailedMeasurementDisable: boolean,
-    srPartStatusData: PartStatusResponseDTO,
-    hasCustomElement: boolean,
-    customDataDivArray: any,
-    isFromRiUIConfig: boolean,
+    detailedMeasurementDisable: boolean;
+    srPartStatusData: PartStatusResponseDTO;
+    hasCustomElement: boolean;
+    customDataDivArray: any;
+    isFromRiUIConfig: boolean;
     criticalView: TipQaUiElement[] = [],
     RIDrawerView: TipQaUiElement[] = [],
     revisionView: TipQaUiElement[] = [],
-    performNextStep: any,
-    isModifyKeyDataOkClicked: boolean,
-    keyDataOriginalData: RiTransactDTO[],
+    performNextStep: any;
+    isModifyKeyDataOkClicked: boolean;
+    keyDataOriginalData: RiTransactDTO[];
     previewCriteriaFields: any = {};
-    fromKeyData: boolean,
-    purchasingDetailsConfig: TipGridConfig<any>,
-    clauseList: RiClauseDTO[],
-    riPoLineItem: RiPoLineItem,
-    disableAttachSettings: any,
-    poLineAttachSettings: any,
-    clauseAttachSettings: any,
-    clauseIdNotesText: any,
-    saveKeyDataToDbFunction: Function,
-    state: string,
-    poLineText: any,
-    poLineHeaderText: any,
+    fromKeyData: boolean;
+    purchasingDetailsConfig: TipGridConfig<any>;
+    clauseList: RiClauseDTO[];
+    riPoLineItem: RiPoLineItem;
+    disableAttachSettings: any;
+    poLineAttachSettings: any;
+    clauseAttachSettings: any;
+    clauseIdNotesText: any;
+    saveKeyDataToDbFunction: Function;
+    state: string;
+    poLineText: any;
+    poLineHeaderText: any;
     riSubTierAssociationsToSave:any;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    zoomElement: TipQaUiElement,
-    zoomMemoForm: TipZoomMemoFormComponent,
+    zoomElement: TipQaUiElement;
+    zoomMemoForm: TipZoomMemoFormComponent;
     recordLockIsProcessing: boolean = false;
 
     constructor(name: string, public receivingInspectionService: ReceivingInspectionService, public domain: ReceivingInspectionDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, public loadRiSetupData: boolean = true, private router: Router) {
@@ -1869,7 +1869,7 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
             if(self.domain.riSetup?.useLocationFactoryRel=='T'){
                 if(!isNullOrEmptyString(factoryCode) && !isNullOrEmptyString(location)){
                     let params: LocationCodeListRequestDTO = {
-                        locateCode: location,
+                        locateCode: location;
                         appliesToRi: 'T',
                         businessUnit: self.userData.businessUnit,
                         queryLbu: false

@@ -8,7 +8,7 @@ import {CaHumanFactoryCategory} from './caHumanFactoryCategory.component';
 
   name: "app.cahumanfactorycategory",
   url: "/cahumanfactorycategory",
-  component: CaHumanFactoryCategory,
+  component: CaHumanFactoryCategory;
   abstract: true
 };*/
 

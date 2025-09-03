@@ -73,20 +73,20 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
   ]
 })
 export class SpecificCriteriaFormView extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService,
-    specificCriteriaFormViewService: SpecificCriteriaFormViewService,
-    messageDialogBoxService: MessageDialogBoxService,
-    domain: SpecificCriteriaDomain,
-    navigationService: NavigationService,
+    angularDataService: AngularDataService;
+    specificCriteriaFormViewService: SpecificCriteriaFormViewService;
+    messageDialogBoxService: MessageDialogBoxService;
+    domain: SpecificCriteriaDomain;
+    navigationService: NavigationService;
     vari: anyarray;
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     assetFamilyFindForm = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    critRecord: any,
-    numOfCurrentCustomRows: number,
-    methodDesc: string,
-    classificationCodeDesc: string,
-    skillLevelDesc: string,
+    critRecord: any;
+    numOfCurrentCustomRows: number;
+    methodDesc: string;
+    classificationCodeDesc: string;
+    skillLevelDesc: string;
     inspectionLevelDesc: string;
 	@ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
         this.assetNumberFindForm.componentSetter(e);
@@ -107,50 +107,50 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     @ViewChild('specificCriteriaHistoryGrid') auditDataGrid: GridComponent;
     @ViewChild('requiredToolGrid') requiredToolDataGrid: GridComponent;
     @ViewChild('customDataCalcGrid') customDataGrid: GridComponent;
-    instructionAttachSettings: TipAttachmentSettings,
-    visibleAttachmentSettings: TipAttachmentSettings,
-    dmTemplateAttachSettings: TipAttachmentSettings,
-    auditTextAttachSettings: TipAttachmentSettings,
-    gdtPrimaryList: stringarray,
-    frequencyTypeList: stringarray,
-    qtyTypeList: stringarray,
+    instructionAttachSettings: TipAttachmentSettings;
+    visibleAttachmentSettings: TipAttachmentSettings;
+    dmTemplateAttachSettings: TipAttachmentSettings;
+    auditTextAttachSettings: TipAttachmentSettings;
+    gdtPrimaryList: stringarray;
+    frequencyTypeList: stringarray;
+    qtyTypeList: stringarray;
     accountabilityValues: { label: string; value: string; }array;
-    specificCriteriaHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    specificCriteriaHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    requiredToolsGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    requiredToolsGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    customDataCalcGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    customDataCalcGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    specificCriteriaHistoryListGridHelper: GridHelper,
-    requiredToolsGridConfig: TipGridConfig<IpCritRequiredTools>,
-    classCodeList: GClassCodearray,
-    skillLevelList: GInspSkillLevelarray,
-    defectLocationList: GDefectLocationarray,
-    methodList: GSamplePlansarray,
-    levelList: GSampleLevelsarray,
+    specificCriteriaHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    specificCriteriaHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    requiredToolsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    requiredToolsGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    customDataCalcGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    customDataCalcGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    specificCriteriaHistoryListGridHelper: GridHelper;
+    requiredToolsGridConfig: TipGridConfig<IpCritRequiredTools>;
+    classCodeList: GClassCodearray;
+    skillLevelList: GInspSkillLevelarray;
+    defectLocationList: GDefectLocationarray;
+    methodList: GSamplePlansarray;
+    levelList: GSampleLevelsarray;
     aqlArrayList: {aql: numberarray, order: number}array;
-    auditMemoText: string,
-    specificCriteriaHistoryList: IpCriteriaHistarray,
-    specificCriteriaHistoryListGridConfig: TipGridConfig<IpCriteriaHist>,
-    requiredToolsGridHelper: GridHelper,
-    customDataCaptureView: CustomElementDTO,
-    customDataCalcGridData: anyarray,
-    currentCustomGrid: anyarray,
+    auditMemoText: string;
+    specificCriteriaHistoryList: IpCriteriaHistarray;
+    specificCriteriaHistoryListGridConfig: TipGridConfig<IpCriteriaHist>;
+    requiredToolsGridHelper: GridHelper;
+    customDataCaptureView: CustomElementDTO;
+    customDataCalcGridData: anyarray;
+    currentCustomGrid: anyarray;
     retrievalMethods: { method: string; }array;
-    customDataCalcGridHelper: GridHelper,
-    customDataCalcGridConfig: TipGridConfig<any>,
-    editCustomDataRow: boolean,
-    assetRecordType: string,
-    selectedRequiredTool: IpCritRequiredTools,
-    searchOnAssetType: string,
-    isToleranceControlCustom: boolean,
-    dateExpiresDisable: boolean,
-    quantityDisable: boolean,
-    quantityTypeDisable: boolean,
-    frequencyDisable: boolean,
-    frequencyTypeDisable: boolean,
-    measurementReqDisable: boolean,
-    toleranceControlDisable: boolean,
+    customDataCalcGridHelper: GridHelper;
+    customDataCalcGridConfig: TipGridConfig<any>;
+    editCustomDataRow: boolean;
+    assetRecordType: string;
+    selectedRequiredTool: IpCritRequiredTools;
+    searchOnAssetType: string;
+    isToleranceControlCustom: boolean;
+    dateExpiresDisable: boolean;
+    quantityDisable: boolean;
+    quantityTypeDisable: boolean;
+    frequencyDisable: boolean;
+    frequencyTypeDisable: boolean;
+    measurementReqDisable: boolean;
+    toleranceControlDisable: boolean;
     classCodeElementArrayList: {value?: string, label?: string}array;
     skillLevelElementArrayList: { value?: string; label?: string; }array;
     defectLocationElementArrayList: { value?: string; label?: string; }array;
@@ -158,21 +158,21 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     levelElementArrayList: { value?: string; label?: string; }array;
     aqlDisable: boolean;
    
-    percentQtyDisable: boolean,
-    isToolNumberDisable: boolean,
+    percentQtyDisable: boolean;
+    isToolNumberDisable: boolean;
     toolNumberBtnDisable: {add?: boolean, delete?: boolean, save?: boolean, cancel?: boolean};
-    specMinDisable: boolean,
-    bilateralToleranceDisable: boolean,
-    positiveToleranceDisable: boolean,
-    negativeToleranceDisable: boolean,
-    targetDisable: boolean,
-    positionDimEnabled: boolean,
-    specMaxDisable: boolean,
-    stepVal: number,
-    reToolsEditRowIndex: number,
-    requiredToolsEdit: boolean,
-    externalScope: CharManagementFormView,
-    expanded: boolean,
+    specMinDisable: boolean;
+    bilateralToleranceDisable: boolean;
+    positiveToleranceDisable: boolean;
+    negativeToleranceDisable: boolean;
+    targetDisable: boolean;
+    positionDimEnabled: boolean;
+    specMaxDisable: boolean;
+    stepVal: number;
+    reToolsEditRowIndex: number;
+    requiredToolsEdit: boolean;
+    externalScope: CharManagementFormView;
+    expanded: boolean;
     isRequired: boolean;
     @Output() onContentReady = new EventEmitter();
     
@@ -327,24 +327,24 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         this.visibleAttachmentSettings = {
             isViewOnly:             this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || this.domain.record.businessUnit != this.userData.businessUnit,
             moduleType: "IP",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
+            canInsertAttachment: false;
+            maxAttachmentSize:  0;
+            allowProprietary: false;
+            canShowProprietary: false;
             businessUnit:           lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:          lodash.get(this.domain.record, 'attachmentGrpViewable', 0),
-            viewingDoc: false,
-            maxNumberOfAttachments: 1,
+            viewingDoc: false;
+            maxNumberOfAttachments:  1;
             allowedFileTypes:       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ],
             insertFileOnly: true
         };
         this.instructionAttachSettings = {
             isViewOnly:          this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || this.domain.record.businessUnit != this.userData.businessUnit,
             moduleType: "IP",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
+            canInsertAttachment: false;
+            maxAttachmentSize:  0;
+            allowProprietary: false;
+            canShowProprietary: false;
             businessUnit:        lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.domain.record, 'attachmentGrp', 0),
             viewingDoc: false
@@ -352,25 +352,25 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
         this.dmTemplateAttachSettings = {
             isViewOnly:          this.readOnly || this.objectIsNullOrEmpty(this.domain.currentSelectedRecord) || this.domain.record.businessUnit != this.userData.businessUnit,
             moduleType: "IP",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
+            canInsertAttachment: true;
+            maxAttachmentSize:  0;
+            allowProprietary: false;
+            canShowProprietary: false;
             businessUnit:        lodash.get(this.domain.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.domain.record, 'attachmentGrpTemplate', 0),
-            viewingDoc: false,
-            useDmTemplate: true,
+            viewingDoc: false;
+            useDmTemplate: true;
             excludeDocRev: true
         };
         this.auditTextAttachSettings = {
-            isViewOnly: true,
+            isViewOnly: true;
             moduleType: "IP",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
+            canInsertAttachment: false;
+            maxAttachmentSize:  0;
+            allowProprietary: false;
+            canShowProprietary: false;
             businessUnit: '',
-            attachmentGrp: 0,
+            attachmentGrp:  0;
             viewingDoc: false
         };
         this.setupAttachBars(this.instructionAttachSettings);
@@ -785,7 +785,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                     this.aqlArrayList = array;
                     for (let item of initAqlArrayList) {
                         this.aqlArrayList.push({
-                            aql: item,
+                            aql: item;
                             order: index++
                         });
                     }
@@ -804,7 +804,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                 }
                 for (let i = 0; i < objectArrayToBeConverted.length; i++) {
                     resultElementArrayList.push( {
-                        value: objectArrayToBeConverted[i][fieldName],
+                        value: objectArrayToBeConverted[i][fieldName];
                         label: objectArrayToBeConverted[i][fieldName] + ' - ' + objectArrayToBeConverted[i][fieldDesc]
                     } );
                 }
@@ -1330,7 +1330,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
 
     createNewCustomElement() {
         this.domain.segmentRecord = {
-            guiElementsPk: 0,
+            guiElementsPk:  0;
             businessUnit: this.userData.businessUnit,
             screenName: "PIS",
             elementType: "customDataCalculation",
@@ -1366,7 +1366,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             mode: "none"
         };
         gridConfig.headerFilter =  {
-            visible: false,
+            visible: false;
             allowSearch: false
         };
         gridConfig.editing = {

@@ -393,9 +393,9 @@ export class GridHelper extends TipDxListHelper{
     }
 
     static handleMutualExclusiveSelection<T>(
-        e: any,
+        e: any;
         typeChecker: (item: T) => boolean;
-        islastSelectedTypeA: boolean,
+        islastSelectedTypeA: boolean;
     ): boolean {
         if (e.selectedRowsData.length > 1) {
             let typeA = e.selectedRowsData.filter(row => typeChecker(row));
@@ -427,8 +427,8 @@ export class GridHelper extends TipDxListHelper{
     }
 
     static disableCheckboxes(
-        e: any,
-        currentSelectedRows: any[],
+        e: any;
+        currentSelectedRows: any[];
         typeChecker: (row: any) => boolean
     ): void {
         let hasTypeA = currentSelectedRows.some(row => !typeChecker(row));

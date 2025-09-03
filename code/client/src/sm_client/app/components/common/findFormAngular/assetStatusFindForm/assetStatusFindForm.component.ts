@@ -20,7 +20,7 @@ import { AssetStatusResponseDTO } from 'src/sm_client/app/common/dataservice/dto
         CommonModule,
         FindFormButtonRowComponent,
         FormsModule,
-        FindFormComponent,
+        FindFormComponent;
         FindFormGridComponent
     ]
 })
@@ -29,10 +29,10 @@ export class AssetStatusFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<AssetStatusFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: AssetStatusFindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: AssetStatusFindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<AssetStatusResponseDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

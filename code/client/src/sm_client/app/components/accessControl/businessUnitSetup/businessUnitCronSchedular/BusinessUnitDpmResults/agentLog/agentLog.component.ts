@@ -33,18 +33,18 @@ const AGENT_STATUS_OPTIONS = {
     templateUrl: "./agentLog.html",
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class AgentLogComponent extends BusinessUnitDpmResultsCommonController implements OnInit, AfterViewInit, OnDestroy {
 
-    agentLogList: AgentLogDTO[],
-    gridAgentLogContainer: string,
-    gridAgentLogGenericName: string,
-    customStore: CustomStore,
-    agentLogGridHelper: GridHelper,
-    gridAgentLogConfig: TipGridConfig<AgentLogDTO>,
+    agentLogList: AgentLogDTO[];
+    gridAgentLogContainer: string;
+    gridAgentLogGenericName: string;
+    customStore: CustomStore;
+    agentLogGridHelper: GridHelper;
+    gridAgentLogConfig: TipGridConfig<AgentLogDTO>;
     isExporting: boolean = false;
 
     @ViewChild(GridComponent) agentLogGridComponent: GridComponent;

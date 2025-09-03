@@ -8,7 +8,7 @@ import { BusinessUnitAutoSamplingComponent } from "./businessUnitAutoSampling.co
 
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitautosampling',
     url: '/businessunitautosampling',
-    component: BusinessUnitAutoSamplingComponent,
+    component: BusinessUnitAutoSamplingComponent;
     abstract: true
 }*/
 

@@ -31,17 +31,17 @@ import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponent
         CommonModule,
         FormsModule,
         TipAttachmentBarComponent,
-        TipQaUiComponent,
+        TipQaUiComponent;
         TipZoomMemoFormComponent
     ],  })
 export class GtProcessIdent extends GtProcessCommonController implements OnInit, OnDestroy {
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
-    gtProcessIdentService: GtProcessIdentService,
-    domain: GtProcessDomain,
-    angularDataService: AngularDataService,
+    gtProcessIdentService: GtProcessIdentService;
+    domain: GtProcessDomain;
+    angularDataService: AngularDataService;
     vari: any[];
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    sro: boolean,
+    sro: boolean;
     commentAttachSettings: { isViewOnly: boolean; moduleType: string; canInsertAttachment: boolean; maxAttachmentSize: number; allowProprietary: boolean; canShowProprietary: boolean; businessUnit: string; attachmentGrp: number; viewingDoc: boolean; };
     criticalView: TipQaUiElement[] = [];
     commentsView: TipQaUiElement[] = [];

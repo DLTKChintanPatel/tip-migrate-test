@@ -16,23 +16,23 @@ const AP = new WeakMap();
 })
 export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomainEventTypes, any> implements DomainInterface{
     memoMap: Map<any,any>;
-    active: boolean,
-    queryData: Query,
-    userData: Query,
+    active: boolean;
+    queryData: Query;
+    userData: Query;
     originalGridData: (GCategory) [],
     currentMDCategoryCodeGridResults: (GCategory) [],
     booleanFields: (string)[],
-    currentSelectedRecord: GCategory,
-    saveDataDisable: boolean,
-    currentRecordIndex: number,
-    isNew: any,
-    createNewDisable: boolean,
-    deleteDisable: boolean,
-    screenIsViewOnly: boolean,
-    module: any,
-    businessUnit: string,
-    firstLoad: boolean,
-    dataGrid: GridComponent,
+    currentSelectedRecord: GCategory;
+    saveDataDisable: boolean;
+    currentRecordIndex: number;
+    isNew: any;
+    createNewDisable: boolean;
+    deleteDisable: boolean;
+    screenIsViewOnly: boolean;
+    module: any;
+    businessUnit: string;
+    firstLoad: boolean;
+    dataGrid: GridComponent;
     gridSettings: any;
     constructor() {
         super();
@@ -83,31 +83,31 @@ export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomain
     }
     clearQueryData() {
         this.queryData = {
-            active: true,
-            countryName: null,
-            mdCategoryCode: null,
-            usingChildren: false,
-            category: null,
-            categoryDesc: null,
-            appliesToCa: null,
-            appliesToApq: null,
-            appliesToFme: null,
-            appliesToRsk: null,
-            appliesToCm: null,
+            active: true;
+            countryName: null;
+            mdCategoryCode: null;
+            usingChildren: false;
+            category: null;
+            categoryDesc: null;
+            appliesToCa: null;
+            appliesToApq: null;
+            appliesToFme: null;
+            appliesToRsk: null;
+            appliesToCm: null;
             appliesToSfe: null
         };
         this.userData = {
-            active: true,
-            countryName: null,
-            mdCategoryCode: null,
-            usingChildren: false,
-            category: null,
-            categoryDesc: null,
-            appliesToCa: null,
-            appliesToApq: null,
-            appliesToFme: null,
-            appliesToRsk: null,
-            appliesToCm: null,
+            active: true;
+            countryName: null;
+            mdCategoryCode: null;
+            usingChildren: false;
+            category: null;
+            categoryDesc: null;
+            appliesToCa: null;
+            appliesToApq: null;
+            appliesToFme: null;
+            appliesToRsk: null;
+            appliesToCm: null;
             appliesToSfe: null
         };
     }
@@ -117,19 +117,19 @@ export class MDCategoryCodeDomain extends EventQueueService<MDCategoryCodeDomain
         this.memoMap = new Map();
         this.active = true;
         this.queryData = {
-            active: true,
-            countryName: null,
-            mdCategoryCode: null,
-            usingChildren: false,
-            category: null,
+            active: true;
+            countryName: null;
+            mdCategoryCode: null;
+            usingChildren: false;
+            category: null;
             categoryDesc: null
         };
         this.userData = {
-            active: true,
-            countryName: null,
-            mdCategoryCode: null,
-            usingChildren: false,
-            category: null,
+            active: true;
+            countryName: null;
+            mdCategoryCode: null;
+            usingChildren: false;
+            category: null;
             categoryDesc: null
         };
        

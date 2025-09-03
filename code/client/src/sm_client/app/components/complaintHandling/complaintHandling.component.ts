@@ -73,48 +73,48 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         TipInfoDrilldownComponent,
         GridComponent,
         TipAttachmentBarComponent,
-        StandardTextFindFormComponent,
+        StandardTextFindFormComponent;
         TipSfeClockComponent
     ]    
 })
 export class ComplaintHandlingComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
     stateInfoService: StateInfoService;
 
-    chTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    chTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    chTypeListGridHelper: GridHelper,
-    chTypeListGridConfig: TipGridConfig<ChType>,
+    chTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    chTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    chTypeListGridHelper: GridHelper;
+    chTypeListGridConfig: TipGridConfig<ChType>;
     chTypeListGridData: ChType[];
 
-    chSubscriptionGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    chSubscriptionGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    chSubscriptionGridConfig: TipGridConfig<ChSubscriptionInfoDTO>,
-    chSubscriptionGridHelper: GridHelper,
-    chSubscriptionGridData: ChSubscriptionInfoDTO[],
-    chSubscriptionModified: boolean,
-    chSubscriptionModifiedRow: ChSubscriptionInfoDTO,
-    chSubscriptionSavedRow: ChSubscriptionInfoDTO,
+    chSubscriptionGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    chSubscriptionGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    chSubscriptionGridConfig: TipGridConfig<ChSubscriptionInfoDTO>;
+    chSubscriptionGridHelper: GridHelper;
+    chSubscriptionGridData: ChSubscriptionInfoDTO[];
+    chSubscriptionModified: boolean;
+    chSubscriptionModifiedRow: ChSubscriptionInfoDTO;
+    chSubscriptionSavedRow: ChSubscriptionInfoDTO;
     currentChSubIndex: number;
 
-    keyDataGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    keyDataGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    chKeyDataGridHelper: GridHelper,
-    keyDataGridConfig: TipGridConfig<any>,
-    keyDataGridData: any[],
-    keyDataCurrentData: any[],
-    keyDataOriginalData: any[],
-    keyDataModified: boolean,
-    keyDataModifiedRow: any,
-    keyDataSavedRow: any,
-    chTypeObject: ChType,
-    loginIdList: FindFormLoginIdDTO[],
+    keyDataGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    keyDataGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    chKeyDataGridHelper: GridHelper;
+    keyDataGridConfig: TipGridConfig<any>;
+    keyDataGridData: any[];
+    keyDataCurrentData: any[];
+    keyDataOriginalData: any[];
+    keyDataModified: boolean;
+    keyDataModifiedRow: any;
+    keyDataSavedRow: any;
+    chTypeObject: ChType;
+    loginIdList: FindFormLoginIdDTO[];
     thisContext: any;
 
-    documentReversalChStatus: string,
-    documentReversalCommentModel: string,
+    documentReversalChStatus: string;
+    documentReversalCommentModel: string;
     documentReversalAskComments: boolean;
 
     caIdentificationStateRedirectionParams: { 
@@ -122,12 +122,12 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         caReturnState?!: string;
     } = {}; 
 
-    warningMessage: string,
-    clockStatePromise: Promise<any>,
+    warningMessage: string;
+    clockStatePromise: Promise<any>;
     loginIdRowIndex: number;
 
-    subscriptionIdentifiers: GSubscriptionIdent[],
-    processParams: ChProcessReportRequestDTO,
+    subscriptionIdentifiers: GSubscriptionIdent[];
+    processParams: ChProcessReportRequestDTO;
     moduleName: string;
 
     @ViewChild(Popup5WhyComponent) set fiveWhyPopUpInit(element: Popup5WhyComponent) {

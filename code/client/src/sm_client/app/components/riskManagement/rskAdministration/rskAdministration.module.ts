@@ -5,7 +5,7 @@ import { RskEscalationModule } from './rskGeneral/rskEscalation/rskEscalation.mo
 
 @NgModule({
   imports: [
-    CommonModule,
+    CommonModule;
     RskEscalationModule]
   
 })

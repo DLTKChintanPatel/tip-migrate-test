@@ -10,25 +10,25 @@ export type ConsumableTransactionEventType = "TRANSACTIONS_ADDED";
 })
 
 export class ConsumableTransactionDomain extends EventQueueService<ConsumableTransactionEventType, any> implements DomainInterface {
-    header: any,
-    gtSetup: any,
-    info: any,
-    recordEdited: Boolean,
-    stateChanging: Boolean,
-    originalGridData: any[],
-    gridDataResults: any[],
-    currentSelectedRecord: any,
-    businessUnit: string,
-    userData: any,
-    currentRecordIndex: number,
-    gridSettings: any,
-    transactionDate: Date,
-    gtPwAdmin: any,
-    requestingEmployee: any,
-    invalidPassword: Boolean,
-    currentUserData: any,
-    mapSource: any,
-    originalGridRecord: any,
+    header: any;
+    gtSetup: any;
+    info: any;
+    recordEdited: Boolean;
+    stateChanging: Boolean;
+    originalGridData: any[];
+    gridDataResults: any[];
+    currentSelectedRecord: any;
+    businessUnit: string;
+    userData: any;
+    currentRecordIndex: number;
+    gridSettings: any;
+    transactionDate: Date;
+    gtPwAdmin: any;
+    requestingEmployee: any;
+    invalidPassword: Boolean;
+    currentUserData: any;
+    mapSource: any;
+    originalGridRecord: any;
     invalidHeader: any;
 
     constructor() {

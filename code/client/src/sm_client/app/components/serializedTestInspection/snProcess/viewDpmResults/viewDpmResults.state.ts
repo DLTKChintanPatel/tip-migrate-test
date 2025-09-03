@@ -8,7 +8,7 @@ import {ViewDpmResults} from './viewDpmResults.component';
 
   name: "app.viewdpmresults",
   url: "/viewdpmresults",
-  component: ViewDpmResults,
+  component: ViewDpmResults;
   abstract: true
 };*/
 

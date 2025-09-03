@@ -20,7 +20,7 @@ import { PartNumberFindFormModule } from "src/sm_client/app/components/common/fi
 import { DxHtmlEditorModule } from 'devextreme-angular';
 
 @NgModule({
-    imports: [TipTrimSpaceModule, CommonModule,
+    imports: [TipTrimSpaceModule, CommonModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         SerialNumAssignmentsQueryModule,

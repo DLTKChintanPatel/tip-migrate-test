@@ -25,7 +25,7 @@ import { SfeDeviceApprovalModule } from './sfeDeviceApproval/sfeDeviceApproval.m
         SfeTcMassDataEntryModule,
         SfeTcListModule,
         SfeTcDetailModule,
-        SfeDeviceApprovalModule,
+        SfeDeviceApprovalModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

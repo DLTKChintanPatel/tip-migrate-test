@@ -28,27 +28,27 @@ import { ChTypeToProcessReportTypeDeleteRequestDTO } from 'src/sm_client/app/com
     templateUrl: './ChTypeRelProcessReportType.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class ChTypeRelProcessReportTypeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeRptTypeRel, ChTypeDomain, ChTypeRelProcessReportTypeService> {
 
-    selectedRelationIndex: number,
-    selectedRelation: ChTypeRptTypeRel,
-    selectedRelationOriginalData: ChTypeRptTypeRel,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
+    selectedRelationIndex: number;
+    selectedRelation: ChTypeRptTypeRel;
+    selectedRelationOriginalData: ChTypeRptTypeRel;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
     disableDeleteButton: boolean;
     
-    gridData: ChTypeRptTypeRel[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<ChTypeRptTypeRel>,
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    gridContainerGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    messageDialogBoxService: MessageDialogBoxService,
-    processReportTypesLookUpData: string[],
+    gridData: ChTypeRptTypeRel[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<ChTypeRptTypeRel>;
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    gridContainerGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    messageDialogBoxService: MessageDialogBoxService;
+    processReportTypesLookUpData: string[];
     processReportTypeDataMap: ChProcessReportFullDTO;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 

@@ -13,7 +13,7 @@ import { showModal, hideModal } from '../../../utils/htmlComponentUtils';
   templateUrl: './tipTwoPaneForm.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
@@ -22,19 +22,19 @@ export class TipTwoPaneFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter();
     @Output() onCancelClicked = new EventEmitter();
 	@ViewChild('twoPaneForm', { static: false }) twoPaneForm: ElementRef;
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    userData: any,
-    title: string,
-    itemOneTitle: string,
-    itemTwoTitle: string,
-    itemOne: any,
-    itemTwo: any,
-    leftTitle: string,
-    rightTitle: string,
-    leftItems: any,
-    rightItems: any,
-    scrapStatusBySerial: any[],
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    userData: any;
+    title: string;
+    itemOneTitle: string;
+    itemTwoTitle: string;
+    itemOne: any;
+    itemTwo: any;
+    leftTitle: string;
+    rightTitle: string;
+    leftItems: any;
+    rightItems: any;
+    scrapStatusBySerial: any[];
     hasDestroyedSerial: boolean;
 
 	constructor(messageDialogBoxService: MessageDialogBoxService, 
@@ -155,14 +155,14 @@ export class TipTwoPaneFormComponent implements OnInit {
 }
 
 export type TipTwoPaneFormParamType = {
-    title: string,
-    itemOneTitle: string,
-    itemTwoTitle: string,
-    itemOne: any,
-    itemTwo: any,
-    leftTitle: string,
-    rightTitle: string,
-    leftItems: any,
+    title: string;
+    itemOneTitle: string;
+    itemTwoTitle: string;
+    itemOne: any;
+    itemTwo: any;
+    leftTitle: string;
+    rightTitle: string;
+    leftItems: any;
     rightItems: any;
     scrapStatusBySerial?: any;
     hasDestroyedSerial?: boolean;

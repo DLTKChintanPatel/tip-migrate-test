@@ -20,16 +20,16 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     
 })
 export class TcmHostInventoryList extends TcmHostInventoryCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridListContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    mapSource: any,
-    sortOptions: any,
-    filter: any,
+    gridListContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    mapSource: any;
+    sortOptions: any;
+    filter: any;
     firstLoad: boolean;
     @ViewChild('tcmHostInvListGrid') tcmHostInvListDataGrid: GridComponent;
-    gridDataSource: TipGridDataSource<GLotTransactions>,
-    gridHelper: GridHelper,
-    gridListConfig: TipGridConfig<GLotTransactions>,
+    gridDataSource: TipGridDataSource<GLotTransactions>;
+    gridHelper: GridHelper;
+    gridListConfig: TipGridConfig<GLotTransactions>;
     queryArg: QueryBuilderConfig;
 
     constructor(domain: TcmHostInventoryDomain, tipSharedService: TipSharedService, private tcmHostInventoryListService: TcmHostInventoryListService) {
@@ -109,7 +109,7 @@ export class TcmHostInventoryList extends TcmHostInventoryCommonController imple
             e.component.beginUpdate();
             superContentReady(e);
             this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this)
             })
             this.gridDataSource.applyFilterAndSortingChanges(e.component, {

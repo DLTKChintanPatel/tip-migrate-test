@@ -8,7 +8,7 @@ import { FmeTypeComponent } from './fmeType.component';
 
     name: 'app.fmetype',
     url: '/fmetype',
-    component: FmeTypeComponent,
+    component: FmeTypeComponent;
     abstract: true
 };*/
 

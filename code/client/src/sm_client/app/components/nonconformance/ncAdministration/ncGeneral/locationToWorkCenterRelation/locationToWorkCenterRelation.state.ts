@@ -8,7 +8,7 @@ import { LocationToWorkCenterRelationComponent } from "./locationToWorkCenterRel
 
   name: "app.locationtoworkCenterrelation",
   url: "/locationtoworkCenterrelation",
-  component: LocationToWorkCenterRelationComponent,
+  component: LocationToWorkCenterRelationComponent;
   abstract: true
 };*/
 

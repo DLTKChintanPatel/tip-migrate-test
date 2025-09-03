@@ -67,7 +67,7 @@ interface NcSerialClosure extends NcSerialMaster {
         TipZoomMemoFormComponent,        
         TipAttachmentBarComponent,        
         DxHtmlEditorModule,        
-        FormsModule,
+        FormsModule;
         GridComponent
     ]    
 })
@@ -83,8 +83,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     @ViewChild("standardClosureAttachment") standardClosureAttachment: TipAttachmentBarComponent;
     @ViewChild("standardClosureComments") standardClosureComments: DxHtmlEditorComponent;
 
-	clsAttachSettings: TipAttachmentSettings,
-	standardClosureAttachSettings: TipAttachmentSettings,
+	clsAttachSettings: TipAttachmentSettings;
+	standardClosureAttachSettings: TipAttachmentSettings;
     ncDescAttachmentSettings: TipAttachmentSettings;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -97,9 +97,9 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.domain.tipSfeClockComponent.componentSetter(element);
     }
 
-    sortableOptionsGeneralView: TipUiSortableOptions,
-    sortableOptionsPopupView: TipUiSortableOptions,
-    sortableOptionsStandardView: TipUiSortableOptions,
+    sortableOptionsGeneralView: TipUiSortableOptions;
+    sortableOptionsPopupView: TipUiSortableOptions;
+    sortableOptionsStandardView: TipUiSortableOptions;
 	generalView: TipQaUiElement[] = [];
 	standardView: TipQaUiElement[] = [];
 
@@ -108,19 +108,19 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     traceGridContainer: string = 'traceGridContainer';
     assignGridContainer: string = 'assignGridContainer';
     loginIdContainer: string = 'loginIdContainer';
-    stateName: string,
+    stateName: string;
     processClick: boolean = false;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any,
+    stateParams: any;
 	currentLetterScope: {currentNumber?: number; letterHighest?: string; highestLine?: string; lineNumber?: number } = {"currentNumber": 0};
     serialAssignGridData: NcSerialClosure[] = [],
-    serialAssignGridConfig: TipGridConfig<NcSerialClosure>,
-    traceGridConfig: TipGridConfig<NcSerialClosure>,
-    assignGridConfig: TipGridConfig<NcSerialClosure>,
-    validationMessageFromTaskPlan: string,
-    currentNumber: number,
+    serialAssignGridConfig: TipGridConfig<NcSerialClosure>;
+    traceGridConfig: TipGridConfig<NcSerialClosure>;
+    assignGridConfig: TipGridConfig<NcSerialClosure>;
+    validationMessageFromTaskPlan: string;
+    currentNumber: number;
     isFirstLoad: boolean = false,
-    screenPerm: boolean,
+    screenPerm: boolean;
     traceGridData: NcSerialClosure[] = [],
     assignGridData: NcSerialClosure[]  = [],
     ncLineItemOrig: NcLineItem = {};
@@ -133,25 +133,25 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         "dataSource": this,
         "bindValue": "standardClosureModalValue"
     };
-    dataLoading: boolean,
-    isNcNonTraceable: boolean,
-    origIdx: number,
-    assignToTemp: string,
-    doProcessToNextStatus: boolean,
-    isStatusViewOnly: boolean,
-    moveData: NcSerialClosure[],
-    standardClosureGridData: GStandardClosure[],
-    standardClosureGridConfig: TipGridConfig<GStandardClosure>,
-    standardClosureModalValue: string,
-	standardClsAttachTemplate: number,
-    loginIdGridData: GApprGroupsToLoginRel[],
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
-    continueWithoutSaving: boolean,
-    zoomElement: TipQaUiElement,
-    savedDataWarningMsgs: string[][],
-    headerMessage: string,
-    isDoneButtonClicked: boolean,
-    splittedWarningMsgs: string[],
+    dataLoading: boolean;
+    isNcNonTraceable: boolean;
+    origIdx: number;
+    assignToTemp: string;
+    doProcessToNextStatus: boolean;
+    isStatusViewOnly: boolean;
+    moveData: NcSerialClosure[];
+    standardClosureGridData: GStandardClosure[];
+    standardClosureGridConfig: TipGridConfig<GStandardClosure>;
+    standardClosureModalValue: string;
+	standardClsAttachTemplate: number;
+    loginIdGridData: GApprGroupsToLoginRel[];
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    continueWithoutSaving: boolean;
+    zoomElement: TipQaUiElement;
+    savedDataWarningMsgs: string[][];
+    headerMessage: string;
+    isDoneButtonClicked: boolean;
+    splittedWarningMsgs: string[];
     ClockOffCompletingSFEOP: boolean;
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncClosureService: NcClosureService, private router: Router) {
@@ -2100,7 +2100,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         moduleType: clsAttachment.settings.moduleType,
                         businessUnit: clsAttachment.settings.businessUnit,
                         partAssetNum: this.domain.ncData.ncPn,
-                        critTaskSerial: null,
+                        critTaskSerial: null;
                         seqSuppNum: this.ncRecord.ncsn.toString(),
                         attachBarName: "Closure Comments"
                     };

@@ -29,22 +29,22 @@ import { GLocationWorkCenterRel } from 'src/sm_client/app/common/dataservice/dom
     templateUrl: './locationToWorkCenterRelationResult.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class LocationToWorkCenterRelationResultComponent extends LocationToWorkCenterRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    relationGridHelper: GridHelper,
-    relationGridConfig: TipGridConfig<LocationWorkCenterRelDTO>,
-    relationGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    relationGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    relationGridData: LocationWorkCenterRelDTO[],
-    selectedRelationIndex: number,
-    selectedRelation: LocationWorkCenterRelDTO,
-    selectedRelationOriginalData: LocationWorkCenterRelDTO,
-    relationNewRecord: boolean,
-    relationDataEdited: boolean,
-    insertMultiple: boolean,
+    relationGridHelper: GridHelper;
+    relationGridConfig: TipGridConfig<LocationWorkCenterRelDTO>;
+    relationGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    relationGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    relationGridData: LocationWorkCenterRelDTO[];
+    selectedRelationIndex: number;
+    selectedRelation: LocationWorkCenterRelDTO;
+    selectedRelationOriginalData: LocationWorkCenterRelDTO;
+    relationNewRecord: boolean;
+    relationDataEdited: boolean;
+    insertMultiple: boolean;
     disableDeleteButton: boolean;
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     duplicateWorkCenterList: string[];

@@ -21,9 +21,9 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class ProgramToPlanApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    programToPlanApprovalRelationListService: ProgramToPlanApprovalRelationListService,
-    domain: ProgramToPlanApprovalRelationDomain,
-    vari: any[],
+    programToPlanApprovalRelationListService: ProgramToPlanApprovalRelationListService;
+    domain: ProgramToPlanApprovalRelationDomain;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GProgramCode> = {};
     messageDialogBoxService: MessageDialogBoxService;
 

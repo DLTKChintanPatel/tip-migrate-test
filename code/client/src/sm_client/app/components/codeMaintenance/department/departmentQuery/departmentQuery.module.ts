@@ -14,7 +14,7 @@ import {DepartmentQuery} from './departmentQuery.component';
         TipTrimSpaceModule,
         DxCheckBoxModule,
         CommonModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         DepartmentQuery]
 })
 class DepartmentQueryModule { }

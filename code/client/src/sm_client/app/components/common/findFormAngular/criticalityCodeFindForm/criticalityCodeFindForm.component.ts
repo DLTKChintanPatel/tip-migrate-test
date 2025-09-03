@@ -20,7 +20,7 @@ import { FindFormCustomerResponseDTO } from 'src/sm_client/app/common/dataservic
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent,
+        FindFormButtonRowComponent;
         FormsModule
     ]
 })
@@ -30,11 +30,11 @@ export class CriticalityCodeFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<CriticalityCodeFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: CriticalityCodeFindFormData,
+    findFormData: CriticalityCodeFindFormData;
     customerNumberMRUValues: string[] = [];
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<FindFormCustomerResponseDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

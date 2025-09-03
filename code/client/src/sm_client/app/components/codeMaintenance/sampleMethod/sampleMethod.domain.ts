@@ -15,21 +15,21 @@ export type SampleMethodDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class SampleMethodDomain extends EventQueueService<SampleMethodDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GSamplePlansDTO, SampleMethodDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GSamplePlansDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GSamplePlansDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: GSamplePlansDTO;
     originalGridData: (GSamplePlansDTO) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean;};
     userData: { active: boolean; usingChildren: boolean;}; //Add properties, or create a separate type for queryData;
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     loadData: boolean;
 
     constructor () {
@@ -156,11 +156,11 @@ export class SampleMethodDomain extends EventQueueService<SampleMethodDomainEven
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }

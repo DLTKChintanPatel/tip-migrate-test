@@ -22,18 +22,18 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]
 })
 
   export class ApqVoid extends ApqVoidCommonController implements OnInit, OnDestroy {
-    apqVoidService: ApqVoidService,
-    angularDataService: AngularDataService,
-    vari: anyarray,
-    domain: ApqVoidDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    apqVoidService: ApqVoidService;
+    angularDataService: AngularDataService;
+    vari: anyarray;
+    domain: ApqVoidDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     readOnly: boolean;
     constructor(apqVoidService: ApqVoidService, angularDataService: AngularDataService,
         apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,

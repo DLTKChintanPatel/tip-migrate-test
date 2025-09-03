@@ -16,7 +16,7 @@ import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.servic
     templateUrl: './genericCodeMaintenanceFormView.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
@@ -29,10 +29,10 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
     @Output() onSave = new EventEmitter();
     @Output() recordChange:EventEmitter<any> = new EventEmitter<any>();
     
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newRecord: any,
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newRecord: any;
     readOnly: boolean;
 
     constructor(angularDataService: AngularDataService,messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {

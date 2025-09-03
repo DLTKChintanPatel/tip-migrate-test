@@ -8,7 +8,7 @@ import {IpLotCertificationLetter} from './ipLotCertificationLetter.component';
 
   name: "app.iplotcertificationletter",
   url: "/iplotcertificationletter",
-  component: IpLotCertificationLetter,
+  component: IpLotCertificationLetter;
   abstract: false
 };*/
 

@@ -22,10 +22,10 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class CostWorkTypeQuery extends BaseComponentController {
-    costWorkTypeQueryService: CostWorkTypeQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CostWorkTypeDomain,
+    costWorkTypeQueryService: CostWorkTypeQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CostWorkTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(costWorkTypeQueryService: CostWorkTypeQueryService, angularDataService: AngularDataService, 

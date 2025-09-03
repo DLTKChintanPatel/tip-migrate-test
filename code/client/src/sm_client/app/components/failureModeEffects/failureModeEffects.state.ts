@@ -8,7 +8,7 @@ import { FailureModeEffectsComponent } from "./failureModeEffects.component";
 
     name: 'app.failuremodeeffects',
     url: '/failuremodeeffects',
-    component: FailureModeEffectsComponent,
+    component: FailureModeEffectsComponent;
     abstract: true
 }*/
 

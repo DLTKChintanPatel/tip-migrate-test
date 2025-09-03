@@ -8,7 +8,7 @@ import { InspectionLevelToLotQty } from "./inspectionLevelToLotQty.component";
 
     name: 'app.riinspectionleveltolotqty',
     url: '/riinspectionleveltolotqty',
-    component: InspectionLevelToLotQty,
+    component: InspectionLevelToLotQty;
     abstract: true
 }*/
 

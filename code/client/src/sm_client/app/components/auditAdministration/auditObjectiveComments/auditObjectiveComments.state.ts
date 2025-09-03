@@ -8,7 +8,7 @@ import {AuditObjectiveComments} from './auditObjectiveComments.component';
 
   name: "app.auditobjectivecomments",
   url: "/auditobjectivecomments",
-  component: AuditObjectiveComments,
+  component: AuditObjectiveComments;
   abstract: true
 };*/
 

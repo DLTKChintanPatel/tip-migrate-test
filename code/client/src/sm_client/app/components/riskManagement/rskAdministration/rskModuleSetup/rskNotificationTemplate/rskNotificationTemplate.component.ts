@@ -11,7 +11,7 @@ import { GenericNotificationTemplate } from "src/sm_client/app/components/codeMa
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         GenericNotificationTemplate
     ]    
 })

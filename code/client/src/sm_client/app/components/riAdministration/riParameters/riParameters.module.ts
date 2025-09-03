@@ -39,7 +39,7 @@ import { DownloadModuleTypeSettingsModule } from '../../downloadModuleTypeSettin
         ReportSetupModule,
         RevisionHistoryModule,
         UiConfigurationModule,
-        DownloadModuleTypeSettingsModule,
+        DownloadModuleTypeSettingsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

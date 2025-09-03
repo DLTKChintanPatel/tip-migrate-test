@@ -21,7 +21,7 @@ import { CommodityFindFormModule } from "src/sm_client/app/components/common/fin
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
-        CommodityFindFormModule,
+        CommodityFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

@@ -38,16 +38,16 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         RouterModule,
-        FormsModule,
+        FormsModule;
         AssetNumberFindFormComponent
     ]    
 })
 export class CheckOutTransactionComponent extends CheckOutTransactionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService,
-    checkOutDataResponse: GtTransactionOutResponseDTO,
-    warningToolFailedMsg: string,
-    newcalDueDate: string,
-    recalcList: string,
+    messageDialogBoxService: MessageDialogBoxService;
+    checkOutDataResponse: GtTransactionOutResponseDTO;
+    warningToolFailedMsg: string;
+    newcalDueDate: string;
+    recalcList: string;
     fieldLabels: any;
 
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

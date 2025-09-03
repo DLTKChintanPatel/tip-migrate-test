@@ -10,7 +10,7 @@ import { LogEvents } from "./logEvents.component";
 
     name: "app.logevents",
     url: "/logevents",
-    component: LogEvents,
+    component: LogEvents;
     abstract: true
 }
 */

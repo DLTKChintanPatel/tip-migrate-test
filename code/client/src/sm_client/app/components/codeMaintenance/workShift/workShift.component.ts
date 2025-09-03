@@ -19,16 +19,16 @@ import {WorkShiftUpdateRequestDTO} from "src/sm_client/app/common/dataservice/dt
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]
 })
 
 export class WorkShift extends WorkShiftCommonController implements OnInit, OnDestroy{
-	workShiftService: WorkShiftService,
-    angularDataService: AngularDataService,
-    domain: WorkShiftDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+	workShiftService: WorkShiftService;
+    angularDataService: AngularDataService;
+    domain: WorkShiftDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
 	// showTest: boolean;
 	constructor(workShiftService : WorkShiftService, angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService, private router: Router) {

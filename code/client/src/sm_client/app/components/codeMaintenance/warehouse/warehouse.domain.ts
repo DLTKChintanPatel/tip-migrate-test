@@ -16,32 +16,32 @@ const AP = new WeakMap();
 })
 
 export class WarehouseDomain extends EventQueueService<WarehouseDomainEventTypes, any> implements DomainInterface{
-    businessUnit: string,
-    customTabSettings: CustomTabInfoListSettings,
-    tabInfoList: TabInfo[],
-    readOnly: boolean,
-    viewOnly: boolean,
-    recordEdited: boolean,
-    saveDataDisable: boolean,
-    includeChild: boolean,
-    active: boolean,
-    queryData: QueryDataType,
-    userData: QueryDataType,
-    originalGridData: GWarehouse[],
-    currentWarehouseGridResults: GWarehouse[],
-    currentRecordIndex: number,
-    warehousePartNumberData: WarehouseItemRelationDTO[],
-    unchangedWarehouseData: WarehouseItemRelationDTO[],
+    businessUnit: string;
+    customTabSettings: CustomTabInfoListSettings;
+    tabInfoList: TabInfo[];
+    readOnly: boolean;
+    viewOnly: boolean;
+    recordEdited: boolean;
+    saveDataDisable: boolean;
+    includeChild: boolean;
+    active: boolean;
+    queryData: QueryDataType;
+    userData: QueryDataType;
+    originalGridData: GWarehouse[];
+    currentWarehouseGridResults: GWarehouse[];
+    currentRecordIndex: number;
+    warehousePartNumberData: WarehouseItemRelationDTO[];
+    unchangedWarehouseData: WarehouseItemRelationDTO[];
     currentSelectedPartRelation: {};
-    currentWarehouseRelationGridResults: any[],
-    currentPartRelationRecordIndex: number,
-    firstLoad: boolean,
-    partNumberFilter: string,
-    newRecord: any,
-    currentSelectedRecord: GWarehouse,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    defaultItemType: string,
+    currentWarehouseRelationGridResults: any[];
+    currentPartRelationRecordIndex: number;
+    firstLoad: boolean;
+    partNumberFilter: string;
+    newRecord: any;
+    currentSelectedRecord: GWarehouse;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    defaultItemType: string;
     partNumberChanged: boolean;
 
     constructor() {

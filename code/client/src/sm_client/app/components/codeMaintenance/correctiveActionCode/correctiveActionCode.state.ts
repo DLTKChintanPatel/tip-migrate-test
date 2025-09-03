@@ -4,7 +4,7 @@ import { CorrectiveActionCode } from './correctiveActionCode.component';
 
 export const correctiveActionCodeRoute: Route = {
   path: 'correctiveactioncode',
-  component: CorrectiveActionCode,
+  component: CorrectiveActionCode;
   children: [] // Abstract state converted to parent route with children
 };
 

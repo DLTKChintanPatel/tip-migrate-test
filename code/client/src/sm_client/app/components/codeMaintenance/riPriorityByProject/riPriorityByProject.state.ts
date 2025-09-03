@@ -8,7 +8,7 @@ import {RiPriorityByProject} from './riPriorityByProject.component';
 
   name: "app.riprioritybyproject",
   url: "/riprioritybyproject",
-  component: RiPriorityByProject,
+  component: RiPriorityByProject;
   abstract: true
 };*/
 

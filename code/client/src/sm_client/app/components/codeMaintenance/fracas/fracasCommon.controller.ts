@@ -11,9 +11,9 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
 import {FracasService} from "./fracas.service";
 
 export class FracasCommonController extends BaseComponentController {
-    domain: FracasDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    domain: FracasDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     fracasService: FracasService;
     constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, fracasDomain: FracasDomain, messageDialogBoxService: MessageDialogBoxService, tipSharedService: TipSharedService, private router: Router) {
         super('fracas', angularDataService, navigationService, fracasDomain, tipSharedService);

@@ -20,24 +20,23 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './complaintCodeList.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 
 export class ComplaintCodeList extends ComplaintCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    complaintCodeListService: ComplaintCodeListService,
-    angularDataService: AngularDataService,
-    domain: ComplaintCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-
-    gridListConfig: TipGridConfig<any>,
-    gridListContainer: string,
+    complaintCodeListService: ComplaintCodeListService;
+    angularDataService: AngularDataService;
+    domain: ComplaintCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    gridListConfig: TipGridConfig<any>;
+    gridListContainer: string;
     gridListGenericName: string;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    complaintCodeGridHelper: GridHelper,
+    complaintCodeGridHelper: GridHelper;
     complaintCodeGridDataSource: TipGridDataSource<any>;
 
     constructor(complaintCodeListService: ComplaintCodeListService, angularDataService: AngularDataService, complaintCodeDomain: ComplaintCodeDomain,
@@ -114,7 +113,7 @@ export class ComplaintCodeList extends ComplaintCodeCommonController implements 
             e.component.beginUpdate();
             superOnContentReady(e);
             this.complaintCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.complaintCodeGridDataSource.applyFilterAndSortingChanges(e.component, {

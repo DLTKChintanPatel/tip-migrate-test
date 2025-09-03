@@ -21,11 +21,11 @@ import { PreventionControlListRequestDTO } from 'src/sm_client/app/common/datase
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class PreventionControlQuery extends BaseComponentController {
-    preventionControlQueryService: PreventionControlQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: PreventionControlDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    preventionControlQueryService: PreventionControlQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: PreventionControlDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(preventionControlQueryService: PreventionControlQueryService, angularDataService: AngularDataService, 

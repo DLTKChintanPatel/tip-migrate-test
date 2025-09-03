@@ -21,7 +21,7 @@ import { CaTaskPlanTemplateLowerDTO } from 'src/sm_client/app/common/dataservice
         CommonModule,
         FindFormButtonRowComponent,
         FindFormComponent,
-        FindFormGridComponent,
+        FindFormGridComponent;
         FormsModule
     ]
 })
@@ -30,13 +30,13 @@ export class CaTaskPlanTemplateFindFormComponent implements OnInit {
 	@Input() lang: any;
     @Output() onOkClicked= new EventEmitter<CaTaskPlanTemplateUpperDTO[]>();
     multiSelect: boolean = false;
-    findFormData: CaTaskPlanTemplateFindFormType,
-    userData: any,
+    findFormData: CaTaskPlanTemplateFindFormType;
+    userData: any;
     caTaskPlanTemplateUpperGridInfo: FindFormGridInfo<CaTaskPlanTemplateUpperDTO> = {};
     caTaskPlanTemplateLowerGridInfo: FindFormGridInfo<CaTaskPlanTemplateLowerDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
-    caTaskPlanTemplateMRUValues: string[],
+    caTaskPlanTemplateMRUValues: string[];
     caTaskPlanTemplateLowerData: CaTaskPlanTemplateLowerDTO[][];
     
 	constructor(private angularDataService: AngularDataService, private messageDialogBoxService: MessageDialogBoxService) {

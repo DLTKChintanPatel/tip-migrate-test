@@ -21,23 +21,23 @@ import { GDesignAuthority } from 'src/sm_client/app/common/dataservice/domain/gD
     templateUrl: './designAuthorityList.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class DesignAuthorityList extends DesignAuthorityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    designAuthorityListService: DesignAuthorityListService,
-    angularDataService: AngularDataService,
-    domain: DesignAuthorityDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    designAuthorityListService: DesignAuthorityListService;
+    angularDataService: AngularDataService;
+    domain: DesignAuthorityDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    gridListGenericName: string,
-    gridListContainer: string,
-    designAuthorityGridHelper: GridHelper,
-    gridListConfig: TipGridConfig<GDesignAuthority>,
-    designAuthorityGridDataSource: TipGridDataSource<GDesignAuthority>,
+    gridListGenericName: string;
+    gridListContainer: string;
+    designAuthorityGridHelper: GridHelper;
+    gridListConfig: TipGridConfig<GDesignAuthority>;
+    designAuthorityGridDataSource: TipGridDataSource<GDesignAuthority>;
     designAuthorityGridData: GDesignAuthority [];
 
     constructor(designAuthorityListService: DesignAuthorityListService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
@@ -130,7 +130,7 @@ export class DesignAuthorityList extends DesignAuthorityCommonController impleme
             e.component.beginUpdate();
             superOnContentReady(e);
             this.designAuthorityGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.designAuthorityGridDataSource.applyFilterAndSortingChanges(e.component, {

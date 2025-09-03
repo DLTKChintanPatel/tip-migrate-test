@@ -29,23 +29,23 @@ import { GLocationFactoryRel } from 'src/sm_client/app/common/dataservice/domain
     templateUrl: './locationToFactoryRelationResult.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class LocationToFactoryRelationResultComponent extends LocationToFactoryRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    relationGridHelper: GridHelper,
-    relationGridConfig: TipGridConfig<LocationFactoryRelDTO>,
-    relationGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    relationGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    relationGridData: LocationFactoryRelDTO[],
-    selectedRelationIndex: number,
-    selectedRelation: LocationFactoryRelDTO,
-    selectedRelationOriginalData: LocationFactoryRelDTO,
-    relationNewRecord: boolean,
-    relationDataEdited: boolean,
-    insertMultiple: boolean,
-    disableDeleteButton: boolean,
+    relationGridHelper: GridHelper;
+    relationGridConfig: TipGridConfig<LocationFactoryRelDTO>;
+    relationGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    relationGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    relationGridData: LocationFactoryRelDTO[];
+    selectedRelationIndex: number;
+    selectedRelation: LocationFactoryRelDTO;
+    selectedRelationOriginalData: LocationFactoryRelDTO;
+    relationNewRecord: boolean;
+    relationDataEdited: boolean;
+    insertMultiple: boolean;
+    disableDeleteButton: boolean;
     duplicateFactoryList: string[];
     factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
     @ViewChild(FactoryFindFormComponent) set factoryCodeFindFormInit(element: FactoryFindFormComponent) {

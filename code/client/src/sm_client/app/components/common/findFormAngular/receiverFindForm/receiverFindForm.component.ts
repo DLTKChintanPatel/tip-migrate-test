@@ -32,7 +32,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         FindFormButtonRowComponent,
         TipDateFieldModule,
         DxCheckBoxModule,
-        FormsModule,
+        FormsModule;
         TipInfoDrilldownComponent
     ]
 })
@@ -42,10 +42,10 @@ export class ReceiverFindFormComponent implements AfterViewInit {
     @Output() onOkClicked= new EventEmitter<ReceiverFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: ReceiverFindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: ReceiverFindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<RiRecord> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -53,10 +53,10 @@ export class ReceiverFindFormComponent implements AfterViewInit {
     receiverFindFormCustomStore: CustomStore;
 
     parentScope?: any;
-    isSupplierReadOnly: boolean,
-    isDataCompletedCheckDisabled: boolean,
-    readOnlySupplierAndSite: boolean,
-    isDateCompletedCheckDisabled: boolean,
+    isSupplierReadOnly: boolean;
+    isDataCompletedCheckDisabled: boolean;
+    readOnlySupplierAndSite: boolean;
+    isDateCompletedCheckDisabled: boolean;
     isPartNumReadOnly: boolean;
 	partNumberMRUValues?: string[];
     receiverNumberMRUValues?: string[];
@@ -262,9 +262,9 @@ export class ReceiverFindFormComponent implements AfterViewInit {
             customer: this.findFormData.customer,
             siteCode: this.findFormData.siteCode ? this.findFormData.siteCode : "",
             businessUnit: this.userData.businessUnit,
-            isNotTraceble: false,
-            isSerialized: false,
-            isLotControlled: false,
+            isNotTraceble: false;
+            isSerialized: false;
+            isLotControlled: false;
             dateCompletedCheck: this.findFormData.dateCompletedCheck,
             supplierSiteCodeMap: this.userData.supplierSiteCodeMap,
             exportingData: this.isExporting

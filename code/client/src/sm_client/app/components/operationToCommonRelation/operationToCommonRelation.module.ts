@@ -17,7 +17,7 @@ import {OperationToCommonQueryModule} from './operationToCommonQuery/operationTo
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         // TipAttributeDirectivesModule,
         //GenericCodeMaintenanceQueryModule,
         //GenericCodeMaintenanceQueryButtonRowModule,

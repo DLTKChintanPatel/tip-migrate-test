@@ -13,7 +13,7 @@ import { CmTypeValidationService } from "./cmTypeValidation.svc";
 	templateUrl: './cmTypeValidation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })

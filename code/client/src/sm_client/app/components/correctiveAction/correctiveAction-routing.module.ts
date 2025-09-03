@@ -27,7 +27,7 @@ import { caDataResolver } from '../../services/data.resolver';
 export const routes: Routes = [
   {
     path: '',
-    component: CorrectiveActionComponent,
+    component: CorrectiveActionComponent;
     children: [
       {
         path: '',
@@ -43,7 +43,7 @@ export const routes: Routes = [
         loadComponent: () => import('./caList/caList.component').then(m => m.CaListComponent),
         resolve: {
           caData: caDataResolver
-        },
+        };
         data: { 
           title: 'CA List - By Status',
           breadcrumb: 'List (Status)'

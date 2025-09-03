@@ -20,23 +20,23 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './factoryCodeList.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 
 export class FactoryCodeList extends FactoryCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    factoryCodeListService: FactoryCodeListService,
-    angularDataService: AngularDataService,
-    domain: FactoryCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    factoryCodeGridContainer: string,
-    factoryCodeGridGenericName: string,
-    factoryCodeGridData: any[],
-    factoryCodeGridConfig: TipGridConfig<any>,
-    factoryCodeGridDataSource: TipGridDataSource<any>,
+    factoryCodeListService: FactoryCodeListService;
+    angularDataService: AngularDataService;
+    domain: FactoryCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    factoryCodeGridContainer: string;
+    factoryCodeGridGenericName: string;
+    factoryCodeGridData: any[];
+    factoryCodeGridConfig: TipGridConfig<any>;
+    factoryCodeGridDataSource: TipGridDataSource<any>;
     factoryCodeGridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(factoryCodeListService: FactoryCodeListService, angularDataService: AngularDataService,
@@ -131,7 +131,7 @@ export class FactoryCodeList extends FactoryCodeCommonController implements OnIn
             superOnContentReady(e);
             if (this.domain.originalGridData.length > 0) {
                 this.factoryCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
-                    forceSelection: true,
+                    forceSelection: true;
                     changeRecordSelection: this.updateGridRow.bind(this);
                 });
                 this.factoryCodeGridDataSource.applyFilterAndSortingChanges(e.component, {

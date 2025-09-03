@@ -18,15 +18,15 @@ import { WorkShiftListRequestDTO} from "src/sm_client/app/common/dataservice/dto
     templateUrl: './workShiftQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ],})
 
 export class WorkShiftQuery extends WorkShiftCommonController implements OnInit, OnDestroy{
-	workShiftQueryService: WorkShiftQueryService,
-	angularDataService: AngularDataService,
-	domain: WorkShiftDomain,
-	messageDialogBoxService: MessageDialogBoxService,
+	workShiftQueryService: WorkShiftQueryService;
+	angularDataService: AngularDataService;
+	domain: WorkShiftDomain;
+	messageDialogBoxService: MessageDialogBoxService;
 	vari: any[];
 
 	constructor(workShiftQueryService: WorkShiftQueryService, angularDataService: AngularDataService, navigationService: NavigationService, tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService, private router: Router) {

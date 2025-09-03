@@ -22,7 +22,7 @@ import { ChProcessReportTypeBodyAndClosing } from './chProcessReportTypeBodyAndC
 const routes: Routes = [
   {
     path: '',
-    component: ChProcessReportType,
+    component: ChProcessReportType;
     children: [
       {
         path: '',
@@ -31,7 +31,7 @@ const routes: Routes = [
       },
       {
         path: 'general',
-        component: ChProcessReportTypeGeneral,
+        component: ChProcessReportTypeGeneral;
         data: { 
           title: 'Process Report Type General',
           breadcrumb: 'General'
@@ -39,7 +39,7 @@ const routes: Routes = [
       },
       {
         path: 'list',
-        component: ChProcessReportTypeList,
+        component: ChProcessReportTypeList;
         data: { 
           title: 'Process Report Type List',
           breadcrumb: 'List'
@@ -47,7 +47,7 @@ const routes: Routes = [
       },
       {
         path: 'introduction',
-        component: ChProcessReportTypeIntroduction,
+        component: ChProcessReportTypeIntroduction;
         data: { 
           title: 'Process Report Type Introduction',
           breadcrumb: 'Introduction'
@@ -55,7 +55,7 @@ const routes: Routes = [
       },
       {
         path: 'body-closing',
-        component: ChProcessReportTypeBodyAndClosing,
+        component: ChProcessReportTypeBodyAndClosing;
         data: { 
           title: 'Process Report Type Body and Closing',
           breadcrumb: 'Body & Closing'

@@ -132,7 +132,7 @@ type SplitLetterDataType = {
         StepOrderFindFormComponent,
         SerialAssignFindFormComponent,
         PartNumberFindFormComponent,
-        ReassigneeFindFormComponent,
+        ReassigneeFindFormComponent;
         Popup5WhyComponent,
         TipPopupComponent,
         NcTypeListModal,
@@ -141,20 +141,20 @@ type SplitLetterDataType = {
   })
 export class NonconformanceComponent extends NonconformanceCommonController  implements OnInit, OnDestroy, AfterViewInit {
 
-	purchasingDetailGridContainer: string,
-	purchasingDetailGenericName: string,
-    purchasingDetailGridConfig: TipGridConfig<PurchasingDetailReceipt>,
-    purchasingDetailGridHelper: GridHelper,
-	ncLetterListGridContainer: string,
-	ncLetterListGenericName: string,
-    ncLetterListGridConfig: TipGridConfig<NcLineDDTO>,
-    ncLetterListGridHelper: GridHelper,
-	ncCaTypeGridContainer: string,
-	ncSubscriptionGridContainer: string,
-	keyDataGridContainer: string,
-	forceReassignContainer: string,
-	splitGridContainer: string,
-	splitLetterContainer: string,
+	purchasingDetailGridContainer: string;
+	purchasingDetailGenericName: string;
+    purchasingDetailGridConfig: TipGridConfig<PurchasingDetailReceipt>;
+    purchasingDetailGridHelper: GridHelper;
+	ncLetterListGridContainer: string;
+	ncLetterListGenericName: string;
+    ncLetterListGridConfig: TipGridConfig<NcLineDDTO>;
+    ncLetterListGridHelper: GridHelper;
+	ncCaTypeGridContainer: string;
+	ncSubscriptionGridContainer: string;
+	keyDataGridContainer: string;
+	forceReassignContainer: string;
+	splitGridContainer: string;
+	splitLetterContainer: string;
 	keyDataGridConfig: TipGridConfig<NcKeyDataDTO> = null;
 	keyDataGridData: NcKeyDataDTO[] = [];
 	keyDataCurrentData: NcKeyDataDTO[] = [];
@@ -166,50 +166,50 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 	includePopUpInfoDisable: boolean = false;
 	printRelAttachDisable: boolean = false;
 	useSupEmailDisable: boolean = true;
-	partNumberMRUValues: string[],
+	partNumberMRUValues: string[];
 	reportTypeList: string[] = [];
 	reportTypeDisable: boolean = false;
-	processReport: ProcessReportType,
-    ncProcessReport: NcProcessReport,
-    showSqlDisable: boolean,
-    doExtendChecks: boolean,
-    isWorkflowManaged: boolean,
-    documentReversalAskComments: boolean,
-    labelType: string,
+	processReport: ProcessReportType;
+    ncProcessReport: NcProcessReport;
+    showSqlDisable: boolean;
+    doExtendChecks: boolean;
+    isWorkflowManaged: boolean;
+    documentReversalAskComments: boolean;
+    labelType: string;
     letterLists: Map<string, number[]>;
-    filterNcTypeProccessReportListBystatus: NcProcessReport[],
-    documentReversalNcStatus: string,
-    documentReversalCommentModel: string,
-    reassignComments: string,
-    forceReassignGridData: GApprGroupsToLoginRel[],
-    forceReassignGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
-    thisContext: any,
-    canSplitBySerial: boolean,
-    canSplitByLot: boolean,
-    canSplitByLetter: boolean,
-    splitBySerial: boolean,
-    splitByLot: boolean,
-    splitByLetter: boolean,
-    splitSelectCount: number,
-    splitLabel: string,
-    splitGridData: TraceableElementDTO[],
-    splitGridConfig: TipGridConfig<TraceableElementDTO>,
-    splitLetterConfig: TipGridConfig<SplitLetterDataType>,
-    splitLetterData: SplitLetterDataType[],
-    letterValues: string[],
-    disabledValues: string[],
-    deselecting: boolean,
-    splitToSingle: string,
-    isWorkflowReadOnly: boolean,
+    filterNcTypeProccessReportListBystatus: NcProcessReport[];
+    documentReversalNcStatus: string;
+    documentReversalCommentModel: string;
+    reassignComments: string;
+    forceReassignGridData: GApprGroupsToLoginRel[];
+    forceReassignGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    thisContext: any;
+    canSplitBySerial: boolean;
+    canSplitByLot: boolean;
+    canSplitByLetter: boolean;
+    splitBySerial: boolean;
+    splitByLot: boolean;
+    splitByLetter: boolean;
+    splitSelectCount: number;
+    splitLabel: string;
+    splitGridData: TraceableElementDTO[];
+    splitGridConfig: TipGridConfig<TraceableElementDTO>;
+    splitLetterConfig: TipGridConfig<SplitLetterDataType>;
+    splitLetterData: SplitLetterDataType[];
+    letterValues: string[];
+    disabledValues: string[];
+    deselecting: boolean;
+    splitToSingle: string;
+    isWorkflowReadOnly: boolean;
     originalNCDrawerView: TipQaUiElement[] = [];
-    ncDiscDesc: string,
-    ncDispInst: string,
-    ncLetterListGridData: NcLineDDTO[],
-    currentSelectedNcLetter: NcLineDDTO,
-    ncDispInstAttachmentSettings: TipAttachmentSettings,
-    ncDiscDescAttachmentSettings: TipAttachmentSettings,
-    reassignmentSiteCode: string,
-    reassignmentSupplier: string,
+    ncDiscDesc: string;
+    ncDispInst: string;
+    ncLetterListGridData: NcLineDDTO[];
+    currentSelectedNcLetter: NcLineDDTO;
+    ncDispInstAttachmentSettings: TipAttachmentSettings;
+    ncDiscDescAttachmentSettings: TipAttachmentSettings;
+    reassignmentSiteCode: string;
+    reassignmentSupplier: string;
     ncTabUrlMap: Map<string, string> = new Map();
     isCreateApprovalGroup: boolean;
 
@@ -225,12 +225,12 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     @ViewChild('ncDiscDescHtmlEditor') ncDiscDescCommentsContainer: DxHtmlEditorComponent;
     @ViewChild('ncDispInstHtmlEditor') ncDispInstContainer: DxHtmlEditorComponent;
     @ViewChild('refToMemoTextHtmlEditor') refToMemoTextContainer: DxHtmlEditorComponent;
-    isWorkflowEnabled: boolean,
-    workFlowStepFind: string,
-    purchasingDetailsData: PurchasingDetailReceipt[],
-    ncData: NonconformanceDTO,
-    ncTaskPlanGridData: any,
-    priorOpNotCompletedMsg: string,
+    isWorkflowEnabled: boolean;
+    workFlowStepFind: string;
+    purchasingDetailsData: PurchasingDetailReceipt[];
+    ncData: NonconformanceDTO;
+    ncTaskPlanGridData: any;
+    priorOpNotCompletedMsg: string;
     failedOpCodeList: any[];
     @ViewChild('incompleteOpModal') incompleteOpModal: ElementRef;
     incompleteOpCodeGridId: string;
@@ -1182,8 +1182,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                         let supplierRestObj = this.getRestrictSupplierParamInfoObj(this.ncRecord.ncSupplier, this.ncRecord.siteCode, this.domain.supplierRestrictionObj.supplierRestricted, true, true);
                         this.reassignFindFormSettings = {
                             fromModule: "NC_APPROVALS",
-                            approvalOnly: false,
-                            selectionModeMultiple: false,
+                            approvalOnly: false;
+                            selectionModeMultiple: false;
                             supplierRestObj: supplierRestObj
                         }
                         this.reassignFindForm.loadComponent().then(element => {

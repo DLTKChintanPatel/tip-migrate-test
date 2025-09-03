@@ -8,7 +8,7 @@ import { Motd } from "./motd.component";
 
     name: 'app.motd',
     url: '/motd',
-    component: Motd,
+    component: Motd;
     abstract: true
 }*/
 

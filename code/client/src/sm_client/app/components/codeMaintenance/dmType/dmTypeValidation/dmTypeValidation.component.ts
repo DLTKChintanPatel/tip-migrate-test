@@ -13,14 +13,14 @@ import { DmTypeService } from '../dmType.service';
     templateUrl: './dmTypeValidation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ],  })
 export class DmTypeValidation extends DmTypeCommonController implements OnInit, OnDestroy  {
-    validationTypes: string[],
-    partNumTypes: string[],
-    priorityRatingTypes: string[],
-    codeTypes: string[],
+    validationTypes: string[];
+    partNumTypes: string[];
+    priorityRatingTypes: string[];
+    codeTypes: string[];
     screenIsViewOnly: boolean;
     constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
         private dmTypeValidationService: DmTypeValidationService,  dmTypeService: DmTypeService) {

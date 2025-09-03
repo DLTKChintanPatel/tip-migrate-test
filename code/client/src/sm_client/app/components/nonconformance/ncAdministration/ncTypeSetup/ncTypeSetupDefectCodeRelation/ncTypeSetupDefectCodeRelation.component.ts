@@ -26,26 +26,26 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
         CommonModule,
         GridComponent,
         FormsModule,
-        LanguageOptionsComponent,
+        LanguageOptionsComponent;
         DefectCodeFindFormComponent
     ]    
 })
 export class NcTypeSetupDefectCodeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcTypDefCdRel, NcTypeSetupDomain, NcTypeSetupDefectCodeRelationService> {
 
-    domain: NcTypeSetupDomain,
-    relationService: NcTypeSetupDefectCodeRelationService,
-    selectedRelationIndex: number,
-    selectedRelation: NcTypDefCdRel,
-    selectedRelationOriginalData: NcTypDefCdRel,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: NcTypDefCdRel[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<NcTypDefCdRel>,
-    gridContainer: string,
+    domain: NcTypeSetupDomain;
+    relationService: NcTypeSetupDefectCodeRelationService;
+    selectedRelationIndex: number;
+    selectedRelation: NcTypDefCdRel;
+    selectedRelationOriginalData: NcTypDefCdRel;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: NcTypDefCdRel[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<NcTypDefCdRel>;
+    gridContainer: string;
     gridContainerGenericName: string;
     @ViewChild("ncTypeSetupDefectCodeRelationGrid") dataGrid: GridComponent;
     @ViewChild(DefectCodeFindFormComponent) defectCodeFindFormComponent: DefectCodeFindFormComponent;

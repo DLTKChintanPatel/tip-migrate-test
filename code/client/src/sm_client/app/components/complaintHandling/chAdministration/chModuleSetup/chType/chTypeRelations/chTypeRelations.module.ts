@@ -23,7 +23,7 @@ import { ChTypeRelSourceCodeModule } from './chTypeRelSourceCode/ChTypeRelSource
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ChTypeRelCaTypeModule,

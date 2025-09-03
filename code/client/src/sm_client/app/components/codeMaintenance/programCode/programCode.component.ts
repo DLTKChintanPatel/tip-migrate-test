@@ -19,15 +19,15 @@ import {ProgramCodeUpdateRequestDTO} from "src/sm_client/app/common/dataservice/
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ],})
 
 export class ProgramCode extends ProgramCodeCommonController implements OnInit, OnDestroy{
-    programCodeService: ProgramCodeService,
-    angularDataService: AngularDataService,
-    domain: ProgramCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    programCodeService: ProgramCodeService;
+    angularDataService: AngularDataService;
+    domain: ProgramCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
     constructor(programCodeService : ProgramCodeService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {

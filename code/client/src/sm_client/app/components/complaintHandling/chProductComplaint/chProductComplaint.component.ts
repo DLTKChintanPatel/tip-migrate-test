@@ -136,7 +136,7 @@ export interface ChProductComplaintExtendedDTO extends Omit<ChProductComplaintDT
         TipAttachmentBarComponent,
         TipZoomMemoFormComponent,
         DxHtmlEditorModule,
-        GridComponent,
+        GridComponent;
         FormsModule
     ]    
 })
@@ -144,94 +144,94 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     stateName: string;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any,
-    siState: string,
+    stateParams: any;
+    siState: string;
     complaintVisible: boolean;
 
-    serialAssignGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    serialAssignGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    traceGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    traceGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    letterListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    letterListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    assignGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    assignGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    serialAssignGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    serialAssignGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    traceGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    traceGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    letterListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    letterListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    assignGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    assignGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES;
     loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
 
-    traceGridData: TraceOrAssignGridRecord[],
-    traceGridConfig: TipGridConfig<TraceOrAssignGridRecord>,
-    assignGridData: TraceOrAssignGridRecord[],
-    assignGridConfig: TipGridConfig<TraceOrAssignGridRecord>,
-    serialAssignGridData: ChSerialMaster[],
+    traceGridData: TraceOrAssignGridRecord[];
+    traceGridConfig: TipGridConfig<TraceOrAssignGridRecord>;
+    assignGridData: TraceOrAssignGridRecord[];
+    assignGridConfig: TipGridConfig<TraceOrAssignGridRecord>;
+    serialAssignGridData: ChSerialMaster[];
     serialAssignGridConfig: TipGridConfig<ChSerialMaster>;
 
-    assignGridHelper: GridHelper,
-    traceGridHelper: GridHelper,
-    serialAssignGridHelper: GridHelper,
-    loginIdGridHelper: GridHelper,
+    assignGridHelper: GridHelper;
+    traceGridHelper: GridHelper;
+    serialAssignGridHelper: GridHelper;
+    loginIdGridHelper: GridHelper;
     letterListGridHelper: GridHelper;
 
     sortableOptionsGeneralView !: TipUiSortableOptions;
     sortableOptionsProductInfoView !: TipUiSortableOptions;
     sortableOptionsProductCommentView !: TipUiSortableOptions;
     sortableOptionsComplaintView !: TipUiSortableOptions;
-    sortableOptionsProblemDescriptionView: TipUiSortableOptions,
+    sortableOptionsProblemDescriptionView: TipUiSortableOptions;
     generalView: TipQaUiElement[] = [];
     productInfoView: TipQaUiElement[] = [];
     productCommentView: TipQaUiElement[] = [];
     complaintView: TipQaUiElement[] = [];
     problemDescriptionView: TipQaUiElement[] = [];
 
-    currentNumber: number,
-    letterHighest: string,
-    chProductComplaint: ChProductComplaintExtendedDTO,
-    chProductComplaintOrig: ChProductComplaintExtendedDTO,
-    taskPlanEnable: boolean,
+    currentNumber: number;
+    letterHighest: string;
+    chProductComplaint: ChProductComplaintExtendedDTO;
+    chProductComplaintOrig: ChProductComplaintExtendedDTO;
+    taskPlanEnable: boolean;
     taskPlanHide !: boolean;
     processClick !: boolean;
-    creatingCH: boolean,
-    userClickedOkayForChDescWarning: number[],
-    userClickedOkayForEventProblemWarning: number[],
-    internalUser: boolean,
-    textLoadedSet: Set<number>,
-    investTextLoadedSet: Set<number>,
-    hasDependency: boolean,
-    canEditWithoutReverse: boolean,
-    preventAutoAllocateExistingLetters: boolean,
-    canEditThisStatus: boolean,
-    dataLoading: boolean,
-    chTypeObject: ChType,
-    chPwAdmin: ChPwadmin,
-    isChNonTraceable: boolean,
-    currentLineIndex: number,
-    savedDataWarningMsgs: WarningMessageType[],
-    invalidField: WarningMessageType,
-    origIdx: number,
-    validData: boolean,
-    isStatusViewOnly: boolean,
-    nextStatusAssignee: string,
-    userAcceptedAllWarnings: boolean,
-    loginIdGridData: GApprGroupsToLoginRel[],
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
-    assignToTemp: string,
-    creatingCh: boolean,
-    eventObjFor: any,
-    moveData: TraceOrAssignGridRecord[],
-    chSerialMasterListBasedOnLetterForTrace: ChSerialMaster[],
-    chSerialMasterListBasedOnLetterForAssign: ChSerialMaster[],
-    autoAssignSerial: boolean,
-    workOrder: GWorkOrders,
+    creatingCH: boolean;
+    userClickedOkayForChDescWarning: number[];
+    userClickedOkayForEventProblemWarning: number[];
+    internalUser: boolean;
+    textLoadedSet: Set<number>;
+    investTextLoadedSet: Set<number>;
+    hasDependency: boolean;
+    canEditWithoutReverse: boolean;
+    preventAutoAllocateExistingLetters: boolean;
+    canEditThisStatus: boolean;
+    dataLoading: boolean;
+    chTypeObject: ChType;
+    chPwAdmin: ChPwadmin;
+    isChNonTraceable: boolean;
+    currentLineIndex: number;
+    savedDataWarningMsgs: WarningMessageType[];
+    invalidField: WarningMessageType;
+    origIdx: number;
+    validData: boolean;
+    isStatusViewOnly: boolean;
+    nextStatusAssignee: string;
+    userAcceptedAllWarnings: boolean;
+    loginIdGridData: GApprGroupsToLoginRel[];
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    assignToTemp: string;
+    creatingCh: boolean;
+    eventObjFor: any;
+    moveData: TraceOrAssignGridRecord[];
+    chSerialMasterListBasedOnLetterForTrace: ChSerialMaster[];
+    chSerialMasterListBasedOnLetterForAssign: ChSerialMaster[];
+    autoAssignSerial: boolean;
+    workOrder: GWorkOrders;
     projectList: GProject[];
 
-    letterListGridData: ChLetterListResponseDTO[],
+    letterListGridData: ChLetterListResponseDTO[];
     letterListGridConfig: TipGridConfig<ChLetterListResponseDTO>;
 
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
-    addedNewLine: boolean,
-    moduleName: string,
+    addedNewLine: boolean;
+    moduleName: string;
     popup5WhyData: any;
 
     @ViewChild('serialAssignGrid') serialAssignDataGrid: GridComponent;
@@ -240,7 +240,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     @ViewChild('assignGrid') assignDataGrid: GridComponent;
     @ViewChild('letterListGrid') letterListDataGrid: GridComponent;
 
-    commentAttachSettings: TipAttachmentSettings,
+    commentAttachSettings: TipAttachmentSettings;
     problemAttachSettings: TipAttachmentSettings;
 
     correctiveActionFindFormComponent = new LazyLoadedChildHelper<CorrectiveActionFindFormComponent>();
@@ -307,9 +307,9 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
 	@ViewChild("closureCommentsEditorComponent") closureCommentsEditorComponent: DxHtmlEditorComponent;
     @ViewChild("closureAttachmentBarComponent") closureAttachmentBarComponent: TipAttachmentBarComponent;
-	closureCommentsModel: string,
-	closureAttachmentSettings: TipAttachmentSettings,
-    prevClsAttachGrp: number,
+	closureCommentsModel: string;
+	closureAttachmentSettings: TipAttachmentSettings;
+    prevClsAttachGrp: number;
     chClosure: ChClosure = {};
 
     constructor(public chProductComplaintService: ChProductComplaintService, public domain: ComplaintHandlingDomain, public complainthandlingservice: ComplaintHandlingService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public chTypeDomain: ChTypeDomain, private router: Router) {
@@ -4171,8 +4171,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             businessUnit: this.chRecord.businessUnit,
             chLetter: this.chProductComplaint.product.chLetter,
             lineQty: this.chProductComplaint.product.lineQty,
-            closeMtsn: 0,
-            attachmentGrp: 0,
+            closeMtsn:  0;
+            attachmentGrp:  0;
             popupComplete: 'F',
             isPopupRevised: 'F',
             isTextRevised: 'F',

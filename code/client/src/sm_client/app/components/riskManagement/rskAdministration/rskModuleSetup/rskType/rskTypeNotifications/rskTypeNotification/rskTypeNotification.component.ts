@@ -15,7 +15,7 @@ import { RskTypeNotificationService } from "./rskTypeNotification.svc";
 	templateUrl: './rskTypeNotification.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })

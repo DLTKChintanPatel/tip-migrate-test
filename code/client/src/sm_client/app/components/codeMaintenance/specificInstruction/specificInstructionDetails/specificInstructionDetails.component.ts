@@ -50,84 +50,84 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         TipOperationUpdateFormComponent,
         DataSegmentFindFormComponent,
         AssetFamilyFindFormComponent,
-        AssetNumberFindFormComponent,
+        AssetNumberFindFormComponent;
         EditorComponent
     ]
 })
 export class SpecificInstructionDetailsComponent extends SpecificInstructionCommonController implements OnInit, OnDestroy, AfterViewChecked {
-    specificInstructionDetailsService: SpecificInstructionDetailsService,
-    specificInstructionListService: SpecificInstructionListService,
-    inputObj: any,
-    angularDataService: AngularDataService,
-    domain: SpecificInstructionDomain,
-    mdManufacturingPlanDomain: MdManufacturingPlanDomain,
-    customDataCaptureView: any[],
-    customElementData: any,
-    buildElementsList: any,
-    originalTimeLapseEvents: any[],
-    displaySpecInstHeader: boolean,
-    stateParams: any,
-    navigationService: NavigationService,
-    recordAssetGroupsGridContainer: string,
-    recordAssetGroupsGridConfig: any,
-    expanded: boolean,
-    htmlEditor: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    specificInstructionDetailsService: SpecificInstructionDetailsService;
+    specificInstructionListService: SpecificInstructionListService;
+    inputObj: any;
+    angularDataService: AngularDataService;
+    domain: SpecificInstructionDomain;
+    mdManufacturingPlanDomain: MdManufacturingPlanDomain;
+    customDataCaptureView: any[];
+    customElementData: any;
+    buildElementsList: any;
+    originalTimeLapseEvents: any[];
+    displaySpecInstHeader: boolean;
+    stateParams: any;
+    navigationService: NavigationService;
+    recordAssetGroupsGridContainer: string;
+    recordAssetGroupsGridConfig: any;
+    expanded: boolean;
+    htmlEditor: any;
+    messageDialogBoxService: MessageDialogBoxService;
     specificInstructionRecord: any = {};
     firstLoad: boolean = true,
-    originalSpecificInstruction: any,
-    dateModified: any,
-    isSpecificInstructionCommentUpdated: boolean,
-    originalRStatus: string,
-    visibleAttachmentSettings: any,
-    specificInstructionAttachmentSettings: any,
-    specificInstructionAuditTrailListGridContainer: string,
-    specificInstructionAuditTrailListGenericName: string,
-    specificInstructionAuditTrailListGridData: any[],
-    specificInstructionAuditTrailListGridCanEdit: boolean,
-    specificInstructionAuditTrailSelectedRecord: any,
-    currentSpecificInstructionAuditTrailGridResults: any[],
-    qyeryButton: boolean,
-    auditTrailFirstLoad: boolean,
-    mapSource: DataSource,
-    specificInstructionAuditTrailListGridConfig: any,
-    currentRecordIndex: number,
-    auditTrailVisibleAttachmentSettings: any,
-    specificInstructionAuditTrailAttachmentSettings: any,
-    customDataCalcGridData: any,
-    auditTrailCustomDataCaptureView: SfeTipQaUiElement[],
-    segmentRecord: any,
-    currentInstOpPk: any,
-    isDataModified: boolean,
-    customRecordRev: any,
-    enableCustomDataCaptureOriginal: boolean,
-    enableCustomDataCapture: boolean,
+    originalSpecificInstruction: any;
+    dateModified: any;
+    isSpecificInstructionCommentUpdated: boolean;
+    originalRStatus: string;
+    visibleAttachmentSettings: any;
+    specificInstructionAttachmentSettings: any;
+    specificInstructionAuditTrailListGridContainer: string;
+    specificInstructionAuditTrailListGenericName: string;
+    specificInstructionAuditTrailListGridData: any[];
+    specificInstructionAuditTrailListGridCanEdit: boolean;
+    specificInstructionAuditTrailSelectedRecord: any;
+    currentSpecificInstructionAuditTrailGridResults: any[];
+    qyeryButton: boolean;
+    auditTrailFirstLoad: boolean;
+    mapSource: DataSource;
+    specificInstructionAuditTrailListGridConfig: any;
+    currentRecordIndex: number;
+    auditTrailVisibleAttachmentSettings: any;
+    specificInstructionAuditTrailAttachmentSettings: any;
+    customDataCalcGridData: any;
+    auditTrailCustomDataCaptureView: SfeTipQaUiElement[];
+    segmentRecord: any;
+    currentInstOpPk: any;
+    isDataModified: boolean;
+    customRecordRev: any;
+    enableCustomDataCaptureOriginal: boolean;
+    enableCustomDataCapture: boolean;
     whoModified: string | undefined,
-    urlNavigateToList: string,
-    assetTypePromtLabel: any,
-    assetTypePromtHeader: any,
-    assetTypeLabel: string,
-    assetSegmentRecordToAdd: any,
-    customDataCalcGridContainer: string,
-    customDataCalcGridGenericName: string,
-    customDataCalcGridConfig: any,
+    urlNavigateToList: string;
+    assetTypePromtLabel: any;
+    assetTypePromtHeader: any;
+    assetTypeLabel: string;
+    assetSegmentRecordToAdd: any;
+    customDataCalcGridContainer: string;
+    customDataCalcGridGenericName: string;
+    customDataCalcGridConfig: any;
     retrievalMethods: { method: string; }[];
-    operationCodeCollections: any,
-    currentInstOperation: any,
-    selectedRecordAssetRowIndex: any,
-    specificInstructionAuditListHelper: GridHelper,
-    opCodeCustomDataCalcGridHelper: GridHelper,
-    customDataCalcGridInstance: any,
-    timeLapseEventListData: any[],
-    operationCodes: any[],
-    renderer: Renderer2,
-    opCodeCustomDataCalcGridLoaded: boolean,
-    tinyMceConfig: any,
-    elementRef: ElementRef,
-    partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds,
-    tinyMceLoaded: boolean,
-    tinymceFirstLoad: boolean,
-    isAuditTrailGridContentReady: boolean,
+    operationCodeCollections: any;
+    currentInstOperation: any;
+    selectedRecordAssetRowIndex: any;
+    specificInstructionAuditListHelper: GridHelper;
+    opCodeCustomDataCalcGridHelper: GridHelper;
+    customDataCalcGridInstance: any;
+    timeLapseEventListData: any[];
+    operationCodes: any[];
+    renderer: Renderer2;
+    opCodeCustomDataCalcGridLoaded: boolean;
+    tinyMceConfig: any;
+    elementRef: ElementRef;
+    partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds;
+    tinyMceLoaded: boolean;
+    tinymceFirstLoad: boolean;
+    isAuditTrailGridContentReady: boolean;
     isAuditTrailScreen: boolean;
     @ViewChild('visibleAttachement') visibleAttachement: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAttachment') specificInstructionAttachment: TipAttachmentBarComponent;

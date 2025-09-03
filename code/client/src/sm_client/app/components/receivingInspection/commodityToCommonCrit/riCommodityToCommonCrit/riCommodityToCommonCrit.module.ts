@@ -24,7 +24,7 @@ import { WarehouseFindFormModule } from 'src/sm_client/app/components/common/fin
         CommonCriteriaFindFormModule,
         WarehouseFindFormModule,
         TipAttributeDirectivesModule,
-        GenericCodeMaintenanceFormViewModule,
+        GenericCodeMaintenanceFormViewModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

@@ -21,15 +21,15 @@ import { GtMasterUsageRequestDTO } from 'src/sm_client/app/common/dataservice/dt
     templateUrl: './gtMasterToolUsage.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class GtMasterToolUsageComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gridToolUsageListContainer: string,
-    gridToolUsageListGenericName: string,
-    routingListGridData: GtMasterUsageResponseDTO[],
-    gridToolUsageListConfig: TipGridConfig<GtMasterUsageResponseDTO>,
+    gridToolUsageListContainer: string;
+    gridToolUsageListGenericName: string;
+    routingListGridData: GtMasterUsageResponseDTO[];
+    gridToolUsageListConfig: TipGridConfig<GtMasterUsageResponseDTO>;
     toolUsageListGridHelper: GridHelper;
 
     @ViewChild(GridComponent) toolUsageListGridComponent: GridComponent;

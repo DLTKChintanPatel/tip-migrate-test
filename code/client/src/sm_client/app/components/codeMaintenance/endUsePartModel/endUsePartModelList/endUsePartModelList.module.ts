@@ -18,7 +18,7 @@ import { CommonModule } from '@angular/common';
         FormsModule,
         TipTrimSpaceModule,
         GridModule,
-        LoginIdFindFormModule,
+        LoginIdFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         EndUsePartModelList

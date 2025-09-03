@@ -8,7 +8,7 @@ import { NcTypeSetup } from './ncTypeSetup.component';
 
   name: "app.nctypesetup",
   url: "/nctypesetup",
-  component: NcTypeSetup,
+  component: NcTypeSetup;
   abstract: true
 };*/
 

@@ -17,20 +17,20 @@ export type ImSetupDomainEventTypes = 'SPC_PARAMETERS_RECORD_CHANGED';
     providedIn: 'root'
 })
 export class SpcParametersDomain extends EventQueueService<ImSetupDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (SpcSetupDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: SpcSetupDTO,
-    currentSelectedOriginalRecord: SpcSetupDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: SpcSetupDTO;
+    currentSelectedOriginalRecord: SpcSetupDTO;
     originalGridData: (SpcSetupDTO) [],
-    newRecord: boolean,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    newRecord: boolean;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     customTabSettings: CustomTabInfoListSettings;
     latestSpcSetupSn?: number;
 
@@ -91,7 +91,7 @@ export class SpcParametersDomain extends EventQueueService<ImSetupDomainEventTyp
     initiateCurrentRecord() {
         return {
             revisedBy: "",
-            spcsetupSn: 0,
+            spcsetupSn:  0;
             revisionDate: ""
         }
     }

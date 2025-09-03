@@ -15,42 +15,42 @@ export type RiMaintainLocByInspectionDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintainLocByInspectionDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiMaintainLocByInspDTO, RiMaintainLocByInspectionDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (RiMaintainLocByInspDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: RiMaintainLocByInspDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: RiMaintainLocByInspDTO;
     originalGridData: (RiMaintainLocByInspDTO) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: {
-        receiverNum: string,
-        partNumber: string,
-        dateRecFrom: Date,
+        receiverNum: string;
+        partNumber: string;
+        dateRecFrom: Date;
         dateRecTo !: Date;
-        supplier: string,
-        siteCode: string,
-        poNumber: string,
-        location: string,
-        warehouse: string,
+        supplier: string;
+        siteCode: string;
+        poNumber: string;
+        location: string;
+        warehouse: string;
         factoryCode: string
     };
     userData: {
-        receiverNum: string,
-        partNumber: string,
-        dateRecFrom: Date,
+        receiverNum: string;
+        partNumber: string;
+        dateRecFrom: Date;
         dateRecTo !: Date;
-        supplier: string,
-        siteCode: string,
-        poNumber: string,
-        location: string,
-        warehouse: string,
+        supplier: string;
+        siteCode: string;
+        poNumber: string;
+        location: string;
+        warehouse: string;
         factoryCode: string
     };
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -74,7 +74,7 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
         this.queryData = {
             receiverNum: "",
             partNumber: "",
-            dateRecFrom: null,
+            dateRecFrom: null;
             dateRecTo !: null;
             supplier: "",
             siteCode: "",
@@ -86,7 +86,7 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
         this.userData = {
             receiverNum: "",
             partNumber: "",
-            dateRecFrom: null,
+            dateRecFrom: null;
             dateRecTo !: null;
             supplier: "",
             siteCode: "",
@@ -201,7 +201,7 @@ export class RiMaintainLocByInspectionDomain extends EventQueueService<RiMaintai
         this.queryData = {
             receiverNum: "",
             partNumber: "",
-            dateRecFrom: null,
+            dateRecFrom: null;
             dateRecTo !: null;
             supplier: "",
             siteCode: "",

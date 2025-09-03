@@ -21,19 +21,19 @@ import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
     templateUrl: './designAuthorityFormView.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
 export class DesignAuthorityFormView extends DesignAuthorityCommonController implements OnInit, OnDestroy {
-    designAuthorityFormViewService: DesignAuthorityFormViewService,
-    angularDataService: AngularDataService,
-    domain: DesignAuthorityDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    record: GDesignAuthority,
-    newRecord: GDesignAuthority,
+    designAuthorityFormViewService: DesignAuthorityFormViewService;
+    angularDataService: AngularDataService;
+    domain: DesignAuthorityDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    record: GDesignAuthority;
+    newRecord: GDesignAuthority;
     readOnly: boolean;
 
     constructor(designAuthorityFormViewService: DesignAuthorityFormViewService, angularDataService: AngularDataService, designAuthorityDomain: DesignAuthorityDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {
@@ -84,8 +84,8 @@ export class DesignAuthorityFormView extends DesignAuthorityCommonController imp
 
     setCurrentRecord() {
         this.newRecord = {
-            designAuthority: null,
-            description: null,
+            designAuthority: null;
+            description: null;
             businessUnit: this.userData.businessUnit
         };
         if (this.domain.newRecord) {

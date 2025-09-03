@@ -16,7 +16,7 @@ import { GenericCodeMaintenanceFormViewModule } from 'src/sm_client/app/componen
         FormsModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,
-        GenericCodeMaintenanceFormViewModule,
+        GenericCodeMaintenanceFormViewModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ChangePriorityFormView

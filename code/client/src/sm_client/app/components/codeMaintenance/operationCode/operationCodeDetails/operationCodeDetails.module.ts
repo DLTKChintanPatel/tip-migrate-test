@@ -39,7 +39,7 @@ import { DxDataGridModule, DxCheckBoxModule, DxTextBoxModule } from 'devextreme-
         ReassigneeFindFormModule,
         NotificationTemplateFindFormModule,
         TipAttachmentBarModule,
-        TipOperationUpdateFormModule,
+        TipOperationUpdateFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

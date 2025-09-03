@@ -31,44 +31,44 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         GridComponent
     ]
 })
 export class RiMaintenanceDateDetail extends RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    stateInfoService: StateInfoService,
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    stateInfoService: StateInfoService;
     navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    riMaintenanceDateDetailGridHelper: GridHelper,
-    riMaintenanceDateDetailListGridContainer: string,
-    riMaintenanceDateDetailListGenericName: string,
-    riMaintenanceDateDetailListGridConfig: TipGridConfig<SrReceiver>,
+    riMaintenanceDateDetailGridHelper: GridHelper;
+    riMaintenanceDateDetailListGridContainer: string;
+    riMaintenanceDateDetailListGenericName: string;
+    riMaintenanceDateDetailListGridConfig: TipGridConfig<SrReceiver>;
     riMaintenanceDateDetailListData:  SrReceiver[] = [];
     currentDateDetailGridResults:  SrReceiver[] = [];
     currentSelectedDateDetail:  SrReceiver = {};
-    currentDateDetailIndex: number,
-    editedDateDetail: SrReceiver,
-    isRecordCreating: boolean,
-    commentsSaved: boolean,
-    origDateDetail: SrReceiver,
-    usedLotQty: number,
-    isFromRiUIConfig: boolean,
-    editAccessBasedOnModuleSetup: boolean,
-    mapSource: DataSource,
+    currentDateDetailIndex: number;
+    editedDateDetail: SrReceiver;
+    isRecordCreating: boolean;
+    commentsSaved: boolean;
+    origDateDetail: SrReceiver;
+    usedLotQty: number;
+    isFromRiUIConfig: boolean;
+    editAccessBasedOnModuleSetup: boolean;
+    mapSource: DataSource;
     RIDrawerView: TipQaUiElement[] = [],
     criticalView: TipQaUiElement[] = [],
-    lotQty: number,
+    lotQty: number;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    firstLoad: boolean,
-    sortableOptionsRIDrawer: TipUiSortableOptions,
-    sortableOptionsRevisionView: TipUiSortableOptions,
-    receiving: boolean,
+    firstLoad: boolean;
+    sortableOptionsRIDrawer: TipUiSortableOptions;
+    sortableOptionsRevisionView: TipUiSortableOptions;
+    receiving: boolean;
     updating: boolean;
     @ViewChild('deleteCommentsModal') deleteCommentsModal: ElementRef;
     @ViewChild('commentsModal') commentsModal: ElementRef;
-    riMaintenanceDateDetailDataSource: TipGridDataSource<SrReceiver>,
+    riMaintenanceDateDetailDataSource: TipGridDataSource<SrReceiver>;
     gridSettings:any;
 
     constructor(public domain: RiMaintenanceDomain, receivingMaintenanceService: ReceivingMaintenanceService, 
@@ -364,7 +364,7 @@ export class RiMaintenanceDateDetail extends RiMaintenanceCommonController imple
 
             if (this.riMaintenanceDateDetailListData.length > 0) {
                 this.riMaintenanceDateDetailDataSource.initializeSelectionOnContentReady(e.component, {
-                    forceSelection: true,
+                    forceSelection: true;
                     changeRecordSelection: this.changeSelectedRow.bind(this);
                 });
                 this.riMaintenanceDateDetailDataSource.applyFilterAndSortingChanges(e.component, {

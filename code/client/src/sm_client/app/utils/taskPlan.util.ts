@@ -57,10 +57,10 @@ export default class TaskPlanUtil {
     }
 
     static onReorderTask(
-        module: string,
-        taskPlanGridDataName: string,
-        taskPlanGridName: string,
-        e: RowDraggingReorderEvent,
+        module: string;
+        taskPlanGridDataName: string;
+        taskPlanGridName: string;
+        e: RowDraggingReorderEvent;
     ): void {
         const visibleRows = e.component.getVisibleRows();
         const targetIndex = this[taskPlanGridDataName].indexOf(

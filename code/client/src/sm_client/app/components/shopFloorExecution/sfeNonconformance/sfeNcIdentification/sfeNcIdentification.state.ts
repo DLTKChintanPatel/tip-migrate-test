@@ -8,7 +8,7 @@ import { NcIdentificationComponent } from "../../../nonconformance/ncIdentificat
 
   name: 'app.shopfloorexecution.sfenonconformance.sfencidentification',
   url:  '/sfencidentification',
-  component: NcIdentificationComponent,
+  component: NcIdentificationComponent;
   params:   {
         "ncType":               null,   //Used on create of new NC
         "ncsn":                 null,

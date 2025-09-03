@@ -13,7 +13,7 @@ import { AmTypeValidationService } from './amTypeValidation.service';
     templateUrl: './amTypeValidation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })

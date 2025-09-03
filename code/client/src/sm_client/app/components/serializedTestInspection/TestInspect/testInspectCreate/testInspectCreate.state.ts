@@ -8,7 +8,7 @@ import { TestInspectCreateComponent } from "./testInspectCreate.component";
 
     name: "app.testinspect.testinspectcreate",
     url: "/testinspectcreate",
-    component: TestInspectCreateComponent, 
+    component: TestInspectCreateComponent;
     params: {
         'ncsn':     null,
         'ncNumber': null,

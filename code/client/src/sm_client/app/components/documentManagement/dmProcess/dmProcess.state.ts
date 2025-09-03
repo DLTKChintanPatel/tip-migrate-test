@@ -8,7 +8,7 @@ import { DmProcessComponent } from "./dmProcess.component";
 
   name: "app.documentmanagement.dmprocess",
   url: "/dmprocess",
-  component: DmProcessComponent,
+  component: DmProcessComponent;
   abstract: true
 };*/
 

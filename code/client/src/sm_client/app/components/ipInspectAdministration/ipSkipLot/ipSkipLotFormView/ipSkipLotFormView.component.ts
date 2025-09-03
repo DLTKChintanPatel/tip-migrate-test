@@ -34,25 +34,25 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
     templateUrl: './ipSkipLotFormView.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class IpSkipLotFormView extends IpSkipLotCommonController implements OnInit, OnDestroy, AfterViewInit {
-    ipSkipLotFormViewService: IpSkipLotFormViewService,
-    domain: IpSkipLotDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    ipSkipLotAuditTrailListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    ipSkipLotAuditTrailListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    record: IpSkipLot,
-    partNumberMRUValues: any,
-    ipSkipLotAuditTrailListGridData: any[],
-    ipSkipLotFormViewGridHelper: GridHelper,
+    ipSkipLotFormViewService: IpSkipLotFormViewService;
+    domain: IpSkipLotDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    ipSkipLotAuditTrailListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    ipSkipLotAuditTrailListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    record: IpSkipLot;
+    partNumberMRUValues: any;
+    ipSkipLotAuditTrailListGridData: any[];
+    ipSkipLotFormViewGridHelper: GridHelper;
     ipSkipLotAuditTrailListGridConfig: TipGridConfig<IpSkipLotAudit>;
     partNumberFindFormComponent= new LazyLoadedChildHelper<PartNumberFindFormComponent>();
     operationFindFormComponent= new LazyLoadedChildHelper<OperationFindFormComponent>();
     partGroupFindFormComponent= new LazyLoadedChildHelper<PartGroupFindFormComponent>();
-    auditTrailGridDataSource: TipGridDataSource<any>,
+    auditTrailGridDataSource: TipGridDataSource<any>;
     operationFindFormParams: {};
     
     @ViewChild(GridComponent) ipSkipLotGridComponent: GridComponent;

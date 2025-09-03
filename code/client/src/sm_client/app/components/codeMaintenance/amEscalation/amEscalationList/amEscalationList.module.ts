@@ -12,7 +12,7 @@ import { AmEscalationQueryModule } from '../amEscalationQuery/amEscalationQuery.
 @NgModule({
     imports: [
         GenericCodeMaintenanceListModule,
-        AmEscalationQueryModule,
+        AmEscalationQueryModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

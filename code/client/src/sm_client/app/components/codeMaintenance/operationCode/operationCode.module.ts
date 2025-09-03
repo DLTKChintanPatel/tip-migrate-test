@@ -29,7 +29,7 @@ import { OperationCodeDetailsModule } from './operationCodeDetails/operationCode
         FormsModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule,
-        GridModule,
+        GridModule;
         //child modules
         OperationCodeQueryModule,
         OperationCodeListModule,

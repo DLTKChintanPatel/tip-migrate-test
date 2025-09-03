@@ -48,39 +48,39 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         ProductSubGroupFindFormComponent,
         CustomerFindFormComponent,
         RouteCodeFindFormComponent,
-        LoginIdFindFormComponent,
+        LoginIdFindFormComponent;
         TipInfoDrilldownComponent
     ],})
 export class WorkOrderComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
 
-    workOrderData: WorkOrderQueryResultMod,
-    partNumberMRUValues: string[],
-    customerNumberMRUValues: string[],
-    workOrderMRUValues: string[],
-    isDataLoading: boolean,
-    pnChanged: boolean,
-    isPnMessageFromSave: boolean,
-    skipPartValidation: boolean,
+    workOrderData: WorkOrderQueryResultMod;
+    partNumberMRUValues: string[];
+    customerNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    isDataLoading: boolean;
+    pnChanged: boolean;
+    isPnMessageFromSave: boolean;
+    skipPartValidation: boolean;
     duplicateWO !: boolean;
     isOrderQtyBlank !: boolean;
-    skipSpecificRouting: boolean,
-    mfgPlan: WorkOrderManufacturingDTO,
-    workOrderStatusList: StatusType[],
-    fracasIdentifierList: string[],
-    gWarehouseList: string[],
-    typeList: TypeList[],
-    specificRoutingInit: boolean,
-    opStepListGridData: WoOpStepResultTextDTO[],
-    viewOnlyState: boolean,
-    woStatusReadOnly: boolean,
-    useWorkOrderRouting: boolean,
-    useRoutingTemp: boolean,
-    useRoutingTemplate: boolean,
-    useWORouting: boolean,
-    queryWO: boolean,
-    queryWOTemplateUsed: boolean,
-    dateModifiedRouting: string,
-    orderCloseValidationResultsList: string[],
+    skipSpecificRouting: boolean;
+    mfgPlan: WorkOrderManufacturingDTO;
+    workOrderStatusList: StatusType[];
+    fracasIdentifierList: string[];
+    gWarehouseList: string[];
+    typeList: TypeList[];
+    specificRoutingInit: boolean;
+    opStepListGridData: WoOpStepResultTextDTO[];
+    viewOnlyState: boolean;
+    woStatusReadOnly: boolean;
+    useWorkOrderRouting: boolean;
+    useRoutingTemp: boolean;
+    useRoutingTemplate: boolean;
+    useWORouting: boolean;
+    queryWO: boolean;
+    queryWOTemplateUsed: boolean;
+    dateModifiedRouting: string;
+    orderCloseValidationResultsList: string[];
     woCanClose: string;
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();

@@ -19,7 +19,7 @@ import { FormsModule } from '@angular/forms';
     imports: [
         CommonModule,
         FormsModule,
-        GenericCodeMaintenanceTabsModule,
+        GenericCodeMaintenanceTabsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         MotdQueryModule,

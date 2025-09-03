@@ -71,7 +71,7 @@ interface RskIdentificationRskRecord extends ExtendedRskRecord {
         SupplierFindFormComponent,
         TipInfoDrilldownComponent,
         TipAdminUiDrawerComponent,
-        TipQaUiComponent,
+        TipQaUiComponent;
         TipZoomMemoFormComponent
     ]
 })
@@ -79,17 +79,17 @@ export class RskIdentificationComponent extends RiskManagementCommonController i
     criticalView: TipQaUiElement[] = [];
     partView: TipQaUiElement[] = [];
     standardView: TipQaUiElement[] = [];
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionsPartView: TipUiSortableOptions,
-    sortableOptionsStandardView: TipUiSortableOptions,
-    receiving: boolean,
-    updating: boolean,
-    rskRecord: RskIdentificationRskRecord,
-    isOwnerValid: boolean,
-    warningMessage: string,
-    originalPONumber: string,
-    originalPOLineNumber: number,
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsPartView: TipUiSortableOptions;
+    sortableOptionsStandardView: TipUiSortableOptions;
+    receiving: boolean;
+    updating: boolean;
+    rskRecord: RskIdentificationRskRecord;
+    isOwnerValid: boolean;
+    warningMessage: string;
+    originalPONumber: string;
+    originalPOLineNumber: number;
     originalReleaseNumber: number;
 
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {

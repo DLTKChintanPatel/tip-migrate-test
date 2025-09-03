@@ -11,7 +11,7 @@ import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
 import { MenuItemAccessRequestDTO } from "src/sm_client/app/common/dataservice/dto/menuItemAccessRequestDTO.model";
 
 type KeyValueType = {
-    displayValue: string,
+    displayValue: string;
     displayKey: string
 };
 
@@ -21,21 +21,21 @@ type KeyValueType = {
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         TipDownloadFileComponent
     ]
 })
 export class DownloadModuleTypeSettingsComponent implements OnInit {
     @Input() lang: any;
-    type: string,
-    module: string,
+    type: string;
+    module: string;
     recordBu: string;
     @ViewChild(TipDownloadFileComponent) tipDownloadFindComponent: TipDownloadFileComponent;
 
-    exportOptions: KeyValueType[],
+    exportOptions: KeyValueType[];
     selectedExportOption: string;
 
-    tipSharedService: TipSharedService,
+    tipSharedService: TipSharedService;
     menuItemAccessRequestDTO: MenuItemAccessRequestDTO;
 
     constructor(tipSharedService: TipSharedService) {
@@ -59,8 +59,8 @@ export class DownloadModuleTypeSettingsComponent implements OnInit {
             : this.recordBu;
 
         let fields: ReadableBuSettingsRequestDTO = {
-            exportReqDTO: exportReqDTO,
-            businessUnit: businessUnit,
+            exportReqDTO: exportReqDTO;
+            businessUnit: businessUnit;
             module: this.module,
             type: this.type,
             selectedExportOption: this.selectedExportOption

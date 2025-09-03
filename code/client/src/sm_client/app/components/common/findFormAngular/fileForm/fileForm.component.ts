@@ -16,7 +16,7 @@ import { NgxDropzoneModule } from 'ngx-dropzone';
         CommonModule,
         FormsModule,
         FindFormTextAttachmentComponent,
-        LoginIdFindFormComponent,
+        LoginIdFindFormComponent;
         NgxDropzoneModule
     ]
 })
@@ -89,7 +89,7 @@ export type FileFormSubmitEvent = File[];
 
 export interface FileFormParamsType {
     multi?: boolean,
-    nameMatch?: string,
+    nameMatch?: string;
     nameError?: string
 }
 

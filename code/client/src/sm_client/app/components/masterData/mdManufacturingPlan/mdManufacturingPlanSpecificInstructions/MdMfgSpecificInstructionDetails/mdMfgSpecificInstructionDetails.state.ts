@@ -9,7 +9,7 @@ import { SpecificInstructionDetailsComponent } from "src/sm_client/app/component
 
   name: "app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails",
   url: "/mfgspecificinstructiondetails",
-  component: SpecificInstructionDetailsComponent,
+  component: SpecificInstructionDetailsComponent;
   "params":   {
     "invokeCreateNew": false,
     "initialValues":   null

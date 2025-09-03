@@ -71,27 +71,27 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
         FormsModule,
         TipDownloadFileComponent,
         GridComponent,
-        TipAttachmentBarComponent,
+        TipAttachmentBarComponent;
         StandardTextFindFormComponent
     ]
 })
 
 export class GtProcessCaliResultsComponent extends GtResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    messageDialogBoxService: MessageDialogBoxService,
-    historyList: StandardToolUsedHistoryObj[],
+    messageDialogBoxService: MessageDialogBoxService;
+    historyList: StandardToolUsedHistoryObj[];
     loadDataFlag: boolean;
     @ViewChild('stdToolNum') stdToolNumDataGrid: GridComponent;
-    savedDataWarningMsgs: string[],
-    userAcceptedAllWarnings: boolean,
-    skipPassFailValidation: boolean,
-    toolValidWarningAccepted: boolean,
-    calibResultDataModified: boolean,
-    completeLabel: string,
-    inspectorsRemarksSettings: TipAttachmentSettings,
-    orignalCalibRec: GtUpdateCaliResultsRequestObj,
-    gtMaster: GtMaster,
-    lookUpUIElementById: any[],
-    downloadOptions: DropDownType[],
+    savedDataWarningMsgs: string[];
+    userAcceptedAllWarnings: boolean;
+    skipPassFailValidation: boolean;
+    toolValidWarningAccepted: boolean;
+    calibResultDataModified: boolean;
+    completeLabel: string;
+    inspectorsRemarksSettings: TipAttachmentSettings;
+    orignalCalibRec: GtUpdateCaliResultsRequestObj;
+    gtMaster: GtMaster;
+    lookUpUIElementById: any[];
+    downloadOptions: DropDownType[];
     reportType: DropDownType;
     @ViewChild("inspectorRemarks") inspectorRemarksAttachmentBarComponent: TipAttachmentBarComponent;
     generalFields: TipQaUiElement[];
@@ -105,15 +105,15 @@ export class GtProcessCaliResultsComponent extends GtResultsCommonController imp
     reassigneeFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
     remarkText: string;
     @ViewChild('stdToolNumHistory') stdToolNumHistoryDataGrid: GridComponent;
-    warningYesNoMessage: string,
-    critCodeString: string,
-    focusId: string,
-    warningYesNoMessage2: string,
-    validData: boolean,
-    gridKey: any,
-    selectedRelationIndex: number,
-    API_BASE_URL: string,
-    labelType: string,
+    warningYesNoMessage: string;
+    critCodeString: string;
+    focusId: string;
+    warningYesNoMessage2: string;
+    validData: boolean;
+    gridKey: any;
+    selectedRelationIndex: number;
+    API_BASE_URL: string;
+    labelType: string;
     prevAttachGrp: number;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(SupplierFindFormComponent) set supplierindFormInit(component: SupplierFindFormComponent) {

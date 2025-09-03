@@ -54,34 +54,34 @@ export type ExtendedChRecordType = ChIdentification & ChProductDTO & ChComplaint
 
 export class ComplaintHandlingCommonController extends BaseComponentController {
 
-    focusId: string,
-    currentStateName: string,
-    previousStateName: string,
-    stateInfoService: StateInfoService,
-    messageDialogBoxService: MessageDialogBoxService,
-    chRecord: ChIdentification,
-    chType: string,
-    chTypeObject: ChType,
-    chData: ComplaintHandlingDTO,
-    chDataCopy: ComplaintHandlingDTO,
-    currentNumber: number,
-    sortableOptionsCHDrawer: TipUiSortableOptions,
+    focusId: string;
+    currentStateName: string;
+    previousStateName: string;
+    stateInfoService: StateInfoService;
+    messageDialogBoxService: MessageDialogBoxService;
+    chRecord: ChIdentification;
+    chType: string;
+    chTypeObject: ChType;
+    chData: ComplaintHandlingDTO;
+    chDataCopy: ComplaintHandlingDTO;
+    currentNumber: number;
+    sortableOptionsCHDrawer: TipUiSortableOptions;
     CHDrawerView: TipQaUiElement[] = [];
-    receiving: boolean,
-    updating: boolean,
+    receiving: boolean;
+    updating: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     isCreateApprovalGroup: boolean;
 
     dataSegmentFindFormComponent = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
-    customElementData: any,
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
+    customElementData: any;
     customDataDivArray: TipQaUiElementId[];
 
     zoomMemoFormComponent = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
-    zoomElement: ZoomElementDataType,
-    goingToStateWithoutSaving: string,
-    serialToCreateNc: ChSerialEvaluation[],
+    zoomElement: ZoomElementDataType;
+    goingToStateWithoutSaving: string;
+    serialToCreateNc: ChSerialEvaluation[];
     chDomainData: ComplaintHandlingDTO;
 
     ncIdentificationStateRedirectionParams: { 
@@ -90,7 +90,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         ncCreatingFromCH?: boolean;
         fromModule?: string;
     } = {};
-    fiveWhyPopUpTitle: string,
+    fiveWhyPopUpTitle: string;
     recordLockIsProcessing: boolean = false;
 
     constructor(public name: string, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public complainthandlingservice: ComplaintHandlingService, public chTypeDomain: ChTypeDomain, private router: Router) {

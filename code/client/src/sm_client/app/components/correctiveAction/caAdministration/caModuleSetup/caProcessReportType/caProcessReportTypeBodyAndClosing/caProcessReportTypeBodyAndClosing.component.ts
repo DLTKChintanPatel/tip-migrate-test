@@ -24,16 +24,16 @@ import {
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule,
+        FormsModule;
         TipZoomMemoFormComponent
     ]    
 })
 export class CaProcessReportTypeBodyAndClosing extends CaProcessReportTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    caProcessReportTypeBodyAndClosingService: CaProcessReportTypeBodyAndClosingService,
-    angularDataService: AngularDataService,
-    domain: CaProcessReportTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    caProcessReportTypeBodyAndClosingService: CaProcessReportTypeBodyAndClosingService;
+    angularDataService: AngularDataService;
+    domain: CaProcessReportTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
 
     @ViewChild("closeHtmlEditor") closeHtmlEditorComponent: DxHtmlEditorComponent;

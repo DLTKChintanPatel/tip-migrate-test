@@ -25,16 +25,16 @@ import { FormsModule } from '@angular/forms';
         GenericCodeMaintenanceComponent,
         FormsModule,
         GenericCodeMaintenanceQueryComponent,
-        ContractFindFormComponent,
+        ContractFindFormComponent;
         GenericCodeMaintenanceQueryButtonRowComponent
     ]
   })
 export class ContractToLocationRelationQuery extends ContractToLocationRelationCommonController implements OnInit, OnDestroy {
-    contractToLocationRelationQueryService: ContractToLocationRelationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ContractToLocationRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    contractToLocationRelationQueryService: ContractToLocationRelationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ContractToLocationRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

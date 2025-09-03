@@ -22,15 +22,15 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class FailureModeList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    failureModeListService: FailureModeListService,
-    domain: FailureModeDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    failureModeListService: FailureModeListService;
+    domain: FailureModeDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<FmeFailureMode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(failureModeListService: FailureModeListService, angularDataService: AngularDataService,
-        failureModeDomain: FailureModeDomain,
+        failureModeDomain: FailureModeDomain;
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("failureModeList", angularDataService, navigationService, failureModeDomain, tipSharedService);
 

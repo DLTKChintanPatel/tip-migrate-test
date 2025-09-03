@@ -29,25 +29,25 @@ import { Router } from '@angular/router';
     TipTreeListComponent,
     FormsModule,
     CommonModule,
-    TipNodeViewComponent,
+    TipNodeViewComponent;
     TipDownloadFileComponent
   ]
 })
 export class DmReleasedDocumentComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
 
     chartWidth: string = "col-md-12";
-    stateName: string,
+    stateName: string;
     treeViewListGridContainer: string = "treeViewListGridContainer";
     showChartView: string = "true";
     treeView: boolean = true;
     releasedRow: DocumentFamilyTreeView = {};
-    dmTreeGridList: DocumentFamilyTreeView[],
-    treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>,
+    dmTreeGridList: DocumentFamilyTreeView[];
+    treeListOptions: TipTreeListConfig<DocumentFamilyTreeView>;
     dmNodeViewList: DocumentFamilyNodeView[] = [];
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
     @ViewChild(TipNodeViewComponent) tipNodeViewComponent: TipNodeViewComponent;
-    angularDataService: AngularDataService,
+    angularDataService: AngularDataService;
     isDmNodeViewDataUpdated: boolean = true,
     currentNodeViewRecIndex: number = 0,
     parentDmDocRevList: string[] = [],

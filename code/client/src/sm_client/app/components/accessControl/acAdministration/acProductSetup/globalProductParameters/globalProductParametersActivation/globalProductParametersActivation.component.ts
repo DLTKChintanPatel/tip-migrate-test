@@ -15,12 +15,12 @@ import {
     templateUrl: './globalProductParametersActivation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })
 export class GlobalProductParametersActivationComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy {
-    domain: GlobalProductParametersDomain,
+    domain: GlobalProductParametersDomain;
     loginIdFindFormCalledFrm: string;
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

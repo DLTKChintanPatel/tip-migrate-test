@@ -4,7 +4,7 @@ import { MDCategoryCode } from './mdCategoryCode.component';
 
 export const mdCategoryCodeRoute: Route = {
   path: 'mdcategorycode',
-  component: MDCategoryCode,
+  component: MDCategoryCode;
   children: [] // Abstract state converted to parent route with children
 };
 

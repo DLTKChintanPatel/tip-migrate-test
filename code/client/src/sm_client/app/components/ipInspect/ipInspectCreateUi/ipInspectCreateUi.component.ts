@@ -24,21 +24,21 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         TipZoomMemoFormComponent
     ],})
 export class IpInspectCreateUi extends IpInspectCommonController implements OnInit, OnDestroy {
-    ipIdentService: ipInspectCreateUiService,
-    iptypeparamsdomain: IpTypeParamsDomain,
-    domain: IpInspectDomain,
-    historyRecord: boolean,
-    canEditIpUiConfig: boolean,
-    isFromIpUiConfig: boolean,
-    customElementData: any,
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
+    ipIdentService: ipInspectCreateUiService;
+    iptypeparamsdomain: IpTypeParamsDomain;
+    domain: IpInspectDomain;
+    historyRecord: boolean;
+    canEditIpUiConfig: boolean;
+    isFromIpUiConfig: boolean;
+    customElementData: any;
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
     criticalView: TipQaUiElement[] = [];
-    receiving: boolean,
+    receiving: boolean;
     zoomElement:any;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {

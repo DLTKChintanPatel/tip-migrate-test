@@ -17,7 +17,7 @@ import { GenericCodeMaintenanceTabsModule } from 'src/sm_client/app/components/c
 
 @NgModule({
     imports: [
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         FmeVoidQueryModule,

@@ -44,7 +44,7 @@ import { SfeIpInspectResultModule } from './sfeIPInspectResult/sfeIpInspectResul
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         GridModule,

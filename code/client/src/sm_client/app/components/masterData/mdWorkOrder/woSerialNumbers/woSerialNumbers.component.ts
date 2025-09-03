@@ -18,17 +18,17 @@ import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
     templateUrl: './woSerialNumbers.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ],})
 export class WOSerialNumbersComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    woSerialNumbersGridContainer: string,
-    woSerialNumbersGridCanEdit: boolean,
-    woSerialNumbersGridConfig: TipGridConfig<SnTransCurr>,
-    woSerialNumbersGridData: SnTransCurr[],
-    gridCanEdit: boolean,
-    woSerialNumbersGridHelper: GridHelper,
+    woSerialNumbersGridContainer: string;
+    woSerialNumbersGridCanEdit: boolean;
+    woSerialNumbersGridConfig: TipGridConfig<SnTransCurr>;
+    woSerialNumbersGridData: SnTransCurr[];
+    gridCanEdit: boolean;
+    woSerialNumbersGridHelper: GridHelper;
     woSerialNumbersGridGenericName: string;
 
     @ViewChild(GridComponent) woSerialNumbersGridComponent: GridComponent;

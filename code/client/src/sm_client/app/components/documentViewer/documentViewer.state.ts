@@ -8,7 +8,7 @@ import {DocumentViewer} from './documentViewer.component';
 
   name: "app.documentviewer",
   url: "/documentviewer",
-  component: DocumentViewer,
+  component: DocumentViewer;
   abstract: true
 };*/
 

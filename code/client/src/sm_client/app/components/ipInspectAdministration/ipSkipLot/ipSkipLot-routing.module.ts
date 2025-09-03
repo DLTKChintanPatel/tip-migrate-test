@@ -20,7 +20,7 @@ import { IpSkipLotQuery } from './ipSkipLotQuery/ipSkipLotQuery.component';
 const routes: Routes = [
   {
     path: '',
-    component: IpSkipLotComponent,
+    component: IpSkipLotComponent;
     children: [
       {
         path: '',
@@ -29,7 +29,7 @@ const routes: Routes = [
       },
       {
         path: 'list',
-        component: IpSkipLotList,
+        component: IpSkipLotList;
         data: { 
           title: 'IP Skip Lot List',
           breadcrumb: 'List'
@@ -37,7 +37,7 @@ const routes: Routes = [
       },
       {
         path: 'form',
-        component: IpSkipLotFormView,
+        component: IpSkipLotFormView;
         data: { 
           title: 'IP Skip Lot Form',
           breadcrumb: 'Form'
@@ -45,7 +45,7 @@ const routes: Routes = [
       },
       {
         path: 'query',
-        component: IpSkipLotQuery,
+        component: IpSkipLotQuery;
         data: { 
           title: 'IP Skip Lot Query',
           breadcrumb: 'Query'

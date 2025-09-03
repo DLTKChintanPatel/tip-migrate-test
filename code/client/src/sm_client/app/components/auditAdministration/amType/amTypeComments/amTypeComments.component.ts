@@ -23,14 +23,14 @@ import { CleanUpEvents, StateTransitionInfo } from './../../../baseComponent.con
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule,
+        FormsModule;
         TipAttachmentBarComponent
     ]
 })
 export class AmTypeCommentsComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    suppressSave: boolean,
-    hasSavedAttachmentBars: boolean,
-    isScreenReadOnly: boolean,
+    suppressSave: boolean;
+    hasSavedAttachmentBars: boolean;
+    isScreenReadOnly: boolean;
     dataLoading: boolean;
     
     commentsAttachSettings: TipAttachmentSettings;

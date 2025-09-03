@@ -8,7 +8,7 @@ import { ChangeManagementComponent } from "./changeManagement.component";
 
     name : "app.changemanagement",
     url: "/changemanagement",
-    component: ChangeManagementComponent,
+    component: ChangeManagementComponent;
     abstract: true
 };*/
 

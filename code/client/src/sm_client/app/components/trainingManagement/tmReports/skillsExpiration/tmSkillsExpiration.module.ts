@@ -28,7 +28,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         SkillLevelFindFormModule,
         FormsModule,
         TipTrimSpaceModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule
     ]

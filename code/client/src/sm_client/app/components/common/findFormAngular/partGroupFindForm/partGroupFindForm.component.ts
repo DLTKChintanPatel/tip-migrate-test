@@ -20,7 +20,7 @@ import { GPartGroup } from 'src/sm_client/app/common/dataservice/domain/gPartGro
         CommonModule,
         FormsModule,
         FindFormComponent,
-        FindFormGridComponent,
+        FindFormGridComponent;
         FindFormButtonRowComponent
     ]
 })
@@ -30,8 +30,8 @@ export class PartGroupFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<PartGroupFindFormEvent>();
     @Output() onCancelClicked = new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: PartGroupFindFormType,
-    userData: any,
+    findFormData: PartGroupFindFormType;
+    userData: any;
     gridInfo: FindFormGridInfo<GPartGroup> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

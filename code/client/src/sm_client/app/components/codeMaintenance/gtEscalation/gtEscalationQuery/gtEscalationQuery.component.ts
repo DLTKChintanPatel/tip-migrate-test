@@ -26,13 +26,13 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     TipDateFieldModule,
     FormsModule,
     GenericCodeMaintenanceQueryComponent,
-    AssetNumberFindFormComponent,
+    AssetNumberFindFormComponent;
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class GtEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    vari: any[],
+    angularDataService: AngularDataService;
+    vari: any[];
     domain: GtEscalationDomain;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;

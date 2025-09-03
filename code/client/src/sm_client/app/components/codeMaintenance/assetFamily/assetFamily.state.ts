@@ -8,7 +8,7 @@ import {AssetFamily} from './assetFamily.component';
 
   name: "app.codemaintenance.assetfamily",
   url: "/assetfamily",
-  component: AssetFamily,
+  component: AssetFamily;
   abstract: true
 };*/
 

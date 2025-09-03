@@ -13,7 +13,7 @@ import { RskTypeIntegrationService } from "./rskTypeIntegration.svc";
 	templateUrl: './rskTypeIntegration.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })

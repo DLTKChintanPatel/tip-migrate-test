@@ -8,7 +8,7 @@ import { FindFormService } from '../findForm.service';
   templateUrl: './findFormButtonRow.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })

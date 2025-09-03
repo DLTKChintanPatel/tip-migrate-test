@@ -22,33 +22,33 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         ItemMasterControlFindFormComponent
     ],})
 export class DeviceApproval extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    selectedUpperLevel: any,
-    deviceApproved: boolean,
-    isSerialized: boolean,
-    approveDeviceHistoryButtonDisabled: boolean,
-    isCheckOpenNC: boolean,
-    isCheckClosedNonAcceptedDispoNC: boolean,
-    preventMessageDeviceAppr: string,
-    snSetupObj: any,
-    deviceApprHistGridContainer: string,
-    deviceApprHistGridData: any[],
-    upperLevelIndex: number,
-    exceptionTxt: any,
-    hasItemMasterWarningVisited: boolean,
-    hasOpenNcWarningVisited: boolean,
-    hasUnacceptedNcDispWarningVisited: boolean,
-    hasUnacceptedRecDispWarningVisited: boolean,
-    hasUnacceptedIpDispWarningVisited: boolean,
-    warningMessageDeviceAppr: string,
-    approveDeviceHistoryButtonLabel: string,
-    useDeviceHistoryRecordsOnly: boolean,
-    exceptionResponse: any,
-    ulPartNumber: string,
-    warningMessageYesNo: string,
+    selectedUpperLevel: any;
+    deviceApproved: boolean;
+    isSerialized: boolean;
+    approveDeviceHistoryButtonDisabled: boolean;
+    isCheckOpenNC: boolean;
+    isCheckClosedNonAcceptedDispoNC: boolean;
+    preventMessageDeviceAppr: string;
+    snSetupObj: any;
+    deviceApprHistGridContainer: string;
+    deviceApprHistGridData: any[];
+    upperLevelIndex: number;
+    exceptionTxt: any;
+    hasItemMasterWarningVisited: boolean;
+    hasOpenNcWarningVisited: boolean;
+    hasUnacceptedNcDispWarningVisited: boolean;
+    hasUnacceptedRecDispWarningVisited: boolean;
+    hasUnacceptedIpDispWarningVisited: boolean;
+    warningMessageDeviceAppr: string;
+    approveDeviceHistoryButtonLabel: string;
+    useDeviceHistoryRecordsOnly: boolean;
+    exceptionResponse: any;
+    ulPartNumber: string;
+    warningMessageYesNo: string;
     deviceApprHistGridConfig: TipGridConfig<any>;
 
      itemMasterControlForm = new LazyLoadedChildHelper<ItemMasterControlFindFormComponent>();

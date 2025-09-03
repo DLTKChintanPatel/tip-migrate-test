@@ -26,20 +26,20 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceFormViewComponent,
     LoginIdFindFormModule,
     FormsModule,
-    CommonModule,
+    CommonModule;
     LoginIdFindFormComponent
   ]
 })
 export class LocationCodeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    locationCodeFormViewService: LocationCodeFormViewService,
-    angularDataService: AngularDataService,
-    domain: LocationCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newLocationCodeRecord: any,
-    record: GLocationCodes,
-    vari: any[],
-    readOnly: boolean,
+    locationCodeFormViewService: LocationCodeFormViewService;
+    angularDataService: AngularDataService;
+    domain: LocationCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newLocationCodeRecord: any;
+    record: GLocationCodes;
+    vari: any[];
+    readOnly: boolean;
     contactLoginFind: string;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

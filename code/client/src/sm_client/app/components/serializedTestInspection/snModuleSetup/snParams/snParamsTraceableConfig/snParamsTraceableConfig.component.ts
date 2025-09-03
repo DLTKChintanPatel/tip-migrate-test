@@ -13,7 +13,7 @@ import { SnParamsCommonController } from '../snParamsCommon.controller';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]
 })

@@ -10,7 +10,7 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './tip-list-common-config.component.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ],  styleUrls: ['./tip-list-common-config.component.scss']
 })

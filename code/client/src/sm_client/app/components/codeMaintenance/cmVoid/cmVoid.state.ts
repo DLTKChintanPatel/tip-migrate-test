@@ -4,7 +4,7 @@ import { CmVoid } from './cmVoid.component';
 
 export const cmVoidRoute: Route = {
   path: 'cmvoid',
-  component: CmVoid,
+  component: CmVoid;
   children: [] // Abstract state converted to parent route with children
 };
 

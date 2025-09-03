@@ -29,33 +29,33 @@ import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefec
     imports: [
         CommonModule,
         GridComponent,        
-        FormsModule,
+        FormsModule;
         DefectCodeFindFormComponent
     ]
 })
 export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy {
-    factoryToDefectRelationDefectCodeService: FactoryToDefectRelationDefectCodeService,
-    angularDataService: AngularDataService,
-    domain: FactoryToDefectRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    multiSelectDefectCodeFindForm: boolean,
-    relationDataEdited: boolean,
-    factoryToDefectCodeRelGridConfig: TipGridConfig<DefectFactoryRelDTO>,
-    factoryToDefectCodeRelGridHelper: GridHelper,
-    selectedRelation: DefectFactoryRelDTO,
-    selectedRelationCopy: DefectFactoryRelDTO,
-    factoryToDefectRelationGridData: DefectFactoryRelDTO[],
-    originalFactoryToDefectRelGridData: DefectFactoryRelDTO[],
-    oldRecord: DefectFactoryRelDTO,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    selectedRelationIndex: number,
+    factoryToDefectRelationDefectCodeService: FactoryToDefectRelationDefectCodeService;
+    angularDataService: AngularDataService;
+    domain: FactoryToDefectRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    multiSelectDefectCodeFindForm: boolean;
+    relationDataEdited: boolean;
+    factoryToDefectCodeRelGridConfig: TipGridConfig<DefectFactoryRelDTO>;
+    factoryToDefectCodeRelGridHelper: GridHelper;
+    selectedRelation: DefectFactoryRelDTO;
+    selectedRelationCopy: DefectFactoryRelDTO;
+    factoryToDefectRelationGridData: DefectFactoryRelDTO[];
+    originalFactoryToDefectRelGridData: DefectFactoryRelDTO[];
+    oldRecord: DefectFactoryRelDTO;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    selectedRelationIndex: number;
     defectCodeGridkey: DefectFactoryRelDTO;
     @ViewChild(DefectCodeFindFormComponent) defectCodeFindFormComponent : DefectCodeFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    factoryToDefectCodeRelGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    factoryToDefectCodeRelGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     factoryToDefectCodeRelGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
 
     constructor(factoryToDefectRelationDefectCodeService: FactoryToDefectRelationDefectCodeService, angularDataService: AngularDataService,
@@ -272,7 +272,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
 
     prepareSaveRequestParams(recordsToSave: DefectFactoryRelDTO[]) {
         let params: DefectFactoryRelSaveRequestDTO = {
-            gFctryDfctRel: [],
+            gFctryDfctRel: [];
             factoryCode: null
         };
         let exists = false;
@@ -303,7 +303,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
             }
         }
         return {
-            exists: exists,
+            exists: exists;
             params: params
         }
     }

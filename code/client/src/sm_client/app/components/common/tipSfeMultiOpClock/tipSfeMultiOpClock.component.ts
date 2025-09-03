@@ -18,7 +18,7 @@ import { SaveClockOffRequestDTO } from 'src/sm_client/app/common/dataservice/dto
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         GridComponent
     ]
 })
@@ -27,10 +27,10 @@ export class TipSfeMultiOpClockComponent implements OnInit {
     @Input() gridData: SfeClockSubDTO[];
     @Input() vari: any;
     @ViewChild(GridComponent) multipleOperationClockOnWarningGrid: GridComponent;
-    multipleOperationClockOnWarningGridConfig: TipGridConfig<SfeClockSubDTO>,
-    multipleOperationClockOnWarningGridData: SfeClockSubDTO[],
-    multipleOperationClockOnWarningGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    multipleOperationClockOnWarningGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    multipleOperationClockOnWarningGridConfig: TipGridConfig<SfeClockSubDTO>;
+    multipleOperationClockOnWarningGridData: SfeClockSubDTO[];
+    multipleOperationClockOnWarningGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    multipleOperationClockOnWarningGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     firstLoad: boolean;
 
     constructor(public tipSharedService: TipSharedService) {

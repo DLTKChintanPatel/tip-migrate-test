@@ -14,7 +14,7 @@ import {ExportClassificationQuery} from './exportClassificationQuery.component';
         TipTrimSpaceModule,
         DxCheckBoxModule,
         CommonModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         ExportClassificationQuery]
 })
 class ExportClassificationQueryModule { }

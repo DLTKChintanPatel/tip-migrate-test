@@ -8,7 +8,7 @@ import { RiWarning } from "./riWarning.component";
 
     name: 'app.riwarning',
     url: '/riwarning',
-    component: RiWarning,
+    component: RiWarning;
     abstract: true
 }*/
 

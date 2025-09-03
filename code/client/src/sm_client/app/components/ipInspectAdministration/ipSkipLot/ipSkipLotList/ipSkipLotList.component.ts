@@ -19,17 +19,17 @@ import { IpSkipLot } from 'src/sm_client/app/common/dataservice/domain/ipSkipLot
     templateUrl: './ipSkipLotList.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: IpSkipLotDomain,
-    gridListContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    gridListConfig: TipGridConfig<any>,
-    ipSkipLotListGridHelper: GridHelper,
-    ipSkipListGridDataSource: TipGridDataSource<IpSkipLot>,
+    domain: IpSkipLotDomain;
+    gridListContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    gridListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    gridListConfig: TipGridConfig<any>;
+    ipSkipLotListGridHelper: GridHelper;
+    ipSkipListGridDataSource: TipGridDataSource<IpSkipLot>;
     ipSkipLotListService: IpSkipLotListService;
 
     @ViewChild(GridComponent) ipSkipLotGridComponent: GridComponent;
@@ -108,7 +108,7 @@ export class IpSkipLotList extends IpSkipLotCommonController implements OnInit, 
             superOnContentReady(e);
             this.domain.firstLoad = false;
             this.ipSkipListGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.ipSkipListGridDataSource.applyFilterAndSortingChanges(e.component, {

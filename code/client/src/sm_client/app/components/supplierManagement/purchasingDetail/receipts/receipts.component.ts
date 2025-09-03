@@ -19,24 +19,24 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
     templateUrl: './receipts.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ],})
 
 export class Receipts extends PurchasingDetailCommonController implements OnInit, OnDestroy, AfterViewInit{
-    receiptsService: ReceiptsService,
-    angularDataService: AngularDataService,
-    domain: PurchasingDetailDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    purchasingDetailService: PurchasingDetailService,
-    receiptsList: any[],
-    gridContainer: string,
-    purchaseReceiptsGenericName: string,
+    receiptsService: ReceiptsService;
+    angularDataService: AngularDataService;
+    domain: PurchasingDetailDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    purchasingDetailService: PurchasingDetailService;
+    receiptsList: any[];
+    gridContainer: string;
+    purchaseReceiptsGenericName: string;
     gridConfig: TipGridConfig<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    gridHelper: GridHelper,
+    gridHelper: GridHelper;
     warningMessage: any;
 
     constructor(receiptsService: ReceiptsService, angularDataService: AngularDataService, purchasingDetailDomain: PurchasingDetailDomain,

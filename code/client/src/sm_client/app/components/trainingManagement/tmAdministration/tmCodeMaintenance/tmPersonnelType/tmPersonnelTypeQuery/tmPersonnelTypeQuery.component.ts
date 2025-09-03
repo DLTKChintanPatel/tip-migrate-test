@@ -17,14 +17,14 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 	templateUrl: './tmPersonnelTypeQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]    
 })
 export class TmPersonnelTypeQuery extends TmPersonnelTypeCommonController implements OnInit, OnDestroy{
    
-    tmPersonnelTypeQueryService: TmPersonnelTypeQueryService,
-    domain: TmPersonnelTypeDomain,
+    tmPersonnelTypeQueryService: TmPersonnelTypeQueryService;
+    domain: TmPersonnelTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(tmPersonnelTypeQueryService: TmPersonnelTypeQueryService, tmPersonnelTypeDomain: TmPersonnelTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {

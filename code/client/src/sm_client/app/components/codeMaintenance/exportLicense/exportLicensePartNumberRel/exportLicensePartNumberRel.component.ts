@@ -35,55 +35,55 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
         GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
         DxTextBoxModule,
-        GridComponent,
+        GridComponent;
         PartNumberFindFormComponent
     ]
 })
 export class ExportLicensePartNumberRel extends ExportLicenseCommonController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    domain: ExportLicenseDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    multiSelectPartNumberFindForm: boolean,
-    partNumberRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>,
-    lowerPartNumberRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>,
-    bomPartRevListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>,
-    partNumberRelationListGridHelper: GridHelper,
-    selectedRelation: AcExportLicenseDetailDTO,
-    selectedRelationLower: AcExportLicenseDetailDTO,
-    selectedRelationCopy: AcExportLicenseDetailDTO,
-    partNumberRelationList: AcExportLicenseDetailDTO[],
-    lowerPartNumberRelationList: AcExportLicenseDetailDTO[],
-    BOMPartRevRowSelectedData: SnBomUpper,
-    snBOMUpperList: SnBomUpper[],
-    originalFactoryToDefectRelGridData: AcExportLicenseDetailDTO[],
-    oldRecord: AcExportLicenseDetailDTO,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    selectedRelationIndex: number,
+    angularDataService: AngularDataService;
+    domain: ExportLicenseDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    multiSelectPartNumberFindForm: boolean;
+    partNumberRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>;
+    lowerPartNumberRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>;
+    bomPartRevListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>;
+    partNumberRelationListGridHelper: GridHelper;
+    selectedRelation: AcExportLicenseDetailDTO;
+    selectedRelationLower: AcExportLicenseDetailDTO;
+    selectedRelationCopy: AcExportLicenseDetailDTO;
+    partNumberRelationList: AcExportLicenseDetailDTO[];
+    lowerPartNumberRelationList: AcExportLicenseDetailDTO[];
+    BOMPartRevRowSelectedData: SnBomUpper;
+    snBOMUpperList: SnBomUpper[];
+    originalFactoryToDefectRelGridData: AcExportLicenseDetailDTO[];
+    oldRecord: AcExportLicenseDetailDTO;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    selectedRelationIndex: number;
     partNumberGridkey: AcExportLicenseDetailDTO;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
     @ViewChild('partNumberUpperGrid') dataGrid: GridComponent;
     @ViewChild('partNumberLowerGrid') dataGridLower: GridComponent;
     @ViewChild('bomPartRevGrid') dataGridBom: GridComponent;
-    partNumberRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    partNumberRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    lowerPartNumberRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    lowerPartNumberRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    bomPartRevListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    bomPartRevListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    lowerPartNumberRelationListGridHelper: GridHelper,
-    bomPartRevListGridHelper: GridHelper,
-    isFromLower: boolean,
-    bomPartRevGridConfig: TipGridConfig<SnBomUpper>,
-    newLowerPartList: SnBOMResponse[],
-    curretntlyWorkedOnUpperPartRow: AcExportLicenseDetailDTO,
-    orignalGridData: AcExportLicenseDetailDTO[],
-    lowerOrignalGridData: AcExportLicenseDetailDTO[],
-    newlyAddedPnArray: AcExportLicenseDetailDTO[],
-    mutliplePnCurrentRec: AcExportLicenseDetailDTO,
+    partNumberRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    partNumberRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    lowerPartNumberRelationListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    lowerPartNumberRelationListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    bomPartRevListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    bomPartRevListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    lowerPartNumberRelationListGridHelper: GridHelper;
+    bomPartRevListGridHelper: GridHelper;
+    isFromLower: boolean;
+    bomPartRevGridConfig: TipGridConfig<SnBomUpper>;
+    newLowerPartList: SnBOMResponse[];
+    curretntlyWorkedOnUpperPartRow: AcExportLicenseDetailDTO;
+    orignalGridData: AcExportLicenseDetailDTO[];
+    lowerOrignalGridData: AcExportLicenseDetailDTO[];
+    newlyAddedPnArray: AcExportLicenseDetailDTO[];
+    mutliplePnCurrentRec: AcExportLicenseDetailDTO;
     disableDeleteButtonLower: boolean;
 
     constructor(private exportLicensePartNumberRelService: ExportLicensePartNumberRelService, exportLicensePartNumberRelDomain: ExportLicenseDomain, 

@@ -7,8 +7,8 @@ import MessageDialogBoxService from "../../../messageDialogBox/messageDialogBox.
 import * as lodash from 'lodash';
 
 export class SnParamsCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService,
-    domain: SnParamsDomain,
+    messageDialogBoxService: MessageDialogBoxService;
+    domain: SnParamsDomain;
     snParamsService: SnParamsService;
 
     constructor(public name: string, domain: SnParamsDomain, public tipSharedService: TipSharedService,

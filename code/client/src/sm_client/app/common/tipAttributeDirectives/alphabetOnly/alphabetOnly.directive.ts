@@ -8,7 +8,7 @@ import { Directive, HostListener } from "@angular/core";
     standalone: true
 })
 export class AlphabetOnlyDirective {
-    key: any;
+    key: any,
 
     @HostListener('keydown', ['$event']) onKeydown(event: KeyboardEvent) {
         this.key = event.key;

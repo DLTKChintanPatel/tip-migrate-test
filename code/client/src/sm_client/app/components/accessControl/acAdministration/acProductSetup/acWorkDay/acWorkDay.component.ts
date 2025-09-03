@@ -30,25 +30,25 @@ import { Router } from '@angular/router';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceTabsComponent,
     TipDateFieldModule,
-    FormsModule,
+    FormsModule;
     CommonModule
   ]
     
   })
 export class AcWorkDay extends BaseComponentController implements OnInit, OnDestroy {
-    acWorkDayService: AcWorkDayService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: AcWorkDayDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    acWorkDayService: AcWorkDayService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AcWorkDayDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     
     showNewButton: boolean = true;
     showDeleteButton: boolean = true;
     showSaveCancelButton: boolean = true;
 
-    newStart: string,
-    newEnd: string,
+    newStart: string;
+    newEnd: string;
     sun: boolean = false;
     mon: boolean = false;
     tue: boolean = false;

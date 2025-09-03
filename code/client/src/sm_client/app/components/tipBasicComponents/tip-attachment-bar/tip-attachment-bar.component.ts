@@ -16,11 +16,11 @@ export interface TipAttachmentCoreSetting {
   /**
    * The business unit of the attachment group, same as the _GRP_TO_ATTACH, most of the times same as of the parent record
    */
-  businessUnit: string,
+  businessUnit: string;
   /**
    * The module type of the attachment, an eligible module type should have an associated <moduleType>_CRIT_ATTACH and <moduleType>_GRP_TO_ATTACH table.
    */
-  moduleType: TipAttachmentModuleType,
+  moduleType: TipAttachmentModuleType;
   /**
    * To show multiple attachment grp in the same attachment bar
    */
@@ -169,7 +169,7 @@ export interface TipAttachmentSettings extends TipAttachmentCoreSetting {
   templateUrl: './tip-attachment-bar.component.html',
   standalone: true,
   imports: [
-        CommonModule, TipAttachmentBarCoreComponent,
+        CommonModule, TipAttachmentBarCoreComponent;
         TipAttachmentBarComponent
     ]
 })

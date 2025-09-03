@@ -25,7 +25,7 @@ import { DxTextBoxModule } from 'devextreme-angular';
         DxTextBoxModule,
         BinLocationFindFormModule,
         TipAttributeDirectivesModule,
-        GenericCodeMaintenanceFormViewModule,
+        GenericCodeMaintenanceFormViewModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         LocationCodeBinLocation

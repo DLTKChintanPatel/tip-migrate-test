@@ -42,22 +42,22 @@ import { Router } from '@angular/router';
     CustomerFindFormComponent,
     AssetNumberFindFormComponent,
     AssetFamilyFindFormComponent,
-    PartNumberFindFormComponent,
+    PartNumberFindFormComponent;
     TipDownloadFileComponent
   ]
     
 })
 
 export class GageRR extends GageRRCommonController implements OnInit, OnDestroy{
-    gageRRService: GageRRService,
-    angularDataService: AngularDataService,
-    domain: GageRRDomain,
-    dialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    API_BASE_URL: string,
-    processReport: any,
-    customerNumberMRUValues: any[],
+    gageRRService: GageRRService;
+    angularDataService: AngularDataService;
+    domain: GageRRDomain;
+    dialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    API_BASE_URL: string;
+    processReport: any;
+    customerNumberMRUValues: any[];
     partNumberMRUValues: any[];
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

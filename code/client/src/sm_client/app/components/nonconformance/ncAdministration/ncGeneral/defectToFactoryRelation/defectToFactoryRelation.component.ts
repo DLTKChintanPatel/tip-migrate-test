@@ -19,17 +19,17 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent;
     GenericCodeMaintenanceTabsComponent
   ]
     
   })
 export class DefectToFactoryRelation extends DefectToFactoryRelationCommonController implements OnInit, OnDestroy{
-    defectToFactoryRelationService: DefectToFactoryRelationService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: DefectToFactoryRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    defectToFactoryRelationService: DefectToFactoryRelationService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: DefectToFactoryRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

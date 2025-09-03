@@ -131,24 +131,24 @@ export interface ncPwAdminExtended extends Omit<NcPwadmin, ncPwAdminBooleanKeys>
     templateUrl: './nonConformanceModule.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 export class NonConformanceModuleComponent {
     @Input() lang: any;
-    userData: any,
-    vari: any,
-    viewOnlyUser: boolean,
-    name: string,
-    parentScope: any,
-    angularDataService: AngularDataService,
-    nonConformanceModuleService: NonConformanceModuleService,
-    messageDialogBoxService: any,
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    parentScope: any;
+    angularDataService: AngularDataService;
+    nonConformanceModuleService: NonConformanceModuleService;
+    messageDialogBoxService: any;
     nonConformance: ncPwAdminExtended;
 
     constructor(angularDataService: AngularDataService,
-        nonConformanceModuleService: NonConformanceModuleService,
+        nonConformanceModuleService: NonConformanceModuleService;
         messageDialogBoxService: MessageDialogBoxService) {
         this.name = 'nonConformanceModule';
         this.angularDataService = angularDataService;

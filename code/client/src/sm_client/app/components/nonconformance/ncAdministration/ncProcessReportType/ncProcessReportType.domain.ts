@@ -13,18 +13,18 @@ export type NcProcessReportTypeDomainEventTypes =
   providedIn: 'root'
 })
 export class NcProcessReportTypeDomain extends EventQueueService<NcProcessReportTypeDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (NcProcessReport) [],
-    recordEdited: boolean,
-    currentSelectedRecord: NcProcessReport,
+    recordEdited: boolean;
+    currentSelectedRecord: NcProcessReport;
     originalGridData: (NcProcessReport) [],
-    newRecord: boolean,
-    saveDataDisable: boolean,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    viewOnly: boolean,
-    record: any,
+    newRecord: boolean;
+    saveDataDisable: boolean;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    viewOnly: boolean;
+    record: any;
     isFieldReadOnly: boolean;
 
     constructor () {

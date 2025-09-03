@@ -10,7 +10,7 @@ import { SpcPastResultsQueryComponent } from "./spcPastResultsQuery.component";
 
   name: "app.statisticalprocesscontrol.spcpastresults.spcpastresultsquery",
   url: "/spcpastresultsquery",
-  component: SpcPastResultsQueryComponent,
+  component: SpcPastResultsQueryComponent;
   params: {
       "sessionSn": null
   }   

@@ -30,15 +30,15 @@ import { Router } from '@angular/router';
     TipDateFieldModule,
     FormsModule,
     CommonModule,
-    GenericCodeMaintenanceQueryComponent,
+    GenericCodeMaintenanceQueryComponent;
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
     
   })
 export class CmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CmEscalationDomain,
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CmEscalationDomain;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
 

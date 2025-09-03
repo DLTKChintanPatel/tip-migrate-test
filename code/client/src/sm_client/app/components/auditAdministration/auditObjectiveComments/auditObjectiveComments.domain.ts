@@ -15,28 +15,28 @@ export type AuditObjectiveCommentsDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class AuditObjectiveCommentsDomain extends EventQueueService<AuditObjectiveCommentsDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AmObjComments, AuditObjectiveCommentsDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (AmObjComments) [],
-    recordEdited: boolean,
-    currentSelectedRecord: AmObjComments,
+    recordEdited: boolean;
+    currentSelectedRecord: AmObjComments;
     originalGridData: (AmObjComments) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: {
-        usingChildren: boolean,
+        usingChildren: boolean;
         active: boolean;
         [key: string]: any;
     };
     userData: {
-        usingChildren: boolean,
+        usingChildren: boolean;
         active: boolean;
         [key: string]: any;
     };
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -57,11 +57,11 @@ export class AuditObjectiveCommentsDomain extends EventQueueService<AuditObjecti
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -168,11 +168,11 @@ export class AuditObjectiveCommentsDomain extends EventQueueService<AuditObjecti
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
     }

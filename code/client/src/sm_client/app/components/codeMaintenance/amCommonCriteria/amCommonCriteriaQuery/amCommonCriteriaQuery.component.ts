@@ -25,10 +25,10 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class AmCommonCriteriaQuery extends AmCommonCriteriaCommonController implements OnInit, OnDestroy {
-    amCommonCriteriaQueryService: AmCommonCriteriaQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: AmCommonCriteriaDomain,
+    amCommonCriteriaQueryService: AmCommonCriteriaQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AmCommonCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

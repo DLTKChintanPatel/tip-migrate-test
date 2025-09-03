@@ -22,7 +22,7 @@ import { ReassigneeFindFormModule } from 'src/sm_client/app/components/common/fi
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TipZoomMemoFormModule,

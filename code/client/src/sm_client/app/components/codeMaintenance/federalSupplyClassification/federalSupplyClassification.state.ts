@@ -4,7 +4,7 @@ import { FederalSupplyClassification } from './federalSupplyClassification.compo
 
 export const federalSupplyClassificationRoute: Route = {
   path: 'federalsupplyclassification',
-  component: FederalSupplyClassification,
+  component: FederalSupplyClassification;
   children: [] // Abstract state converted to parent route with children
 };
 

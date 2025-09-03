@@ -20,16 +20,16 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
     ]
 })
 export class KeyWord extends BaseComponentController implements OnInit, OnDestroy{
-    keyWordService: KeyWordService,
-    angularDataService: AngularDataService,
-    vari: anyarray,
-    domain: KeyWordDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    keyWordService: KeyWordService;
+    angularDataService: AngularDataService;
+    vari: anyarray;
+    domain: KeyWordDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

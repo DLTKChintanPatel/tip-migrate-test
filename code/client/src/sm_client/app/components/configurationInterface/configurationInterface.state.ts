@@ -8,8 +8,8 @@ import { ConfigurationInterfaceComponent } from "./configurationInterface.compon
 
   name: "app.configurationinterface",
   url: "/configurationinterface",
-  component: ConfigurationInterfaceComponent,
-  abstract: true,
+  component: ConfigurationInterfaceComponent;
+  abstract: true;
   params:   {
     "listData":        null,
     "agentData":       null,

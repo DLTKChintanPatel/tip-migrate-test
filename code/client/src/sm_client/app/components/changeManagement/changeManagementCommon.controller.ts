@@ -45,23 +45,23 @@ type CmValidationError = {
     [key: string]: string
 }
 export class ChangemanagementCommonController extends BaseComponentController {
-    angularDataService: AngularDataService,
-    navigationService: NavigationService,
-    messageDialogBoxService: MessageDialogBoxService,
-    isFromUIConfig: boolean,
-    focusId: string,
-    customElementData: any,
-    zoomElement: TipQaUiElement,
-    zoomMemoForm: TipZoomMemoFormComponent,
-    adminDrawerView: TipQaUiElement[],
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
+    angularDataService: AngularDataService;
+    navigationService: NavigationService;
+    messageDialogBoxService: MessageDialogBoxService;
+    isFromUIConfig: boolean;
+    focusId: string;
+    customElementData: any;
+    zoomElement: TipQaUiElement;
+    zoomMemoForm: TipZoomMemoFormComponent;
+    adminDrawerView: TipQaUiElement[];
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
     goingToStateWithoutSaving: string;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    cmsn: number,
-    dmWhereUsedDataChanged: boolean,
+    cmsn: number;
+    dmWhereUsedDataChanged: boolean;
     recordLockIsProcessing: boolean;
 
     constructor(public name: string, public domain: ChangeManagementDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public changeManagementService: ChangeManagementService, private router: Router) {

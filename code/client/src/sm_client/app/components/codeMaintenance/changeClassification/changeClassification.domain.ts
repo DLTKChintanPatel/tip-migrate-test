@@ -15,30 +15,30 @@ export type ChangeClassificationDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class ChangeClassificationDomain extends EventQueueService<ChangeClassificationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<CmChangeClassification, ChangeClassificationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (CmChangeClassification) [],
-    recordEdited: boolean,
-    currentSelectedRecord: CmChangeClassification,
+    recordEdited: boolean;
+    currentSelectedRecord: CmChangeClassification;
     originalGridData: (CmChangeClassification) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: {
-        active: boolean,
-        usingChildren: boolean,
-        changeClassification: string,
+        active: boolean;
+        usingChildren: boolean;
+        changeClassification: string;
         changeClassificationDesc: string
     };
     userData: {
-        active: boolean,
-        usingChildren: boolean,
-        changeClassification: string,
+        active: boolean;
+        usingChildren: boolean;
+        changeClassification: string;
         changeClassificationDesc: string
     };
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -59,14 +59,14 @@ export class ChangeClassificationDomain extends EventQueueService<ChangeClassifi
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             changeClassification: "",
             changeClassificationDesc: ""
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             changeClassification: "",
             changeClassificationDesc: ""
         };
@@ -174,14 +174,14 @@ export class ChangeClassificationDomain extends EventQueueService<ChangeClassifi
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             changeClassification: "",
             changeClassificationDesc: ""
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             changeClassification: "",
             changeClassificationDesc: ""
         };

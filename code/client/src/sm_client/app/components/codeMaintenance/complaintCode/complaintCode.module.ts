@@ -16,7 +16,7 @@ import {ComplaintCode} from './complaintCode.component';
 
 @NgModule({
     imports: [
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         ComplaintCodeQueryModule, ComplaintCodeListModule,

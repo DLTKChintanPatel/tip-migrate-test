@@ -15,20 +15,20 @@ export type LocationCodeDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class LocationCodeDomain extends EventQueueService<LocationCodeDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<GLocationCodes, LocationCodeDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GLocationCodes) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GLocationCodes,
+    recordEdited: boolean;
+    currentSelectedRecord: GLocationCodes;
     originalGridData: (GLocationCodes) [],
-    newRecord: boolean,
-    queryData: QueryType,
-    userData: QueryType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    newRecord: boolean;
+    queryData: QueryType;
+    userData: QueryType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -58,11 +58,11 @@ export class LocationCodeDomain extends EventQueueService<LocationCodeDomainEven
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -184,11 +184,11 @@ export class LocationCodeDomain extends EventQueueService<LocationCodeDomainEven
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }

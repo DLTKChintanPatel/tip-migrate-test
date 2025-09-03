@@ -42,79 +42,79 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipDateFieldModule,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
-        GridComponent,
+        GridComponent;
         FormsModule
     ]
 })
 export class RiDefaultCriteria extends BaseComponentController implements OnInit, OnDestroy{
-    riDefaultCriteriaService: RiDefaultCriteriaService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: RiDefaultCriteriaDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    riDefaultCriteriaService: RiDefaultCriteriaService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: RiDefaultCriteriaDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
-    recordEdited: boolean,
-    dataLoading: boolean,
-    dmTemplateAttachmentSettings: TipAttachmentSettings,
-    visibleAttachmentSettings: TipAttachmentSettings,
-    instructionAttachSettings: TipAttachmentSettings,
-    accountabilityValues: LabelValueType,
-    oldMethod: string,
-    oldClassification: string,
-    critDate: Date,
-    dateExpires: Date,
-    dateApproved: Date,
-    dateCompleted: Date,
-    dateNextLoad: Date,
-    hostLastImportDate: Date,
-    okExecute: string,
-    instructionMemoText: string,
-    skillLevelElementArrayList: LabelValueType,
-    skillLevelList: GInspSkillLevel[],
-    classCodeElementArrayList: LabelValueType,
-    defectLocationList: GDefectLocation[],
-    defectLocationElementArrayList: LabelValueType,
-    methodList: GSamplePlans[],
-    methodElementArrayList: LabelValueType,
-    levelList: GSampleLevels[],
-    inspectionLevelList: LabelValueType,
+    recordEdited: boolean;
+    dataLoading: boolean;
+    dmTemplateAttachmentSettings: TipAttachmentSettings;
+    visibleAttachmentSettings: TipAttachmentSettings;
+    instructionAttachSettings: TipAttachmentSettings;
+    accountabilityValues: LabelValueType;
+    oldMethod: string;
+    oldClassification: string;
+    critDate: Date;
+    dateExpires: Date;
+    dateApproved: Date;
+    dateCompleted: Date;
+    dateNextLoad: Date;
+    hostLastImportDate: Date;
+    okExecute: string;
+    instructionMemoText: string;
+    skillLevelElementArrayList: LabelValueType;
+    skillLevelList: GInspSkillLevel[];
+    classCodeElementArrayList: LabelValueType;
+    defectLocationList: GDefectLocation[];
+    defectLocationElementArrayList: LabelValueType;
+    methodList: GSamplePlans[];
+    methodElementArrayList: LabelValueType;
+    levelList: GSampleLevels[];
+    inspectionLevelList: LabelValueType;
     aqlArrayList: {
         "aql"?!: number;
         "order"?!: number;
     }[];
-    aqlDisable: boolean,
-    inspectionLevelDisable: boolean,
-    percentageQtyDisable: boolean,
-    aql: number,
-    percentQtyDisable: boolean,
-    measurementReqDisable: boolean,
-    specMinDisable: boolean,
-    specMaxDisable: boolean,
-    bilateralToleranceDisable: boolean,
-    positiveToleranceDisable: boolean,
-    negativeToleranceDisable: boolean,
-    targetDisable: boolean,
-    methodDesc: string,
-    classificationCodeDesc: string,
-    skillLevelDesc: string,
-    inspectionLevelDesc: string,
-    riDefaultCriteriaHistoryList: ExtendedRiCriteria[],
-    htmlEditor: any,
-    drawRedBorder: boolean,
-    expanded: boolean,
-    toleranceControlDisable: boolean,
-    critRecord: ExtendedRiCriteria,
+    aqlDisable: boolean;
+    inspectionLevelDisable: boolean;
+    percentageQtyDisable: boolean;
+    aql: number;
+    percentQtyDisable: boolean;
+    measurementReqDisable: boolean;
+    specMinDisable: boolean;
+    specMaxDisable: boolean;
+    bilateralToleranceDisable: boolean;
+    positiveToleranceDisable: boolean;
+    negativeToleranceDisable: boolean;
+    targetDisable: boolean;
+    methodDesc: string;
+    classificationCodeDesc: string;
+    skillLevelDesc: string;
+    inspectionLevelDesc: string;
+    riDefaultCriteriaHistoryList: ExtendedRiCriteria[];
+    htmlEditor: any;
+    drawRedBorder: boolean;
+    expanded: boolean;
+    toleranceControlDisable: boolean;
+    critRecord: ExtendedRiCriteria;
     classCodeList: GClassCode[];
     @ViewChild('criteriaAuditTrailModal', { static: false }) auditTrailElement: ElementRef;
     @ViewChild("instAttachment") instAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
     @ViewChild("dmTemplateToolbar") dmTemplateToolBar: TipAttachmentBarComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    riDefaultCriteriaHistoryListGridContainer: string,
-    riDefaultCriteriaHistoryListGridConfig: TipGridConfig<ExtendedRiCriteria>,
-    riDefaultCriteriaHistoryListGenericName: string,
-    riDefaultCriteriaHistoryGridHelper: GridHelper,
+    riDefaultCriteriaHistoryListGridContainer: string;
+    riDefaultCriteriaHistoryListGridConfig: TipGridConfig<ExtendedRiCriteria>;
+    riDefaultCriteriaHistoryListGenericName: string;
+    riDefaultCriteriaHistoryGridHelper: GridHelper;
     gdtPrimaryList: string[];
     constructor(riDefaultCriteriaService: RiDefaultCriteriaService, 
         riDefaultCriteriaDomain: RiDefaultCriteriaDomain, tipSharedService: TipSharedService) {

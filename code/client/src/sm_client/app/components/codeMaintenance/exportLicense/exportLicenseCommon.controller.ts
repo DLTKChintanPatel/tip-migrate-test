@@ -19,10 +19,10 @@ import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasic
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 export class ExportLicenseCommonController extends BaseComponentController {
-    exportLicenseService: any,
-    messageDialogBoxService: MessageDialogBoxService,
-    domain: ExportLicenseDomain,
-    dateTypes: string[],
+    exportLicenseService: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    domain: ExportLicenseDomain;
+    dateTypes: string[];
     prevAttachGrp: number;
 
     constructor(name: string, exportLicenseDomain: ExportLicenseDomain, tipSharedService: TipSharedService, exportLicenseService: any) {

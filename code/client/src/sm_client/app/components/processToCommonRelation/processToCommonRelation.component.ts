@@ -18,15 +18,15 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent;
     GenericCodeMaintenanceTabsComponent
   ]
   })
 export class ProcessToCommonRelation extends BaseComponentController implements OnInit, OnDestroy{
-    processToCommonRelationService: ProcessToCommonRelationService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ProcessToCommonRelationDomain,
+    processToCommonRelationService: ProcessToCommonRelationService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ProcessToCommonRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

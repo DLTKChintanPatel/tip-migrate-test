@@ -8,7 +8,7 @@ import { FactoryToDispositionRelation } from "./factoryToDispositionRelation.com
 
   name: "app.factorytodispositionrelation",
   url: "/factorytodispositionrelation",
-  component: FactoryToDispositionRelation,
+  component: FactoryToDispositionRelation;
   abstract: true
 };*/
 

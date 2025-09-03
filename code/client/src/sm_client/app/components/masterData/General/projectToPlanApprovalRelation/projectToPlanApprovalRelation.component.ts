@@ -16,15 +16,15 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent;
     GenericCodeMaintenanceTabsComponent
   ]
   })
 export class ProjectToPlanApprovalRelation extends BaseComponentController implements OnInit, OnDestroy{
-    projectToPlanApprovalRelationService: ProjectToPlanApprovalRelationService,
-    vari: any[],
-    domain: ProjectToPlanApprovalRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    projectToPlanApprovalRelationService: ProjectToPlanApprovalRelationService;
+    vari: any[];
+    domain: ProjectToPlanApprovalRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

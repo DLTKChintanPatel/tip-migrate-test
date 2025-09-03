@@ -15,7 +15,7 @@ import { BusinessUnitInterfaceCommonController } from "./businessUnitInterfaceCo
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]    
 })

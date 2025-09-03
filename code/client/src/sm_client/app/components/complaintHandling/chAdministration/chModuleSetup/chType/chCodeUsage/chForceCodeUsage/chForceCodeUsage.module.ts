@@ -15,7 +15,7 @@ import { DxCheckBoxModule } from "devextreme-angular";
     imports: [
         CommonModule,
         DxCheckBoxModule,
-        FormsModule,
+        FormsModule;
         // MIGRATION: UIRouterModule removed - using Angular Router
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([

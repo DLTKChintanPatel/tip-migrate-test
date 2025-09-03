@@ -19,16 +19,16 @@ import { SubscriptionIdentifierQueryService } from './subscriptionIdentifierQuer
     standalone: true,
     imports: [
         CommonModule,
-        DxCheckBoxModule,
+        DxCheckBoxModule;
         FormsModule
     ]
 })
 export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
-    subscriptionIdentifierQueryService: SubscriptionIdentifierQueryService,
-    dataSerice: AngularDataService,
-    domain: SubscriptionIdentifierDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    subscriptionIdentifierQueryService: SubscriptionIdentifierQueryService;
+    dataSerice: AngularDataService;
+    domain: SubscriptionIdentifierDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     subscriptionIdentifierMRUValues: any;
 
     constructor(subscriptionIdentifierQueryService: SubscriptionIdentifierQueryService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {
@@ -52,8 +52,8 @@ export class SubscriptionIdentifierQuery extends SubscriptionIdentifierCommonCon
         // TODO: Fix hlog usage - $log.info('clearQuery');
         this.domain.active = true;
         this.domain.userData = {
-            includeChild: false,
-            subscriptionIdent: null,
+            includeChild: false;
+            subscriptionIdent: null;
             subscriptionDesc: null
         }
     }

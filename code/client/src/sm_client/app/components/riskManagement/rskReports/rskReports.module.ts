@@ -10,7 +10,7 @@ import { RouterModule } from "@angular/router";// MIGRATION: Replacing UI-Router
 
 @NgModule({
     imports: [
-        CommonModule,
+        CommonModule;
         // RskTrackingReportModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([

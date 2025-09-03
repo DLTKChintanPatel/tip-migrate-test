@@ -12,7 +12,7 @@ import { TcmNotificationTemplate } from "./tcmNotificationTemplate.component";
 
 @NgModule({
     imports: [
-        GenericNotificationTemplateModule,
+        GenericNotificationTemplateModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TcmNotificationTemplate

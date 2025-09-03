@@ -45,18 +45,18 @@ import { SkillLevelFindFormModule } from 'src/sm_client/app/components/common/fi
         WorkCenterFindFormModule,
         DepartmentFindFormModule,
         ProcessFindFormModule,
-        AssetNumberFindFormModule,
+        AssetNumberFindFormModule;
         SkillLevelFindFormModule
     ],})
 export class MdRoutingQueryComponent extends MdRoutingCommonController implements OnInit, OnDestroy  {
-    domain: MdRoutingDomain,
-    angularDataService: AngularDataService,
-    mdRoutingQueryService: MdRoutingQueryService,
-    queryData: any,
-    routingQueryData: any,
-    active: boolean,
-    workCenterMRUValues: any,
-    queryRouteType: any,
+    domain: MdRoutingDomain;
+    angularDataService: AngularDataService;
+    mdRoutingQueryService: MdRoutingQueryService;
+    queryData: any;
+    routingQueryData: any;
+    active: boolean;
+    workCenterMRUValues: any;
+    queryRouteType: any;
     mdRoutingComponent: MdRoutingComponent;
     @ViewChild(NonconformanceFindFormComponent) nonconformanceFindFormComponent: NonconformanceFindFormComponent;
     @ViewChild(OperationFindFormComponent) operationFindFormComponent: OperationFindFormComponent;

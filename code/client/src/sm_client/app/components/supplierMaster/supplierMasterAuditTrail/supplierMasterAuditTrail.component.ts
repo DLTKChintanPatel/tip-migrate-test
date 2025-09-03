@@ -75,7 +75,7 @@ const SUPPLIER_REVISION_FOR_RELEASED_DM_NOT_ASSOCIATED_TO_SUPPLIER: string = 'N/
         CommonModule,
         TipAttachmentBarComponent,        
         FormsModule,
-        GridComponent,
+        GridComponent;
         TipDownloadFileComponent
     ]
 })
@@ -85,33 +85,33 @@ export class SupplierMasterAuditTrailComponent implements OnInit, AfterViewInit 
     @ViewChild('upperListGrid') upperListGrid: GridComponent;
     @ViewChild('lowerListGrid') lowerListGrid: GridComponent;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    upperListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    upperListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    upperListGridConfig: TipGridConfig<upperListDTO>,
-    upperListGridHelper: GridHelper,
-    upperListGridData: upperListDTO[],
-    lowerListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    lowerListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    lowerListGridConfig: TipGridConfig<lowerListDTO>,
-    lowerListGridHelper: GridHelper,
-    lowerListGridData: lowerListDTO[],
-    currentSelectedUpperRow: upperListDTO,
-    currentSelectedLowerRow: lowerListDTO,
-    attachmentSettings: TipAttachmentSettings,
-    memoText: string,
-    userData: any,
-    tabs: Tab[],
-    currentActiveTab: Tab,
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    upperListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    upperListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    upperListGridConfig: TipGridConfig<upperListDTO>;
+    upperListGridHelper: GridHelper;
+    upperListGridData: upperListDTO[];
+    lowerListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    lowerListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    lowerListGridConfig: TipGridConfig<lowerListDTO>;
+    lowerListGridHelper: GridHelper;
+    lowerListGridData: lowerListDTO[];
+    currentSelectedUpperRow: upperListDTO;
+    currentSelectedLowerRow: lowerListDTO;
+    attachmentSettings: TipAttachmentSettings;
+    memoText: string;
+    userData: any;
+    tabs: Tab[];
+    currentActiveTab: Tab;
     subtierOptions: { id: string; value: string; }[];
-    alertUseRateOptions: BasicDropdownElement[],
-    businessUnit: string,
-    supplierNumber: string,
-    siteCode: string,
-    srCategory: string,
-    activateSupplierBySiteCode: boolean,
-    isSkipLotEnabled: boolean,
+    alertUseRateOptions: BasicDropdownElement[];
+    businessUnit: string;
+    supplierNumber: string;
+    siteCode: string;
+    srCategory: string;
+    activateSupplierBySiteCode: boolean;
+    isSkipLotEnabled: boolean;
     instanceName: string;
     
     constructor(public tipSharedService: TipSharedService) {

@@ -19,16 +19,16 @@ import * as lodash from 'lodash';
 	templateUrl: './productGroupFormView.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
 
 export class ProductGroupFormView extends ProductGroupCommonController implements OnInit, OnDestroy {
 
-    productGroupFormViewService: ProductGroupFormViewService,
-    domain: ProductGroupDomain,
-    record: ChProductGroup,
+    productGroupFormViewService: ProductGroupFormViewService;
+    domain: ProductGroupDomain;
+    record: ChProductGroup;
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(productGroupFormViewService: ProductGroupFormViewService, angularDataService: AngularDataService, productGroupDomain: ProductGroupDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {

@@ -21,7 +21,7 @@ import { TipQaUiModule } from 'src/sm_client/app/components/tipBasicComponents/t
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
-        PartNumberFindFormModule,
+        PartNumberFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

@@ -60,7 +60,7 @@ import { TipNavigationBarModule } from "src/sm_client/app/components/tipBasicCom
     imports: [
         CommonModule,
         FormsModule,
-        TipTrimSpaceModule,
+        TipTrimSpaceModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         GridModule, PartNumberFindFormModule,

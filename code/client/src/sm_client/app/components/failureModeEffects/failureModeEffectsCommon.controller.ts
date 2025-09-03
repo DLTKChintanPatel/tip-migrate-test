@@ -34,20 +34,20 @@ import { uiLayoutUtils } from '../../utils/uiLayoutUtils';
 import { prepareSingularMessage } from '../../utils/tipUtils';
 
 export class FailureModeEffectsCommonController extends BaseComponentController {
-    BROADCAST_MESSAGES: any,
-    messageDialogBoxService: MessageDialogBoxService,
-    customElementData: any,
-    adminDrawerView: TipQaUiElement[],
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
-    isFromUIConfig: boolean,
+    BROADCAST_MESSAGES: any;
+    messageDialogBoxService: MessageDialogBoxService;
+    customElementData: any;
+    adminDrawerView: TipQaUiElement[];
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
+    isFromUIConfig: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
-    focusId: string,
-    zoomMemoForm: TipZoomMemoFormComponent,
-    goingToStateWithoutSaving: string,
-    zoomElement: TipQaUiElement,
-    requireGroupForProcess: boolean,
-    dmWhereUsedDataChanged: boolean,
+    focusId: string;
+    zoomMemoForm: TipZoomMemoFormComponent;
+    goingToStateWithoutSaving: string;
+    zoomElement: TipQaUiElement;
+    requireGroupForProcess: boolean;
+    dmWhereUsedDataChanged: boolean;
     nextTaskAfterApprovalGroupFindFormClickOk: string;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     isRecordLockProcessing: boolean = false;
@@ -1113,8 +1113,8 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             .then(component => {
                 component.showInfoDrilldown(caption, {
                     drilldownType,
-                    drilldownValue: drilldownValue,
-                    drilldownValue2: drilldownValue2,
+                    drilldownValue: drilldownValue;
+                    drilldownValue2: drilldownValue2;
                     businessUnit: this.userData.businessUnit
                 });
             });

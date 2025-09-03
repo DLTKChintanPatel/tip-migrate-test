@@ -16,22 +16,22 @@ export type FactoryToOperationRelationDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class FactoryToOperationRelationDomain extends EventQueueService<FactoryToOperationRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<NcGeneralFactoryDataDTO, FactoryToOperationRelationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (NcGeneralFactoryDataDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: NcGeneralFactoryDataDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: NcGeneralFactoryDataDTO;
     originalGridData: (NcGeneralFactoryDataDTO) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: queryDataType; //Add properties, or create a separate type for queryData;
-    userData: queryDataType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    customTabSettings: any,
+    userData: queryDataType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    customTabSettings: any;
     factoryOperationData: any;
 
     constructor () {
@@ -73,11 +73,11 @@ export class FactoryToOperationRelationDomain extends EventQueueService<FactoryT
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -184,11 +184,11 @@ export class FactoryToOperationRelationDomain extends EventQueueService<FactoryT
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
     }

@@ -38,22 +38,22 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     CommonModule,
     GenericCodeMaintenanceQueryButtonRowComponent,
     DxCheckBoxModule,
-    GenericCodeMaintenanceQueryComponent,
+    GenericCodeMaintenanceQueryComponent;
     LoginIdFindFormComponent
   ]
     
   })
 export class IpMasterRelationQuery extends IpMasterRelationCommonController implements OnInit, OnDestroy {
-    ipMasterRelationQueryService: IpMasterRelationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: IpMasterRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    ipMasterRelationQueryService: IpMasterRelationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: IpMasterRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    partNumberMRUValues: string[],
-    directionArray: string[],
-    sourceArray: string[],
+    partNumberMRUValues: string[];
+    directionArray: string[];
+    sourceArray: string[];
     siteCodeArray: string[];
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(e: LoginIdFindFormComponent) {
         this.loginIdFindForm.componentSetter(e);

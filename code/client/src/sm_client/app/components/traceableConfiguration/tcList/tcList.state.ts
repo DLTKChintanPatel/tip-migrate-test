@@ -9,7 +9,7 @@ import { TcList } from "./tcList.component";
 
   name: "app.traceableconfiguration.tclist",
   url: "/tclist",
-  component: TcList,
+  component: TcList;
   params:   {
     "accessType": null
   }

@@ -12,7 +12,7 @@ import { GtProcessService } from '../gtProcess.service';
     templateUrl: './gtProcessPmResult.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ],})
 export class GtProcessPmResult extends GtProcessCommonController implements OnInit, OnDestroy {

@@ -4,7 +4,7 @@ import { PreventionControl } from './preventionControl.component';
 
 export const preventionControlRoute: Route = {
   path: 'preventioncontrol',
-  component: PreventionControl,
+  component: PreventionControl;
   children: [] // Abstract state converted to parent route with children
 };
 

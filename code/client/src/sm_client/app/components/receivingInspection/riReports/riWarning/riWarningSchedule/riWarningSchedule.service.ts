@@ -11,7 +11,7 @@ import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/datase
 })
 
 export class RiWarningScheduleService {
-    angularDataService: AngularDataService,
+    angularDataService: AngularDataService;
     constructor(angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
     }

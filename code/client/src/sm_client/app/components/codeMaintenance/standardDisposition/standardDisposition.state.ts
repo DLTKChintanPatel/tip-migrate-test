@@ -8,7 +8,7 @@ import {StandardDisposition} from './standardDisposition.component';
 
   name: "app.codemaintenance.standarddisposition",
   url: "/standarddisposition",
-  component: StandardDisposition,
+  component: StandardDisposition;
   abstract: true
 };*/
 

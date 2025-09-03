@@ -24,7 +24,7 @@ import { TipConditionFormatModule } from "src/sm_client/app/components/tipBasicC
         CommonModule,
         FormsModule,
         TipTrimSpaceModule,
-        GridModule,
+        GridModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         QueryBuilderModule,

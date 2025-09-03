@@ -19,7 +19,7 @@ import { DocumentManagement } from './documentManagement.component';
 export const routes: Routes = [
   {
     path: '',
-    component: DocumentManagement,
+    component: DocumentManagement;
     children: [
       {
         path: '',
@@ -40,7 +40,7 @@ export const routes: Routes = [
       }
     ]
   }
-];
+],
 
 // Angular 20 Standalone Routes Export - NgModule pattern removed for optimization
 // Routes are now exported directly for use with provideRouter() in app.config.ts

@@ -9,7 +9,7 @@ import { LocalizationService } from 'src/sm_client/app/common/localizationServic
     templateUrl: './languageOptions.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })

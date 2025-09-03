@@ -18,17 +18,17 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     templateUrl: './schedule.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })
 export class ScheduleComponent extends EmailIntegrationEscalationCommonController implements  OnInit, OnDestroy {
 
-    scheduledTypes: string[],
-    monthList: number[],
-    loggingLevel: string[],
-    agentServerList: string[],
-    adminLoginId: string,
+    scheduledTypes: string[];
+    monthList: number[];
+    loggingLevel: string[];
+    agentServerList: string[];
+    adminLoginId: string;
     daysList: string[];
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();

@@ -20,18 +20,18 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         TipAttachmentBarComponent
     ],})
 export class WONotesComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
 
-    changed: boolean,
-    isDataLoading: boolean,
-    workOrderAttachSettings: TipAttachmentSettings,
-    tabSaved: boolean,
+    changed: boolean;
+    isDataLoading: boolean;
+    workOrderAttachSettings: TipAttachmentSettings;
+    tabSaved: boolean;
     workOrderData: WorkOrderQueryResultMod = {};
-    dataLoading: boolean,
-    workOrderNotes: string,
+    dataLoading: boolean;
+    workOrderNotes: string;
     prevAttachmentGrp: number;
 
     @ViewChild("workOrderAttachment") workOrderAttachmentComponent: TipAttachmentBarComponent;

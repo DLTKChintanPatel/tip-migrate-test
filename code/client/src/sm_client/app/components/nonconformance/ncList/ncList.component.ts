@@ -75,49 +75,49 @@ export class NcListComponent extends NonconformanceCommonController implements O
     // Angular 20 Route Parameter Input Binding - automatically injected from route
     @Input() filter?: string;
     
-    passedQuery: any,
+    passedQuery: any;
     sortOptions: any = null;
-    ncListGridContainer: string,
-    ncListGenericName: string,
-    internalUserOrAdmin: boolean,
+    ncListGridContainer: string;
+    ncListGenericName: string;
+    internalUserOrAdmin: boolean;
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper,
+    pivotGridHelper: TipPivotGridHelper;
     pivotDataSource: PivotGridDataSource;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    ncPwAdmin: NcPwadmin,
+    ncPwAdmin: NcPwadmin;
     selectedCheckedStatus: string = null,
     clickTimer: any = null,
     lastRowCLickedId: number = null,
-    pivotGridContainer: string,
-    pivotGridGenericName: string,
-    firstLoad: boolean,
-    listViewType: string,
-    queryButton: boolean,
-    ncListGridConfig: TipGridConfig<NcSQMListDTO>,
+    pivotGridContainer: string;
+    pivotGridGenericName: string;
+    firstLoad: boolean;
+    listViewType: string;
+    queryButton: boolean;
+    ncListGridConfig: TipGridConfig<NcSQMListDTO>;
     ncListGridHelper: GridHelper;
     @ViewChild(GridComponent) ncListGrid: GridComponent;
-    autoLoad: boolean,
+    autoLoad: boolean;
     addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig,
-    gridCanExport: boolean,
+    queryArg: QueryBuilderConfig;
+    gridCanExport: boolean;
     ncTypeKeyList: Map<string, NcTypeExtDTO>;
-    hidePhysicalAccountability: boolean,
-    disablePhysicalAccountability: boolean,
-    ncRowData: NcSQMListDTO,
-    physAcctStatus: string,
+    hidePhysicalAccountability: boolean;
+    disablePhysicalAccountability: boolean;
+    ncRowData: NcSQMListDTO;
+    physAcctStatus: string;
     physAcctObj: {locationCode?: string; loginId?: string; clearLocation?: boolean; paComments?: string; clearComments?: boolean};
-    isDetailView: boolean,
-    approvalPassword: string,
+    isDetailView: boolean;
+    approvalPassword: string;
     paramsForRecLock: MassRecordLockRequestDTO;
 
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
-    locationFormFrom: string,
-    currentDate: Date,
-    currentScope: NcListComponent,
-    massProcessEnable: boolean,
-    massReverseEnable: boolean,
-    pwAdminLoaded: Promise<boolean>,
-	ncListGridCustomStore: CustomStore,
+    locationFormFrom: string;
+    currentDate: Date;
+    currentScope: NcListComponent;
+    massProcessEnable: boolean;
+    massReverseEnable: boolean;
+    pwAdminLoaded: Promise<boolean>;
+	ncListGridCustomStore: CustomStore;
     isGridContentReadyExecuted: boolean = false; //Prevent triggering onSelectionChanged before grid is ready.
     needRefreshForFormatting: boolean;
 

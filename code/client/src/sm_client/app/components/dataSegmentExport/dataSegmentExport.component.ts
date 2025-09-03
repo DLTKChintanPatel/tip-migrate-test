@@ -13,7 +13,7 @@ import { DataSegmentExportCommonController } from './DataSegmentExportCommon.con
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ],})
 

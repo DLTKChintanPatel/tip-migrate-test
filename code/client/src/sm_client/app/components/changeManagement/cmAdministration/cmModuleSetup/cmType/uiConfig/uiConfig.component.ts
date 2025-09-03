@@ -18,7 +18,7 @@ import { CmTypeCommonController } from "../cmTypeCommon.controller";
         CommonModule,
         RouterModule,
         FormsModule,
-        TipZoomMemoFormComponent,
+        TipZoomMemoFormComponent;
         LanguageOptionsComponent
     ]    
   })

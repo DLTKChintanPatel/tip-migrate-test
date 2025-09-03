@@ -12,13 +12,13 @@ import { BusinessUnitDeltekInterfaceService } from "./businessUnitDeltekInterfac
     templateUrl: './businessUnitDeltekInterface.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })
 export class BusinessUnitDeltekInterfaceComponent extends BusinessUnitSetupCommonController implements OnInit, OnDestroy {
    
-    screenIsViewOnly: boolean,
+    screenIsViewOnly: boolean;
     dispOptions: {value: string, label: string}[];
     serialAssignOptions: {value: string, label: string}[];
 

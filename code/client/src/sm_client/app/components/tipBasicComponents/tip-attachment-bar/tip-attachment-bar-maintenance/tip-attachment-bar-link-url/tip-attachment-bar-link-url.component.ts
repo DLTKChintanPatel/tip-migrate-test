@@ -22,10 +22,10 @@ const FILE_URL_PREFIX = "file:///"
   ]
 })
 export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
-  url: string,
-  enums: Enums,
+  url: string;
+  enums: Enums;
   allPromisesUsedForSave: Promise<any>[] = [];
-  modalRef: BsModalRef<unknown>,
+  modalRef: BsModalRef<unknown>;
   restoreTabIndex: Function;
 
   @Input() vari: any[];
@@ -65,8 +65,8 @@ export class TipAttachmentBarLinkUrlComponent implements OnInit, OnDestroy {
     this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
     this.modalRef = this.bsModalService.show(this.inputModal, {
       class: "modal-sm",
-      keyboard: true,
-      ignoreBackdropClick: true,
+      keyboard: true;
+      ignoreBackdropClick: true;
       animated: false
     });
     this.modalRef.onHidden

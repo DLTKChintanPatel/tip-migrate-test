@@ -63,19 +63,19 @@ export interface ipPwadminExtended extends Omit<IpPwadmin, ipPwadminBooleanKeys>
     templateUrl: './inProcessInspectionModule.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 export class InProcessInspectionModuleComponent {
     @Input() lang: any;
-    userData: any,
-    vari: any,
-    viewOnlyUser: boolean,
-    name: string,
-    parentScope: any,
-    angularDataService: AngularDataService,
-    inProcessInspectionModuleService: InProcessInspectionModuleService,
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    parentScope: any;
+    angularDataService: AngularDataService;
+    inProcessInspectionModuleService: InProcessInspectionModuleService;
     inProcessInspection: ipPwadminExtended;
 
     constructor(angularDataService: AngularDataService,

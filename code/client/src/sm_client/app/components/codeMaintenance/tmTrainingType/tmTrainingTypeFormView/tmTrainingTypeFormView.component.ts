@@ -21,19 +21,19 @@ import { CommonModule } from '@angular/common';
     imports: [
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceFormViewComponent,
-        FormsModule,
+        FormsModule;
         CommonModule
     ]
 })
 export class TmTrainingTypeFormView extends BaseComponentController implements OnInit, OnDestroy {
-    tmTrainingTypeFormViewService: TmTrainingTypeFormViewService,
-    angularDataService: AngularDataService,
-    domain: TmTrainingTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newTmTrainingTypeRecord: any,
-    record: any,
-    vari: any[],
+    tmTrainingTypeFormViewService: TmTrainingTypeFormViewService;
+    angularDataService: AngularDataService;
+    domain: TmTrainingTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newTmTrainingTypeRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

@@ -8,7 +8,7 @@ import { TraceableElementTransactions } from "../../serializedTestInspection/snG
 
   name: "app.shopfloorexecution.sfetransactions",
   url: "/sfetransactions",
-  component: TraceableElementTransactions,
+  component: TraceableElementTransactions;
   abstract: true
 };*/
 

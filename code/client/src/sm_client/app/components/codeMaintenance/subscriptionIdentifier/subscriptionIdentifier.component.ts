@@ -17,15 +17,15 @@ import { SubscriptionIdentifierCommonController } from './subscriptionIdentifier
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]
 })
 export class SubscriptionIdentifier extends SubscriptionIdentifierCommonController implements OnInit, OnDestroy {
-    subscriptionIdentifierService: SubscriptionIdentifierService,
-    dataSerice: AngularDataService,
-    domain: SubscriptionIdentifierDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    subscriptionIdentifierService: SubscriptionIdentifierService;
+    dataSerice: AngularDataService;
+    domain: SubscriptionIdentifierDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     
     constructor(subscriptionIdentifierService: SubscriptionIdentifierService, angularDataService: AngularDataService, subscriptionIdentifierDomain: SubscriptionIdentifierDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

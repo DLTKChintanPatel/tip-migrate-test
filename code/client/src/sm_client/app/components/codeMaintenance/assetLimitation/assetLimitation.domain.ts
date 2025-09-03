@@ -15,20 +15,20 @@ export type AssetLimitationDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class AssetLimitationDomain extends EventQueueService<AssetLimitationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, AssetLimitationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (TempEmptyModel) [],
-    recordEdited: boolean,
-    currentSelectedRecord: TempEmptyModel,
+    recordEdited: boolean;
+    currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: AssetLimitationQueryData; //Add properties, or create a separate type for queryData;
-    userData: AssetLimitationQueryData,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    userData: AssetLimitationQueryData;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -55,12 +55,12 @@ export class AssetLimitationDomain extends EventQueueService<AssetLimitationDoma
 
     clear () {
         this.queryData = {
-            active: true,
+            active: true;
             toolLimitationCode: "",
             toolLimitationDesc: ""
         };
         this.userData = {
-            active: true,
+            active: true;
             toolLimitationCode: "",
             toolLimitationDesc: ""
         };
@@ -167,12 +167,12 @@ export class AssetLimitationDomain extends EventQueueService<AssetLimitationDoma
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             toolLimitationCode: "",
             toolLimitationDesc: ""
         };
         this.userData = {
-            active: true,
+            active: true;
             toolLimitationCode: "",
             toolLimitationDesc: ""
         };
@@ -182,7 +182,7 @@ export class AssetLimitationDomain extends EventQueueService<AssetLimitationDoma
 
 type AssetLimitationQueryData = {
     usingChildren?: boolean;
-    active: boolean,
-    toolLimitationCode: string,
+    active: boolean;
+    toolLimitationCode: string;
     toolLimitationDesc: string
 }

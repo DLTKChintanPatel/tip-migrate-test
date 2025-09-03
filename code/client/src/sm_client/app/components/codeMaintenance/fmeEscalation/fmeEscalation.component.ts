@@ -19,15 +19,15 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
     ]
   })
 export class FmeEscalation extends BaseComponentController implements OnInit, OnDestroy{
-    fmeEscalationService: FmeEscalationService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: FmeEscalationDomain,
+    fmeEscalationService: FmeEscalationService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: FmeEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

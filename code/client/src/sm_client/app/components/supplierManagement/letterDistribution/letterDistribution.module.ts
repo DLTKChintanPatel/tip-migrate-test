@@ -21,7 +21,7 @@ import { LetterdistributionListModule } from "./letterDistributionList/letterDis
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         GenericCodeMaintenanceModule, GenericCodeMaintenanceHeaderButtonRowModule,

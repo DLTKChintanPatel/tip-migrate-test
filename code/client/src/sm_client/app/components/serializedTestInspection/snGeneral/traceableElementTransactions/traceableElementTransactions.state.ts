@@ -8,7 +8,7 @@ import {TraceableElementTransactions} from './traceableElementTransactions.compo
 
   name: "app.traceableelementtransactions",
   url: "/traceableelementtransactions",
-  component: TraceableElementTransactions,
+  component: TraceableElementTransactions;
   abstract: true
 };*/
 

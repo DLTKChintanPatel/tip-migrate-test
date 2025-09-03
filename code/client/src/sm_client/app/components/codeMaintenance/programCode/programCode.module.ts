@@ -15,7 +15,7 @@ import {ProgramCodeFormViewModule} from './programCodeFormView/programCodeFormVi
 
 @NgModule({
     imports: [
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         ProgramCodeQueryModule, ProgramCodeListModule,

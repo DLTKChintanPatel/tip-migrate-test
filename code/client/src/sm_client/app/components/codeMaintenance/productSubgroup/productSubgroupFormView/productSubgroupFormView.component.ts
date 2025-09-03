@@ -16,18 +16,18 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './productSubgroupFormView.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
 
 export class ProductSubgroupFormView extends ProductSubgroupCommonController implements OnInit, OnDestroy{
-    productSubgroupFormViewService: ProductSubgroupFormViewService,
-    angularDataService: AngularDataService,
-    domain: ProductSubgroupDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    productSubgroupFormViewService: ProductSubgroupFormViewService;
+    angularDataService: AngularDataService;
+    domain: ProductSubgroupDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     record: any;
     constructor(productSubgroupFormViewService: ProductSubgroupFormViewService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService) {

@@ -61,7 +61,7 @@ import { Popup5WhyModule } from "../5WhyPopup/5WhyPopup.module";
         ChEvaluationModule,
         ChApprovalsModule,
         ChActionHistoryModule,
-        TipSfeClockModule,
+        TipSfeClockModule;
         Popup5WhyModule,
         // MIGRATION: Angular Router will be configured separately
         ComplaintHandlingRoutingModule,

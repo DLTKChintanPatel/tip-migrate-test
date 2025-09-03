@@ -18,20 +18,20 @@ import { FormsModule } from '@angular/forms';
     templateUrl: './inspectionLevelFormView.html',
     standalone: true,
     imports: [
-        GenericCodeMaintenanceFormViewComponent,
+        GenericCodeMaintenanceFormViewComponent;
         FormsModule
     ]
 })
 export class InspectionLevelFormView extends BaseComponentController {
-    inspectionLevelFormViewService: InspectionLevelFormViewService,
-    angularDataService: AngularDataService,
-    domain: InspectionLevelDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newInspectionLevelRecord: any,
-    record: any,
-    vari: any[],
-    readOnly: boolean,
+    inspectionLevelFormViewService: InspectionLevelFormViewService;
+    angularDataService: AngularDataService;
+    domain: InspectionLevelDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newInspectionLevelRecord: any;
+    record: any;
+    vari: any[];
+    readOnly: boolean;
     focusId: string = null;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

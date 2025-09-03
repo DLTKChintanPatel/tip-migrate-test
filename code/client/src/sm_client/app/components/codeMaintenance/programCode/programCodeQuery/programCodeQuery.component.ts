@@ -18,15 +18,15 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './programCodeQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ],})
 
 export class ProgramCodeQuery extends ProgramCodeCommonController implements OnInit, OnDestroy{
-    programCodeQueryService: ProgramCodeQueryService,
-    angularDataService: AngularDataService,
-    domain: ProgramCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    programCodeQueryService: ProgramCodeQueryService;
+    angularDataService: AngularDataService;
+    domain: ProgramCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     vari: any[];
     constructor(programCodeQueryService: ProgramCodeQueryService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, programCodeDomain: ProgramCodeDomain, messageDialogBoxService: MessageDialogBoxService) {

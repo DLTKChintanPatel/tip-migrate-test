@@ -15,20 +15,20 @@ export type EventLocationDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class EventLocationDomain extends EventQueueService<EventLocationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<ChEventLocation, EventLocationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (ChEventLocation) [],
-    recordEdited: boolean,
-    currentSelectedRecord: ChEventLocation,
+    recordEdited: boolean;
+    currentSelectedRecord: ChEventLocation;
     originalGridData: (ChEventLocation) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean;eventLocation: string;eventLocDesc: string;};
     userData: { active: boolean; usingChildren: boolean;eventLocation: string;eventLocDesc: string;};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -49,14 +49,14 @@ export class EventLocationDomain extends EventQueueService<EventLocationDomainEv
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             eventLocation: "",
             eventLocDesc: ""
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             eventLocation: "",
             eventLocDesc: ""
         };
@@ -164,13 +164,13 @@ export class EventLocationDomain extends EventQueueService<EventLocationDomainEv
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             eventLocation: "",
             eventLocDesc: ""
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             eventLocation: "",
             eventLocDesc: ""

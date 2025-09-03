@@ -20,16 +20,16 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent;
     GenericCodeMaintenanceTabsComponent
   ]
   })
 export class CaHumanFactoryCategory extends BaseComponentController implements OnInit, OnDestroy{
-    caHumanFactoryCategoryService: CaHumanFactoryCategoryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CaHumanFactoryCategoryDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    caHumanFactoryCategoryService: CaHumanFactoryCategoryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CaHumanFactoryCategoryDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

@@ -9,7 +9,7 @@ import { ApprReject } from './apprReject.component'
 
   name: "app.codemaintenance.apprreject",
   url: "/apprreject",
-  component: ApprReject,
+  component: ApprReject;
   abstract: true
 };*/
 

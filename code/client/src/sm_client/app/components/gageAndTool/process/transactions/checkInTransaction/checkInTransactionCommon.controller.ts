@@ -21,7 +21,7 @@ import { GtLocationResponseDTO } from "src/sm_client/app/common/dataservice/dto/
     providedIn: 'root'
 })
 export class CheckInTransactionCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService,
+    messageDialogBoxService: MessageDialogBoxService;
     toolNumbers: string[];
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
 

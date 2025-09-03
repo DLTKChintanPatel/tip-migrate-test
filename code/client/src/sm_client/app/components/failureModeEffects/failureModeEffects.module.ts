@@ -32,7 +32,7 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
     imports: [
         CommonModule,
         FormsModule,
-        FmeReportsModule,
+        FmeReportsModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         TipInfoDrilldownModule,

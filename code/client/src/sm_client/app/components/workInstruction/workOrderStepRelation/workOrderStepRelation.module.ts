@@ -32,7 +32,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         TipTrimSpaceModule,
         GridModule,
-        AngularSplitModule,
+        AngularSplitModule;
         //child modules
         WorkOrderStepWorkOrderApprovalModule,
         WorkOrderStepSpecificInstructionsModule,

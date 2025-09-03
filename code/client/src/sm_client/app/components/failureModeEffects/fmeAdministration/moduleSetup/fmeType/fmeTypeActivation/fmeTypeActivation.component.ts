@@ -12,14 +12,14 @@ import { FormsModule } from '@angular/forms';
     templateUrl: './fmeTypeActivation.html' ,
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 export class FmeTypeActivationComponent extends FmeTypeCommonController implements OnInit, OnDestroy {
-    frequencyTypeList: string[],
-    templateFindFormDataField: string,
-    moduleType: string,
+    frequencyTypeList: string[];
+    templateFindFormDataField: string;
+    moduleType: string;
     nmpOptions: { id: string; name: string; }[];
 
     constructor(public domain: FmeTypeDomain, public tipSharedService: TipSharedService, public fmeTypeService: FmeTypeService) {

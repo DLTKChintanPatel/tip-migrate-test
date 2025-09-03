@@ -15,7 +15,7 @@ import { CmTypeIntegrationService } from "./cmTypeIntegration.svc";
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]    
 })

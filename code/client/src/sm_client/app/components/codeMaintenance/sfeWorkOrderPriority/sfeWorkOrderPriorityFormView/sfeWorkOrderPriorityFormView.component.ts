@@ -19,14 +19,14 @@ import { FormsModule } from '@angular/forms';
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, FormsModule]
 })
 export class SfeWorkOrderPriorityFormView extends BaseComponentController implements OnInit, OnDestroy {
-    sfeWorkOrderPriorityFormViewService: SfeWorkOrderPriorityFormViewService,
-    angularDataService: AngularDataService,
-    domain: SfeWorkOrderPriorityDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newSfeWorkOrderPriorityRecord: any,
-    record: SfeWorkOrderPriority,
-    vari: any[],
+    sfeWorkOrderPriorityFormViewService: SfeWorkOrderPriorityFormViewService;
+    angularDataService: AngularDataService;
+    domain: SfeWorkOrderPriorityDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newSfeWorkOrderPriorityRecord: any;
+    record: SfeWorkOrderPriority;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

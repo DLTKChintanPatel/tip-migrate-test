@@ -33,33 +33,33 @@ import { TipTwoPaneFormComponent } from "src/sm_client/app/components/common/tip
         ReassigneeFindFormComponent,
         GridComponent,
         FormsModule,
-        TipTwoPaneFormComponent,
+        TipTwoPaneFormComponent;
         LocationFindFormComponent
     ]    
 })
 export class NcTypeSetupApprovalGroup extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcApprovals, NcTypeSetupDomain, NcTypeSetupApprovalGroupService> {
 
-    domain: NcTypeSetupDomain,
-    relationService: NcTypeSetupApprovalGroupService,
-    selectedRelationIndex: number,
-    selectedRelation: NcApprovals,
-    selectedRelationOriginalData: NcApprovals,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: NcApprovals[],
-    originalGridData: NcApprovals[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<NcApprovals>,
-    gridContainer: string,
-    gridContainerGenericName: string,
-    messageDialogBoxService: MessageDialogBoxService,
-    lastChangedMinMax: string,
-    dispositionOrApprovalGrpChanged: boolean,
-    fromModuleScreen: string,
-    moduleType: string,
+    domain: NcTypeSetupDomain;
+    relationService: NcTypeSetupApprovalGroupService;
+    selectedRelationIndex: number;
+    selectedRelation: NcApprovals;
+    selectedRelationOriginalData: NcApprovals;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: NcApprovals[];
+    originalGridData: NcApprovals[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<NcApprovals>;
+    gridContainer: string;
+    gridContainerGenericName: string;
+    messageDialogBoxService: MessageDialogBoxService;
+    lastChangedMinMax: string;
+    dispositionOrApprovalGrpChanged: boolean;
+    fromModuleScreen: string;
+    moduleType: string;
     parentScope: NcTypeSetupApprovalGroup;
     @ViewChild("ncTypeSetupApprovalGroupGrid") dataGrid: GridComponent;
     @ViewChild("activateApprovalRelationCheckedModal") approvalRelationCheckedModal : ElementRef;

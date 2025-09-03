@@ -9,7 +9,7 @@ import { TabInfo } from "src/sm_client/app/components/codeMaintenance/genericCod
 import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheckboxUtils";
 
 export class ChLetterTypeCommonController extends BaseComponentController {
-    domain: ChLetterTypeDomain,
+    domain: ChLetterTypeDomain;
     checkBoxes: string[];
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, chLetterTypeDomain: ChLetterTypeDomain, tipSharedService: TipSharedService, private router: Router) {
         super(name, angularDataService, navigationService, chLetterTypeDomain, tipSharedService);

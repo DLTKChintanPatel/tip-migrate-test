@@ -24,27 +24,27 @@ import { NavigationService } from '../../../../../../../services/navigation.serv
 	templateUrl: './catypeRelCorrectiveAction.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class CaTypeRelCorrectiveAction extends CaTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
 	RelationTabInterface<CaTypeCorrectCdRelDTO, CaTypeDomain, CaTypeRelCorrectiveActionService> {
 
-	domain: CaTypeDomain,
-	relationService: CaTypeRelCorrectiveActionService,
-	selectedRelationIndex: number,
-	selectedRelation: CaTypeCorrectCdRelDTO,
-	selectedRelationOriginalData: CaTypeCorrectCdRelDTO,
-	relationIsScreenReadOnly: boolean,
-	isCreatingNewRelation: boolean,
-	disableDeleteButton: boolean,
-	selectMultipleRelation: boolean,
-	gridData: CaTypeCorrectCdRelDTO[],
-	gridHelper: GridHelper,
-	gridConfig: TipGridConfig<CaTypeCorrectCdRelDTO>,
-	gridContainer: string,
-	gridContainerGenericName: string,
+	domain: CaTypeDomain;
+	relationService: CaTypeRelCorrectiveActionService;
+	selectedRelationIndex: number;
+	selectedRelation: CaTypeCorrectCdRelDTO;
+	selectedRelationOriginalData: CaTypeCorrectCdRelDTO;
+	relationIsScreenReadOnly: boolean;
+	isCreatingNewRelation: boolean;
+	disableDeleteButton: boolean;
+	selectMultipleRelation: boolean;
+	gridData: CaTypeCorrectCdRelDTO[];
+	gridHelper: GridHelper;
+	gridConfig: TipGridConfig<CaTypeCorrectCdRelDTO>;
+	gridContainer: string;
+	gridContainerGenericName: string;
 	parentScope: CaTypeRelCorrectiveAction;
 
 	@ViewChild("caTypeRelCorrectCodeGrid") dataGrid: GridComponent;

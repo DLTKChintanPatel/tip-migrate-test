@@ -58,7 +58,7 @@ export class FmeTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 alignment: 'center',
                 dataField: 'groupDesc',
                 caption: lang['DESCRIPTION'],
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
@@ -66,7 +66,7 @@ export class FmeTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 alignment: 'center',
                 dataField: 'locateCode',
                 caption: lang['LOCATION_CODE'],
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
@@ -75,7 +75,7 @@ export class FmeTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 dataField: 'dateModified',
                 caption: lang['DATE_REVISED'],
                 dataType: 'date',
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
@@ -83,7 +83,7 @@ export class FmeTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 alignment: 'center',
                 dataField: 'whoModified',
                 caption: lang['REVISED_BY'],
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
@@ -91,7 +91,7 @@ export class FmeTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang['ORIGINATING_BUSINESS_UNIT'],
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
@@ -99,7 +99,7 @@ export class FmeTypeRelApprovalGroupService implements RelationTabServiceInterfa
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang['BUSINESS_UNIT'],
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             }
         ];

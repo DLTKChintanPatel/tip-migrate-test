@@ -30,19 +30,19 @@ import * as lodash from 'lodash';
     templateUrl: './rskActionHistory.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         TipAttachmentBarComponent,        DxHtmlEditorModule,        GridComponent,        FormsModule
     ]    
 })
 export class RskActionHistoryComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-    rskActionHistoryGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    rskActionHistoryGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    rskActionHistoryGridHelper: GridHelper,
-    rskActionHistoryData: RskAging[],
-    rskActionHistoryGridConfig: TipGridConfig<RskAging>,
-    rskRecord: ExtendedRskRecord,
-    commentsAttachSettings: TipAttachmentSettings,
-    currentActionHistoryComments: string,
+    rskActionHistoryGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    rskActionHistoryGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    rskActionHistoryGridHelper: GridHelper;
+    rskActionHistoryData: RskAging[];
+    rskActionHistoryGridConfig: TipGridConfig<RskAging>;
+    rskRecord: ExtendedRskRecord;
+    commentsAttachSettings: TipAttachmentSettings;
+    currentActionHistoryComments: string;
     departmentMap: Map<string, string>;
 
     @ViewChild(GridComponent) rskActionHistoryGrid: GridComponent;

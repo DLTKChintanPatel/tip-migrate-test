@@ -16,32 +16,32 @@ import { NavigationService } from '../../../../../services/navigation.service';
     templateUrl: './riWarningSchedule.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]})
 export class RiWarningSchedule extends RiWarningCommonController implements OnInit, OnDestroy {
-    riWarningScheduleService: RiWarningScheduleService,
-    domain: RiWarningDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    riWarningScheduleService: RiWarningScheduleService;
+    domain: RiWarningDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
-    recordEdited: boolean,
-    isRunOnceHidden: boolean,
-    isActiveDeactivateHidden: boolean,
-    screenIsViewOnly: boolean,
-    scheduledTypes: string[],
-    daysList: string[],
-    loggingLevel: string[],
-    monthList: number[],
-    enableDisableBtn: string,
-    ScheduleIntervalNumber: number,
+    recordEdited: boolean;
+    isRunOnceHidden: boolean;
+    isActiveDeactivateHidden: boolean;
+    screenIsViewOnly: boolean;
+    scheduledTypes: string[];
+    daysList: string[];
+    loggingLevel: string[];
+    monthList: number[];
+    enableDisableBtn: string;
+    ScheduleIntervalNumber: number;
     OriginalTRIWarningOptions: { [key: string]: any};
-    ScheduleDay: string,
-    ScheduleDate: number,
-    ScheduleTime: string,
-    queryData: AgentInfoDTO,
-    PageContent: string,
-    tRIWarningOptions: TRIWarningOptions,
+    ScheduleDay: string;
+    ScheduleDate: number;
+    ScheduleTime: string;
+    queryData: AgentInfoDTO;
+    PageContent: string;
+    tRIWarningOptions: TRIWarningOptions;
     interfaceServer: string[];
 
     constructor(riWarningScheduleService: RiWarningScheduleService, riWarningDomain: RiWarningDomain, 

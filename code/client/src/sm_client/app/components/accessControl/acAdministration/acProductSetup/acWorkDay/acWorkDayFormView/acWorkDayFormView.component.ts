@@ -23,22 +23,22 @@ import { FormsModule } from '@angular/forms';
     imports: [
         CommonModule,
         FormsModule,
-        GenericCodeMaintenanceFormViewComponent,
+        GenericCodeMaintenanceFormViewComponent;
         TipDateFieldModule
     ]
     
 })
 export class AcWorkDayFormView extends BaseComponentController implements OnInit, OnDestroy {
-    acWorkDayFormViewService: AcWorkDayFormViewService,
-    angularDataService: AngularDataService,
-    domain: AcWorkDayDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newAcWorkDayRecord: any,
-    record: any,
-    vari: any[],
-    readOnly: boolean,
-    textDate: string,
+    acWorkDayFormViewService: AcWorkDayFormViewService;
+    angularDataService: AngularDataService;
+    domain: AcWorkDayDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newAcWorkDayRecord: any;
+    record: any;
+    vari: any[];
+    readOnly: boolean;
+    textDate: string;
     dateOptions: any;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

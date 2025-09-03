@@ -13,7 +13,7 @@ import { SnReportsCommonController } from './snReportsCommon.controller';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ],  })
 export class SnReports extends SnReportsCommonController implements OnInit, OnDestroy{

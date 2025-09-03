@@ -181,7 +181,7 @@ type physAccountabilityDataType = {
         ReceiverFindFormComponent,
         WorkOrderFindFormComponent,
         ManufacturerFindFormComponent,
-        WorkCenterFindFormComponent,
+        WorkCenterFindFormComponent;
         TipTwoPaneFormComponent
     ]    
 })
@@ -192,7 +192,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
-    stepQty: number,
+    stepQty: number;
     loadedRecNum: string;
     @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
         this.poNumberFindForm.componentSetter(element);
@@ -310,17 +310,17 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     @ViewChild(TipTwoPaneFormComponent) tipTwoPaneForm: TipTwoPaneFormComponent;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
-    ncsn: number,
-    goToApprovals: boolean,
+    ncsn: number;
+    goToApprovals: boolean;
     criticalView: TipQaUiElement[] = [];
     partView: TipQaUiElement[] = [];
     standardView: TipQaUiElement[] = [];
     quantityView: TipQaUiElement[] = [];
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionsQuantityView: TipUiSortableOptions,
-    sortableOptionsPartView: TipUiSortableOptions,
-    sortableOptionsStandardView: TipUiSortableOptions,
-    sortableOptionsPopupView: TipUiSortableOptions,
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsQuantityView: TipUiSortableOptions;
+    sortableOptionsPartView: TipUiSortableOptions;
+    sortableOptionsStandardView: TipUiSortableOptions;
+    sortableOptionsPopupView: TipUiSortableOptions;
     traceGridContainer: string = "traceGridContainer";
     assignGridContainer: string = "assignGridContainer";
     traceByLotGridContainer: string = "traceByLotGridContainer";
@@ -331,18 +331,18 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     selectNcLetterContainer: string = "selectNcLetterContainer";
     associatedWoListGridContainer: string = "associatedWoListGridContainer";
     ncLetterListGridData: Ncline[] = [];
-    selectNcLetterGridConfig: TipGridConfig<Ncline>,
+    selectNcLetterGridConfig: TipGridConfig<Ncline>;
     associatedReceiversGridData: NcMutipleReceiversResponseDTO[] = [];
     continueWithoutSaving: boolean = false;
     isQtySectionVisible: boolean = true;
     traceGridData: GSerialAssign[] = [];
-    traceGridConfig: TipGridConfig<GSerialAssign>,
+    traceGridConfig: TipGridConfig<GSerialAssign>;
     traceGridDataIndexMap: string[] = [];
     assignGridData: GSerialAssign[] = [];
-    assignGridConfig: TipGridConfig<GSerialAssign>,
+    assignGridConfig: TipGridConfig<GSerialAssign>;
     assignGridDataIndexMap: string[] = [];
     associatedWoListGridData: NcAssocWorkOrder[] = [];
-    associatedWoListGridConfig: TipGridConfig<NcAssocWorkOrder>,
+    associatedWoListGridConfig: TipGridConfig<NcAssocWorkOrder>;
     associatedReceiversGridCanEdit: boolean = false;
     traceByLotGridCanEdit: boolean = true;
     addNewReceiversFlag: boolean = false;
@@ -362,102 +362,102 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     serialsAlreadyAssigned: boolean = false,
     hasDependency: boolean = true,
     workOrder: GWorkOrders = null,
-    associatedWorkOrders: string[],
+    associatedWorkOrders: string[];
     workOrderSerials: SerialNumberObjectType[] = [],
     ncIsOnHold: boolean = false,
     isPoValid: boolean = true,
     workOrderLotInteg: boolean = false,
     isOwnerValid: boolean = true,
-    partNumberMRUValues: string[],
-    isWorkflowEnabled: boolean,
-    isPaCommentsUpdating: boolean,
-    paDateCheckedStatus: string,
-    paUpdatedComments: string,
-    isTraceByNone: boolean,
-    isTraceBySerial: boolean,
-    isTraceByLotDateHeat: boolean,
+    partNumberMRUValues: string[];
+    isWorkflowEnabled: boolean;
+    isPaCommentsUpdating: boolean;
+    paDateCheckedStatus: string;
+    paUpdatedComments: string;
+    isTraceByNone: boolean;
+    isTraceBySerial: boolean;
+    isTraceByLotDateHeat: boolean;
     isTraceByMandatory: boolean = false,
     serialMasterList: TraceableElementDTO[];
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any,
-    ncData: NonconformanceDTO,
+    stateParams: any;
+    ncData: NonconformanceDTO;
     ncType: NcTypeExtDTO = {};
     ncHoldRel: NcHoldRel = {};
-    ncRecordOrig: ExtendedNonconform,
-    traceBySerialGridData: TraceableElementDTO[],
-    traceBySerialGridConfig: TipGridConfig<TraceableElementDTO>,
-    traceBySerialGridSelectedData: string[],
-    traceBySerialGridSelectedDataByTransSn: number[],
-    traceByLotGridData: TraceableElementDTO[],
-    traceByLotGridConfig: TipGridConfig<TraceableElementDTO>,
-    validData: boolean,
-    disTraceability: boolean,
-    disSerial: boolean,
-    isNcUpdating: boolean,
-    isNcCreating: boolean,
-    isNcCreateInit: boolean,
-    isStatusViewOnly: boolean,
-    clickTraceabilityModal: boolean,
-    ncSerialCreateList: NcSerialCreateDTO[],
-    ncSerialMasterList: NcSerialMaster[],
-    assigned: string[],
-    unassigned: string[],
-    assignedTemp: string[],
-    unassignedTemp: string[],
-    isTraceabilityUpdating: boolean,
-    isSerialUpdating: boolean,
-    disOkRemoveSerialBtn: boolean,
-    ncPn: string,
-    invalidSerialRange: boolean,
-    invalidSerialRangeMessage: string,
-    serialPattern: string,
-    numberOfSn: number,
-    startSerialNum: string,
-    endSerialNum: string,
-    zoomElement: TipQaUiElement,
-    loadCustomDataFromOtherModule: boolean,
-    isWorkflowReadOnly: boolean,
-    selectedRowIndex: number,
-    currentPhysUpdate: boolean,
-    originalPaComments: string,
-    physUnReleaseButton: boolean,
-    assocWoIndex: number,
-    currentAssocWo: NcAssocWorkOrder,
-    assocWo: NcAssocWorkOrder,
-    defaultDateCode: string,
-    defaultHeatCode: string,
-    defaultLotCode: string,
-    loadedPn: string,
-    addingAssociatedWO: boolean,
-    loginIdFormType: string,
-    locationFormFrom: string,
+    ncRecordOrig: ExtendedNonconform;
+    traceBySerialGridData: TraceableElementDTO[];
+    traceBySerialGridConfig: TipGridConfig<TraceableElementDTO>;
+    traceBySerialGridSelectedData: string[];
+    traceBySerialGridSelectedDataByTransSn: number[];
+    traceByLotGridData: TraceableElementDTO[];
+    traceByLotGridConfig: TipGridConfig<TraceableElementDTO>;
+    validData: boolean;
+    disTraceability: boolean;
+    disSerial: boolean;
+    isNcUpdating: boolean;
+    isNcCreating: boolean;
+    isNcCreateInit: boolean;
+    isStatusViewOnly: boolean;
+    clickTraceabilityModal: boolean;
+    ncSerialCreateList: NcSerialCreateDTO[];
+    ncSerialMasterList: NcSerialMaster[];
+    assigned: string[];
+    unassigned: string[];
+    assignedTemp: string[];
+    unassignedTemp: string[];
+    isTraceabilityUpdating: boolean;
+    isSerialUpdating: boolean;
+    disOkRemoveSerialBtn: boolean;
+    ncPn: string;
+    invalidSerialRange: boolean;
+    invalidSerialRangeMessage: string;
+    serialPattern: string;
+    numberOfSn: number;
+    startSerialNum: string;
+    endSerialNum: string;
+    zoomElement: TipQaUiElement;
+    loadCustomDataFromOtherModule: boolean;
+    isWorkflowReadOnly: boolean;
+    selectedRowIndex: number;
+    currentPhysUpdate: boolean;
+    originalPaComments: string;
+    physUnReleaseButton: boolean;
+    assocWoIndex: number;
+    currentAssocWo: NcAssocWorkOrder;
+    assocWo: NcAssocWorkOrder;
+    defaultDateCode: string;
+    defaultHeatCode: string;
+    defaultLotCode: string;
+    loadedPn: string;
+    addingAssociatedWO: boolean;
+    loginIdFormType: string;
+    locationFormFrom: string;
     operationFindFormParams: {}; 
-    currentAssocReceiver: NcMutipleReceiversResponseDTO,
-    associatedReceiversGridConfig: TipGridConfig<NcMutipleReceiversResponseDTO>,
-    newlyAddedReceiverRow: RiRecord,
-    selectedSerials: string[],
-    unassignedSerials: string[],
-    inputAssignedSerial: string,
-    tracebilityMode: string,
-    addRecQtyToNcMessage: string,
-    recQty: number,
-    recQtyWarningShow: boolean,
-    moveData: GSerialAssign,
-    assocWoCount: number,
-    woQtyToAdd: number,
-    woQtyMax: number,
-    ncSerialListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    ncSerialListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    ncSerialListGridData: NcSerialList[],
-    ncSerialListGridConfig: TipGridConfig<NcSerialList>,
-    ncSerialListGridHelper: GridHelper,
+    currentAssocReceiver: NcMutipleReceiversResponseDTO;
+    associatedReceiversGridConfig: TipGridConfig<NcMutipleReceiversResponseDTO>;
+    newlyAddedReceiverRow: RiRecord;
+    selectedSerials: string[];
+    unassignedSerials: string[];
+    inputAssignedSerial: string;
+    tracebilityMode: string;
+    addRecQtyToNcMessage: string;
+    recQty: number;
+    recQtyWarningShow: boolean;
+    moveData: GSerialAssign;
+    assocWoCount: number;
+    woQtyToAdd: number;
+    woQtyMax: number;
+    ncSerialListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    ncSerialListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    ncSerialListGridData: NcSerialList[];
+    ncSerialListGridConfig: TipGridConfig<NcSerialList>;
+    ncSerialListGridHelper: GridHelper;
     disableValidateSerial: boolean = false;
-    oldPoNumber: string,
-    oldWorkOrder: string,
-    physicalAccountabilityModalOpened: boolean,
-    ncQtyToAddOrRemove: number,
-    isAssocWoDeleting: boolean,
-    stateName: string,
+    oldPoNumber: string;
+    oldWorkOrder: string;
+    physicalAccountabilityModalOpened: boolean;
+    ncQtyToAddOrRemove: number;
+    isAssocWoDeleting: boolean;
+    stateName: string;
     showPartSerialCombModal: boolean = false;
     serialChange: boolean = false;
     
@@ -7532,7 +7532,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
     }
 
-    async getNcLineItem(ncsn: number, currentNumber: number, businessUnit: string,
+    async getNcLineItem(ncsn: number, currentNumber: number, businessUnit: string;
             parentLine: LinkedNcCreationLineLetterType, defectQty?: number): Promise<Ncline> {
         let ncLineItem: Ncline = {
             "attachmentGrp": parentLine.attachmentGrp || 0,
@@ -8017,7 +8017,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         let locateCode: string = this.physicalAccountabilityModalOpened ? this.currentPhysAccountability.ncLocation : this.ncRecord.ncLocation;
         if (this.ncType.useLocationFactoryRel == "T" && !isNullOrEmptyString(this.ncRecord.ncFactoryCode) && !isNullOrEmptyString(locateCode)) {
             let params: LocationCodeListRequestDTO = {
-                locateCode: locateCode,
+                locateCode: locateCode;
                 businessUnit: this.userData.businessUnit
             }
             this.ncIdentificationService.getLocationFactoryRelList(params).subscribe(data => {
@@ -8035,7 +8035,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
         if (this.ncType.useLocationWorkCenterRel == "T" && !isNullOrEmptyString(this.ncRecord.workCenter) && !isNullOrEmptyString(locateCode)) {
             let params: LocationCodeListRequestDTO = {
-                locateCode: locateCode,
+                locateCode: locateCode;
                 businessUnit: this.userData.businessUnit
             }
             this.ncIdentificationService.getLocationWorkCenterRelList(params).subscribe(data => {

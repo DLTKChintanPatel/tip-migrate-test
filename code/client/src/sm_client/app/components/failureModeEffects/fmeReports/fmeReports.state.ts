@@ -8,7 +8,7 @@ import {FmeReports} from './fmeReports.component';
 
   name: "app.fmereports",
   url: "/fmereports",
-  component: FmeReports,
+  component: FmeReports;
   abstract: true
 };*/
 

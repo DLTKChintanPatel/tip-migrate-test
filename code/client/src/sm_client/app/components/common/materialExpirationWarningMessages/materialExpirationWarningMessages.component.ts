@@ -13,7 +13,7 @@ import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/g
     templateUrl: './materialExpirationWarningMessages.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
@@ -21,14 +21,14 @@ export class MaterialExpirationWarningMessagesComponent implements OnInit, After
     @Input() lang: any;
     @Output() onOverrideClicked = new EventEmitter<any>();
     @Output() onCancelClicked = new EventEmitter<any[]>();
-    name: string,
-    angularDataService: AngularDataService,
-    materialExpirationWarningMessagesListGridContainer: string,
-    userData: any,
-    vari: any,
-    thisScope: MaterialExpirationWarningMessagesComponent,
-    materialExpirationWarningMessagesListGridConfig: TipGridConfig<any>,
-    materialExpirationWarningMessagesListGridData: any[],
+    name: string;
+    angularDataService: AngularDataService;
+    materialExpirationWarningMessagesListGridContainer: string;
+    userData: any;
+    vari: any;
+    thisScope: MaterialExpirationWarningMessagesComponent;
+    materialExpirationWarningMessagesListGridConfig: TipGridConfig<any>;
+    materialExpirationWarningMessagesListGridData: any[];
     expirationWarningMessage: string;
 
     @ViewChild('materialExpirationWarningMessagesId') materialExpirationWarningMessagesId: ElementRef; 

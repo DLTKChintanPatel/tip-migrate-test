@@ -42,34 +42,34 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     CommonModule,
     TipAttachmentBarComponent,
     GridComponent,
-    DxHtmlEditorModule,
+    DxHtmlEditorModule;
     TipAttributeDirectivesModule
   ]
 })
 export class AmCommonCriteriaFormView extends AmCommonCriteriaCommonController implements OnInit, OnDestroy, CommonCriteriaValidationInterface<ExtendedAmCommCrit> {
-    amCommonCriteriaFormViewService: AmCommonCriteriaFormViewService,
-    angularDataService: AngularDataService,
-    domain: AmCommonCriteriaDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    record: ExtendedAmCommCrit,
-    vari: any[],
-    readOnly: boolean,
-    skillLevelDesc: string,
-    skillLevelList: GInspSkillLevel[],
-    expanded: boolean,
-    edInstance: any,
-    dmTemplateAttachmentSettings: TipAttachmentSettings,
-    instructionAttachSettings: TipAttachmentSettings,
-    auditTextAttachSettings: TipAttachmentSettings,
+    amCommonCriteriaFormViewService: AmCommonCriteriaFormViewService;
+    angularDataService: AngularDataService;
+    domain: AmCommonCriteriaDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    record: ExtendedAmCommCrit;
+    vari: any[];
+    readOnly: boolean;
+    skillLevelDesc: string;
+    skillLevelList: GInspSkillLevel[];
+    expanded: boolean;
+    edInstance: any;
+    dmTemplateAttachmentSettings: TipAttachmentSettings;
+    instructionAttachSettings: TipAttachmentSettings;
+    auditTextAttachSettings: TipAttachmentSettings;
     memoLoading: boolean = false;
-    skillLevelElementArrayList: string[],
-    isToolNumberDisable: boolean,
-    critDate: string,
-    validData: boolean,
-    lookupObj: any,
+    skillLevelElementArrayList: string[];
+    isToolNumberDisable: boolean;
+    critDate: string;
+    validData: boolean;
+    lookupObj: any;
     gridInfo: GridInfo<AmCommCrit> = {};
-    auditMemoText: string,
+    auditMemoText: string;
     allAttachment: TipAttachmentBarComponent[];
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(TipAuditTrailComponent) auditTrailComponent: TipAuditTrailComponent;

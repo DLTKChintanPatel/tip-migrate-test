@@ -12,7 +12,7 @@ import { BusinessUnitAutomationInterfaceService } from "./businessUnitAutomation
     templateUrl: './businessUnitAutomationInterface.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
 })

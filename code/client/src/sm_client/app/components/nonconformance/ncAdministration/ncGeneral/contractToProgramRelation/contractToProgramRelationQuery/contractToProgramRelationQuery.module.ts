@@ -22,7 +22,7 @@ import { FormsModule } from '@angular/forms';
         TipTrimSpaceModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
-        ContractFindFormModule,
+        ContractFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

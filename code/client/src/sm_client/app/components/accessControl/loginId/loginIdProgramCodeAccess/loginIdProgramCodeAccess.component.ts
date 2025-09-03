@@ -27,28 +27,28 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
     templateUrl: './loginIdProgramCodeAccess.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
-    loginIdProgramCodeAccessGridContainer: string,
-    loginIdProgramCodeAccessGenericName: string,
-    loginIdProgramCodeAccessGridData: ProgramCodeAccessLoginIdDTO[],
-    programCodeHistoryGridContainer: string,
+    loginIdProgramCodeAccessGridContainer: string;
+    loginIdProgramCodeAccessGenericName: string;
+    loginIdProgramCodeAccessGridData: ProgramCodeAccessLoginIdDTO[];
+    programCodeHistoryGridContainer: string;
     programCodeHistoryGenericName !: string;
-    programCodeHistoryData: ProgramCodeAccessHistoryDTO[],
-    allBusinessUnitsGridContainer: string,
-    allBusinessUnitsGenericName: string,
-    allBusinessUnitsData: ProgramCodeAccessBusinessUnitDTO[],
-    loginIdProgramCodeAccessGridCanEdit: boolean,
-    mapSource: DataSource,
-    loginIdProgramCodeAccessGridConfig: TipGridConfig<ProgramCodeAccessLoginIdDTO>,
-    loginIdProgramCodeAccessGridHelper: GridHelper,
-    programCodeHistoryGridHelper: GridHelper,
-    programCodeHistoryGridConfig: TipGridConfig<ProgramCodeAccessHistoryDTO>,
-    allBusinessUnitsGridHelper: GridHelper,
+    programCodeHistoryData: ProgramCodeAccessHistoryDTO[];
+    allBusinessUnitsGridContainer: string;
+    allBusinessUnitsGenericName: string;
+    allBusinessUnitsData: ProgramCodeAccessBusinessUnitDTO[];
+    loginIdProgramCodeAccessGridCanEdit: boolean;
+    mapSource: DataSource;
+    loginIdProgramCodeAccessGridConfig: TipGridConfig<ProgramCodeAccessLoginIdDTO>;
+    loginIdProgramCodeAccessGridHelper: GridHelper;
+    programCodeHistoryGridHelper: GridHelper;
+    programCodeHistoryGridConfig: TipGridConfig<ProgramCodeAccessHistoryDTO>;
+    allBusinessUnitsGridHelper: GridHelper;
     allBusinessUnitsGridConfig: TipGridConfig<ProgramCodeAccessBusinessUnitDTO>;
 
     @ViewChild(GridComponent) loginIdProgramCodeAccessDataGrid: GridComponent;

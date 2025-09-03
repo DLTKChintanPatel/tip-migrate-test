@@ -19,15 +19,15 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
     ]
   })
 export class CmVoid extends BaseComponentController implements OnInit, OnDestroy{
-    cmVoidService: CmVoidService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: CmVoidDomain,
+    cmVoidService: CmVoidService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: CmVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

@@ -22,10 +22,10 @@ import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/co
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceListComponent]
   })
 export class ProcessToCommonRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    processToCommonRelationListService: ProcessToCommonRelationListService,
-    domain: ProcessToCommonRelationDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    processToCommonRelationListService: ProcessToCommonRelationListService;
+    domain: ProcessToCommonRelationDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GProcessCode> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

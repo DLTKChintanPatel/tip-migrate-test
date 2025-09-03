@@ -36,17 +36,17 @@ export type TcEventHistoryDTO = {
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         LogEventsViewEventComponent
     ],})
 export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
-    eventTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    eventTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    eventTypeListGridConfig: TipGridConfig<SnEvent>,
-    eventTypeListGridHelper: GridHelper,
-    eventTypeListGridData: SnEvent[],
-    eventTypeOkDisabled: boolean,
-    showGrid: boolean,
+    eventTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    eventTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    eventTypeListGridConfig: TipGridConfig<SnEvent>;
+    eventTypeListGridHelper: GridHelper;
+    eventTypeListGridData: SnEvent[];
+    eventTypeOkDisabled: boolean;
+    showGrid: boolean;
     selectedRow: TcEventHistoryDTO;
     @ViewChild(GridComponent) eventTypeListGrid: GridComponent;
     @ViewChild(LogEventsViewEventComponent) logEventsViewModal: LogEventsViewEventComponent;

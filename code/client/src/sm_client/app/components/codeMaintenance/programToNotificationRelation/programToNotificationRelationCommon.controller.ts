@@ -10,8 +10,8 @@ import { ProgramToNotificationRelationDomain } from './programToNotificationRela
 import { ProgramToNotificationRelationService } from './programToNotificationRelation.svc';
 
 export class ProgramToNotificationRelationCommonController extends BaseComponentController {
-    domain: ProgramToNotificationRelationDomain,
-    programToNotificationRelationService: ProgramToNotificationRelationService,
+    domain: ProgramToNotificationRelationDomain;
+    programToNotificationRelationService: ProgramToNotificationRelationService;
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(name: string, programToNotificationRelationDomain: ProgramToNotificationRelationDomain, programToNotificationRelationService: ProgramToNotificationRelationService, tipSharedService: TipSharedService) {

@@ -8,7 +8,7 @@ import { SupplierCategoryUiConfigComponent } from "./supplierCategoryUiConfig.co
 
     name: "app.suppliercategory.suppliercategoryuiconfig",
     url: "/suppliercategoryuiconfig",
-    component: SupplierCategoryUiConfigComponent,
+    component: SupplierCategoryUiConfigComponent;
     abstract: true
   };*/
 

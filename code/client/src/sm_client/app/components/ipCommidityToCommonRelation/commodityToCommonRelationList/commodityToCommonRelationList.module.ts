@@ -12,7 +12,7 @@ import { CommodityToCommonList } from "./commodityToCommonRelationList.component
 
 @NgModule({
     imports: [
-        GenericCodeMaintenanceListModule,
+        GenericCodeMaintenanceListModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         CommodityToCommonList

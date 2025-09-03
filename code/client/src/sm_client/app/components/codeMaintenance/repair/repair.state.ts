@@ -8,7 +8,7 @@ import {Repair} from './repair.component';
 
   name: "app.codemaintenance.repair",
   url: "/repair",
-  component: Repair,
+  component: Repair;
   abstract: true
 };*/
 

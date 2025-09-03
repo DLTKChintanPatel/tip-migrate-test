@@ -9,8 +9,8 @@ import { WorkInstructionController } from "./workInstruction.component";
 
   name: "app.workinstruction",
   url: "/workinstruction",
-  component: WorkInstructionController,
-  abstract: true,
+  component: WorkInstructionController;
+  abstract: true;
   params: {
     accessType: null
   }

@@ -74,7 +74,7 @@ import { NcTypeListModalModule } from 'src/sm_client/app/components/common/ncTyp
         PartNumberFindFormModule,
         TipLinkedCaCreationPromptModule,
         NcActionHistoryModule,
-        NcUworkUflowUholdUstatusUpromptModule,
+        NcUworkUflowUholdUstatusUpromptModule;
         Popup5WhyModule,
         TipSfeIncompleteOperationModule,
         TipPopupModule,

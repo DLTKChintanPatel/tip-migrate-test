@@ -16,21 +16,21 @@ import { DomainInterface } from "../../interfaces/domain.interface";
 export type APQDomainEvents = "CREATE_APQ" | "SAVE_APQ" | "APQ_RECORD_CHANGED" | "MAKE_SCREEN_VIEW_ONLY"| "PROCESS_TO_NEXT_STATUS" | "RECORD_REFRESHED";
 
 export type ApqProcessHeaderInfo = {
-    apqnumber?: string,
-    apqStatus?: string,
-    apqWhoResp?: string,
-    apqsn?: number,
-    apqRev?: string,
-    revision?: number,
-    whoModified?: string,
-    dateModified?: string,
-    apqSupplier?: string,
-    siteCode?: string,
-    businessUnit?: string,
-    apqPn?: string,
-    partDescription?: string,
-    dueDate?: string,
-    apqExtension?: string,
+    apqnumber?: string;
+    apqStatus?: string;
+    apqWhoResp?: string;
+    apqsn?: number;
+    apqRev?: string;
+    revision?: number;
+    whoModified?: string;
+    dateModified?: string;
+    apqSupplier?: string;
+    siteCode?: string;
+    businessUnit?: string;
+    apqPn?: string;
+    partDescription?: string;
+    dueDate?: string;
+    apqExtension?: string;
     hasTaskPlan?: boolean,
     taskPlanData?: ApqTaskPlan[]
 }
@@ -56,7 +56,7 @@ export interface ExtendedApqRecord extends Omit<ApqRecord, ApqDateTypeKeys>, Apq
 }
 
 export type RecordSubscriptions = {
-    topicSn?: number,
+    topicSn?: number;
     scope?: any
 }
 
@@ -64,35 +64,35 @@ export type RecordSubscriptions = {
     providedIn: "root"
 })
 export class AdvProductQualityDomain extends EventQueueService<APQDomainEvents,any> implements DomainInterface{
-    userData: any,
-    currentGridResults: ApqListResultDTO[],
-    originalApqGridData: ApqListResultDTO[],
-    selectedApqListRow: ApqListResultDTO,
-    allSelectedApqListRows: ApqListResultDTO[],
-    currentApqRecordIndex: number,
-    query: ApqProcessQueryParams,
-    isApqCreating: boolean,
-    isApqUpdating: boolean,
-    headerInfo: ApqProcessHeaderInfo,
-    originalCurrentSelectedRow: ApqListResultDTO,
-    apqPwadmin: ApqPwadmin,
-    lockedSnInCurrentSession: number,
-    currentRecordLockedByOther: boolean,
-    recordLockStatusMessage: string,
-    apqData: ApqData,
-    categoryList: GCategory[],
-    riskAssessmentLevelList: string[],
-    currentTab: string,
-    processEnabled: boolean,
-    userHasEditAccess: boolean,
-    subscribedRecords: RecordSubscriptions[],
-    showTaskPlanningDetail: boolean,
-    apqTaskPlanGridData: ApqTaskPlan[],
-    allAttachmentBarSettings: any[],
+    userData: any;
+    currentGridResults: ApqListResultDTO[];
+    originalApqGridData: ApqListResultDTO[];
+    selectedApqListRow: ApqListResultDTO;
+    allSelectedApqListRows: ApqListResultDTO[];
+    currentApqRecordIndex: number;
+    query: ApqProcessQueryParams;
+    isApqCreating: boolean;
+    isApqUpdating: boolean;
+    headerInfo: ApqProcessHeaderInfo;
+    originalCurrentSelectedRow: ApqListResultDTO;
+    apqPwadmin: ApqPwadmin;
+    lockedSnInCurrentSession: number;
+    currentRecordLockedByOther: boolean;
+    recordLockStatusMessage: string;
+    apqData: ApqData;
+    categoryList: GCategory[];
+    riskAssessmentLevelList: string[];
+    currentTab: string;
+    processEnabled: boolean;
+    userHasEditAccess: boolean;
+    subscribedRecords: RecordSubscriptions[];
+    showTaskPlanningDetail: boolean;
+    apqTaskPlanGridData: ApqTaskPlan[];
+    allAttachmentBarSettings: any[];
     allAttachmentBarComponents: TipAttachmentBarComponent[] = []
-    lockedByOther: any,
-    supplierRestrictionObj: any,
-    defaultContacts: any[],
+    lockedByOther: any;
+    supplierRestrictionObj: any;
+    defaultContacts: any[];
     isRecordRefreshing: boolean = false;
     constructor () {
         super();

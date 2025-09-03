@@ -29,7 +29,7 @@ import { DataSegmentFindFormModule } from 'src/sm_client/app/components/common/f
         TipAttachmentBarModule,
         TipZoomMemoFormModule,
         ReassigneeFindFormModule,
-        DataSegmentFindFormModule,
+        DataSegmentFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

@@ -42,30 +42,30 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     FormsModule,
     CommonModule,
     TipAttachmentBarComponent,
-    GridComponent,
+    GridComponent;
     Popup5WhyComponent,
     DxHtmlEditorModule
   ]
     
   })
 export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnDestroy {
-    caTypeCaPopUpService: CaTypeCaPopUpService,
-    caTypeService: CaTypeService,
-    domain: CaTypeDomain,
-    angularDataService: AngularDataService,
-    caSupplierRecoveryContainer: string,
-    ca6mPopUpGridContainer: string,
-	caSupplierRecoveryGenericName: string,
-	caSupplierRecoveryGridConfig: TipGridConfig<any>,
-    ca6mPopUpGridConfig: TipTreeListConfig<any>,
+    caTypeCaPopUpService: CaTypeCaPopUpService;
+    caTypeService: CaTypeService;
+    domain: CaTypeDomain;
+    angularDataService: AngularDataService;
+    caSupplierRecoveryContainer: string;
+    ca6mPopUpGridContainer: string;
+	caSupplierRecoveryGenericName: string;
+	caSupplierRecoveryGridConfig: TipGridConfig<any>;
+    ca6mPopUpGridConfig: TipTreeListConfig<any>;
     popup5WhyComponent = new LazyLoadedChildHelper<Popup5WhyComponent>();
-    identPopUps: GDllForms[],
-    dispPopUps: GDllForms[],
-    caCoPopUps: GDllForms[],
-    flwPopUps: GDllForms[],
-    vari: any,
-    remarksAttachmentSettings: TipAttachmentSettings,
-    fiveWhyPopUpTitle: string,
+    identPopUps: GDllForms[];
+    dispPopUps: GDllForms[];
+    caCoPopUps: GDllForms[];
+    flwPopUps: GDllForms[];
+    vari: any;
+    remarksAttachmentSettings: TipAttachmentSettings;
+    fiveWhyPopUpTitle: string;
     popupCodeSetupData: PopupSetupResponseDTO;
 
     @ViewChild("remarksAttachment") remarksAttachmentBar: TipAttachmentBarComponent;
@@ -145,8 +145,8 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
             } else  if (typePopup === 82) {
                 this.popup5WhyComponent.loadComponent().then((element) => {
                     let params = {
-                        screenIsViewOnly: true,
-                        isPreview: true,
+                        screenIsViewOnly: true;
+                        isPreview: true;
                         isRequired: (isRequired === 'T') ? true !: false;
                     }
                     this.fiveWhyPopUpTitle = POP_UP_5_WHY_TITLES.CA_5_WHY_POPUP_TITLE;
@@ -169,9 +169,9 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
     openTipPopup(popupId: number): void {
         this.tipPopupComponent.loadComponent().then((element) => {
             let params: any = {
-                popupId: popupId,
-                screenIsViewOnly: true,
-                isPreview: true,
+                popupId: popupId;
+                screenIsViewOnly: true;
+                isPreview: true;
                 additionalParams:   this.prepareAdditionalParamsForPopup(popupId);
             }
             element.openTipPopup(params);

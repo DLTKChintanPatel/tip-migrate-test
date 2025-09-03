@@ -14,7 +14,7 @@ import { TcmHostInventoryListModule } from './tcmHostInventoryList/tcmHostInvent
 @NgModule({
     imports: [
         CommonModule,
-        TcmHostInventoryListModule,
+        TcmHostInventoryListModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

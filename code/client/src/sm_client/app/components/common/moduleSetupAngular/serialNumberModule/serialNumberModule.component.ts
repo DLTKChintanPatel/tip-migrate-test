@@ -16,27 +16,27 @@ import { SerialNumberModuleService } from './serialNumberModule.service';
     templateUrl: './serialNumberModule.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 export class SerialNumberModuleComponent {
 
     @Input() lang: any;
-    userData: any,
-    vari: any,
-    viewOnlyUser: boolean,
-    name: string,
-    parentScope: any,
-    angularDataService: AngularDataService,
-    serialNumberModuleService: SerialNumberModuleService,
-    messageDialogBoxService: MessageDialogBoxService,
-    checkBoxesDefaultFalse: string[],
-    checkBoxesDefaultTrue: string[],
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    parentScope: any;
+    angularDataService: AngularDataService;
+    serialNumberModuleService: SerialNumberModuleService;
+    messageDialogBoxService: MessageDialogBoxService;
+    checkBoxesDefaultFalse: string[];
+    checkBoxesDefaultTrue: string[];
     snPwadmin: snPwadminExtended;
 
     constructor(angulearDataService: AngularDataService,
-        serialNumberModuleService: SerialNumberModuleService,
+        serialNumberModuleService: SerialNumberModuleService;
         messageDialogBoxService: MessageDialogBoxService) {
         this.name = 'serialNumberModule';
         this.angularDataService = angulearDataService;

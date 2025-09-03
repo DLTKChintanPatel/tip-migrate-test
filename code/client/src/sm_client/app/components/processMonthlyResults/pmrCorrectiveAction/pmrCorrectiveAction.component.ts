@@ -16,17 +16,17 @@ import {SupplierCaTransaction} from "src/sm_client/app/common/dataservice/domain
     templateUrl: './pmrCorrectiveAction.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class PmrCorrectiveAction extends ProcessMonthlyResultsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: ProcessMonthlyResultsDomain,
+    domain: ProcessMonthlyResultsDomain;
     pmrCorrectiveActionService: PmrCorrectiveActionService;
 
-    gridListContainer: string,
-    gridListGenericName: string,
-    gridHelper: GridHelper,
+    gridListContainer: string;
+    gridListGenericName: string;
+    gridHelper: GridHelper;
     gridListConfig: TipGridConfig<SupplierCaTransaction>;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

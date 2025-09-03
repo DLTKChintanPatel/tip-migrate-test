@@ -13,15 +13,15 @@ export interface TipChartNode {
 }
 
 interface OrgChardNode {
-    nodeId: string,
-	parentNodeId: string,
+    nodeId: string;
+	parentNodeId: string;
 	description: string;
 }
 
 export type IconType = "NC" | "RI" | "IP";
 export type NodeClickEvent = string;
 export type IconClickEvent = {
-	nodeText: string,
+	nodeText: string;
 	iconType: IconType 
 }
 
@@ -31,11 +31,11 @@ export type IconClickEvent = {
   standalone: true
 })
 export class TipNodeViewComponent{
-	@Input() data: TipChartNode;
+	@Input() data: TipChartNode,
 	@Output() nodeClicked = new EventEmitter<NodeClickEvent>();
 	@Output() iconClicked = new EventEmitter<IconClickEvent>();
 	@ViewChild("chartContainer") chartContainer: ElementRef;
-	chart: any,
+	chart: any;
 	nodeList: OrgChardNode[];
 
 	constructor() { }

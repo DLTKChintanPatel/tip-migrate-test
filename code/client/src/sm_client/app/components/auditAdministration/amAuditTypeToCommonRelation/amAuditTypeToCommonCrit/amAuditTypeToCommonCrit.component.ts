@@ -29,28 +29,28 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule,
+        FormsModule;
         CommonCriteriaFindFormComponent
     ]
 })
 export class AmAuditTypeToCommonCrit extends BaseComponentController implements OnInit, OnDestroy {
-    amAuditTypeToCommonCritService: AmAuditTypeToCommonCritService,
-    angularDataService: AngularDataService,
-    domain: AmAuditTypeToCommonRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
+    amAuditTypeToCommonCritService: AmAuditTypeToCommonCritService;
+    angularDataService: AngularDataService;
+    domain: AmAuditTypeToCommonRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
     readOnly: boolean;
 
     amAuditTypeToCommonCritGridContainer: string = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_TO_COMMON_CRIT_GRID_CONTAINER;
     amAuditTypeToCommonCritGridGenericName: string = GRID_CONTAINERS_GENERIC_NAMES.AM_AUDIT_TYPE_TO_COMMON_CRIT_GRID_GENERIC_NAME;
-    gridListConfig: TipGridConfig<AmAuditToCrit>,
-    gridListHelper: GridHelper,
+    gridListConfig: TipGridConfig<AmAuditToCrit>;
+    gridListHelper: GridHelper;
     amAuditTypeToCommonCritListGridData: AmAuditToCrit[] = [];
 
     queryInactiveCriterias: boolean = false;
     originalCommonCritGridData: AmAuditToCrit[] = [];
-    selectedRelationRecord: AmAuditToCrit,
+    selectedRelationRecord: AmAuditToCrit;
     gridDataCopyBeforeInserting: AmAuditToCrit[] = [];
     relationDataEdited: boolean = false;
     relationNewRecord: boolean = false;

@@ -71,33 +71,33 @@ export interface ChEvaluationExtendedDTO extends Omit<ChEvaluationDTO, ChEvaluat
     standalone: true,
     imports: [
         CommonModule,
-        TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule,
+        TipUiSortableComponent,        TipZoomMemoFormComponent,        GridComponent,        FormsModule;
         TipAttachmentBarComponent
     ]    
 })
 export class ChEvaluationComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 
-    stateName: string,
+    stateName: string;
     previousStateName: string;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any,
-    siState: string,
-    complaintVisible: boolean,
-    chEvaluation: ChEvaluationExtendedDTO,
+    stateParams: any;
+    siState: string;
+    complaintVisible: boolean;
+    chEvaluation: ChEvaluationExtendedDTO;
     chEvaluationOrig: ChEvaluationExtendedDTO;
 
-    serialAssignGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    serialAssignGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    letterListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    letterListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    serialAssignGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    serialAssignGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    letterListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    letterListGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    loginIdContainer: GRID_CONTAINERS_GENERIC_NAMES;
     loginIdGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
 
-    serialAssignGridData: ChSerialEvaluation[],
+    serialAssignGridData: ChSerialEvaluation[];
     serialAssignGridConfig: TipGridConfig<ChSerialEvaluation>;
 
-    serialAssignGridHelper: GridHelper,
-    loginIdGridHelper: GridHelper,
+    serialAssignGridHelper: GridHelper;
+    loginIdGridHelper: GridHelper;
     letterListGridHelper: GridHelper;
 
     sortableOptionsGeneralView !: TipUiSortableOptions;
@@ -107,37 +107,37 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     standardView: TipQaUiElement[] = [];
     commentView: TipQaUiElement[] = [];
 
-    currentNumber: number,
-    letterHighest: string,
-    chTypeObject: ChType,
-    chPwAdmin: ChPwadmin,
-    isChNonTraceable: boolean,
-    currentLineIndex: number,
-    origIdx: number,
-    validData: boolean,
-    isStatusViewOnly: boolean,
-    nextStatusAssignee: string,
-    userAcceptedAllWarnings: boolean,
-    processClick: boolean,
-    creatingCH: boolean,
-    loginIdGridData: GApprGroupsToLoginRel[],
-    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
-    assignToTemp: string,
-    userClickedOkayForChDescWarning: number[],
-    internalUser: boolean,
-    textLoadedSet: Set<number>,
-    hasDependency: boolean,
-    canEditWithoutReverse: boolean,
-    canEditThisStatus: boolean,
-    dataLoading: boolean,
-    savedDataWarningMsgs: WarningMessageType[],
-    invalidField: WarningMessageType,
+    currentNumber: number;
+    letterHighest: string;
+    chTypeObject: ChType;
+    chPwAdmin: ChPwadmin;
+    isChNonTraceable: boolean;
+    currentLineIndex: number;
+    origIdx: number;
+    validData: boolean;
+    isStatusViewOnly: boolean;
+    nextStatusAssignee: string;
+    userAcceptedAllWarnings: boolean;
+    processClick: boolean;
+    creatingCH: boolean;
+    loginIdGridData: GApprGroupsToLoginRel[];
+    loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    assignToTemp: string;
+    userClickedOkayForChDescWarning: number[];
+    internalUser: boolean;
+    textLoadedSet: Set<number>;
+    hasDependency: boolean;
+    canEditWithoutReverse: boolean;
+    canEditThisStatus: boolean;
+    dataLoading: boolean;
+    savedDataWarningMsgs: WarningMessageType[];
+    invalidField: WarningMessageType;
     originalCasn: number;
 
-    letterListGridData: ChLetterListResponseDTO[],
+    letterListGridData: ChLetterListResponseDTO[];
     letterListGridConfig: TipGridConfig<ChLetterListResponseDTO>;
 
-    chStdDisElement: TipQaUiElement,
+    chStdDisElement: TipQaUiElement;
     commentAttachSettings: TipAttachmentSettings;
 
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>,

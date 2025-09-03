@@ -27,17 +27,17 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule,
+        FormsModule;
         TipAttachmentBarComponent
     ]
 })
 export class EndUsePartModelFormView extends EndUsePartModelCommonController implements OnInit, OnDestroy, AfterViewInit {
-    endUsePartModelFormViewService: EndUsePartModelFormViewService,
-    domain: EndUsePartModelDomain,
-    record: GModelNumber,
-    messageDialogBoxService: MessageDialogBoxService,
-    commentEdited: boolean,
-    commentsText: string,
+    endUsePartModelFormViewService: EndUsePartModelFormViewService;
+    domain: EndUsePartModelDomain;
+    record: GModelNumber;
+    messageDialogBoxService: MessageDialogBoxService;
+    commentEdited: boolean;
+    commentsText: string;
     endUsePartModelService: EndUsePartModelService;
     commentsAttachSettings?: TipAttachmentSettings;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;

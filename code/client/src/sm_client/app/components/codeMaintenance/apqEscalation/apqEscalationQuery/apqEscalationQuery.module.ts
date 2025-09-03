@@ -25,7 +25,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         TipDateFieldModule,
-        GenericCodeMaintenanceQueryButtonRowModule,
+        GenericCodeMaintenanceQueryButtonRowModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ApqEscalationQuery

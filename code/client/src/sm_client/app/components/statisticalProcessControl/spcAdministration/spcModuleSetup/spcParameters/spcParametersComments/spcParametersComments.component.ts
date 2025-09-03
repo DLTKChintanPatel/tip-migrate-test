@@ -22,15 +22,15 @@ import * as lodash from 'lodash';
     imports: [
         CommonModule,
         DxHtmlEditorModule,
-        FormsModule,
+        FormsModule;
         TipAttachmentBarComponent
     ]    
 })
 export class SpcParametersComments extends SpcParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: SpcParametersDomain,
-    commentsAttachSettings: TipAttachmentSettings,
-    spcParametersCommentsService: SpcParametersCommentsService,
-    memoLoading: boolean,
+    domain: SpcParametersDomain;
+    commentsAttachSettings: TipAttachmentSettings;
+    spcParametersCommentsService: SpcParametersCommentsService;
+    memoLoading: boolean;
     commentsText: string;
 
     @ViewChild("commentsTextEditor") commentsTextEditor: DxHtmlEditorComponent;

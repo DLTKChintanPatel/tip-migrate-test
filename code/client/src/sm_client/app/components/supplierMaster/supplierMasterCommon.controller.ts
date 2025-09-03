@@ -39,19 +39,19 @@ export interface SrCategoryList extends SrCategoryDTO {
 }
 
 export class SupplierMasterCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService,
-    currentSupplier: SupplierListResultDTOExt,
-    activateBySiteCode: boolean,
-    currentSiteCode: string,
-    customElementData: any,
-    focusId: string,
-    srCategoryList: SrCategoryList[],
+    messageDialogBoxService: MessageDialogBoxService;
+    currentSupplier: SupplierListResultDTOExt;
+    activateBySiteCode: boolean;
+    currentSiteCode: string;
+    customElementData: any;
+    focusId: string;
+    srCategoryList: SrCategoryList[];
     adminDrawerView: TipQaUiElement[] = [];
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    isFromSupplierCategoryUIConfig: boolean,
-    angularDataService: AngularDataService,
+    isFromSupplierCategoryUIConfig: boolean;
+    angularDataService: AngularDataService;
     zoomMemoForm: TipZoomMemoFormComponent;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 

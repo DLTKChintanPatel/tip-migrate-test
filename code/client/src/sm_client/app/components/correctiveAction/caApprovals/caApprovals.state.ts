@@ -8,7 +8,7 @@ import { CaApprovalsComponent } from "./caApprovals.component";
 
   name: "app.correctiveaction.caapprovals",
   url: "/caapprovals",
-  component: CaApprovalsComponent,
+  component: CaApprovalsComponent;
   params: {
     "canAutoProcess": null,
     "reverse":        false

@@ -8,7 +8,7 @@ import { SmAddressComponent } from "./smAddress.component";
 
     name: "app.suppliermaster.smaddress",
     url: "/smaddress",
-    component: SmAddressComponent,
+    component: SmAddressComponent;
     params: {
       "data": null
     }

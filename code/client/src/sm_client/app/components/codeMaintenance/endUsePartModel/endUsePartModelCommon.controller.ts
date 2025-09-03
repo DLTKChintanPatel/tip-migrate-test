@@ -9,8 +9,8 @@ import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 
 export class EndUsePartModelCommonController extends BaseComponentController {
-    domain: EndUsePartModelDomain,
-    recordChanging: boolean,
+    domain: EndUsePartModelDomain;
+    recordChanging: boolean;
     messageDialogBoxService: MessageDialogBoxService;
 
     constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, endUsePartModelDomain: EndUsePartModelDomain, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, private router: Router) {

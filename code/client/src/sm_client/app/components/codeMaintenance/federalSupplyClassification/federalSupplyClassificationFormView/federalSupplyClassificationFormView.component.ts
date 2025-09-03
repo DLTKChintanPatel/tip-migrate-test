@@ -18,18 +18,18 @@ import { CommonModule } from '@angular/common';
     standalone: true,
     imports: [
     GenericCodeMaintenanceFormViewComponent,
-    FormsModule,
+    FormsModule;
     CommonModule
   ]
 })
 export class FederalSupplyClassificationFormView extends BaseComponentController {
-    federalSupplyClassificationFormViewService: FederalSupplyClassificationFormViewService,
-    angularDataService: AngularDataService,
-    domain: FederalSupplyClassificationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    newFederalSupplyClassificationRecord: any,
-    record: any,
-    vari: any[],
+    federalSupplyClassificationFormViewService: FederalSupplyClassificationFormViewService;
+    angularDataService: AngularDataService;
+    domain: FederalSupplyClassificationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    newFederalSupplyClassificationRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

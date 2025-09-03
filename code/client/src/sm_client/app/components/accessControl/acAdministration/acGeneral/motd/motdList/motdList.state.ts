@@ -8,7 +8,7 @@ import { MotdList } from "./motdList.component";
 
     name: 'app.motd.motdlist',
     url: '/motdlist',
-    component: MotdList,
+    component: MotdList;
     params: {
         "accessType": null
     }

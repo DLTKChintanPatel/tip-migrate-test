@@ -8,7 +8,7 @@ import {FactoryToOperationRelation} from './factoryToOperationRelation.component
 
   name: "app.factorytooperationrelation",
   url: "/factorytooperationrelation",
-  component: FactoryToOperationRelation,
+  component: FactoryToOperationRelation;
   abstract: true
 };*/
 

@@ -27,26 +27,26 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
     templateUrl: './fmeTypeRelApprovalGroup.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<FmeTypeApprGroupRelDTO, FmeTypeDomain, FmeTypeRelApprovalGroupService> {
 
-    domain: FmeTypeDomain,
-    relationService: FmeTypeRelApprovalGroupService,
-    selectedRelationIndex: number,
-    selectedRelation: FmeTypeApprGroupRelDTO,
-    selectedRelationOriginalData: FmeTypeApprGroupRelDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: FmeTypeApprGroupRelDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<FmeTypeApprGroupRelDTO>,
-    gridContainer: string,
+    domain: FmeTypeDomain;
+    relationService: FmeTypeRelApprovalGroupService;
+    selectedRelationIndex: number;
+    selectedRelation: FmeTypeApprGroupRelDTO;
+    selectedRelationOriginalData: FmeTypeApprGroupRelDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: FmeTypeApprGroupRelDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<FmeTypeApprGroupRelDTO>;
+    gridContainer: string;
     gridContainerGenericName: string;
     thisContext = this;
     @ViewChild("fmeTypeRelApprovalGroupGrid") dataGrid: GridComponent;

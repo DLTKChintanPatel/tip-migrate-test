@@ -18,24 +18,24 @@ export type EventsDomainEventTypes = DomainEventTypes
     providedIn: 'root'
 })
 export class EventsDomain extends EventQueueService<EventsDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<SnEvent, EventsDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (SnEvent) array,
-    recordEdited: boolean,
-    currentSelectedRecord: SnEvent,
+    recordEdited: boolean;
+    currentSelectedRecord: SnEvent;
     originalGridData: (SnEvent) array,
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean;eventType: string; description: string;};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfoarray,
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfoarray;
     viewOnly: boolean;
 
-    accessType: string,
-    saveDataDisable: boolean,
-    createNewDisable: boolean,
+    accessType: string;
+    saveDataDisable: boolean;
+    createNewDisable: boolean;
     deleteDisable: boolean;
 
     constructor () {
@@ -91,8 +91,8 @@ export class EventsDomain extends EventQueueService<EventsDomainEventTypes, any>
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             eventType: "",
             description: ""
         };
@@ -222,7 +222,7 @@ export class EventsDomain extends EventQueueService<EventsDomainEventTypes, any>
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             eventType: "",
             description: ""

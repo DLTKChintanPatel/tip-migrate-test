@@ -21,19 +21,19 @@ import { CommonModule } from '@angular/common';
     imports: [
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
-    FormsModule,
+    FormsModule;
     CommonModule
   ]
 })
 export class AssetStatusFormView extends BaseComponentController implements OnInit, OnDestroy {
-    assetStatusFormViewService: AssetStatusFormViewService,
-    angularDataService: AngularDataService,
-    domain: AssetStatusDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newAssetStatusRecord: any,
-    record: any,
-    vari: any[],
+    assetStatusFormViewService: AssetStatusFormViewService;
+    angularDataService: AngularDataService;
+    domain: AssetStatusDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newAssetStatusRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

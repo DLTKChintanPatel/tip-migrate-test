@@ -10,7 +10,7 @@ import { SpecificInstructionQueryComponent } from "./specificInstructionQuery.co
 
   name: "app.codemaintenance.specificinstruction.specificinstructionquery",
   url: "/specificinstructionquery",
-  component: SpecificInstructionQueryComponent,
+  component: SpecificInstructionQueryComponent;
   params: {
     operationCode : null,   //Used on create of new NC
   }

@@ -23,7 +23,7 @@ import { CountryCodeFindFormModule } from 'src/sm_client/app/components/common/f
         TipAttributeDirectivesModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
-        CountryCodeFindFormModule,
+        CountryCodeFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         DxCheckBoxModule,

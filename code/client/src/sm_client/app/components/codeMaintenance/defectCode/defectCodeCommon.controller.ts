@@ -10,7 +10,7 @@ import BaseComponentController from '../../baseComponent.controller';
 import { showModal } from '../../../utils/htmlComponentUtils';
 
 export class DefectCodeCommonController extends BaseComponentController {
-    domain: DefectCodeDomain,
+    domain: DefectCodeDomain;
     navigationService: NavigationService;
 
     constructor(name: string, angularDataService: AngularDataService, navigationService : NavigationService, defectCodeDomain: DefectCodeDomain, tipSharedService: TipSharedService, private router: Router) {

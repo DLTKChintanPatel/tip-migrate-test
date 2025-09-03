@@ -28,15 +28,15 @@ import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPaste
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         FormsModule,
-        SkillLevelFindFormComponent,
+        SkillLevelFindFormComponent;
         PersonnelIdFindFormComponent
     ]     
 })
 
 export class TmCourseTemplateCourse extends TmCourseTemplateCommonController implements OnInit, OnDestroy, AfterViewInit {
     memoText: string = null;
-    trainingMethodList: string[],
-    roomSetupList: string[],
+    trainingMethodList: string[];
+    roomSetupList: string[];
     followUpFrequencyList: string[];
 
     skillLevelFindForm = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();

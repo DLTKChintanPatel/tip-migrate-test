@@ -28,8 +28,8 @@ isActiveRecord?: boolean;
 }
 
 export interface CustomElementDTOExt extends CustomElementDTO {
-    moduleName?: string,
-    loginId?: string,
+    moduleName?: string;
+    loginId?: string;
     isVisible?: boolean,
     canDelete?: boolean
 }
@@ -39,34 +39,34 @@ export interface CustomElementDTOExt extends CustomElementDTO {
 })
 
 export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDomainEvents, any>  implements DomainInterface {
-    modifiedCritRecord: any,
-    riSetup: RiSetup,
-    queryObject: RiCommonCritQueryRequestDTO,
-    allAttachmentBarComponents: TipAttachmentBarComponent[],
-    recordModified: boolean,
-    newQueryExecuted: boolean,
-    createNewDisable: boolean,
-    deleteDisable: boolean,
-    saveDataDisable: boolean,
-    recordCreationInProcess: boolean,
-    criteriaGridData: ExtendedRiCommCrit[],
-    selectedListRow: ExtendedRiCommCrit,
-    originalRecord: ExtendedRiCommCrit,
-    currentCritRecordIndex: number,
-    currentRecordIndex: number,
-    currentGridResults: ExtendedRiCommCrit[],
-    segmentRecord: CustomElementDTOExt,
-    customDataEdited: boolean,
-    gridSettings: any,
-	requiredToolsList: RiCritRequiredTools[],
-	recordModfied: boolean,
-	accessType: string,
-	headerDisable: boolean,
-	includeChildBu: boolean,
-    businessUnit: string,
-    instructionAttachmentBar: TipAttachmentBarComponent,
-    dmTemplateAttachmentBar: TipAttachmentBarComponent,
-    visibleAttachmentBar: TipAttachmentBarComponent,
+    modifiedCritRecord: any;
+    riSetup: RiSetup;
+    queryObject: RiCommonCritQueryRequestDTO;
+    allAttachmentBarComponents: TipAttachmentBarComponent[];
+    recordModified: boolean;
+    newQueryExecuted: boolean;
+    createNewDisable: boolean;
+    deleteDisable: boolean;
+    saveDataDisable: boolean;
+    recordCreationInProcess: boolean;
+    criteriaGridData: ExtendedRiCommCrit[];
+    selectedListRow: ExtendedRiCommCrit;
+    originalRecord: ExtendedRiCommCrit;
+    currentCritRecordIndex: number;
+    currentRecordIndex: number;
+    currentGridResults: ExtendedRiCommCrit[];
+    segmentRecord: CustomElementDTOExt;
+    customDataEdited: boolean;
+    gridSettings: any;
+	requiredToolsList: RiCritRequiredTools[];
+	recordModfied: boolean;
+	accessType: string;
+	headerDisable: boolean;
+	includeChildBu: boolean;
+    businessUnit: string;
+    instructionAttachmentBar: TipAttachmentBarComponent;
+    dmTemplateAttachmentBar: TipAttachmentBarComponent;
+    visibleAttachmentBar: TipAttachmentBarComponent;
     isReactivatingRecord: boolean;
 
     constructor () {

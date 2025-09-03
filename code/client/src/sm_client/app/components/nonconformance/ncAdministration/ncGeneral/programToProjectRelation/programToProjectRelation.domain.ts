@@ -16,23 +16,23 @@ export type ProgramToProjectRelationDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class ProgramToProjectRelationDomain extends EventQueueService<ProgramToProjectRelationDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, ProgramToProjectRelationDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (TempEmptyModel) [],
-    recordEdited: boolean,
-    currentSelectedRecord: TempEmptyModel,
+    recordEdited: boolean;
+    currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: ProgramToProjectRelationQuery; //Add properties, or create a separate type for queryData;
-    userData: ProgramToProjectRelationQuery,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    programProjectData: ProgramProjectRelDTO[],
-    usingChildren: boolean,
+    userData: ProgramToProjectRelationQuery;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    programProjectData: ProgramProjectRelDTO[];
+    usingChildren: boolean;
     screenIsViewOnly: boolean;
 
     constructor () {
@@ -81,8 +81,8 @@ export class ProgramToProjectRelationDomain extends EventQueueService<ProgramToP
     clear () {
         this.clearQueryData();
         this.userData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             programCode: null
         };
         this.recordEdited = false;
@@ -189,7 +189,7 @@ export class ProgramToProjectRelationDomain extends EventQueueService<ProgramToP
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             programCode: null
         };

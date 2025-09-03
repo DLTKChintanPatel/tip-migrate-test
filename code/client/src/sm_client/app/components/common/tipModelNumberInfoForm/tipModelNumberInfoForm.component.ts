@@ -11,15 +11,15 @@ import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/g
   templateUrl: './tipModelNumberInfoForm.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class TipModelNumberInfoFormComponent implements OnInit, AfterViewInit {
   @Input() lang: any; 
   @ViewChild('modelNumberInfoModal', { static: false }) modelNumberInfoModal: ElementRef;
-  loginIdListGridConfig: any,
-  loginIdListGridContainer: string,
+  loginIdListGridConfig: any;
+  loginIdListGridContainer: string;
   modelNumberInfo: ModelNumberInfoResponseDTO;
 
   constructor() { 

@@ -8,7 +8,7 @@ import {TransactionLog} from './transactionLog.component';
 
   name: "app.accesscontrol.transactionlog",
   url: "/transactionlog",
-  component: TransactionLog,
+  component: TransactionLog;
   abstract: true
 };*/
 

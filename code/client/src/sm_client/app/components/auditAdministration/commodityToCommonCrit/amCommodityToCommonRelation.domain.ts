@@ -11,20 +11,20 @@ export type AmCommodityToCommonRealtionDomainEventTypes = DomainEventTypes | 'CO
 
 @Injectable({ providedIn: 'root' })
 export class AmCommodityToCommonRealtionDomain extends EventQueueService<AmCommodityToCommonRealtionDomainEventTypes, any> implements DomainInterface{
-    businessUnit: string,
-    commodityGridState: any,
-    commodityCritList: any[],
-    commodityList: any[],
-    commodityListForUI: GCommCode[],
-    currentCommodityCodeData: GCommCode,
-    currentCommodityRecordIndex: number,
-    currentRecordIndex: number,
-    dataGrid: GridComponent,
-    mapSource: any,
+    businessUnit: string;
+    commodityGridState: any;
+    commodityCritList: any[];
+    commodityList: any[];
+    commodityListForUI: GCommCode[];
+    currentCommodityCodeData: GCommCode;
+    currentCommodityRecordIndex: number;
+    currentRecordIndex: number;
+    dataGrid: GridComponent;
+    mapSource: any;
     memoMap: Map<any, any>;
-    readOnly: boolean,
-    recordEdited: boolean,
-    usingChildren: boolean,
+    readOnly: boolean;
+    recordEdited: boolean;
+    usingChildren: boolean;
     viewOnly: boolean;
     
     constructor() {

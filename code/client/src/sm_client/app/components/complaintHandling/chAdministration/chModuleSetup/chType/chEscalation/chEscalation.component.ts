@@ -17,12 +17,12 @@ import * as lodash from 'lodash';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         NotificationTemplateFindFormComponent
     ]    
 })
 export class ChEscalationComponent extends ChTypeCommonController implements OnInit, OnDestroy {
-    dataField: string,
+    dataField: string;
     moduleType: string;
 
     notificationTemplateFindFormComponent = new LazyLoadedChildHelper<NotificationTemplateFindFormComponent>();

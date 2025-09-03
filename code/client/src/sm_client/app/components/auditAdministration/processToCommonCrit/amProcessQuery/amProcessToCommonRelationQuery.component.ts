@@ -26,16 +26,16 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     FormsModule,
     CommonModule,
     DxCheckBoxModule,
-    GenericCodeMaintenanceQueryComponent,
+    GenericCodeMaintenanceQueryComponent;
     GenericCodeMaintenanceQueryButtonRowComponent
   ]
   })
 export class ProcessToCommonRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
-    processToCommonRelationQueryService: AmProcessToCommonRelationQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: AmProcessToCommonRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    processToCommonRelationQueryService: AmProcessToCommonRelationQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AmProcessToCommonRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;

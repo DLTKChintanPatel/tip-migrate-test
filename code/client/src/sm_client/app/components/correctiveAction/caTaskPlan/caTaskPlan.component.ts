@@ -55,16 +55,16 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
         TipAttachmentBarComponent,
         TipZoomMemoFormComponent,
         DxHtmlEditorModule,
-        GridComponent,
+        GridComponent;
         FormsModule
     ]    
 })
 export class CaTaskPlanComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
-	stateName: string,
+	stateName: string;
 	fromState: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any,
-	caRecord: ExtendedCaRecord,
+	stateParams: any;
+	caRecord: ExtendedCaRecord;
 	canEditWithoutReverse: boolean = false;
 	canEditThisStatus: boolean = false;
 	mapSource: DataSource;
@@ -74,34 +74,34 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	taskPlanTemplateUpperGridContainer: string = 'taskPlanTemplateUpperGridContainer';
 	taskPlanTemplateLowerGridContainer: string = 'taskPlanTemplateLowerGridContainer';
 	caTaskPlanGridGenericName: string = 'cataskplan';
-	gridCanEdit: boolean,
-	recordIsViewOnly: boolean,
-	screenReadOnly: boolean,
+	gridCanEdit: boolean;
+	recordIsViewOnly: boolean;
+	screenReadOnly: boolean;
 	selectTask: boolean = false;
-	taskPlanTemplates: CaTaskPlanTemplateResponseDTO[],
-	taskPlanTemplateLower: CaTaskPlanTemplateLower[],
-	taskPlanTemplateUpperGridConfig: TipGridConfig<CaTaskPlanTemplateResponseDTO>,
-	taskPlanTemplateLowerGridConfig: TipGridConfig<CaTaskPlanTemplateLower>,
-	caTaskTemplateCodeText: string,
-	caTaskCodeText: string,
-	zoomElement: TipQaUiElement,
-	caCodesGridData: GCaCode[],
-	caTCodesGridConfig: TipGridConfig<GCaCode>,
-	gridKey: CaTaskPlanDTO,
-	caTaskPlanGridHelper: GridHelper,
-	capaAttachSettings: TipAttachmentSettings,
-	followUpAttachSettings: TipAttachmentSettings,
-	taskElement: TipQaUiElement,
-	followElement: TipQaUiElement,
-	currentLetter: string,
-	caTaskPlanGridConfig: TipGridConfig<CaTaskPlanDTO>,
-	caCodesGridConfig: TipGridConfig<GCaCode>,
+	taskPlanTemplates: CaTaskPlanTemplateResponseDTO[];
+	taskPlanTemplateLower: CaTaskPlanTemplateLower[];
+	taskPlanTemplateUpperGridConfig: TipGridConfig<CaTaskPlanTemplateResponseDTO>;
+	taskPlanTemplateLowerGridConfig: TipGridConfig<CaTaskPlanTemplateLower>;
+	caTaskTemplateCodeText: string;
+	caTaskCodeText: string;
+	zoomElement: TipQaUiElement;
+	caCodesGridData: GCaCode[];
+	caTCodesGridConfig: TipGridConfig<GCaCode>;
+	gridKey: CaTaskPlanDTO;
+	caTaskPlanGridHelper: GridHelper;
+	capaAttachSettings: TipAttachmentSettings;
+	followUpAttachSettings: TipAttachmentSettings;
+	taskElement: TipQaUiElement;
+	followElement: TipQaUiElement;
+	currentLetter: string;
+	caTaskPlanGridConfig: TipGridConfig<CaTaskPlanDTO>;
+	caCodesGridConfig: TipGridConfig<GCaCode>;
 	taskPlanAttachmentBarComponents: TipAttachmentBarComponent[] = [];
 	letterList: { letter: string }[];
-	followupText: string,
-	taskPlanText: string,
-	caTaskPlanGridData: CaTaskPlanDTO[],
-	currentGridResults: CaTaskPlanDTO[],
+	followupText: string;
+	taskPlanText: string;
+	caTaskPlanGridData: CaTaskPlanDTO[];
+	currentGridResults: CaTaskPlanDTO[];
 	validFail: boolean;
 
 	canAddFollowupComments: boolean = true;
@@ -110,30 +110,30 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	isDataValid: boolean = false;
 	isModified?: boolean = false;
 	caTaskPlanSaved?: boolean = false;
-	savedDataWarningMsgs: any[],
-	thisContext: any,
+	savedDataWarningMsgs: any[];
+	thisContext: any;
 	lookUp: {};
-	caRecordOrig: ExtendedCaRecord,
-	standardTextModalValue: string,
-	changeDetectorRef: ChangeDetectorRef,
-	continueWithoutSaving: boolean,
-	caLineItemOrig: CaLineItem,
-	caData: CaData,
+	caRecordOrig: ExtendedCaRecord;
+	standardTextModalValue: string;
+	changeDetectorRef: ChangeDetectorRef;
+	continueWithoutSaving: boolean;
+	caLineItemOrig: CaLineItem;
+	caData: CaData;
 	updateHeader: boolean = true;
-	targetRow: null,
-	caRowData: any,
-	selectedRowIndex: number,
+	targetRow: null;
+	caRowData: any;
+	selectedRowIndex: number;
 	taskPlanTextChanged: boolean = false;
 	followUpTextChanged: boolean = false;
-	canEditTextBox: boolean,
-    taskPlanGridDataCopy: CaTaskPlanDTO[],
-	reasonDateExtended: string,
-	dateExtendedRecordIndex: number,
-    hideLoadPanel: boolean,
-    cleanUp: boolean,
-    isSaveButtonClicked: boolean,
-	isSelectionForceChanged: boolean,
-	islastSelectedTypeOpen: boolean,
+	canEditTextBox: boolean;
+    taskPlanGridDataCopy: CaTaskPlanDTO[];
+	reasonDateExtended: string;
+	dateExtendedRecordIndex: number;
+    hideLoadPanel: boolean;
+    cleanUp: boolean;
+    isSaveButtonClicked: boolean;
+	isSelectionForceChanged: boolean;
+	islastSelectedTypeOpen: boolean;
 	editableColumns: string[] = [];
 
 	@ViewChild('caTaskPlanGrid') caTaskPlanGrid: GridComponent;
@@ -345,7 +345,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	getTaskPlanGridConfig(): TipGridConfig<CaTaskPlanDTO> {
 		const params: TaskPlanUtilParamsType<CaTaskPlanComponent> = {
-			parentComponent: this,
+			parentComponent: this;
 			module: "CA",
 			container: this.caTaskPlanGridContainer,
 			gridCanEdit: this.gridCanEdit,

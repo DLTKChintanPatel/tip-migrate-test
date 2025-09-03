@@ -17,13 +17,13 @@ import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoReq
 	templateUrl: './ipTypeParamsReportSetup.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxHtmlEditorModule,        FormsModule
     ]    
   })
 export class IpTypeParamsReportSetup extends IpTypeParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: IpTypeParamsDomain,
-    reportHeaderCommentsText: string,
+    domain: IpTypeParamsDomain;
+    reportHeaderCommentsText: string;
     reportFooterCommentsText: string;
     @ViewChild("reportHeaderComments") reportHeaderComments: DxHtmlEditorComponent;
     @ViewChild("reportFooterComments") reportFooterComments: DxHtmlEditorComponent;

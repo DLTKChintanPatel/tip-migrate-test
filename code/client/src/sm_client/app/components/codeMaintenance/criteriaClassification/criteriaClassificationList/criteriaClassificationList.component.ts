@@ -25,21 +25,21 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         GridComponent
     ]
 })
 export class CriteriaClassificationList extends CriteriaClassificationCommonController implements OnInit, OnDestroy {
    
-    criteriaClassificationListService: CriteriaClassificationListService,
-    criteriaClassificationGridContainer: string,
-    criteriaClassificationListGridGenericName: string,
+    criteriaClassificationListService: CriteriaClassificationListService;
+    criteriaClassificationGridContainer: string;
+    criteriaClassificationListGridGenericName: string;
     criteriaClassificationListGridData: GClassCode[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    criteriaClassificationGridConfig: TipGridConfig<any>,
-    criteriaClassificationGridHelper: GridHelper,
-    domain: CriteriaClassificationDomain,
-    criteriaClassificationGridDataSource: any,
+    criteriaClassificationGridConfig: TipGridConfig<any>;
+    criteriaClassificationGridHelper: GridHelper;
+    domain: CriteriaClassificationDomain;
+    criteriaClassificationGridDataSource: any;
     firstLoad: boolean;
 
     constructor(criteriaClassificationListService: CriteriaClassificationListService, angularDataService: AngularDataService, criteriaClassificationdomain: CriteriaClassificationDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, private router: Router) {

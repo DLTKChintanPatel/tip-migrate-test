@@ -36,23 +36,23 @@ import * as lodash from 'lodash';
         FormsModule,
         GridComponent,
         TipInfoDrilldownComponent,
-        DataSegmentFindFormComponent,
+        DataSegmentFindFormComponent;
         TipAttachmentBarComponent
     ]
 })
 export class SmStatusUpdateComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    smSupStatusGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    smSupStatusGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    smSupStatusGridConfig: TipGridConfig<any>,
-    smSupStatusGridHelper: GridHelper,
-    smSupplierStatusGridData: SupplierStatusDTO[],
-    suppliermasterSelectedRow: any,
-    statusCodes: SrValidStatus[],
-    userCanEdit: boolean,
-    isSmStatusUpdateViewOnly: boolean,
+    smSupStatusGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    smSupStatusGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    smSupStatusGridConfig: TipGridConfig<any>;
+    smSupStatusGridHelper: GridHelper;
+    smSupplierStatusGridData: SupplierStatusDTO[];
+    suppliermasterSelectedRow: any;
+    statusCodes: SrValidStatus[];
+    userCanEdit: boolean;
+    isSmStatusUpdateViewOnly: boolean;
     gridCanEdit: boolean;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    statusToBeSaved: SupplierStatusDTO,
+    statusToBeSaved: SupplierStatusDTO;
     originalGridData: SupplierStatusDTO[];
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);

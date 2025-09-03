@@ -20,16 +20,16 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
     ]
   })
 export class PotentialAreasOfImpact extends BaseComponentController implements OnInit, OnDestroy{
-    potentialAreasOfImpactService: PotentialAreasOfImpactService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: PotentialAreasOfImpactDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    potentialAreasOfImpactService: PotentialAreasOfImpactService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: PotentialAreasOfImpactDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

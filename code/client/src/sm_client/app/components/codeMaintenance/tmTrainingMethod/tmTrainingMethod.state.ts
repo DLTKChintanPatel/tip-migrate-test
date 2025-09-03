@@ -8,7 +8,7 @@ import {TmTrainingMethod} from './tmTrainingMethod.component';
 
   name: "app.codemaintenance.tmtrainingmethod",
   url: "/tmtrainingmethod",
-  component: TmTrainingMethod,
+  component: TmTrainingMethod;
   abstract: true
 };*/
 

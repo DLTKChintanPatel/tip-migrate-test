@@ -8,7 +8,7 @@ import { PlanningType }  from './planningType.component';
 
   name: "app.masterdata.planningtype",
   url: "/planningtype",
-  component: PlanningType,
+  component: PlanningType;
   abstract: true
 };*/
 

@@ -20,17 +20,17 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent;
     GenericCodeMaintenanceTabsComponent
   ]
     
   })
 export class ConsumableInventory extends BaseComponentController implements OnInit, OnDestroy{
-    consumableInventoryService: ConsumableInventoryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ConsumableInventoryDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    consumableInventoryService: ConsumableInventoryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ConsumableInventoryDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

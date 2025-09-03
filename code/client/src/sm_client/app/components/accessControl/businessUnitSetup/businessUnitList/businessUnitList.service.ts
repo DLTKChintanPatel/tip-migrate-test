@@ -18,7 +18,7 @@ export class BusinessUnitListService {
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT,
                 allowReordering: false
-            },
+            };
             {
                 id: 'parentBu',
                 alignment: 'center',

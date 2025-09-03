@@ -8,7 +8,7 @@ import { CaCauseCorrectiveActionComponent } from "./caCauseCorrectiveAction.comp
 
   name: "app.correctiveaction.cacausecorrectiveaction",
   url: "/cacausecorrectiveaction",
-  component: CaCauseCorrectiveActionComponent,
+  component: CaCauseCorrectiveActionComponent;
   params: {
     "caTaskPlanSaved":	null,
     "autoDisplayPopup82": false

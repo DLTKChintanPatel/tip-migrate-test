@@ -8,7 +8,7 @@ import { BusinessUnitLetterDistributionComponent } from "./businessUnitLetterDis
 
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitletterdistribution',
     url: '/businessunitletterdistribution',
-    component: BusinessUnitLetterDistributionComponent,
+    component: BusinessUnitLetterDistributionComponent;
     abstract: true
 }*/
 

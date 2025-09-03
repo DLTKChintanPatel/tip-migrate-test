@@ -8,7 +8,7 @@ import { LocationToFactoryRelationComponent } from "./locationToFactoryRelation.
 
   name: "app.locationtofactoryrelation",
   url: "/locationtofactoryrelation",
-  component: LocationToFactoryRelationComponent,
+  component: LocationToFactoryRelationComponent;
   abstract: true
 };*/
 

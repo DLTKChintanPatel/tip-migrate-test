@@ -9,7 +9,7 @@ import { EmailIntegrationEscalationComponent } from "./emailIntegrationEscalatio
 
     name: 'app.accesscontrol.businessunitsetup.businessunitcronscheduler.businessunitemailintegration.emailintegrationescalation',
     url: '/emailintegrationescalation',
-    component: EmailIntegrationEscalationComponent,
+    component: EmailIntegrationEscalationComponent;
     abstract: true
 }*/
 

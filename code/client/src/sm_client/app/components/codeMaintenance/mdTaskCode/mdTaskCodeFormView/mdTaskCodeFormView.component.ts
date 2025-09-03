@@ -33,19 +33,19 @@ import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
     CommonModule,
-    TipAttachmentBarComponent,
+    TipAttachmentBarComponent;
     DxHtmlEditorModule
   ]
 })
 export class MdTaskCodeFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    mdTaskCodeFormViewService: MdTaskCodeFormViewService,
-    angularDataService: AngularDataService,
-    domain: MdTaskCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newMdTaskCodeRecord: any,
-    record: GTaskCode,
-    vari: any[],
+    mdTaskCodeFormViewService: MdTaskCodeFormViewService;
+    angularDataService: AngularDataService;
+    domain: MdTaskCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newMdTaskCodeRecord: any;
+    record: GTaskCode;
+    vari: any[];
     readOnly: boolean;
     tasksAttachSettings?: TipAttachmentSettings;
 
@@ -56,8 +56,8 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
     memoText?: string;
     dateModified: Date;
     prevMemoText?: string;
-    memoTextEdited: boolean,
-    memoLoading: boolean,
+    memoTextEdited: boolean;
+    memoLoading: boolean;
     commentChanged: boolean;
     constructor(mdTaskCodeFormViewService: MdTaskCodeFormViewService, angularDataService: AngularDataService,
         mdTaskCodeDomain: MdTaskCodeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -264,10 +264,10 @@ export class MdTaskCodeFormView extends BaseComponentController implements OnIni
         this.tasksAttachSettings = {
             isViewOnly:          this.readOnly || this.domain.currentSelectedRecord?.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit,
             moduleType: "G",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: true,
+            canInsertAttachment: true;
+            maxAttachmentSize:  0;
+            allowProprietary: false;
+            canShowProprietary: true;
             businessUnit:        lodash.get(this.record, 'businessUnit', ''),
             attachmentGrp:       lodash.get(this.record, 'attachGrpTaskPlan', 0),
             viewingDoc: false

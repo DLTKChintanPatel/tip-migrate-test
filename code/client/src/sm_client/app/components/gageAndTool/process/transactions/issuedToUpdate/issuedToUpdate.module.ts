@@ -30,7 +30,7 @@ import { DxHtmlEditorModule } from 'devextreme-angular';
         WorkCenterFindFormModule,
         ProgramFindFormModule,
         DxHtmlEditorModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         IssuedToUpdate]
 })
 export class IssuedToUpdateModule {}

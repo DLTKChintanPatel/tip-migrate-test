@@ -69,7 +69,7 @@ interface LooseObject {
         PartNumberFindFormComponent,
         TipAdminUiDrawerComponent,
         TipAttachmentBarComponent,
-        WorkOrderFindFormComponent,
+        WorkOrderFindFormComponent;
         SerialAssignFindFormComponent
     ]
 })
@@ -77,23 +77,23 @@ interface LooseObject {
 export class LogEventsViewEventComponent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     logEventsViewEventService !: LogEventsViewEventService;
     angularDataService !: AngularDataService;
-    vari: any[],
-    domain: LogEventsDomain,
+    vari: any[];
+    domain: LogEventsDomain;
     navigationService: NavigationService;
 
-    isFromUIConfig: boolean,
-    uiconfigdomain: EventsDomain,
-    dataLoading: boolean,
-    eventRecord: SnEvent,
-    customElementData: any,
-    stateParams: any,
-    stateName: string,
-    eventsDomain: EventsDomain,
-    recordViewOnly: boolean,
+    isFromUIConfig: boolean;
+    uiconfigdomain: EventsDomain;
+    dataLoading: boolean;
+    eventRecord: SnEvent;
+    customElementData: any;
+    stateParams: any;
+    stateName: string;
+    eventsDomain: EventsDomain;
+    recordViewOnly: boolean;
     record: SnLogEventDTO = {};
 
     @ViewChild("commentsTextUiConfig") commentsTextUiConfig: DxHtmlEditorComponent;
-    isScreenReadOnly: boolean,
+    isScreenReadOnly: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     generalView: TipQaUiElement[] = [];
 
@@ -104,23 +104,23 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     @ViewChild('infoModal', {static: false}) infoModal: ElementRef;
     @ViewChild('eventDetails', {static: false}) eventDetails: ElementRef;
 
-    lockTraceability: boolean,
-    hasCustomElement: boolean,
-    isCustomElementUpdated: boolean,
+    lockTraceability: boolean;
+    hasCustomElement: boolean;
+    isCustomElementUpdated: boolean;
     validCustomaData: boolean;
 
     adminDrawerView: TipQaUiElement[] = [];
-    displayErrorMessage: any,
-    customDataDivArray: any[],
-    receiving: boolean,
-    sortableOptionsAdminDrawer: TipUiSortableOptions,
-    sortableOptionsGeneralView: TipUiSortableOptions,
-    commentsAttachSettings: TipAttachmentSettings,
+    displayErrorMessage: any;
+    customDataDivArray: any[];
+    receiving: boolean;
+    sortableOptionsAdminDrawer: TipUiSortableOptions;
+    sortableOptionsGeneralView: TipUiSortableOptions;
+    commentsAttachSettings: TipAttachmentSettings;
     commentsText: string;
 
-    saveCustomDataFromOtherModule: boolean,
-    allAttachmentBarSettings: TipAttachmentSettings[],
-    standalone: boolean;
+    saveCustomDataFromOtherModule: boolean;
+    allAttachmentBarSettings: TipAttachmentSettings[];
+    standalone: boolean,
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(e: WorkOrderFindFormComponent) {

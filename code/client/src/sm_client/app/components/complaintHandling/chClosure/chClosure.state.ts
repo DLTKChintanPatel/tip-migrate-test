@@ -8,7 +8,7 @@ import { ChClosureComponent } from "./chClosure.component";
 
   name: "app.complainthandling.chclosure",
   url: "/chclosure",
-  component: ChClosureComponent,
+  component: ChClosureComponent;
   params: {
     "autoDisplayPopup83": false
   }

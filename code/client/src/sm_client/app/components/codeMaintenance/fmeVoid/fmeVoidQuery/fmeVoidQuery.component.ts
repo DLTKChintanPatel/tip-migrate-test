@@ -21,21 +21,21 @@ import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/
 	templateUrl: './fmeVoidQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
 export class FmeVoidQuery extends BaseComponentController implements OnInit, OnDestroy {
-    fmeVoidQueryService: FmeVoidQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: FmeVoidDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    fmeVoidQueryService: FmeVoidQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: FmeVoidDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    query: any,
-    lookUpUIElementById: any,
+    query: any;
+    lookUpUIElementById: any;
     criticalView: TipQaUiElement[];
 
     constructor(fmeVoidQueryService: FmeVoidQueryService, angularDataService: AngularDataService, fmeVoidDomain: FmeVoidDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, private router: Router) {

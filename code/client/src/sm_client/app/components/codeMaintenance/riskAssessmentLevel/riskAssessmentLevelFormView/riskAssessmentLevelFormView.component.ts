@@ -17,19 +17,19 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './riskAssessmentLevelFormView.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ],  })
 export class RiskAssessmentLevelFormView extends RiskAssessmentLevelCommonController implements OnInit, OnDestroy {
-    riskAssessmentLevelFormViewService: RiskAssessmentLevelFormViewService,
-    dataSerice: AngularDataService,
-    domain: RiskAssessmentLevelDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    redirectToState: string,
-    segmentRecord: GRiskAssessmentLevel,
-    screenIsViewOnly: boolean,
-    isNew: any,
+    riskAssessmentLevelFormViewService: RiskAssessmentLevelFormViewService;
+    dataSerice: AngularDataService;
+    domain: RiskAssessmentLevelDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    redirectToState: string;
+    segmentRecord: GRiskAssessmentLevel;
+    screenIsViewOnly: boolean;
+    isNew: any;
     dataChanged: boolean;
 
     constructor(riskAssessmentLevelFormViewService: RiskAssessmentLevelFormViewService, angularDataService: AngularDataService, riskAssessmentLevelDomain: RiskAssessmentLevelDomain,

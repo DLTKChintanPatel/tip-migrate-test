@@ -18,17 +18,17 @@ import { TaskCodeUpdateRequestDTO } from 'src/sm_client/app/common/dataservice/d
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ],  })
  export class TaskCode extends TaskCodeCommonController implements OnInit, OnDestroy {
    
-    domain: TaskCodeDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    userData: any,
+    domain: TaskCodeDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    userData: any;
     taskCodeService: TaskCodeService;
    
     constructor(taskCodeService: TaskCodeService, angularDataService: AngularDataService, taskCodeDomain: TaskCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService) {

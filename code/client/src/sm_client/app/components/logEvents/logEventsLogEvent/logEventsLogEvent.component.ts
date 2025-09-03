@@ -27,7 +27,7 @@ import {Column} from "devextreme/ui/data_grid";
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,
+        GridComponent;
         FormsModule
     ]
 })
@@ -35,7 +35,7 @@ import {Column} from "devextreme/ui/data_grid";
 export class LogEventsLogEvent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit  {
     logEventsLogEventService !: LogEventsLogEventService;
     domain !: LogEventsDomain;
-    vari: any[],
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<SnLogEventDTO> = {};
     logEventsGridSettings: any;
 
@@ -260,7 +260,7 @@ export class LogEventsLogEvent extends LogEventsCommonController implements OnIn
             superOnContentReady(e);
             if (this.domain.originalLogEventGridData.length > 0) {
                 this.gridInfo.gridDataSource.initializeSelectionOnContentReady(e.component, {
-                    forceSelection: true,
+                    forceSelection: true;
                     changeRecordSelection: this.changeSelectedRow.bind(this)
                 })
                 this.gridInfo.gridDataSource.applyFilterAndSortingChanges(e.component, {

@@ -8,7 +8,7 @@ import {AssetLimitation} from './assetLimitation.component';
 
   name: "app.codemaintenance.assetlimitation",
   url: "/assetlimitation",
-  component: AssetLimitation,
+  component: AssetLimitation;
   abstract: true
 };*/
 

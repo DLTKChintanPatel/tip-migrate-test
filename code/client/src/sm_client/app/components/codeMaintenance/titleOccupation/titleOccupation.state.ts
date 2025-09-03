@@ -8,7 +8,7 @@ import {TitleOccupation} from './titleOccupation.component';
 
   name: "app.codemaintenance.titleoccupation",
   url: "/titleoccupation",
-  component: TitleOccupation,
+  component: TitleOccupation;
   abstract: true
 };*/
 

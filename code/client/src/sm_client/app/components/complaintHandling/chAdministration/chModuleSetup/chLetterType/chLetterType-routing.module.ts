@@ -22,7 +22,7 @@ import { ChLetterTypeList } from './chLetterTypeList/chLetterTypeList.component'
 const routes: Routes = [
   {
     path: '',
-    component: ChLetterTypeComponent,
+    component: ChLetterTypeComponent;
     children: [
       {
         path: '',
@@ -31,7 +31,7 @@ const routes: Routes = [
       },
       {
         path: 'closing',
-        component: ChLetterTypeClosing,
+        component: ChLetterTypeClosing;
         data: { 
           title: 'Letter Type Closing',
           breadcrumb: 'Closing'
@@ -39,7 +39,7 @@ const routes: Routes = [
       },
       {
         path: 'introduction',
-        component: ChLetterTypeIntroduction,
+        component: ChLetterTypeIntroduction;
         data: { 
           title: 'Letter Type Introduction',
           breadcrumb: 'Introduction'
@@ -47,7 +47,7 @@ const routes: Routes = [
       },
       {
         path: 'general',
-        component: ChLetterTypeGeneral,
+        component: ChLetterTypeGeneral;
         data: { 
           title: 'Letter Type General',
           breadcrumb: 'General'
@@ -55,7 +55,7 @@ const routes: Routes = [
       },
       {
         path: 'list',
-        component: ChLetterTypeList,
+        component: ChLetterTypeList;
         data: { 
           title: 'Letter Type List',
           breadcrumb: 'List'

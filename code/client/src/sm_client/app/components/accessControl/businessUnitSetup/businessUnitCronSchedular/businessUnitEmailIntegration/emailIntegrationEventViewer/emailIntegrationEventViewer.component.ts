@@ -33,26 +33,26 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         FormsModule,
-        GridComponent,
+        GridComponent;
         TipDateFieldModule
     ]    
 })
 export class EmailIntegrationEventViewerComponent extends BusinessUnitEmailIntegrationCommonController
 implements OnInit, AfterViewInit, OnDestroy {
 
-    recordEdited: boolean,
-    queryData: AgentInfoDTO,
-    TEmailOptions: TEmailOptions,
-    agentInfoListEmail: AgentInfoDTO,
-    OriginalTEmailOptions: TEmailOptions,
-    agentServerList: string[],
-    eventViewerEmailRecords: GEmailMsgWeb[],
-    modalMessageText: string,
-    eventViewerEmailRecordGridContainer: string,
+    recordEdited: boolean;
+    queryData: AgentInfoDTO;
+    TEmailOptions: TEmailOptions;
+    agentInfoListEmail: AgentInfoDTO;
+    OriginalTEmailOptions: TEmailOptions;
+    agentServerList: string[];
+    eventViewerEmailRecords: GEmailMsgWeb[];
+    modalMessageText: string;
+    eventViewerEmailRecordGridContainer: string;
     currentSelectedMsg: GEmailMsgWebExt = {};
-    eventViewerEmailRecordGenericName: string,
-    screenIsViewOnly: boolean,
-    eventViewerEmailRecordGridConfig: TipGridConfig<GEmailMsgWeb>,
+    eventViewerEmailRecordGenericName: string;
+    screenIsViewOnly: boolean;
+    eventViewerEmailRecordGridConfig: TipGridConfig<GEmailMsgWeb>;
     gridHelper: GridHelper;
 
     @ViewChild(GridComponent) gridComponent: GridComponent;

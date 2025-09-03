@@ -9,7 +9,7 @@ import { TransferComponent } from "./transfer.component";
 
   name: "app.transfer",
   url: "/transfer",
-  component: TransferComponent,
+  component: TransferComponent;
   params: {
     "state":  null,
     "module":   null,

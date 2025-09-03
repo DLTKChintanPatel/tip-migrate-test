@@ -122,37 +122,37 @@ export enum CommentsType {
     MFG_PLAN_COMMENTS = 'mfgPlanComments'
 }
 export class ShopFloorExecutionCommonController extends BaseComponentController {
-    messageDialogBoxService: MessageDialogBoxService,
-    angularDataService: AngularDataService,
-    isStepAlreadyReversedFromComplete: boolean,
-    ignoreActionItemValidationWhenCompleting: boolean,
-    allShopToolsGridData: SFEToolUsageDTO[],
-    critReqToolListingData: OpCritRequiredToolsExtended[],
-    enableCustomDataCapture: boolean,
-    customDataCaptureView: SfeTipQaUiElement[],
-    customDataCalculationElements: SfeTipQaUiElement[],
-    customDataCaptureInstView: SfeTipQaUiElement[],
-    pieceLevelDataCaptureView: SfeTipQaUiElement[],
-    recordIsViewOnly: boolean,
+    messageDialogBoxService: MessageDialogBoxService;
+    angularDataService: AngularDataService;
+    isStepAlreadyReversedFromComplete: boolean;
+    ignoreActionItemValidationWhenCompleting: boolean;
+    allShopToolsGridData: SFEToolUsageDTO[];
+    critReqToolListingData: OpCritRequiredToolsExtended[];
+    enableCustomDataCapture: boolean;
+    customDataCaptureView: SfeTipQaUiElement[];
+    customDataCalculationElements: SfeTipQaUiElement[];
+    customDataCaptureInstView: SfeTipQaUiElement[];
+    pieceLevelDataCaptureView: SfeTipQaUiElement[];
+    recordIsViewOnly: boolean;
     multiSelectedStepsForOperations: ShopFloorWorkOrderStep[] = [];
     completedSteps: ShopFloorWorkOrderStep[] = [];
     customElementData: {[key: string]: any;};
-    isCustomElementEdited: boolean,
+    isCustomElementEdited: boolean;
     editCustomDataRow: Map<number, boolean>;
-    pieceLevelDataToDelete: any[],
-    ovenAutoclaveModalInput: string,
-    timeControlledElementForOvenAutoclave: SfeTipQaUiElement,
-    currentElement: SfeTipQaUiElement,
-    currentElementRecord: SfeTipQaUiElement,
-    fromStartTimeStamp: boolean,
-    invItemNumberMultipleSelectGridConfig: TipGridConfig<MaterialAllocationDTO>,
-    currentInvItemNumberSelectedRecord: MaterialAllocationDTO,
+    pieceLevelDataToDelete: any[];
+    ovenAutoclaveModalInput: string;
+    timeControlledElementForOvenAutoclave: SfeTipQaUiElement;
+    currentElement: SfeTipQaUiElement;
+    currentElementRecord: SfeTipQaUiElement;
+    fromStartTimeStamp: boolean;
+    invItemNumberMultipleSelectGridConfig: TipGridConfig<MaterialAllocationDTO>;
+    currentInvItemNumberSelectedRecord: MaterialAllocationDTO;
     customElementMaterialAllocation: Map<TipQaUiElementId, MaterialAllocationDTO[]> = new Map();
     timeLapseInfoGridDataCollection: Map<TipQaUiElementId, any>;
     materialExpirSupOverrides: MaterialExpirSupOverrideDTO[] = [];
-    showActiveCustomElementValue: boolean,
-    customElementsDataFromDb: SnCustomData[],
-    pieceLevelElementsGridData: any,
+    showActiveCustomElementValue: boolean;
+    customElementsDataFromDb: SnCustomData[];
+    pieceLevelElementsGridData: any;
     elementMap: Map<TipQaUiElementId, SfeTipQaUiElement>;
     elementIdtoCustomElement: Map<number, number>;
     currentSnCustomData: Map<TipQaUiElementId, SnCustDataCalcHistDTO>;
@@ -161,138 +161,138 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     customDataCalcGridData: Map<TipQaUiElementId, any[]>;
     currentCustomGrid: Map<TipQaUiElementId, any[]>;
     numOfCustomRows: Map<TipQaUiElementId, number>;
-    recordAssetSavedData: SnAssetCustomData[],
-    elementIdSn: number,
+    recordAssetSavedData: SnAssetCustomData[];
+    elementIdSn: number;
     deletedMaterialAllocation: Map<number, any[]>;
-    customDataCalcIndex: number,
-    notificationService: NotificationService,
-    preventReload: boolean,
-    currentBatchNumber: string,
+    customDataCalcIndex: number;
+    notificationService: NotificationService;
+    preventReload: boolean;
+    currentBatchNumber: string;
     waitingBatchInfo: {"groupManagementInfo": OperationStepBatchDTO, "promise": Promise<void>}[];
     machineDataRetrievalMethod: MachineRetrievalMethods | "",
-    deviceId: string,
-    testName: string,
-    currentMachineElement: SfeTipQaUiElement,
-    machineVariableActual: any,
+    deviceId: string;
+    testName: string;
+    currentMachineElement: SfeTipQaUiElement;
+    machineVariableActual: any;
     expirationWarningFromMaterialAllocationLoad: boolean = false;
-    spcSetup: SpcSetupDTO,
+    spcSetup: SpcSetupDTO;
     tempInventoryGridData: TCMInventoryListFindFormRecordDTO | MaterialAllocationDTO = {};
     savedInventoryItemData: TcmInventory = {};
-    promptInvItemNumberGridData: MaterialAllocationDTO[],
-    overrideComments: string,
+    promptInvItemNumberGridData: MaterialAllocationDTO[];
+    overrideComments: string;
     overrideInv: boolean = false,
-    supervisorAuthenticateSuccess: boolean,
-    supervisorPassword: string,
-    supervisorLoginId: string,
-    errorMessageShow: boolean,
-    drawRedBorder: boolean,
-    materialExpirSupOverrideFlag: boolean,
-    hideAvailableQuantity: boolean,
-    currentLowerRecord: TcLowerLevel,
-    llQuantity: number,
-    lowerLevelTransactMaterialGridConfig: TipGridConfig<any>,
-    appliedThroughInventoryItemNumber: boolean,
-    lowerLevelTransactMaterialGridData: TransactMaterialGridData[],
-    currentSelectedTransactionModalRecord: TransactMaterialGridData,
+    supervisorAuthenticateSuccess: boolean;
+    supervisorPassword: string;
+    supervisorLoginId: string;
+    errorMessageShow: boolean;
+    drawRedBorder: boolean;
+    materialExpirSupOverrideFlag: boolean;
+    hideAvailableQuantity: boolean;
+    currentLowerRecord: TcLowerLevel;
+    llQuantity: number;
+    lowerLevelTransactMaterialGridConfig: TipGridConfig<any>;
+    appliedThroughInventoryItemNumber: boolean;
+    lowerLevelTransactMaterialGridData: TransactMaterialGridData[];
+    currentSelectedTransactionModalRecord: TransactMaterialGridData;
     lowerLevelTransactMaterialRowsSelected: boolean  = false,
-    workingQty: number,
-    totalQuantityIssued: number,
-    sumOfIssuedQuantity: number,
-    totalQtyRequired: number,
-    isInactiveInventoryItemNumber: boolean,
-    transactMaterialModalTransactionQuantity: number,
-    tcMultipleWorkOrders: SfeWorkOrderDTO[],
-    lowerLevelTransactionType: string,
-    lowerLevelTransactionTypeList: TCMAllocationStatusDTO[],
-    suppressingMatAllocForInventory: boolean,
+    workingQty: number;
+    totalQuantityIssued: number;
+    sumOfIssuedQuantity: number;
+    totalQtyRequired: number;
+    isInactiveInventoryItemNumber: boolean;
+    transactMaterialModalTransactionQuantity: number;
+    tcMultipleWorkOrders: SfeWorkOrderDTO[];
+    lowerLevelTransactionType: string;
+    lowerLevelTransactionTypeList: TCMAllocationStatusDTO[];
+    suppressingMatAllocForInventory: boolean;
     hasSelectedLotCode: boolean = false,
     selectedSerialNumber: string = null,
-    currentLowerLevelTransactionType: TCMAllocationStatusDTO,
-    pieceLevelGridFirstRender: boolean,
-    sortableOptionsCustomDataCaptureView: TipUiSortableOptions,
-    editedCustomDataCalcId: number,
-    completionQty: number,
-    stepOperationQty: number,
-    currentCmpltQty: number,
-    openQty: number,
-    updatePctCmplt: number,
+    currentLowerLevelTransactionType: TCMAllocationStatusDTO;
+    pieceLevelGridFirstRender: boolean;
+    sortableOptionsCustomDataCaptureView: TipUiSortableOptions;
+    editedCustomDataCalcId: number;
+    completionQty: number;
+    stepOperationQty: number;
+    currentCmpltQty: number;
+    openQty: number;
+    updatePctCmplt: number;
     witnessCompleteQuantity: number = 0,
-    sfeBatchPartialCompletionGridConfig: TipGridConfig<SfeBatchRecords>,
+    sfeBatchPartialCompletionGridConfig: TipGridConfig<SfeBatchRecords>;
     operationComletionObject: { workOrderOperationStep: UpdateWorkOrderOperationStepsRequestDTO; groupManagementInfo: OperationStepBatchDTO; serialNumberList: string[]; completeAll: boolean; };
     shopToolsGridData: SFEToolUsageDTO[] = [];
-    shopToolsGridConfig: TipGridConfig<SFEToolUsageDTO>,
-    reqToolListingData: OpCritRequiredToolsExtended[],
-    sfeRequiredToolListingGridConfiguration: TipGridConfig<OpCritRequiredToolsExtended>,
-    instructionImage: any[],
-    memoText: string,
-    instructionAttachSettings: TipAttachmentSettings,
-    groupNoteAttachSettings: TipAttachmentSettings,
-    memoHeight: number,
-    customRecordDetail: GUiCustomRecords,
-    customInstElementsDataFromDb: SnCustomData[],
-    failedValidationList: FailedValidation[],
-    elementToOverride: FailedValidation,
-    failedMatAllocs: ImMaterialAllocation[],
-    skillLevelOverrideListData: GSkillLevelOverride[],
-    skillLevelWarning: string,
+    shopToolsGridConfig: TipGridConfig<SFEToolUsageDTO>;
+    reqToolListingData: OpCritRequiredToolsExtended[];
+    sfeRequiredToolListingGridConfiguration: TipGridConfig<OpCritRequiredToolsExtended>;
+    instructionImage: any[];
+    memoText: string;
+    instructionAttachSettings: TipAttachmentSettings;
+    groupNoteAttachSettings: TipAttachmentSettings;
+    memoHeight: number;
+    customRecordDetail: GUiCustomRecords;
+    customInstElementsDataFromDb: SnCustomData[];
+    failedValidationList: FailedValidation[];
+    elementToOverride: FailedValidation;
+    failedMatAllocs: ImMaterialAllocation[];
+    skillLevelOverrideListData: GSkillLevelOverride[];
+    skillLevelWarning: string;
     opValidateSkillFor: string = "";
     allowSupervisorOverride: boolean = true;
-    isTcLowerUpdated: boolean,
-    isOperationNotesEdited: boolean,
-    hasDestroyedSerial: boolean,
-    timeLapseCommencementGridData: SfeTimeLapseOperationDataRowDTO[],
-    timeLapseCompletionGridData: any[],
-    timeLapseCommencementGridConfig: TipGridConfig<SfeTimeLapseOperationDataRowDTO>,
-    timeLapseCompletionGridConfig: TipGridConfig<any>,
-    timeLapseWarningResponseData: TimeLapseWarningDataResponseDTO,
-    timeLapseWarningData: any,
-    currentTimeLapseWarneBatchIndex: number,
+    isTcLowerUpdated: boolean;
+    isOperationNotesEdited: boolean;
+    hasDestroyedSerial: boolean;
+    timeLapseCommencementGridData: SfeTimeLapseOperationDataRowDTO[];
+    timeLapseCompletionGridData: any[];
+    timeLapseCommencementGridConfig: TipGridConfig<SfeTimeLapseOperationDataRowDTO>;
+    timeLapseCompletionGridConfig: TipGridConfig<any>;
+    timeLapseWarningResponseData: TimeLapseWarningDataResponseDTO;
+    timeLapseWarningData: any;
+    currentTimeLapseWarneBatchIndex: number;
     isValidationNeededOnStepSelectionChanged: boolean = true;
-    savedCustomDataCalcElementId: number,
-    doExtendChecks: boolean,
-    clockOnFromGroupManagement: boolean,
-    clockOnActive: boolean,
-    materialExpirViewOverrideGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    viewOverrideAttachSettings: TipAttachmentSettings,
+    savedCustomDataCalcElementId: number;
+    doExtendChecks: boolean;
+    clockOnFromGroupManagement: boolean;
+    clockOnActive: boolean;
+    materialExpirViewOverrideGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    viewOverrideAttachSettings: TipAttachmentSettings;
     currentSelectedViewOverrideRecord: DataSegmentSupOverride | MaterialExpirSupOverride,
-    materialExpirViewOverrideGridConfig: TipGridConfig<any>,
+    materialExpirViewOverrideGridConfig: TipGridConfig<any>;
     customDataCalcGridHelper: Map<number, GridHelper>;
     invItemNumberGridHelper: Map<number, GridHelper>;
     sfeTimeLapseInfoGridHelper: Map<number, GridHelper>;
-    sfeTimeLapseInfoGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    sfeTimeLapseInfoGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    invItemNumberGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    invItemNumberGridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    customDataCalcGridContainer: string,
-    customDataCalcGridGenericName: string,
-    newBatchIndex: number,
-    dataCaptureIndex: number,
-    pieceLevelElementsGridCanEdit: boolean,
-    showPieceDataHistory: boolean,
-    pieceLevelElementsConfigGenericName: string,
-    pieceLevelElementsGridConfig: TipGridConfig<any>,
-    pieceLevelGridDataChanged: boolean,
-    pieceLevelDataCaptureGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    gridcanedit: boolean,
-    currentSelectedPieceRecord: any,
-    oldData: any,
-    incompleteSerialNumbers: string[],
-    serialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[],
-    disableDeletePieceRow: boolean,
-    focusId: string,
-    timeLapseInfoGridConfig: TipGridConfig<any>,
-    customDataCalcGridConfig: TipGridConfig<any>,
+    sfeTimeLapseInfoGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    sfeTimeLapseInfoGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    invItemNumberGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    invItemNumberGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    customDataCalcGridContainer: string;
+    customDataCalcGridGenericName: string;
+    newBatchIndex: number;
+    dataCaptureIndex: number;
+    pieceLevelElementsGridCanEdit: boolean;
+    showPieceDataHistory: boolean;
+    pieceLevelElementsConfigGenericName: string;
+    pieceLevelElementsGridConfig: TipGridConfig<any>;
+    pieceLevelGridDataChanged: boolean;
+    pieceLevelDataCaptureGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    gridcanedit: boolean;
+    currentSelectedPieceRecord: any;
+    oldData: any;
+    incompleteSerialNumbers: string[];
+    serialNumbersGridData: AssignedSerialNumberForWorkOrderDTO[];
+    disableDeletePieceRow: boolean;
+    focusId: string;
+    timeLapseInfoGridConfig: TipGridConfig<any>;
+    customDataCalcGridConfig: TipGridConfig<any>;
     retrievalMethods: {Method: string}[];
-    customCalcNeedToBeSaved: boolean,
-    dataToSave: SfeSnCustomElementDataDTO[],
-    viewSerialValue: string,
-    suppressHostDeAllocation: string,
-    reasonCodeList: TCMAllocationStatusReasonCode[],
-    selectedReasonCode: string,
-    printLabelFlag: string,
-    labelHeader: string,
-    isNcWorkFlowResolved: boolean,
-    isFromPartialBatchComplete: boolean,
+    customCalcNeedToBeSaved: boolean;
+    dataToSave: SfeSnCustomElementDataDTO[];
+    viewSerialValue: string;
+    suppressHostDeAllocation: string;
+    reasonCodeList: TCMAllocationStatusReasonCode[];
+    selectedReasonCode: string;
+    printLabelFlag: string;
+    labelHeader: string;
+    isNcWorkFlowResolved: boolean;
+    isFromPartialBatchComplete: boolean;
     hasNonOutMaterial: boolean;
     
     constructor(public name: string, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, public shopFloorExecutionService: ShopFloorExecutionService, public navigationService: NavigationService, private router: Router) {
@@ -855,7 +855,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             superOnContentReady(e);
             if (this.domain.originalOperationGridData.length > 0) {
                 this.domain.opGridDataSource.initializeSelectionOnContentReady(e.component, {
-                    forceSelection: true,
+                    forceSelection: true;
                     changeRecordSelection: this.changeSelectedOpRow.bind(this)
                 })
                 this.domain.opGridDataSource.applyFilterAndSortingChanges(e.component, {
@@ -8966,8 +8966,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     
     viewInfoDrilldown(value: string, caption: string, drilldownType: string): void {
         let params: InfoDrilldownRequestDTO = {
-            drilldownType: INFO_DRILLDOWN_TYPE[drilldownType],
-            drilldownValue: value,
+            drilldownType: INFO_DRILLDOWN_TYPE[drilldownType];
+            drilldownValue: value;
             businessUnit: this.userData.businessUnit
         }
         this.domain.infoDrillDownComponent.loadComponent().then(element => element.showInfoDrilldown(caption, params));

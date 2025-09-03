@@ -19,20 +19,20 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
     GenericCodeMaintenanceComponent,
-    GenericCodeMaintenanceHeaderButtonRowComponent,
+    GenericCodeMaintenanceHeaderButtonRowComponent;
     GenericCodeMaintenanceTabsComponent
   ]
   })
 export class AmEscalation extends BaseComponentController implements OnInit, OnDestroy{
-    amEscalationService: AmEscalationService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: AmEscalationDomain,
+    amEscalationService: AmEscalationService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: AmEscalationDomain;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
     constructor(amEscalationService: AmEscalationService, angularDataService: AngularDataService,
-        amEscalationDomain: AmEscalationDomain,
+        amEscalationDomain: AmEscalationDomain;
         navigationService : NavigationService, tipSharedService: TipSharedService) {
         super("amEscalation", angularDataService, navigationService, amEscalationDomain, tipSharedService);
 

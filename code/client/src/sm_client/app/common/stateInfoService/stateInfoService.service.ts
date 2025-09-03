@@ -9,8 +9,8 @@ import { filter } from 'rxjs/operators';
 import * as lodash from 'lodash';
 import { AngularDataService } from '../dataservice/angularDataService.service';
 export type StateInfo = {
-    previousState: string,
-    currentState: string,
+    previousState: string;
+    currentState: string;
     currentStateParams: any
 }
 

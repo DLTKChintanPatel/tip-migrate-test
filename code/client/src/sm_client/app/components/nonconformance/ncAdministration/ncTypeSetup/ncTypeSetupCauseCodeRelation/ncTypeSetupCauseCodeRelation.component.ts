@@ -24,26 +24,26 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule,
+        GridComponent,        FormsModule;
         CauseCodeFindFormComponent
     ]    
 })
 export class NcTypeSetupCauseCodeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<NcTypeCcCdRel, NcTypeSetupDomain, NcTypeSetupCauseCodeRelationService> {
 
-    domain: NcTypeSetupDomain,
-    relationService: NcTypeSetupCauseCodeRelationService,
-    selectedRelationIndex: number,
-    selectedRelation: NcTypeCcCdRel,
-    selectedRelationOriginalData: NcTypeCcCdRel,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: NcTypeCcCdRel[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<NcTypeCcCdRel>,
-    gridContainer: string,
+    domain: NcTypeSetupDomain;
+    relationService: NcTypeSetupCauseCodeRelationService;
+    selectedRelationIndex: number;
+    selectedRelation: NcTypeCcCdRel;
+    selectedRelationOriginalData: NcTypeCcCdRel;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: NcTypeCcCdRel[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<NcTypeCcCdRel>;
+    gridContainer: string;
     gridContainerGenericName: string;
     @ViewChild("ncTypeSetupCauseCodeRelationGrid") dataGrid: GridComponent;
     @ViewChild(CauseCodeFindFormComponent) causeCodeFindFormComponent: CauseCodeFindFormComponent;

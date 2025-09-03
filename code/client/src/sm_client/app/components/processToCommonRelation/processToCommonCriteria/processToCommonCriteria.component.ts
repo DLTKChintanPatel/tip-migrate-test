@@ -28,29 +28,29 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './processToCommonCriteria.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ],})
 export class ProcessToCommonCriteria extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    processToCommonCriteriaService: ProcessToCommonCriteriaService,
-    angularDataService: AngularDataService,
-    domain: ProcessToCommonRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    newProcessToCommonRelationRecord: any,
+    processToCommonCriteriaService: ProcessToCommonCriteriaService;
+    angularDataService: AngularDataService;
+    domain: ProcessToCommonRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    newProcessToCommonRelationRecord: any;
     vari: any[];
 
     ipProcessToCommonRelationGridContainer: GRID_CONTAINERS_GENERIC_NAMES = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_TO_COMMON_CRITERIA_GRID_CONTAINER;
     ipProcessToCommonRelationGridGenericName:  GRID_CONTAINERS_GENERIC_NAMES = GRID_CONTAINERS_GENERIC_NAMES.PROCESS_TO_COMMON_RELATION_GRID_GENERIC_NAME;
-    ipProcessToCommonRelationGridConfig: TipGridConfig<IpProcessToCommonCriteriaResponseDTO>,
-    ipProcessToCommonRelationGridListHelper: GridHelper,
+    ipProcessToCommonRelationGridConfig: TipGridConfig<IpProcessToCommonCriteriaResponseDTO>;
+    ipProcessToCommonRelationGridListHelper: GridHelper;
     ipProcessToCommonCritGridData: IpProcessToCommonCriteriaResponseDTO[] = [];
     processToCommonCriteriaOriginalGridData: IpProcessToCommonCriteriaResponseDTO[] = [];
 
-    selectedRelation: IpProcessToCommonCriteriaResponseDTO,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    selectedRelationOriginalData: IpProcessToCommonCriteriaResponseDTO,
+    selectedRelation: IpProcessToCommonCriteriaResponseDTO;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    selectedRelationOriginalData: IpProcessToCommonCriteriaResponseDTO;
     currentCriteriaRowIndex: number;
 
     @ViewChild(GridComponent) dataGrid: GridComponent;

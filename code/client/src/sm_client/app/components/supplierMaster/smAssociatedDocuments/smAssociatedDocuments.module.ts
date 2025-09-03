@@ -23,7 +23,7 @@ import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComp
         ReceiverFindFormModule,
         PoNumberFindFormModule,
         DmDocumentFindFormModule,
-        TipDownloadFileModule,
+        TipDownloadFileModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

@@ -8,7 +8,7 @@ import {CauseCode} from './causeCode.component';
 
   name: "app.codemaintenance.causecode",
   url: "/causecode",
-  component: CauseCode,
+  component: CauseCode;
   abstract: true
 };*/
 

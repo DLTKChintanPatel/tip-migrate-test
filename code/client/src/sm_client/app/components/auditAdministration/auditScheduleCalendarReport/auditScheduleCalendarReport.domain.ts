@@ -11,7 +11,7 @@ const AP = new WeakMap();
 })
 
 export class AuditScheduleCalendarReportDomain extends EventQueueService<AuditScheduleCalendarReportDomainEventTypes, any> implements DomainInterface{
-    businessUnit: string,
+    businessUnit: string;
     supplierRestrictionObj: any;
     
     constructor() {

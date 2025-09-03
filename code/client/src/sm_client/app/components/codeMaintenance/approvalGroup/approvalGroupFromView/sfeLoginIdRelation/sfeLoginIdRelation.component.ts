@@ -34,34 +34,34 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     templateUrl: './sfeLoginIdRelation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class SfeLoginIdRelationComponent extends ApprovalGroupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<GApprGroupsToLoginRel, ApprovalGroupDomain, SfeLoginIdRelationService> {
 
-    domain: ApprovalGroupDomain,
-    relationService: SfeLoginIdRelationService,
-    selectedRelationIndex: number,
-    selectedRelation: GApprGroupsToLoginRel,
-    selectedRelationOriginalData: GApprGroupsToLoginRel,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: GApprGroupsToLoginRel[],
-    gridDataCopyBeforeInserting: GApprGroupsToLoginRel[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<GApprGroupsToLoginRel>,
-    gridContainer: string,
-    gridContainerGenericName: string,
-    relationDataEdited: boolean,
-    appliesToModule: string,
-    multiSelectFindForm: boolean,
-    gridKey: GApprGroupsToLoginRel,
-    oldRecord: GApprGroupsToLoginRel,
-    loginIdLookUp: FindFormLoginIdDTO,
+    domain: ApprovalGroupDomain;
+    relationService: SfeLoginIdRelationService;
+    selectedRelationIndex: number;
+    selectedRelation: GApprGroupsToLoginRel;
+    selectedRelationOriginalData: GApprGroupsToLoginRel;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: GApprGroupsToLoginRel[];
+    gridDataCopyBeforeInserting: GApprGroupsToLoginRel[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+    gridContainer: string;
+    gridContainerGenericName: string;
+    relationDataEdited: boolean;
+    appliesToModule: string;
+    multiSelectFindForm: boolean;
+    gridKey: GApprGroupsToLoginRel;
+    oldRecord: GApprGroupsToLoginRel;
+    loginIdLookUp: FindFormLoginIdDTO;
     newRec: number;
 
     @ViewChild("sfeLoginIdRelationGrid") dataGrid: GridComponent;

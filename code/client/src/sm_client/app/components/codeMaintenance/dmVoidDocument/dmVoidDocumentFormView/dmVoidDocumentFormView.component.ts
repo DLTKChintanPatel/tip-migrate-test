@@ -25,19 +25,19 @@ import { FormsModule } from '@angular/forms';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    TipAttachmentBarComponent,
+    TipAttachmentBarComponent;
     TipInfoDrilldownComponent
   ]
 })
 export class DmVoidDocumentFormView extends BaseComponentController implements OnInit, OnDestroy {
-    dmVoidDocumentFormViewService: DmVoidDocumentFormViewService,
-    angularDataService: AngularDataService,
-    domain: DmVoidDocumentDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newDmVoidDocumentRecord: any,
-    record: any,
-    vari: any[],
+    dmVoidDocumentFormViewService: DmVoidDocumentFormViewService;
+    angularDataService: AngularDataService;
+    domain: DmVoidDocumentDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newDmVoidDocumentRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
     commentText?: string;
     commentsAttachSettings?: TipAttachmentSettings;
@@ -184,14 +184,14 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
 
     getVoidAttachmentSetting() {
         this.commentsAttachSettings = {
-            isViewOnly: false,
+            isViewOnly: false;
             moduleType: "DM",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
+            canInsertAttachment: false;
+            maxAttachmentSize:  0;
+            allowProprietary: false;
+            canShowProprietary: false;
             businessUnit: "",
-            attachmentGrp: 0,
+            attachmentGrp:  0;
             viewingDoc: false
         };
         this.setupAttachBars(this.commentsAttachSettings);

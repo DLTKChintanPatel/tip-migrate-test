@@ -34,19 +34,19 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
     LoginIdFindFormModule,
     CommonModule,
     DxTextBoxModule,
-    GridComponent,
+    GridComponent;
     LoginIdFindFormComponent
   ]
     
 })
 export class ProjectToNcrApprovalRelationResult extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    projectToNcrApprovalRelationResultService: ProjectToNcrApprovalRelationResultService,
-    angularDataService: AngularDataService,
-    domain: ProjectToNcrApprovalRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newProjectToNcrApprovalRelationRecord: ProjectLoginRelDTO,
-    record: NcGeneralProjectDataDTO,
+    projectToNcrApprovalRelationResultService: ProjectToNcrApprovalRelationResultService;
+    angularDataService: AngularDataService;
+    domain: ProjectToNcrApprovalRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newProjectToNcrApprovalRelationRecord: ProjectLoginRelDTO;
+    record: NcGeneralProjectDataDTO;
     vari: any[];
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     readOnly: boolean;
@@ -54,22 +54,22 @@ export class ProjectToNcrApprovalRelationResult extends BaseComponentController 
         this.loginIdFindFormComponent.componentSetter(element);
     }
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    projectToNcrApprovalRelationGridData: ProjectLoginRelDTO[],
-    gridDataCopyBeforeInserting: ProjectLoginRelDTO[],
-    oldRecord: ProjectLoginRelDTO,
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    gridGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    relationDataEdited: boolean,
-    relationNewRecord: boolean,
-    disableDeleteButton: boolean,
-    multiSelectLoginIdFindForm: boolean,
+    projectToNcrApprovalRelationGridData: ProjectLoginRelDTO[];
+    gridDataCopyBeforeInserting: ProjectLoginRelDTO[];
+    oldRecord: ProjectLoginRelDTO;
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    gridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    relationDataEdited: boolean;
+    relationNewRecord: boolean;
+    disableDeleteButton: boolean;
+    multiSelectLoginIdFindForm: boolean;
     newRec: number;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<ProjectLoginRelDTO>,
-    selectedRelationIndex: number,
-    selectedRelation: ProjectLoginRelDTO,
-    selectedRelationCopy: ProjectLoginRelDTO,
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<ProjectLoginRelDTO>;
+    selectedRelationIndex: number;
+    selectedRelation: ProjectLoginRelDTO;
+    selectedRelationCopy: ProjectLoginRelDTO;
     LocationGridkey: any;
 
     constructor(projectToNcrApprovalRelationResultService: ProjectToNcrApprovalRelationResultService,

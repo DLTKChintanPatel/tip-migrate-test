@@ -38,17 +38,17 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceQueryComponent,
     PartNumberFindFormComponent,
     SourceCodeFindFormComponent,
-    CustomerFindFormComponent,
+    CustomerFindFormComponent;
     ComplaintFindFormComponent
   ]
     
   })
 export class ChVoidComplaintQuery extends BaseComponentController {
-    chVoidComplaintQueryService: ChVoidComplaintQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ChVoidComplaintDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    chVoidComplaintQueryService: ChVoidComplaintQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ChVoidComplaintDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -127,10 +127,10 @@ export class ChVoidComplaintQuery extends BaseComponentController {
             productModelNum: this.domain.userData.productModelNum,
             lotNumber: this.domain.userData.lotNumber,
             serialNum: this.domain.userData.serialNum,
-            chDateAwareFrom: chDateAwareFrom,
-            chDateAwareTo: chDateAwareTo,
-            dateOfIncidentFrom: dateOfIncidentFrom,
-            dateOfIncidentTo: dateOfIncidentTo,
+            chDateAwareFrom: chDateAwareFrom;
+            chDateAwareTo: chDateAwareTo;
+            dateOfIncidentFrom: dateOfIncidentFrom;
+            dateOfIncidentTo: dateOfIncidentTo;
             selectedStatus: this.domain.userData.selectedStatus,
             businessUnit: this.userData.businessUnit
         };

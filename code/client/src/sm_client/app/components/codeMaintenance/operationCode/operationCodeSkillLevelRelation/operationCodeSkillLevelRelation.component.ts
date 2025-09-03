@@ -34,7 +34,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
     imports: [
         CommonModule,
         GridComponent,        
-        FormsModule,
+        FormsModule;
         InspectionSkillLevelFindFormComponent
     ],  })
 export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
@@ -45,16 +45,16 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     messageDialogBoxService !: MessageDialogBoxService;
     navigationService !: NavigationService;
     tipSharedService !: TipSharedService;
-    qyeryButton: boolean,
-    isDataModified: boolean,
-    operationCodeSkillLevelRelationListGridContainer: string,
-    operationCodeSkillLevelRelationListGenericName: string,
-    operationCodeSkillRelationListData: OperationSkillRelationDTO[],
-    currentBuData: ParentChileBuListResponseDTO,
-    deleteDisbaleForSkillLevelBu: boolean,
-    operationCodeSkillLevelRelationListGridConfig: TipGridConfig<any>,
-    gridHelper: GridHelper,
-    screenIsViewOnly: boolean,
+    qyeryButton: boolean;
+    isDataModified: boolean;
+    operationCodeSkillLevelRelationListGridContainer: string;
+    operationCodeSkillLevelRelationListGenericName: string;
+    operationCodeSkillRelationListData: OperationSkillRelationDTO[];
+    currentBuData: ParentChileBuListResponseDTO;
+    deleteDisbaleForSkillLevelBu: boolean;
+    operationCodeSkillLevelRelationListGridConfig: TipGridConfig<any>;
+    gridHelper: GridHelper;
+    screenIsViewOnly: boolean;
     originalSkillRelationData: OperationSkillRelationDTO[];
     @ViewChild('skillRelationGrid') skillRelationGrid: GridComponent;
     @ViewChild(InspectionSkillLevelFindFormComponent) findFormComponent : InspectionSkillLevelFindFormComponent;

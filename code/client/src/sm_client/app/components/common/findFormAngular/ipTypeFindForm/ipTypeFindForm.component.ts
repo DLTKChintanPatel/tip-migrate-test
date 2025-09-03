@@ -20,7 +20,7 @@ import { IpType } from 'src/sm_client/app/common/dataservice/domain/ipType.model
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent,
+        FindFormButtonRowComponent;
         FormsModule
     ]
 })
@@ -30,8 +30,8 @@ export class IpTypeFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<ipTypeFindFormEvent[]>();
     @Output() onCancelClicked= new EventEmitter<void>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    userData: any,
+    findFormData: FindFormDataType;
+    userData: any;
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

@@ -17,7 +17,7 @@ use a watch or something?
 
 export class User {
 
-    userData: UserData,
+    userData: UserData;
     businessUnit: string;
 
     constructor(data: UserData){

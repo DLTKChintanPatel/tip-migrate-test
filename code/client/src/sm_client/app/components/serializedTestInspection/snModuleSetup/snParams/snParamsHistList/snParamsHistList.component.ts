@@ -22,20 +22,20 @@ import { CleanUpEvents, StateTransitionInfo } from 'src/sm_client/app/components
     templateUrl: './snParamsHistList.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class SnParamsHistList extends SnParamsCommonController implements OnInit, OnDestroy, AfterViewInit {
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any,
-	snParamsListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-	snParamsListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-	snParamsListGridConfig: TipGridConfig<ExtendedSnSetupDTO>,
+	stateParams: any;
+	snParamsListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+	snParamsListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+	snParamsListGridConfig: TipGridConfig<ExtendedSnSetupDTO>;
 	snParamsListGridData: ExtendedSnSetupDTO[];
 	@ViewChild("snParamsListDataGrid") dataGrid: GridComponent;
-    gridHelper: GridHelper,
-    gridDataSource: TipGridDataSource<ExtendedSnSetupDTO>,
+    gridHelper: GridHelper;
+    gridDataSource: TipGridDataSource<ExtendedSnSetupDTO>;
 	screenIsViewOnly: boolean;
 	
     constructor(public domain: SnParamsDomain, public tipSharedService: TipSharedService, private snParamsHistListService: SnParamsHistListService, snParamsService: SnParamsService, private router: Router) {
@@ -121,7 +121,7 @@ export class SnParamsHistList extends SnParamsCommonController implements OnInit
             // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             if (this.domain.snParamsGridData.length > 0) {
 				this.gridDataSource.initializeSelectionOnContentReady(e.component, {
-					forceSelection: true,
+					forceSelection: true;
 					changeRecordSelection: this.changeSelectedRow.bind(this)
 				})
 				this.gridDataSource.applyFilterAndSortingChanges(e.component, {

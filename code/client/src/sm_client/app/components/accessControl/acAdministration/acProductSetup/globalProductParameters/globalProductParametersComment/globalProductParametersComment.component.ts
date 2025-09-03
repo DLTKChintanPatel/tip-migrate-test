@@ -21,14 +21,14 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     imports: [
         CommonModule,
         FormsModule,
-        DxHtmlEditorModule,
+        DxHtmlEditorModule;
         TipAttachmentBarComponent
     ]    
 })
 export class GlobalProductParametersCommentComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: GlobalProductParametersDomain,
-    globalParamsAttachmentSettings: TipAttachmentSettings,
-    globalProductParametersCommentService: GlobalProductParametersCommentService,
+    domain: GlobalProductParametersDomain;
+    globalParamsAttachmentSettings: TipAttachmentSettings;
+    globalProductParametersCommentService: GlobalProductParametersCommentService;
     commentsText: string;
 
     @ViewChild("commentsTextEditor") commentsTextEditor: DxHtmlEditorComponent;

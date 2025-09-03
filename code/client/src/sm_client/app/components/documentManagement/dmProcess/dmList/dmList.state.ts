@@ -8,7 +8,7 @@ import { DmList } from "./dmList.component";
 
     name: "app.documentmanagement.dmprocess.dmlist",
     url: "/dmlist",
-    component: DmList,
+    component: DmList;
     params:   { "data": null }
 };*/
 

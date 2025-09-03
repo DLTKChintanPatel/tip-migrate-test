@@ -57,44 +57,44 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
     //
     @ViewChild("receivingInspectionGrid") dataGrid: GridComponent;
     @ViewChild("riAssigneeGrid") riAssigneeGrid: GridComponent;
-    receivingInspectionGridHelper: GridHelper,
-    savedQuery: QueryBuilderQueryType,
-    qfQuery: QueryBuilderQueryType,
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    stateInfoService: StateInfoService,
+    receivingInspectionGridHelper: GridHelper;
+    savedQuery: QueryBuilderQueryType;
+    qfQuery: QueryBuilderQueryType;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    stateInfoService: StateInfoService;
     addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig,
-    navigationService: NavigationService,
-    passedQuery: any,
-    receivingInspectionGridContainer: string,
-    receivingInspectionGenericName: string,
-    riAssigneeGridContainer: string,
-    pivotGridContainer: string,
-    pivotGridGenericName: string,
-    autoLoad: boolean,
-    receivingInspectionGridConfig: TipGridConfig<any>,
-    mapSource: DataSource,
-    assigneeChanged: boolean,
-    shouldPreventStateChange: boolean,
+    queryArg: QueryBuilderConfig;
+    navigationService: NavigationService;
+    passedQuery: any;
+    receivingInspectionGridContainer: string;
+    receivingInspectionGenericName: string;
+    riAssigneeGridContainer: string;
+    pivotGridContainer: string;
+    pivotGridGenericName: string;
+    autoLoad: boolean;
+    receivingInspectionGridConfig: TipGridConfig<any>;
+    mapSource: DataSource;
+    assigneeChanged: boolean;
+    shouldPreventStateChange: boolean;
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper,
-    pivotDataSource: PivotGridDataSource,
+    pivotGridHelper: TipPivotGridHelper;
+    pivotDataSource: PivotGridDataSource;
     filter: any = null,
     sortOptions: any = null,
-    assignee: string,
-    riAssigneeListData: any[],
-    riListGridCustomStore: CustomStore,
+    assignee: string;
+    riAssigneeListData: any[];
+    riListGridCustomStore: CustomStore;
     isGridContentReadyExecuted: boolean = false;
   
     @ViewChild(ReassigneeFindFormComponent) reAssigneeFindForm: ReassigneeFindFormComponent;
     @ViewChild('massReassign') massReassign: ElementRef;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    selectedAssigneeRows: any[],
-    isFieldsReadOnly: boolean,
-    riAssigneeGridConfig: any,
-    fromModuleScreen: string,
-    parentType: ReceivingInspectionList,
+    selectedAssigneeRows: any[];
+    isFieldsReadOnly: boolean;
+    riAssigneeGridConfig: any;
+    fromModuleScreen: string;
+    parentType: ReceivingInspectionList;
     thisContext: ReceivingInspectionList = this,
     doubleClicked: boolean;
 

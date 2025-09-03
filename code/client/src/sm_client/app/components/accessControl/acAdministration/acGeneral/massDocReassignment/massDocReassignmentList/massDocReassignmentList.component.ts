@@ -23,16 +23,16 @@ import { MassDocumentReassignmentUpdateRequestDTO } from 'src/sm_client/app/comm
     
   })
 export class MassDocReassignmentList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
-    massDocReassignmentListService: MassDocReassignmentListService,
-    domain: MassDocReassignmentDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    massDocReassignmentListService: MassDocReassignmentListService;
+    domain: MassDocReassignmentDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     warningMessageYesNo: string;
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
     constructor(massDocReassignmentListService: MassDocReassignmentListService, angularDataService: AngularDataService,
-        massDocReassignmentDomain: MassDocReassignmentDomain,
+        massDocReassignmentDomain: MassDocReassignmentDomain;
         navigationService: NavigationService, tipSharedService: TipSharedService) {
         super("massDocReassignmentList", angularDataService, navigationService, massDocReassignmentDomain, tipSharedService);
 
@@ -101,7 +101,7 @@ export class MassDocReassignmentList extends BaseComponentController implements 
         // This is a comment
         let selectedRowDataList = this.domain.dataGrid.getGridInstance().getSelectedRowsData();
         let params : MassDocumentReassignmentUpdateRequestDTO = {
-            docList: selectedRowDataList,
+            docList: selectedRowDataList;
             newAssignedTo: this.domain.newAssignedTo,
             newAuthor: this.domain.newAuthor,
             newSupervisor: this.domain.newSupervisor,

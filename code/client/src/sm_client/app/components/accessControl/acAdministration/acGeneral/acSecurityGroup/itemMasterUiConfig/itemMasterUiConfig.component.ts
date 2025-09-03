@@ -21,16 +21,16 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
     imports: [
         CommonModule,
         FormsModule,
-        RouterModule,
+        RouterModule;
         LanguageOptionsComponent
     ]    
 })
 export class ItemMasterUiConfigComponent extends BaseComponentController implements OnInit, OnDestroy{
-    acSecurityGroupDomain: AcSecurityGroupDomain,
-    itemmasteruiconfigdomain: ItemMasterUiConfigDomain,
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    domain: AcSecurityGroupDomain,
+    acSecurityGroupDomain: AcSecurityGroupDomain;
+    itemmasteruiconfigdomain: ItemMasterUiConfigDomain;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    domain: AcSecurityGroupDomain;
     languageOptionClassName: string;
 
     constructor(acSecurityGroupService : AcSecurityGroupService, angularDataService: AngularDataService, acSecurityGroupDomain: AcSecurityGroupDomain, navigationService: NavigationService, tipSharedService: TipSharedService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain, private router: Router){

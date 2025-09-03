@@ -21,7 +21,7 @@ import { AssetCriticalityFindFormModule } from 'src/sm_client/app/components/com
 @NgModule({
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         // MIGRATION: Angular Router will be configured separately,
         LocationFindFormModule,
         AssetLimitationFindFormModule,

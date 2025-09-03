@@ -8,7 +8,7 @@ import {ChPersonOrApprovalGroup} from './chPersonOrApprovalGroup.component';
 
   name: "app.chpersonorapprovalgroup",
   url: "/chpersonorapprovalgroup",
-  component: ChPersonOrApprovalGroup,
+  component: ChPersonOrApprovalGroup;
   abstract: true
 };*/
 

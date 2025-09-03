@@ -36,7 +36,7 @@ import { UserData } from 'src/sm_client/app/common/user/user';
         FindFormButtonRowComponent,
         TipInfoDrilldownComponent,
         ApprovalIdsComponent,
-        CommodityFindFormComponent,
+        CommodityFindFormComponent;
         ModelNumberFindFormComponent
     ]
 })
@@ -53,12 +53,12 @@ export class ReassigneeFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<any[]>();
     @Output() onReassign= new EventEmitter<ReassignParams>();
     multiSelect: boolean = false;
-    assigneeFindForm: PersonApprGrpFindFormDataType,
-    angularDataService: AngularDataService,
-    userData: UserData,
-    messageDialogBoxService: MessageDialogBoxService,
-    searchBy: string,
-    hideSearchOn: boolean,
+    assigneeFindForm: PersonApprGrpFindFormDataType;
+    angularDataService: AngularDataService;
+    userData: UserData;
+    messageDialogBoxService: MessageDialogBoxService;
+    searchBy: string;
+    hideSearchOn: boolean;
     gridInfo: FindFormGridInfo<AssigneeRecordDataDTO> = {};
     @ViewChild(FindFormComponent) PersonApprovalFindFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -68,30 +68,30 @@ export class ReassigneeFindFormComponent implements OnInit {
     
     @ViewChild(ModelNumberFindFormComponent) modelNumberFindFormComponent : ModelNumberFindFormComponent;
     @ViewChild('reassignModel', { static: false }) reassignModel: ElementRef;
-    loginIdMRUValues: string[],
-    approvalGroupMRUValues: string[],
-    commodityCodeMRUValues: string[],
-    endUsePartNumMRUValues: string[],
-    enums: Enums,
-    isFromCC: boolean,
-    isApproval: boolean,
-    isNewAssigneeValid: boolean,
-    errorShow: boolean,
-    showReassignCommentRequired: boolean,
-    newWhoResp: string,
-    appGroup: GApprGroups,
-    ccLoginId: string,
-    reassignComntText: string,
-    warningMessage: string,
-    moduleName: string,
-    funcModule: string,
-    reassignParams: ReassignParams,
-    errorShow2: boolean,
-    includeInternalContact: boolean,
-    disablePrimary: boolean,
-    contactList: SupplierContactDTO[],
-    disableSecondary: boolean,
-    vari: any,
+    loginIdMRUValues: string[];
+    approvalGroupMRUValues: string[];
+    commodityCodeMRUValues: string[];
+    endUsePartNumMRUValues: string[];
+    enums: Enums;
+    isFromCC: boolean;
+    isApproval: boolean;
+    isNewAssigneeValid: boolean;
+    errorShow: boolean;
+    showReassignCommentRequired: boolean;
+    newWhoResp: string;
+    appGroup: GApprGroups;
+    ccLoginId: string;
+    reassignComntText: string;
+    warningMessage: string;
+    moduleName: string;
+    funcModule: string;
+    reassignParams: ReassignParams;
+    errorShow2: boolean;
+    includeInternalContact: boolean;
+    disablePrimary: boolean;
+    contactList: SupplierContactDTO[];
+    disableSecondary: boolean;
+    vari: any;
     openedReassignModal: boolean = false;
     newWhoRespName: string;
     
@@ -1194,7 +1194,7 @@ export type ReassignParams = {
 export type ReassignFindFormReassignEvent = ReassignParams
 
 export type ReassignFindFormPersonApprovalEvent = {
-    approver: string,
+    approver: string;
     businessUnit: string;
 }[]
 

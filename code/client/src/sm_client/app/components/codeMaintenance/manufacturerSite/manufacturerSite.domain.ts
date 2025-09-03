@@ -15,19 +15,19 @@ export type ManufacturerSiteDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class ManufacturerSiteDomain extends EventQueueService<ManufacturerSiteDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<ChManufacturerSite, ManufacturerSiteDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (ChManufacturerSite) [],
-    recordEdited: boolean,
-    currentSelectedRecord: ChManufacturerSite,
+    recordEdited: boolean;
+    currentSelectedRecord: ChManufacturerSite;
     originalGridData: (ChManufacturerSite) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean; manufactureSite: string; manufactureSiteDesc: string;};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -48,8 +48,8 @@ export class ManufacturerSiteDomain extends EventQueueService<ManufacturerSiteDo
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             manufactureSite: "",
             manufactureSiteDesc: ""
         };
@@ -158,7 +158,7 @@ export class ManufacturerSiteDomain extends EventQueueService<ManufacturerSiteDo
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             manufactureSite: "",
             manufactureSiteDesc: ""

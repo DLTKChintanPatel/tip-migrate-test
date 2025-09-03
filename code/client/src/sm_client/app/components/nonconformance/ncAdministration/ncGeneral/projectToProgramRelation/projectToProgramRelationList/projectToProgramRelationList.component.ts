@@ -24,10 +24,10 @@ import { NcGeneralProjectDataDTO } from 'src/sm_client/app/common/dataservice/dt
     
   })
 export class ProjectToProgramRelationList extends ProjectToProgramRelationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    projectToProgramRelationListService: ProjectToProgramRelationListService,
-    domain: ProjectToProgramRelationDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    projectToProgramRelationListService: ProjectToProgramRelationListService;
+    domain: ProjectToProgramRelationDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<NcGeneralProjectDataDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 

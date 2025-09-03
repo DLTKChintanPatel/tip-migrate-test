@@ -25,16 +25,16 @@ import { CommonModule } from '@angular/common';
         FormsModule, 
         GenericCodeMaintenanceQueryComponent,
         GenericCodeMaintenanceQueryButtonRowComponent,
-        GenericCodeMaintenanceFormViewComponent,
+        GenericCodeMaintenanceFormViewComponent;
         CommonModule
     ]
 })
 export class StockroomQuery extends BaseComponentController {
-    stockroomQueryService: StockroomQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: StockroomDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    stockroomQueryService: StockroomQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: StockroomDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(stockroomQueryService: StockroomQueryService, angularDataService: AngularDataService, 

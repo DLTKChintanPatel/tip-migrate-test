@@ -36,7 +36,7 @@ import { PersonnelToSkillRelPromptComponent } from 'src/sm_client/app/components
         RouterModule,
         DxHtmlEditorModule,
         FormsModule,
-        PersonnelToSkillRelPromptComponent,
+        PersonnelToSkillRelPromptComponent;
         GridComponent
     ]    
 })
@@ -44,15 +44,15 @@ export class TmPersonnelMasterComponent extends TmPersonnelMasterCommonControlle
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild(PersonnelToSkillRelPromptComponent) personnelToSkillRelPromptComponent: PersonnelToSkillRelPromptComponent;
     @ViewChild("commentAuditContainer") commentAuditContainerComponent: DxHtmlEditorComponent;
-    tmPersonnelMasterService: TmPersonnelMasterService,
-    tmPmHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    tmPmHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    tmPersonnelMasterService: TmPersonnelMasterService;
+    tmPmHistoryListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    tmPmHistoryListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     tmPmHistoryListGridConfig: TipGridConfig<TmPersonnelBumAudit | TmPersonnelAudit>,
-    tmPmHistoryListGridHelper: GridHelper,
+    tmPmHistoryListGridHelper: GridHelper;
     tmPmHistoryList: TmPersonnelAudit[] | TmPersonnelBumAudit[],
-    showTmPmAuditModal: boolean,
-    tmPmModalHeaderLable: string,
-    commentSectionShow: boolean,
+    showTmPmAuditModal: boolean;
+    tmPmModalHeaderLable: string;
+    commentSectionShow: boolean;
     commentText: string;
 
     constructor(tmPersonnelMasterDomain: TmPersonnelMasterDomain, tmPersonnelMasterService: TmPersonnelMasterService, tipSharedService: TipSharedService) {

@@ -33,7 +33,7 @@ import { ReassigneeFindFormModule } from "src/sm_client/app/components/common/fi
         DxTextBoxModule,
         CustomerFindFormModule,
         SupplierFindFormModule,
-        ReassigneeFindFormModule,
+        ReassigneeFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

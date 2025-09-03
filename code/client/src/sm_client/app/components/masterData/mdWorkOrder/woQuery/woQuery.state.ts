@@ -9,7 +9,7 @@ import { WOQueryComponent } from "./woQuery.component";
 
   name: "app.masterdata.mdworkorder.woquery",
   url: "/woquery",
-  component: WOQueryComponent,
+  component: WOQueryComponent;
   params: {
     module: null
   }

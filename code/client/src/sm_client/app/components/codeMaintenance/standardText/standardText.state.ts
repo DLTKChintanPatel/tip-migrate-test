@@ -8,7 +8,7 @@ import {StandardText} from './standardText.component';
 
   name: "app.codemaintenance.standardtext",
   url: "/standardtext",
-  component: StandardText,
+  component: StandardText;
   abstract: true
 };*/
 

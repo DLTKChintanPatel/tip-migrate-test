@@ -49,30 +49,30 @@ interface ApqApprovalData extends ApqData{
         CommonModule,
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
-        GridComponent,
+        GridComponent;
         FormsModule
     ]
 })
 export class ApqApprovalsComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    apqApprovalsGridContainer: string,
-    apqApprovalsGridGenericName: string,
-    apqData: ApqApprovalData,
-    apqRecord: ExtendedApqRecord,
-    apqPwadmin: ApqPwadmin,
-    currentRevision: string,
-    addApprovalGrp: boolean,
-    apqApprovalsGridData: ApqAppr[],
-    apqType: ApqTypeHist,
-    isStatusViewOnly: boolean,
-    apqApprovalsGridHelper: GridHelper,
-    apqApprovalsGridConfig: TipGridConfig<ApqAppr>,
-    commentsAttachSettings: TipAttachmentSettings,
-    updateCommentsAttachSettings: TipAttachmentSettings,
-    previousDescriptionText: string,
-    previousAttachmentGrp: number,
-    selectedRowData: ApqAppr,
-    ApprPassword: string,
-    ApprUserName: string,
+    apqApprovalsGridContainer: string;
+    apqApprovalsGridGenericName: string;
+    apqData: ApqApprovalData;
+    apqRecord: ExtendedApqRecord;
+    apqPwadmin: ApqPwadmin;
+    currentRevision: string;
+    addApprovalGrp: boolean;
+    apqApprovalsGridData: ApqAppr[];
+    apqType: ApqTypeHist;
+    isStatusViewOnly: boolean;
+    apqApprovalsGridHelper: GridHelper;
+    apqApprovalsGridConfig: TipGridConfig<ApqAppr>;
+    commentsAttachSettings: TipAttachmentSettings;
+    updateCommentsAttachSettings: TipAttachmentSettings;
+    previousDescriptionText: string;
+    previousAttachmentGrp: number;
+    selectedRowData: ApqAppr;
+    ApprPassword: string;
+    ApprUserName: string;
     thisContext: ApqApprovalsComponent;
 
     @ViewChild('instructionsMemo') instructionsMemo: DxHtmlEditorComponent;
@@ -618,7 +618,7 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
             .loadComponent().then(element => {
                 element.showInfoDrilldown(caption, {
                     drilldownType,
-                    drilldownValue: drilldownValue,
+                    drilldownValue: drilldownValue;
                     businessUnit: this.userData.businessUnit
                 });
             });

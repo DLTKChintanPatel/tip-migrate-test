@@ -16,21 +16,21 @@ export type CaVoidDomainEventTypes = DomainEventTypes | "QUERY_TAB_CLEAR_CLICKED
   providedIn: 'root'
 })
 export class CaVoidDomain extends EventQueueService<CaVoidDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, CaVoidDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (TempEmptyModel) [],
-    recordEdited: boolean,
-    currentSelectedRecord: TempEmptyModel,
+    recordEdited: boolean;
+    currentSelectedRecord: TempEmptyModel;
     originalGridData: (TempEmptyModel) [],
-    newRecord: boolean,
+    newRecord: boolean;
     userData: queryDataType; //Add properties, or create a separate type for queryData;
-    queryData: queryDataType,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    queryData: queryDataType;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     customTabSettings: CustomTabInfoListSettings;
 
     constructor () {
@@ -72,11 +72,11 @@ export class CaVoidDomain extends EventQueueService<CaVoidDomainEventTypes, any>
 
     clear () {
         this.userData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren: false
         };
         this.recordEdited = false;
@@ -183,11 +183,11 @@ export class CaVoidDomain extends EventQueueService<CaVoidDomainEventTypes, any>
 
     clearQueryData(){
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
         };
         this.dispatchEvent("QUERY_TAB_CLEAR_CLICKED");

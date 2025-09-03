@@ -23,7 +23,7 @@ import {ContractFindFormModule} from "src/sm_client/app/components/common/findFo
     imports: [
         CommonModule,
         FormsModule,
-        TipTrimSpaceModule,
+        TipTrimSpaceModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         GridModule,

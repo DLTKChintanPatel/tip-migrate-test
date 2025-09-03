@@ -39,7 +39,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         FindFormComponent,
         FindFormGridComponent,
         TipDateFieldModule,
-        FindFormButtonRowComponent,
+        FindFormButtonRowComponent;
         FormsModule
     ]
 })
@@ -50,10 +50,10 @@ export class DmDocumentFindFormComponent implements OnInit {
     @Input() moduleType: string = "";
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: UserData,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: UserData;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<any> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -95,16 +95,16 @@ export class DmDocumentFindFormComponent implements OnInit {
         this.contractFindForm.componentSetter(element);
     }
     
-    modalTitle: string,
-    loginIdFind: string,
-    partNumberMRUValues: string[],
-    dmNumberMRUValues: string[],
-    dmTypeList: DmType[],
-    filteredDmTypeCodes: string[],
-    keywordList: string[],
-    dmCategoryList: string[],
-    showDmDocumentFindForm: boolean,
-    findDmDocumentQuery: boolean,
+    modalTitle: string;
+    loginIdFind: string;
+    partNumberMRUValues: string[];
+    dmNumberMRUValues: string[];
+    dmTypeList: DmType[];
+    filteredDmTypeCodes: string[];
+    keywordList: string[];
+    dmCategoryList: string[];
+    showDmDocumentFindForm: boolean;
+    findDmDocumentQuery: boolean;
     findDmDocumentQueryResult: boolean;
     additionalInfo?: { useCase?: any };
     auxillaryDataLoaded: boolean = false;

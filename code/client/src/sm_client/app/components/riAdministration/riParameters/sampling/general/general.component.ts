@@ -13,15 +13,15 @@ import { RiParametersService } from '../../riParameters.service';
     templateUrl: './general.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
 export class General extends RiParametersCommonController implements OnInit, OnDestroy {
-    generalService: GeneralService,
-    domain: RiParametersDomain,
-    navigationService: NavigationService,
-    checkBoxes: string[],
+    generalService: GeneralService;
+    domain: RiParametersDomain;
+    navigationService: NavigationService;
+    checkBoxes: string[];
     ncStatusRateOptions: string[];
 
     constructor(generalService: GeneralService,

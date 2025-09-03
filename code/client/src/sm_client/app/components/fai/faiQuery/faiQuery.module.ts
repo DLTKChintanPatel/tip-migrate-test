@@ -30,7 +30,7 @@ import { FactoryFindFormModule } from 'src/sm_client/app/components/common/findF
         LoginIdFindFormModule,
         WorkOrderFindFormModule,
         OperationFindFormModule,
-        QueryBuilderModule,
+        QueryBuilderModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

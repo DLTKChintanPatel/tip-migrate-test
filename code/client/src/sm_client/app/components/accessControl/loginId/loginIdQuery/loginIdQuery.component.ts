@@ -27,13 +27,13 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     templateUrl: './loginIdQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         TipDateFieldModule,        DxCheckBoxModule,        FormsModule
     ]    
 })
 export class LoginIdQueryComponent extends LoginIdCommonController implements OnInit, OnDestroy {
       
-    customerNumberMRUValues: string[],
+    customerNumberMRUValues: string[];
     supplierMRUValues: string[];
 
     securityGroupsFindForm = new LazyLoadedChildHelper<SecurityGroupFindFormComponent>();

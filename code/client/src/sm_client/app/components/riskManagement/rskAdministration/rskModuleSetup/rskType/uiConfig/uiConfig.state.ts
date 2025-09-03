@@ -8,7 +8,7 @@ import { RskTypeUiConfigComponent } from "./uiConfig.component";
 
   name: "app.rsktype.rsktypeuiconfig",
   url: "/rsktypeuiconfig",
-  component: RskTypeUiConfigComponent,
+  component: RskTypeUiConfigComponent;
   abstract: true
 };*/
 

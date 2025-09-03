@@ -8,7 +8,7 @@ import {RiSkipLotGeneral} from './riSkipLotGeneral.component';
 
   name: "app.riskiplotgeneral",
   url: "/riskiplotgeneral",
-  component: RiSkipLotGeneral,
+  component: RiSkipLotGeneral;
   abstract: true
 };*/
 

@@ -16,15 +16,15 @@ import { TmJobTypeDomain } from '../tmJobType.domain';
 	templateUrl: './tmJobTypeQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]    
   })
   export class TmJobTypeQuery extends TmJobTypeCommonController implements OnInit, OnDestroy {
-    tmJobTypeQueryService: TmJobTypeQueryService,
-    vari: any[],
-    domain: TmJobTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    tmJobTypeQueryService: TmJobTypeQueryService;
+    vari: any[];
+    domain: TmJobTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     constructor(tmJobTypeQueryService: TmJobTypeQueryService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService) {

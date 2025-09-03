@@ -20,7 +20,7 @@ import { RiskAssessmentLevelFormView } from './riskAssessmentLevelFormView/riskA
 const routes: Routes = [
   {
     path: '',
-    component: RiskAssessmentLevel,
+    component: RiskAssessmentLevel;
     children: [
       {
         path: '',
@@ -29,7 +29,7 @@ const routes: Routes = [
       },
       {
         path: 'query',
-        component: RiskAssessmentLevelQuery,
+        component: RiskAssessmentLevelQuery;
         data: { 
           title: 'Risk Assessment Level Query',
           breadcrumb: 'Query'
@@ -37,7 +37,7 @@ const routes: Routes = [
       },
       {
         path: 'list',
-        component: RiskAssessmentLevelList,
+        component: RiskAssessmentLevelList;
         data: { 
           title: 'Risk Assessment Level List',
           breadcrumb: 'List'
@@ -45,7 +45,7 @@ const routes: Routes = [
       },
       {
         path: 'form',
-        component: RiskAssessmentLevelFormView,
+        component: RiskAssessmentLevelFormView;
         data: { 
           title: 'Risk Assessment Level Form',
           breadcrumb: 'Form'

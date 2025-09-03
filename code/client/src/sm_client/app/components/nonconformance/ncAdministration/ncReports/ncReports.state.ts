@@ -8,7 +8,7 @@ import {NcReports} from './ncReports.component';
 
   name: "app.ncreports",
   url: "/ncreports",
-  component: NcReports,
+  component: NcReports;
   abstract: true
 };*/
 

@@ -9,7 +9,7 @@ export type AuditCompletionReportDomainEventTypes = "";
 })
 
 export class AuditCompletionReportDomain extends EventQueueService<AuditCompletionReportDomainEventTypes, any> implements DomainInterface{
-    businessUnit: string,
+    businessUnit: string;
     supplierRestrictionObj: any;
     
     constructor() {

@@ -18,33 +18,33 @@ export type ExportLicenseDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<AcExportLicense, ExportLicenseDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (AcExportLicense) [],
-    recordEdited: boolean,
-    currentSelectedRecord: AcExportLicense,
-    record: AcExportLicense,
+    recordEdited: boolean;
+    currentSelectedRecord: AcExportLicense;
+    record: AcExportLicense;
     originalGridData: (AcExportLicense) [],
-    newRecord: boolean,
-    queryData: ExportLicenseQueryData,
-    userData: ExportLicenseQueryData,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
-    partNumberMRUValues: string[],
-    supplierMRUValues: string[],
-     siteCodeMRUValues: string[],
-    siteCodeList: string[],
-    memoText: string,
-    memoTextEdited: boolean,
-    customTabSettings: CustomTabInfoListSettings,
-    exportLicenseRelations: AcExportLicenseDetailDTO[],
-    orignialExportLicenseRelations: AcExportLicenseDetailDTO[],
-    copycurrentSelectedRecord: AcExportLicense,
-    readOnly: boolean,
+    newRecord: boolean;
+    queryData: ExportLicenseQueryData;
+    userData: ExportLicenseQueryData;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
+    partNumberMRUValues: string[];
+    supplierMRUValues: string[];
+     siteCodeMRUValues: string[];
+    siteCodeList: string[];
+    memoText: string;
+    memoTextEdited: boolean;
+    customTabSettings: CustomTabInfoListSettings;
+    exportLicenseRelations: AcExportLicenseDetailDTO[];
+    orignialExportLicenseRelations: AcExportLicenseDetailDTO[];
+    copycurrentSelectedRecord: AcExportLicense;
+    readOnly: boolean;
     commentAttachment: TipAttachmentBarComponent;
 
     constructor () {
@@ -172,7 +172,7 @@ export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEv
         return {
             businessUnit: userData.businessUnit,
             RStatus: "A",
-            acExportLicensePk: 0,
+            acExportLicensePk:  0;
             exportType: "P",
             exportLicense: "",
             exportLicenseDesc: "",
@@ -222,13 +222,13 @@ export class ExportLicenseDomain extends EventQueueService<ExportLicenseDomainEv
 
     clearQueryData(){
         this.queryData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             exportType: "A"
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             exportType: "A"
         };
     }

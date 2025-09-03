@@ -22,16 +22,16 @@ import { CommonModule } from '@angular/common';
     imports: [
         CommonModule,
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
   ]
   })
 export class SupplierType extends BaseComponentController implements OnInit, OnDestroy{
-    supplierTypeService: SupplierTypeService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: SupplierTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    supplierTypeService: SupplierTypeService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: SupplierTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

@@ -30,26 +30,26 @@ import {firstValueFrom} from "../../../../utils/observableUtils";
     templateUrl: './eventsPartNumberRelation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ],})
 export class EventsPartNumberRelationComponent extends EventsCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: EventsDomain,
+    domain: EventsDomain;
     eventsPartNumberRelationService: EventsPartNumberRelationService;
 
-    eventPartNumberRelListGridContainer: string,
-    eventPartNumberRelListGenericName: string,
-    gridHelper: GridHelper,
-    eventPartNumberRelListGridConfig: TipGridConfig<EventPartNumberRelDTO>,
-    allEventPartNumberRelList: EventPartNumberRelDTOarray,
-    eventPartNumberRelList: EventPartNumberRelDTOarray,
+    eventPartNumberRelListGridContainer: string;
+    eventPartNumberRelListGenericName: string;
+    gridHelper: GridHelper;
+    eventPartNumberRelListGridConfig: TipGridConfig<EventPartNumberRelDTO>;
+    allEventPartNumberRelList: EventPartNumberRelDTOarray;
+    eventPartNumberRelList: EventPartNumberRelDTOarray;
     eventRecord: SnEvent;
 
-    isScreenReadOnly: boolean,
-    active: boolean,
-    deleteReactivateEnabled: boolean,
-    isDataModified: boolean,
-    dataLoading: boolean,
+    isScreenReadOnly: boolean;
+    active: boolean;
+    deleteReactivateEnabled: boolean;
+    isDataModified: boolean;
+    dataLoading: boolean;
     eventsPartNumberRelationGridSetting: any;
 
     messageDialogBoxService: MessageDialogBoxService;

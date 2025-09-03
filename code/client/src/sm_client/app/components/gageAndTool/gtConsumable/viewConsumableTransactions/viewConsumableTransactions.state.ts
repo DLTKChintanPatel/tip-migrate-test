@@ -8,7 +8,7 @@ import {ViewConsumableTransactions} from './viewConsumableTransactions.component
 
   name: "app.viewconsumabletransactions",
   url: "/viewconsumabletransactions",
-  component: ViewConsumableTransactions,
+  component: ViewConsumableTransactions;
   abstract: true
 };*/
 

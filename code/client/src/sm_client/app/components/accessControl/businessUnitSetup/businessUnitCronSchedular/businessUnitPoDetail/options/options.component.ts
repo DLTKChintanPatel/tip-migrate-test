@@ -21,15 +21,15 @@ const AGENT_OPTION_KEY = 'TPODetailOptions.Data';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         DxCheckBoxModule
     ]    
 })
 export class OptionsComponent extends BusinessUnitPoDetailCommonController implements OnInit, OnDestroy {
 
-    queryData: AgentInfoDTO,
-    interfaceAgentOptionsData: TPODetailOptions,
-    checkBoxValueChangeAfterNavigation: boolean,
+    queryData: AgentInfoDTO;
+    interfaceAgentOptionsData: TPODetailOptions;
+    checkBoxValueChangeAfterNavigation: boolean;
     prevValue: boolean = null;
 
     constructor(private optionsService: OptionsService, businessUnitPoDetailService: BusinessUnitPoDetailService,

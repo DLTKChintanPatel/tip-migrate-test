@@ -20,7 +20,7 @@ import { GtType } from 'src/sm_client/app/common/dataservice/domain/gtType.model
         CommonModule,
         FindFormComponent,
         FindFormGridComponent,
-        FindFormButtonRowComponent,
+        FindFormButtonRowComponent;
         FormsModule
     ]})
 
@@ -29,10 +29,10 @@ export class ToolTypeFindFormComponent implements OnInit {
     @Input() currentBusinessUnitOnly: boolean = false;
     @Output() onOkClicked= new EventEmitter<ToolTypeFindFormEvent>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<GtType> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;

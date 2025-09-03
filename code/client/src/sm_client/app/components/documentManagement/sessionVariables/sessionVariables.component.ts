@@ -18,14 +18,14 @@ import * as lodash from 'lodash';
     templateUrl: './sessionVariables.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ],  })
 
 export class SessionVariables extends DocumentManagementController implements OnInit, OnDestroy {
 
-    sessionVar: SessionVarType,
-    canEdit: boolean,
+    sessionVar: SessionVarType;
+    canEdit: boolean;
     domain: DmProcessDomain;
 
     dmTypeFindForm = new LazyLoadedChildHelper<DmTypeFindFormComponent>();

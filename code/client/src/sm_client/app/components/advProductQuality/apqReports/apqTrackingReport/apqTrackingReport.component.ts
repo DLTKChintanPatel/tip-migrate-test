@@ -85,13 +85,13 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         ProgramFindFormComponent,
         ModelNumberFindFormComponent,
         PartCriticalityFindFormComponent,
-        ProductGroupFindFormComponent,
+        ProductGroupFindFormComponent;
         LoginIdFindFormComponent
     ]    
 })
 
 export class ApqTrackingReport extends ApqReportsCommonController implements OnInit, OnDestroy{
-    record: QueryValues,
+    record: QueryValues;
     apqTypes: string[] = [];
     apqStatuses: (ApqStatus)[] = [];
     siteCodeList: string[] = [];
@@ -572,6 +572,6 @@ type QueryValues = {
 }
 
 type ApqStatus = {
-    value: string,
+    value: string;
     text: string;
 }

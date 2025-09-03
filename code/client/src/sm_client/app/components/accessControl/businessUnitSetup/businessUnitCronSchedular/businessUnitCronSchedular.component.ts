@@ -15,7 +15,7 @@ import { BusinessUnitCronSchedularService } from "./businessUnitCronSchedular.se
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]    
 })

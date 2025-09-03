@@ -4,7 +4,7 @@ import { FmeVoid } from './fmeVoid.component';
 
 export const fmeVoidRoute: Route = {
   path: 'fmevoid',
-  component: FmeVoid,
+  component: FmeVoid;
   children: [] // Abstract state converted to parent route with children
 };
 

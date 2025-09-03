@@ -21,26 +21,26 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
     templateUrl: './ncTypeSetupCaTypeRelation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class NcTypeSetupCaTypeRelation extends NcTypeSetupCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaRelationDTO, NcTypeSetupDomain, NcTypeSetupCaTypeRelationService> {
 
-    domain: NcTypeSetupDomain,
-    relationService: NcTypeSetupCaTypeRelationService,
-    selectedRelationIndex: number,
-    selectedRelation: CaRelationDTO,
-    selectedRelationOriginalData: CaRelationDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: CaRelationDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<CaRelationDTO>,
-    gridContainer: string,
+    domain: NcTypeSetupDomain;
+    relationService: NcTypeSetupCaTypeRelationService;
+    selectedRelationIndex: number;
+    selectedRelation: CaRelationDTO;
+    selectedRelationOriginalData: CaRelationDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: CaRelationDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<CaRelationDTO>;
+    gridContainer: string;
     gridContainerGenericName: string;
     @ViewChild("ncTypeSetupCaTypeGrid") dataGrid: GridComponent;
     caTypeList: CaType[];

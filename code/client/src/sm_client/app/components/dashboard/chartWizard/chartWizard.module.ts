@@ -20,7 +20,7 @@ import { ChartWizardComponent  } from './chartWizard.component';
         GridModule,
         FormsModule,
         TipTrimSpaceModule,
-        TipAttributeDirectivesModule,
+        TipAttributeDirectivesModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // Modal component - no routing needed,
         ChartWizardComponent

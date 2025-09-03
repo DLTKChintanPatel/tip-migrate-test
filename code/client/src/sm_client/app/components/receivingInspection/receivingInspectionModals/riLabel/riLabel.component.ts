@@ -20,21 +20,21 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
     standalone: true,
     imports: [
         CommonModule,
-        GridComponent,        FormsModule,
+        GridComponent,        FormsModule;
         TipDownloadFileComponent
     ]
 })
 export class RiLabel extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
     
-    isTraceableRecord: boolean,
-    riPrintSerialLabelData: any[],
-    selectedSerialList: any[],
-    riPrintSerialLabelGridConfig: TipGridConfig<any>,
+    isTraceableRecord: boolean;
+    riPrintSerialLabelData: any[];
+    selectedSerialList: any[];
+    riPrintSerialLabelGridConfig: TipGridConfig<any>;
     form: any = {};
-    completeLabelCount: number,
-    riPrintSerialLabelGridContainer: string,
-    riPrintSerialLabelGenericName: string,
-    RITraceableResultGridContainer: string,
+    completeLabelCount: number;
+    riPrintSerialLabelGridContainer: string;
+    riPrintSerialLabelGenericName: string;
+    RITraceableResultGridContainer: string;
     gridHelper: GridHelper;
     @ViewChild(GridComponent) dataGrid: GridComponent;
     @ViewChild('riqtyperlabelmodal', { static: false }) riqtyperlabelmodal: ElementRef;

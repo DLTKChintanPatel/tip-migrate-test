@@ -15,19 +15,19 @@ export type AssetInventoryEventType = "TOOL_ENTERED" | "CREATE_DATA"
 })
 
 export class AssetInventoryDomain extends EventQueueService<AssetInventoryEventType, any> implements DomainInterface {
-    recordEdited: Boolean,
-    newRecord: Boolean,
-    saveDataDisable: Boolean,
-    active: Boolean,
-    viewOnly: Boolean,
-    toolNum: string,
+    recordEdited: Boolean;
+    newRecord: Boolean;
+    saveDataDisable: Boolean;
+    active: Boolean;
+    viewOnly: Boolean;
+    toolNum: string;
     assetListGridData: any[]; //add a type to this if possible;
     originalGridData: any[]; //add a type to this if possible;
     currentGridResults: any[]; //add a type to this if possible;
     currentSelectedRecord: any; //add a type to this if possible;
-    currentRecordIndex: number,
-    defaultAll: string,
-    businessUnit: string,
+    currentRecordIndex: number;
+    defaultAll: string;
+    businessUnit: string;
     userData: { outEmployee: string; supplier: string; supplierList: string[]; siteCode: string; siteCodeList: string[]; stockRoomLocation: string; itemNumber: string; dateOfInventory: string; dateOfInventoryTo: string; toolOptions: string; businessUnit: string};
     mapSource: DataSource;
     

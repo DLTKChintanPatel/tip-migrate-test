@@ -9,7 +9,7 @@ import { ViewMonthlyResults } from "./viewMonthlyResults.component";
 
     name: 'app.suppliermanagement.viewmonthlyresults',
     url: 'viewmonthlyresults',
-    component: ViewMonthlyResults,
+    component: ViewMonthlyResults;
     abstract: true
 }*/
 

@@ -24,21 +24,21 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 	templateUrl: './criteriaStatusList.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ],  })
 export class CriteriaStatusList extends CriteriaStatusCommonController implements OnInit, OnDestroy, AfterViewInit {
-    criteriaStatusListService: CriteriaStatusListService,
-    criteriaStatusService: CriteriaStatusService,
-    criteriaStatusGridContainer: string,
-    criteriaStatusGridGenericName: string,
-    criteriaStatusGridData: any[],
-    criteriaStatusGridDataSource: TipGridDataSource<any>,
-    domain: CriteriaStatusDomain,
-    criteriaStatusGridConfig: TipGridConfig<any>,
-    criteriaStatusGridHelper: GridHelper,
-    angularDataService: AngularDataService,
-    navigationService: NavigationService,
+    criteriaStatusListService: CriteriaStatusListService;
+    criteriaStatusService: CriteriaStatusService;
+    criteriaStatusGridContainer: string;
+    criteriaStatusGridGenericName: string;
+    criteriaStatusGridData: any[];
+    criteriaStatusGridDataSource: TipGridDataSource<any>;
+    domain: CriteriaStatusDomain;
+    criteriaStatusGridConfig: TipGridConfig<any>;
+    criteriaStatusGridHelper: GridHelper;
+    angularDataService: AngularDataService;
+    navigationService: NavigationService;
     vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
 
@@ -128,7 +128,7 @@ export class CriteriaStatusList extends CriteriaStatusCommonController implement
             e.component.beginUpdate();
             superOnContentReady(e);
             this.criteriaStatusGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.changeSelectedRow.bind(this);
             });
             this.criteriaStatusGridDataSource.applyFilterAndSortingChanges(e.component, {

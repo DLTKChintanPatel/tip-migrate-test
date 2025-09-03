@@ -30,25 +30,25 @@ import { GProgramCode } from 'src/sm_client/app/common/dataservice/domain/gProgr
     templateUrl: './ChTypeRelProgramCode.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]    
 })
 export class ChTypeRelProgramCodeComponent extends ChTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<ChTypeToProgramCodeDTO, ChTypeDomain, ChTypeRelProgramCodeService> {
 
-    selectedRelationIndex: number,
-    selectedRelation: ChTypeToProgramCodeDTO,
-    selectedRelationOriginalData: ChTypeToProgramCodeDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    messageDialogBoxService: MessageDialogBoxService,
-    gridData: ChTypeToProgramCodeDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<ChTypeToProgramCodeDTO>,
-    gridContainer: GRID_CONTAINERS_GENERIC_NAMES,
+    selectedRelationIndex: number;
+    selectedRelation: ChTypeToProgramCodeDTO;
+    selectedRelationOriginalData: ChTypeToProgramCodeDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    messageDialogBoxService: MessageDialogBoxService;
+    gridData: ChTypeToProgramCodeDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<ChTypeToProgramCodeDTO>;
+    gridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     gridContainerGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     @ViewChild(GridComponent) dataGrid: GridComponent;
 

@@ -11,7 +11,7 @@ type ChReportsDomainEventTypes = '';
 
 export class ChReportsDomain   implements DomainInterface  {
     
-    businessUnit: string,
+    businessUnit: string;
     chNumber: string;
 
     constructor() {

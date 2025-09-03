@@ -33,34 +33,34 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 })
 
 export class DmList extends  DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit  {
-    qyeryButton: boolean,
+    qyeryButton: boolean;
     loadPivotGrid: boolean;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
-    stateParams: any,
-    passedQuery: any,
-    autoload: boolean,
+    stateParams: any;
+    passedQuery: any;
+    autoload: boolean;
     clickTimer: any = null;
     lastRowCLickedId: number = null;
     goingToStateWithoutSaving: string;
     
     @ViewChild('dmListGrid') dataGrid: GridComponent;
     @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    dmListGridContainer: string,
-    dmListGenericName: string,
-    pivotGridContainer: string,
-    pivotGridGenericName: string,
-    dmListGridData: DmDocument[],
-    dmListGridConfig: TipGridConfig<DmDocument>,
-    queryArg: QueryBuilderConfig,
-    gridHelper: GridHelper,
-    gridDataSource: TipGridDataSource<DmDocument>,
+    dmListGridContainer: string;
+    dmListGenericName: string;
+    pivotGridContainer: string;
+    pivotGridGenericName: string;
+    dmListGridData: DmDocument[];
+    dmListGridConfig: TipGridConfig<DmDocument>;
+    queryArg: QueryBuilderConfig;
+    gridHelper: GridHelper;
+    gridDataSource: TipGridDataSource<DmDocument>;
     repaintGrid: boolean;
 
     pivotGridConfig: TipPivotGridConfig = {};
-    pivotGridHelper: TipPivotGridHelper,
-    pivotDataSource: PivotGridDataSource,
+    pivotGridHelper: TipPivotGridHelper;
+    pivotDataSource: PivotGridDataSource;
     selectionUpdated: boolean = false,
-    dmListGridCustomStore: CustomStore,
+    dmListGridCustomStore: CustomStore;
     isGridContentReadyExecuted: boolean = false;
 
     constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, private dmListService: DmListService, public dmProcessService: DmProcessService, notificationService: NotificationService, private router: Router) {

@@ -16,7 +16,7 @@ import { CaVoid } from './caVoid.component';
 export const routes: Routes = [
   {
     path: '',
-    component: CaVoid,
+    component: CaVoid;
     children: [
       {
         path: '',

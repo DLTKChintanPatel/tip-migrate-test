@@ -20,16 +20,16 @@ import { NavigationService } from '../../../../../services/navigation.service';
     standalone: true,
     imports: [
         CommonModule,
-        RouterModule,
+        RouterModule;
         FormsModule
     ]    
   })
   export class TmJobType extends TmJobTypeCommonController implements OnInit, OnDestroy {
-    tmJobTypeService: TmJobTypeService,
-    vari: any[],
-    domain: TmJobTypeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    tmJobTypeService: TmJobTypeService;
+    vari: any[];
+    domain: TmJobTypeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     readOnly: boolean;
     constructor(tmJobTypeService: TmJobTypeService,
         tmJobTypeDomain: TmJobTypeDomain, messageDialogBoxService: MessageDialogBoxService,

@@ -17,24 +17,24 @@ import { TcCheckUlValidationRequestDTO } from 'src/sm_client/app/common/dataserv
 //This controller is used by the documentViewer directive.  It just passes the name to documentViewerController
 //Place any required functionality for documentViewer state in documentViewerController, not here.
 export class TraceableConfigurationCommonController extends BaseComponentController {
-    inventoryItems: any,
-    uniqueWorkOrders: any,
-    workOrderListForShelfLifeUpdateModal: any[],
-    inventoryAndWorkOrderDtoList: any[],
+    inventoryItems: any;
+    uniqueWorkOrders: any;
+    workOrderListForShelfLifeUpdateModal: any[];
+    inventoryAndWorkOrderDtoList: any[];
     imSetup: any = {};
-    gtLocationList: any,
-    messageDialogBoxService: any,
+    gtLocationList: any;
+    messageDialogBoxService: any;
     shelfLifeUpdateModalData: any= {};
-    findFormLoaded: any,
-    clockStatePromise: any,
-    disableConfigManagementReportOpt: boolean,
-    massDataEntry: boolean,
-    partNumberMRUValues: any,
-    printRelAttachDisable: boolean,
+    findFormLoaded: any;
+    clockStatePromise: any;
+    disableConfigManagementReportOpt: boolean;
+    massDataEntry: boolean;
+    partNumberMRUValues: any;
+    printRelAttachDisable: boolean;
     reportTypeDisable: boolean;
 
-    processReport: any,
-    disableLimitInput: boolean,
+    processReport: any;
+    disableLimitInput: boolean;
     disableDeviceHistoryReportOpt: boolean;
     constructor ( name, public domain: TraceableConfigurationDomain,public  traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService ) {
        

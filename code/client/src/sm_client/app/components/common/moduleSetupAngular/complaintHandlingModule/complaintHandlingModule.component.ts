@@ -55,19 +55,19 @@ export interface chPwadminExtended extends Omit<ChPwadmin, chPwadminBooleanKeys>
     templateUrl: './complaintHandlingModule.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 export class ComplaintHandlingModuleComponent {
     @Input() lang: any;
-    userData: any,
-    vari: any,
-    viewOnlyUser: boolean,
-    name: string,
-    parentScope: any,
-    angularDataService: AngularDataService,
-    complaintHandlingModuleService: ComplaintHandlingModuleService,
+    userData: any;
+    vari: any;
+    viewOnlyUser: boolean;
+    name: string;
+    parentScope: any;
+    angularDataService: AngularDataService;
+    complaintHandlingModuleService: ComplaintHandlingModuleService;
     complaintHandling: chPwadminExtended;
 
     constructor(angularDataService: AngularDataService,

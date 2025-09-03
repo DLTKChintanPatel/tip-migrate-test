@@ -14,12 +14,12 @@ import { GtTypeService } from '../gtType.service';
     templateUrl: './gtTypeCalibration.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxHtmlEditorModule,        FormsModule
     ],  })
 export class GtTypeCalibration extends  GtTypeCommonController implements OnInit, OnDestroy {
-    domain: GtTypeDomain,
-    screenIsViewOnly: boolean,
+    domain: GtTypeDomain;
+    screenIsViewOnly: boolean;
     validationTypes: { id: string; name: string; }[];
     nmpOptions: { id: string; name: string; }[];
     cdbOptions: { id: string; name: string; }[];

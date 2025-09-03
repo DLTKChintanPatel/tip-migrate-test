@@ -16,14 +16,14 @@ import { DocumentViewerListService } from 'src/sm_client/app/components/document
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         GridComponent
     ]    
 })
 export class GlobalProductParametersDmViewerListComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
-    domain: GlobalProductParametersDomain,
-    dmViewerGridContainer: string,
-	dmViewerGridGridGenericName: string,
+    domain: GlobalProductParametersDomain;
+    dmViewerGridContainer: string;
+	dmViewerGridGridGenericName: string;
     dmViewerGridConfig: TipGridConfig<any>;
 	@ViewChild(GridComponent) dataGrid: GridComponent;
 

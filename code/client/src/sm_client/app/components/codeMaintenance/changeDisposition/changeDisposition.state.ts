@@ -4,7 +4,7 @@ import { ChangeDisposition } from './changeDisposition.component';
 
 export const changeDispositionRoute: Route = {
   path: 'changedisposition',
-  component: ChangeDisposition,
+  component: ChangeDisposition;
   children: [] // Abstract state converted to parent route with children
 };
 

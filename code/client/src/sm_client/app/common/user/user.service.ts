@@ -15,7 +15,7 @@ export class UserService {
     loginId: string = ''; //GE Alias or login from Postmessage
     postMessageData: UserLoginResponseDTO = {};
     userData: UserLoginResponseDTO = {};
-    user: User,
+    user: User;
     businessUnit: string;
 
     constructor(private angularDataService: AngularDataService) {

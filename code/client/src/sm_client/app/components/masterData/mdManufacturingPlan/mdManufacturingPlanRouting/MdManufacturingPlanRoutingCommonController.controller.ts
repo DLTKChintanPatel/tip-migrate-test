@@ -12,8 +12,8 @@ import { map } from 'rxjs/operators';
 import * as lodash from 'lodash';
 
 export class MdManufacturingPlanRoutingCommonController extends  BaseComponentController  {
-    domain: MdManufacturingPlanDomain,
-    mfgRoutingDomain: MdManufacturingPlanRoutingDomain,
+    domain: MdManufacturingPlanDomain;
+    mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
     messageDialogBoxService : MessageDialogBoxService;
 
     constructor(name: string, angularDataService: AngularDataService, navigationService: NavigationService, mdRoutingDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, mfgRoutingDomain: MdManufacturingPlanRoutingDomain) {

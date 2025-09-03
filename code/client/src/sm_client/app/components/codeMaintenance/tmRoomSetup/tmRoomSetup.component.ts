@@ -22,16 +22,16 @@ import { CommonModule } from '@angular/common';
     imports: [
         CommonModule,
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
   ]
   })
 export class TmRoomSetup extends BaseComponentController implements OnInit, OnDestroy{
-    tmRoomSetupService: TmRoomSetupService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: TmRoomSetupDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    tmRoomSetupService: TmRoomSetupService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: TmRoomSetupDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

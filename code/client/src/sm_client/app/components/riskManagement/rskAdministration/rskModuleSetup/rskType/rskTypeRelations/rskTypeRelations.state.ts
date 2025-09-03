@@ -8,7 +8,7 @@ import { RskTypeRelationsComponent } from './rskTypeRelations.component';
 
   name: "app.rsktype.rsktyperelations",
   url: "/rsktyperelations",
-  component: RskTypeRelationsComponent,
+  component: RskTypeRelationsComponent;
   abstract: true
 };*/
 

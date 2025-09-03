@@ -21,7 +21,7 @@ import { ApqTypeRelTaskPlanTemplateModule } from './apqTypeRelTaskPlanTemplate/a
         FormsModule,
         ApqTypeRelApprovalGroupModule,
         ApqTypeRelProcessReportModule,
-        ApqTypeRelTaskPlanTemplateModule,
+        ApqTypeRelTaskPlanTemplateModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         ApqTypeRelations

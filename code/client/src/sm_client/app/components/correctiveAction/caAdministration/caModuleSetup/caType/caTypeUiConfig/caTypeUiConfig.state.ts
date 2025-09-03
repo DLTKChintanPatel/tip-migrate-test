@@ -8,7 +8,7 @@ import { CaTypeUiConfig } from "./caTypeUiConfig.component";
 
   name: "app.catype.catypeuiconfig",
   url: "/catypeuiconfig",
-  component: CaTypeUiConfig,
+  component: CaTypeUiConfig;
   abstract: true
 };*/
 

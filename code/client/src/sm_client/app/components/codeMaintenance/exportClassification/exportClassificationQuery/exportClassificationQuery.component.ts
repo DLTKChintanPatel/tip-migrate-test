@@ -17,17 +17,17 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './exportClassificationQuery.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         DxCheckBoxModule,        FormsModule
     ]
 })
 
 export class ExportClassificationQuery extends ExportClassificationCommonController implements OnInit, OnDestroy{
-    exportClassificationQueryService: ExportClassificationQueryService,
-    angularDataService: AngularDataService,
-    domain: ExportClassificationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    exportClassificationQueryService: ExportClassificationQueryService;
+    angularDataService: AngularDataService;
+    domain: ExportClassificationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
     constructor(exportClassificationQueryService: ExportClassificationQueryService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {

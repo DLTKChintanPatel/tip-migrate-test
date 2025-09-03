@@ -18,7 +18,7 @@ import { SfeTestInspectListModule } from "./sfeTestInspectList/sfeTestInspectLis
         CommonModule,
         FormsModule,
         SfeTestInspectCreateModule,
-        SfeTestInspectListModule,
+        SfeTestInspectListModule;
         // SfeTestInspectNcCreateModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([

@@ -42,24 +42,24 @@ import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponent
         TipQaUiComponent,
         ContractFindFormComponent,
         CustomerFindFormComponent,
-        DepartmentFindFormComponent,
+        DepartmentFindFormComponent;
         DataSegmentFindFormComponent
     ]
 })
 export class GtMasterPropertyRecordComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    stateName: string,
-    validationTypes: string[],
-    tabViewOnly: boolean,
-    sortableOptionsGTDrawer: TipUiSortableOptions,
-    sortableOptionsCriticalView: TipUiSortableOptions,
-    sortableOptionsContractView: TipUiSortableOptions,
-    sortableOptionsInventoryView: TipUiSortableOptions,
-    criticalView: TipQaUiElement[],
-    contractView: TipQaUiElement[],
-    inventoryView: TipQaUiElement[],
-    receiving: boolean,
-    isStatusViewOnly: boolean,
-    dataLoading: boolean,
+    stateName: string;
+    validationTypes: string[];
+    tabViewOnly: boolean;
+    sortableOptionsGTDrawer: TipUiSortableOptions;
+    sortableOptionsCriticalView: TipUiSortableOptions;
+    sortableOptionsContractView: TipUiSortableOptions;
+    sortableOptionsInventoryView: TipUiSortableOptions;
+    criticalView: TipQaUiElement[];
+    contractView: TipQaUiElement[];
+    inventoryView: TipQaUiElement[];
+    receiving: boolean;
+    isStatusViewOnly: boolean;
+    dataLoading: boolean;
     goingToStateWithoutSaving: string;
 
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;

@@ -78,7 +78,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,        FormsModule,
+        TipDateFieldModule,        DxHtmlEditorModule,        GridComponent,        FormsModule;
         BinLocationFindFormComponent
     ]
 })
@@ -86,67 +86,67 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     @Input() lang: any;
     @Input() parentScope: any;
     @Output() onCancelClicked = new EventEmitter<any[]>();
-    name: string,
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    userData: any,
-    vari: any,
-    thisScope: CopyMultiNcFormComponent,
-    fromModuleScreen: string,
-    enums: Enums,
-    cmnfMainGrid: any,
-    cmnfLineGrid: any,
-    copyMultiNcListGridContainer: string,
-    copyMultiNcListLineGridContainer: string,
-    copyMultiNcListGridConfig: TipGridConfig<any>,
-    copyMultiNcListLineGridConfig: TipGridConfig<any>,
-    readyToExit: boolean,
-    purchasingDetailGridContainer: string,
-    purchasingDetailGenericName: string,
-    purchasingDetailGridConfig: TipGridConfig<any>,
-    workOrderMRUValues: any[],
-    partNumberMRUValues: any[],
-    customerNumberMRUValues: any[],
-    receiverNumberMRUValues: any[],
-    workCenterMRUValues: any[],
+    name: string;
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    userData: any;
+    vari: any;
+    thisScope: CopyMultiNcFormComponent;
+    fromModuleScreen: string;
+    enums: Enums;
+    cmnfMainGrid: any;
+    cmnfLineGrid: any;
+    copyMultiNcListGridContainer: string;
+    copyMultiNcListLineGridContainer: string;
+    copyMultiNcListGridConfig: TipGridConfig<any>;
+    copyMultiNcListLineGridConfig: TipGridConfig<any>;
+    readyToExit: boolean;
+    purchasingDetailGridContainer: string;
+    purchasingDetailGenericName: string;
+    purchasingDetailGridConfig: TipGridConfig<any>;
+    workOrderMRUValues: any[];
+    partNumberMRUValues: any[];
+    customerNumberMRUValues: any[];
+    receiverNumberMRUValues: any[];
+    workCenterMRUValues: any[];
     supplierMRUValues: any[];
     ncCounter = 1;
-    newNcList: any[],
-    typeCodeList: any[],
+    newNcList: any[];
+    typeCodeList: any[];
     newNcListLines: Map<any, any>;
-    cmnfListIdx: number,
-    newNc: any,
+    cmnfListIdx: number;
+    newNc: any;
     newNcLines: any[];
     redBorder = {};
-    cmnfSelectedRow: any,
-    changed: boolean,
-    userAcceptedAllWarnings: boolean,
-    pheight: any,
-    ncDateCreat: any,
-    dueDate: any,
+    cmnfSelectedRow: any;
+    changed: boolean;
+    userAcceptedAllWarnings: boolean;
+    pheight: any;
+    ncDateCreat: any;
+    dueDate: any;
     idDisplayMap: Map<string, string>;
-    wh: number,
-    domain: any,
-    processCodeList: any,
-    typeCode: NcTypeExtDTO,
-    lastType: string,
-    useDisToTypRel: string,
-    dispCodeList: DispositionCodeResponseDTO[],
-    useCcToTypeRel: string,
-    causeCodeList: GCauseCodes[],
-    defectUse: string,
-    lastDefectUse: string,
-    defRes: Observable<HttpResponse<GDefectCodesListDTO>>,
-    useDefToTypRel: string,
-    warningMessage: string,
-    defectCodeList: GDefectCodes[],
-    focusId: string,
-    validData: boolean,
-    savedDataWarningMsgs: string[],
-    yesnoChoice: string,
-    cmnfCurrentLines: any,
-    typeCodeValue: string,
-    purchasingDetailsData: PurchasingDetailReceipt[],
+    wh: number;
+    domain: any;
+    processCodeList: any;
+    typeCode: NcTypeExtDTO;
+    lastType: string;
+    useDisToTypRel: string;
+    dispCodeList: DispositionCodeResponseDTO[];
+    useCcToTypeRel: string;
+    causeCodeList: GCauseCodes[];
+    defectUse: string;
+    lastDefectUse: string;
+    defRes: Observable<HttpResponse<GDefectCodesListDTO>>;
+    useDefToTypRel: string;
+    warningMessage: string;
+    defectCodeList: GDefectCodes[];
+    focusId: string;
+    validData: boolean;
+    savedDataWarningMsgs: string[];
+    yesnoChoice: string;
+    cmnfCurrentLines: any;
+    typeCodeValue: string;
+    purchasingDetailsData: PurchasingDetailReceipt[];
     operationFindFormParams: any;
     @ViewChild('copyMultiNcModal') copyMultiNcModal: ElementRef;
     @ViewChild('copyMultiNcWarningMess') copyMultiNcWarningMess: ElementRef;
@@ -158,7 +158,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     @ViewChild('purchasingDetailGrid') purchasingDetailGrid: GridComponent;
     @ViewChild("descriptionEditor") descriptionEditor: DxHtmlEditorComponent;
     loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    siteCodeList: string[],
+    siteCodeList: string[];
     partCriticalityList: { id: string; name: string; }[];
     @ViewChild(LoginIdFindFormComponent) set loginIdFindFormComponentInit(element: LoginIdFindFormComponent) {
         this.loginIdFindFormComponent.componentSetter(element);

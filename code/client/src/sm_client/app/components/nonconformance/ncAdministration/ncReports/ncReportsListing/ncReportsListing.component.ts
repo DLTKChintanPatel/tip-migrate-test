@@ -55,28 +55,28 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         ProjectFindFormComponent,
         ReceiverFindFormComponent,
         SupplierFindFormComponent,
-        WorkCenterFindFormComponent,
+        WorkCenterFindFormComponent;
         WorkOrderFindFormComponent
     ]    
   })
 export class NcReportsListing extends NcReportsCommonController implements OnInit, OnDestroy{
-    ncReportsListingService: NcReportsListingService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: NcReportsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    record: NcListingReportRequestDTO,
-    partNumberMRUValues: string[],
-    workOrderMRUValues: string[],
-    commodityCodeMRUValues: string[],
-    receiverNumberMRUValues: string[],
-    supplierMRUValues: string[],
-    workCenterMRUValues: string[],
-    customerNumberMRUValues: string[],
-    ncNumberMRUValues: string[],
-    ncTypes: string[],
-    hasSetNcStatus: boolean,
+    ncReportsListingService: NcReportsListingService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: NcReportsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    record: NcListingReportRequestDTO;
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    commodityCodeMRUValues: string[];
+    receiverNumberMRUValues: string[];
+    supplierMRUValues: string[];
+    workCenterMRUValues: string[];
+    customerNumberMRUValues: string[];
+    ncNumberMRUValues: string[];
+    ncTypes: string[];
+    hasSetNcStatus: boolean;
     operationParams: { appliesTo: string; };
     locationFindFormComponent = new LazyLoadedChildHelper<LocationFindFormComponent>();
     @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {

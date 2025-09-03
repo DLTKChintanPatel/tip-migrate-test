@@ -70,79 +70,79 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
     imports: [
         CommonModule,
         DxChartModule,        
-        GridComponent,        
+        GridComponent;
         FormsModule
     ]
 })
 export class DashboardComponent
     extends BaseComponentController
     implements OnInit, OnDestroy, AfterViewInit {
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    previousStateName: string,
-    userSupervisedBy: string,
-    actionCountGridContainter: string,
-    actionCountGridGenericName: string,
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    previousStateName: string;
+    userSupervisedBy: string;
+    actionCountGridContainter: string;
+    actionCountGridGenericName: string;
     actionCountGridCanEdit: boolean;
 
-    approvalGroupAssginedGridContainter: string,
+    approvalGroupAssginedGridContainter: string;
     approvalGroupAssginedGridGenericName: string;
 
-    trendGridContainter: string,
+    trendGridContainter: string;
     trendGridGenericName: string;
 
-    selectDashboardConfigGridContainer: string,
+    selectDashboardConfigGridContainer: string;
     selectDashboardConfigGridGenericName: string;
 
-    trendDrillDownGridContainer: string,
-    trendDrillDownGridGenericName: string,
+    trendDrillDownGridContainer: string;
+    trendDrillDownGridGenericName: string;
     trendDrillDownGridData: Map<string, Object>[];
     showTrendDrillDownGrid: boolean;
 
-    workOrderCallBoardGridContainer: string,
+    workOrderCallBoardGridContainer: string;
     workOrderCallBoardGridGenericName: string;
 
-    sfeDashboardGridContainer: string,
+    sfeDashboardGridContainer: string;
     sfeDashboardGridGenericName: string;
 
-    sfeDashboardGridCanEdit: boolean,
-    sfeDashboardGridCanDelete: boolean,
+    sfeDashboardGridCanEdit: boolean;
+    sfeDashboardGridCanDelete: boolean;
     currentSelectedActionCountGridRow: DashboardActionCountDTO = {};
-    reqLoginId: string,
-    viewSupervised: boolean,
-    approvalGroupAssginedGridData: DashboardApprGrpCountDTO[],
-    workOrderCallBoardGridData: DashboardCallBoardCountDTO[],
-    totalDashboardAssingedRecord: any,
+    reqLoginId: string;
+    viewSupervised: boolean;
+    approvalGroupAssginedGridData: DashboardApprGrpCountDTO[];
+    workOrderCallBoardGridData: DashboardCallBoardCountDTO[];
+    totalDashboardAssingedRecord: any;
     mappingValue: Map<string,any>;
-    columnsForCountTotalAssigned: string[],
-    addChart: any,
-    currentUserType: string,
-    allChartsData: any,
-    supplierPerformanceChartDataSource: any,
-    supplierPerformanceQualityChartDataSource: any,
-    supplierPerformanceDeliveryChartDataSource: any,
-    showDeliveryChart: boolean,
-    showQualityChart: boolean,
-    allSupplierCharts: DashboardSummaryBySupplierDTO[],
-    sfeDashboardGridData: any[],
-    sfeDashboardGridConfig: TipGridConfig<any>,
-    actionCountGridConfig: TipGridConfig<DashboardActionCountDTO>,
-    approvalGroupAssginedGridConfig: TipGridConfig<DashboardApprGrpCountDTO>,
-    workOrderCallBoardGridConfig: TipGridConfig<DashboardCallBoardCountDTO>,
-    trendGridConfig: TipGridConfig<DashboardTrendDataDTO>,
-    trendDrillDownGridConfig: TipGridConfig<any>,
-    selectDashboardConfigGridConfig: TipGridConfig<GDashboardConfigListForCreateDTO>,
-    mdSetup: MdPwadmin,
-    actionCountGridData: DashboardActionCountDTO[],
-    trendGridData: DashboardTrendDataDTO[],
+    columnsForCountTotalAssigned: string[];
+    addChart: any;
+    currentUserType: string;
+    allChartsData: any;
+    supplierPerformanceChartDataSource: any;
+    supplierPerformanceQualityChartDataSource: any;
+    supplierPerformanceDeliveryChartDataSource: any;
+    showDeliveryChart: boolean;
+    showQualityChart: boolean;
+    allSupplierCharts: DashboardSummaryBySupplierDTO[];
+    sfeDashboardGridData: any[];
+    sfeDashboardGridConfig: TipGridConfig<any>;
+    actionCountGridConfig: TipGridConfig<DashboardActionCountDTO>;
+    approvalGroupAssginedGridConfig: TipGridConfig<DashboardApprGrpCountDTO>;
+    workOrderCallBoardGridConfig: TipGridConfig<DashboardCallBoardCountDTO>;
+    trendGridConfig: TipGridConfig<DashboardTrendDataDTO>;
+    trendDrillDownGridConfig: TipGridConfig<any>;
+    selectDashboardConfigGridConfig: TipGridConfig<GDashboardConfigListForCreateDTO>;
+    mdSetup: MdPwadmin;
+    actionCountGridData: DashboardActionCountDTO[];
+    trendGridData: DashboardTrendDataDTO[];
     drilldownTable: any = {};
-    header: string,
-    newChartId: number,
+    header: string;
+    newChartId: number;
     allChartsAvailable: any[] = [],
     selectDashboardConfigGridData: GDashboardConfigListForCreateDTO[] = [],
-    emailOnAlertHighCheckBoxValue: string,
-    emailOnAlertLowCheckBoxValue: string,
-    trendDrillDownHeader: string,
+    emailOnAlertHighCheckBoxValue: string;
+    emailOnAlertLowCheckBoxValue: string;
+    trendDrillDownHeader: string;
     noEmailCheckBoxValue: string;
     @ViewChild("actionCountGrid") actionCountGrid: GridComponent;
     @ViewChild("sfeDashboardGrid") sfeDashboardGrid: GridComponent;
@@ -153,12 +153,12 @@ export class DashboardComponent
     @ViewChild("selectDashboardConfigGrid")
     selectDashboardConfigGrid: GridComponent;
     @ViewChild("trendDrillDownGrid") trendDrillDownGrid: GridComponent;
-    actionCountGridHelper: GridHelper,
-    sfeDashboardGridHelper: GridHelper,
-    approvalGroupAssginedGridHelper: GridHelper,
-    workOrderCallBoardGridHelper: GridHelper,
-    trendGridHelper: GridHelper,
-    allAvailableDashboardLayouts: any,
+    actionCountGridHelper: GridHelper;
+    sfeDashboardGridHelper: GridHelper;
+    approvalGroupAssginedGridHelper: GridHelper;
+    workOrderCallBoardGridHelper: GridHelper;
+    trendGridHelper: GridHelper;
+    allAvailableDashboardLayouts: any;
     dashboardLayout: any = [],
     currChartToBeRemoved: number;
     @ViewChild("addChartToDashboardModal") addChartToDashboardModal: ElementRef;
@@ -186,7 +186,7 @@ export class DashboardComponent
     deliveryChartOptionsMap: Map<any,any> = new Map<any, any>();
     @ViewChildren(DxChartComponent) chartComponentList: QueryList<DxChartComponent>,
     @ViewChildren(DxCircularGaugeComponent) gaugeComponentList: QueryList<DxCircularGaugeComponent>,
-    lastClickedChart: any,
+    lastClickedChart: any;
     miniChartOptions: any = {};
     
     constructor(public domain: DashboardDomain, public tipSharedService: TipSharedService, public dashboardService: DashboardService, private router: Router) {
@@ -660,15 +660,15 @@ export class DashboardComponent
             this.showDeliveryChart =
                 data.showDeliveryChart == "T" ? true : false;
             let months = {
-                Jan: 1,
-                Feb: 2,
-                Mar: 3,
-                Apr: 4,
-                May: 5,
-                Jun: 6,
-                Jul: 7,
-                Aug: 8,
-                Sep: 9,
+                Jan:  1;
+                Feb:  2;
+                Mar:  3;
+                Apr:  4;
+                May:  5;
+                Jun:  6;
+                Jul:  7;
+                Aug:  8;
+                Sep:  9;
                 Oct: 10,
                 Nov: 11,
                 Dec: 12
@@ -768,7 +768,7 @@ export class DashboardComponent
                 hoverMode: "allArgumentPoints",
                 selectionMode: "allArgumentPoints",
                 label: {
-                    visible: true,
+                    visible: true;
                     format: {
                         type: "fixedPoint",
                         precision: 0
@@ -776,17 +776,17 @@ export class DashboardComponent
                 }
             },
             series: [{ valueField: fieldName, name: caption }],
-            title: chartTitle,
+            title: chartTitle;
             legend: {
                 verticalAlignment: "bottom",
                 horizontalAlignment: "center"
             },
             export: {
                 enabled: false
-            },
+            };
             valueAxis: {
                 showZero: true
-            },
+            };
             onPointClick: function (e) {
                 e.target.select();
             }
@@ -798,7 +798,7 @@ export class DashboardComponent
     testNC() {
         let ncsn = 10;
         let params = {
-            ncsn: ncsn,
+            ncsn: ncsn;
             ncType: null
         };
         this.router.navigate([this.navigationService.getRouteForState('app.nonconformance.ncidentification')]), { queryParams: params
@@ -1151,8 +1151,8 @@ export class DashboardComponent
         }
         let gaugeOptions = {
             scale: {
-                startValue: startValue,
-                endValue: endValue,
+                startValue: startValue;
+                endValue: endValue;
                 tickInterval: 10,
                 label: {
                     useRangeColors: true
@@ -1162,7 +1162,7 @@ export class DashboardComponent
                 palette: "pastel",
                 ranges: [
                     {
-                        startValue: startValue,
+                        startValue: startValue;
                         endValue: chartDetails.alarmLow,
                         color: "rgb(187, 98, 106)"
                     }, //red
@@ -1183,7 +1183,7 @@ export class DashboardComponent
                     },
                     {
                         startValue: chartDetails.alarmHigh,
-                        endValue: endValue,
+                        endValue: endValue;
                         color: "rgb(187, 98, 106)"
                     }
     ]
@@ -1193,7 +1193,7 @@ export class DashboardComponent
             },
             export: {
                 enabled: false
-            },
+            };
             value: indicatorValue
         };
         return gaugeOptions;
@@ -1239,10 +1239,10 @@ export class DashboardComponent
                 verticalAlignment: "bottom",
                 horizontalAlignment: "center",
                 visible: false
-            },
+            };
             export: {
                 enabled: false
-            },
+            };
             onPointClick: (e) => {
                 e.target.select();
                 self.lastClickedChart = e.model.item;
@@ -1385,9 +1385,9 @@ export class DashboardComponent
             size: {
                 height: 80
             },
-            dataSource: zoomDataSource,
+            dataSource: zoomDataSource;
             chart: {
-                useAggregation: true,
+                useAggregation: true;
                 valueAxis: { valueType: "numeric" },
                 series: {
                     type: "line",
@@ -1404,7 +1404,7 @@ export class DashboardComponent
             behavior: {
                 callValueChanged: "onMoving",
                 snapToTicks: false
-            },
+            };
             onValueChanged: function (e) {
                 console.log("in value changeed");
                 let zoomedChart = $("#zoomedChart").dxChart("instance");
@@ -1414,7 +1414,7 @@ export class DashboardComponent
 
         let zoomChartOptions = {
             title: chartDetails.title || "RI QUALITY",
-            dataSource: zoomDataSource,
+            dataSource: zoomDataSource;
             commonSeriesSettings: {
                 type: "candleStick"
             },
@@ -1422,22 +1422,22 @@ export class DashboardComponent
                 valueType: "numeric"
             },
             argumentAxis: {
-                valueMarginsEnabled: false,
+                valueMarginsEnabled: false;
                 grid: {
                     visible: true
-                },
+                };
                 label: {
                     visible: false
-                },
+                };
                 argumentType: "datetime"
             },
             tooltip: {
                 enabled: true
-            },
+            };
             legend: {
                 visible: false
-            },
-            useAggregation: true,
+            };
+            useAggregation: true;
             series: [{
                 openValueField: "Open",
                 highValueField: "High",
@@ -1543,13 +1543,13 @@ export class DashboardComponent
         ];
 
         let bubbleChartOptions = {
-            dataSource: bubbleDataSource,
+            dataSource: bubbleDataSource;
             commonSeriesSettings: {
                 type: 'bubble'
             },
             title: chartDetails.title || 'BLENDED RATINGS',
             tooltip: {
-                enabled: true,
+                enabled: true;
                 location: "edge",
                 customizeTooltip: function (arg) {
                     return {
@@ -1591,7 +1591,7 @@ export class DashboardComponent
             },
             export: {
                 enabled: false
-            },
+            };
             series: [
                 {
                     name: 'ELECTRONICS',
@@ -1670,22 +1670,22 @@ export class DashboardComponent
 
         let chartOptions = {
             palette: "bright",
-            dataSource: chartDataSource,
+            dataSource: chartDataSource;
             title: chartDetails.title || "NON-CONFORMANCE BY DEFECT",
             margin: {
                 bottom: 20
             },
             legend: {
-                visible: true,
+                visible: true;
                 // position: 'inside',
                 // horizontalAlignment: 'right'
             },
             animation: {
                 enabled: true
-            },
+            };
             export: {
                 enabled: false
-            },
+            };
             series: [{
                 argumentField: "country",
                 valueField: "medals",
@@ -1858,7 +1858,7 @@ export class DashboardComponent
         let params: DashboardCountRequestDTO = {
             loginid: this.reqLoginId,
             businessUnit: this.userData.businessUnit,
-            viewSupervised: false,
+            viewSupervised: false;
             supplierSiteCodeMap: this.userData.supplierSiteCodeMap
         };
         this.dashboardService.getApprovalGroupGridData(params).subscribe((data) => {
@@ -1928,7 +1928,7 @@ export class DashboardComponent
         gridConfig.columns = this.dashboardService.getTrendGridColumns(self);
 
         gridConfig.rowDragging = {
-            allowReordering: true,
+            allowReordering: true;
             onReorder: function (e) {
                 self.reorderTrendGrid(e.toIndex, e.fromIndex, self);
             }
@@ -2107,7 +2107,7 @@ export class DashboardComponent
                     data.headers.forEach((header) => {
                         let column: TipGridColumn = {
                             alignment: "center",
-                            dataField: header,
+                            dataField: header;
                             caption: self.vari[0][header]
                         };
                         if (

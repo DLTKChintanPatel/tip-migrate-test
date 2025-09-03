@@ -28,17 +28,17 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     GenericCodeMaintenanceListComponent,
     FormsModule,
     CommonModule,
-    DxCheckBoxModule,
+    DxCheckBoxModule;
   ]
   })
 export class RiMasterRelationList extends RiMasterRelationCommonController implements AfterViewInit {
-    domain: RiMasterRelationDomain,
-    angularDataService: AngularDataService,
-    vari: any[],
+    domain: RiMasterRelationDomain;
+    angularDataService: AngularDataService;
+    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<RiMasterQueryResultRecordDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
-    multipleSelection: boolean,
-    massUpdateParams: RiMaster,
+    multipleSelection: boolean;
+    massUpdateParams: RiMaster;
     riMasterRelationList: RiMaster[];
 
     constructor(private riMasterRelationListService: RiMasterRelationListService, riMasterRelationDomain: RiMasterRelationDomain,
@@ -79,13 +79,13 @@ export class RiMasterRelationList extends RiMasterRelationCommonController imple
 
     setMassUpdateParams() {
         this.massUpdateParams = {
-            useAsSkipLot: undefined,
-            allowSkipLotTmpl: undefined,
-            skipFrequency: null,
-            qualLotsReq: null,
-            overrideDays: null,
-            lotsSkipped: null,
-            qualLotsCompl: null,
+            useAsSkipLot: undefined;
+            allowSkipLotTmpl: undefined;
+            skipFrequency: null;
+            qualLotsReq: null;
+            overrideDays: null;
+            lotsSkipped: null;
+            qualLotsCompl: null;
             skipChngReason: ""
         }
     }

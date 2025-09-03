@@ -4,7 +4,7 @@ import { IpCommonCriteria } from './ipCommonCriteria.component';
 
 export const ipCommonCriteriaRoute: Route = {
   path: 'ipcommoncriteria',
-  component: IpCommonCriteria,
+  component: IpCommonCriteria;
   children: [] // Abstract state converted to parent route with children
 };
 

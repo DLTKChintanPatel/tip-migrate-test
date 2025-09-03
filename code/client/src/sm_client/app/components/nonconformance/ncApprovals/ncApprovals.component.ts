@@ -47,7 +47,7 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
         ReassigneeFindFormComponent,        
         TipAttachmentBarComponent,        
         DxHtmlEditorModule,        
-        FormsModule,
+        FormsModule;
         GridComponent
     ]
 })
@@ -62,7 +62,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	
     @ViewChild("updateCommentsAttachment") updateCommentsAttachment: TipAttachmentBarComponent;
     @ViewChild("commentsAttachment") commentsAttachment: TipAttachmentBarComponent;
-	updateCommentsAttachSettings: TipAttachmentSettings,
+	updateCommentsAttachSettings: TipAttachmentSettings;
 	commentsAttachSettings: TipAttachmentSettings;
 
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
@@ -71,30 +71,30 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	
 	stateName: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
-	stateParams: any,
+	stateParams: any;
 	ncApprovalsGridContainer: string = "ncApprovalsGridContainer";
 	ncApprovalsGridData: NcAppr[] = [];
 	currentRevision: string = "";
 	ncApprovalsgridCanEdit: boolean = false;
 	forceLoginChange: () => void;
-	ncApprovalsGridConfig: TipGridConfig<NcAppr>,
-	ApprUserName: string,
-	addApprovalGrp: boolean,
-	isStatusViewOnly: boolean,
-	selectedRowData: NcAppr,
-	ncRowData: NcAppr,
-	previousComments: string,
-	previousMemoAttachement: number,
-	nextStatusAssignee: string,
-	loginIdGridData: GApprGroupsToLoginRel[],
-	loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>,
-	assignToTemp: string,
-	approveStatus: string,
-	doProcessToNextStatus: boolean,
+	ncApprovalsGridConfig: TipGridConfig<NcAppr>;
+	ApprUserName: string;
+	addApprovalGrp: boolean;
+	isStatusViewOnly: boolean;
+	selectedRowData: NcAppr;
+	ncRowData: NcAppr;
+	previousComments: string;
+	previousMemoAttachement: number;
+	nextStatusAssignee: string;
+	loginIdGridData: GApprGroupsToLoginRel[];
+	loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
+	assignToTemp: string;
+	approveStatus: string;
+	doProcessToNextStatus: boolean;
 	loginIdContainer: string = 'loginIdContainer';
-	nextOrder: number,
-	ApprPassword: string,
-	thisContext: any,
+	nextOrder: number;
+	ApprPassword: string;
+	thisContext: any;
     splittedWarningMsgs: string[];
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private ncApprovalsService: NcApprovalsService, private router: Router) {

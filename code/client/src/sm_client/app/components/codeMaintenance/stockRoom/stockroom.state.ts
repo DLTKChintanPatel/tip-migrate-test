@@ -8,7 +8,7 @@ import {Stockroom} from './stockroom.component';
 
   name: "app.codemaintenance.stockroom",
   url: "/stockroom",
-  component: Stockroom,
+  component: Stockroom;
   abstract: true
 };*/
 

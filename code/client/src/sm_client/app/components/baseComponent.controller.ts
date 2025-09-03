@@ -40,8 +40,8 @@ import { generateRecordLockInfoMessage } from '../utils/recordLockUtils';
 import { DomainInterface } from '../interfaces/domain.interface';
 
 export type StateTransitionInfo = {
-    leavingState: string,
-    goingToState: string,
+    leavingState: string;
+    goingToState: string;
     goingToStateParams: any
 }
 export type CleanUpEvents = "stateChange"|"tip:download"|"tip:logout"|"unloadHandler"|"messageHandler";
@@ -52,35 +52,35 @@ const USER = new WeakMap();
 const NOT_SUPPORTED_FORMATS_FOR_JASPER = new Set([ "alignCenter", "alignRight", "alignJustify", "codeBlock", "blockquote" ]);
 
 class BaseComponentController {
-    vari: any,
-    userData: UserData,
-    messageHandler: any,
-    stateTransitionList: string[],
-    stateToList: string[],
+    vari: any;
+    userData: UserData;
+    messageHandler: any;
+    stateTransitionList: string[];
+    stateToList: string[];
     selectBoxInstance: {};
     selectedGridLayoutConfig: {};
     configListMap: {};
     securityGroups: {};
-    gridConfigList: any,
-    enums: Enums,
+    gridConfigList: any;
+    enums: Enums;
     unloadHandler: () => void;
     beforeunloadHandler: () => void;
-    hasLanguageLoadedForUnAuthenticated: any,
-    locale: any,
-    language: any,
-    config: any,
-    tempLayoutArray: any,
-    warningMessage: any,
+    hasLanguageLoadedForUnAuthenticated: any;
+    locale: any;
+    language: any;
+    config: any;
+    tempLayoutArray: any;
+    warningMessage: any;
     lang: any;
     deregisterTransitionOnStart?: Function;
     selectedGridColumnsWithOriginalOrder: any;
     private eventQueueServiceSubscriptions: Subscription[];
-    supplierRestrictionObj: SupplierRestrictionObj,
-    lookUpMap: any,
-    workOrderStatusList: any,
-    workOrderStatusListWithEmptyString: any,
-    appDomain: AppDomain,
-    angularDataService: AngularDataService,
+    supplierRestrictionObj: SupplierRestrictionObj;
+    lookUpMap: any;
+    workOrderStatusList: any;
+    workOrderStatusListWithEmptyString: any;
+    appDomain: AppDomain;
+    angularDataService: AngularDataService;
     recordLockIsProcessing: boolean;
 
     constructor(public name: string, angularDataService: AngularDataService, public navigationService: NavigationService, domain: DomainInterface|null, public tipSharedService: TipSharedService, private router: Router) {
@@ -1910,8 +1910,8 @@ class BaseComponentController {
     async applyDmWhereUsedChanges(businessUnit: string, moduleType: string, seqSuppNum: string | number,
         prevSeqSuppNum: string | number, partAssetNum: string): Promise<void> {
         let params : DmWhereUsedChangeRequestDTO = {
-            businessUnit: businessUnit,
-            moduleType: moduleType,
+            businessUnit: businessUnit;
+            moduleType: moduleType;
             prevSeqSuppNum: prevSeqSuppNum?.toString(),
             seqSuppNum: seqSuppNum?.toString(),
             partAssetNum: partAssetNum
@@ -2079,8 +2079,8 @@ class BaseComponentController {
         messageDialogBoxService
     } = {
         "showPromptIfLockedInOtherSession": true,
-        handleLockInOtherSession: null,
-        onClickOkInPrompt: null,
+        handleLockInOtherSession: null;
+        onClickOkInPrompt: null;
         messageDialogBoxService: null
     }, hideLoadPanel?: boolean) {
         return this.fetchRecordLockStatus(data.lockSn, moduleCode, hideLoadPanel)

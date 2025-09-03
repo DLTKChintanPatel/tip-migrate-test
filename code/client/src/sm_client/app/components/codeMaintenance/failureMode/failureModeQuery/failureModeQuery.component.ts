@@ -21,11 +21,11 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
     imports: [GenericCodeMaintenanceComponent, FormsModule, GenericCodeMaintenanceQueryComponent, GenericCodeMaintenanceQueryButtonRowComponent]
 })
 export class FailureModeQuery extends BaseComponentController {
-    failureModeQueryService: FailureModeQueryService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: FailureModeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    failureModeQueryService: FailureModeQueryService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: FailureModeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
     constructor(failureModeQueryService: FailureModeQueryService, angularDataService: AngularDataService, 

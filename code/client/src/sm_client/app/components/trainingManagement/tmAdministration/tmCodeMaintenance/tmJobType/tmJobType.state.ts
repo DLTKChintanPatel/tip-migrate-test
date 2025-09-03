@@ -8,7 +8,7 @@ import { TmJobType }  from './tmJobType.component';
 
   name: "app.trainingmanagement.tmjobtype",
   url: "/tmjobtype",
-  component: TmJobType,
+  component: TmJobType;
   abstract: true
 };*/
 

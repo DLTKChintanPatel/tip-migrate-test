@@ -22,12 +22,12 @@ import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
     templateUrl: './offlineAudit.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ],})
 export class OfflineAuditComponent extends AuditProcessCommonController implements OnInit, OnDestroy {
-    isRecordViewOnly: boolean,
-    amsn: number,
+    isRecordViewOnly: boolean;
+    amsn: number;
     indexedDB: any;
 
     constructor(private offlineAuditService: OfflineAuditService, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public tipSharedSevice: TipSharedService, public notificationService: NotificationService, private renderer2: Renderer2, private router: Router) {

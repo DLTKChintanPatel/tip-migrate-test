@@ -19,22 +19,22 @@ import { isNullOrEmptyString, isObjectNullOrEmpty } from 'src/sm_client/app/util
     templateUrl: './customerMasterAddress.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
 export class CustomerMasterAddress extends CustomerMasterCommonController implements OnInit, OnDestroy {
-    domain: CustomerMasterDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    domain: CustomerMasterDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     customerMasterAddressService: CustomerMasterAddressService;
 
-    addressDataEdited: boolean,
-    accessType: string,
-    selectedAddressIndex: number,
-    addressDataObj: GCustomerSites[],
-    selectedAddress: GCustomerSites,
-    selectedAddressCopy: GCustomerSites,
-    addressNewRecord: boolean,
+    addressDataEdited: boolean;
+    accessType: string;
+    selectedAddressIndex: number;
+    addressDataObj: GCustomerSites[];
+    selectedAddress: GCustomerSites;
+    selectedAddressCopy: GCustomerSites;
+    addressNewRecord: boolean;
     currentScreenViewOnly: boolean;
     constructor(customerMasterAddressService: CustomerMasterAddressService, customerMasterDomain: CustomerMasterDomain, tipSharedService: TipSharedService) {
         super("customerMasterAddress", customerMasterDomain, tipSharedService);

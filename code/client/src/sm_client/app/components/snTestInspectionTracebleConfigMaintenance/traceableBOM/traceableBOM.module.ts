@@ -36,7 +36,7 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
         TraceableBOMUpperListModule,
         TraceableBOMLowerRelModule,
         TipAttributeDirectivesModule,
-        GridModule,
+        GridModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

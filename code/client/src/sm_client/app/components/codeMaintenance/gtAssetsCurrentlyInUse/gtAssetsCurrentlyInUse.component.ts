@@ -34,7 +34,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     imports: [
         CommonModule,
         TipDateFieldModule,
-        FormsModule,
+        FormsModule;
         TipDownloadFileComponent
     ]
 })
@@ -51,11 +51,11 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
         stockRoom?: boolean;
     } = {}
     record: QueryValues = {};
-    supplierMRUValues: string[],
-    siteCodeList: string[],
+    supplierMRUValues: string[];
+    siteCodeList: string[];
     workCenterMRUValues: string[];
 
-    locationFindFormComponent: LocationFindFormComponent,
+    locationFindFormComponent: LocationFindFormComponent;
     reportType: ReportType = {};
     @ViewChild(LocationFindFormComponent) set  locationFindFormInit(element: LocationFindFormComponent) {
         if (element && this.findFormLoaded.location) {
@@ -427,7 +427,7 @@ export class GtAssetsCurrentlyInUse extends BaseComponentController implements O
 }
 
 export type ReportType = {
-    value?: string,
+    value?: string;
     text?: string
 }
 

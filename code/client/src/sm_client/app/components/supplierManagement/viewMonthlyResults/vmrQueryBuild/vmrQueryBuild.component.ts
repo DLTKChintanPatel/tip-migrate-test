@@ -23,23 +23,22 @@ import MessageDialogBoxService from "src/sm_client/app/components/messageDialogB
     templateUrl: './vmrQueryBuild.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ],})
 export class VmrQueryBuild extends ViewMonthlyResults implements OnInit, OnDestroy{
-    vmrQueryBuildService: VmrQueryBuildService,
-    angularDataService: AngularDataService,
-    domain: ViewMonthlyResultsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    partNumber: any,
-    supplierCategoryList: SrCategoryDTO[],
-    supplierTypeList: SrVendorType[],
-    isParentSupplier: boolean,
-    supplierMRUValues: any,
-    viewMonthlyResultsService: ViewMonthlyResultsService,
-
+    vmrQueryBuildService: VmrQueryBuildService;
+    angularDataService: AngularDataService;
+    domain: ViewMonthlyResultsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    partNumber: any;
+    supplierCategoryList: SrCategoryDTO[];
+    supplierTypeList: SrVendorType[];
+    isParentSupplier: boolean;
+    supplierMRUValues: any;
+    viewMonthlyResultsService: ViewMonthlyResultsService;
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
         this.supplierFindForm.componentSetter(element);

@@ -8,7 +8,7 @@ import { TmPersonnelMasterComponent } from "./tmPersonnelMaster.component";
 
   name: "app.trainingmanagement.tmpersonnelmaster",
   url: "/tmpersonnelmaster",
-  component: TmPersonnelMasterComponent,
+  component: TmPersonnelMasterComponent;
   abstract: true
 };*/
 

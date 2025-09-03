@@ -24,16 +24,16 @@ import { FormsModule } from '@angular/forms';
         CommonModule,
         FormsModule,
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
     ]
   })
 export class ExportLicense extends ExportLicenseCommonController implements OnInit, OnDestroy{
-    exportLicenseService: ExportLicenseService,
-    messageDialogBoxService: MessageDialogBoxService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: ExportLicenseDomain,
+    exportLicenseService: ExportLicenseService;
+    messageDialogBoxService: MessageDialogBoxService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: ExportLicenseDomain;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 

@@ -18,19 +18,19 @@ import { map } from 'rxjs/operators';
     standalone: true,
     imports: [
         CommonModule,
-        TipAttachmentBarComponent,        FormsModule,
+        TipAttachmentBarComponent,        FormsModule;
         DxHtmlEditorModule
     ]    
 })
 export class MotdPopUp implements OnInit, AfterViewInit {
-    motdList: ExtendedGMotd[],
-    angularDataService: AngularDataService,
-    messageDialogBoxService: MessageDialogBoxService,
-    userData: any,
-    vari: any[],
-    currMotd: ExtendedGMotd,
-    currentRecordIndex: number,
-    currMotdText: string,
+    motdList: ExtendedGMotd[];
+    angularDataService: AngularDataService;
+    messageDialogBoxService: MessageDialogBoxService;
+    userData: any;
+    vari: any[];
+    currMotd: ExtendedGMotd;
+    currentRecordIndex: number;
+    currMotdText: string;
     motdAttachmentSettings: TipAttachmentSettings;
     @ViewChild("popMotdMemoContainer") popMotdHtmlEditorComponent: DxHtmlEditorComponent;
     tipSharedService: TipSharedService;

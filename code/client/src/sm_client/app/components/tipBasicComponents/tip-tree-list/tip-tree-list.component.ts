@@ -19,7 +19,7 @@ import { DxTreeListModule } from 'devextreme-angular/ui/tree-list';
   standalone: true,
   imports: [
     CommonModule,
-    DxTreeListModule,
+    DxTreeListModule;
     TipListCommonConfigComponent
   ]
 })

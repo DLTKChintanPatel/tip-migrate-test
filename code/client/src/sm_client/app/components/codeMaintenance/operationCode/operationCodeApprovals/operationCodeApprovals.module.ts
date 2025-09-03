@@ -21,7 +21,7 @@ import { GenericApprovalModule } from 'src/sm_client/app/components/common/gener
         FormsModule,
         TipAttributeDirectivesModule,
         GridModule,
-        GenericApprovalModule,
+        GenericApprovalModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {

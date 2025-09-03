@@ -21,18 +21,18 @@ import { CommonModule } from '@angular/common';
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceFormViewComponent,
     FormsModule,
-    CommonModule,
+    CommonModule;
   ]
 })
 export class RiPriorityByInspectionFormView extends BaseComponentController {
-    riPriorityByInspectionFormViewService: RiPriorityByInspectionFormViewService,
-    angularDataService: AngularDataService,
-    domain: RiPriorityByInspectionDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    newRiPriorityByInspectionRecord: any,
-    record: any,
-    vari: any[],
+    riPriorityByInspectionFormViewService: RiPriorityByInspectionFormViewService;
+    angularDataService: AngularDataService;
+    domain: RiPriorityByInspectionDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    newRiPriorityByInspectionRecord: any;
+    record: any;
+    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

@@ -22,14 +22,14 @@ import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/compo
     imports: [GenericCodeMaintenanceComponent, GenericCodeMaintenanceFormViewComponent, GridComponent]
 })
 export class SpecificCriteriaUsage extends SpecificCriteriaCommonController implements OnInit, OnDestroy {
-    specificCriteriaUsageService: SpecificCriteriaUsageService,
-    domain: SpecificCriteriaDomain,
+    specificCriteriaUsageService: SpecificCriteriaUsageService;
+    domain: SpecificCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    specificCriteriaUsageListGridConfig: TipGridConfig<any>,
-    specificCriteriaUsageGridHelper: GridHelper,
-    specificCriteriaUsageGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    specificCriteriaUsageGenericName: GRID_CONTAINERS_GENERIC_NAMES,
+    specificCriteriaUsageListGridConfig: TipGridConfig<any>;
+    specificCriteriaUsageGridHelper: GridHelper;
+    specificCriteriaUsageGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    specificCriteriaUsageGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     specificCriteriaUsage: CriteriaUsageDTOarray;
 
     constructor(specificCriteriaUsageService: SpecificCriteriaUsageService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService) {

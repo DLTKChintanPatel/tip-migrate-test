@@ -19,19 +19,19 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './factoryCodeFormView.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]
 })
 
 export class FactoryCodeFormView extends FactoryCodeCommonController implements OnInit, OnDestroy {
-    factoryCodeFormViewService: FactoryCodeFormViewService,
-    angularDataService: AngularDataService,
-    domain: FactoryCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
-    vari: any[],
-    record: any,
+    factoryCodeFormViewService: FactoryCodeFormViewService;
+    angularDataService: AngularDataService;
+    domain: FactoryCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
+    vari: any[];
+    record: any;
     warningMessOkClickAction: any;
     constructor(factoryCodeFormViewService: FactoryCodeFormViewService, angularDataService: AngularDataService,
         factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -110,7 +110,7 @@ export class FactoryCodeFormView extends FactoryCodeCommonController implements 
     saveData(record) {
         let params: FactoryCodeUpdateRequestDTO = {
             isNew: this.domain.newRecord,
-            factoryRecord: record,
+            factoryRecord: record;
             businessUnit: this.userData.businessUnit,
             isReactivating: false
         };

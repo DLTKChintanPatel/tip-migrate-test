@@ -14,7 +14,7 @@ import { TmSkillsExpirationModule } from './skillsExpiration/tmSkillsExpiration.
 
 @NgModule({
     imports: [
-        CommonModule,
+        CommonModule;
         // MIGRATION: Angular Router will be configured separately,
         RouterModule,
         TmSkillLevelByPersonnelModule,

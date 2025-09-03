@@ -37,7 +37,7 @@ export class CaTypeRelCategoryCodeService implements RelationTabServiceInterface
                 caption: lang.CATEGORY_CODE,
                 cellTemplate: "caCategoryViewTemplate",
                 editCellTemplate: "caCategoryEditTemplate",
-                validationRules: [,
+                validationRules:  [;
                     {
                         "type": "required",
                         "message": lang.ENTER_VALID_LOGIN_ID
@@ -48,7 +48,7 @@ export class CaTypeRelCategoryCodeService implements RelationTabServiceInterface
                 alignment: 'center',
                 dataField: 'categoryDesc',
                 caption: lang.DESCRIPTION,
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {
@@ -56,7 +56,7 @@ export class CaTypeRelCategoryCodeService implements RelationTabServiceInterface
                 alignment: 'center',
                 dataField: 'origBusinessUnit',
                 caption: lang.ORIGINATING_BUSINESS_UNIT,
-                allowEditing: false,
+                allowEditing: false;
                 cssClass: 'readonly'
             },
             {

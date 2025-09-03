@@ -8,7 +8,7 @@ import { UiConfiguration } from "./uiConfiguration.component";
 
   name: "app.snparams.snparamsuiconfig",
   url: "/snparamsuiconfig",
-  component: UiConfiguration,
+  component: UiConfiguration;
   abstract: true
 };*/
 

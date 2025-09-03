@@ -28,38 +28,38 @@ export interface TmTrainingClassRecord extends Omit<TmClassScheduleDTO, DateType
     providedIn: 'root'
 })
 export class TmClassSchedulingDomain extends EventQueueService<TmClassSchedulingDomainEventTypes, any> implements DomainInterface {
-    businessUnit: string,
-    originalGridData: TmTrainingClassRecord[],
-    currentGridResults: TmTrainingClassRecord[],
-    currentSelectedRecord: TmTrainingClassRecord,
-    currentRecordIndex: number,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    newRecord: boolean,
-    dataGrid: GridComponent,
-    viewOnly: boolean,
-    recordEdited: boolean,
-    saveDataDisable: boolean,
-    lastQuery: QueryRequestDTO,
+    businessUnit: string;
+    originalGridData: TmTrainingClassRecord[];
+    currentGridResults: TmTrainingClassRecord[];
+    currentSelectedRecord: TmTrainingClassRecord;
+    currentRecordIndex: number;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    newRecord: boolean;
+    dataGrid: GridComponent;
+    viewOnly: boolean;
+    recordEdited: boolean;
+    saveDataDisable: boolean;
+    lastQuery: QueryRequestDTO;
     addCol: {[key: string]: QueryBuilderField;};
-    startMs: number,
-    tmSetup: TmSetup,
-    tmPwadmin: TmPwadmin,
-    qfQuery: QueryBuilderQueryType,
-    allAttachmentBars: TipAttachmentBarComponent[],
-    originalRecord: TmTrainingClassRecord,
-    accessType: string,
-    classAccessType: string,
-    schedulingAccessType: string,
-    deptNumList: string[],
-    skillLevelList: GInspSkillLevel[],
-    trainingMethodList: string[],
-    roomSetupList: string[],
-    followUpFrequencyList: string[],
-    classPurposeAttachment: TipAttachmentBarComponent,
-    instructorCommentsAttachment: TipAttachmentBarComponent,
-    canViewInstructorComment: boolean,
+    startMs: number;
+    tmSetup: TmSetup;
+    tmPwadmin: TmPwadmin;
+    qfQuery: QueryBuilderQueryType;
+    allAttachmentBars: TipAttachmentBarComponent[];
+    originalRecord: TmTrainingClassRecord;
+    accessType: string;
+    classAccessType: string;
+    schedulingAccessType: string;
+    deptNumList: string[];
+    skillLevelList: GInspSkillLevel[];
+    trainingMethodList: string[];
+    roomSetupList: string[];
+    followUpFrequencyList: string[];
+    classPurposeAttachment: TipAttachmentBarComponent;
+    instructorCommentsAttachment: TipAttachmentBarComponent;
+    canViewInstructorComment: boolean;
     userPersonnelInfo: TmPersonnelMasterQueryListResponseDTO;
     
     constructor() {

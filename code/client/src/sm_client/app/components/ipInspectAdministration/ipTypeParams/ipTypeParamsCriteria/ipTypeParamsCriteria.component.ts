@@ -13,16 +13,16 @@ import { IpTypeParamsCommonController } from '../ipTypeParamsCommonController';
 	templateUrl: './ipTypeParamsCriteria.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         FormsModule
     ]    
   })
 export class IpTypeParamsCriteria extends IpTypeParamsCommonController implements OnInit, OnDestroy {
-    domain: IpTypeParamsDomain,
-    specGrpOrdOptions: number[],
-    pgrpGrpOrdOptions: number[],
-    commGrpOrdOptions: number[],
-    processGrpOrdOptions: number[],
+    domain: IpTypeParamsDomain;
+    specGrpOrdOptions: number[];
+    pgrpGrpOrdOptions: number[];
+    commGrpOrdOptions: number[];
+    processGrpOrdOptions: number[];
     operationGrpOrdOptions: number[];
 
     constructor(ipTypeParamsCriteriaService: IpTypeParamsCriteriaService, ipTypeParamsDomain: IpTypeParamsDomain, 

@@ -20,24 +20,24 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     templateUrl: './exportClassificationList.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 
 export class ExportClassificationList extends ExportClassificationCommonController implements OnInit, OnDestroy, AfterViewInit {
-    exportClassificationListService: ExportClassificationListService,
-    angularDataService: AngularDataService,
-    domain: ExportClassificationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
-    navigationService: NavigationService,
+    exportClassificationListService: ExportClassificationListService;
+    angularDataService: AngularDataService;
+    domain: ExportClassificationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
+    navigationService: NavigationService;
     vari: any[];
 
-    gridListGenericName: string,
-    gridListContainer: string,
+    gridListGenericName: string;
+    gridListContainer: string;
     gridListConfig: TipGridConfig<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    exportClassificationGridHelper: GridHelper,
+    exportClassificationGridHelper: GridHelper;
     exportClassificationGridDataSource: TipGridDataSource<any>;
     constructor(exportClassificationListService: ExportClassificationListService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, exportClassificationDomain: ExportClassificationDomain, messageDialogBoxService: MessageDialogBoxService) {
@@ -119,7 +119,7 @@ export class ExportClassificationList extends ExportClassificationCommonControll
             e.component.beginUpdate();
             superOnContentReady(e);
             this.exportClassificationGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.exportClassificationGridDataSource.applyFilterAndSortingChanges(e.component, {

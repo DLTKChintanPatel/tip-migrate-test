@@ -69,30 +69,30 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         DefectCodeFindFormComponent,
         WorkCenterFindFormComponent,
         OperationFindFormComponent,
-        CustomerFindFormComponent,
+        CustomerFindFormComponent;
         SupplierFindFormComponent
     ]    
   })
 export class NcReportsPareto extends NcReportsCommonController implements OnInit, OnDestroy{
-    ncReportsParetoService: NcReportsParetoService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: NcReportsDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    ncReportsParetoService: NcReportsParetoService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: NcReportsDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	
-    record: NcParetoRequestDTO,
-    partNumberMRUValues: string[],
-    workOrderMRUValues: string[],
-    commodityCodeMRUValues: string[],
-    receiverNumberMRUValues: string[],
-    supplierMRUValues: string[],
-    workCenterMRUValues: string[],
-    customerNumberMRUValues: string[],
-    ncNumberMRUValues: string[],
-    allOpenStatusSelected: boolean,
-    toggleBtn: string,
-    ncTypes: string[],
+    record: NcParetoRequestDTO;
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    commodityCodeMRUValues: string[];
+    receiverNumberMRUValues: string[];
+    supplierMRUValues: string[];
+    workCenterMRUValues: string[];
+    customerNumberMRUValues: string[];
+    ncNumberMRUValues: string[];
+    allOpenStatusSelected: boolean;
+    toggleBtn: string;
+    ncTypes: string[];
     processCodeFieldLevel: string;
 
     operationParams: { appliesTo: string; };

@@ -22,7 +22,7 @@ import { FactoryFindFormModule } from 'src/sm_client/app/components/common/findF
         TipTrimSpaceModule,
         GenericCodeMaintenanceQueryModule,
         GenericCodeMaintenanceQueryButtonRowModule,
-        FactoryFindFormModule,
+        FactoryFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         FactoryToDispositionRelationQuery

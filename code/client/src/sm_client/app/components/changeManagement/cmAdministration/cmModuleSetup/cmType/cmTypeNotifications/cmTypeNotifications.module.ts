@@ -18,7 +18,7 @@ import { CmTypeNotificationsComponent } from "./cmTypeNotifications.component";
         CommonModule,
         FormsModule,
         CmTypeNotificationModule,
-        CmTypeEscalationModule,
+        CmTypeEscalationModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         CmTypeNotificationsComponent

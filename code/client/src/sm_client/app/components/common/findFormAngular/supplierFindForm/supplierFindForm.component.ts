@@ -26,7 +26,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
         FindFormButtonRowComponent,
         DxCheckBoxModule,
         FormsModule,
-        FindFormComponent,
+        FindFormComponent;
         FindFormGridComponent
     ]
 })
@@ -36,10 +36,10 @@ export class SupplierFindFormComponent implements OnInit {
     @Output() onOkClicked= new EventEmitter<SupplierFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
-    findFormData: FindFormDataType,
-    angularDataService: AngularDataService,
-    userData: any,
-    messageDialogBoxService: MessageDialogBoxService,
+    findFormData: FindFormDataType;
+    angularDataService: AngularDataService;
+    userData: any;
+    messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<FindSupplierRecordDataDTO> = {};
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -47,9 +47,9 @@ export class SupplierFindFormComponent implements OnInit {
     mfgReadOnly: boolean;
     siteReturn?: boolean;
     parentScope?: any;
-    readOnlySupplierAndSite: boolean,
-    supplierMRUValues: string[],
-    gridContainer: string,
+    readOnlySupplierAndSite: boolean;
+    supplierMRUValues: string[];
+    gridContainer: string;
     gridGenericName: string;
 
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
@@ -173,7 +173,7 @@ export class SupplierFindFormComponent implements OnInit {
             calibrationSupplier:  this.findFormData.calibrationSupplier == true ? 'T' : (this.findFormData.calibrationSupplier == false ? 'F' !: this.findFormData.calibrationSupplier);
             parentSupplierId: this.findFormData.parentSupplierId,
             businessUnit: this.userData.businessUnit,
-            subtierType: null,
+            subtierType: null;
             supplierSiteCodeMap: this.userData.supplierSiteCodeMap,
             useReqBuOnly: this.findFormData.useReqBuOnly
         };

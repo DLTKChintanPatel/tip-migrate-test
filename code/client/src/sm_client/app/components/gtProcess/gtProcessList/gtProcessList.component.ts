@@ -44,23 +44,23 @@ import { Router } from '@angular/router';
 })
 
 export class GtProcessListComponent extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-    gtProcessGridContainer: GRID_CONTAINERS_GENERIC_NAMES,
-    gtProcessGenericName: GRID_CONTAINERS_GENERIC_NAMES,
-    gtTypeList: string[],
-    stockroomList: string[],
-    gtype: string,
-    stockRoom: string,
+    gtProcessGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
+    gtProcessGenericName: GRID_CONTAINERS_GENERIC_NAMES;
+    gtTypeList: string[];
+    stockroomList: string[];
+    gtype: string;
+    stockRoom: string;
     addCol: {[key: string]: QueryBuilderField;};
-    queryArg: QueryBuilderConfig,
-    gtProcessGridConfig: TipGridConfig<GtProcessItemDTO>,
-    gtProcessGridHelper: GridHelper,
+    queryArg: QueryBuilderConfig;
+    gtProcessGridConfig: TipGridConfig<GtProcessItemDTO>;
+    gtProcessGridHelper: GridHelper;
     gtProcessDataSource: TipGridDataSource<GtProcessItemDTO>;
     @ViewChild(GridComponent) gtProcessDataGrid: GridComponent;
-    gtStockRoomListWithDups: AcGtAccess[],
+    gtStockRoomListWithDups: AcGtAccess[];
     stockRoomMap: {[key: string]: number[]};
-    gtStockRoomList: AcGtAccess[],
-    pivotDataSource: PivotGridDataSource,
-    clickTimer: any,
+    gtStockRoomList: AcGtAccess[];
+    pivotDataSource: PivotGridDataSource;
+    clickTimer: any;
     lastRowCLickedId: number;
 
     constructor ( public gtProcessListService: GtProcessListService, public gtProcessService: GtProcessService,

@@ -20,16 +20,16 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     standalone: true,
     imports: [
         GenericCodeMaintenanceComponent,
-        GenericCodeMaintenanceHeaderButtonRowComponent,
+        GenericCodeMaintenanceHeaderButtonRowComponent;
         GenericCodeMaintenanceTabsComponent
     ]
   })
 export class MdTaskCode extends BaseComponentController implements OnInit, OnDestroy{
-    mdTaskCodeService: MdTaskCodeService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: MdTaskCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    mdTaskCodeService: MdTaskCodeService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: MdTaskCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -77,7 +77,7 @@ export class MdTaskCode extends BaseComponentController implements OnInit, OnDes
                 rstatus: 'A'
             },
             businessUnit: this.userData.businessUnit,
-            isNew: false,
+            isNew: false;
             isReactivating: isReactivating
         };
 

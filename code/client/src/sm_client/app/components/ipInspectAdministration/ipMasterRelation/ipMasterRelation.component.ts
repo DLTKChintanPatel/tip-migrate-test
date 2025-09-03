@@ -32,17 +32,17 @@ import { LanguageOptionsComponent } from 'src/sm_client/app/components/common/la
     CommonModule,
     PartNumberFindFormComponent,
     OperationFindFormComponent,
-    LanguageOptionsComponent,
+    LanguageOptionsComponent;
     TipInfoDrilldownComponent
   ]
     
   })
 export class IpMasterRelation extends IpMasterRelationCommonController implements OnInit, OnDestroy{
-    ipMasterRelationService: IpMasterRelationService,
-    angularDataService: AngularDataService,
-    vari: any[],
-    domain: IpMasterRelationDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    ipMasterRelationService: IpMasterRelationService;
+    angularDataService: AngularDataService;
+    vari: any[];
+    domain: IpMasterRelationDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
     statusFieldName: string;

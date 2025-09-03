@@ -26,27 +26,27 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
     templateUrl: './amTypeCATypeRelation.html',
     standalone: true,
     imports: [
-        CommonModule,
+        CommonModule;
         GridComponent,        FormsModule
     ]
 })
 export class AmTypeCATypeRelationComponent extends AmTypeCommonController implements OnInit, OnDestroy, AfterViewInit,
     RelationTabInterface<CaTypeRelationDTO, AmTypeDomain, AmTypeCATypeRelationService> {
 
-    domain: AmTypeDomain,
-    relationService: AmTypeCATypeRelationService,
-    selectedRelationIndex: number,
-    selectedRelation: CaTypeRelationDTO,
-    selectedRelationOriginalData: CaTypeRelationDTO,
-    relationIsScreenReadOnly: boolean,
-    isCreatingNewRelation: boolean,
-    disableDeleteButton: boolean,
-    selectMultipleRelation: boolean,
-    gridData: CaTypeRelationDTO[],
-    gridHelper: GridHelper,
-    gridConfig: TipGridConfig<CaTypeRelationDTO>,
-    gridContainer: string,
-    gridContainerGenericName: string,
+    domain: AmTypeDomain;
+    relationService: AmTypeCATypeRelationService;
+    selectedRelationIndex: number;
+    selectedRelation: CaTypeRelationDTO;
+    selectedRelationOriginalData: CaTypeRelationDTO;
+    relationIsScreenReadOnly: boolean;
+    isCreatingNewRelation: boolean;
+    disableDeleteButton: boolean;
+    selectMultipleRelation: boolean;
+    gridData: CaTypeRelationDTO[];
+    gridHelper: GridHelper;
+    gridConfig: TipGridConfig<CaTypeRelationDTO>;
+    gridContainer: string;
+    gridContainerGenericName: string;
     caTypeList: CaType[];
     @ViewChild("amTypeCATypeRelationGrid") dataGrid: GridComponent;
 

@@ -24,7 +24,7 @@ import { IpSkipLotFormView } from "./ipSkipLotFormView.component";
         GridModule,
         PartNumberFindFormModule,
         OperationFindFormModule,
-        PartGroupFindFormModule,
+        PartGroupFindFormModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([])  // Modal component - no routing needed,
         IpSkipLotFormView

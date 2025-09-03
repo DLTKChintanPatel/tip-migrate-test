@@ -11,24 +11,24 @@ import { CleanUpEvents, StateTransitionInfo } from "src/sm_client/app/components
 
 export class EmailIntegrationEscalationCommonController extends BusinessUnitEmailIntegrationCommonController {
     
-    ScheduleTime: string,
-    queryData: AgentInfoDTO,
+    ScheduleTime: string;
+    queryData: AgentInfoDTO;
     agentInfoListEscalation: AgentInfoDTO = {};
     TEscalationOptions: TEscalationOptions = {};
-    OriginalTEscalationOptions: TEscalationOptions,
-    ScheduleDay: string,
-    daysList: string[],
-    ScheduleDate: number,
-    ScheduleIntervalNumber: number,
-    screenIsViewOnly: boolean,
+    OriginalTEscalationOptions: TEscalationOptions;
+    ScheduleDay: string;
+    daysList: string[];
+    ScheduleDate: number;
+    ScheduleIntervalNumber: number;
+    screenIsViewOnly: boolean;
     recordEdited: boolean;
 
     constructor(
-        name: string,
+        name: string;
         public emailIntegrationEscalationService: EmailIntegrationEscalationService, 
         public domain: BusinessUnitEmailIntegrationDomain,
         public businessSetupDomain: BusinessUnitSetupDomain,
-        tipSharedService: TipSharedService,
+        tipSharedService: TipSharedService;
     ) {
         super(name, domain , businessSetupDomain, tipSharedService);
 

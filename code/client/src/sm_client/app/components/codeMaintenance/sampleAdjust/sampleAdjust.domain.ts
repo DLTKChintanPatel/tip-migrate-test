@@ -18,25 +18,25 @@ export type SampleAdjustDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class SampleAdjustDomain extends EventQueueService<SampleAdjustDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<TempEmptyModel, SampleAdjustDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (GAutoLevelDTO) [],
-    recordEdited: boolean,
-    currentSelectedRecord: GAutoLevelDTO,
+    recordEdited: boolean;
+    currentSelectedRecord: GAutoLevelDTO;
     originalGridData: (GAutoLevelDTO) [],
-    newRecord: boolean,
-    queryData: SampleAdjustQueryData,
-    userData: SampleAdjustQueryData,
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
-    viewOnly: boolean,
+    newRecord: boolean;
+    queryData: SampleAdjustQueryData;
+    userData: SampleAdjustQueryData;
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
+    viewOnly: boolean;
     sampleMethod: (SampleMethod) [],
     sampleLevels: (GSampleLevels) [],
     aqlSample: (GAqlSample)[],
-    aqlChoices: number[],
+    aqlChoices: number[];
     levelChoices: (SampleMethod) [],
     typeOptions: string[] = ["AUTO", "Z1.4", "1916"];
     sampleType: string = "AUTO";
@@ -59,14 +59,14 @@ export class SampleAdjustDomain extends EventQueueService<SampleAdjustDomainEven
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             businessUnit: this.businessUnit,
             sampleType: "AUTO"
         };
         this.userData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             businessUnit: this.businessUnit,
             sampleType: "AUTO"
         };
@@ -178,13 +178,13 @@ export class SampleAdjustDomain extends EventQueueService<SampleAdjustDomainEven
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             sampleType: "AUTO",
             businessUnit: this.businessUnit
         };
         this.userData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             sampleType: "AUTO",
             businessUnit: this.businessUnit

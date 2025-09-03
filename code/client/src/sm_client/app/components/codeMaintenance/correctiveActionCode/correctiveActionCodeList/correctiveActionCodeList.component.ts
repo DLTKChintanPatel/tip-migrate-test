@@ -20,22 +20,22 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule,
+        FormsModule;
         GridComponent
     ]
 })
 export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonController implements OnInit, OnDestroy, AfterViewInit {
-    correctiveActionCodeListService: CorrectiveActionCodeListService,
-    dataSerice: AngularDataService,
-    domain: CorrectiveActionCodeDomain,
-    messageDialogBoxService: MessageDialogBoxService,
+    correctiveActionCodeListService: CorrectiveActionCodeListService;
+    dataSerice: AngularDataService;
+    domain: CorrectiveActionCodeDomain;
+    messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(GridComponent) dataGrid: GridComponent;
-    correctiveActionCodeGridHelper: GridHelper,
-    correctiveActionCodeGridConfig: TipGridConfig<GCaCode>,
-    correctiveActionCodeGridDataSource: TipGridDataSource<GCaCode>,
-    gridListGenericName: string,
-    gridListContainer: string,
+    correctiveActionCodeGridHelper: GridHelper;
+    correctiveActionCodeGridConfig: TipGridConfig<GCaCode>;
+    correctiveActionCodeGridDataSource: TipGridDataSource<GCaCode>;
+    gridListGenericName: string;
+    gridListContainer: string;
     correctiveActionCodeGridData: GCaCode [];
 
     constructor(correctiveActionCodeListService: CorrectiveActionCodeListService, angularDataService: AngularDataService, correctiveActionCodeDomain: CorrectiveActionCodeDomain,
@@ -110,7 +110,7 @@ export class CorrectiveActionCodeList extends CorrectiveActionCodeCommonControll
             e.component.beginUpdate();
             superOnContentReady(e);
             this.correctiveActionCodeGridDataSource.initializeSelectionOnContentReady(e.component, {
-                forceSelection: true,
+                forceSelection: true;
                 changeRecordSelection: this.updateGridRow.bind(this);
             });
             this.correctiveActionCodeGridDataSource.applyFilterAndSortingChanges(e.component, {

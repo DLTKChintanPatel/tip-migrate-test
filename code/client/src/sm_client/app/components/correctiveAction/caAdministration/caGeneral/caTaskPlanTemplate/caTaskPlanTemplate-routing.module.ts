@@ -20,7 +20,7 @@ import { CaTaskPlanTemplateFormView } from './caTaskPlanTemplateFormView/caTaskP
 const routes: Routes = [
   {
     path: '',
-    component: CaTaskPlanTemplate,
+    component: CaTaskPlanTemplate;
     children: [
       {
         path: '',
@@ -29,7 +29,7 @@ const routes: Routes = [
       },
       {
         path: 'query',
-        component: CaTaskPlanTemplateQuery,
+        component: CaTaskPlanTemplateQuery;
         data: { 
           title: 'CA Task Plan Template Query',
           breadcrumb: 'Query'
@@ -37,7 +37,7 @@ const routes: Routes = [
       },
       {
         path: 'list',
-        component: CaTaskPlanTemplateList,
+        component: CaTaskPlanTemplateList;
         data: { 
           title: 'CA Task Plan Template List',
           breadcrumb: 'List'
@@ -45,7 +45,7 @@ const routes: Routes = [
       },
       {
         path: 'form',
-        component: CaTaskPlanTemplateFormView,
+        component: CaTaskPlanTemplateFormView;
         data: { 
           title: 'CA Task Plan Template Form',
           breadcrumb: 'Form'

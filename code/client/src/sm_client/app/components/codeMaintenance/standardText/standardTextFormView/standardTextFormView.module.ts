@@ -24,7 +24,7 @@ import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicCom
         TipAttachmentBarModule,
         DxHtmlEditorModule,
         TipAttributeDirectivesModule,
-        GenericCodeMaintenanceFormViewModule,
+        GenericCodeMaintenanceFormViewModule;
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
         StandardTextFormView

@@ -15,19 +15,19 @@ export type PotentialAreasOfImpactDomainEventTypes = DomainEventTypes;
   providedIn: 'root'
 })
 export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAreasOfImpactDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RskPotAreaOfImpact, PotentialAreasOfImpactDomainEventTypes> {
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentGridResults: (RskPotAreaOfImpact) [],
-    recordEdited: boolean,
-    currentSelectedRecord: RskPotAreaOfImpact,
+    recordEdited: boolean;
+    currentSelectedRecord: RskPotAreaOfImpact;
     originalGridData: (RskPotAreaOfImpact) [],
-    newRecord: boolean,
+    newRecord: boolean;
     queryData: { active: boolean; usingChildren: boolean; potentialAreasOfImpact: string;};
-    businessUnit: string,
-    dataGrid: GridComponent,
-    gridSettings: any,
-    buIndependent: boolean,
-    menuAccessKey: string,
-    tabInfoList: TabInfo[],
+    businessUnit: string;
+    dataGrid: GridComponent;
+    gridSettings: any;
+    buIndependent: boolean;
+    menuAccessKey: string;
+    tabInfoList: TabInfo[];
     viewOnly: boolean;
 
     constructor () {
@@ -48,8 +48,8 @@ export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAre
 
     clear () {
         this.queryData = {
-            active: true,
-            usingChildren: false,
+            active: true;
+            usingChildren: false;
             potentialAreasOfImpact: ""
         };
         this.recordEdited = false;
@@ -158,7 +158,7 @@ export class PotentialAreasOfImpactDomain extends EventQueueService<PotentialAre
 
     clearQueryData(){
         this.queryData = {
-            active: true,
+            active: true;
             usingChildren !: false;
             potentialAreasOfImpact: ""
         };

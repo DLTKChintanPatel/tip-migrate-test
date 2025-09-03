@@ -58,23 +58,23 @@ interface TcmInventoryRequalificationType extends TcmInventoryRequalification {
         DxHtmlEditorModule,
         GridComponent,
         FormsModule,
-        TipAuditTrailComponent,
+        TipAuditTrailComponent;
         LoginIdFindFormComponent
     ]    
 })
 export class InventoryMasterComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    requalificationCommentText: string,
-    inventoryMasterListGridContainer: string,
-    copyRecordGeneratorGridContainer: string,
-    copyRecordGeneratorGridConfig: TipGridConfig<CopyInventoryRecordDTO>,
-    qrImage: HTMLImageElement,
-    yesNoModalMessageList: string[],
-    receiveNumberWarnMessages: string[],
-    selectedInventoryData: TCMInventoryRecordDTOExtenedType[],
-    requalificationAttachSettings: TipAttachmentSettings,
-    changeStatusAttachmentSettings: TipAttachmentSettings,
-    memoEdited: boolean,
-    warningMessageYesNoCancel: string,
+    requalificationCommentText: string;
+    inventoryMasterListGridContainer: string;
+    copyRecordGeneratorGridContainer: string;
+    copyRecordGeneratorGridConfig: TipGridConfig<CopyInventoryRecordDTO>;
+    qrImage: HTMLImageElement;
+    yesNoModalMessageList: string[];
+    receiveNumberWarnMessages: string[];
+    selectedInventoryData: TCMInventoryRecordDTOExtenedType[];
+    requalificationAttachSettings: TipAttachmentSettings;
+    changeStatusAttachmentSettings: TipAttachmentSettings;
+    memoEdited: boolean;
+    warningMessageYesNoCancel: string;
     associatedRecordValue: string;
 
     @ViewChild(GridComponent) copyRecordGeneratorGridComponent: GridComponent;
@@ -915,8 +915,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
 
     prepareConditionForQueryBuilderParams(columnVal: string, operationVal: string, criteriaVal: string) {
         let tempCondition = {
-            columnValue: columnVal,
-            operationValue: operationVal,
+            columnValue: columnVal;
+            operationValue: operationVal;
             criteriaValue: [ criteriaVal ]
         };
         return tempCondition;

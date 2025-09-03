@@ -17,19 +17,19 @@ export type FracasDomainEventTypes =
     providedIn: 'root'
 })
 export class FracasDomain extends EventQueueService<FracasDomainEventTypes, any> implements DomainInterface {
-    active: boolean,
+    active: boolean;
     queryData: {fracasIdentifier: string; description: string; usingChildren: boolean};
     userData: {fracasIdentifier: string; description: string; usingChildren: boolean};
-    recordEdited: boolean,
-    newRecord: boolean,
-    saveDataDisable: boolean,
+    recordEdited: boolean;
+    newRecord: boolean;
+    saveDataDisable: boolean;
     originalGridData: (GFracasIdentifier) [],
-    fracasGridState: any,
+    fracasGridState: any;
     gridDataResults: (GFracasIdentifier) [],
-    currentRecordIndex: number,
+    currentRecordIndex: number;
     currentSelectedRecord: (GFracasIdentifier),
-    businessUnit: string,
-    viewOnly: boolean,
+    businessUnit: string;
+    viewOnly: boolean;
     dataGrid: GridComponent;
 
     constructor () {

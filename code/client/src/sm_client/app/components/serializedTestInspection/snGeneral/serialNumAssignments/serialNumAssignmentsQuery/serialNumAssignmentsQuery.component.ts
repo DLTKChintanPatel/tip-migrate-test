@@ -33,14 +33,14 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     standalone: true,
     imports: [
         CommonModule,
-        TipDateFieldModule,
+        TipDateFieldModule;
         FormsModule
     ]
 })
 export class SerialNumAssignmentsQuery extends SerialNumAssignmentsCommonController implements OnInit, OnDestroy {
-    partNumberMRUValues: string[],
-    workOrderMRUValues: string[],
-    customerNumberMRUValues: string[],
+    partNumberMRUValues: string[];
+    workOrderMRUValues: string[];
+    customerNumberMRUValues: string[];
     operationFindFormParams: {[key: string]: any;};
     
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
