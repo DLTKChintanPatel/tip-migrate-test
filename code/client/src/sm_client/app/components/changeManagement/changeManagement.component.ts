@@ -446,7 +446,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentCmRecordIndex]);
                 } else {
                     this.domain.currentCmRecordIndex = 0;
-                    this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmlist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmlist')]);
                 }
             }
         });
@@ -460,10 +460,10 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     drilldownValue: this.domain.getCmRecord().cmWhoResp,
                     businessUnit: this.userData.businessUnit
                 });
-            })
+            });
     }
 
-    process(){
+    process(): void {
         if(this.domain.cmData.cmRecord && this.domain.cmData.cmRecord.cmsn){
             this.getCmTaskPlanGridAndValidate();
         }else{
@@ -476,7 +476,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         }
     }
 
-    getCmTaskPlanGridAndValidate(){
+    getCmTaskPlanGridAndValidate(): void {
             let params: CmTaskPlanListRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "cmsn":         this.domain.cmData.cmRecord.cmsn
@@ -494,7 +494,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
         
     }
 
-    validateDueDateAssignedToforTaskCode(){
+    validateDueDateAssignedToforTaskCode(): void {
         let validationMessage = "";
 	    let dateAndAssgnToList:any[] = [];
 	    let dateList:any[] = [];
@@ -731,7 +731,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                 this.resetEditFlags();
             } else {
                 this.setCmDataInScreen(this.getEmptyCmData());
-                this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmlist')]));
+                this.router.navigate([this.navigationService.getRouteForState('app.changemanagement.cmlist')]);
             }
         });
     }

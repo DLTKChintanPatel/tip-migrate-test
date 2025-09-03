@@ -593,38 +593,38 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         });
     }
 
-    redirectTo(to, query) {
+    redirectTo(to: any, query: any): void {
         let params = query;
         let buRecord = this.domain.currentBuRecord;
-        this.router.navigate([this.navigationService.getRouteForState('app.configurationinterface.agentlog')]), { queryParams: {
-            "listData":        params,
-            "agentData":       null,
-            "currentBuRecord": buRecord
-        });
+        this.router.navigate([this.navigationService.getRouteForState('app.configurationinterface.agentlog')], { queryParams: {
+            listData:        params,
+            agentData:       null,
+            currentBuRecord: buRecord
+        }});
     }
 
-    exportDclDml() {
+    exportDclDml(): void {
         this.exportDefaultDclDml = "T";
         this.exportOptionalDeletionTracking = "F";
         showModal("#interfaceSelectOutputModal");
     }
 
-    deltekWebServiceConfig() {
+    deltekWebServiceConfig(): void {
         this.deltekWebServiceConfigObject = {
-            "WebServiceURL":              "",
-            "WSTokenUsername":            "",
-            "WSTokenPassword":            "",
-            "WSTokenType":                "Password",
-            "DeltekSystem":               "",
-            "CompanyID":                  "",
-            "DefaultPIDForAutoRI":        "",
-            "outboundAgents":             [],
-            "optionKey":                  "TQAToDeltekOptions.Data",
-            "configEdited":               false,
-            "handleConfigurationChanged": () => {
+            WebServiceURL:              "",
+            WSTokenUsername:            "",
+            WSTokenPassword:            "",
+            WSTokenType:                "Password",
+            DeltekSystem:               "",
+            CompanyID:                  "",
+            DefaultPIDForAutoRI:        "",
+            outboundAgents:             [],
+            optionKey:                  "TQAToDeltekOptions.Data",
+            configEdited:               false,
+            handleConfigurationChanged: () => {
                 this.deltekWebServiceConfigObject.configEdited = true;
             },
-            "cancelChanges": () => {
+            cancelChanges: () => {
                 this.deltekWebServiceConfigObject.configEdited = false;
                 this.generateDeltekWebServiceConfiguration();
             }
@@ -635,7 +635,7 @@ export class BusinessUnitGeneralInterfaceComponent extends  BusinessUnitInterfac
         showModal("#deltekWebServiceConfigModal");
     }
 
-    generateDeltekWebServiceConfiguration() {
+    generateDeltekWebServiceConfiguration(): void {
         if (this.deltekWebServiceConfigObject.outboundAgents.length) {
             const options = this.deltekWebServiceConfigObject.outboundAgents[0]
                 .interfaceOptions[this.deltekWebServiceConfigObject.optionKey];

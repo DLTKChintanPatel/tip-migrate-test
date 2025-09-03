@@ -56,14 +56,14 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
 
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.BROADCAST_MESSAGES = {
-            "CREATE_FME":                       'FME_RECORD_CREATE',
-            "SAVE_FME":                         'FME_RECORD_SAVE',
-            "FME_RECORD_CHANGED":               'FME_RECORD_CHANGED',
-            "MAKE_SCREEN_VIEW_ONLY":            'MAKE_SCREEN_VIEW_ONLY',
-            "HANDLE_PROCESS_VALIDATION_ERRORS": 'HANDLE_PROCESS_VALIDATION_ERRORS',
-            "PROCESS_TO_NEXT_STATUS":           'PROCESS_TO_NEXT_STATUS',
-            "VALIDATE_REQUIRED_CUSTOM_FIELDS":  'VALIDATE_REQUIRED_CUSTOM_FIELDS',
-            "CUSTOM_FIELDS_VALIDATION_SUCCESS": 'CUSTOM_FIELDS_VALIDATION_SUCCESS'
+            CREATE_FME: 'FME_RECORD_CREATE',
+            SAVE_FME: 'FME_RECORD_SAVE',
+            FME_RECORD_CHANGED: 'FME_RECORD_CHANGED',
+            MAKE_SCREEN_VIEW_ONLY: 'MAKE_SCREEN_VIEW_ONLY',
+            HANDLE_PROCESS_VALIDATION_ERRORS: 'HANDLE_PROCESS_VALIDATION_ERRORS',
+            PROCESS_TO_NEXT_STATUS: 'PROCESS_TO_NEXT_STATUS',
+            VALIDATE_REQUIRED_CUSTOM_FIELDS: 'VALIDATE_REQUIRED_CUSTOM_FIELDS',
+            CUSTOM_FIELDS_VALIDATION_SUCCESS: 'CUSTOM_FIELDS_VALIDATION_SUCCESS'
         };
 
         let menuAccess = this.getMenuAccess('FMEfrmFmeProcess1098');
@@ -72,7 +72,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         } else {
             // access state error, you shouldn't have gotten here
             this.domain.userHasEditAccess = false;
-            this.router.navigate(['error'], { queryParams: { "data": this.getVariMessage('NOT_AUTHORIZED' }) });
+            this.router.navigate(['error'], { queryParams: { data: this.getVariMessage('NOT_AUTHORIZED' }) });
         }
     }
 
@@ -81,13 +81,13 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         this.subscribeForRecordLockNotification();
     }
 
-    drilldownAssignedTo() {
+    drilldownAssignedTo(): void {
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.viewInfoDrilldown(this.domain.getFmeRecord().fmeWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
     }
 
-    drilldownRevisedBy() {
+    drilldownRevisedBy(): void {
         if (this.isFromUIConfig) {
             return;
         }
@@ -96,7 +96,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }, 0);
     }
 
-    navigateToTabBasedOnStatus() {
+    navigateToTabBasedOnStatus(): void {
         if (this.getFmeRecordToRead().fmeStatus == "WA") {
             this.navigateToApproval();
         } else if (this.getFmeRecordToRead().fmeStatus == "WCL") {
@@ -104,32 +104,32 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    getFmeRecordToRead() {
+    getFmeRecordToRead(): ExtendedFmeRecord {
         return lodash.cloneDeep(this.domain.getFmeRecord());
     }
 
-    onNotificationArrived(data) {
+    onNotificationArrived(data: any): void {
         if (data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setRecordLockedByOther(data);
             this.showWarningMessage(this.getRecordLockStatusMessage());
         } else {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "FME", {
-                "showPromptIfLockedInOtherSession": true,
-                "messageDialogBoxService":          this.messageDialogBoxService,
-                "handleLockInOtherSession": () => {
+                showPromptIfLockedInOtherSession: true,
+                messageDialogBoxService: this.messageDialogBoxService,
+                handleLockInOtherSession: () => {
                     this.setRecordLockedByOther(data);
                 },
-                "onClickOkInPrompt": () => this.resetEditFlags()
+                onClickOkInPrompt: () => this.resetEditFlags()
             });
         }
     }
 
     // #Record Lock
-    shouldCheckRecordLockInThisScreen() {
+    shouldCheckRecordLockInThisScreen(): boolean {
         return this.name != 'failuremodeeffects' && this.getCurrentRecordSn() > 0;
     }
 
-    checkRecordLockStatus(lockSn: number, showInfoMessageIfLockedByOther: boolean) {
+    checkRecordLockStatus(lockSn: number, showInfoMessageIfLockedByOther: boolean): void {
         let previouslock = lodash.cloneDeep(this.domain.currentRecordLockedByOther);
         if (this.domain.doNotCheckRecordLockStatus) {
             this.domain.doNotCheckRecordLockStatus = false;
@@ -149,7 +149,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
             });
     }
 
-    handleRecordLockStatusResponse(data: RecordLockStatusDTO, lockSn: number, showInfoMessageIfLockedByOther: boolean, previouslock?: boolean) {
+    handleRecordLockStatusResponse(data: RecordLockStatusDTO, lockSn: number, showInfoMessageIfLockedByOther: boolean, previouslock?: boolean): void {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setRecordLockedByOther(data);
             if (showInfoMessageIfLockedByOther) {
@@ -165,7 +165,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    subscribeForRecordLockNotification() {
+    subscribeForRecordLockNotification(): void {
         if (this.shouldCheckRecordLockInThisScreen()) {
             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
             this.checkRecordLockStatus(this.getCurrentRecordSn(), true)
@@ -179,21 +179,21 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
-    getCurrentRecordSn() {
+    getCurrentRecordSn(): number {
         return lodash.get(this, "domain.selectedFmeListRow.fmesn", 0);
     }
 
-    resetRecordLockInformation() {
+    resetRecordLockInformation(): void {
         this.domain.lockedSnInCurrentSession = 0;
         this.domain.currentRecordLockedByOther = false;
         this.domain.recordLockStatusMessage = "";
     }
 
-    shouldSubscribeToRecordLockForCurrentRecord() {
+    shouldSubscribeToRecordLockForCurrentRecord(): boolean {
         return this.isCurrentRecordLockedByCurrentSession() || !this.isCurrentRecordLocked();
     }
 
-    setRecordLockedByOther(recordLockStatus: RecordLockStatusDTO) {
+    setRecordLockedByOther(recordLockStatus: RecordLockStatusDTO): void {
         this.domain.lockedSnInCurrentSession = 0;
         this.domain.currentRecordLockedByOther = true;
         if (!objectIsEmpty(recordLockStatus)) {
@@ -202,11 +202,11 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         this.makeScreenViewOnly();
     }
 
-    showWarningMessage(msgKey: string) {
+    showWarningMessage(msgKey: string): void {
         return this.showMessageBox(msgKey, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    getRecordLockStatusMessage() {
+    getRecordLockStatusMessage(): string {
         return this.domain.recordLockStatusMessage;
     }
 

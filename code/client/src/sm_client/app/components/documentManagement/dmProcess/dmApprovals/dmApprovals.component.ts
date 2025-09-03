@@ -99,18 +99,18 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         }
 
 		this.subscribeToEventQueueService(this.domain,'SELECTED_ROW_CHANGED', () => {
-            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, "reload": this.stateName } }).then(() => window.location.reload());
+            this.router.navigate([this.navigationService.getRouteForState(this.stateName)], { queryParams: {}, reload: this.stateName }).then(() => window.location.reload());
         });
 
 		config({
-			forceIsoDateParsing: false,
-		})
+			forceIsoDateParsing: false
+		});
 	}
 	ngOnDestroy(): void {
 		super.onDestroy();
 		config({
-			forceIsoDateParsing: true,
-		})
+			forceIsoDateParsing: true
+		});
 	}
 	ngAfterViewInit(): void {
         if (this.vari) {
@@ -190,10 +190,10 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         gridConfig.columns = this.dmApprovalsService.getApprovalsGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
-            "mode": 'row'
+            mode: 'row'
         };
         gridConfig.sorting =  {
-            "mode": 'none'
+            mode: 'none'
         };
         gridConfig.onSelectionChanged = (e) => {
             // TODO: Fix hlog usage - $log.info('onSelectionChanged', e);
@@ -267,26 +267,25 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         this.domain.reassignFindFormSettings = {
             fromModule: "DM_APPROVALS",
             context: this
-        }
+        };
         this.domain.reassignFindForm.loadComponent()
             .then(element => {
                 element.showPersonApprovalFindForm(false);
-            })
+            });
     }
 
     //mark not applicable
     yesMarkNotAppli(): void {
         let params = {
-            "dmApprPk":       this.selectedRowData.dmApprPk,
-            "dmsn":           this.domain.dmData.dmRecord.dmsn,
-            "docRev":         this.domain.dmData.dmRecord.docRev,
-            "approvedBy":     this.userData.loginId,
-            "businessUnit":   this.selectedRowData.businessUnit,
-            "presp":          this.selectedRowData.presp,
-            "asmntOrder":     this.selectedRowData.asmntOrder,
-            "approvalStatus": 'N/A',
-            "isNew":          false,
-
+            dmApprPk:       this.selectedRowData.dmApprPk,
+            dmsn:           this.domain.dmData.dmRecord.dmsn,
+            docRev:         this.domain.dmData.dmRecord.docRev,
+            approvedBy:     this.userData.loginId,
+            businessUnit:   this.selectedRowData.businessUnit,
+            presp:          this.selectedRowData.presp,
+            asmntOrder:     this.selectedRowData.asmntOrder,
+            approvalStatus: 'N/A',
+            isNew:          false
         };
         this.saveOrUpdateDmAppr(params);
     }
@@ -294,15 +293,15 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     //mark as approved
     markAsApproved(approval: string): void {
         let params = {
-            "dmApprPk":       this.selectedRowData.dmApprPk,
-            "dmsn":           this.domain.dmData.dmRecord.dmsn,
-            "docRev":         this.domain.dmData.dmRecord.docRev,
-            "approvedBy":     approval,
-            "businessUnit":   this.selectedRowData.businessUnit,
-            "presp":          this.selectedRowData.presp,
-            "asmntOrder":     this.selectedRowData.asmntOrder,
-            "approvalStatus": 'ACC',
-            "isNew":          false
+            dmApprPk:       this.selectedRowData.dmApprPk,
+            dmsn:           this.domain.dmData.dmRecord.dmsn,
+            docRev:         this.domain.dmData.dmRecord.docRev,
+            approvedBy:     approval,
+            businessUnit:   this.selectedRowData.businessUnit,
+            presp:          this.selectedRowData.presp,
+            asmntOrder:     this.selectedRowData.asmntOrder,
+            approvalStatus: 'ACC',
+            isNew:          false
         };
         this.saveOrUpdateDmAppr(params);
     }
@@ -310,16 +309,15 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     approvalGroupClickOk(newWhoResp: string): void {
         this.incrementOrd();
         let params: DmApprRequestDTO = {
-            "dmsn":           this.domain.dmData.dmRecord.dmsn,
-            "docRev":         this.domain.dmData.dmRecord.docRev,
-            "approvedBy":     null,
-            "businessUnit":   this.userData.businessUnit,
-            "datetimeAppr":   null,
-            "presp":          newWhoResp,
-            "asmntOrder":     this.nextOrder,
-            "approvalStatus": "",
-            "isNew":          true
-
+            dmsn:           this.domain.dmData.dmRecord.dmsn,
+            docRev:         this.domain.dmData.dmRecord.docRev,
+            approvedBy:     null,
+            businessUnit:   this.userData.businessUnit,
+            datetimeAppr:   null,
+            presp:          newWhoResp,
+            asmntOrder:     this.nextOrder,
+            approvalStatus: "",
+            isNew:          true
         };
         this.saveOrUpdateDmAppr(params);
     }
@@ -332,15 +330,15 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     //mark as reject
     markAsReject(approval: string): void {
         let params = {
-            "dmApprPk":       this.selectedRowData.dmApprPk,
-            "dmsn":           this.domain.dmData.dmRecord.dmsn,
-            "docRev":         this.domain.dmData.dmRecord.docRev,
-            "approvedBy":     approval,
-            "businessUnit":   this.selectedRowData.businessUnit,
-            "presp":          this.selectedRowData.presp,
-            "asmntOrder":     this.selectedRowData.asmntOrder,
-            "approvalStatus": 'REJ',
-            "isNew":          false
+            dmApprPk:       this.selectedRowData.dmApprPk,
+            dmsn:           this.domain.dmData.dmRecord.dmsn,
+            docRev:         this.domain.dmData.dmRecord.docRev,
+            approvedBy:     approval,
+            businessUnit:   this.selectedRowData.businessUnit,
+            presp:          this.selectedRowData.presp,
+            asmntOrder:     this.selectedRowData.asmntOrder,
+            approvalStatus: 'REJ',
+            isNew:          false
         };
         this.saveOrUpdateDmAppr(params);
     }
@@ -494,10 +492,10 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 
     markAsApprovedToggle(): void {
         let params: ValidateApprovedGrpRequestDTO = {
-            "loginid":            this.userData.loginId,
-            "businessUnit":       this.userData.businessUnit,
-            "responsibleForAppr": this.selectedRowData.presp,
-            "moduleName":         "DM"
+            loginid:            this.userData.loginId,
+            businessUnit:       this.userData.businessUnit,
+            responsibleForAppr: this.selectedRowData.presp,
+            moduleName:         "DM"
         };
         this.dmApprovalsService.validateApprovedGrp( params )
             .subscribe( data => {
@@ -531,10 +529,10 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 
     markAsRejectToggle(): void {
         let params: ValidateApprovedGrpRequestDTO = {
-            "loginid":            this.userData.loginId,
-            "businessUnit":       this.userData.businessUnit,
-            "responsibleForAppr": this.selectedRowData.presp,
-            "moduleName":         "DM"
+            loginid:            this.userData.loginId,
+            businessUnit:       this.userData.businessUnit,
+            responsibleForAppr: this.selectedRowData.presp,
+            moduleName:         "DM"
         };
         this.dmApprovalsService.validateApprovedGrp( params )
             .subscribe( data => {
@@ -586,12 +584,12 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     validateAppr(): void {
         hideModal('#changeApprovalModel');
         let params: ValidateApprovedGrpRequestDTO = {
-            "loginid":            this.changeAppr.userId,
-            "passwd":             this.changeAppr.password,
-            "businessUnit":       this.userData.businessUnit,
-            "responsibleForAppr": this.selectedRowData.presp,
-            "userChanged":        true,
-            "moduleName":         "DM"
+            loginid:            this.changeAppr.userId,
+            passwd:             this.changeAppr.password,
+            businessUnit:       this.userData.businessUnit,
+            responsibleForAppr: this.selectedRowData.presp,
+            userChanged:        true,
+            moduleName:         "DM"
         };
         this.dmApprovalsService.validateApprovedGrp( params )
             .subscribe( data => {
@@ -642,10 +640,10 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     setApprovalData(): void {
         this.commentsAttachSettings.attachmentGrp = this.domain.dmData.dmRecord.attachGrpAppr;
         let descriptionMemoReqDto: MemoRequestDTO = {
-            "moduleType":   "DM",
-            "rStatus":      "A",
-            "mtsn":         this.domain.dmData.dmRecord.approvalMtsn,
-            "businessUnit": this.userData.businessUnit
+            moduleType:   "DM",
+            rStatus:      "A",
+            mtsn:         this.domain.dmData.dmRecord.approvalMtsn,
+            businessUnit: this.userData.businessUnit
         };
         if ( descriptionMemoReqDto.mtsn != null && descriptionMemoReqDto.mtsn != 0 ) {
             this.dmApprovalsService.getMemoText( descriptionMemoReqDto )
@@ -761,9 +759,9 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 
     sortApprovals (): void {
         let sortApprovalsReqDto: DmSortApprovalRequestDTO = {
-            "dmsn":         this.domain.dmData.dmRecord.dmsn,
-            "businessUnit": this.userData.businessUnit,
-            "dmApprList":   this.domain.dmData.approvals
+            dmsn:         this.domain.dmData.dmRecord.dmsn,
+            businessUnit: this.userData.businessUnit,
+            dmApprList:   this.domain.dmData.approvals
         };
         this.dmApprovalsService.sortApprovals( sortApprovalsReqDto )
             .subscribe( () => {
@@ -773,14 +771,14 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 
     loadDMApprovalsGrid (): void {
         let param = {
-            "dmsn":         this.domain.dmData.dmRecord.dmsn,
-            "businessUnit": this.userData.businessUnit,
+            dmsn:         this.domain.dmData.dmRecord.dmsn,
+            businessUnit: this.userData.businessUnit
         };
         this.dmApprovalsService.getDMApprovalsData( param )
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
-                    this.router.navigate(['error'], { queryParams: { "data": data.message }  });
+                    this.router.navigate(['error'], { queryParams: { data: data.message }  });
                 } else {
                     this.domain.dmData.approvals = data.approvalsResponseDTO;
                     this.getCurruntRevision( this.domain.dmData.approvals);

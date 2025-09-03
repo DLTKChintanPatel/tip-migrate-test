@@ -1,4 +1,5 @@
-import { RouterModule } from '@angular/router';'use strict';
+import { RouterModule } from '@angular/router';
+'use strict';
 import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -228,7 +229,7 @@ export class ItemMaster extends ItemMasterCommonController implements OnInit, On
                 } else {
 					this.domain.setDeletionPerformed(true, this.domain.currentSelectedRecord.partNumber);
                     this.domain.dispatchEvent('RELOAD_ITEM_MASTER_LIST');
-                    this.router.navigate([this.navigationService.getRouteForState('app.itemmaster.itemmasterlist')]));
+                    this.router.navigate([this.navigationService.getRouteForState('app.itemmaster.itemmasterlist')]);
                 }
             });
         }
