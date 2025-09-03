@@ -3731,7 +3731,7 @@ public class ValidationService {
             if(request.getCritRecord().getAql() == null && (!request.getCritRecord().getPlanCode().equals("%"))) {
                 throw new Exception("AQL level must be specified for the given sampling method.");
             }
-            if(isNullorEmpty(request.getCritRecord().getInspectionLevel()) && (!request.getCritRecord().getPlanCode().equals("%"))) {
+            if(isNullorEmpty(request.getCritRecord().getInspectionLevel()) && (!request.getCritRecord().getPlanCode().equals("%")) && (!request.getCritRecord().getPlanCode().equals("F"))) {
                 throw new Exception("Inspection level must be specified for the given sampling method.");
             }
             Long minDecimalPrecision = request.getCritRecord().getMinimumDecimalPrecision();
@@ -3782,7 +3782,7 @@ public class ValidationService {
             if(request.getCritRecord().getAql() == null && (!request.getCritRecord().getPlanCode().equals("%"))) {
                 throw new Exception("AQL level must be specified for the given sampling method.");
             }
-            if(isNullorEmpty(request.getCritRecord().getInspectionLevel()) && (!request.getCritRecord().getPlanCode().equals("%"))) {
+            if(isNullorEmpty(request.getCritRecord().getInspectionLevel()) && (!request.getCritRecord().getPlanCode().equals("%")) && (!request.getCritRecord().getPlanCode().equals("F"))) {
                 throw new Exception("Inspection level must be specified for the given sampling method.");
             }
             Long minDecimalPrecision = request.getCritRecord().getMinimumDecimalPrecision();
@@ -3829,7 +3829,7 @@ public class ValidationService {
         if(request.getCritRecord().getAql() == null && (!request.getCritRecord().getPlanCode().equals("%"))) {
             throw new Exception("AQL level must be specified for the given sampling method.");
         }
-        if(isNullorEmpty(request.getCritRecord().getInspectionLevel()) && (!request.getCritRecord().getPlanCode().equals("%"))) {
+        if(isNullorEmpty(request.getCritRecord().getInspectionLevel()) && (!request.getCritRecord().getPlanCode().equals("%")) && (!request.getCritRecord().getPlanCode().equals("F"))) {
             throw new Exception("Inspection level must be specified for the given sampling method.");
         }
         Long minDecimalPrecision = request.getCritRecord().getMinimumDecimalPrecision();

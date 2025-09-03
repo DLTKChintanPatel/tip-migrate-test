@@ -14,6 +14,7 @@ import java.util.List;
  */
 public class PersonnelToSkillRelationQueryResponseDTO extends BaseDTO{
     private List<PersonnelToSkillRelationObject> personnelToSkillRelList;
+    private long totalCount;
 
     public List<PersonnelToSkillRelationObject> getPersonnelToSkillRelList() {
         return personnelToSkillRelList;
@@ -22,5 +23,12 @@ public class PersonnelToSkillRelationQueryResponseDTO extends BaseDTO{
     public void setPersonnelToSkillRelList(List<PersonnelToSkillRelationObject> personnelToSkillRelList) {
         this.personnelToSkillRelList = personnelToSkillRelList;
     }
-    
+
+    public long getTotalCount() {
+        return totalCount;
+    }
+
+    public void setTotalCount(long totalCount) {
+        this.totalCount = totalCount;
+    }
 }

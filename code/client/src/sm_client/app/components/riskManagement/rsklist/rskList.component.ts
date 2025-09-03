@@ -16,6 +16,7 @@ import {  RiskManagementDomain } from "../riskManagement.domian";
 import { RiskManagementService } from "../riskManagement.svc";
 import { RiskManagementCommonController } from "../riskManagementCommon.controller";
 import $log from 'hlog';
+import lodash from 'lodash';
 import { RskListService } from "./rskList.svc";
 import { RskListResultDTO } from "src/sm_client/app/common/dataservice/dto/rskListResultDTO.model";
 import { storeState } from "src/sm_client/app/utils/tipUtils";
@@ -32,6 +33,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
     queryArg: QueryBuilderConfig;
     autoload: boolean;
     addCol: {[key: string]: QueryBuilderField;};
+    qfQuery: RskProcessQueryParams;
     rskListGridContainer: string;
     rskListGenericName: string;
     rskListGridConfig: TipGridConfig<RskListResultDTO>;
@@ -119,6 +121,7 @@ export class RskListComponent extends RiskManagementCommonController implements 
             this.loadRskList(this.passedQuery);
             this.passedQuery = null;
         } else if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
+            this.qfQuery = this.domain.qfQuery;
             this.createMapSource();
             setTimeout(() => {
                 this.buildAdditionalGridColumns();
@@ -130,6 +133,9 @@ export class RskListComponent extends RiskManagementCommonController implements 
     }
 
     queryData(queryParams: QueryParamsType) {
+        if (queryParams.querySource == 'QF') {
+            this.domain.qfQuery = lodash.cloneDeep(queryParams.params);
+        }
         this.loadRskList(queryParams.params);
     }
 

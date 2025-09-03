@@ -25,8 +25,11 @@
                 <div class="pull-right">
                     <button id='ncIdentificationButton6' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig || !userData?.isWebAdmin" [disabled]="ncTypeSetupDomain?.screenIsViewOnly"
                         (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
-                    <button id='ncIdentificationButton7' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!(ncPwAdmin?.allowPhysicalAccountProcess=='T') || !(ncType?.physicalAccountability=='T')"
-                        (click)="openPhysicalAccountability()" [disabled]="!domain.userHasEditAccess || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit">{{vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
+                    <button id='ncIdentificationButton7' class="btn btn-sm btn-primary" type="button" name="button"
+                        [hidden]="!(ncPwAdmin?.allowPhysicalAccountProcess=='T') || !(ncType?.physicalAccountability=='T')"
+                        [disabled]="disablePhysicalAccountabilityButton()"
+                        (click)="openPhysicalAccountability()"
+                    >{{vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
                 </div>
             </div>
         </div>
@@ -897,4 +900,6 @@
 <tip-two-pane-form [lang]="vari[0]" (onOkClicked)="twoPaneDone()"></tip-two-pane-form>
 <tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 <tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
-
+<tip-procedure-code-find-form 
+    [lang]="vari[0]" *ngIf="procedureCodeFindForm.componentLoaded" (onOkClicked)="procedureCodeFindFormGridClickOK($event)">
+</tip-procedure-code-find-form>

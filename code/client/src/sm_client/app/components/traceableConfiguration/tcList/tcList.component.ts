@@ -68,7 +68,9 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         this.assetNumberFindForm.componentSetter(e);
     }
     
-    constructor ( public tcListService: DocumentViewerQueryService, public shopfloorexecutiondomain:ShopFloorExecutionDomain, public traceableConfigurationService: TraceableConfigurationService , public domain: TraceableConfigurationDomain , tipSharedService: TipSharedService ) {
+    constructor ( public tcListService: DocumentViewerQueryService, public sfeDomain: ShopFloorExecutionDomain, 
+        public traceableConfigurationService: TraceableConfigurationService, public domain: TraceableConfigurationDomain, 
+        tipSharedService: TipSharedService ) {
         super( "tcList", domain, traceableConfigurationService, tipSharedService )
         this.shelfLifeUpdateModalData = {};
     }
@@ -109,7 +111,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
        }
 
     
-       this.subscribeToEventQueueService(this.domain, "OPERATION_CHANGED", (event) => {
+       this.subscribeToEventQueueService(this.sfeDomain, "OPERATION_CHANGED", (event) => {
            self.getTcList();
        });
 
@@ -129,7 +131,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
    
 
        if ( this.domain.isShopFloorTc ) {
-        this.domain.externalDomain = this.shopfloorexecutiondomain;
+        this.domain.externalDomain = this.sfeDomain;
         if ( this.domain.externalDomain ) {
             this.domain.externalDomain.tab = 'TC';
         }
@@ -797,7 +799,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                 !this.alreadyWarnedForClockOn &&
                 (this.goingToStateWithoutSaving.includes("app.shopfloorexecution.sfetraceableconfiguration"))) {
                     if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
-                        this.shopfloorexecutiondomain.tipSfeClockComponent.runClockOn( this.userData.loginId, this.domain.externalDomain, this.userData).then( result => {
+                        this.sfeDomain.tipSfeClockComponent.runClockOn( this.userData.loginId, this.domain.externalDomain, this.userData).then( result => {
                             if (result.lessSerialValidationFailed) {
                                 return;
                             }

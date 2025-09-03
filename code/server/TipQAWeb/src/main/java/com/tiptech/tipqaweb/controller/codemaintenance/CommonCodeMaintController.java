@@ -3901,6 +3901,29 @@ public class CommonCodeMaintController {
         return response;
     }
 
+    @RequestMapping(value = "/gt/queryGtProcessList", method = RequestMethod.PUT)
+    public GtProcessResponseListDTO queryGtProcessList(@RequestBody QueryRequestDTO req) {
+        GtProcessResponseListDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"GTfrmGTCalibration231"};
+        try {
+            if(!isNullorEmpty(req.getRadioChoice()) && StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.VIEW_ONLY_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    response = commonCodeMaintService.queryGtProcessList(req);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Throwable e) {
+            logger.error("Exception Occurred : " + e.getMessage(), e);
+            response = new GtProcessResponseListDTO();
+            String message = StringUtils.isNotEmpty(e.getMessage()) ? e.getMessage() : e.getClass().getName();
+            response.setMessage(message);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/gt/getGtMasterHist", method = RequestMethod.PUT)
     public GtMasterHistResponseListDTO getGtMasterHist(@RequestBody GtMasterHistRequestDTO req) {
         GtMasterHistResponseListDTO response = null;

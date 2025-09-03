@@ -246,7 +246,7 @@ export class GtPmHistory extends BaseComponentController implements OnInit, OnDe
 
     assetCategoryFindFormGridClickOK(data: AssetCategoryFindFormEvent) {
         if (data) {
-            this.record.categoryCode = data[0].caCategory;
+            this.record.categoryCode = data[0].category;
         }
     }
 

@@ -70,6 +70,7 @@ export class AdvProductQualityDomain extends EventQueueService<APQDomainEvents,a
     allSelectedApqListRows: ApqListResultDTO[];
     currentApqRecordIndex: number;
     query: ApqProcessQueryParams;
+    qfQuery: ApqProcessQueryParams;
     isApqCreating: boolean;
     isApqUpdating: boolean;
     headerInfo: ApqProcessHeaderInfo;

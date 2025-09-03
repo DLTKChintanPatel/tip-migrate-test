@@ -42,6 +42,7 @@ export class ConsumableItem extends BaseComponentController implements OnInit, O
 
     ngOnInit(): void {
         super.onInit();
+        this.domain.clear();
         this.domain.onBusinessUnitUpdated(this.userData);
     }
 

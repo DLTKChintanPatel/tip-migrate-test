@@ -17,7 +17,7 @@ import DevExpress from 'devextreme';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { GridComponent, gridDoubleClick } from '../../../tipBasicComponents/grid/grid.component';
 import { GridHelper } from '../../../tipBasicComponents/grid/gridHelper.util';
-import { isNullOrEmpty } from '../../../../utils/objectUtils';
+import { isNullOrEmpty, isObjectNullOrEmpty } from '../../../../utils/objectUtils';
 import { map } from 'rxjs/operators';
 import DataSource from 'devextreme/data/data_source';
 import { SpecificInstructionCommonController } from '../specificInstructionCommon.controller';
@@ -280,7 +280,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
             $log.info('onSelectionChanged', e);
            // superOnRowScroll(e);
             const data = e.selectedRowsData[0];
-            if(!this.domain.currentSelectedSpecificInstructionRecord){
+            if(data){
                 this.domain.currentSelectedSpecificInstructionRecord = data;
             }
             this.domain.currentRecordIndex = ( this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 0) ? this.domain.currentSpecificInstructionGridResults.findIndex(row => row.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk)
@@ -351,7 +351,8 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
     }
 
     getSnSetUp () {
-        this.specificInstructionListService.getSnSetup().subscribe( data =>{
+        if(isObjectNullOrEmpty(this.domain.snSetupObj)) {
+               this.specificInstructionListService.getSnSetup().subscribe( data =>{
             if ( data.message ) {
                 this.warningMessage = data.message;
                 showModal("#specificInstructionWarningModal");
@@ -359,6 +360,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 this.domain.snSetupObj = data.snSetup;
             }
         } );
+        }
     }
 
     filterSpecInstGrid(firstLoad?) {

@@ -148,8 +148,10 @@ export class DmList extends  DmProcessCommonController implements OnInit, OnDest
             this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.dataGrid);
             let params = { queryType: "DM", conditions: '{}' };
             this.loadDmListGrid(params);
-        } else if (url && url.searchParams && url.searchParams.get("dmsn")) {
-            let dmNumber = url.searchParams.get("dmsn");
+        } else if (this.stateParams.dmsn || (url && url.searchParams && url.searchParams.get("dmsn"))) {
+            // Check both state parameters AND URL search parameters for dmsn
+            let dmNumber = this.stateParams.dmsn || (url && url.searchParams && url.searchParams.get("dmsn"));
+            
             if (dmNumber) {
                 let conditions = {
                     "relation":   "AND",

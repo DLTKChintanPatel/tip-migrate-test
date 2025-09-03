@@ -58,6 +58,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.io.IOException;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -1335,7 +1336,7 @@ public class GtReportsDAO {
         return sql;
     }
     
-    public CertificationLetterDTO certificationLetter(GtCertificationLetterDTO req, List<String> businuessUnitList){
+    public CertificationLetterDTO certificationLetter(GtCertificationLetterDTO req, List<String> businuessUnitList) throws SQLException, IOException {
         StringBuilder sql = new StringBuilder(1024);
         
         sql.append(" SELECT  GT_CAL_RECORD.GTSN, GT_CAL_RECORD.TOOL_NUM, GT_CAL_RECORD.END_LOGINID, \n");
@@ -1344,12 +1345,15 @@ public class GtReportsDAO {
         sql.append(" GT_CAL_RECORD.CAL_ADJ_REQ, GT_MASTER.MODEL_NUM, GT_MASTER.MANUFACTURER_SN, \n");
         sql.append(" GT_MASTER.TOOL_NUM_DESC, GT_MASTER.INV_REF_DOC, GT_MASTER.PO_NUMBER, \n");
         sql.append(" GT_MASTER.CATEGORY, GT_MASTER.UNIT_OF_MEASURE, GT_CAL_RECORD.COMM_REF_NUM, \n");
-        sql.append(" GT_MASTER.MANUFACTURER, GT_TYPE.CERT_REPORT_MTSN, GT_MASTER.GTYPE, GT_CAL_RECORD.CERTIFICATE_NUM, \n");
+        sql.append(" GT_MASTER.MANUFACTURER, GT_MEMO_TEXT.MEMO_TEXT, GT_TYPE.CERT_REPORT_MTSN, GT_MASTER.GTYPE, GT_CAL_RECORD.CERTIFICATE_NUM, \n");
         sql.append(" GT_MASTER.FREQUENCY, GT_CAL_RECORD.NEXT_CAL_DATE, GT_MASTER.FREQUENCY_TYPE \n");
         sql.append(" FROM  GT_CAL_RECORD LEFT JOIN \n");
         sql.append(" GT_MASTER ON  (GT_CAL_RECORD.TOOL_NUM=GT_MASTER.TOOL_NUM)  AND   \n");
         sql.append(" (GT_CAL_RECORD.BUSINESS_UNIT=GT_MASTER.BUSINESS_UNIT)  LEFT JOIN GT_TYPE ON   \n");
-        sql.append(" (GT_MASTER.GTYPE=GT_TYPE.GTYPE)  AND  (GT_MASTER.BUSINESS_UNIT=GT_TYPE.BUSINESS_UNIT)   \n");
+        sql.append(" (GT_MASTER.GTYPE=GT_TYPE.GTYPE)  AND  (GT_MASTER.BUSINESS_UNIT=GT_TYPE.BUSINESS_UNIT) \n");
+        sql.append(" LEFT JOIN GT_MEMO_TEXT \n");
+        sql.append(" ON (GT_CAL_RECORD.CAL_RECORD_MTSN = GT_MEMO_TEXT.MTSN \n");
+        sql.append(" AND GT_CAL_RECORD.BUSINESS_UNIT = GT_MEMO_TEXT.BUSINESS_UNIT) \n");
         sql.append(" WHERE (GT_CAL_RECORD.GTSN IS NOT NULL) \n");
         sql.append(" AND  (GT_CAL_RECORD.GTSN = :gtsn) \n");
         sql.append(" AND  (GT_CAL_RECORD.BUSINESS_UNIT IN (:businessUnitList)) \n");        

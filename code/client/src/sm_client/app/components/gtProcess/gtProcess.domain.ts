@@ -23,10 +23,11 @@ import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/
 import { GtCalResult } from '../../common/dataservice/domain/gtCalResult.model';
 import { GtProcCalibResultsResponseDTO } from '../../common/dataservice/dto/gtProcCalibResultsResponseDTO.model';
 import { GtUpdateCaliResultsRequestObj } from '../../common/dataservice/dto/gtUpdateCaliResultsRequestObj.model';
+import { PaginatedGridDomain } from "../tipBasicComponents/grid/paginatedGrid.domain";
 
 
 
-export type GtProcessDomainEventTypes = DomainEventTypes | 'GT_PROCESS_CHANGED'
+export type GtProcessDomainEventTypes = DomainEventTypes | 'GT_PROCESS_CHANGED' | 'GT_ROW_SELECTED'
 | 'RECORD_CHANGED'
 | 'SEND_QB_PREP'
 | 'PREP_QUERYBUILDER'
@@ -42,7 +43,7 @@ export type GtCalResultExt = GtCalResult & {
 @Injectable({
   providedIn: 'root',
 })
-export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes, any>{
+export class GtProcessDomain extends PaginatedGridDomain<GtProcessItemDTO, GtProcessDomainEventTypes>{
     memoMap: Map<any, any>;
     isStateFromGtUIConfig: boolean;
     gtSelectRow: any;
@@ -96,6 +97,7 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
     gtProcessListGridState: any;
     qfQuery: QueryBuilderQueryType;
     lastQuery: QueryBuilderQueryType;
+    gtListForReportDownload: any[];
     allAttachmentBar: TipAttachmentBarComponent[];
     gtData: any;
     topicSubscribers: any[] = [];
@@ -103,6 +105,8 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
     isRecordRefreshing?: boolean = false;
     wasRecordLockbyOther?: boolean = false;
     previousQueryScheduleAssetOnly: boolean = true;
+    isPivotGridUpdated: boolean = false;
+    listGridLoadModule: string;
 
     constructor () {
         super();
@@ -133,6 +137,51 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
         this.allAttachmentBarSettings = [];
         this.validationMap = new Map();
         this.accessType = null;
+        this.gtListForReportDownload = [];
+        this.initGridStateInfo();
+    }
+
+    initGridStateInfo(keyOverride?: string | string[]) {
+        const key = keyOverride || "toolNum"; // Default to toolNum for backward compatibility
+        
+        if (keyOverride) {
+            // Use new composite-aware method when dynamic key is provided
+            this.resetGridStateInfoForCompositeKey(key);
+        } else {
+            // Use parent method for backward compatibility
+            this.resetGridStateInfo("toolNum");
+        }
+    }
+
+    /**
+     * GT Process specific method to handle composite keys properly
+     * Does not call parent method to avoid breaking framework functionality
+     * @param rowKeyProperty Single string or composite key array
+     */
+    resetGridStateInfoForCompositeKey(rowKeyProperty: string | string[]): void {
+        const listQueryInitiated = this.gridStateInfo?.listQueryInitiated ?? false;
+
+        this.gridStateInfo = {};
+        this.gridStateInfo.loadOptions = {};
+        this.gridStateInfo.selectedRowIndexesInPage = new Map<number, number[]>();
+        this.gridStateInfo.pageData = new Map<number, any[]>();
+        this.gridStateInfo.allSelectedRows = [];		
+        this.isGridUninitializedAfterRecordCreation = false;
+
+        this.gridStateInfo.isGridRowDeletionPerformed = false;
+        this.gridStateInfo.deletedRowMetaData = {};
+
+        this.gridStateInfo.listQueryInitiated = listQueryInitiated;
+        
+        // Store full composite key information for GT Process
+        this.gridStateInfo.compositeKeyProperty = rowKeyProperty;
+        
+        // Store primary key in standard rowKeyProperty for framework compatibility
+        this.gridStateInfo.rowKeyProperty = Array.isArray(rowKeyProperty) ? rowKeyProperty[0] : rowKeyProperty;
+        
+        console.log('GT PROCESS DOMAIN: Reset grid state with composite key:', rowKeyProperty);
+        console.log('GT PROCESS DOMAIN: rowKeyProperty for framework:', this.gridStateInfo.rowKeyProperty);
+        console.log('GT PROCESS DOMAIN: compositeKeyProperty for GT Process:', this.gridStateInfo.compositeKeyProperty);
     }
 
     createRecord() {
@@ -186,6 +235,7 @@ export class GtProcessDomain extends EventQueueService<GtProcessDomainEventTypes
 
     setGtSelectRow(selectRow: any): void {
         this.gtSelectRow = selectRow;
+        this.setSelectedHeaderRowIndex(this.currentGtRecordIndex);
     }
 
     getCurrentGtIndex(): number {

@@ -176,14 +176,14 @@ export class ContractFindFormComponent implements AfterViewInit {
     }
 
     clickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
         this.clearFields();
     }
 
     clickCancel() {
-        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
+        this.onCancelClicked.emit();
         //this.clearFields();
     }
 
@@ -193,7 +193,7 @@ export class ContractFindFormComponent implements AfterViewInit {
 
     showFindForm(multiSelect?: boolean) {
         this.clearFields(); 
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
     }
 

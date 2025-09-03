@@ -430,7 +430,7 @@ export class IpTypeParams extends IpTypeParamsCommonController implements OnInit
         this.domain.selectedListRow.useProjectToProgram = "F";
         this.domain.selectedListRow.useSerialFromSn = "T";
         this.domain.selectedListRow.usingNcTrace = "T";
-        this.domain.selectedListRow.warnIpCantComplete = "T";
+        this.domain.selectedListRow.warnIpCantComplete = "N";
         this.domain.selectedListRow.wdsBarCode = "F";
         this.domain.selectedListRow.workSupervisorValidate = "O";
         this.domain.selectedListRow.prevFailCritFaiComplete = "F";

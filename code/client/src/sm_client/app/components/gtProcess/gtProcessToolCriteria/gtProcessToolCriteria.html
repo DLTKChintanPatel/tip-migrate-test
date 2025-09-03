@@ -4,7 +4,7 @@
         <div class="row">
             <div style='display:inline-block; margin-left:15px;'> 
                 <button id='gtProcessToolCriteriaButton1' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly || domain.viewOnlyUser || domain.recordEdited" (click)="manageRows()"> {{ vari[0].MANAGE_ROWS }}</button>
-                <button id='gtProcessToolCriteriaButton2' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly || domain.viewOnlyUser || domain.gtData.gtPwadmin?.insertCriteria != 'T' || domain.recordEdited" (click)="openInsertCriteria()"> {{ vari[0].INSERT_CRITERIA }}</button>
+                <button id='gtProcessToolCriteriaButton2' class="btn btn-md btn-sm btn-primary" [disabled]="screenViewOnly || domain.viewOnlyUser || domain.gtData.gtPwadmin?.insertCriteria != 'T' || domain.recordEdited" (click)="openInsertCriteria()" [attr.title]="vari[0].INSERT_CRITERIA_MOUSE_HOVER"> {{ vari[0].INSERT_CRITERIA }}</button>
                 <button id='gtProcessToolCriteriaButton3' class="btn" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" attr.title="{{vari[0].AUDIT_TRAIL}}" [disabled]="!selectedCriteria || !selectedCriteria.gtCalResultPk || !selectedCriteria.businessUnit" (click)="showAuditTrail()">
                     <i class="fa fa-history"></i>
                 </button>

@@ -208,7 +208,12 @@ public class QueryDAO extends BaseDAO {
         }
         QueryDAO.businessUnit = businessUnit;
         Session session = sessionFactory.getCurrentSession();
-        StringBuilder sb = new StringBuilder( 1024 );
+        
+        // Check if custom data filtering is needed
+        List<String> customDataOmissionList = Arrays.asList("SFE_WO_ROUTE", "MANUFAC_PLAN", "SFE_WO", "SFE_TI", "AC", "TM", "TM_PM", "TM_PTS", "TM_CLS", "TM_CTP", "SM", "IM_VIEW_ALLOC", "SI", "SPC", "SFE_DS_EXP");
+        boolean needsCustomDataFilter = !customDataOmissionList.contains(queryType);
+        
+        StringBuilder sb = new StringBuilder( 2048 );
         sb.append( "SELECT Q_FIELD.ID, \n" );
         sb.append( "Q_FIELD.DISPLAY_KEY, \n" );
         sb.append( "COALESCE(Q_TYPE_FIELDS.GROUPING_KEY, Q_FIELD.GROUPING_KEY) GROUPING_KEY, \n" );
@@ -219,30 +224,9 @@ public class QueryDAO extends BaseDAO {
         sb.append( "Q_FIELD.DB_FIELD \n" );
         sb.append( "FROM Q_FIELD \n" );
         sb.append( "INNER JOIN Q_TYPE_FIELDS ON Q_TYPE_FIELDS.Q_FIELD_ID = Q_FIELD.ID \n" );
-        sb.append( "WHERE Q_TYPE_FIELDS.Q_TYPE = :qtype \n" );
-        sb.append( "ORDER BY Q_TYPE_FIELDS.Q_ORDER" );
-        //logger.debug( sb.toString() );
-        NativeQuery query = session.createNativeQuery( sb.toString() );
-        query.setParameter( "qtype", queryType );
-        List<Object[]> qlist = query.list();
-        response = new ArrayList<>();
-        for ( Object item[] : qlist ) {
-            QFieldDTO dto = new QFieldDTO();
-            dto.setId( ( (BigDecimal) item[0] ).longValue() );
-            dto.setDisplayKey( (String) item[1] );
-            dto.setGroupingKey( (String) item[2] );
-            dto.setqOpGroupName( (String) item[3] );
-            dto.setMruName( (String) item[4] );
-            dto.setModalName( (String) item[5] );
-            dto.setForceUpper( "T".equals((String) item[6]) );
-            dto.setDbField((String)item[7]);
-            if(isValidDataSegmentRelation(dto, queryType)) {
-                response.add(dto);
-            }
-        }
-        // Filter Custom Data By Business Unit
-        List<String> customDataOmissionList = Arrays.asList("SFE_WO_ROUTE", "MANUFAC_PLAN", "SFE_WO", "SFE_TI", "AC", "TM", "TM_PM", "TM_PTS", "TM_CLS", "TM_CTP", "SM", "IM_VIEW_ALLOC", "SI", "SPC", "SFE_DS_EXP");
-        if(!customDataOmissionList.contains(queryType)) {
+        
+        if (needsCustomDataFilter) {
+            // Determine custom data table name
             String customDataTable;
             switch(queryType) {
                 case "GT_PR": case "GT_MS": case "GT_AT":
@@ -252,22 +236,60 @@ public class QueryDAO extends BaseDAO {
                     break; case "TCM": case "TCM_VIEW_TRANS": case "TCM_HOST_INV": customDataTable = "TRACEABLE_CUSTOM_DATA";
                     break; default: customDataTable = queryType + "_CUSTOM_DATA";
             }
-            sb = new StringBuilder(1024);
-            sb.append("SELECT DISTINCT ELEMENT_ID FROM " + customDataTable + "\n");
-            sb.append("WHERE BUSINESS_UNIT = :businessUnit");
-            NativeQuery query2 = session.createNativeQuery( sb.toString() );
-            query2.setParameter("businessUnit", businessUnit);
-            List<BigDecimal> cdElementList = query2.list();
-            // Filter this better...
-            for(Iterator<QFieldDTO> iter = response.iterator(); iter.hasNext();) {
-                QFieldDTO o = iter.next();
-                if(o.getGroupingKey() != null && o.getGroupingKey().equals("CUSTOM_GROUP")) {
-                    String[] dbField = o.getDbField().split("\\.");
-                    BigDecimal toSearch = BigDecimal.valueOf(Integer.parseInt(dbField[2]));
-                    if (!cdElementList.contains(toSearch)) {
-                        iter.remove();
-                    }
-                }
+            
+            // Add LEFT JOIN with custom data table using database-specific syntax
+            sb.append( "LEFT JOIN " + customDataTable + " CD ON \n" );
+            sb.append( "    (COALESCE(Q_TYPE_FIELDS.GROUPING_KEY, Q_FIELD.GROUPING_KEY) = 'CUSTOM_GROUP' \n" );
+            
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                // Oracle syntax for extracting element ID from DB_FIELD (third part after splitting by dots)
+                // Use REGEXP_LIKE to validate numeric format and handle conversion safely
+                String elementIdExtraction = "SUBSTR(Q_FIELD.DB_FIELD, INSTR(Q_FIELD.DB_FIELD, '.', 1, 2) + 1)";
+                sb.append( "     AND LENGTH(Q_FIELD.DB_FIELD) - LENGTH(REPLACE(Q_FIELD.DB_FIELD, '.', '')) = 2 \n" );  // Ensure exactly 2 dots (3 parts)
+                sb.append( "     AND REGEXP_LIKE(" + elementIdExtraction + ", '^[0-9]+$') \n" );  // Ensure third part is numeric
+                sb.append( "     AND CD.ELEMENT_ID = CAST(" + elementIdExtraction + " AS NUMBER) \n" );
+            } else {
+                // SQL Server syntax for extracting element ID from DB_FIELD (third part after splitting by dots)
+                // Use TRY_CAST to handle non-numeric values gracefully, and check for valid 3-part format
+                sb.append( "     AND LEN(Q_FIELD.DB_FIELD) - LEN(REPLACE(Q_FIELD.DB_FIELD, '.', '')) = 2 \n" );  // Ensure exactly 2 dots (3 parts)
+                sb.append( "     AND CD.ELEMENT_ID = TRY_CAST(PARSENAME(Q_FIELD.DB_FIELD, 1) AS INT) \n" );
+                sb.append( "     AND TRY_CAST(PARSENAME(Q_FIELD.DB_FIELD, 1) AS INT) IS NOT NULL \n" );  // Ensure the third part is numeric
+            }
+            
+            sb.append( "     AND CD.BUSINESS_UNIT = :businessUnit) \n" );
+        }
+        
+        sb.append( "WHERE Q_TYPE_FIELDS.Q_TYPE = :qtype \n" );
+        
+        if (needsCustomDataFilter) {
+            // Include records that are either not CUSTOM_GROUP or have matching custom data
+            sb.append( "  AND (COALESCE(Q_TYPE_FIELDS.GROUPING_KEY, Q_FIELD.GROUPING_KEY) != 'CUSTOM_GROUP' \n" );
+            sb.append( "       OR CD.ELEMENT_ID IS NOT NULL) \n" );
+        }
+        
+        sb.append( "ORDER BY Q_TYPE_FIELDS.Q_ORDER" );
+        
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter( "qtype", queryType );
+        if (needsCustomDataFilter) {
+            query.setParameter("businessUnit", businessUnit);
+        }
+        
+        List<Object[]> qlist = query.list();
+        response = new ArrayList<>();
+        
+        for ( Object item[] : qlist ) {
+            QFieldDTO dto = new QFieldDTO();
+            dto.setId(((BigDecimal) item[0]).longValue());
+            dto.setDisplayKey((String) item[1]);
+            dto.setGroupingKey((String) item[2]);
+            dto.setqOpGroupName((String) item[3]);
+            dto.setMruName((String) item[4]);
+            dto.setModalName((String) item[5]);
+            dto.setForceUpper("T".equals((String) item[6]));
+            dto.setDbField((String) item[7]);
+            if (isValidDataSegmentRelation(dto, queryType)) {
+                response.add(dto);
             }
         }
         QueryDAO.fieldMap.put( queryType, response );
@@ -555,17 +577,23 @@ public class QueryDAO extends BaseDAO {
         return response;
     }
 
-    public int clearDefaultQuery ( String login, String qType ) {
+    public int clearDefaultQuery ( String login, String qType, String ownerId) {
         Session session = sessionFactory.getCurrentSession();
         List<String> loginIdList = new ArrayList<>();
         loginIdList.add(login);
-        return clearDefaultQuery(session, loginIdList, qType);
+        return clearDefaultQuery(session, loginIdList, qType, ownerId);
     }
 
-    public int clearDefaultQuery (Session session, List<String> loginIdList, String qType ) {
+    public int clearDefaultQuery ( List<String> loginIdList, String qType, String ownerId) {
+        Session session = sessionFactory.getCurrentSession();
+        return clearDefaultQuery(session, loginIdList, qType, ownerId);
+    }
+
+    public int clearDefaultQuery (Session session, List<String> loginIdList, String qType, String ownerId) {
         StringBuilder sql = new StringBuilder( 2048 );
         sql.append( "UPDATE Q_SAVED_QUERY \n" );
-        sql.append( "SET Q_DEFAULT = 'F' \n" );
+        sql.append( "SET Q_DEFAULT = 'F', \n" );
+        sql.append("OWNER_ID = :ownerId \n");
         sql.append( "WHERE OWNER_ID in :loginIdList \n" );
         sql.append( "AND Q_TYPE = :qType \n" );
         sql.append( "AND Q_DEFAULT = 'T' " );
@@ -573,20 +601,54 @@ public class QueryDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameterList( "loginIdList", loginIdList );
         query.setParameter( "qType", qType );
+        query.setParameter("ownerId", ownerId);
         int changeCnt = query.executeUpdate();
         return changeCnt;
     }
+    public int clearPublicDefaultQueries(List<Long> securityGroups, String qType, String ownerId) {
+        Session session = sessionFactory.getCurrentSession();
+        return clearPublicDefaultQueries(session, securityGroups, qType, ownerId);
+    }
+
+    public int clearPublicDefaultQueries(Session session, List<Long> securityGroups, String qType, String ownerId) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("UPDATE Q_SAVED_QUERY \n"); // no alias here
+        sql.append("SET Q_DEFAULT = 'F', \n");
+        sql.append("OWNER_ID = :ownerId \n");
+        sql.append("WHERE SAVE_PUBLIC = 'T' \n");
+        sql.append("AND Q_DEFAULT = 'T' \n");
+        sql.append("AND Q_TYPE = :qType \n" );
+        sql.append("AND NOT EXISTS ( \n");
+        sql.append("    SELECT 1 FROM Q_SAVED_QUERY_SEC_GRP_REL rel \n");
+        sql.append("    WHERE rel.Q_SAVED_QUERY_ID = Q_SAVED_QUERY.ID \n"); // reference full table name
+        sql.append("    AND rel.AC_SECURITY_GROUP_PK NOT IN (:securityGroups) \n");
+        sql.append(") \n");
+        sql.append("AND ( \n");
+        sql.append("    SELECT COUNT(DISTINCT rel.AC_SECURITY_GROUP_PK) \n");
+        sql.append("    FROM Q_SAVED_QUERY_SEC_GRP_REL rel \n");
+        sql.append("    WHERE rel.Q_SAVED_QUERY_ID = Q_SAVED_QUERY.ID \n");
+        sql.append(") = :groupCount \n");
+        logger.debug(sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("securityGroups", securityGroups);
+        query.setParameter("ownerId", ownerId);
+        query.setParameter("groupCount", securityGroups.size());
+        query.setParameter( "qType", qType );
+
+        return query.executeUpdate();
+    }
 
     public QSavedQuery saveQuery ( String login, Long id, String name, String qType, String qDefault, String conditions,
-                                   String savePublic, String businessUnit, String additionalProperties ) {
+                                   String savePublic, String businessUnit, String supervisedLoginId, String additionalProperties ) {
         Session session = sessionFactory.getCurrentSession();
-        return saveQuery(session, login, id, name, qType, qDefault, conditions, savePublic, businessUnit, "F", additionalProperties);
+        return saveQuery(session, login, id, name, qType, qDefault, conditions, savePublic, businessUnit, supervisedLoginId, additionalProperties);
     }
 
     public QSavedQuery saveQuery (Session session, String login, Long id, String name, String qType, String qDefault,
                                   String conditions, String savePublic, String businessUnit, String supervisedLoginId, String additionalProperties) {
         if ( "T".equals( qDefault ) ) {
-            int changeCnt = clearDefaultQuery( login, qType );
+            int changeCnt = clearDefaultQuery( login, qType, login);
             logger.debug( "QueryDAO.saveQuery.changeCnt: " + changeCnt );
         }
 
@@ -620,12 +682,7 @@ public class QueryDAO extends BaseDAO {
 
                 List<Predicate> predicates = new ArrayList<>(4);
                 predicates.add(builder.equal(root.get("id"), id));
-                if (savePublic != null && "T".equals(savePublic)) {
-                    predicates.add(builder.equal(root.get("ownerId"), login));
-                }
                 predicates.add(builder.equal(root.get("qType"), qType));
-                predicates.add(builder.or(builder.equal(root.get("businessUnit"), businessUnit),
-                        builder.isNull(root.get("businessUnit"))));
 
                 criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
@@ -639,8 +696,9 @@ public class QueryDAO extends BaseDAO {
                         myq.setSavePublic(savePublic);
                     }
                     myq.setSupervisedLoginId(supervisedLoginId);
+                    myq.setOwnerId(login);
                 }
-                //session.save(myq);
+                session.save(myq);
             } catch (NoResultException e) {
                 return null;
             } catch (Exception ex) {
@@ -1088,16 +1146,12 @@ public class QueryDAO extends BaseDAO {
         sb.append(" FROM Q_SAVED_QUERY a \n");
         sb.append(" LEFT JOIN Q_SAVED_QUERY_SEC_GRP_REL b ON \n");
         sb.append(" ( a.ID = b.Q_SAVED_QUERY_ID ) \n");
-        if (qType.startsWith("SFE_")) {
-            sb.append(" LEFT JOIN Q_SAVED_QUERY_AC_ID_REL c ON \n");
-            sb.append(" ( a.ID = c.Q_SAVED_QUERY_ID ) \n");
-        }
+        sb.append(" LEFT JOIN Q_SAVED_QUERY_AC_ID_REL c ON \n");
+        sb.append(" ( a.ID = c.Q_SAVED_QUERY_ID ) \n");
         sb.append(" WHERE a.Q_TYPE = :qType \n");
         sb.append(" AND ((a.BUSINESS_UNIT = :businessUnit) OR (a.BUSINESS_UNIT IS NULL)) \n");
         sb.append(" AND ((a.SAVE_PUBLIC = 'T'  AND b.AC_SECURITY_GROUP_PK IN :secGroupIdList )\n OR");
-        if (qType.startsWith("SFE_")) {
-            sb.append(" (c.LOGINID = :login) \n OR");
-        }
+        sb.append(" (c.LOGINID = :login) \n OR");
         sb.append(" a.OWNER_ID = :login)");
 
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -1430,6 +1484,11 @@ public class QueryDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "qSavedQueryId", id));
         return queryList(QSavedQuerySecGrpRel.class, conditions, session);
+    }
+
+    public List<QSavedQueryAcIdRel> getAllQSavedQueryAcIdRelList(long id) {
+        Session session = sessionFactory.getCurrentSession();
+        return getAllQSavedQueryAcIdRelList(session, id);
     }
 
     public List<QSavedQueryAcIdRel> getAllQSavedQueryAcIdRelList(Session session, long id) {

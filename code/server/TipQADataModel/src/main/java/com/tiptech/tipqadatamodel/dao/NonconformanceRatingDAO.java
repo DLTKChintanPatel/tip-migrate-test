@@ -375,7 +375,7 @@ public class NonconformanceRatingDAO extends BaseDAO {
         
     }
 
-    public List<Nonconform> getSupplierNcRecordsForReport(String supplier, String siteCode, List<String> businessUnits, boolean bySiteCode,
+    public List<Nonconform> getSupplierNcRecordsForReport(String supplier, String siteCode, List<String> businessUnitsForNCs, List<String> businessUnits, boolean bySiteCode,
                                                        Date fromDate, Date toDate, String srCategory) {
         StringBuilder sql = new StringBuilder(2048);
 
@@ -389,7 +389,7 @@ public class NonconformanceRatingDAO extends BaseDAO {
         if(bySiteCode) {
             sql.append("AND N.SITE_CODE = :SITE_CODE ");
         }
-        sql.append("and (N.BUSINESS_UNIT in (:BUSINESS_UNITS)) ");
+        sql.append("and (N.BUSINESS_UNIT in (:BUSINESS_UNITS_FOR_NCS)) ");
 
 
         sql.append("and (((NT.MOVE_CCA_TO_CLS = 'T') and ");
@@ -421,6 +421,7 @@ public class NonconformanceRatingDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
+        query.setParameterList("BUSINESS_UNITS_FOR_NCS", businessUnitsForNCs);
         query.setParameterList("BUSINESS_UNITS", businessUnits);
         query.setParameter("fromDate", fromDate);
         query.setParameter("toDate", toDate);
@@ -516,9 +517,11 @@ public class NonconformanceRatingDAO extends BaseDAO {
         List<Object[]> qryResponse = query.list();
 
         if(qryResponse != null && !qryResponse.isEmpty()) {
-            SrSetup srSetup = srSetupDAO.getActiveCategory(srCategory, businessUnit);
+            // Use overloaded method to search across multiple business units (e.g., MBU + CBU)
+            // since SR setup records might exist in parent BU but not in NC's child BU
+            SrSetup srSetup = srSetupDAO.getActiveCategory(srCategory, businessUnits);
             for (Object[] item : qryResponse) {
-                if ("F".equals(srSetup.getAlwNcpcsGtNcqty())) {
+                if (srSetup != null && "F".equals(srSetup.getAlwNcpcsGtNcqty())) {
                     supplierRespQty = (BigDecimal) item[0];
                 } else {
                     supplierRespQty = (BigDecimal) item[1];

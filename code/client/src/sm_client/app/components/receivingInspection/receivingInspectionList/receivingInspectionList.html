@@ -40,8 +40,8 @@
             <tip-query-builder 
                 [queryBuilderConfig]="queryArg" 
                 [lang]="vari[0]" 
-                [quickFindQuery]="qfQuery"
-                (query)="handleQuery($event)"
+                [quickFindQuery]="domain.qfQuery"
+                (query)="queryRI($event)"
                 (clearQuery)="clearQuery()">
             </tip-query-builder>
         </div>

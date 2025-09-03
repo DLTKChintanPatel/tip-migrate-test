@@ -170,6 +170,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     domain: ShopFloorExecutionDomain;
     customDataLoadStatus: Map<string, boolean> = new Map();
     sendWoMaterialTransactToOracle: boolean;
+    pendingShopDataGroupInfo: OperationStepBatchDTO;
+    isShopDataFlow: boolean = false;
     completionsVisible: boolean = false;
     viewTimeGridContainer: string = "viewTimeGridContainer";
     viewTimeGridGenericName: string ="viewTimeGridGenericName";
@@ -1185,9 +1187,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 const goingToState = transitionInfo.goingToState;
                 const goingToStateParams = transitionInfo.goingToStateParams;
                 if (!goingToState.startsWith('app.shopfloorexecution')) {
-                    this.domain.isFromDashboard = false;
                     this.domain.clockMode = null;
-                    this.domain.reloadExistingGridData = false;
                     if (!this.domain.sfeClockWarningShownOnStateChange
                         && !(this.sfeEntryStateParams && this.sfeEntryStateParams.fromState == "app.testinspect.testinspectcreate")
                         && !this.isSfeViewOnlyInMenuItemAccess()) {
@@ -2117,15 +2117,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()
             && !this.domain.sfeViewOnly) {
-            this.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData,  !objectIsEmpty(groupManagementInfo)).then(result => {
-                if (result.lessSerialValidationFailed) {
-                    return;
-                }
-                if (result.clockedOn) {
-                    this.getClockState();
-                }
-                this.initiateShopData(groupManagementInfo);
-            });
+            // Store groupManagementInfo for later use in modal callbacks and set flag
+            this.pendingShopDataGroupInfo = groupManagementInfo;
+            this.isShopDataFlow = true;
+            this.openMultiOpClockModalForShopData();
         } else {
             this.initiateShopData(groupManagementInfo);
         }
@@ -2935,6 +2930,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     if (index > -1) {
                         $(e.rowElement).addClass('tip-light-red-background');
                     }
+                }
+                // For newly added operation steps with transferred NCs, only color the operation status cell, not the whole row
+                if (e.data.ncFlagCount > 0 && !this.isInStepsToColorGroups(e.data.stepOrder, e.data.stepOrderSub)) {
+                    // Only color the operation status cell for newly added steps with NCs
+                    $(e.rowElement).find('[aria-describedby*="operationStatus"]').addClass('tip-light-red-background');
                 }
                 if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED'
                     && this.domain.selectedWorkOrderData.holdStepOrder == e.data.stepOrder && this.domain.selectedWorkOrderData.holdStepOrderSub == e.data.stepOrderSub) {
@@ -11414,15 +11414,25 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     multiOpClockModalClickYes(clockedOffRecords: any): void {
-        this.sfeClockMultiOpCheckOverMethod(true, clockedOffRecords);
-    }
-
-    multiOpClockModalClickNo(): void {
-        if (isNullOrEmpty(this.domain.clockMode) || this.userData.businessUnitObj.allowClockMultipleOp == 'T') {
-            this.sfeClockMultiOpCheckOverMethod(true);
+        this.domain.tipSfeMultiOpClockComponent.unloadComponent();
+        if (this.isShopDataFlow) {
+            this.handleShopDataAfterMultiOpModal();
+        } else {
+            this.sfeClockMultiOpCheckOverMethod(true, clockedOffRecords);
         }
     }
 
+    multiOpClockModalClickNo(): void {
+        this.domain.tipSfeMultiOpClockComponent.unloadComponent();
+
+        if (this.isShopDataFlow) {
+            this.handleShopDataAfterMultiOpModal();
+        } else {
+            if (isNullOrEmpty(this.domain.clockMode) || this.userData.businessUnitObj.allowClockMultipleOp == 'T') {
+                this.sfeClockMultiOpCheckOverMethod(true);
+            }
+        }
+    }
 
     getUILayoutForLowerLevel(): Promise<void> {
         let params: LoadLayoutRequestDTO = {
@@ -12664,6 +12674,19 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         return opStep.operationCode + " " + opStep.stepOrder + " " + opStep.stepOrderSub;
     }
 
+    /**
+     * Checks if a step is in the stepsToColorGroups (original NC steps).
+     * Used to determine if newly added steps with transferred NCs should get light red background.
+     */
+    isInStepsToColorGroups(stepOrder: number, stepOrderSub: number): boolean {
+        if (isNullOrEmpty(this.domain.stepsToColorGroups)) {
+            return false;
+        }
+        return this.domain.stepsToColorGroups.findIndex(row => 
+            row.stepOrder === stepOrder && row.stepOrderSub === stepOrderSub
+        ) > -1;
+    }
+
     isOrderCloseVerificationButtonHidden(): boolean {
         return !this.domain.selectedWorkOrderData || !this.domain.selectedWorkOrderData.workOrder || !this.domain.selectedWorkOrderData.businessUnit;
     }
@@ -12678,6 +12701,38 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     isReportDownloadButtonDisabled(): boolean {
         return (this.domain.selectedWorkOrderData?.workOrderStatus === "CLS" ? true : false) || this.isCurrentSelectedWorkOrderInProcessOfChangeEvent();
+    }
+
+    disableAssetUsageButton(): boolean {
+        return this.domain.disableWOButtons || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep || this.domain.shopDataDisabled 
+        || this.domain.currentOperationInfo?.operation?.launchExternalType !== 'N' || this.domain.isMultipleOperationStepSelected
+        || this.getIsStepAlreadyReversedFromComplete(null) || this.domain.currentOperationInfo?.woOperationStepRecord?.operationStatus == 'C';
+    }
+
+    openMultiOpClockModalForShopData(): void {
+        this.fetchMultipleOperationClockOnWarningData().then(() => {
+            if (!isObjectNullOrEmpty(this.domain.multipleOperationClockOnWarningGridData)) {
+                this.domain.tipSfeMultiOpClockComponent.loadComponent().then(element => {
+                    element.openMultiOpClockWarningModal(this.domain.multipleOperationClockOnWarningGridData);
+                });
+            }
+        });
+    }
+
+    handleShopDataAfterMultiOpModal(): void {
+        const groupManagementInfo = this.pendingShopDataGroupInfo;
+        this.pendingShopDataGroupInfo = null;
+        this.isShopDataFlow = false;
+        
+        this.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData, !objectIsEmpty(groupManagementInfo)).then(result => {
+            if (result.lessSerialValidationFailed) {
+                return;
+            }
+            if (result.clockedOn) {
+                this.getClockState();
+            }
+            this.initiateShopData(groupManagementInfo);
+        });
     }
 
     hidden(): boolean {

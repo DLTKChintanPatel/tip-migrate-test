@@ -25,13 +25,19 @@ BEGIN
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	
-	ALTER TABLE SR_SETUP ADD SURVEY_BY_VALIDATE nvarchar(1) DEFAULT 'O';
-	
-	
-	ALTER TABLE SR_SETUP_HIST ADD SURVEY_BY_VALIDATE nvarchar(1) DEFAULT 'O';
-	
+	set @ex = dbo.columnExists('SR_SETUP', 'SURVEY_BY_VALIDATE');
+	if @ex < 1
+	begin
+	  ALTER TABLE SR_SETUP ADD SURVEY_BY_VALIDATE nvarchar(1) DEFAULT 'O';
+	end;
 
+  set @ex = dbo.columnExists('SR_SETUP_HIST', 'SURVEY_BY_VALIDATE');
+	if @ex < 1
+	begin
+	  ALTER TABLE SR_SETUP_HIST ADD SURVEY_BY_VALIDATE nvarchar(1) DEFAULT 'O';
+	end;
+	
+	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

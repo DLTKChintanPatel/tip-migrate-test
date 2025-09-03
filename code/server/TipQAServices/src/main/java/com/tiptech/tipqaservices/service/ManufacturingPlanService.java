@@ -70,6 +70,7 @@ import com.tiptech.tipqadatamodel.dto.GRouteOperationStepsDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.MemoTextForReportDTO;
+import com.tiptech.tipqadatamodel.dto.MfgPlanforDashboardRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationDefectRelationDTO;
@@ -3328,7 +3329,8 @@ public class ManufacturingPlanService {
                          
                          List<GWorkOrderOperationSteps> gWorkOrderOperationStepses = workOrderDAO.getWorkOrderOpStepList(gWorkOrderResponse.getWorkOrder(), 
                                 businessUnitList, 
-                                gWorkOrderResponse.getRouteRev());
+                                gWorkOrderResponse.getRouteRev(),
+                                 true);
                          if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){
                             gWorkOrderOperationStepses = gWorkOrderOperationStepses.stream()
                                     .filter(element -> "NEW".equals(element.getPlanApprovalStatus()))
@@ -3838,12 +3840,12 @@ public class ManufacturingPlanService {
         return response;
     }
     
-    public ManufacturingPlanQueryListResponseDTO getManufacturingPlanForDashBoard(BaseRequestDTO request) {
+    public ManufacturingPlanQueryListResponseDTO getManufacturingPlanForDashBoard(MfgPlanforDashboardRequestDTO request) {
         ManufacturingPlanQueryListResponseDTO response = new ManufacturingPlanQueryListResponseDTO();
         List<String> allowedApprovalGroupsList = getApprovalGroupsBySecurityGroup(userInfo.getLoginId(), userInfo.getBusinessUnit());
         List<String> businessUnitList = new ArrayList();
         businessUnitList.add(userInfo.getBusinessUnit());
-        response.setManufacturingPlanList(manufacturingPlanDAO.getManufacturingPlanForDashBoard(allowedApprovalGroupsList, userInfo.getBusinessUnit(), businessUnitList));
+        response.setManufacturingPlanList(manufacturingPlanDAO.getManufacturingPlanForDashBoard(request.getRespForAppr(), userInfo.getBusinessUnit(), businessUnitList));
         return response;
     }
 

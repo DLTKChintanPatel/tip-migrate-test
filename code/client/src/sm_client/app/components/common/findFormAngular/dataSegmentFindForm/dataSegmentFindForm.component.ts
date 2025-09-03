@@ -330,10 +330,10 @@ export class DataSegmentFindFormComponent implements OnInit {
 
     dataSegmentGridClickOK() {
         let selectedRows: any[] = this.findFormGridComponent.getSelectedRows();
+        this.findFormComponent.hideFindForm();
         if(!listNullOrEmpty(selectedRows)) {
             this.onOkClicked.emit(selectedRows);
         }
-        this.findFormComponent.hideFindForm();
     }
 
     dataSegmentGridClickCancel() {
@@ -380,7 +380,7 @@ export class DataSegmentFindFormComponent implements OnInit {
             this.multiSelect = multiSelect;
             this.prepareGridInfo();
         }
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.clearFields();
         this.multiSelect = multiSelect ? multiSelect : false;
         if (embedded && embedded == true) {

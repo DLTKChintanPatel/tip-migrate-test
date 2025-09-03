@@ -4930,6 +4930,8 @@ public class InterfaceToTipQaDataService {
         String uniqueIdentifier = "";
 
         try {
+            SrValidStatus srUnapporovedStatus = getUnapprovedVendorStatusForAddressChangedVendorSite(businessUnit);
+            String unapprovedSupStatus = !isNull(srUnapporovedStatus) ? srUnapporovedStatus.getSupplierStatus() : "U";
             if (gBusinessUnit == null || isNullorEmpty(gBusinessUnit.getSrCategoryDefault())) {
                 agentLog.addNextAgentLog(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Unable to start vendor agent due to incorrect setup. The business unit does not have a default " +
@@ -4970,7 +4972,7 @@ public class InterfaceToTipQaDataService {
                             gVendor.setAppliesToFracas("F");
                             gVendor.setFromHost("T");
                             gVendor.setToolMfgOnly("F");
-                            gVendor.setSupplierStatus("U");
+                            gVendor.setSupplierStatus(unapprovedSupStatus);
                             gVendor.setSubtierType("P");
                             gVendor.setCalibrationSupplier("F");
                             gVendor.setSuppressEscalationEmail("F");
@@ -5044,7 +5046,6 @@ public class InterfaceToTipQaDataService {
                     List<StgVendorSites> stgVendorSites = stgVendorDAO.getVendorSites(businessUnit);
                     Map<String, Boolean> siteCodeExistForSupplier = new HashMap<>();
                     boolean modSupStatChng = "T".equals(gBusinessUnit.getModSupStatChng());
-                    SrValidStatus srUnapporovedStatus = getUnapprovedVendorStatusForAddressChangedVendorSite(businessUnit);
                     
                     for (StgVendorSites stgSites : stgVendorSites) {
                         if(AgentUtil.shouldForceStopAgent(agentInfo)) {
@@ -5248,7 +5249,7 @@ public class InterfaceToTipQaDataService {
         if (updatesrStatChng) {
             if("F".equals(ASBSC)) {
                 gVendor.setVStatus("U");
-                gVendor.setSupplierStatus("U");
+                gVendor.setSupplierStatus(srValidStatus.getSupplierStatus());
             }
             gVendorDAO.updateSmRecord(gVendor, EnumTypes.LOG_MESSAGE.SYSTEM.getValue(), dateUtils.getCurrentUTCDate());
         }
@@ -7581,7 +7582,7 @@ public class InterfaceToTipQaDataService {
                 riSerial = new RiSerial();
                 riSerial.setRStatus("A");
             }
-            if ("A".equals(riSerial.getRStatus())) {
+            if ("A".equals(riSerial.getRStatus()) || ("I".equals(riSerial.getRStatus()) && "A".equals(stgSerialNum.getTransType())) ) {
                 if (isNewRecord || !isNull(stgSerialNum.getReceiverNum())) {
                     riSerial.setReceiverNum(stgSerialNum.getReceiverNum());
                 }
@@ -7593,6 +7594,9 @@ public class InterfaceToTipQaDataService {
                 }
                 if (isNewRecord) {
                     riSerial.setRiStatus("O");
+                }
+                if("D".equals(stgSerialNum.getTransType())) {
+                    riSerial.setRStatus("I");
                 }
                 riSerial.setBusinessUnit(businessUnit);
                 Boolean saveResult = true;
@@ -7616,8 +7620,9 @@ public class InterfaceToTipQaDataService {
                 isNewRecord = true;
                 riTransact.setRStatus("A");
             }
+
             String traceFromHost = null;
-            if ("A".equals(riTransact.getRStatus())) {
+            if ("A".equals(riTransact.getRStatus()) || ("I".equals(riTransact.getRStatus()) && "A".equals(stgSerialNum.getTransType()))) {
                 riTransact.setReceiverNum(stgSerialNum.getReceiverNum());
 
                 if (isNewRecord || !isNull(stgSerialNum.getAction())) {
@@ -7663,6 +7668,9 @@ public class InterfaceToTipQaDataService {
                 riTransact.setHostOrderNumber(stgSerialNum.getHostOrderNumber());
                 if(EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType()) && isNull(riTransact.getShelfLifeExpire())) {
                     riTransact.setShelfLifeExpire(stgSerialNum.getShelfLifeExpire());
+                }
+                if("D".equals(stgSerialNum.getTransType())) {
+                    riTransact.setRStatus("I");
                 }
 
                 if("T".equals(riSetup.getAllowAutoGenTraceCode())) {
@@ -7738,6 +7746,9 @@ public class InterfaceToTipQaDataService {
     }
 
     private void populateRiRecordLotSerialControlledFlag(StgSerialNum stgSerialNum, RiRecord riRecord) {
+        if("D".equals(stgSerialNum.getTransType())) {
+            return;
+        }
         String trimmedLotCode = nullSafeTrim(stgSerialNum.getLotCode());
         if (!isNullorEmpty(trimmedLotCode)) {
             riRecord.setIsLotControlled("T");

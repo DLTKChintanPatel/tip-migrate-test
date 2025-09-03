@@ -180,13 +180,13 @@ export class SupplierFindFormComponent implements OnInit {
     }
 
     supplierGridClickOK() {
-        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows())
         this.findFormComponent.hideFindForm();
+        this.onOkClicked.emit(this.findFormGridComponent.getSelectedRows());
     }
 
     supplierGridClickCancel() {
-        this.onCancelClicked.emit();
         this.findFormComponent.hideFindForm();
+        this.onCancelClicked.emit();
     }
 
     clearFields() {
@@ -218,7 +218,7 @@ export class SupplierFindFormComponent implements OnInit {
 
     showFindForm(pageScope?: any, params?: any, siteReturn?: boolean, multiSelect?: boolean) {
         this.clearFields();
-        this.findFormComponent.showFindForm();
+        this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         this.multiSelect = multiSelect ? multiSelect : false;
         this.parentScope = pageScope;
         this.siteReturn = siteReturn;

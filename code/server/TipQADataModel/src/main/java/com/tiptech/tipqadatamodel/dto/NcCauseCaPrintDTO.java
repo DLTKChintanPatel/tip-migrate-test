@@ -11,8 +11,8 @@ import java.util.List;
 
 public class NcCauseCaPrintDTO {
     private String letter;
-    private String descriptionText1;
-    private String descriptionText2;
+    private List<MemoTextForReportDTO> causeDescriptionContent;
+    private List<MemoTextForReportDTO> correctiveActionDescriptionContent;
     private List<String> attachmentNames1;
     private List<String> attachmentNames2;
     private String loginid;
@@ -44,20 +44,20 @@ public class NcCauseCaPrintDTO {
         this.letter = letter;
     }
 
-    public String getDescriptionText1() {
-        return descriptionText1;
+    public List<MemoTextForReportDTO> getCauseDescriptionContent() {
+        return causeDescriptionContent;
     }
 
-    public void setDescriptionText1(String descriptionText1) {
-        this.descriptionText1 = descriptionText1;
+    public void setCauseDescriptionContent(List<MemoTextForReportDTO> causeDescriptionContent) {
+        this.causeDescriptionContent = causeDescriptionContent;
     }
 
-    public String getDescriptionText2() {
-        return descriptionText2;
+    public List<MemoTextForReportDTO> getCorrectiveActionDescriptionContent() {
+        return correctiveActionDescriptionContent;
     }
 
-    public void setDescriptionText2(String descriptionText2) {
-        this.descriptionText2 = descriptionText2;
+    public void setCorrectiveActionDescriptionContent(List<MemoTextForReportDTO> correctiveActionDescriptionContent) {
+        this.correctiveActionDescriptionContent = correctiveActionDescriptionContent;
     }
 
     public List<String> getAttachmentNames1() {

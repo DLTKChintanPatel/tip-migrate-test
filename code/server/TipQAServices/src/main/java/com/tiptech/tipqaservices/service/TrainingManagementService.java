@@ -77,6 +77,7 @@ import com.tiptech.tipqadatamodel.dto.PersonnelToDeptNumRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelToDeptNumResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
@@ -654,6 +655,9 @@ public class TrainingManagementService {
 
             GInspSkillLevel inspSkillLevel = inspSkillLevelDAO.checkActiveSkillLevel(tmSkillToProcUpdate.getPrereqSkill(), businessUnitList);
 
+            if (inspSkillLevel == null) {
+                throw new IllegalArgumentException("Invalid prerequisite skill level: " + tmSkillToProcUpdate.getPrereqSkill() + ".");
+            }
             if (isNew) {
                 tmSkillToProcUpdate.setOrigBusinessUnit(inspSkillLevel.getBusinessUnit());
                 inspSkillLevelDAO.saveOrUpdatePrereqSkillRecord(tmSkillToProcUpdate, true);
@@ -1198,12 +1202,6 @@ public class TrainingManagementService {
 
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
 
-        GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        int max = (int) setup.getMaxRecordCount();
-        int maxplus = 0;
-        if (max > 0) {
-            maxplus = max + 1;
-        }
         List<String> additionalCriteria = getCriteriaWithPersonnelAccess(buList.get(0), response);
         if(!isNullorEmpty(response.getMessage())) {
             return response;
@@ -1217,14 +1215,19 @@ public class TrainingManagementService {
             additionalCriteria.add(" AND TM_PERSONNEL.R_STATUS = :rStatus ");
         }
 
-        List<PersonnelToSkillRelationObject> list = tmPersonnelDAO.queryPersonnelToSkillRel(buList, qOptions, additionalCriteria, maxplus, req.getrStatus());
-        if (!list.isEmpty() && max > 0 && list.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-            list.subList(max, list.size()).clear();
+        List<Object[]> queryResponse = tmPersonnelDAO.queryPersonnelToSkillRel(buList, qOptions, additionalCriteria, req.getrStatus(), req.getLoadOptions());
+
+        List<PersonnelToSkillRelationObject> result = new ArrayList<>();
+
+        long totalCount = 0;
+        for (Object[] item : queryResponse) {
+            PersonnelToSkillRelationObject record = new PersonnelToSkillRelationObject(item);
+            result.add(record);
+            totalCount = ((Number)item[item.length - 1]).longValue();
         }
 
-        response.setPersonnelToSkillRelList(list);
+        response.setPersonnelToSkillRelList(result);
+        response.setTotalCount(totalCount);
 
         return response;
     }
@@ -2043,11 +2046,6 @@ public class TrainingManagementService {
         }
         
         GSetup setup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
-        int max = (int) setup.getMaxRecordCount();
-        int maxplus = 0;
-        if (max > 0) {
-            maxplus = max + 1;
-        }
         boolean skipBuFilter;   // variable used in lambda expression should be final or effectively final
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
         if(!isNull(qOptions.getCriteria()) && qOptions.getCriteria().size() > 0) {
@@ -2064,12 +2062,12 @@ public class TrainingManagementService {
 
         String active = StringUtils.isNotEmpty(req.getrStatus()) ? req.getrStatus() : "A";
 
-        List<TmPersonnelDTO> list = trainingManagementDAO.queryPersonnelMaster(qOptions, buList, active, additionalCriteria,
-                maxplus, skipBuFilter, userInfo.getBusinessUnit());
+        Pair<Long, List<TmPersonnelDTO>> resultPair = trainingManagementDAO.queryPersonnelMaster(req, qOptions, buList, active, additionalCriteria,
+                skipBuFilter, userInfo.getBusinessUnit());
 
         List<TmPersonnelDTO> filteredListWithoutDuplicate = new ArrayList<>();
 
-        for(TmPersonnelDTO tmPersonnelDTO: list){
+        for(TmPersonnelDTO tmPersonnelDTO: resultPair.getRight()){
             TmPersonnelDTO duplicateTmPersonnel = filteredListWithoutDuplicate
                                                           .stream()
                                                           .filter(record -> (record.getTmPersonnelPk() == tmPersonnelDTO.getTmPersonnelPk()
@@ -2126,12 +2124,8 @@ public class TrainingManagementService {
                 }
             }
         }
-        if (!filteredListWithoutDuplicate.isEmpty() && max > 0 && filteredListWithoutDuplicate.size() > max) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
-            filteredListWithoutDuplicate.subList(max, filteredListWithoutDuplicate.size()).clear();
-        }
         response.setTmPersonnelDTO(filteredListWithoutDuplicate);
+        response.setTotalCount(resultPair.getLeft());
 
         return response;
     }

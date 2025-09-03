@@ -32,11 +32,13 @@ export class CommodityToCommonCritDomain extends EventQueueService<CommodityToCo
     viewOnly: boolean;
     usingChildren: boolean;
     commodityCritList: RiCommodityToCommonDTO[];
+    active: boolean;
 
     constructor () {
         super();
         // Country code is bu Independent, if your module is not bu independent set false here;
         this.buIndependent = false;
+        this.active = true;
         
         // Set your menu access param key here
         this.menuAccessKey = 'RIfrmRiCommodityToCriteria70';

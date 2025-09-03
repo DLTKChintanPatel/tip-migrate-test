@@ -390,7 +390,7 @@ public class GtReportService {
         return response;
     }
     
-    public ReportResponseDTO generateCertificationLetter(GtCertificationLetterDTO req) throws JRException, IOException {
+    public ReportResponseDTO generateCertificationLetter(GtCertificationLetterDTO req) throws JRException, IOException, SQLException {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"gtCertificationLetter" + File.separator + "gtCertificationLetter.jasper";
@@ -398,7 +398,7 @@ public class GtReportService {
         return response;
     }
     
-    public ReportResponseDTO fillCertificationLetter(String compiledReportFilePath, GtCertificationLetterDTO req) throws JRException, IOException {
+    public ReportResponseDTO fillCertificationLetter(String compiledReportFilePath, GtCertificationLetterDTO req) throws JRException, IOException, SQLException {
         List<String> simpleBuList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CertificationLetterDTO gtsnRecord = gtReportsDAO.certificationLetter(req, simpleBuList);
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
@@ -440,6 +440,8 @@ public class GtReportService {
             certReportMemoText = StringHelper.filterMemoTextForPdf(certReportMemoText);
             parameters.put("certReportMemoText", certReportMemoText);
         }
+        
+        parameters.put("inspectorRemarks", gtsnRecord.getInspectorRemarks());
 
         byte dearr[] = userInfo.getReportHeaderImage();
         if(dearr != null && req.isShowImage()){

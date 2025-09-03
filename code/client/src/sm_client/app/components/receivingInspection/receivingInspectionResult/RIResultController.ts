@@ -563,7 +563,12 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     inspectionComplete(ignoreRequiredToolValidation?: boolean) {
-        if (this.domain.modifiedRiIdentRec.riRecord.qtyOpen > 0) {
+        // Check if this is FAI scenario with items accepted but incomplete setup
+        const isFaiWithAcceptedItems = this.riFirstArticle && 
+                                       this.domain.modifiedRiIdentRec.riRecord.qtyAccepted > 0 &&
+                                       this.riFirstArticle.faiComplete === 'F';
+        
+        if (this.domain.modifiedRiIdentRec.riRecord.qtyOpen > 0 && !isFaiWithAcceptedItems) {
             let message = this.getVariMessage('INSPECTION_CANNNOT_BE_COMPLETED_AT_THIS_TIME').replace('%1%', this.getVariMessage('INSPECTION_OPEN_QTY_GREATER_THEN_ZERO'));
             this.showWarningMessages(message);
             return;
@@ -2111,16 +2116,16 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 item.action = 'O';
             }
         });
-        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyAccepted - currentTotalOpenQuantity);
-        this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.roundDecimal(this.domain.modifiedRiIdentRec.riRecord.qtyOpen + currentTotalOpenQuantity);
+        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted = this.roundDecimal(Math.max(0, this.domain.modifiedRiIdentRec.riRecord.qtyAccepted - currentTotalOpenQuantity));
+        this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.roundDecimal(currentTotalOpenQuantity);
     }
 
     resetNonTraceableQuantities(): void {
         this.domain.modifiedRiIdentRec.riRecord.qtyOpen += this.changedNonTraceableOpenQuantity;
         this.quantities.qtyOpenNew = this.changedNonTraceableOpenQuantity;
-        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted -= this.changedNonTraceableOpenQuantity;
-        this.quantities.qtyAcceptedNew -= this.changedNonTraceableOpenQuantity;
-        this.quantities.qtyAcceptedChanged -= this.changedNonTraceableOpenQuantity;
+        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted = Math.max(0, this.domain.modifiedRiIdentRec.riRecord.qtyAccepted - this.changedNonTraceableOpenQuantity);
+        this.quantities.qtyAcceptedNew = Math.max(0, this.quantities.qtyAcceptedNew - this.changedNonTraceableOpenQuantity);
+        this.quantities.qtyAcceptedChanged = Math.max(0, this.quantities.qtyAcceptedChanged - this.changedNonTraceableOpenQuantity);
         this.changedNonTraceableOpenQuantity = 0;
     }
 
